@@ -23,6 +23,8 @@ FALLBACK = {
     "warn": ["shock", "point"], "wave": ["happy"], "moon": ["celebrate", "happy"], "rekt": ["sad", "shock"],
     "chart_up": ["happy", "point"], "chart_down": ["sad", "shock"], "coin": ["happy"], "money": ["coin", "happy"],
     "board": ["explain", "point"], "idea": ["think", "happy"], "cool": ["neutral"],
+    "facepalm": ["sad", "shock"], "thumbs_up": ["happy", "point"], "shrug": ["think"], "angry": ["warn", "shock"],
+    "sleepy": ["neutral"],
 }
 SCENE_MOOD = {"hook": "shock", "intro": "wave", "outro": "wave"}
 _RULES = [   # lời đọc không có "mood" thì đoán theo từ khoá
