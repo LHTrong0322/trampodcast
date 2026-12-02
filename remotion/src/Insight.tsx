@@ -5,6 +5,7 @@ import {HookImpact} from './HookImpact';
 import {AccentCtx, tone, Backdrop, C, Captions, Chip, clamp, CountUp, FONT, Glitch, RevealWords, useAccent, useFonts, useSpring, Word} from './ui';
 import {DataPanel, DataSpec} from './data';
 import {Beat, BeatPanel} from './beats';
+import {Mascot, MascotInfo} from './Mascot';
 
 export type Post = {author: string; handle: string; avatar?: string; cover?: string; title?: string; text?: string;
   likes?: number; views?: number; retweets?: number};
@@ -16,6 +17,7 @@ export type Scene = {
   title?: string; theme?: string;
   idx?: number; total?: number; heading?: string; keyStat?: string; keyLabel?: string; bullets?: string[];
   quote?: string; source?: string; data?: DataSpec | null; beats?: Beat[]; points?: string[]; agendaLabel?: string; cta?: string; hidePost?: boolean; emphasis?: string; project?: Project | null;
+  mascot?: MascotInfo | null;
 };
 export type InsightProps = {fps: number; width: number; height: number; audio: string; music?: string; duration: number;
   scenes: Scene[]; post: Post | null; brand: Record<string, string>; data?: any; logo?: string; mode?: string; shortTitle?: string};
@@ -366,7 +368,10 @@ export const Insight: React.FC<InsightProps> = (props) => {
             {sc.type === 'intro' ? <IntroScene sc={sc} post={props.post} data={props.data} /> : null}
             {sc.type === 'section' ? <SectionScene sc={sc} data={props.data} brandName={brandName} post={props.post} /> : null}
             {sc.type === 'outro' ? <OutroScene sc={sc} brandName={brandName} /> : null}
-            {sc.type !== 'hook' ? <Captions words={sc.words} bottom={60} size={46} maxWidth={1560} perChunk={10} /> : null}
+            {/* Trọng 02/12: có MC penguin góc trái dưới thì phụ đề hẹp lại cho khỏi chạm penguin */}
+            {sc.type !== 'hook' ? <Captions words={sc.words} bottom={60} size={46} maxWidth={sc.mascot ? 1400 : 1560} perChunk={10} /> : null}
+            {sc.mascot ? <Mascot m={sc.mascot} words={sc.words} size={sc.type === 'outro' ? 300 : 230} face="right"
+              style={{left: 6, bottom: 0}} /> : null}
             {i > 0 ? <Glitch /> : null}
           </AccentCtx.Provider>
         </Sequence>

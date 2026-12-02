@@ -1,4 +1,5 @@
 import React from 'react';
+import {Mascot} from './Mascot';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {AccentCtx, tone, C, FONT, useFonts} from './ui';
 
@@ -12,7 +13,7 @@ export type ThumbStyle = 'stat' | 'pill' | 'vs' | 'before' | 'question';
 export type ThumbIcon = 'crack' | 'down' | 'up' | 'magnifier' | 'hourglass' | 'flame' | 'tape' | 'scale' | 'none';
 type Side = {label: string; value: string; logo?: string | null; tone?: string};
 export type ThumbProps = {text: string; stat?: string; accent?: string; projectLogo?: string | null; bg?: string | null; brand: string; points?: string[]; warn?: boolean;
-  vs?: Side[]; font?: string; tag?: string; style?: ThumbStyle | string; icon?: ThumbIcon; kicker?: string; before?: Side | null; after?: Side | null};
+  vs?: Side[]; font?: string; tag?: string; style?: ThumbStyle | string; icon?: ThumbIcon; kicker?: string; before?: Side | null; after?: Side | null; mascot?: string};
 
 const RED = '#E5383B', GREEN = '#1F9D63', AMBER = '#F4B400', YEL = '#FFD84D', IND = '#4F5BD5', INK = '#141833', MUTED = '#5A6080';
 
@@ -102,7 +103,7 @@ const Curve: React.FC<{w: number; h: number; color: string; down?: boolean}> = (
 };
 
 export const Thumb: React.FC<ThumbProps> = ({text, stat = '', accent: acIn = IND, projectLogo, brand, points = [], vs = [], tag = '',
-  style: styleIn, kicker = '', before, after, icon = 'none'}) => {
+  style: styleIn, kicker = '', before, after, icon = 'none', mascot}) => {
   const accent = tone(acIn);
   useFonts();
   const t = nb(text), k = nb(kicker), g = nb(tag);
@@ -124,7 +125,9 @@ export const Thumb: React.FC<ThumbProps> = ({text, stat = '', accent: acIn = IND
       <div style={{position: 'absolute', left: 64, top: 470, width: 660}}>{t.length > 24
         ? <div style={{...pill(IND, '#FFFFFF', 44), whiteSpace: 'normal', lineHeight: 1.25}}>{t}</div>
         : <span style={pill(IND, '#FFFFFF', fit(t, 640, 54, 0.62))}>{t}</span>}</div>
-      <div style={{position: 'absolute', right: 96, top: 120}}><Hero src={projectLogo} size={420} accent={accent} /></div>
+      {/* Trọng 02/12: không có logo dự án thì MC penguin (ảnh cắt nền) làm chủ thể thay cho avatar tròn */}
+      {!projectLogo && mascot ? <Mascot m={{src: mascot, mood: 'point'}} size={500} face="left" still style={{right: 30, bottom: -10}} />
+        : <div style={{position: 'absolute', right: 96, top: 120}}><Hero src={projectLogo} size={420} accent={accent} /></div>}
       {StickerAt({right: 420, top: 420}, 150, -10)}
       {q ? <div style={{position: 'absolute', right: 64, top: 96, width: 110, height: 110, borderRadius: 99, background: YEL, fontSize: 72, fontWeight: 800,
         display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 30px rgba(20,24,51,0.15)'}}>?</div> : null}
@@ -198,7 +201,8 @@ export const Thumb: React.FC<ThumbProps> = ({text, stat = '', accent: acIn = IND
           borderTop: i ? '2px solid #EEF0F7' : 'none'}}>
           {x.logo ? <Img src={staticFile(x.logo)} style={{width: 96, height: 96, borderRadius: 99}} /> : <div style={{fontSize: 40, fontWeight: 800}}>{nb(x.label)}</div>}
           <span style={{...big, fontSize: fit(x.value, 250, 76, 0.6), color: sideColor(x)}}>{nb(x.value)}</span></div>)}
-      </div> : <><div style={{position: 'absolute', right: 110, top: 110}}><Hero src={projectLogo} size={400} accent={accent} /></div>
+      </div> : <>{!projectLogo && mascot ? <Mascot m={{src: mascot, mood: 'point'}} size={500} face="left" still style={{right: 40, bottom: -10}} />
+        : <div style={{position: 'absolute', right: 110, top: 110}}><Hero src={projectLogo} size={400} accent={accent} /></div>}
         {StickerAt({right: 64, top: 400}, 150, 10)}</>}
       <Brand brand={brand} right={vs.length ? 64 : undefined} />
     </>;

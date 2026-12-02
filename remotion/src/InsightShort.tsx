@@ -5,6 +5,7 @@ import {ShortThumb} from './ShortThumb';
 import {AccentCtx, tone, Backdrop, C, Captions, Chip, clamp, CountUp, FONT, RevealWords, useFonts} from './ui';
 import {DataPanel} from './data';
 import {BeatPanel} from './beats';
+import {Mascot} from './Mascot';
 import {DEFAULT_ACCENT, InsightProps, QuoteCard} from './Insight';
 
 // Video dọc 9:16 (TikTok / Shorts / Reels): 1 insight, kiểu "dữ liệu thật"
@@ -69,9 +70,11 @@ export const InsightShort: React.FC<InsightProps> = (props) => {
         {/* review 26/11: nguồn tin không còn ở header, ghi nhỏ trong từng thẻ số liệu (source của beat) */}
         {/* review 26/11: phụ đề nâng lên khỏi vùng nút/tên kênh của TikTok, Shorts (trước bottom 390) */}
         <Captions words={sc.words} bottom={430} size={56} maxWidth={940} perChunk={5} />
+        {/* Trọng 02/12: MC penguin ngồi cạnh tên kênh trên đầu short (ngoài vùng thẻ, phụ đề và nút của app) */}
+        {sc.mascot ? <Mascot m={sc.mascot} words={sc.words} size={180} face="left" style={{left: 740, top: TOP - 100}} /> : null}
         {cover && f < 40 ? <AbsoluteFill style={{opacity: interpolate(f, [26, 40], [1, 0], clamp)}}><ShortThumb {...cover} /></AbsoluteFill> : null}
         <div style={{position: 'absolute', left: 0, bottom: 0, height: 8, width: (f / durationInFrames) * width, background: ac}} />
-        {cta && f >= cta.from * 30 ? <EndCard text={cta.text} t={f - cta.from * 30} /> : null}
+        {cta && f >= cta.from * 30 ? <EndCard text={cta.text} t={f - cta.from * 30} mascot={sc.mascot ? 'mascot/' + ((sc.mascot as any).wave || 'neutral') + '.png' : undefined} /> : null}
         {(props as any).lint ? <LayoutProbe /> : null}
       </AbsoluteFill>
     </AccentCtx.Provider>
@@ -79,7 +82,7 @@ export const InsightShort: React.FC<InsightProps> = (props) => {
 };
 
 // Trọng 22/11: khung kết mọi short, nền trắng sạch, chữ mời xem full video (nằm trong vùng an toàn 220..1500)
-const EndCard: React.FC<{text: string; t: number}> = ({text, t}) => {
+const EndCard: React.FC<{text: string; t: number; mascot?: string}> = ({text, t, mascot}) => {
   const op = interpolate(t, [0, 3], [0, 1], clamp);   // review 27/11: hiện gọn trong 0,1 giây, không chồng chữ lên thẻ câu hỏi
   const up = interpolate(t, [0, 12], [40, 0], clamp);
   const pop = interpolate(t, [0, 10], [0.8, 1], clamp);
@@ -87,7 +90,8 @@ const EndCard: React.FC<{text: string; t: number}> = ({text, t}) => {
     <AbsoluteFill style={{background: '#FFFFFF', alignItems: 'center', justifyContent: 'center'}}>
       {/* review 27/11: nền trắng che hẳn thẻ cũ ngay khung đầu (trước đây mờ dần nên chữ chồng chữ), chỉ phần chữ hiện dần */}
       <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40, marginTop: -160, padding: '0 80px', opacity: op}}>
-        <Img src={staticFile('logo.png')} style={{width: 260, height: 260, borderRadius: 999, transform: `scale(${pop})`}} />
+        {mascot ? <Img src={staticFile(mascot)} style={{width: 380, height: 380, objectFit: 'contain', transform: `scale(${pop}) rotate(${Math.sin(t / 5) * 3}deg)`}} />
+          : <Img src={staticFile('logo.png')} style={{width: 260, height: 260, borderRadius: 999, transform: `scale(${pop})`}} />}
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 76, lineHeight: 1.15, color: C.ink, textAlign: 'center',
           textTransform: 'uppercase', transform: `translateY(${up}px)`}}>{text}</div>
         <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 34, color: C.muted, transform: `translateY(${up}px)`}}>YouTube: @smartpenguininsights</div>

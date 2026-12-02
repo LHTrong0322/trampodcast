@@ -1,0 +1,4 @@
+{
+  "_note": "Thư viện tư thế MC penguin. Mỗi tư thế 1 file PNG nền trong suốt, tên file = tên tư thế. Penguin mặc định nhìn sang TRÁI; file nào nhìn sang phải thì ghi tên vào FACING_RIGHT.",
+  "FACING_RIGHT": []
+}
