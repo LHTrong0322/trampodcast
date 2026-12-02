@@ -1,6 +1,6 @@
 """TIN NÓNG 4 TIẾNG (Trọng 23/11/2026)
 
-Cứ 4 tiếng (news-flash.yml, mode "pick"):
+Cứ 8 tiếng (news-flash.yml, mode "pick"):
   gom tin mới (cùng nguồn với podcast) → AI chấm "quan trọng" và "câu view" → chỉ tin thật sự lớn mới đi tiếp
   → Claude xác nhận lần 2 → viết kịch bản short theo bộ khung Smart Penguin Insights (Claude chấm >= 8)
   → gửi kịch bản lên Telegram, CHỜ TRỌNG DUYỆT. Không có tin đủ lớn thì thôi, không cố làm.
@@ -34,7 +34,7 @@ COMMANDS = [
 ]
 
 JUDGE_SYSTEM = """Bạn là tổng biên tập kênh video ngắn crypto tiếng Việt "Smart Penguin Insights" (TikTok, Shorts, Reels).
-Mỗi 4 tiếng bạn xem tin mới và quyết định có đáng làm NGAY một video ngắn tin nóng hay không.
+Mỗi 8 tiếng bạn xem tin mới và quyết định có đáng làm NGAY một video ngắn tin nóng hay không.
 Phần lớn các lần xem sẽ KHÔNG có tin nào đủ tầm: khi đó trả pick = -1. Đừng cố chọn cho có.
 
 ĐỦ TẦM (quan trọng 9-10): sự kiện làm thay đổi thị trường hoặc chính sách, ví dụ: BTC/ETH biến động cực mạnh (khoảng 8% trở lên

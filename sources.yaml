@@ -106,7 +106,7 @@ news_flash:
   min_viral: 9                # hoặc điểm "câu view" tối thiểu (thang 10)
   max_per_day: 1              # Trọng 26/11: tối đa 1 kịch bản tin nóng/ngày (đăng đều, không spam; trước là 3). Lệnh topic của Trọng vẫn bỏ qua giới hạn
   expire_hours: 10            # kịch bản chờ duyệt quá bao lâu thì bỏ (tin đã cũ)
-  lookback_hours: 5           # mỗi lần lọc xem tin trong bao nhiêu giờ gần nhất
+  lookback_hours: 9           # mỗi lần lọc xem tin trong bao nhiêu giờ gần nhất (Trọng 02/12: lọc 8 tiếng/lần, xem 9 tiếng để không sót tin)
   short_cta: "Theo dõi Smart Penguin Insights để không lỡ tin nóng nhé!"
 
 # ---------------------------------------------------------------------

@@ -1,12 +1,13 @@
-name: Tin nóng 4 tiếng (lọc tin → kịch bản short chờ duyệt → dựng giọng xịn)
+name: Tin nóng 8 tiếng (lọc tin → kịch bản short chờ duyệt → dựng giọng xịn)
 
 # Trọng 23/11: cứ 4 tiếng lọc tin, chỉ tin cực kỳ quan trọng hoặc rất dễ viral mới viết kịch bản short.
 # Kịch bản gửi Telegram chờ Trọng duyệt (nút ✅/✏️/❌ hoặc /duyet, /sua, /bo, /tin). Duyệt xong mới dựng.
 # Lượt "poll" do news-flash-gate.yml gọi khi có lệnh mới trên Telegram. KHÔNG bao giờ tự đăng.
 on:
   schedule:
-    # 03:17, 07:17, 11:17, 15:17, 19:17, 23:17 giờ VN (tránh giờ chẵn và tránh podcast 05:02)
-    - cron: "17 0,4,8,12,16,20 * * *"
+    # Trọng 02/12: giãn từ 4 tiếng lên 8 tiếng để bớt tốn credit Claude.
+    # 07:17, 15:17, 23:17 giờ VN (tránh giờ chẵn và tránh podcast 05:02)
+    - cron: "17 0,8,16 * * *"
   workflow_dispatch:
     inputs:
       mode:
