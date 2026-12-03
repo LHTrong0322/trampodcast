@@ -1,0 +1,49 @@
+{
+ "_note": "Trọng 03/12: dàn nhân vật cho khuôn video đối thoại (docs/khuon-video-doi-thoai.md). Mọi nhân vật là penguin kiểu Pudgy (Trọng có giấy phép). Vẽ bằng: python draw_cast.py (Codex trên Mac, quota gói Plus). Mỗi tư thế 1 PNG nền trong suốt, tên file = tên tư thế, nhân vật nhìn thẳng hoặc hơi sang trái.",
+ "characters": {
+  "penguin": {
+   "name": "Smart Penguin",
+   "dir": "assets/mascot",
+   "voice": "gemini:Ludo@kol",
+   "role": "MC của kênh: điềm tĩnh, hơi cà khịa, giải thích, đọc số, câu chốt"
+  },
+  "fomo": {
+   "name": "FOMO",
+   "dir": "assets/cast/fomo",
+   "voice": "gemini:Puck",
+   "role": "Nhà đầu tư nhỏ lẻ nghiện bảng giá: hỏi ngây ngô, hoảng, chịu phần bị đùa",
+   "desc": "a young anxious crypto trader penguin with a grey beanie, a red and white sweat headband, an oversized grey hoodie, big round eyes with dark eye bags",
+   "poses": {
+    "neutral": "standing, looking at the viewer, slightly nervous smile",
+    "phone": "staring at a smartphone that shows a red falling candle chart, sweating",
+    "panic": "screaming in panic with both wings on his head, smartphone flying",
+    "shock": "jaw dropped, eyes wide, frozen in shock",
+    "cry": "crying a stream of tears, holding the smartphone to his chest",
+    "happy": "jumping with joy, both wings up, smartphone showing a green rising chart",
+    "think": "confused, scratching his head with one wing, a question mark above",
+    "facepalm": "facepalm with one wing over his face, embarrassed",
+    "rekt": "lying flat on his back, fainted, eyes as X marks, smartphone beside him",
+    "ask": "raising one wing eagerly like asking a question, curious hopeful face"
+   }
+  },
+  "buffett": {
+   "name": "Cụ Buffett",
+   "dir": "assets/cast/buffett",
+   "voice": "gemini:Charon",
+   "role": "Huyền thoại đầu tư giá trị (bản penguin để tưởng niệm): hiền, chậm rãi, dí dỏm",
+   "desc": "an affectionate Pudgy-style penguin caricature of the elderly value investor Warren Buffett: fluffy white swept-back hair, bushy white eyebrows, thick black rectangular eyeglasses, wide warm smile, dark navy suit, white shirt, red patterned tie",
+   "poses": {
+    "neutral": "standing calmly with a gentle smile, holding a plain red soda can with no label",
+    "explain": "explaining kindly, one wing raised with index-like gesture, other wing holding a folded newspaper",
+    "laugh": "laughing heartily with eyes closed, belly shaking",
+    "read": "sitting in a simple wooden chair reading a newspaper, calm and focused",
+    "wave": "a gentle warm goodbye wave with one wing, soft peaceful smile"
+   }
+  }
+ },
+ "backgrounds": {
+  "trade_night": "a small dark bedroom at 3am, a desk with two glowing monitors full of red candlestick charts, empty instant noodle cups, a desk lamp, cozy flat cartoon style, no characters",
+  "wood_room": "a warm modest old-fashioned office, an empty wooden chair beside a desk with stacks of newspapers and annual reports, a soft warm lamp light, a window with a calm midwestern town at dusk, flat cartoon style, no characters",
+  "studio": "a clean soft studio backdrop with a gentle navy to light blue gradient, subtle abstract shapes of coins and rising lines, plenty of empty space, flat cartoon style, no characters"
+ }
+}

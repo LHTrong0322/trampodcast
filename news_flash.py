@@ -525,12 +525,12 @@ def build(out: Path, cfg: dict, did: str):
         import preflight as PF
         import value_fix as VF
         if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") and os.getenv("VALUE_FIX", "1") != "0":
-            value_gate_script(out, d, did)
+            value_gate_script(out, d, did, rounds=int(ncfg(cfg).get("value_rounds", 1)))
         lab = L.prepare("", Path("lab"))
         revoiced = 0
         # Trọng 24/11: dựng → bot review → còn dưới 8 thì Claude sửa thẻ hình theo góp ý → dựng lại (giọng giữ nguyên)
         gem = P.Gemini(os.getenv("INSIGHT_GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY", ""))
-        rounds = int(os.getenv("NF_FIX_ROUNDS", "").strip() or ncfg(cfg).get("fix_rounds", 2))
+        rounds = int(os.getenv("NF_FIX_ROUNDS", "").strip() or ncfg(cfg).get("fix_rounds", 0))
         hist, rv = [], None
         best = None   # (điểm, kế hoạch, review) của vòng tốt nhất
         for k in range(rounds + 1):

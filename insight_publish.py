@@ -500,9 +500,11 @@ def tg_photo(path: Path, caption: str):
 
 
 # ---------------------------------------------------------------------------
-def review_avg(gem, cfg, res: dict, thumb: Path | None, n: int = 2) -> dict:
+def review_avg(gem, cfg, res: dict, thumb: Path | None, n: int | None = None) -> dict:
     """Chấm n lần rồi lấy trung bình (Trọng 23/11: điểm 1 lần chấm lệch ±0,5 đến 1, nháp 6.8 → chính 6.6 là do nhiễu một phần).
     Góp ý lấy từ lần chấm khắt khe hơn (điểm thấp hơn) để không bỏ sót lỗi."""
+    if n is None:   # Trọng 03/12: mặc định chấm 1 lần (insight.review_runs), không còn quyết định nào dựa vào chênh lệch nhỏ
+        n = max(1, int(((cfg or {}).get("insight") or {}).get("review_runs", 1)))
     runs = [r for r in (review(gem, cfg, res, thumb) for _ in range(n)) if r and r.get("scores")]
     if not runs:
         return {}

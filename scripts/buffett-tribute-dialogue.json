@@ -1,0 +1,123 @@
+{
+ "title": "Cụ Buffett để lại gì cho nhà đầu tư nhỏ?",
+ "format": "dialogue",
+ "sources": [
+  {
+   "value": "5.502.284%",
+   "claim": "Tổng mức tăng giá trị thị trường cổ phiếu Berkshire 1965 đến 2024",
+   "source": "Thư cổ đông Berkshire 2024 (CẦN kiểm lại trước khi đăng)"
+  },
+  {
+   "value": "500 trang",
+   "claim": "Buffett khuyên đọc 500 trang mỗi ngày",
+   "source": "phát biểu tại Columbia, nhiều báo trích"
+  },
+  {
+   "value": "01/12/2026",
+   "claim": "Buffett qua đời ở tuổi 96",
+   "source": "thông cáo Berkshire Hathaway"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "skit",
+   "bg": "trade_night",
+   "speaker": "fomo",
+   "pose": "panic",
+   "text": "Buffett mất rồi anh ơi! Em bán hết chạy nhé?",
+   "with": [
+    {
+     "id": "penguin",
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "scene": "skit",
+   "bg": "trade_night",
+   "speaker": "penguin",
+   "pose": "warn",
+   "text": "Bình tĩnh. Bí quyết lớn nhất của cụ là không bao giờ hoảng.",
+   "with": [
+    {
+     "id": "fomo",
+     "pose": "shock"
+    }
+   ]
+  },
+  {
+   "scene": "bignum",
+   "speaker": "penguin",
+   "pose": "point",
+   "value": "5.502.284%",
+   "label": "Berkshire, 1965 đến 2024",
+   "text": "Từ 1965 đến 2024, cổ phiếu Berkshire tăng hơn năm triệu rưỡi phần trăm.",
+   "with": [
+    {
+     "id": "fomo",
+     "pose": "rekt"
+    }
+   ]
+  },
+  {
+   "scene": "skit",
+   "bg": "wood_room",
+   "speaker": "fomo",
+   "pose": "ask",
+   "text": "Bí kíp là gì hả cụ? Coin nào x100?",
+   "with": [
+    {
+     "id": "buffett",
+     "pose": "neutral"
+    }
+   ]
+  },
+  {
+   "scene": "skit",
+   "bg": "wood_room",
+   "speaker": "buffett",
+   "pose": "explain",
+   "text": "Đừng mua thứ cháu không hiểu. Mua rồi thì ngồi yên.",
+   "with": [
+    {
+     "id": "fomo",
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "scene": "versus",
+   "speaker": "fomo",
+   "pose": "phone",
+   "text": "Em xem giá năm mươi lần một ngày… cụ đọc năm trăm trang.",
+   "left": {
+    "id": "fomo",
+    "pose": "phone",
+    "label": "Xem giá 50 lần/ngày"
+   },
+   "right": {
+    "id": "buffett",
+    "pose": "read",
+    "label": "Đọc 500 trang/ngày"
+   }
+  },
+  {
+   "scene": "end",
+   "bg": "wood_room",
+   "speaker": "penguin",
+   "pose": "wave",
+   "caption": "1930 · 2026",
+   "text": "Cảm ơn cụ. Bài học cụ để lại chính là thời gian.",
+   "with": [
+    {
+     "id": "buffett",
+     "pose": "wave"
+    },
+    {
+     "id": "fomo",
+     "pose": "neutral"
+    }
+   ]
+  }
+ ]
+}

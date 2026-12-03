@@ -594,7 +594,7 @@ def render(lab: Path, out_dir: Path, voice: str | None = None, frames: str = "",
         log(f"Dựng video ngắn {n + 1} · {len(a) / SR / 2:.0f}s")
         _guard(sprops)
         import preflight as PF   # Trọng 24/11: soát hình bằng mắt (Claude) trước khi dựng, tự sửa chữ trên thẻ nếu xấu
-        pre = PF.check_short(sprops, out_dir / f"preflight{n + 1}")
+        pre = PF.check_short(sprops, out_dir / f"preflight{n + 1}", rounds=int(ic.get("preflight_rounds", 0)))
         _guard(sprops)
         sprops, sp_spell = spell_check(sprops, ic)
         res["spell"] = res.get("spell", []) + [x for x in sp_spell if x not in res.get("spell", [])]

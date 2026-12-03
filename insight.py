@@ -466,7 +466,7 @@ def quality_gate(src, tips, draft: dict, lab, res):
     if not worse(d, rv) and not below(rv):
         gate.append(f"✅ ĐẠT: không thua bản nháp, mọi mục từ {TARGET} trở lên, máy đo bố cục sạch, người xem thấy đáng xem")
         return lab, res, rv, gate
-    rounds = int((V.load_cfg().get("insight") or {}).get("fix_rounds", 2))
+    rounds = int((V.load_cfg().get("insight") or {}).get("fix_rounds", 0))
     best = (lab, res, rv)
     for k in range(1, rounds + 1):
         cur_rv = best[2]

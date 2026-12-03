@@ -108,6 +108,9 @@ news_flash:
   expire_hours: 10            # kịch bản chờ duyệt quá bao lâu thì bỏ (tin đã cũ)
   lookback_hours: 9           # mỗi lần lọc xem tin trong bao nhiêu giờ gần nhất (Trọng 02/12: lọc 8 tiếng/lần, xem 9 tiếng để không sót tin)
   short_cta: "Theo dõi Smart Penguin Insights để không lỡ tin nóng nhé!"
+  # Trọng 03/12: bỏ vòng tự sửa và dựng lại (57 lần dựng, điểm vẫn kẹt 5,6 đến 6,6: giới hạn nằm ở khuôn, không ở chi tiết)
+  fix_rounds: 0                # số lần dựng lại theo review (trước là 2). Đổi 2 để quay lại
+  value_rounds: 1              # số vòng chấm 'đáng xem' kịch bản trước khi đọc giọng (trước là 2)
 
 # ---------------------------------------------------------------------
 #  TRẠM INSIGHT, link bài X → video chia sẻ insight
@@ -148,6 +151,10 @@ insight:
   short_cta: "Xem full video trên kênh Smart Penguin Insights nhé!"   # câu đọc + chữ lớn cuối MỌI short (Trọng 22/11)
   subtitle_lang: "vi"         # phụ đề: vi = tiếng Việt theo câu đầy đủ, khớp lời đọc (Trọng chốt 20/11) · en = tiếng Anh
   theme: "light"               # nền video: dark | light (sáng) | blue (xanh đại dương) | slate (xám xanh)
+  fix_rounds: 0             # Trọng 03/12: không dựng lại theo review (trước là 2). Đổi 2 để quay lại
+  two_pass: false           # Trọng 03/12: bỏ lượt dựng nháp giọng miễn phí trước bản chính (trước là true)
+  review_runs: 1            # chấm sau dựng 1 lần (trước là 2 lần lấy trung bình)
+  preflight_rounds: 0       # bot xem trước short chỉ chấm, không tự sửa nhiều vòng (trước là 2)
   review_model: "claude-sonnet-5-5"   # bot review dùng Claude (secret ANTHROPIC_API_KEY); chưa có key thì tạm dùng Gemini
   end_screen_seconds: 12              # khoảng cuối video để gắn màn hình kết thúc YouTube
   cook_hours: [19, 23]        # khung giờ (VN) được phép cook tự động

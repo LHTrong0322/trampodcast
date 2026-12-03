@@ -6,6 +6,7 @@ import {ShortThumb} from './ShortThumb';
 import {Insight, InsightProps} from './Insight';
 import {InsightShort} from './InsightShort';
 import {Thumb} from './Thumb';
+import {Dialogue} from './Dialogue';
 
 const empty: InsightProps = {fps: 30, width: 1920, height: 1080, audio: '', duration: 10, scenes: [], post: null, brand: {}};
 
@@ -35,6 +36,22 @@ export const Root: React.FC = () => (
       durationInFrames={300}
       defaultProps={{...empty, width: 1080, height: 1920}}
       calculateMetadata={({props}) => ({
+        durationInFrames: Math.max(30, Math.round(props.duration * props.fps)),
+        fps: props.fps,
+        width: props.width,
+        height: props.height,
+      })}
+    />
+    {/* Trọng 03/12: khuôn video đối thoại, props từ dialogue.py */}
+    <Composition
+      id="Dialogue"
+      component={Dialogue as any}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={300}
+      defaultProps={{fps: 30, width: 1080, height: 1920, duration: 10, scenes: []}}
+      calculateMetadata={({props}: any) => ({
         durationInFrames: Math.max(30, Math.round(props.duration * props.fps)),
         fps: props.fps,
         width: props.width,

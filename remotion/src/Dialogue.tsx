@@ -1,0 +1,158 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {C, clamp, CountUp, FONT, useFonts, Word} from './ui';
+import {Mascot} from './Mascot';
+
+// Trọng 03/12: khuôn video đối thoại (docs/khuon-video-doi-thoai.md). Nhân vật penguin đứng trên nền minh hoạ,
+// thoại hiện thành bong bóng có tên người nói. Tối đa 5 kiểu cảnh: skit | teach | bignum | versus | end.
+// Vùng an toàn 9:16: trên 220, dưới 420, phải 140 điểm ảnh bị giao diện app che.
+export type Actor = {id: string; name: string; src: string; facing?: 'left' | 'right'; mood?: string; label?: string};
+export type DScene = {
+  scene: 'skit' | 'teach' | 'bignum' | 'versus' | 'end';
+  start: number; dur: number; text: string; words?: Word[];
+  speaker: Actor; others?: Actor[]; bg?: string;
+  value?: string; label?: string; caption?: string;
+  left?: Actor; right?: Actor;
+};
+export type DialogueProps = {fps: number; width: number; height: number; duration: number; audio?: string;
+  music?: string; scenes: DScene[]; brand?: {name?: string}; title?: string};
+
+const COLORS: Record<string, string> = {penguin: '#2F7DE1', fomo: '#E5484D', buffett: '#1F2A44'};
+const col = (id: string) => COLORS[id] || '#4F5BD5';
+
+const Bubble: React.FC<{sc: DScene}> = ({sc}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const pop = spring({frame: f, fps, config: {damping: 13, stiffness: 170}});
+  const words = sc.words && sc.words.length ? sc.words : null;
+  return (
+    <div style={{position: 'absolute', left: 60, right: 160, bottom: 430, transform: `scale(${0.85 + 0.15 * pop})`,
+      transformOrigin: '20% 100%', opacity: pop}}>
+      <div style={{display: 'inline-block', background: col(sc.speaker.id), color: '#fff', fontFamily: FONT, fontWeight: 800,
+        fontSize: 34, padding: '8px 22px', borderRadius: 16, marginBottom: -6, marginLeft: 18, position: 'relative', zIndex: 2}}>
+        {sc.speaker.name}
+      </div>
+      <div style={{background: '#fff', border: `5px solid ${C.ink || '#141833'}`, borderRadius: 30, padding: '26px 32px',
+        boxShadow: '0 12px 0 rgba(20,24,51,0.85)', fontFamily: FONT, fontWeight: 700, fontSize: 52, lineHeight: 1.28,
+        color: '#141833'}}>
+        {words ? words.map((w, i) => (
+          <span key={i} style={{opacity: t >= w.s - 0.05 ? 1 : 0.28}}>{w.t} </span>
+        )) : sc.text}
+      </div>
+    </div>
+  );
+};
+
+const Stage: React.FC<{bg?: string; tint?: string}> = ({bg, tint}) => (
+  <AbsoluteFill style={{background: tint || '#DDE7FA'}}>
+    {bg ? <Img src={staticFile(bg)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : null}
+  </AbsoluteFill>
+);
+
+const Who: React.FC<{a: Actor; talking: boolean; words?: Word[]; size: number; x: number; bottom: number; face: 'left' | 'right'}> = ({
+  a, talking, words, size, x, bottom, face,
+}) => (
+  <Mascot m={{src: a.src, mood: a.mood || 'neutral', facing: a.facing || 'left'}} words={talking ? words : []} size={size}
+    face={face} style={{left: x, bottom, opacity: talking ? 1 : 0.96}} />
+);
+
+const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
+  const other = (sc.others || [])[0];
+  const size = other ? 640 : 760;
+  return (
+    <>
+      <Stage bg={sc.bg} />
+      {other ? <Who a={other} talking={false} size={size * 0.92} x={W - size * 0.92 - 70} bottom={760} face="left" /> : null}
+      <Who a={sc.speaker} talking words={sc.words} size={size} x={other ? 20 : (W - size) / 2} bottom={740} face="right" />
+      <Bubble sc={sc} />
+    </>
+  );
+};
+
+const Teach: React.FC<{sc: DScene; W: number}> = ({sc, W}) => (
+  <>
+    <Stage bg={sc.bg} />
+    {sc.label ? <div style={{position: 'absolute', top: 300, left: 60, right: 160, fontFamily: FONT, fontWeight: 900, fontSize: 76,
+      lineHeight: 1.1, color: '#141833', textShadow: '0 4px 0 #fff'}}>{sc.label}</div> : null}
+    <Who a={sc.speaker} talking words={sc.words} size={720} x={(W - 720) / 2} bottom={740} face="right" />
+    <Bubble sc={sc} />
+  </>
+);
+
+const BigNum: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
+  const react = (sc.others || [])[0];
+  return (
+    <>
+      <Stage bg={sc.bg} tint="#141833" />
+      <AbsoluteFill style={{background: 'rgba(20,24,51,0.55)'}} />
+      <div style={{position: 'absolute', top: 330, left: 40, right: 140, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <CountUp value={sc.value || ''} size={(sc.value || '').length > 9 ? 150 : 190} color="#FFD23F" />
+        {sc.label ? <div style={{marginTop: 18, fontFamily: FONT, fontWeight: 800, fontSize: 54, color: '#fff', textAlign: 'center'}}>
+          {sc.label}</div> : null}
+      </div>
+      <Who a={sc.speaker} talking words={sc.words} size={520} x={30} bottom={760} face="right" />
+      {react ? <Who a={react} talking={false} size={520} x={W - 520 - 120} bottom={760} face="left" /> : null}
+      <Bubble sc={sc} />
+    </>
+  );
+};
+
+const Versus: React.FC<{sc: DScene; W: number; H: number}> = ({sc, W, H}) => {
+  const f = useCurrentFrame();
+  const half = (W - 140) / 2;
+  const side = (a: Actor | undefined, x: number, tint: string, face: 'left' | 'right') => a ? (
+    <div style={{position: 'absolute', left: x, top: 0, width: half, height: H, background: tint, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', top: 300, left: 20, right: 20, textAlign: 'center', fontFamily: FONT, fontWeight: 900,
+        fontSize: 50, color: '#141833', lineHeight: 1.15}}>{a.label}</div>
+      <Who a={a} talking={a.id === sc.speaker.id} words={sc.words} size={half - 20} x={10} bottom={760} face={face} />
+    </div>
+  ) : null;
+  return (
+    <>
+      <Stage bg={sc.bg} />
+      {side(sc.left, 0, 'rgba(229,72,77,0.18)', 'right')}
+      {side(sc.right, half, 'rgba(47,125,225,0.18)', 'left')}
+      <div style={{position: 'absolute', left: half - 70, top: 900, width: 140, height: 140, borderRadius: 70, background: '#141833',
+        color: '#FFD23F', fontFamily: FONT, fontWeight: 900, fontSize: 60, display: 'grid', placeItems: 'center',
+        transform: `scale(${interpolate(f, [0, 8], [0.4, 1], clamp)})`}}>VS</div>
+      <Bubble sc={sc} />
+    </>
+  );
+};
+
+const End: React.FC<{sc: DScene; W: number; brand?: string}> = ({sc, W, brand}) => (
+  <>
+    <Stage bg={sc.bg} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,24,51,0.0) 40%, rgba(20,24,51,0.35) 100%)'}} />
+    {(sc.others || []).map((o, i) => (
+      <Who key={i} a={o} talking={false} size={480} x={i % 2 ? W - 480 - 130 : 10} bottom={760} face={i % 2 ? 'left' : 'right'} />
+    ))}
+    <Who a={sc.speaker} talking words={sc.words} size={640} x={(W - 640) / 2} bottom={720} face="right" />
+    {sc.caption ? <div style={{position: 'absolute', top: 290, left: 60, right: 160, textAlign: 'center', fontFamily: FONT,
+      fontWeight: 900, fontSize: 84, color: '#fff', textShadow: '0 6px 0 rgba(20,24,51,0.9)'}}>{sc.caption}</div> : null}
+    <Bubble sc={sc} />
+    {brand ? <div style={{position: 'absolute', bottom: 330, left: 0, right: 140, textAlign: 'center', fontFamily: FONT,
+      fontWeight: 800, fontSize: 36, color: '#fff'}}>{brand}</div> : null}
+  </>
+);
+
+export const Dialogue: React.FC<DialogueProps> = (p) => {
+  useFonts();
+  const {width: W, height: H} = useVideoConfig();
+  return (
+    <AbsoluteFill style={{background: '#DDE7FA'}}>
+      {p.scenes.map((sc, i) => (
+        <Sequence key={i} from={Math.round(sc.start * p.fps)} durationInFrames={Math.max(1, Math.round(sc.dur * p.fps))}>
+          {sc.scene === 'teach' ? <Teach sc={sc} W={W} />
+            : sc.scene === 'bignum' ? <BigNum sc={sc} W={W} />
+            : sc.scene === 'versus' ? <Versus sc={sc} W={W} H={H} />
+            : sc.scene === 'end' ? <End sc={sc} W={W} brand={p.brand?.name} />
+            : <Skit sc={sc} W={W} />}
+        </Sequence>
+      ))}
+      {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
+      {p.music ? <Audio src={staticFile(p.music)} volume={0.12} /> : null}
+    </AbsoluteFill>
+  );
+};
