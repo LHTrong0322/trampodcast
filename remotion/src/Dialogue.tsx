@@ -103,9 +103,10 @@ const Versus: React.FC<{sc: DScene; W: number; H: number}> = ({sc, W, H}) => {
   const half = (W - 140) / 2;
   const side = (a: Actor | undefined, x: number, tint: string, face: 'left' | 'right') => a ? (
     <div style={{position: 'absolute', left: x, top: 0, width: half, height: H, background: tint, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', top: 300, left: 20, right: 20, textAlign: 'center', fontFamily: FONT, fontWeight: 900,
-        fontSize: 50, color: '#141833', lineHeight: 1.15}}>{a.label}</div>
-      <Who a={a} talking={a.id === sc.speaker.id} words={sc.words} size={half - 20} x={10} bottom={760} face={face} />
+      <div style={{position: 'absolute', top: 290, left: 24, right: 24, textAlign: 'center', fontFamily: FONT, fontWeight: 900,
+        fontSize: 48, color: '#141833', lineHeight: 1.15, background: 'rgba(255,255,255,0.92)', borderRadius: 28,
+        padding: '18px 14px', boxShadow: '0 8px 0 rgba(20,24,51,0.25)'}}>{a.label}</div>
+      <Who a={a} talking={a.id === sc.speaker.id} words={sc.words} size={half + 40} x={-20} bottom={720} face={face} />
     </div>
   ) : null;
   return (
@@ -125,10 +126,12 @@ const End: React.FC<{sc: DScene; W: number; brand?: string}> = ({sc, W, brand}) 
   <>
     <Stage bg={sc.bg} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,24,51,0.0) 40%, rgba(20,24,51,0.35) 100%)'}} />
+    {/* Trọng 03/12: 3 nhân vật xếp hàng ngang, người nói ở giữa và đứng trước, không che người khác */}
     {(sc.others || []).map((o, i) => (
-      <Who key={i} a={o} talking={false} size={480} x={i % 2 ? W - 480 - 130 : 10} bottom={760} face={i % 2 ? 'left' : 'right'} />
+      <Who key={i} a={o} talking={false} size={400} x={i % 2 ? W - 140 - 390 : -20} bottom={800} face={i % 2 ? 'left' : 'right'} />
     ))}
-    <Who a={sc.speaker} talking words={sc.words} size={640} x={(W - 640) / 2} bottom={720} face="right" />
+    <Who a={sc.speaker} talking words={sc.words} size={(sc.others || []).length > 1 ? 480 : 600}
+      x={(W - 140 - ((sc.others || []).length > 1 ? 480 : 600)) / 2 + ((sc.others || []).length === 1 ? 140 : 0)} bottom={720} face="right" />
     {sc.caption ? <div style={{position: 'absolute', top: 290, left: 60, right: 160, textAlign: 'center', fontFamily: FONT,
       fontWeight: 900, fontSize: 84, color: '#fff', textShadow: '0 6px 0 rgba(20,24,51,0.9)'}}>{sc.caption}</div> : null}
     <Bubble sc={sc} />

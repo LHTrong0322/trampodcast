@@ -182,6 +182,10 @@ def still_times(props: dict, n: int = 6) -> list[float]:
 
 def _remotion(props: dict, out: Path, frames: str = ""):
     import insight_render as R
+    if not (PUBLIC / "fonts").exists():   # font chữ Việt và logo, như insight_render.prep_public
+        shutil.copytree(ROOT / "fonts", PUBLIC / "fonts")
+    if (ROOT / "logo.png").exists():
+        shutil.copy(ROOT / "logo.png", PUBLIC / "logo.png")
     R.run_remotion(props, out, frames)
 
 
@@ -233,7 +237,7 @@ LUẬT CỨNG:
 - Câu 1 là thoại của Penguin FOMO trong 1 tiểu phẩm (skit), hoảng hoặc hỏi ngây ngô về tin. KHÔNG chào, KHÔNG nói tên kênh.
 - Con số do Smart Penguin (penguin) nói, FOMO phản ứng ngay sau. Ít nhất 1 cảnh bignum.
 - Không 2 câu liền cùng người nói cùng kiểu cảnh. Có ít nhất 1 nhịp đùa (đùa vào FOMO, không đùa vào người thật hay nạn nhân thật).
-- CHỈ dùng số liệu có trong tin bên dưới, ghi nguồn vào "sources". Không bịa số, không khuyên mua bán.
+- Tự do sáng tạo: được thêm so sánh, ví von, con số minh hoạ cho dễ hiểu (chủ kênh duyệt sau). Ghi mọi con số và nơi lấy vào "sources" (tự nghĩ ra thì ghi "minh hoạ"). Không khuyên mua bán.
 - Câu cuối là cảnh end: Smart Penguin chốt bài học, lời mời theo dõi lồng vào câu đùa (không đứng riêng).
 - Lời thoại là văn NÓI để máy đọc: số đọc tự nhiên ("1,2 tỷ đô", "tăng 8 phần trăm"), ticker đọc thành tên coin, không emoji.
 - Không dùng dấu gạch ngang dài (em dash, en dash) ở bất cứ đâu.
@@ -343,7 +347,7 @@ def main(argv: list[str]) -> int:
         out.mkdir(parents=True, exist_ok=True)
         props = build_props(plan, cast)
         ts = still_times(props)
-        _remotion(props, out / "khung.png", ",".join(str(x) for x in ts))
+        _remotion(props, out / "khung.mp4", ",".join(str(x) for x in ts))   # đuôi mp4: mỗi khung ra 1 file khung-f<giây>.png
         print(f"{len(ts)} khung ảnh tĩnh ở {out}/ (khung-f<giây>.png)")
         return 0
     out = Path(argv[2] if len(argv) > 2 else "dialogue.mp4")

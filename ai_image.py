@@ -111,6 +111,17 @@ def codex(prompt: str, ref: bytes | None = None, size: tuple[int, int] = (1536, 
     return cands[-1].read_bytes() if cands else None
 
 
+def codex_text(prompt: str, timeout: int = 600) -> str:
+    """Trọng 03/12: dùng gói ChatGPT Plus để VIẾT chữ (dự phòng sau Claude, trước Gemini). Rỗng nếu không dùng được."""
+    if not (_codex_ready() or (shutil.which("codex") and (Path.home() / ".codex" / "auth.json").exists())):
+        return ""
+    work = Path(tempfile.mkdtemp(prefix="codex-txt-"))
+    last = work / "last.txt"
+    subprocess.run(["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "-C", str(work), "-o", str(last), "--", prompt],
+                   capture_output=True, text=True, timeout=timeout)
+    return last.read_text(encoding="utf-8") if last.exists() else ""
+
+
 # ---------------- Vercel AI Gateway ----------------
 def vercel(prompt: str, ref: bytes | None = None, size: tuple[int, int] = (1536, 1024)) -> bytes | None:
     key = os.getenv("AI_GATEWAY_API_KEY", "").strip()

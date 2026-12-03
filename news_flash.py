@@ -239,13 +239,21 @@ def is_dialogue(cfg: dict | None = None) -> bool:
 
 
 def ask_json(prompt: str) -> dict:
-    """Claude viết trước, lỗi thì Gemini."""
+    """Claude viết trước, lỗi thì GPT (gói Plus qua Codex), cuối cùng Gemini."""
     if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY"):
         try:
             import script_review as SR
             return SR.run_claude(prompt)
         except Exception as ex:
-            log(f"   ! Claude viết kịch bản lỗi, chuyển sang Gemini: {str(ex)[:200]}")
+            log(f"   ! Claude viết kịch bản lỗi, chuyển sang GPT (gói Plus): {str(ex)[:200]}")
+    try:   # Trọng 03/12: dự phòng là GPT Plus (Codex) rồi mới tới Gemini
+        import ai_image as AI
+        m = re.search(r"\{.*\}", AI.codex_text(prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác."), re.S)
+        if m:
+            return json.loads(m.group(0))
+        log("   ! GPT không trả JSON, chuyển sang Gemini")
+    except Exception as ex:
+        log(f"   ! GPT viết kịch bản lỗi, chuyển sang Gemini: {str(ex)[:200]}")
     cfg = V.load_cfg()
     gem = P.Gemini(os.getenv("INSIGHT_GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY", ""))
     return V.llm_json(gem, cfg, "Bạn là biên kịch video ngắn crypto tiếng Việt. Chỉ trả JSON.", prompt)
