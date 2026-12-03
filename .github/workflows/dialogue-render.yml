@@ -88,6 +88,13 @@ jobs:
         working-directory: remotion
         run: npm ci --silent
 
+      # Kho giọng đã đọc: lần chạy sau (kể cả sau 1 lần lỗi) dùng lại câu đã đọc đạt, không tốn lượt Gemini
+      - uses: actions/cache/restore@v4
+        with:
+          path: public/insight/tts-cache
+          key: dialogue-tts-${{ github.run_id }}
+          restore-keys: dialogue-tts-
+
       - name: Đọc giọng + dựng
         env:
           IN_SCRIPT: ${{ env.REQ_SCRIPT }}
@@ -103,6 +110,12 @@ jobs:
           res = D.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
           print("Xong", res)
           EOF
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: public/insight/tts-cache
+          key: dialogue-tts-${{ github.run_id }}
 
       - name: Gửi Telegram
         env:

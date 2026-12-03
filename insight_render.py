@@ -397,7 +397,14 @@ def run_remotion(props: dict, out: Path, frames: str = ""):
     if frames:
         env["ONLY_FRAMES"] = frames
     out.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["node", "render.mjs", str(pj), str(out.resolve())], cwd=ROOT / "remotion", check=True, env=env)
+    # 03/12: Chrome trên máy GitHub thỉnh thoảng mở chậm quá 25 giây ("Timed out ... connect to the browser"),
+    # giọng đã đọc xong rồi nên dựng lại tối đa 2 lần nữa, không tốn lượt Gemini
+    for attempt in range(3):
+        r = subprocess.run(["node", "render.mjs", str(pj), str(out.resolve())], cwd=ROOT / "remotion", env=env)
+        if r.returncode == 0:
+            return
+        log(f"   ! Remotion lỗi (lần {attempt + 1}), dựng lại")
+    raise subprocess.CalledProcessError(r.returncode, ["node", "render.mjs"])
 
 
 def real_number(stat: str, posts: list) -> str:
