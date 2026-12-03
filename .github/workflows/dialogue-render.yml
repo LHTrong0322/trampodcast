@@ -3,7 +3,12 @@ name: Dựng video khuôn đối thoại
 # Trọng 03/12/2026: dựng có giọng thì chạy trên GitHub (có key Gemini, ffmpeg), không dựng tay trên Mac.
 # Nhận 1 kịch bản JSON khuôn đối thoại (docs/khuon-video-doi-thoai.md), đọc giọng, dựng 1 lần,
 # gửi video về Telegram để Trọng xem. KHÔNG đăng lên YouTube/Facebook/TikTok.
+# Trọng 03/12: máy Mac không có gh để bấm "Run workflow", nên Claude chỉ cần đẩy file render-requests/dung.json
+# ({"script": "...", "note": "..."}) lên main là workflow tự chạy. Vẫn bấm tay được như cũ.
 on:
+  push:
+    branches: [main]
+    paths: ["render-requests/*.json"]
   workflow_dispatch:
     inputs:
       script:
@@ -54,6 +59,26 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Chọn kịch bản (bấm tay hoặc file render-requests/dung.json)
+        env:
+          IN_SCRIPT: ${{ github.event.inputs.script }}
+          IN_NOTE: ${{ github.event.inputs.note }}
+          IN_VOICE: ${{ github.event.inputs.voice }}
+        run: |
+          python - <<'EOF'
+          import json, os
+          from pathlib import Path
+          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", "")}
+          if not req["script"]:
+              req.update(json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8")))
+          assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              for k in ("script", "note", "voice"):
+                  v = str(req.get(k) or "").replace("\n", " ")
+                  f.write(f"REQ_{k.upper()}={v}\n")
+          print("Dựng:", req)
+          EOF
+
       - name: Cài thư viện + ffmpeg
         run: |
           pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
@@ -65,8 +90,8 @@ jobs:
 
       - name: Đọc giọng + dựng
         env:
-          IN_SCRIPT: ${{ github.event.inputs.script }}
-          IN_VOICE: ${{ github.event.inputs.voice }}
+          IN_SCRIPT: ${{ env.REQ_SCRIPT }}
+          IN_VOICE: ${{ env.REQ_VOICE }}
         run: |
           mkdir -p out
           python - <<'EOF'
@@ -80,8 +105,8 @@ jobs:
 
       - name: Gửi Telegram
         env:
-          IN_SCRIPT: ${{ github.event.inputs.script }}
-          IN_NOTE: ${{ github.event.inputs.note }}
+          IN_SCRIPT: ${{ env.REQ_SCRIPT }}
+          IN_NOTE: ${{ env.REQ_NOTE }}
         run: |
           python - <<'EOF'
           import os
