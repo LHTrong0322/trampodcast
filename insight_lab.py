@@ -1075,7 +1075,10 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
                     V.pcm_to_wav(pcm[: int(cut * P.SAMPLE_RATE) * 2], raw)
                     ok, why2 = tts_qa.check(str(raw), txt)
                     why = f"cắt lần đọc thừa ở giây {cut}: {why2}" if ok else why
-            if ok and len(open(raw, "rb").read()) / (P.SAMPLE_RATE * 2) > len(txt.split()) / 150 * 60 * 1.35:
+            # Trọng 03/12: câu ngắn (khuôn đối thoại) có khoảng lặng đầu cuối, giọng KOL ngắt hơi, nên được thêm 2,5 giây.
+            # Câu dài từ khoảng 35 chữ trở lên vẫn theo ngưỡng cũ (x1,35), podcast và insight không đổi.
+            if ok and len(open(raw, "rb").read()) / (P.SAMPLE_RATE * 2) > max(len(txt.split()) / 150 * 60 * 1.35,
+                                                                             len(txt.split()) / 150 * 60 + 2.5):
                 ok, why = False, "dài bất thường"
             if ok:
                 log(f"   ✓ đoạn {i}: {why}")
