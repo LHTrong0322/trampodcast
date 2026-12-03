@@ -121,7 +121,7 @@ insight:
   outro_line: "Đăng ký Smart Penguin Insights để nhận insight crypto mỗi tuần"
   cta_v: "Xem full trên YouTube · @smartpenguininsights"   # Trọng 26/11: @Trong0322 là X, kênh YouTube là @smartpenguininsights
   # Trọng 02/12: ảnh AI từ nguồn free (ai_image.py) + MC penguin (mascot.py, assets/mascot)
-  ai_images: true          # thẻ photo có "gen" thì AI vẽ
+  ai_images: false         # Trọng 03/12: tắt ảnh AI trên GitHub (thư viện hình vẽ 1 lần trên Mac bằng Codex). Đổi true để bật lại
   ai_fallback: false       # Trọng 03/12: tạm tắt (phương án A), bật lại sau khi chốt khuôn video mới
   max_ai_images: 8         # tối đa ảnh AI mỗi video (giữ quota free)
   image_providers: [cloudflare, codex, vercel, gemini]

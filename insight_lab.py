@@ -952,6 +952,18 @@ def _save_gen(img: Path, plan: dict, b: dict, got, k: int, desc: str) -> bool:
     return True
 
 
+_MASCOT_BEAT_RE = re.compile(r"\n  Cả video thêm 1-2 beat photo kể chuyện.*?bignum/versus/chart\)\.", re.S)
+_MASCOT_FIELD_RE = re.compile(r'\n *"mascot": "\(photo\) true[^\n]*')
+
+
+def mascot_prompt(prompt: str, cfg: dict | None) -> str:
+    """Trọng 03/12: mascot: false thì bỏ lời dặn thêm cảnh penguin khỏi prompt, để AI không viết beat có penguin."""
+    import mascot as MS
+    if MS.enabled(cfg):
+        return prompt
+    return _MASCOT_FIELD_RE.sub("", _MASCOT_BEAT_RE.sub("", prompt))
+
+
 def photo_beats(lab: Path, plan: dict, gem=None, cfg=None):
     img = lab / "img"
     img.mkdir(parents=True, exist_ok=True)
@@ -962,7 +974,9 @@ def photo_beats(lab: Path, plan: dict, gem=None, cfg=None):
                 continue
             ic_ = (cfg or {}).get("insight") or {}
             if b.get("gen") and ic_.get("ai_images"):   # ảnh AI (Trọng 02/12 bật lại, nguồn free ở ai_image.py)
-                if _save_gen(img, plan, b, gen_image(gem, cfg or {}, str(b["gen"]), mascot=bool(b.get("mascot"))), k, str(b["gen"])):
+                import mascot as MS   # Trọng 03/12: mascot: false thì không vẽ penguin, cảnh vẫn vẽ nhưng không có nhân vật
+                with_mascot = bool(b.get("mascot")) and MS.enabled(cfg)
+                if _save_gen(img, plan, b, gen_image(gem, cfg or {}, str(b["gen"]), mascot=with_mascot), k, str(b["gen"])):
                     k += 1
                     continue
                 log(f"   ! không tạo được ảnh AI '{str(b['gen'])[:60]}', thử ảnh Google rồi tới thẻ chữ")
@@ -1165,6 +1179,7 @@ def prepare(posts_or_links, out: Path, voices: list[str] | None = None, release:
     news = os.getenv("INSIGHT_FORMAT", "").strip().lower() == "news"   # Trọng 23/11: tin nóng dạng short
     prompt = PROMPT.format(posts=listing, minutes=1 if news else ic.get("target_minutes", 7),
                            max_sections=1 if news else ic.get("max_sections", 6))
+    prompt = mascot_prompt(prompt, cfg)
     if news:
         prompt += NEWS_PROMPT.format()
     min_secs = 1 if news else 3
