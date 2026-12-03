@@ -63,9 +63,15 @@ CELL = 12
 
 def _largest_blob(m: np.ndarray, cell: int = CELL, fill: float = 0.15) -> list:
     """Cụm lớn nhất của mặt nạ m, tính trên lưới cell điểm ảnh (không cần scipy). Trả danh sách ô (y, x)."""
+    b = _blobs(m, cell, fill)
+    return b[0] if b else []
+
+
+def _blobs(m: np.ndarray, cell: int = CELL, fill: float = 0.15) -> list:
+    """Mọi cụm của mặt nạ m, lớn trước."""
     gh, gw = m.shape[0] // cell, m.shape[1] // cell
     grid = m[:gh * cell, :gw * cell].reshape(gh, cell, gw, cell).mean((1, 3)) > fill
-    seen, best = np.zeros_like(grid), []
+    seen, comps = np.zeros_like(grid), []
     for y0 in range(gh):
         for x0 in range(gw):
             if grid[y0, x0] and not seen[y0, x0]:
@@ -78,9 +84,8 @@ def _largest_blob(m: np.ndarray, cell: int = CELL, fill: float = 0.15) -> list:
                         if 0 <= yy < gh and 0 <= xx < gw and grid[yy, xx] and not seen[yy, xx]:
                             seen[yy, xx] = True
                             st.append((yy, xx))
-                if len(comp) > len(best):
-                    best = comp
-    return best
+                comps.append(comp)
+    return sorted(comps, key=len, reverse=True)
 
 
 def beak_box(base: Image.Image) -> tuple | None:
@@ -90,9 +95,32 @@ def beak_box(base: Image.Image) -> tuple | None:
     alpha = np.asarray(base.convert("RGBA"))[..., 3] > 128
     m = (hsv[..., 0] >= 12) & (hsv[..., 0] <= 40) & (hsv[..., 1] > 120) & (hsv[..., 2] > 150) & alpha
     m[bb[1] + int((bb[3] - bb[1]) * 0.7):] = False
-    blob = _largest_blob(m, cell=4, fill=0.3)
-    if len(blob) < 6:
+    blobs = [b for b in _blobs(m, cell=4, fill=0.3) if len(b) >= 6]
+    if not blobs:
         return None
+    # 03/12: tia lấp lánh, giấy hoa, bàn chân cũng màu cam. Mỏ luôn nằm ngay dưới cặp kính xanh tráng gương,
+    # nên ưu tiên mảng cam lớn nhất trong vùng ngay dưới kính.
+    lens = (hsv[..., 0] >= 125) & (hsv[..., 0] <= 150) & (hsv[..., 1] > 150) & (hsv[..., 2] > 180) & alpha
+    lens[bb[1] + int((bb[3] - bb[1]) * 0.7):] = False
+    lb = _largest_blob(lens, cell=4, fill=0.3)
+    if len(lb) >= 10:
+        ly0, ly1 = min(c[0] for c in lb) * 4, (max(c[0] for c in lb) + 1) * 4
+        lx0, lx1 = min(c[1] for c in lb) * 4, (max(c[1] for c in lb) + 1) * 4
+        # 2 mắt kính là 2 cụm: lấy cả vùng kính bằng mọi điểm xanh quanh cụm lớn nhất
+        ys, xs = np.nonzero(lens[max(0, ly0 - 40):ly1 + 40])
+        if len(xs):
+            lx0, lx1 = int(xs.min()), int(xs.max())
+        near = []
+        for b in blobs:
+            cy = sum(c[0] for c in b) / len(b) * 4 + 2
+            cx = sum(c[1] for c in b) / len(b) * 4 + 2
+            wide = (max(c[1] for c in b) - min(c[1] for c in b) + 1) * 4
+            if wide >= 24 and lx0 - 20 <= cx <= lx1 + 20 and ly0 <= cy <= ly1 + (ly1 - ly0) * 1.6:
+                near.append(b)
+        if near:
+            # mảng sát mép dưới kính nhất là mỏ (đồng xu, tiền cầm tay nằm thấp hơn)
+            blobs = sorted(near, key=lambda b: abs(min(c[0] for c in b) * 4 - ly1))
+    blob = blobs[0]
     ys, xs = [c[0] for c in blob], [c[1] for c in blob]
     return min(xs) * 4, min(ys) * 4, (max(xs) + 1) * 4, (max(ys) + 1) * 4
 
@@ -124,6 +152,20 @@ def patch_mouth(base_path: Path, var_path: Path, out_path: Path) -> dict:
             if best is None or err < best[0]:
                 best = (err, c)
     al = best[1]
+    # nới vùng dán theo chỗ khác thật quanh mỏ: miệng há gốc có thể dài gấp mấy lần mỏ khép
+    # (03/12: bản mỏ khép còn sót vệt hồng dưới mỏ vì vùng dán ngắn hơn miệng há gốc)
+    win = (max(0, bk[0] - int(w * 0.8)), max(0, bk[1] - int(h * 0.3)),
+           min(base.width, bk[2] + int(w * 0.8)), min(base.height, bk[3] + int(h * 5)))
+    dd = np.abs(_arr(al) - A)[win[1]:win[3], win[0]:win[2], :3].sum(-1) > 90
+    ys, xs = np.nonzero(dd)
+    if len(xs):
+        blob = _largest_blob(dd, cell=4, fill=0.2)
+        if blob:
+            by0, by1 = min(c[0] for c in blob) * 4 + win[1], (max(c[0] for c in blob) + 1) * 4 + win[1]
+            bx0, bx1 = min(c[1] for c in blob) * 4 + win[0], (max(c[1] for c in blob) + 1) * 4 + win[0]
+            pw, ph = int((bx1 - bx0) * 0.25) + 8, int((by1 - by0) * 0.2) + 8
+            box = (max(0, min(box[0], bx0 - pw)), max(0, min(box[1], by0 - ph)),
+                   min(base.width, max(box[2], bx1 + pw)), min(base.height, max(box[3], by1 + ph)))
     # tỉ lệ điểm ảnh khác rõ trong vùng dán (miệng há thường nằm dưới mỏ khép, nên đo cả vùng, không chỉ khung mỏ)
     inner = float((np.abs(_arr(al) - A)[box[1]:box[3], box[0]:box[2], :3].sum(-1) > 120).mean())
     if inner < 0.06:

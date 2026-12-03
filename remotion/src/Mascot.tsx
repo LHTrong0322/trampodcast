@@ -47,10 +47,8 @@ const SmoothMascot: React.FC<{m: MascotInfo; words?: Word[]; size: number; style
   // miệng: theo giọng thật
   const amp = talk[lf] ?? 0;
   const ampS = [0, 1, 2, 3].reduce((a, k) => a + (talk[lf - k] ?? 0), 0) / 4;
-  // há khi giọng đủ to; há liền 4 khung thì khép 1 khung (kiểu hoạt hình, tránh há mồm đứng im)
-  let run = 0;
-  while (run < 30 && (talk[lf - run] ?? 0) > 0.5) run++;
-  const open = amp > 0.5 && run % 5 !== 4 && !!cur.mouth;
+  // há/khép đã tính sẵn bên Python (dialogue.mouth_beats): chỉ há ngắn ở đỉnh âm tiết nhấn
+  const open = amp > 0.5 && !!cur.mouth;
   // chớp mắt: mỗi nhân vật một nhịp riêng (theo tên ảnh), không chớp lúc đang mở miệng
   const seed = (cur.src.length * 37) % 100 / 100;
   const period = 3.2 + seed * 1.8;

@@ -48,6 +48,21 @@ Chỉ đùa vào penguin FOMO, không đùa vào người thật hay nạn nhân
 
 Trên GitHub không vẽ AI (`ai_images: false`), không bot chấm rồi dựng lại (`fix_rounds: 0`).
 
+## Hoạt hình giới hạn và cảnh chèn (03/12/2026)
+
+- Miệng: mỗi tư thế có ảnh miệng mở ở `assets/mascot/talk/<tư thế>_mouth.png` (Codex vẽ bằng `draw_talk_proto.py`,
+  ghép bằng `talk_faces.py`: chỉ dán vùng quanh mỏ). Miệng chỉ há ngắn ở đỉnh âm tiết nhấn (`dialogue.mouth_beats`),
+  khoảng 2 đến 3 lần mỗi giây, còn lại khép. Trọng 03/12: há liên tục trông ảo.
+- `beats` trong 1 câu: đổi tư thế, đổi cú máy tại từ khoá: `[{"at": "99%", "pose": "point", "cam": "punch"}]`.
+- `inserts` trong 1 câu: cảnh chèn bật ra tại từ khoá, phụ đề vẫn chạy:
+  - tranh minh hoạ: `{"at": "100 tỷ đô", "img": "money_mountain", "title": "HƠN 100 TỶ ĐÔ", "dur": 1.6}`,
+    tranh ở `assets/cast/insert/<tên>.jpg` (kho: `library.json`, vẽ thêm: `python draw_inserts.py --library`), vẽ bằng `python draw_inserts.py <tên>="<mô tả tiếng Anh>"` (Codex trên Mac).
+  - thẻ số liệu (vẽ bằng code, số đúng như kịch bản): `"chart": "timeline" | "bars" | "stats"` kèm `"items"`:
+    timeline `{"label": "1965", "text": "Tiếp quản Berkshire"}`, bars `{"label": "Di sản", "value": 100, "display": "×100"}`,
+    stats `{"display": "99%", "label": "tài sản cho đi"}` (tối đa 3).
+  - Thiếu tranh hoặc không thấy từ khoá thì cảnh chèn đó bị bỏ, video vẫn dựng.
+- Dựng thử có giọng: sửa `render-requests/dung.json` rồi đẩy lên main, GitHub tự dựng và gửi Telegram.
+
 ## Bot tin nóng chạy khuôn này (từ 03/12/2026)
 - Công tắc: `news_flash.format: dialogue` trong sources.yaml. Đổi `insight` là quay lại khuôn cũ ngay, không cần sửa code.
 - Claude viết kịch bản JSON (Gemini dự phòng), máy kiểm luật khuôn, sai thì đưa lỗi cho AI viết lại 1 lần (chưa tốn lượt giọng).

@@ -103,6 +103,13 @@ def validate(plan: dict, cast: dict) -> tuple[list[str], list[str]]:
             if cid in chars and cid != "penguin" and who.get("pose"):
                 if pose_file(cast, cid, who["pose"])[1] != who["pose"]:
                     warn.append(f"{tag}: {cid} chưa có tư thế '{who['pose']}', tạm dùng tư thế khác")
+        for x in ln.get("inserts") or []:
+            if beat_time(word_times(text, est_seconds(text)), str(x.get("at", ""))) is None:
+                warn.append(f"{tag}: cảnh chèn tại '{x.get('at')}' không thấy cụm chữ đó trong lời thoại, sẽ bỏ")
+            if x.get("img") and not insert_file(str(x["img"])):
+                warn.append(f"{tag}: chưa có tranh minh hoạ '{x['img']}' (vẽ bằng draw_inserts.py), sẽ bỏ cảnh chèn này")
+            if x.get("chart") and x["chart"] not in CHARTS:
+                err.append(f"{tag}: biểu đồ '{x['chart']}' không có, chỉ dùng {', '.join(CHARTS)}")
         key = (sp, sc)
         run_s = run_s + est_seconds(text) if key == run_key else est_seconds(text)
         run_key = key
@@ -132,7 +139,12 @@ def actor(cast: dict, cid: str, pose: str = "neutral", label: str = "") -> dict:
     # "tag": chữ trên nhãn bong bóng thoại, để "" là ẩn nhãn (Trọng 03/12: bỏ chữ FOMO)
     out = {"id": cid, "name": c.get("tag", c.get("name", cid)), "src": _public(f, f"cast/{cid}/{name}.png"), "facing": facing,
            "mood": pose or "neutral", **({"label": label} if label else {})}
-    out.update(face_variants(cast, cid, name))
+    fv = face_variants(cast, cid, name)
+    if "closed" in fv:
+        # Trọng 03/12: nhiều tư thế gốc vẽ sẵn miệng há, nên lúc nghỉ dùng bản mỏ khép, lúc nói mới hiện ảnh gốc (há)
+        fv["mouth"] = out["src"]
+        out["src"] = fv.pop("closed")
+    out.update(fv)
     return out
 
 
@@ -142,7 +154,7 @@ def face_variants(cast: dict, cid: str, name: str) -> dict:
     import mascot as MS
     d = (MS.DIR if cid == "penguin" else ROOT / cast["characters"][cid]["dir"]) / "talk"
     out = {}
-    for kind in ("mouth", "blink"):
+    for kind in ("mouth", "blink", "closed"):
         f = d / f"{name}_{kind}.png"
         if f.exists():
             out[kind] = _public(f, f"cast/{cid}/{name}_{kind}.png")
@@ -170,6 +182,54 @@ def beat_time(words: list[dict], at: str) -> float | None:
         if [t for t in toks[i:i + len(want)]] == [re.sub(r"[^\w%$.,]", "", x).strip(".,") for x in want]:
             return words[i]["s"]
     return None
+
+
+INSERT_DIR = ROOT / "assets" / "cast" / "insert"
+CHARTS = ("timeline", "bars", "stats")
+
+
+def insert_file(name: str) -> Path | None:
+    """Tranh minh hoạ trong kho: JPG (nhẹ, tranh có nền đầy đủ), PNG nếu còn bản cũ."""
+    for ext in ("jpg", "png"):
+        f = INSERT_DIR / f"{name}.{ext}"
+        if f.exists():
+            return f
+    return None
+
+
+def insert_library_text() -> str:
+    """Kho tranh minh hoạ (chỉ những tranh đã vẽ xong) để đưa vào prompt bot viết kịch bản."""
+    f = INSERT_DIR / "library.json"
+    lib = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return "\n".join(f"  {k}: {v['vi']}" for k, v in lib.items()
+                     if not k.startswith("_") and insert_file(k)) or "  (kho trống, chỉ dùng thẻ số liệu)"
+
+
+def build_inserts(ln: dict, words: list[dict], dur: float) -> list[dict]:
+    """Trọng 03/12: cảnh chèn tại từ khoá. Trong kịch bản:
+      "inserts": [{"at": "100 tỷ đô", "img": "money_mountain", "title": "100 TỶ ĐÔ"},
+                  {"at": "Huyền thoại", "chart": "timeline", "title": "...", "items": [{"label": "1930", "text": "..."}]}]
+    img: tranh Codex vẽ ở assets/cast/insert/<tên>.jpg (draw_inserts.py). chart: timeline | bars | stats, số lấy đúng như kịch bản.
+    Thiếu tranh hoặc không thấy từ khoá thì bỏ cảnh đó, video vẫn dựng được."""
+    out = []
+    for x in ln.get("inserts") or []:
+        t = beat_time(words, str(x.get("at", "")))
+        if t is None:
+            continue
+        d = float(x.get("dur") or (2.6 if x.get("chart") else 1.8))
+        d = round(max(0.8, min(d, dur - t - 0.1)), 3)
+        it = {"t": round(t, 3), "dur": d, **({"title": x["title"]} if x.get("title") else {})}
+        if x.get("img"):
+            f = insert_file(str(x["img"]))
+            if not f:
+                continue
+            it.update(kind="img", src=_public(f, f"cast/insert/{f.name}"))
+        elif x.get("chart") in CHARTS:
+            it.update(kind=x["chart"], items=list(x.get("items") or []))
+        else:
+            continue
+        out.append(it)
+    return out
 
 
 SHOT_EVERY = 2.4   # giây: cứ khoảng này máy quay đổi cú một lần (video mẫu cắt 2 đến 3 giây)
@@ -239,6 +299,9 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
                 cams.append((bt, b["cam"]))
         if poses:
             item["speaker"]["poses"] = poses
+        ins = build_inserts(ln, item["words"], dur)
+        if ins:
+            item["inserts"] = ins
         for k in ("left", "right"):
             if ln.get(k):
                 item[k] = actor(cast, ln[k]["id"], ln[k].get("pose", "neutral"), ln[k].get("label", ""))
@@ -280,9 +343,33 @@ def _remotion(props: dict, out: Path, frames: str = ""):
     R.run_remotion(props, out, frames)
 
 
+MOUTH_HOLD = 3      # số khung há mỗi lần (3 khung = 0,1 giây)
+MOUTH_REST = 4      # sau mỗi lần há phải khép ít nhất chừng này khung
+
+
+def mouth_beats(env: list[float], hold: int = MOUTH_HOLD, rest: int = MOUTH_REST) -> list[float]:
+    """Trọng 03/12 (xem bản thử): "miệng mở lặp đi lặp lại hơi ảo, không cần lúc nào cũng mở".
+    Từ đường độ to giọng (0..1 từng khung) chỉ giữ lại ĐỈNH các âm tiết nhấn: há ngắn ở đỉnh, còn lại khép.
+    Đỉnh yếu hơn trung vị các đỉnh của câu thì bỏ (tiếng nói nhỏ, không cần há). Trả 1.0 = há, 0.0 = khép."""
+    n = len(env)
+    peaks = [i for i in range(1, n - 1) if env[i] >= 0.25 and env[i] >= env[i - 1] and env[i] > env[i + 1]]
+    if not peaks:
+        return [0.0] * n
+    vals = sorted(env[i] for i in peaks)
+    floor = vals[len(vals) // 2] * 0.9
+    out, free = [0.0] * n, 0
+    for i in peaks:
+        if env[i] < floor or i < free:
+            continue
+        a = max(0, i - 1)   # há sớm 1 khung: mắt người thấy khớp tiếng hơn
+        for k in range(a, min(n, a + hold)):
+            out[k] = 1.0
+        free = a + hold + rest
+    return out
+
+
 def mouth_track(pcm: bytes, sr: int, fps: int = FPS) -> list[float]:
-    """Độ mở miệng 0..1 cho từng khung hình, đo từ độ to của giọng thật (16 bit mono).
-    Giữ chỗ trũng giữa các âm tiết để miệng đóng mở theo từng tiếng; lặng thì khép hẳn."""
+    """Há/khép từng khung hình, đo từ độ to của giọng thật (16 bit mono)."""
     import array
     a = array.array("h", pcm)
     step = max(1, int(sr / fps))
@@ -293,24 +380,23 @@ def mouth_track(pcm: bytes, sr: int, fps: int = FPS) -> list[float]:
     if not rms:
         return []
     ref = sorted(rms)[int(len(rms) * 0.95)] or 1.0
-    out, v = [], 0.0
-    for r in rms:   # làm mượt rất nhẹ: giữ lại chỗ trũng giữa các âm tiết (đó là lúc miệng khép)
-        x = min(1.0, r / ref)
-        v = 0.75 * x + 0.25 * v
-        out.append(round(0.0 if v < 0.1 else v, 2))
-    return out
+    env, v = [], 0.0
+    for r in rms:   # làm mượt nhẹ để 1 âm tiết chỉ có 1 đỉnh
+        v = 0.6 * min(1.0, r / ref) + 0.4 * v
+        env.append(v)
+    return mouth_beats(env)
 
 
 def mouth_from_words(words: list[dict], dur: float, fps: int = FPS) -> list[float]:
-    """Chưa có giọng (ảnh duyệt, bản không tiếng): giả lập mở miệng theo mốc chữ."""
+    """Chưa có giọng (ảnh duyệt, bản không tiếng): giả lập 1 đỉnh giữa mỗi chữ."""
     n = int(dur * fps) + 1
-    out = [0.0] * n
-    for w in words:
+    env = [0.0] * n
+    for j, w in enumerate(words):
         a, b = int(w["s"] * fps), int(w["e"] * fps)
+        mid = (a + b) // 2
         for k in range(a, min(n, b)):
-            ph = (k - a) / max(1, b - a)
-            out[k] = 0.9 if 0.15 < ph < 0.75 else 0.3
-    return out
+            env[k] = max(0.0, 0.9 - abs(k - mid) * 0.15) * (1.0 if j % 3 != 2 else 0.6)
+    return mouth_beats(env)
 
 
 def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float], list[list[float]]]:
@@ -369,6 +455,16 @@ LUẬT CỨNG:
 - Không dùng dấu gạch ngang dài (em dash, en dash) ở bất cứ đâu.
 - "pose" chọn trong danh sách tư thế của đúng nhân vật đó.
 
+CẢNH CHÈN VÀ NHỊP (Trọng 03/12: video phải có nhiều cảnh minh hoạ theo lời thoại, không chỉ nhân vật đứng nói):
+- "inserts" trong 1 câu: cảnh chèn bật ra đúng lúc nói tới cụm chữ "at" (cụm này phải có NGUYÊN VĂN trong "text" của câu đó).
+  Cả video ít nhất 4 cảnh chèn, mỗi câu tối đa 2, không chèn ngay chữ đầu câu 1 (để người xem thấy nhân vật trước).
+- Tranh minh hoạ: {{"at": "...", "img": "<tên>", "title": "2 đến 4 CHỮ IN HOA"}}. CHỈ chọn tên trong kho dưới đây:
+{inserts}
+- Thẻ số liệu (máy vẽ, số đúng như bạn ghi): {{"at": "...", "chart": "timeline" | "bars" | "stats", "title": "...", "items": [...]}}
+  timeline: 2 đến 4 mốc {{"label": "2021", "text": "tối đa 4 chữ"}}; bars: 2 đến 4 cột {{"label": "...", "value": số, "display": "chữ hiện trên cột"}};
+  stats: 1 đến 3 thẻ {{"display": "8%", "label": "tối đa 4 chữ"}}. Số trong thẻ phải khớp lời thoại và ghi vào "sources".
+- "beats" trong 1 câu: đổi tư thế hoặc cú máy tại từ khoá: [{{"at": "...", "pose": "<tư thế>", "cam": "close" | "punch"}}].
+
 TIN:
 {story}
 {notes}
@@ -380,7 +476,8 @@ Trả về đúng 1 JSON:
  "sources": [{{"value": "con số", "claim": "nói gì", "source": "nguồn", "url": "link nếu có"}}],
  "lines": [
   {{"scene": "skit", "bg": "trade_night", "speaker": "fomo", "pose": "panic", "text": "...", "with": [{{"id": "penguin", "pose": "think"}}]}},
-  {{"scene": "bignum", "speaker": "penguin", "pose": "point", "value": "...", "label": "...", "text": "...", "with": [{{"id": "fomo", "pose": "shock"}}]}},
+  {{"scene": "bignum", "speaker": "penguin", "pose": "point", "value": "...", "label": "...", "text": "...", "with": [{{"id": "fomo", "pose": "shock"}}],
+   "inserts": [{{"at": "...", "img": "whale", "title": "CÁ VOI GOM"}}], "beats": [{{"at": "...", "pose": "chart_up", "cam": "punch"}}]}},
   {{"scene": "versus", "speaker": "fomo", "pose": "think", "text": "...", "left": {{"id": "fomo", "pose": "phone", "label": "..."}}, "right": {{"id": "penguin", "pose": "cool", "label": "..."}}}},
   {{"scene": "end", "bg": "studio", "speaker": "penguin", "pose": "wave", "text": "...", "with": [{{"id": "fomo", "pose": "happy"}}]}}
  ]}}"""
@@ -401,7 +498,7 @@ def write_plan(story: str, ask, notes: list[str] | None = None, ids: list[str] |
     import podcast as P
     cast = load_cast()
     ids = [i for i in (ids or ["penguin", "fomo"]) if i in cast["characters"]]
-    base = WRITE_PROMPT.format(cast=cast_text(cast, ids), bgs=", ".join(cast.get("backgrounds") or {}),
+    base = WRITE_PROMPT.format(cast=cast_text(cast, ids), bgs=", ".join(cast.get("backgrounds") or {}), inserts=insert_library_text(),
                                story=story[:8000], notes=("\nGÓP Ý PHẢI LÀM THEO:\n" + "\n".join(notes)) if notes else "")
     prompt, err = base, []
     for _ in range(tries):
@@ -410,6 +507,19 @@ def write_plan(story: str, ask, notes: list[str] | None = None, ids: list[str] |
         err, warn = validate(plan, cast)
         err += [f"người nói '{ln.get('speaker')}' không nằm trong dàn được dùng" for ln in plan.get("lines") or []
                 if ln.get("speaker") in cast["characters"] and ln.get("speaker") not in ids]
+        # cảnh chèn: tranh phải có trong kho, cụm "at" phải có trong lời thoại, cả video ít nhất 3 cảnh
+        n_ins = 0
+        for i, ln in enumerate(plan.get("lines") or [], 1):
+            ws = word_times(str(ln.get("text") or ""), est_seconds(str(ln.get("text") or "")))
+            for x in ln.get("inserts") or []:
+                if x.get("img") and not insert_file(str(x["img"])):
+                    err.append(f"câu {i}: tranh '{x['img']}' không có trong kho, chỉ chọn tên trong danh sách")
+                elif beat_time(ws, str(x.get("at", ""))) is None:
+                    err.append(f"câu {i}: cảnh chèn tại '{x.get('at')}' nhưng lời thoại không có nguyên văn cụm đó")
+                else:
+                    n_ins += 1
+        if n_ins < 3:
+            err.append(f"mới có {n_ins} cảnh chèn hợp lệ, cần ít nhất 3 (tranh trong kho hoặc thẻ số liệu)")
         if not err:
             plan["check_warnings"] = warn
             return plan

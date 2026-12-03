@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, clamp, CountUp, FONT, useFonts, Word} from './ui';
 import {Mascot, PoseKey} from './Mascot';
+import {Insert, InsertView} from './Inserts';
 
 // Trọng 03/12: khuôn video đối thoại (docs/khuon-video-doi-thoai.md). Nhân vật penguin đứng trên nền minh hoạ,
 // thoại hiện thành bong bóng có tên người nói. Tối đa 5 kiểu cảnh: skit | teach | bignum | versus | end.
@@ -16,6 +17,7 @@ export type DScene = {
   value?: string; label?: string; caption?: string;
   left?: Actor; right?: Actor;
   cont?: boolean; speakerRight?: boolean; shots?: Shot[];   // cảnh nối tiếp cùng nền: không nhảy vào lại, giữ chỗ đứng
+  inserts?: Insert[];   // cảnh chèn tại từ khoá (Inserts.tsx)
 };
 export type DialogueProps = {fps: number; width: number; height: number; duration: number; audio?: string;
   music?: string; scenes: DScene[]; brand?: {name?: string}; title?: string};
@@ -115,14 +117,18 @@ const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
   );
 };
 
+// nhãn bài học nằm NGOÀI máy quay (như phụ đề): cú cận không cắt mất chữ (lỗi thấy ở bản Buffett 03/12)
+const TeachLabel: React.FC<{sc: DScene}> = ({sc}) => sc.label ? (
+  <div style={{position: 'absolute', top: 250, left: 60, right: 160, display: 'flex', justifyContent: 'center'}}>
+    <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, lineHeight: 1.1, color: '#141833', textAlign: 'center',
+      background: '#FFD23F', borderRadius: 26, padding: '16px 30px', border: '5px solid #141833',
+      boxShadow: '0 10px 0 rgba(20,24,51,0.85)'}}>{sc.label}</div>
+  </div>
+) : null;
+
 const Teach: React.FC<{sc: DScene; W: number}> = ({sc, W}) => (
   <>
     <Stage bg={sc.bg} />
-    {sc.label ? <div style={{position: 'absolute', top: 260, left: 60, right: 160, display: 'flex', justifyContent: 'center'}}>
-      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, lineHeight: 1.1, color: '#141833', textAlign: 'center',
-        background: '#FFD23F', borderRadius: 26, padding: '16px 30px', border: '5px solid #141833',
-        boxShadow: '0 10px 0 rgba(20,24,51,0.85)'}}>{sc.label}</div>
-    </div> : null}
     <Who a={sc.speaker} sc={sc} talking words={sc.words} size={720} x={(W - 720) / 2} bottom={740} face="right" />
   </>
 );
@@ -134,7 +140,7 @@ const BigNum: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
       <Stage bg={sc.bg} tint="#141833" />
       <AbsoluteFill style={{background: 'rgba(20,24,51,0.55)'}} />
       <div style={{position: 'absolute', top: 330, left: 40, right: 140, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <CountUp value={sc.value || ''} size={(sc.value || '').length > 9 ? 150 : 190} color="#FFD23F" />
+        <CountUp value={sc.value || ''} size={(sc.value || '').length > 9 ? 118 : (sc.value || '').length > 6 ? 150 : 190} color="#FFD23F" />
         {sc.label ? <div style={{marginTop: 18, fontFamily: FONT, fontWeight: 800, fontSize: 54, color: '#fff', textAlign: 'center'}}>
           {sc.label}</div> : null}
       </div>
@@ -198,6 +204,12 @@ export const Dialogue: React.FC<DialogueProps> = (p) => {
               : sc.scene === 'end' ? <End sc={sc} W={W} brand={p.brand?.name} />
               : <Skit sc={sc} W={W} />}
           </Cam>
+          {sc.scene === 'teach' ? <TeachLabel sc={sc} /> : null}
+          {(sc.inserts || []).map((ins, k) => (
+            <Sequence key={k} from={Math.round(ins.t * p.fps)} durationInFrames={Math.max(1, Math.round(ins.dur * p.fps))}>
+              <InsertView ins={ins} />
+            </Sequence>
+          ))}
           <Bubble sc={sc} />
         </Sequence>
       ))}
