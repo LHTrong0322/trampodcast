@@ -150,6 +150,7 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
     lines = plan["lines"]
     durs = durs or [est_seconds(str(ln.get("text") or "")) for ln in lines]
     scenes, t = [], 0.0
+    prev = None   # (kiểu cảnh, nền, bộ nhân vật, ai đứng trái)
     for ln, d in zip(lines, durs):
         sc = ln.get("scene", "skit")
         bg = ln.get("bg") or BG_DEFAULT.get(sc, "studio")
@@ -165,6 +166,14 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
         for k in ("left", "right"):
             if ln.get(k):
                 item[k] = actor(cast, ln[k]["id"], ln[k].get("pose", "neutral"), ln[k].get("label", ""))
+        # Trọng 03/12: 2 câu tiểu phẩm liền nhau cùng nền, cùng 2 nhân vật thì giữ chỗ đứng, không nhảy vào khung lại
+        pair = frozenset([ln["speaker"]] + [w["id"] for w in ln.get("with") or []])
+        left = ln["speaker"]
+        if sc == "skit" and prev and prev[:3] == (sc, bg, pair) and len(pair) == 2:
+            item["cont"] = True
+            left = prev[3]
+            item["speakerRight"] = left != ln["speaker"]
+        prev = (sc, bg, pair, left)
         scenes.append(item)
         t += dur
     return {"comp": "Dialogue", "fps": FPS, "width": 1080, "height": 1920, "duration": round(t + 0.6, 3),

@@ -13,6 +13,7 @@ export type DScene = {
   speaker: Actor; others?: Actor[]; bg?: string;
   value?: string; label?: string; caption?: string;
   left?: Actor; right?: Actor;
+  cont?: boolean; speakerRight?: boolean;   // cảnh nối tiếp cùng nền: không nhảy vào lại, giữ chỗ đứng
 };
 export type DialogueProps = {fps: number; width: number; height: number; duration: number; audio?: string;
   music?: string; scenes: DScene[]; brand?: {name?: string}; title?: string};
@@ -50,11 +51,11 @@ const Stage: React.FC<{bg?: string; tint?: string}> = ({bg, tint}) => (
   </AbsoluteFill>
 );
 
-const Who: React.FC<{a: Actor; talking: boolean; words?: Word[]; size: number; x: number; bottom: number; face: 'left' | 'right'}> = ({
-  a, talking, words, size, x, bottom, face,
+const Who: React.FC<{a: Actor; talking: boolean; words?: Word[]; size: number; x: number; bottom: number; face: 'left' | 'right'; cont?: boolean}> = ({
+  a, talking, words, size, x, bottom, face, cont,
 }) => (
   <Mascot m={{src: a.src, mood: a.mood || 'neutral', facing: a.facing || 'left'}} words={talking ? words : []} size={size}
-    face={face} style={{left: x, bottom, opacity: talking ? 1 : 0.96}} />
+    face={face} energy={2.6} listen={!talking} enterAnim={!cont} style={{left: x, bottom, opacity: talking ? 1 : 0.96}} />
 );
 
 const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
@@ -63,8 +64,10 @@ const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
   return (
     <>
       <Stage bg={sc.bg} />
-      {other ? <Who a={other} talking={false} size={size * 0.92} x={W - size * 0.92 - 70} bottom={760} face="left" /> : null}
-      <Who a={sc.speaker} talking words={sc.words} size={size} x={other ? 20 : (W - size) / 2} bottom={740} face="right" />
+      {other ? <Who a={other} talking={false} size={size * 0.92} cont={sc.cont} bottom={760}
+        x={sc.speakerRight ? 20 : W - size * 0.92 - 70} face={sc.speakerRight ? 'right' : 'left'} /> : null}
+      <Who a={sc.speaker} talking words={sc.words} size={size} cont={sc.cont} bottom={740}
+        x={!other ? (W - size) / 2 : sc.speakerRight ? W - size - 70 : 20} face={sc.speakerRight ? 'left' : 'right'} />
       <Bubble sc={sc} />
     </>
   );

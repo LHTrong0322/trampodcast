@@ -64,3 +64,11 @@ def test_thieu_tu_the_thi_lui_ve_neutral(tmp_path):
     cast = {"characters": {"x": {"dir": str(tmp_path)}}}
     f, name = D.pose_file(cast, "x", "khong_co")
     assert name == "neutral" and f == tmp_path / "neutral.png"
+
+
+def test_tieu_pham_noi_tiep_giu_cho_dung():
+    sc = D.build_props(BUFFETT, CAST)["scenes"]
+    assert not sc[0].get("cont")                                  # câu 1: nhảy vào khung
+    assert sc[1]["cont"] and sc[1]["speakerRight"]               # câu 2: penguin nói nhưng vẫn đứng bên phải như câu 1
+    assert sc[4]["cont"] and sc[4]["speakerRight"]               # câu 5: cụ Buffett nói, vẫn đứng bên phải
+    assert not sc[2].get("cont")                                  # đổi kiểu cảnh thì vào lại bình thường
