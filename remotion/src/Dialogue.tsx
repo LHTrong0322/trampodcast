@@ -6,7 +6,7 @@ import {Mascot} from './Mascot';
 // Trọng 03/12: khuôn video đối thoại (docs/khuon-video-doi-thoai.md). Nhân vật penguin đứng trên nền minh hoạ,
 // thoại hiện thành bong bóng có tên người nói. Tối đa 5 kiểu cảnh: skit | teach | bignum | versus | end.
 // Vùng an toàn 9:16: trên 220, dưới 420, phải 140 điểm ảnh bị giao diện app che.
-export type Actor = {id: string; name: string; src: string; facing?: 'left' | 'right'; mood?: string; label?: string};
+export type Actor = {id: string; name: string; src: string; facing?: 'left' | 'right'; mood?: string; label?: string; prev?: string};
 export type DScene = {
   scene: 'skit' | 'teach' | 'bignum' | 'versus' | 'end';
   start: number; dur: number; text: string; words?: Word[];
@@ -30,10 +30,10 @@ const Bubble: React.FC<{sc: DScene}> = ({sc}) => {
   return (
     <div style={{position: 'absolute', left: 60, right: 160, bottom: 430, transform: `scale(${0.85 + 0.15 * pop})`,
       transformOrigin: '20% 100%', opacity: pop}}>
-      <div style={{display: 'inline-block', background: col(sc.speaker.id), color: '#fff', fontFamily: FONT, fontWeight: 800,
+      {sc.speaker.name ? <div style={{display: 'inline-block', background: col(sc.speaker.id), color: '#fff', fontFamily: FONT, fontWeight: 800,
         fontSize: 34, padding: '8px 22px', borderRadius: 16, marginBottom: -6, marginLeft: 18, position: 'relative', zIndex: 2}}>
         {sc.speaker.name}
-      </div>
+      </div> : null}
       <div style={{background: '#fff', border: `5px solid ${C.ink || '#141833'}`, borderRadius: 30, padding: '26px 32px',
         boxShadow: '0 12px 0 rgba(20,24,51,0.85)', fontFamily: FONT, fontWeight: 700, fontSize: 52, lineHeight: 1.28,
         color: '#141833'}}>
@@ -51,12 +51,16 @@ const Stage: React.FC<{bg?: string; tint?: string}> = ({bg, tint}) => (
   </AbsoluteFill>
 );
 
-const Who: React.FC<{a: Actor; talking: boolean; words?: Word[]; size: number; x: number; bottom: number; face: 'left' | 'right'; cont?: boolean}> = ({
-  a, talking, words, size, x, bottom, face, cont,
-}) => (
-  <Mascot m={{src: a.src, mood: a.mood || 'neutral', facing: a.facing || 'left'}} words={talking ? words : []} size={size}
-    face={face} energy={2.6} listen={!talking} enterAnim={!cont} style={{left: x, bottom, opacity: talking ? 1 : 0.96}} />
-);
+const Who: React.FC<{a: Actor; sc: DScene; talking: boolean; words?: Word[]; size: number; x: number; bottom: number; face: 'left' | 'right'}> = ({
+  a, sc, talking, words, size, x, bottom, face,
+}) => {
+  const {fps} = useVideoConfig();
+  return (
+    <Mascot m={{src: a.src, mood: a.mood || 'neutral', facing: a.facing || 'left'}} words={talking ? words : []} size={size}
+      face={face} smooth listen={!talking} enterAnim={!sc.cont} offset={Math.round(sc.start * fps)} prev={a.prev}
+      style={{left: x, bottom}} />
+  );
+};
 
 const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
   const other = (sc.others || [])[0];
@@ -64,9 +68,9 @@ const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
   return (
     <>
       <Stage bg={sc.bg} />
-      {other ? <Who a={other} talking={false} size={size * 0.92} cont={sc.cont} bottom={760}
+      {other ? <Who a={other} sc={sc} talking={false} size={size * 0.92} bottom={760}
         x={sc.speakerRight ? 20 : W - size * 0.92 - 70} face={sc.speakerRight ? 'right' : 'left'} /> : null}
-      <Who a={sc.speaker} talking words={sc.words} size={size} cont={sc.cont} bottom={740}
+      <Who a={sc.speaker} sc={sc} talking words={sc.words} size={size} bottom={740}
         x={!other ? (W - size) / 2 : sc.speakerRight ? W - size - 70 : 20} face={sc.speakerRight ? 'left' : 'right'} />
       <Bubble sc={sc} />
     </>
@@ -76,9 +80,12 @@ const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
 const Teach: React.FC<{sc: DScene; W: number}> = ({sc, W}) => (
   <>
     <Stage bg={sc.bg} />
-    {sc.label ? <div style={{position: 'absolute', top: 300, left: 60, right: 160, fontFamily: FONT, fontWeight: 900, fontSize: 76,
-      lineHeight: 1.1, color: '#141833', textShadow: '0 4px 0 #fff'}}>{sc.label}</div> : null}
-    <Who a={sc.speaker} talking words={sc.words} size={720} x={(W - 720) / 2} bottom={740} face="right" />
+    {sc.label ? <div style={{position: 'absolute', top: 260, left: 60, right: 160, display: 'flex', justifyContent: 'center'}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, lineHeight: 1.1, color: '#141833', textAlign: 'center',
+        background: '#FFD23F', borderRadius: 26, padding: '16px 30px', border: '5px solid #141833',
+        boxShadow: '0 10px 0 rgba(20,24,51,0.85)'}}>{sc.label}</div>
+    </div> : null}
+    <Who a={sc.speaker} sc={sc} talking words={sc.words} size={720} x={(W - 720) / 2} bottom={740} face="right" />
     <Bubble sc={sc} />
   </>
 );
@@ -94,8 +101,8 @@ const BigNum: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
         {sc.label ? <div style={{marginTop: 18, fontFamily: FONT, fontWeight: 800, fontSize: 54, color: '#fff', textAlign: 'center'}}>
           {sc.label}</div> : null}
       </div>
-      <Who a={sc.speaker} talking words={sc.words} size={520} x={30} bottom={760} face="right" />
-      {react ? <Who a={react} talking={false} size={520} x={W - 520 - 120} bottom={760} face="left" /> : null}
+      <Who a={sc.speaker} sc={sc} talking words={sc.words} size={520} x={30} bottom={760} face="right" />
+      {react ? <Who a={react} sc={sc} talking={false} size={520} x={W - 520 - 120} bottom={760} face="left" /> : null}
       <Bubble sc={sc} />
     </>
   );
@@ -109,7 +116,7 @@ const Versus: React.FC<{sc: DScene; W: number; H: number}> = ({sc, W, H}) => {
       <div style={{position: 'absolute', top: 290, left: 24, right: 24, textAlign: 'center', fontFamily: FONT, fontWeight: 900,
         fontSize: 48, color: '#141833', lineHeight: 1.15, background: 'rgba(255,255,255,0.92)', borderRadius: 28,
         padding: '18px 14px', boxShadow: '0 8px 0 rgba(20,24,51,0.25)'}}>{a.label}</div>
-      <Who a={a} talking={a.id === sc.speaker.id} words={sc.words} size={half + 40} x={-20} bottom={720} face={face} />
+      <Who a={a} sc={sc} talking={a.id === sc.speaker.id} words={sc.words} size={half + 40} x={-20} bottom={720} face={face} />
     </div>
   ) : null;
   return (
@@ -131,9 +138,9 @@ const End: React.FC<{sc: DScene; W: number; brand?: string}> = ({sc, W, brand}) 
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,24,51,0.0) 40%, rgba(20,24,51,0.35) 100%)'}} />
     {/* Trọng 03/12: 3 nhân vật xếp hàng ngang, người nói ở giữa và đứng trước, không che người khác */}
     {(sc.others || []).map((o, i) => (
-      <Who key={i} a={o} talking={false} size={400} x={i % 2 ? W - 140 - 390 : -20} bottom={800} face={i % 2 ? 'left' : 'right'} />
+      <Who key={i} a={o} sc={sc} talking={false} size={400} x={i % 2 ? W - 140 - 390 : -20} bottom={800} face={i % 2 ? 'left' : 'right'} />
     ))}
-    <Who a={sc.speaker} talking words={sc.words} size={(sc.others || []).length > 1 ? 480 : 600}
+    <Who a={sc.speaker} sc={sc} talking words={sc.words} size={(sc.others || []).length > 1 ? 480 : 600}
       x={(W - 140 - ((sc.others || []).length > 1 ? 480 : 600)) / 2 + ((sc.others || []).length === 1 ? 140 : 0)} bottom={720} face="right" />
     {sc.caption ? <div style={{position: 'absolute', top: 290, left: 60, right: 160, textAlign: 'center', fontFamily: FONT,
       fontWeight: 900, fontSize: 84, color: '#fff', textShadow: '0 6px 0 rgba(20,24,51,0.9)'}}>{sc.caption}</div> : null}

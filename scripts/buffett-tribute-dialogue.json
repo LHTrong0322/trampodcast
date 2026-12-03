@@ -1,123 +1,45 @@
 {
- "title": "Cụ Buffett để lại gì cho nhà đầu tư nhỏ?",
+ "title": "Tri ân cụ Warren Buffett: di sản và 4 bài học để đời",
+ "thumb_text": "CẢM ƠN CỤ",
  "format": "dialogue",
  "sources": [
-  {
-   "value": "5.502.284%",
-   "claim": "Tổng mức tăng giá trị thị trường cổ phiếu Berkshire 1965 đến 2024",
-   "source": "Thư cổ đông Berkshire 2024 (CẦN kiểm lại trước khi đăng)"
-  },
-  {
-   "value": "500 trang",
-   "claim": "Buffett khuyên đọc 500 trang mỗi ngày",
-   "source": "phát biểu tại Columbia, nhiều báo trích"
-  },
-  {
-   "value": "01/12/2026",
-   "claim": "Buffett qua đời ở tuổi 96",
-   "source": "thông cáo Berkshire Hathaway"
-  }
+  {"value": "1958", "claim": "Buffett sống cả đời trong căn nhà ở Omaha mua năm 1958", "source": "nhiều báo (CNBC, Business Insider), CẦN kiểm lại"},
+  {"value": "99%", "claim": "Cam kết cho đi hơn 99% tài sản (thư Giving Pledge 2010)", "source": "givingpledge.org, CẦN kiểm lại"},
+  {"value": "hơn 100 tỷ đô", "claim": "Tài sản ròng của Buffett", "source": "Forbes/Bloomberg, CẦN kiểm lại con số mới nhất"},
+  {"value": "sau tuổi 65", "claim": "Phần lớn tài sản của Buffett có được sau tuổi 65", "source": "nhiều phân tích về lãi kép, CẦN kiểm lại"},
+  {"value": "câu nói", "claim": "Tham lam khi người khác sợ hãi; quy tắc số 1 đừng để mất tiền; đầu tư vào bản thân", "source": "thư cổ đông Berkshire và phỏng vấn, dịch ý"},
+  {"value": "1930 · 2026", "claim": "Năm sinh và năm mất", "source": "thông cáo Berkshire Hathaway"}
  ],
  "lines": [
-  {
-   "scene": "skit",
-   "bg": "trade_night",
-   "speaker": "fomo",
-   "pose": "panic",
-   "text": "Buffett mất rồi anh ơi! Em bán hết chạy nhé?",
-   "with": [
-    {
-     "id": "penguin",
-     "pose": "think"
-    }
-   ]
-  },
-  {
-   "scene": "skit",
-   "bg": "trade_night",
-   "speaker": "penguin",
-   "pose": "warn",
-   "text": "Bình tĩnh. Bí quyết lớn nhất của cụ là không bao giờ hoảng.",
-   "with": [
-    {
-     "id": "fomo",
-     "pose": "shock"
-    }
-   ]
-  },
-  {
-   "scene": "bignum",
-   "speaker": "penguin",
-   "pose": "point",
-   "value": "5.502.284%",
-   "label": "Berkshire, 1965 đến 2024",
-   "text": "Từ 1965 đến 2024, cổ phiếu Berkshire tăng hơn năm triệu rưỡi phần trăm.",
-   "with": [
-    {
-     "id": "fomo",
-     "pose": "rekt"
-    }
-   ]
-  },
-  {
-   "scene": "skit",
-   "bg": "wood_room",
-   "speaker": "fomo",
-   "pose": "ask",
-   "text": "Bí kíp là gì hả cụ? Coin nào x100?",
-   "with": [
-    {
-     "id": "buffett",
-     "pose": "neutral"
-    }
-   ]
-  },
-  {
-   "scene": "skit",
-   "bg": "wood_room",
-   "speaker": "buffett",
-   "pose": "explain",
-   "text": "Đừng mua thứ cháu không hiểu. Mua rồi thì ngồi yên.",
-   "with": [
-    {
-     "id": "fomo",
-     "pose": "think"
-    }
-   ]
-  },
-  {
-   "scene": "versus",
-   "speaker": "fomo",
-   "pose": "phone",
-   "text": "Em xem giá năm mươi lần một ngày… cụ đọc năm trăm trang.",
-   "left": {
-    "id": "fomo",
-    "pose": "phone",
-    "label": "Xem giá 50 lần/ngày"
-   },
-   "right": {
-    "id": "buffett",
-    "pose": "read",
-    "label": "Đọc 500 trang/ngày"
-   }
-  },
-  {
-   "scene": "end",
-   "bg": "wood_room",
-   "speaker": "penguin",
-   "pose": "wave",
-   "caption": "1930 · 2026",
-   "text": "Cảm ơn cụ. Bài học cụ để lại chính là thời gian.",
-   "with": [
-    {
-     "id": "buffett",
-     "pose": "wave"
-    },
-    {
-     "id": "fomo",
-     "pose": "neutral"
-    }
-   ]
-  }
+  {"scene": "skit", "bg": "wood_room", "speaker": "penguin", "pose": "sad",
+   "text": "Chiếc ghế gỗ này giờ trống rồi. Người ngồi đây từng dạy cả thế giới cách giàu lên mà không cần vội.",
+   "with": [{"id": "fomo", "pose": "cry"}]},
+  {"scene": "bignum", "bg": "wood_room", "speaker": "penguin", "pose": "point", "value": "99%", "label": "tài sản cụ hứa cho đi",
+   "text": "Cụ kiếm hơn một trăm tỷ đô, vẫn ở căn nhà mua từ năm 1958. Và hứa cho đi hơn chín mươi chín phần trăm.",
+   "with": [{"id": "fomo", "pose": "shock"}]},
+  {"scene": "skit", "bg": "wood_room", "speaker": "fomo", "pose": "ask",
+   "text": "Cụ giàu thế, sao không sống sang hơn hả cụ?",
+   "with": [{"id": "buffett", "pose": "neutral"}]},
+  {"scene": "skit", "bg": "wood_room", "speaker": "buffett", "pose": "laugh",
+   "text": "Tiền không mua được thứ ta quý nhất, cháu à. Ta chỉ cần được làm việc mình thích mỗi ngày.",
+   "with": [{"id": "fomo", "pose": "think"}]},
+  {"scene": "teach", "bg": "wood_room", "speaker": "penguin", "pose": "explain", "label": "Bài học 1: Thời gian",
+   "text": "Bài học đầu tiên: phần lớn tài sản của cụ đến sau tuổi sáu mươi lăm. Lãi kép cần thời gian, không cần may mắn."},
+  {"scene": "versus", "speaker": "penguin", "pose": "explain",
+   "text": "Bài học thứ hai: tham lam khi người khác sợ hãi, và sợ hãi khi người khác tham lam.",
+   "left": {"id": "fomo", "pose": "panic", "label": "Đám đông sợ: bán tháo"},
+   "right": {"id": "buffett", "pose": "read", "label": "Cụ bình thản: mua"}},
+  {"scene": "skit", "bg": "wood_room", "speaker": "fomo", "pose": "ask",
+   "text": "Thế quy tắc đầu tư số một của cụ là gì ạ?",
+   "with": [{"id": "buffett", "pose": "neutral"}]},
+  {"scene": "skit", "bg": "wood_room", "speaker": "buffett", "pose": "explain",
+   "text": "Quy tắc số một: đừng để mất tiền. Quy tắc số hai: đừng bao giờ quên quy tắc số một.",
+   "with": [{"id": "fomo", "pose": "happy"}]},
+  {"scene": "skit", "bg": "wood_room", "speaker": "penguin", "pose": "idea",
+   "text": "Bài học cuối: khoản đầu tư tốt nhất là đầu tư vào chính mình. Cụ dành phần lớn mỗi ngày chỉ để đọc.",
+   "with": [{"id": "buffett", "pose": "read"}]},
+  {"scene": "end", "bg": "wood_room", "speaker": "penguin", "pose": "wave", "caption": "1930 · 2026",
+   "text": "Cảm ơn cụ Buffett. Di sản lớn nhất cụ để lại không phải tiền, mà là cách nghĩ.",
+   "with": [{"id": "buffett", "pose": "wave"}, {"id": "fomo", "pose": "happy"}]}
  ]
 }

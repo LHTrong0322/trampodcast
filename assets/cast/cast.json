@@ -9,6 +9,7 @@
   },
   "fomo": {
    "name": "FOMO",
+   "tag": "",
    "dir": "assets/cast/fomo",
    "voice": "gemini:Puck",
    "role": "Nhà đầu tư nhỏ lẻ nghiện bảng giá: hỏi ngây ngô, hoảng, chịu phần bị đùa",

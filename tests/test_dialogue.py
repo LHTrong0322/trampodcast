@@ -66,9 +66,18 @@ def test_thieu_tu_the_thi_lui_ve_neutral(tmp_path):
     assert name == "neutral" and f == tmp_path / "neutral.png"
 
 
-def test_tieu_pham_noi_tiep_giu_cho_dung():
-    sc = D.build_props(BUFFETT, CAST)["scenes"]
-    assert not sc[0].get("cont")                                  # câu 1: nhảy vào khung
-    assert sc[1]["cont"] and sc[1]["speakerRight"]               # câu 2: penguin nói nhưng vẫn đứng bên phải như câu 1
-    assert sc[4]["cont"] and sc[4]["speakerRight"]               # câu 5: cụ Buffett nói, vẫn đứng bên phải
-    assert not sc[2].get("cont")                                  # đổi kiểu cảnh thì vào lại bình thường
+def test_tieu_pham_noi_tiep_giu_cho_dung_va_mo_dan_tu_the():
+    plan = _plan(
+        {"scene": "skit", "bg": "wood_room", "speaker": "fomo", "pose": "ask", "text": "Hỏi nè?", "with": [{"id": "buffett", "pose": "neutral"}]},
+        {"scene": "skit", "bg": "wood_room", "speaker": "buffett", "pose": "laugh", "text": "Trả lời nè.", "with": [{"id": "fomo", "pose": "think"}]},
+        {"scene": "teach", "speaker": "penguin", "text": "Giảng nè."})
+    sc = D.build_props(plan, CAST)["scenes"]
+    assert not sc[0].get("cont")                                   # câu 1: nhảy vào khung
+    assert sc[1]["cont"] and sc[1]["speakerRight"]                # câu 2: cụ nói nhưng vẫn đứng bên phải như câu 1
+    assert sc[1]["speaker"]["prev"].endswith("buffett/neutral.png")   # tư thế cũ mờ dần sang tư thế mới
+    assert not sc[2].get("cont")                                   # đổi kiểu cảnh thì vào lại bình thường
+
+
+def test_an_nhan_fomo():
+    assert D.actor(CAST, "fomo")["name"] == ""
+    assert D.actor(CAST, "buffett")["name"] == "Cụ Buffett"

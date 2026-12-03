@@ -129,7 +129,8 @@ def actor(cast: dict, cid: str, pose: str = "neutral", label: str = "") -> dict:
         facing = "right" if name in set(MS._manifest().get("FACING_RIGHT", [])) else "left"
     elif name in set(c.get("facing_right") or []):
         facing = "right"
-    return {"id": cid, "name": c.get("name", cid), "src": _public(f, f"cast/{cid}/{name}.png"), "facing": facing,
+    # "tag": chữ trên nhãn bong bóng thoại, để "" là ẩn nhãn (Trọng 03/12: bỏ chữ FOMO)
+    return {"id": cid, "name": c.get("tag", c.get("name", cid)), "src": _public(f, f"cast/{cid}/{name}.png"), "facing": facing,
             "mood": pose or "neutral", **({"label": label} if label else {})}
 
 
@@ -151,6 +152,7 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
     durs = durs or [est_seconds(str(ln.get("text") or "")) for ln in lines]
     scenes, t = [], 0.0
     prev = None   # (kiểu cảnh, nền, bộ nhân vật, ai đứng trái)
+    last_src: dict = {}
     for ln, d in zip(lines, durs):
         sc = ln.get("scene", "skit")
         bg = ln.get("bg") or BG_DEFAULT.get(sc, "studio")
@@ -173,7 +175,12 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
             item["cont"] = True
             left = prev[3]
             item["speakerRight"] = left != ln["speaker"]
+            for act in [item["speaker"]] + item["others"]:   # tư thế câu trước, để mờ dần sang tư thế mới
+                old = last_src.get(act["id"])
+                if old and old != act["src"]:
+                    act["prev"] = old
         prev = (sc, bg, pair, left)
+        last_src = {a["id"]: a["src"] for a in [item["speaker"]] + item["others"]}
         scenes.append(item)
         t += dur
     return {"comp": "Dialogue", "fps": FPS, "width": 1080, "height": 1920, "duration": round(t + 0.6, 3),
