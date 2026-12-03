@@ -147,6 +147,14 @@ def buttons_for(did: str) -> list:
 
 
 def draft_text(d: dict, plan: dict) -> str:
+    if plan.get("format") == "dialogue":   # Trọng 03/12: khuôn đối thoại
+        import dialogue as DL
+        return "\n".join([f"⚡ KỊCH BẢN TIN NÓNG · mã {d['id']} · chờ Trọng duyệt",
+                          f"Tin: {d.get('story', '')}", f"Vì sao chọn: {d.get('why', '')}",
+                          f"Quan trọng {d.get('importance', '?')}/10 · Câu view {d.get('viral', '?')}/10", "",
+                          *DL.draft_text(plan), "",
+                          "Nguồn: " + " · ".join(d.get("sources", [])[:4]), "",
+                          "Bấm nút bên dưới, hoặc trả lời (reply) tin này: \"ok\" để duyệt, \"bỏ\" để bỏ, viết góp ý để mình sửa."])
     sec = (plan.get("sections") or [{}])[0]
     hook = (plan.get("short_hooks") or {}).get("0") or plan.get("hook", "")
     beats = []
@@ -225,8 +233,32 @@ def claude_confirm(st: dict, j: dict, text: str) -> dict | None:
         return None
 
 
+def is_dialogue(cfg: dict | None = None) -> bool:
+    """Trọng 03/12: news_flash.format = dialogue (khuôn đối thoại penguin) hoặc insight (khuôn cũ)."""
+    return str(ncfg(cfg or V.load_cfg()).get("format", "insight")).strip() == "dialogue"
+
+
+def ask_json(prompt: str) -> dict:
+    """Claude viết trước, lỗi thì Gemini."""
+    if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY"):
+        try:
+            import script_review as SR
+            return SR.run_claude(prompt)
+        except Exception as ex:
+            log(f"   ! Claude viết kịch bản lỗi, chuyển sang Gemini: {str(ex)[:200]}")
+    cfg = V.load_cfg()
+    gem = P.Gemini(os.getenv("INSIGHT_GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY", ""))
+    return V.llm_json(gem, cfg, "Bạn là biên kịch video ngắn crypto tiếng Việt. Chỉ trả JSON.", prompt)
+
+
 def write_script(post: dict, did: str, notes: list[str] | None = None) -> dict:
     """Viết kịch bản short tin nóng (dùng chung bộ viết + Claude chấm của Smart Penguin Insights), không đọc giọng."""
+    if is_dialogue():
+        import dialogue as DL
+        story = f"{post.get('title', '')}\n{post.get('text', '')}\nLink: {post.get('url', '')}"
+        plan = DL.write_plan(story, ask_json, notes, ids=list(ncfg(V.load_cfg()).get("cast") or ["penguin", "fomo"]))
+        plan["source_post"] = post
+        return plan
     import insight_lab as L
     os.environ["INSIGHT_FORMAT"] = "news"
     os.environ["INSIGHT_SCRIPT_ONLY"] = "1"
@@ -433,7 +465,10 @@ def revise_all(out: Path, cfg: dict):
         notes = [f"Chủ kênh góp ý bản trước (BẮT BUỘC làm theo): {n}" for n in d.get("notes", [])]
         notes.append("CHỈ sửa đúng những phần chủ kênh nêu, giữ NGUYÊN từng chữ các phần còn lại của bản trước "
                      "(câu mở, lời đọc, hình, tiêu đề, ảnh bìa) nếu góp ý không nhắc tới.")
-        notes.append("Bản trước: câu mở \"" + str((old.get("short_hooks") or {}).get("0", "")) + "\"; lời đọc \"" + sec.get("narration", "") + "\"")
+        if old.get("format") == "dialogue":
+            notes.append("Bản trước: " + json.dumps({k: old.get(k) for k in ("title", "thumb_text", "lines")}, ensure_ascii=False))
+        else:
+            notes.append("Bản trước: câu mở \"" + str((old.get("short_hooks") or {}).get("0", "")) + "\"; lời đọc \"" + sec.get("narration", "") + "\"")
         try:
             plan = write_script(d["post"], d["id"], notes)
         except Exception as ex:
@@ -510,7 +545,64 @@ def head_to_head(gem, cfg, res: dict, old_tag: str) -> tuple[float, float] | Non
     log(f"   Chấm đối đầu cùng luật: bản mới {sc[0]} / bản cũ {sc[1]}")
     return sc[0], sc[1]
 
+def build_dialogue(out: Path, d: dict, plan: dict, voice: str):
+    """Trọng 03/12: khuôn đối thoại. Máy kiểm luật khuôn rồi dựng ĐÚNG 1 lần, không bot chấm, không dựng lại.
+    Gửi Telegram cho Trọng xem, KHÔNG tự đăng."""
+    import subprocess
+    import dialogue as DL
+    import insight_publish as PB
+    did = d["id"]
+    mp4 = Path("render_out") / f"smart-penguin-tin-{did}-9x16.mp4"
+    res = DL.render(plan, mp4, voice=voice if voice.startswith("vieneu") else "")
+    log(f"⑨ Dựng xong {mp4} ({res['duration']:.0f} giây), 1 lần, không vòng chấm")
+    url = ""
+    repo = os.getenv("GITHUB_REPOSITORY")
+    if repo and os.getenv("GH_TOKEN"):
+        tag = f"tin-{did}"
+        meta = Path("render_out") / f"caption-{did}.json"
+        meta.write_text(json.dumps({k: plan.get(k) for k in ("title", "thumb_text", "caption", "hashtags", "sources")},
+                                   ensure_ascii=False, indent=1), encoding="utf-8")
+        subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag", "-R", repo], capture_output=True)
+        r = subprocess.run(["gh", "release", "create", tag, str(mp4), str(meta), "-R", repo, "-t", plan.get("title", tag),
+                            "-n", "Short tin nóng khuôn đối thoại, chờ Trọng xem rồi đăng tay."], capture_output=True, text=True)
+        url = (r.stdout or "").strip() if r.returncode == 0 else ""
+        if r.returncode:
+            log(f"   ! tạo release lỗi: {(r.stderr or '')[:200]}")
+    tag_line = " ".join(plan.get("hashtags") or [])
+    PB.tg_text(f"⚡ TIN NÓNG · short đối thoại đã dựng xong ({res['duration']:.0f} giây)\n{plan.get('title', '')}\n"
+               + (f"📦 File gốc: {url}\n" if url else "") + "Xem rồi đăng tay nếu ổn nhé.")
+    PB.tg_video(mp4, f"📱 {plan.get('title', '')}")
+    PB.tg_text("🎵 CAPTION copy dán khi đăng\n\n"
+               f"Shorts title: {plan.get('title', '')}\n\nTikTok/Reels: {plan.get('caption', '')} {tag_line}".strip())
+    d["release"] = url
+
+
 def build(out: Path, cfg: dict, did: str):
+    st = load_state(out)
+    d = st["drafts"][did]
+    plan = json.loads((out / d["script"]).read_text(encoding="utf-8"))
+    if plan.get("format") != "dialogue":
+        return build_insight(out, cfg, did)
+    d["status"] = "building"
+    save_state(out, st)
+    voice = os.getenv("NF_VOICE", "").strip() or d.get("voice") or ""
+    try:
+        build_dialogue(out, d, plan, voice)
+        d["status"] = "built"
+        d["built"] = now_vn().isoformat()
+    except Exception as ex:
+        d["status"] = "failed"
+        d["error"] = str(ex)[:500]
+        say(f"⚠️ Dựng short tin nóng {did} lỗi: {str(ex)[:300]}\nGõ /tin để xem, mình sẽ kiểm tra lại.", reply_to=d.get("msg_id"))
+        raise
+    finally:
+        st2 = load_state(out)
+        st2["drafts"][did] = d
+        save_state(out, st2)
+
+
+def build_insight(out: Path, cfg: dict, did: str):
+    """Khuôn cũ (news_flash.format: insight)."""
     import insight_lab as L
     import insight_render as R
     import insight_publish as PB

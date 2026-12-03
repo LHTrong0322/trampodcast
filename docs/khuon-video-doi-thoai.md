@@ -47,3 +47,10 @@ Chỉ đùa vào penguin FOMO, không đùa vào người thật hay nạn nhân
 5. `python dialogue.py render <kịch bản> <file.mp4>`: đọc giọng từng câu bằng giọng riêng của nhân vật, dựng 1 lần.
 
 Trên GitHub không vẽ AI (`ai_images: false`), không bot chấm rồi dựng lại (`fix_rounds: 0`).
+
+## Bot tin nóng chạy khuôn này (từ 03/12/2026)
+- Công tắc: `news_flash.format: dialogue` trong sources.yaml. Đổi `insight` là quay lại khuôn cũ ngay, không cần sửa code.
+- Claude viết kịch bản JSON (Gemini dự phòng), máy kiểm luật khuôn, sai thì đưa lỗi cho AI viết lại 1 lần (chưa tốn lượt giọng).
+- Telegram nhận kịch bản dạng từng câu thoại, vẫn duyệt, sửa, bỏ như cũ. Nút "nháp Hải Đăng" đọc tất cả nhân vật bằng giọng Hải Đăng.
+- Sau khi duyệt: mỗi nhân vật đọc giọng riêng, dựng 1 lần, gửi video và caption lên Telegram, lưu file ở GitHub Release `tin-<mã>`. Không bot chấm, không tự đăng.
+- Nhân vật dùng trong tin nóng: `news_flash.cast` (mặc định penguin và fomo).

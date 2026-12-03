@@ -211,6 +211,116 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
     return out, durs
 
 
+# ---------------------------------------------------------------------------
+# BOT TIN NÓNG VIẾT KỊCH BẢN ĐỐI THOẠI (Trọng 03/12: "bot tin nóng chạy theo cái mới luôn")
+# ---------------------------------------------------------------------------
+WRITE_PROMPT = """Bạn viết kịch bản short dọc 9:16 tiếng Việt cho kênh crypto "Smart Penguin Insights", khuôn ĐỐI THOẠI:
+các penguin nói chuyện với nhau như tiểu phẩm (kiểu kênh "Bò và Gấu"), KHÔNG phải một người đọc tin.
+
+DÀN NHÂN VẬT (chỉ dùng các mã này):
+{cast}
+
+KIỂU CẢNH (chỉ 5 kiểu):
+- skit: tiểu phẩm trên nền minh hoạ, người nói + 1 hoặc 2 người phản ứng ("with").
+- teach: Smart Penguin giảng 1 ý, tối đa 6 chữ trên màn hình (ghi vào "label").
+- bignum: 1 con số chiếm cả khung ("value", "label"), người khác phản ứng ("with").
+- versus: chia đôi màn hình, "left" và "right" mỗi bên 1 nhân vật + "label" ngắn.
+- end: câu chốt của Smart Penguin, có thể có "caption" ngắn.
+NỀN (trường "bg", chỉ cho skit/end): {bgs}
+
+LUẬT CỨNG:
+- 6 đến 9 câu thoại, tổng khoảng 30 đến 45 giây. Mỗi câu thoại tối đa 2 câu, tối đa 25 chữ.
+- Câu 1 là thoại của Penguin FOMO trong 1 tiểu phẩm (skit), hoảng hoặc hỏi ngây ngô về tin. KHÔNG chào, KHÔNG nói tên kênh.
+- Con số do Smart Penguin (penguin) nói, FOMO phản ứng ngay sau. Ít nhất 1 cảnh bignum.
+- Không 2 câu liền cùng người nói cùng kiểu cảnh. Có ít nhất 1 nhịp đùa (đùa vào FOMO, không đùa vào người thật hay nạn nhân thật).
+- CHỈ dùng số liệu có trong tin bên dưới, ghi nguồn vào "sources". Không bịa số, không khuyên mua bán.
+- Câu cuối là cảnh end: Smart Penguin chốt bài học, lời mời theo dõi lồng vào câu đùa (không đứng riêng).
+- Lời thoại là văn NÓI để máy đọc: số đọc tự nhiên ("1,2 tỷ đô", "tăng 8 phần trăm"), ticker đọc thành tên coin, không emoji.
+- Không dùng dấu gạch ngang dài (em dash, en dash) ở bất cứ đâu.
+- "pose" chọn trong danh sách tư thế của đúng nhân vật đó.
+
+TIN:
+{story}
+{notes}
+Trả về đúng 1 JSON:
+{{"title": "tiêu đề Shorts dưới 70 ký tự, có số hoặc câu hỏi",
+ "thumb_text": "chữ ảnh bìa 2 đến 5 chữ",
+ "caption": "caption TikTok/Reels 1 đến 2 câu",
+ "hashtags": ["#crypto", "..."],
+ "sources": [{{"value": "con số", "claim": "nói gì", "source": "nguồn", "url": "link nếu có"}}],
+ "lines": [
+  {{"scene": "skit", "bg": "trade_night", "speaker": "fomo", "pose": "panic", "text": "...", "with": [{{"id": "penguin", "pose": "think"}}]}},
+  {{"scene": "bignum", "speaker": "penguin", "pose": "point", "value": "...", "label": "...", "text": "...", "with": [{{"id": "fomo", "pose": "shock"}}]}},
+  {{"scene": "versus", "speaker": "fomo", "pose": "think", "text": "...", "left": {{"id": "fomo", "pose": "phone", "label": "..."}}, "right": {{"id": "penguin", "pose": "cool", "label": "..."}}}},
+  {{"scene": "end", "bg": "studio", "speaker": "penguin", "pose": "wave", "text": "...", "with": [{{"id": "fomo", "pose": "happy"}}]}}
+ ]}}"""
+
+
+def cast_text(cast: dict, ids: list[str]) -> str:
+    import mascot as MS
+    rows = []
+    for cid in ids:
+        c = cast["characters"][cid]
+        poses = sorted(MS.poses()) if cid == "penguin" else sorted((c.get("poses") or {}).keys())
+        rows.append(f"- {cid}: {c.get('name', cid)}. Vai: {c.get('role', '')}. Tư thế: {', '.join(poses)}")
+    return "\n".join(rows)
+
+
+def write_plan(story: str, ask, notes: list[str] | None = None, ids: list[str] | None = None, tries: int = 2) -> dict:
+    """ask(prompt) -> dict: Claude hoặc Gemini. Máy kiểm luật khuôn, sai thì đưa lỗi cho AI viết lại (không tốn lượt giọng)."""
+    import podcast as P
+    cast = load_cast()
+    ids = [i for i in (ids or ["penguin", "fomo"]) if i in cast["characters"]]
+    base = WRITE_PROMPT.format(cast=cast_text(cast, ids), bgs=", ".join(cast.get("backgrounds") or {}),
+                               story=story[:8000], notes=("\nGÓP Ý PHẢI LÀM THEO:\n" + "\n".join(notes)) if notes else "")
+    prompt, err = base, []
+    for _ in range(tries):
+        plan = P.nodash(ask(prompt))
+        plan["format"] = "dialogue"
+        err, warn = validate(plan, cast)
+        err += [f"người nói '{ln.get('speaker')}' không nằm trong dàn được dùng" for ln in plan.get("lines") or []
+                if ln.get("speaker") in cast["characters"] and ln.get("speaker") not in ids]
+        if not err:
+            plan["check_warnings"] = warn
+            return plan
+        prompt = base + "\n\nBẢN TRƯỚC SAI LUẬT, sửa hết các lỗi sau:\n- " + "\n- ".join(err) + \
+            "\nBản trước: " + json.dumps(plan.get("lines"), ensure_ascii=False)
+    raise RuntimeError("kịch bản đối thoại vẫn sai luật khuôn: " + "; ".join(err[:5]))
+
+
+def draft_text(plan: dict) -> list[str]:
+    """Các dòng kịch bản đối thoại để gửi Telegram duyệt."""
+    cast = load_cast()
+    secs = build_props(plan, cast)["duration"]
+    out = [f"Khuôn: ĐỐI THOẠI · {len(plan['lines'])} câu · khoảng {secs:.0f} giây", "",
+           f"TIÊU ĐỀ: {plan.get('title', '')}", f"ẢNH BÌA: {plan.get('thumb_text', '')}", ""]
+    for i, ln in enumerate(plan["lines"], 1):
+        who = cast["characters"].get(ln.get("speaker"), {}).get("name", ln.get("speaker"))
+        extra = f" [{ln['value']}: {ln.get('label', '')}]" if ln.get("value") else ""
+        if ln.get("left"):
+            extra = f" [{ln['left'].get('label', '')} | {ln['right'].get('label', '')}]"
+        out.append(f"{i}. ({ln.get('scene')}) {who}: {ln.get('text', '')}{extra}")
+    for w in plan.get("check_warnings") or []:
+        out.append(f"⚠️ {w}")
+    return out
+
+
+def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("dialogue_voice")) -> dict:
+    """Đọc giọng + dựng 1 lần. voice: ép 1 giọng cho mọi nhân vật (bản nháp), để trống = giọng riêng từng nhân vật."""
+    cast = load_cast()
+    err, _ = validate(plan, cast)
+    if err:
+        raise RuntimeError("kịch bản sai luật khuôn: " + "; ".join(err[:5]))
+    if voice:
+        cast = json.loads(json.dumps(cast))
+        for c in cast["characters"].values():
+            c["voice"] = voice
+    wav, durs = speak_lines(plan, cast, workdir)
+    props = build_props(plan, cast, durs, audio=_public(wav, "dialogue/voice.wav"))
+    _remotion(props, out)
+    return {"path": out, "duration": props["duration"]}
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2 or argv[0] not in ("check", "stills", "render"):
         print(__doc__)
@@ -237,9 +347,7 @@ def main(argv: list[str]) -> int:
         print(f"{len(ts)} khung ảnh tĩnh ở {out}/ (khung-f<giây>.png)")
         return 0
     out = Path(argv[2] if len(argv) > 2 else "dialogue.mp4")
-    wav, durs = speak_lines(plan, cast, Path("dialogue_voice"))
-    props = build_props(plan, cast, durs, audio=_public(wav, "dialogue/voice.wav"))
-    _remotion(props, out)
+    render(plan, out)
     print("Xong:", out)
     return 0
 
