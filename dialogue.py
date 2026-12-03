@@ -130,8 +130,23 @@ def actor(cast: dict, cid: str, pose: str = "neutral", label: str = "") -> dict:
     elif name in set(c.get("facing_right") or []):
         facing = "right"
     # "tag": chữ trên nhãn bong bóng thoại, để "" là ẩn nhãn (Trọng 03/12: bỏ chữ FOMO)
-    return {"id": cid, "name": c.get("tag", c.get("name", cid)), "src": _public(f, f"cast/{cid}/{name}.png"), "facing": facing,
-            "mood": pose or "neutral", **({"label": label} if label else {})}
+    out = {"id": cid, "name": c.get("tag", c.get("name", cid)), "src": _public(f, f"cast/{cid}/{name}.png"), "facing": facing,
+           "mood": pose or "neutral", **({"label": label} if label else {})}
+    out.update(face_variants(cast, cid, name))
+    return out
+
+
+def face_variants(cast: dict, cid: str, name: str) -> dict:
+    """Trọng 03/12 (hoạt hình giới hạn): ảnh cùng tư thế nhưng miệng mở / mắt nhắm, nằm ở thư mục talk/ cạnh ảnh gốc.
+    Có thì nhân vật mở miệng theo giọng và chớp mắt; không có thì vẫn dựng bình thường."""
+    import mascot as MS
+    d = (MS.DIR if cid == "penguin" else ROOT / cast["characters"][cid]["dir"]) / "talk"
+    out = {}
+    for kind in ("mouth", "blink"):
+        f = d / f"{name}_{kind}.png"
+        if f.exists():
+            out[kind] = _public(f, f"cast/{cid}/{name}_{kind}.png")
+    return out
 
 
 def word_times(text: str, dur: float) -> list[dict]:
@@ -147,7 +162,50 @@ def word_times(text: str, dur: float) -> list[dict]:
     return out
 
 
-def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: str = "") -> dict:
+def beat_time(words: list[dict], at: str) -> float | None:
+    """Mốc giây của cụm chữ 'at' trong câu (chữ đầu của cụm)."""
+    want = [w.lower() for w in words_of(at)]
+    toks = [re.sub(r"[^\w%$.,]", "", w["t"].lower()).strip(".,") for w in words]
+    for i in range(len(toks)):
+        if [t for t in toks[i:i + len(want)]] == [re.sub(r"[^\w%$.,]", "", x).strip(".,") for x in want]:
+            return words[i]["s"]
+    return None
+
+
+SHOT_EVERY = 2.4   # giây: cứ khoảng này máy quay đổi cú một lần (video mẫu cắt 2 đến 3 giây)
+
+
+def plan_shots(scene: str, dur: float, cont: bool, cams: list[tuple[float, str]], words: list[dict]) -> list[dict]:
+    """Trọng 03/12: máy quay theo luật, không đứng im. Cú máy: wide (toàn), medium (trung), close (cận mặt người nói).
+    Câu mới cảnh mới mở bằng toàn, câu nối tiếp mở bằng trung; sau đó cứ khoảng SHOT_EVERY giây đổi cú, ưu tiên cắt
+    đúng ở đầu chữ (không cắt giữa chữ) và đúng các mốc 'cam' Trọng ghi trong kịch bản."""
+    if scene in ("versus", "end"):
+        return [{"t": 0, "shot": "wide"}]
+    seq = ["close", "medium", "close", "wide"] if scene != "bignum" else ["punch", "wide", "punch"]
+    shots = [{"t": 0, "shot": "medium" if cont else "wide"}]
+    fixed = sorted(cams)
+    starts = [w["s"] for w in words] or [0.0]
+    t, k = 0.0, 0
+    while True:
+        nxt = [c for c in fixed if c[0] > t + 0.6]
+        cand = t + SHOT_EVERY
+        if nxt and nxt[0][0] <= cand + 0.8:
+            t, shot = nxt[0][0], nxt[0][1]
+        else:
+            later = [s for s in starts if s >= cand - 0.3]
+            if not later:
+                break
+            t, shot = later[0], seq[k % len(seq)]
+            k += 1
+        if t > dur - 0.9:
+            break
+        if shot != shots[-1]["shot"]:
+            shots.append({"t": round(t, 3), "shot": shot})
+    return shots
+
+
+def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: str = "",
+                mouths: list[list[float]] | None = None) -> dict:
     lines = plan["lines"]
     durs = durs or [est_seconds(str(ln.get("text") or "")) for ln in lines]
     scenes, t = [], 0.0
@@ -165,6 +223,22 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
         for k in ("value", "label", "caption"):
             if ln.get(k):
                 item[k] = ln[k]
+        # miệng theo giọng thật (hoặc giả lập theo chữ khi chưa có giọng)
+        i_line = len(scenes)
+        item["speaker"]["talk"] = (mouths[i_line] if mouths and i_line < len(mouths) else mouth_from_words(item["words"], d))
+        # đổi tư thế giữa câu tại từ khoá ("beats": [{"at": "99%", "pose": "point", "cam": "close"}])
+        cams, poses = [], []
+        for b in ln.get("beats") or []:
+            bt = beat_time(item["words"], str(b.get("at", "")))
+            if bt is None:
+                continue
+            if b.get("pose"):
+                pa = actor(cast, ln["speaker"], b["pose"])
+                poses.append({"t": round(bt, 3), **{k: pa[k] for k in ("src", "mouth", "blink", "facing", "mood") if k in pa}})
+            if b.get("cam"):
+                cams.append((bt, b["cam"]))
+        if poses:
+            item["speaker"]["poses"] = poses
         for k in ("left", "right"):
             if ln.get(k):
                 item[k] = actor(cast, ln[k]["id"], ln[k].get("pose", "neutral"), ln[k].get("label", ""))
@@ -179,8 +253,9 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
                 old = last_src.get(act["id"])
                 if old and old != act["src"]:
                     act["prev"] = old
+        item["shots"] = plan_shots(sc, dur, bool(item.get("cont")), cams, item["words"])
         prev = (sc, bg, pair, left)
-        last_src = {a["id"]: a["src"] for a in [item["speaker"]] + item["others"]}
+        last_src = {a["id"]: (a.get("poses") or [a])[-1]["src"] for a in [item["speaker"]] + item["others"]}
         scenes.append(item)
         t += dur
     return {"comp": "Dialogue", "fps": FPS, "width": 1080, "height": 1920, "duration": round(t + 0.6, 3),
@@ -205,13 +280,47 @@ def _remotion(props: dict, out: Path, frames: str = ""):
     R.run_remotion(props, out, frames)
 
 
-def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]]:
-    """Đọc giọng từng câu thoại bằng giọng riêng của nhân vật, ghép thành 1 file. Trả (file wav, độ dài từng câu)."""
+def mouth_track(pcm: bytes, sr: int, fps: int = FPS) -> list[float]:
+    """Độ mở miệng 0..1 cho từng khung hình, đo từ độ to của giọng thật (16 bit mono).
+    Giữ chỗ trũng giữa các âm tiết để miệng đóng mở theo từng tiếng; lặng thì khép hẳn."""
+    import array
+    a = array.array("h", pcm)
+    step = max(1, int(sr / fps))
+    rms = []
+    for i in range(0, len(a), step):
+        seg = a[i:i + step]
+        rms.append((sum(x * x for x in seg) / max(1, len(seg))) ** 0.5 if seg else 0.0)
+    if not rms:
+        return []
+    ref = sorted(rms)[int(len(rms) * 0.95)] or 1.0
+    out, v = [], 0.0
+    for r in rms:   # làm mượt rất nhẹ: giữ lại chỗ trũng giữa các âm tiết (đó là lúc miệng khép)
+        x = min(1.0, r / ref)
+        v = 0.75 * x + 0.25 * v
+        out.append(round(0.0 if v < 0.1 else v, 2))
+    return out
+
+
+def mouth_from_words(words: list[dict], dur: float, fps: int = FPS) -> list[float]:
+    """Chưa có giọng (ảnh duyệt, bản không tiếng): giả lập mở miệng theo mốc chữ."""
+    n = int(dur * fps) + 1
+    out = [0.0] * n
+    for w in words:
+        a, b = int(w["s"] * fps), int(w["e"] * fps)
+        for k in range(a, min(n, b)):
+            ph = (k - a) / max(1, b - a)
+            out[k] = 0.9 if 0.15 < ph < 0.75 else 0.3
+    return out
+
+
+def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float], list[list[float]]]:
+    """Đọc giọng từng câu thoại bằng giọng riêng của nhân vật, ghép thành 1 file.
+    Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu)."""
     import insight_lab as L
     import video as V
     cfg = V.load_cfg()
     outdir.mkdir(parents=True, exist_ok=True)
-    pcm_all, durs, sr = b"", [], V.SR
+    pcm_all, durs, mouths, sr = b"", [], [], V.SR
     for i, ln in enumerate(plan["lines"]):
         voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
         d = outdir / f"{i:02d}"
@@ -221,6 +330,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
             sr = w.getframerate()
             pcm = w.readframes(w.getnframes())
         durs.append(round(len(pcm) / 2 / sr, 3))
+        mouths.append(mouth_track(pcm, sr))
         pcm_all += pcm + b"\x00\x00" * int(sr * GAP)
     out = outdir / "voice.wav"
     with wave.open(str(out), "wb") as w:
@@ -228,7 +338,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes(pcm_all)
-    return out, durs
+    return out, durs, mouths
 
 
 # ---------------------------------------------------------------------------
@@ -335,8 +445,8 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("dialogu
         cast = json.loads(json.dumps(cast))
         for c in cast["characters"].values():
             c["voice"] = voice
-    wav, durs = speak_lines(plan, cast, workdir)
-    props = build_props(plan, cast, durs, audio=_public(wav, "dialogue/voice.wav"))
+    wav, durs, mouths = speak_lines(plan, cast, workdir)
+    props = build_props(plan, cast, durs, audio=_public(wav, "dialogue/voice.wav"), mouths=mouths)
     _remotion(props, out)
     return {"path": out, "duration": props["duration"]}
 

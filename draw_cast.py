@@ -71,7 +71,8 @@ def codex_draw(job: dict, logdir: Path) -> bool:
     # "--": không có thì cờ -i nuốt luôn câu lệnh vẽ (lỗi đã gặp 03/12)
     r = subprocess.run(["codex", "exec", "--enable", "image_generation", "--skip-git-repo-check", "-s", "workspace-write",
                         "-C", str(work), "-i", str(work / "ref.png"), "--", ask],
-                       capture_output=True, text=True, timeout=900)
+                       capture_output=True, text=True, timeout=900,
+                       stdin=subprocess.DEVNULL)   # stdin để mở thì codex chờ đọc mãi (kẹt 03/12 16:02)
     (logdir / (job["id"].replace("/", "_") + ".log")).write_text((r.stdout or "") + (r.stderr or ""), encoding="utf-8")
     if not out.exists():
         cands = sorted((p for p in work.rglob("*.png") if p.name != "ref.png" and p.stat().st_mtime >= t0),

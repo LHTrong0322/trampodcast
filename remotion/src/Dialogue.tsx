@@ -1,19 +1,21 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, clamp, CountUp, FONT, useFonts, Word} from './ui';
-import {Mascot} from './Mascot';
+import {Mascot, PoseKey} from './Mascot';
 
 // Trọng 03/12: khuôn video đối thoại (docs/khuon-video-doi-thoai.md). Nhân vật penguin đứng trên nền minh hoạ,
 // thoại hiện thành bong bóng có tên người nói. Tối đa 5 kiểu cảnh: skit | teach | bignum | versus | end.
 // Vùng an toàn 9:16: trên 220, dưới 420, phải 140 điểm ảnh bị giao diện app che.
-export type Actor = {id: string; name: string; src: string; facing?: 'left' | 'right'; mood?: string; label?: string; prev?: string};
+export type Actor = {id: string; name: string; src: string; facing?: 'left' | 'right'; mood?: string; label?: string; prev?: string;
+  talk?: number[]; mouth?: string; blink?: string; poses?: PoseKey[]};
+export type Shot = {t: number; shot: 'wide' | 'medium' | 'close' | 'punch'};
 export type DScene = {
   scene: 'skit' | 'teach' | 'bignum' | 'versus' | 'end';
   start: number; dur: number; text: string; words?: Word[];
   speaker: Actor; others?: Actor[]; bg?: string;
   value?: string; label?: string; caption?: string;
   left?: Actor; right?: Actor;
-  cont?: boolean; speakerRight?: boolean;   // cảnh nối tiếp cùng nền: không nhảy vào lại, giữ chỗ đứng
+  cont?: boolean; speakerRight?: boolean; shots?: Shot[];   // cảnh nối tiếp cùng nền: không nhảy vào lại, giữ chỗ đứng
 };
 export type DialogueProps = {fps: number; width: number; height: number; duration: number; audio?: string;
   music?: string; scenes: DScene[]; brand?: {name?: string}; title?: string};
@@ -58,7 +60,44 @@ const Who: React.FC<{a: Actor; sc: DScene; talking: boolean; words?: Word[]; siz
   return (
     <Mascot m={{src: a.src, mood: a.mood || 'neutral', facing: a.facing || 'left'}} words={talking ? words : []} size={size}
       face={face} smooth listen={!talking} enterAnim={!sc.cont} offset={Math.round(sc.start * fps)} prev={a.prev}
+      talk={talking ? a.talk : []} mouthSrc={a.mouth} blinkSrc={a.blink} poses={talking ? a.poses : []}
       style={{left: x, bottom}} />
+  );
+};
+
+// Máy quay (Trọng 03/12): cảnh được cắt toàn / trung / cận theo danh sách cú máy, trong mỗi cú đẩy chậm vào.
+// Cắt là cắt thẳng (như phim), không phóng to từ từ. Phụ đề nằm NGOÀI máy quay nên không bị phóng theo.
+const ZOOM: Record<string, number> = {wide: 1, medium: 1.16, close: 1.42, punch: 1.12};
+const focusOf = (sc: DScene, W: number, H: number, shot: string): [number, number] => {
+  const other = (sc.others || [])[0];
+  if (sc.scene === 'skit') {
+    const size = other ? 640 : 760;
+    const x = !other ? (W - size) / 2 : sc.speakerRight ? W - size - 70 : 20;
+    return [x + size / 2, H - 740 - size * 0.62];
+  }
+  if (sc.scene === 'teach') return [W / 2, H - 740 - 720 * 0.62];
+  if (sc.scene === 'bignum') return shot === 'punch' ? [W / 2 - 50, 460] : [30 + 260, H - 760 - 520 * 0.62];
+  return [W / 2 - 70, H * 0.45];
+};
+const Cam: React.FC<{sc: DScene; W: number; H: number; children: React.ReactNode}> = ({sc, W, H, children}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const shots = sc.shots && sc.shots.length ? sc.shots : [{t: 0, shot: 'wide' as const}];
+  let i = 0;
+  while (i + 1 < shots.length && shots[i + 1].t <= t) i++;
+  const s0 = shots[i];
+  const s1 = i + 1 < shots.length ? shots[i + 1].t : sc.dur;
+  const push = interpolate(t, [s0.t, s1], [0, 1], clamp);
+  const z = (ZOOM[s0.shot] || 1) * (1 + 0.04 * push);
+  const [fx, fy] = focusOf(sc, W, H, s0.shot);
+  const cx = W / 2 - 70, cy = H * 0.4;   // đưa điểm nhìn về giữa phần trên khung (phần dưới để phụ đề)
+  const tx = Math.min(0, Math.max(W - z * W, cx - z * fx));
+  const ty = Math.min(0, Math.max(H - z * H, cy - z * fy));
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `translate(${tx}px, ${ty}px) scale(${z})`, transformOrigin: '0 0'}}>{children}</AbsoluteFill>
+    </AbsoluteFill>
   );
 };
 
@@ -72,7 +111,6 @@ const Skit: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
         x={sc.speakerRight ? 20 : W - size * 0.92 - 70} face={sc.speakerRight ? 'right' : 'left'} /> : null}
       <Who a={sc.speaker} sc={sc} talking words={sc.words} size={size} bottom={740}
         x={!other ? (W - size) / 2 : sc.speakerRight ? W - size - 70 : 20} face={sc.speakerRight ? 'left' : 'right'} />
-      <Bubble sc={sc} />
     </>
   );
 };
@@ -86,7 +124,6 @@ const Teach: React.FC<{sc: DScene; W: number}> = ({sc, W}) => (
         boxShadow: '0 10px 0 rgba(20,24,51,0.85)'}}>{sc.label}</div>
     </div> : null}
     <Who a={sc.speaker} sc={sc} talking words={sc.words} size={720} x={(W - 720) / 2} bottom={740} face="right" />
-    <Bubble sc={sc} />
   </>
 );
 
@@ -103,7 +140,6 @@ const BigNum: React.FC<{sc: DScene; W: number}> = ({sc, W}) => {
       </div>
       <Who a={sc.speaker} sc={sc} talking words={sc.words} size={520} x={30} bottom={760} face="right" />
       {react ? <Who a={react} sc={sc} talking={false} size={520} x={W - 520 - 120} bottom={760} face="left" /> : null}
-      <Bubble sc={sc} />
     </>
   );
 };
@@ -127,7 +163,6 @@ const Versus: React.FC<{sc: DScene; W: number; H: number}> = ({sc, W, H}) => {
       <div style={{position: 'absolute', left: half - 70, top: 900, width: 140, height: 140, borderRadius: 70, background: '#141833',
         color: '#FFD23F', fontFamily: FONT, fontWeight: 900, fontSize: 60, display: 'grid', placeItems: 'center',
         transform: `scale(${interpolate(f, [0, 8], [0.4, 1], clamp)})`}}>VS</div>
-      <Bubble sc={sc} />
     </>
   );
 };
@@ -144,7 +179,6 @@ const End: React.FC<{sc: DScene; W: number; brand?: string}> = ({sc, W, brand}) 
       x={(W - 140 - ((sc.others || []).length > 1 ? 480 : 600)) / 2 + ((sc.others || []).length === 1 ? 140 : 0)} bottom={720} face="right" />
     {sc.caption ? <div style={{position: 'absolute', top: 290, left: 60, right: 160, textAlign: 'center', fontFamily: FONT,
       fontWeight: 900, fontSize: 84, color: '#fff', textShadow: '0 6px 0 rgba(20,24,51,0.9)'}}>{sc.caption}</div> : null}
-    <Bubble sc={sc} />
     {brand ? <div style={{position: 'absolute', bottom: 330, left: 0, right: 140, textAlign: 'center', fontFamily: FONT,
       fontWeight: 800, fontSize: 36, color: '#fff'}}>{brand}</div> : null}
   </>
@@ -157,11 +191,14 @@ export const Dialogue: React.FC<DialogueProps> = (p) => {
     <AbsoluteFill style={{background: '#DDE7FA'}}>
       {p.scenes.map((sc, i) => (
         <Sequence key={i} from={Math.round(sc.start * p.fps)} durationInFrames={Math.max(1, Math.round(sc.dur * p.fps))}>
-          {sc.scene === 'teach' ? <Teach sc={sc} W={W} />
-            : sc.scene === 'bignum' ? <BigNum sc={sc} W={W} />
-            : sc.scene === 'versus' ? <Versus sc={sc} W={W} H={H} />
-            : sc.scene === 'end' ? <End sc={sc} W={W} brand={p.brand?.name} />
-            : <Skit sc={sc} W={W} />}
+          <Cam sc={sc} W={W} H={H}>
+            {sc.scene === 'teach' ? <Teach sc={sc} W={W} />
+              : sc.scene === 'bignum' ? <BigNum sc={sc} W={W} />
+              : sc.scene === 'versus' ? <Versus sc={sc} W={W} H={H} />
+              : sc.scene === 'end' ? <End sc={sc} W={W} brand={p.brand?.name} />
+              : <Skit sc={sc} W={W} />}
+          </Cam>
+          <Bubble sc={sc} />
         </Sequence>
       ))}
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}

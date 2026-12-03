@@ -1,0 +1,10 @@
+{"title": "thử nghiệm hoạt hình giới hạn", "lines": [
+ {"scene": "skit", "bg": "wood_room", "speaker": "penguin", "pose": "sad",
+  "text": "Huyền thoại Warren Buffett vừa rời xa chúng ta.", "with": [{"id": "buffett", "pose": "wave"}]},
+ {"scene": "bignum", "bg": "wood_room", "speaker": "penguin", "pose": "explain", "value": "99%", "label": "tài sản cụ hứa cho đi",
+  "text": "Với khối tài sản hơn 100 tỷ đô, cụ hứa cho đi 99%.", "with": [{"id": "fomo", "pose": "shock"}],
+  "beats": [{"at": "99%", "pose": "point", "cam": "punch"}]},
+ {"scene": "skit", "bg": "wood_room", "speaker": "penguin", "pose": "explain",
+  "text": "Cụ đã rời đi, nhưng di sản cụ để lại còn đáng giá hơn số tiền đó gấp trăm lần.", "with": [{"id": "buffett", "pose": "neutral"}],
+  "beats": [{"at": "di sản", "cam": "close"}, {"at": "gấp trăm lần", "pose": "point", "cam": "close"}]}
+]}

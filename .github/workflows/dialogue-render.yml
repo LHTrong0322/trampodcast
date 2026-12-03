@@ -1,0 +1,105 @@
+name: Dựng video khuôn đối thoại
+
+# Trọng 03/12/2026: dựng có giọng thì chạy trên GitHub (có key Gemini, ffmpeg), không dựng tay trên Mac.
+# Nhận 1 kịch bản JSON khuôn đối thoại (docs/khuon-video-doi-thoai.md), đọc giọng, dựng 1 lần,
+# gửi video về Telegram để Trọng xem. KHÔNG đăng lên YouTube/Facebook/TikTok.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "đường dẫn kịch bản JSON, vd scripts/buffett-tribute-dialogue.json"
+        required: true
+      voice:
+        description: "ép 1 giọng cho mọi nhân vật (để trống = giọng riêng từng nhân vật trong cast.json)"
+        required: false
+        default: ""
+      note:
+        description: "ghi chú gửi kèm video trên Telegram"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dialogue-render   # hàng riêng, không đụng hàng "podcast"
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+      GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+      GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+      GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+      GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+      GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+      GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+      GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+      GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cài thư viện + ffmpeg
+        run: |
+          pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
+      - name: Cài Remotion (bộ dựng video)
+        working-directory: remotion
+        run: npm ci --silent
+
+      - name: Đọc giọng + dựng
+        env:
+          IN_SCRIPT: ${{ github.event.inputs.script }}
+          IN_VOICE: ${{ github.event.inputs.voice }}
+        run: |
+          mkdir -p out
+          python - <<'EOF'
+          import json, os
+          from pathlib import Path
+          import dialogue as D
+          plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
+          res = D.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
+          print("Xong", res)
+          EOF
+
+      - name: Gửi Telegram
+        env:
+          IN_SCRIPT: ${{ github.event.inputs.script }}
+          IN_NOTE: ${{ github.event.inputs.note }}
+        run: |
+          python - <<'EOF'
+          import os
+          from pathlib import Path
+          import insight_publish as PB
+          cap = f"🎬 Khuôn đối thoại: {os.environ['IN_SCRIPT']}\n{os.environ.get('IN_NOTE', '')}".strip()
+          PB.tg_video(Path("out/video.mp4"), cap)
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dialogue-video
+          path: out/video.mp4
+          retention-days: 14
+
+      - name: Báo lỗi vào Telegram
+        if: failure()
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Dựng khuôn đối thoại bị lỗi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

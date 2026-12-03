@@ -11,55 +11,74 @@ export type MascotInfo = {src: string; mood: string; facing?: 'left' | 'right'};
 //   offset: số khung từ đầu video tới đầu cảnh, để nhịp thở, nhịp lắc liền mạch qua các cảnh (không nhảy cóc khi đổi câu).
 //   prev: ảnh tư thế ở câu trước, mờ dần sang tư thế mới thay vì đổi cái rụp.
 //   listen: đang nghe người khác nói (gật gù chậm). enterAnim: false = đã đứng sẵn trong khung từ câu trước.
+export type PoseKey = {t: number; src: string; mouth?: string; blink?: string; facing?: 'left' | 'right'; mood?: string};
+
 export const Mascot: React.FC<{m: MascotInfo; words?: Word[]; size: number; style: React.CSSProperties; face?: 'left' | 'right'; still?: boolean;
-  smooth?: boolean; listen?: boolean; enterAnim?: boolean; offset?: number; prev?: string}> = (p) => {
+  smooth?: boolean; listen?: boolean; enterAnim?: boolean; offset?: number; prev?: string;
+  talk?: number[]; mouthSrc?: string; blinkSrc?: string; poses?: PoseKey[]}> = (p) => {
   if (p.smooth && !p.still) {
     return <SmoothMascot {...p} />;
   }
   return <ClassicMascot {...p} />;
 };
 
+// Trọng 03/12 (hoạt hình giới hạn): cái "sống" nằm BÊN TRONG nhân vật, không phải nhún cả tấm ảnh.
+//   talk: độ mở miệng 0..1 từng khung (đo từ giọng thật) -> đổi sang ảnh miệng mở (mouthSrc).
+//   blinkSrc: ảnh mắt nhắm, chớp mỗi 3 đến 5 giây. poses: đổi tư thế giữa câu tại từ khoá.
+//   Thân chỉ thở và lắc rất nhẹ, nhổm theo độ to giọng (không còn nhún giật theo từng chữ).
 const SmoothMascot: React.FC<{m: MascotInfo; words?: Word[]; size: number; style: React.CSSProperties; face?: 'left' | 'right';
-  listen?: boolean; enterAnim?: boolean; offset?: number; prev?: string}> = ({
-  m, words = [], size, style, face = 'right', listen = false, enterAnim = true, offset = 0, prev,
+  listen?: boolean; enterAnim?: boolean; offset?: number; prev?: string; talk?: number[]; mouthSrc?: string; blinkSrc?: string;
+  poses?: PoseKey[]}> = ({
+  m, words = [], size, style, face = 'right', listen = false, enterAnim = true, offset = 0, prev, talk = [], mouthSrc, blinkSrc, poses = [],
 }) => {
   const lf = useCurrentFrame();            // khung trong cảnh
   const {fps} = useVideoConfig();
   const t = lf / fps;
   const g = (lf + offset) / fps;           // giờ chung cả video
-  const mood = m.mood || 'neutral';
-  // vào khung: trượt lên êm, không nảy
   const enter = enterAnim ? spring({frame: lf, fps, config: {damping: 20, stiffness: 110}}) : 1;
-  // đang nói: bật lên mượt ở chữ đầu, tắt mượt sau chữ cuối
+  // tư thế hiện tại (đổi giữa câu) và tư thế ngay trước để mờ dần sang
+  const base: PoseKey = {t: 0, src: m.src, mouth: mouthSrc, blink: blinkSrc, facing: m.facing, mood: m.mood};
+  const keys = [base, ...poses].filter((k) => k.t <= t);
+  const cur = keys[keys.length - 1];
+  const before = keys.length > 1 ? keys[keys.length - 2].src : prev;
+  const since = lf - Math.round(cur.t * fps);
+  const mix = before && before !== cur.src ? interpolate(since, [0, 5], [0, 1], clamp) : 1;
+  const mood = cur.mood || 'neutral';
+  // miệng: theo giọng thật
+  const amp = talk[lf] ?? 0;
+  const ampS = [0, 1, 2, 3].reduce((a, k) => a + (talk[lf - k] ?? 0), 0) / 4;
+  // há khi giọng đủ to; há liền 4 khung thì khép 1 khung (kiểu hoạt hình, tránh há mồm đứng im)
+  let run = 0;
+  while (run < 30 && (talk[lf - run] ?? 0) > 0.5) run++;
+  const open = amp > 0.5 && run % 5 !== 4 && !!cur.mouth;
+  // chớp mắt: mỗi nhân vật một nhịp riêng (theo tên ảnh), không chớp lúc đang mở miệng
+  const seed = (cur.src.length * 37) % 100 / 100;
+  const period = 3.2 + seed * 1.8;
+  const blink = !!cur.blink && !open && ((g + seed * period) % period) < 0.13;
   const w0 = words.length ? words[0].s : 99;
   const w1 = words.length ? words[words.length - 1].e : -1;
   const speaking = words.length ? interpolate(t, [w0 - 0.15, w0 + 0.25, w1, w1 + 0.4], [0, 1, 1, 0], clamp) : 0;
-  // nhịp nói: sóng sin khoảng 2,4 lần mỗi giây (gần nhịp âm tiết), biên độ theo "speaking" nên không có cú bật nào
-  const wave = 0.5 - 0.5 * Math.cos(2 * Math.PI * 2.4 * t);
-  const talk = speaking * wave;
-  const lean = speaking * (face === 'right' ? 1 : -1) * 3;
-  const sway = Math.sin(2 * Math.PI * g / 3.1) * 1.4;                         // lắc nhẹ liên tục
-  const breathe = Math.sin(2 * Math.PI * g / 2.6);                             // thở
-  const nod = listen ? Math.sin(2 * Math.PI * g / 1.9) * 1.6 : 0;             // người nghe gật gù
-  const moodTilt = mood === 'think' ? 5 : ['sad', 'chart_down', 'rekt', 'cry'].includes(mood) ? -3 : 0;
-  const flip = (m.facing || 'left') !== face ? -1 : 1;
-  const sy = 1 + breathe * 0.01 + talk * 0.045;
-  const sx = 1 - breathe * 0.005 - talk * 0.012;
-  const lift = -talk * size * 0.025;
-  // đổi tư thế: tư thế cũ mờ đi, tư thế mới hiện ra trong 0,25 giây, kèm nhún nhẹ một nhịp
-  const mix = prev && prev !== m.src ? interpolate(lf, [0, 6], [0, 1], clamp) : 1;
-  const morph = prev && prev !== m.src ? Math.sin(mix * Math.PI) * 0.03 : 0;
+  const lean = speaking * (face === 'right' ? 1 : -1) * 2;
+  const sway = Math.sin(2 * Math.PI * g / 3.1) * 0.8;
+  const breathe = Math.sin(2 * Math.PI * g / 2.6);
+  const nod = listen ? Math.sin(2 * Math.PI * g / 1.9) * 1.2 : 0;
+  const moodTilt = mood === 'think' ? 4 : ['sad', 'chart_down', 'rekt', 'cry'].includes(mood) ? -2 : 0;
+  const flip = (cur.facing || 'left') !== face ? -1 : 1;
+  const sy = 1 + breathe * 0.008 + ampS * 0.012;
+  const sx = 1 - breathe * 0.004;
+  const lift = -ampS * size * 0.01;
   const img = (src: string, o: number) => (
     <Img src={staticFile(src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain',
-      objectPosition: 'bottom', opacity: o, transform: `scale(${(sx - morph * 0.5) * flip}, ${sy + morph})`, transformOrigin: '50% 100%',
+      objectPosition: 'bottom', opacity: o, transform: `scale(${sx * flip}, ${sy})`, transformOrigin: '50% 100%',
       filter: 'drop-shadow(0 10px 18px rgba(20,24,51,0.18))'}} />
   );
+  const shown = open ? cur.mouth! : blink ? cur.blink! : cur.src;
   return (
     <div style={{position: 'absolute', width: size, height: size, ...style, pointerEvents: 'none',
       transform: `translateY(${(1 - enter) * size * 0.35 + lift}px) rotate(${moodTilt + lean + sway + nod}deg)`,
       transformOrigin: '50% 100%', opacity: interpolate(enter, [0, 0.4], [0, 1], clamp)}}>
-      {mix < 1 && prev ? img(prev, 1) : null}   {/* ảnh cũ giữ đậm, ảnh mới hiện dần đè lên: không bị nhìn xuyên */}
-      {img(m.src, mix)}
+      {mix < 1 && before ? img(before, 1) : null}
+      {img(shown, mix)}
     </div>
   );
 };
