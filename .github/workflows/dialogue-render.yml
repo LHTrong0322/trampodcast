@@ -81,7 +81,7 @@ jobs:
 
       - name: Cài thư viện + ffmpeg
         run: |
-          pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
+          pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy faster-whisper   # tts_qa nghe lại giọng bằng whisper
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Cài Remotion (bộ dựng video)
