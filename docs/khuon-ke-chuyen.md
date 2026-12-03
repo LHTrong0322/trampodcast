@@ -1,0 +1,42 @@
+# Khuôn kể chuyện kiểu Lóng (03/12/2026)
+
+Trọng xem bản Buffett khuôn đối thoại và chê "chữ và hình không liên quan". Tham khảo video Lóng (youtube a_YB3hTgGSE), Trọng muốn đúng chất đó.
+
+## Lóng làm gì, mình làm theo thế nào
+
+| Lóng | Khuôn mới (story.py + remotion/src/Story.tsx) |
+|---|---|
+| Giọng kể ở ngoài, không bong bóng, không phụ đề | Giọng Ludo@kol đọc ngoài khung, không bong bóng, không phụ đề |
+| Câu nào cũng có hình riêng | Mỗi câu đọc có 1 đến 4 "cú hình", cú thứ 2 trở đi đổi đúng lúc đọc tới cụm chữ "at" |
+| Món trong hình hiện ra đúng lúc nói tới | Mỗi món có "at", mốc giây lấy từ giọng thật bằng Whisper |
+| Bảng trắng infographic: tiêu đề, icon, số to, nguồn | Cú hình "board": tiêu đề gạch vàng, từng ô icon + số + chú thích hiện dần, dòng nguồn |
+| 1 bộ tranh vẽ tay dùng đi dùng lại (cùng phố, cùng nhân vật) | Bộ đồ nghề cố định assets/kit, máy tự ghép cảnh |
+| Linh vật thò vào phản ứng | "cameo": Smart Penguin thò từ góc dưới vài giây |
+| Tiếng bụp, tiếng vút | Máy tự tổng hợp tiếng bụp mỗi lần 1 món bật ra, tiếng vút lúc đổi hình |
+
+## Vì sao tranh đồng đều (cái Trọng bảo "fix triệt để")
+
+Không vẽ tranh mới cho từng video nữa. Chỉ có 1 bộ đồ nghề:
+- `assets/kit/sets/`: phông trống (con phố, ngân hàng, sàn giao dịch, nhà, văn phòng, Fed, trường quay, công viên, biển, thành phố đêm) + 3 phông cũ.
+- `assets/kit/props/`: khoảng 75 đạo cụ nền trong suốt, CHỈ thuộc chủ đề kênh (coin, tiền, vàng, ví, biểu đồ, ngân hàng, Fed, ETF, AI chip, bài học đầu tư...). Không có xe cộ, thể thao, nấu ăn.
+- Nhân vật: Smart Penguin (thêm 10 tư thế thò vào: peek, popcorn, calculator...), FOMO, cụ Buffett.
+- Mọi món vẽ theo CÙNG 1 tờ mẫu nét `assets/kit/style_sheet.png` (phòng gỗ, Smart Penguin, FOMO, cụ Buffett, tranh ngân hàng).
+
+Video sau cần món chưa có: `python story.py check` báo "THIẾU ...", thêm 1 dòng vào `assets/kit/kit.json`, chạy `python draw_kit.py --first <tên>` trên Mac (Codex gói Plus). Món mới ở lại trong bộ cho mọi video sau, nên bộ ngày càng đủ và video càng nhanh.
+
+Duyệt cả bộ: mở `assets/kit/review.html` (chạy `python draw_kit.py --sheet` để làm mới). Món chưa đạt: `python draw_kit.py --redo props/<tên>`.
+
+## Lệnh
+
+    python story.py check  scripts/buffett-story.json
+    STORY_DRAFT=1 python story.py stills scripts/buffett-story.json out/   # duyệt nháp kể cả khi bộ còn thiếu món
+    python story.py render scripts/buffett-story.json out.mp4             # chạy trên GitHub (có key Gemini)
+
+Dựng trên GitHub: sửa `render-requests/dung.json` thành `{"script": "scripts/buffett-story.json", "note": "..."}` rồi push. Workflow dialogue-render.yml thấy `"kind": "story"` thì dùng story.py, không thì dùng khuôn đối thoại cũ.
+
+## Kịch bản
+
+Xem ví dụ đầy đủ `scripts/buffett-story.json`. Mỗi câu: `text` (lời đọc), `shots` (cú hình), `cameo` (tuỳ chọn).
+- scene: `set`, `things` (món: tên đạo cụ hoặc "nhân vật/tư thế", x, y là chân món tính theo tỉ lệ khung, h là chiều cao), `labels` (nhãn chữ ngắn).
+- board: `title`, `items` (icon, big, text, count để đếm số), `layout` (single, row, list, steps), `source`.
+- split: `top`, `bottom` là 2 cảnh nhỏ, mỗi cảnh có `label`, `labelColor`, `labelAt`.

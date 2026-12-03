@@ -265,7 +265,9 @@ def plan_shots(scene: str, dur: float, cont: bool, cams: list[tuple[float, str]]
 
 
 def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: str = "",
-                mouths: list[list[float]] | None = None) -> dict:
+                mouths: list[list[float]] | None = None, heard: list[list[dict] | None] | None = None) -> dict:
+    """heard: mốc chữ từng câu đo từ giọng thật (Whisper). Có thì phụ đề, cảnh chèn, đổi tư thế bám đúng lúc nói tới từ khoá;
+    không có (ảnh duyệt, Whisper lỗi) thì ước theo độ dài chữ."""
     lines = plan["lines"]
     durs = durs or [est_seconds(str(ln.get("text") or "")) for ln in lines]
     scenes, t = [], 0.0
@@ -276,7 +278,9 @@ def build_props(plan: dict, cast: dict, durs: list[float] | None = None, audio: 
         bg = ln.get("bg") or BG_DEFAULT.get(sc, "studio")
         bgf = ROOT / "assets" / "cast" / "bg" / f"{bg}.png"
         dur = round(d + GAP, 3)
-        item = {"scene": sc, "start": round(t, 3), "dur": dur, "text": ln["text"], "words": word_times(ln["text"], d),
+        i_ln = len(scenes)
+        real = heard[i_ln] if heard and i_ln < len(heard) else None
+        item = {"scene": sc, "start": round(t, 3), "dur": dur, "text": ln["text"], "words": real or word_times(ln["text"], d),
                 "speaker": actor(cast, ln["speaker"], ln.get("pose", "neutral")),
                 "others": [actor(cast, w["id"], w.get("pose", "neutral")) for w in ln.get("with") or []],
                 "bg": _public(bgf, f"cast/bg/{bg}.png") if bgf.exists() else ""}
@@ -399,14 +403,25 @@ def mouth_from_words(words: list[dict], dur: float, fps: int = FPS) -> list[floa
     return mouth_beats(env)
 
 
-def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float], list[list[float]]]:
+def heard_times(text: str, pcm: bytes, sr: int, dur: float) -> list[dict] | None:
+    """Trọng 03/12 ("chữ và hình không liên quan"): mốc từng chữ theo giọng THẬT bằng Whisper, như video insight.
+    Lỗi, chưa cài Whisper hoặc nghe khớp dưới 50% thì trả None (dùng cách ước theo độ dài chữ)."""
+    try:
+        import word_align as WA
+        return WA.align(words_of(text), WA.heard_words(pcm, sr), dur)
+    except Exception as ex:
+        print(f"   ! khớp chữ theo giọng thật lỗi: {str(ex)[:150]}", file=sys.stderr)
+        return None
+
+
+def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại bằng giọng riêng của nhân vật, ghép thành 1 file.
-    Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu)."""
+    Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu, mốc chữ thật từng câu hoặc None)."""
     import insight_lab as L
     import video as V
     cfg = V.load_cfg()
     outdir.mkdir(parents=True, exist_ok=True)
-    pcm_all, durs, mouths, sr = b"", [], [], V.SR
+    pcm_all, durs, mouths, heard, sr = b"", [], [], [], V.SR
     for i, ln in enumerate(plan["lines"]):
         voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
         d = outdir / f"{i:02d}"
@@ -417,6 +432,9 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
             pcm = w.readframes(w.getnframes())
         durs.append(round(len(pcm) / 2 / sr, 3))
         mouths.append(mouth_track(pcm, sr))
+        hw = heard_times(ln["text"], pcm, sr, durs[-1])
+        heard.append(hw)
+        print(f"   câu {i + 1}: mốc chữ {'theo giọng thật' if hw else 'ước theo độ dài chữ'}", flush=True)
         pcm_all += pcm + b"\x00\x00" * int(sr * GAP)
     out = outdir / "voice.wav"
     with wave.open(str(out), "wb") as w:
@@ -424,7 +442,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes(pcm_all)
-    return out, durs, mouths
+    return out, durs, mouths, heard
 
 
 # ---------------------------------------------------------------------------
@@ -555,8 +573,8 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("dialogu
         cast = json.loads(json.dumps(cast))
         for c in cast["characters"].values():
             c["voice"] = voice
-    wav, durs, mouths = speak_lines(plan, cast, workdir)
-    props = build_props(plan, cast, durs, audio=_public(wav, "dialogue/voice.wav"), mouths=mouths)
+    wav, durs, mouths, heard = speak_lines(plan, cast, workdir)
+    props = build_props(plan, cast, durs, audio=_public(wav, "dialogue/voice.wav"), mouths=mouths, heard=heard)
     _remotion(props, out)
     return {"path": out, "duration": props["duration"]}
 

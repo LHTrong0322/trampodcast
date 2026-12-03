@@ -1,0 +1,329 @@
+"""Trọng 03/12: khuôn "kể chuyện kiểu Lóng" (docs/khuon-ke-chuyen.md).
+
+Khác khuôn đối thoại cũ: giọng đọc ở ngoài khung, không bong bóng chữ, không phụ đề. Câu nào cũng có hình riêng,
+và từng món trong hình bật ra đúng lúc giọng đọc tới chữ đó (mốc chữ đo từ giọng thật bằng Whisper).
+Mọi hình ghép từ bộ đồ nghề cố định assets/kit (phông trống, nhân vật, đạo cụ cùng 1 nét vẽ), không vẽ tranh mới cho từng video.
+
+Kịch bản (JSON):
+    {"kind": "story", "title": "...", "lines": [
+      {"text": "Lời đọc của câu này.",
+       "shots": [
+         {"kind": "scene", "set": "wood_room",
+          "things": [{"id": "buffett/wave", "x": 0.5}, {"id": "heart", "x": 0.8, "y": 0.4, "at": "rời xa"}],
+          "labels": [{"text": "1930 · 2026", "x": 0.5, "y": 0.2, "at": "..."}]},
+         {"at": "100 tỷ đô", "kind": "board", "title": "Tài sản của cụ",
+          "items": [{"at": "100 tỷ đô", "icon": "money_bag", "big": "100+ tỷ $", "text": "tài sản"}], "source": "Forbes"},
+         {"at": "...", "kind": "split", "top": {"set": "...", "things": [...], "label": "..."}, "bottom": {...}}],
+       "cameo": {"at": "...", "pose": "popcorn", "side": "right", "dur": 2.5}}]}
+
+    "at": cụm chữ có NGUYÊN VĂN trong "text" của câu đó, món đó hiện ra đúng lúc đọc tới cụm này.
+    "id" của món: tên đạo cụ trong assets/kit/kit.json ("money_bag") hoặc "<nhân vật>/<tư thế>" ("fomo/panic", "penguin/explain").
+
+    python story.py check  kịch_bản.json          # kiểm luật, báo món còn thiếu trong bộ
+    python story.py stills kịch_bản.json out/     # khung ảnh tĩnh để duyệt (chưa đọc giọng)
+    python story.py render kịch_bản.json out.mp4  # đọc giọng, khớp mốc chữ, dựng (chạy trên GitHub)
+"""
+from __future__ import annotations
+
+import json
+import math
+import struct
+import sys
+import wave
+from pathlib import Path
+
+import dialogue as D
+
+ROOT = Path(__file__).resolve().parent
+KIT = ROOT / "assets" / "kit"
+FPS = 30
+GAP = 0.25
+ACTOR_H = 0.40     # nhân vật cao 40% khung nếu kịch bản không ghi
+PROP_H = 0.20
+
+
+def load_kit() -> dict:
+    return json.loads((KIT / "kit.json").read_text(encoding="utf-8"))
+
+
+def asset(kit: dict, cast: dict, ident: str) -> tuple[Path | None, str, bool]:
+    """Tìm file của 1 món. Trả (file hoặc None nếu thiếu, đường dẫn trong public, có phải nhân vật không)."""
+    if "/" in ident:
+        cid, pose = ident.split("/", 1)
+        if cid not in cast["characters"]:
+            return None, "", True
+        if cid == "penguin":
+            f = D.ROOT / "assets" / "mascot" / f"{pose}.png"
+        else:
+            f = ROOT / cast["characters"][cid]["dir"] / f"{pose}.png"
+        if not f.exists():
+            return None, "", True
+        closed = f.parent / "talk" / f"{pose}_closed.png"   # đứng im thì dùng bản mỏ khép (ảnh gốc nhiều tư thế há miệng)
+        if closed.exists():
+            f = closed
+        return f, f"kit/cast/{cid}/{f.name}", True
+    f = KIT / "props" / f"{ident}.png"
+    return (f if f.exists() else None), f"kit/props/{ident}.png", False
+
+
+def set_file(kit: dict, name: str) -> Path | None:
+    s = kit["sets"].get(name)
+    if not s:
+        return None
+    f = ROOT / s["file"] if "file" in s else KIT / "sets" / f"{name}.jpg"
+    return f if f.exists() else None
+
+
+def check(plan: dict, kit: dict, cast: dict) -> tuple[list[str], list[str]]:
+    """Lỗi (không dựng được) và món còn thiếu trong bộ (cần vẽ thêm bằng draw_kit.py)."""
+    err, missing = [], []
+    lines = plan.get("lines") or []
+    if not lines:
+        err.append("kịch bản không có câu nào")
+
+    def need_at(at, text, where):
+        if at and at.lower() not in text.lower():
+            err.append(f"{where}: cụm \"{at}\" không có nguyên văn trong câu")
+
+    def scene_ok(s, text, where):
+        if s.get("set") and not set_file(kit, s["set"]):
+            missing.append(f"sets/{s['set']}")
+        for th in s.get("things") or []:
+            if not asset(kit, cast, th["id"])[0]:
+                missing.append(th["id"] if "/" in th["id"] else f"props/{th['id']}")
+            need_at(th.get("at"), text, where)
+        for lb in s.get("labels") or []:
+            need_at(lb.get("at"), text, where)
+        need_at(s.get("labelAt"), text, where)
+
+    for i, ln in enumerate(lines, 1):
+        text = ln.get("text", "")
+        shots = ln.get("shots") or []
+        if not shots:
+            err.append(f"câu {i}: không có hình")
+        for j, sh in enumerate(shots):
+            where = f"câu {i} hình {j + 1}"
+            if j and not sh.get("at"):
+                err.append(f"{where}: hình thứ 2 trở đi phải có \"at\"")
+            need_at(sh.get("at"), text, where)
+            k = sh.get("kind", "scene")
+            if k == "scene":
+                scene_ok(sh, text, where)
+            elif k == "split":
+                for side in ("top", "bottom"):
+                    scene_ok(sh.get(side) or {}, text, where)
+            elif k == "board":
+                for it in sh.get("items") or []:
+                    need_at(it.get("at"), text, where)
+                    if it.get("icon") and not asset(kit, cast, it["icon"])[0]:
+                        missing.append(it["icon"] if "/" in it["icon"] else f"props/{it['icon']}")
+            else:
+                err.append(f"{where}: kiểu hình \"{k}\" không có")
+        cm = ln.get("cameo")
+        if cm:
+            need_at(cm.get("at"), text, f"câu {i} cameo")
+            if not asset(kit, cast, "penguin/" + cm.get("pose", ""))[0]:
+                missing.append("penguin/" + cm.get("pose", ""))
+    return err, sorted(set(missing))
+
+
+def _at(words: list[dict], at: str | None, start: float, default: float) -> float:
+    if not at:
+        return default
+    bt = D.beat_time(words, at)
+    return round(start + bt, 3) if bt is not None else default
+
+
+def build_props(plan: dict, durs: list[float] | None = None, heard: list | None = None, audio: str = "") -> dict:
+    kit, cast = load_kit(), D.load_cast()
+    lines = plan["lines"]
+    durs = durs or [D.est_seconds(ln["text"]) for ln in lines]
+    shots, cameos, pops, t = [], [], [], 0.0
+    for i, (ln, d) in enumerate(zip(lines, durs)):
+        real = heard[i] if heard and i < len(heard) else None
+        words = real or D.word_times(ln["text"], d)
+        for j, sh in enumerate(ln["shots"]):
+            st = t if j == 0 else _at(words, sh.get("at"), t, t + d * j / len(ln["shots"]))
+            shots.append({"_abs": st, "_spec": sh, "_words": words, "_line_start": t})
+        cm = ln.get("cameo")
+        if cm and asset(kit, cast, "penguin/" + cm["pose"])[0]:
+            ct = _at(words, cm.get("at"), t, t + 0.3)
+            f, pub, _ = asset(kit, cast, "penguin/" + cm["pose"])
+            import mascot as MS
+            right_facing = cm["pose"] in set(MS._manifest().get("FACING_RIGHT", []))
+            side = cm.get("side", "right")
+            cameos.append({"t": ct, "dur": float(cm.get("dur", 2.6)), "src": D._public(f, pub), "side": side,
+                           # nhìn vào giữa khung: đứng góc phải thì quay mặt sang trái
+                           "flip": (side == "right") == right_facing})
+            pops.append(ct)
+        t = round(t + d + GAP, 3)
+    total = round(t + 0.5, 3)
+
+    def thing(th: dict, s0: float, words, ls, k: int, actor_default_y=0.9) -> dict:
+        f, pub, is_actor = asset(kit, cast, th["id"])
+        rel = max(0.0, _at(words, th.get("at"), ls, s0 + 0.08 * k) - s0)
+        if th.get("at"):
+            pops.append(s0 + rel)
+        out = {"src": D._public(f, pub), "x": th.get("x", 0.5), "y": th.get("y", actor_default_y if is_actor else 0.62),
+               "h": th.get("h", ACTOR_H if is_actor else PROP_H), "t": round(rel, 3)}
+        for key in ("flip", "anim", "idle", "rot", "z"):
+            if key in th:
+                out[key] = th[key]
+        if "out" in th:   # biến mất tại cụm chữ khác
+            out["out"] = round(max(0.1, _at(words, th["out"], ls, s0 + 99) - s0), 3)
+        if is_actor and "idle" not in out:
+            out["idle"] = "breathe"
+        if not is_actor and "idle" not in out:
+            out["idle"] = "float"
+        return out
+
+    def scene(sp: dict, s0: float, words, ls) -> dict:
+        o = {}
+        if sp.get("set") and set_file(kit, sp["set"]):
+            sf = set_file(kit, sp["set"])
+            o["set"] = D._public(sf, f"kit/sets/{sf.name}")
+        # món chưa vẽ (chỉ xảy ra khi duyệt nháp, bản dựng thật bị check chặn trước) thì bỏ qua
+        o["things"] = [thing(th, s0, words, ls, k) for k, th in enumerate(sp.get("things") or []) if asset(kit, cast, th["id"])[0]]
+        o["labels"] = []
+        for lb in sp.get("labels") or []:
+            rel = max(0.0, _at(words, lb.get("at"), ls, s0 + 0.3) - s0)
+            pops.append(s0 + rel)
+            o["labels"].append({**{k: v for k, v in lb.items() if k != "at"}, "t": round(rel, 3)})
+        for k in ("zoom", "focus", "tint", "label", "labelColor"):
+            if k in sp:
+                o[k] = sp[k]
+        if sp.get("label"):
+            o["labelT"] = round(max(0.0, _at(words, sp.get("labelAt"), ls, s0 + 0.2) - s0), 3)
+            pops.append(s0 + o["labelT"])
+        return o
+
+    out_shots = []
+    for n, s in enumerate(shots):
+        end = shots[n + 1]["_abs"] if n + 1 < len(shots) else total
+        sp, s0, words, ls = s["_spec"], s["_abs"], s["_words"], s["_line_start"]
+        o = {"start": s0, "dur": round(end - s0, 3), "kind": sp.get("kind", "scene")}
+        if o["kind"] == "scene":
+            o.update(scene(sp, s0, words, ls))
+        elif o["kind"] == "split":
+            o["top"] = scene(sp.get("top") or {}, s0, words, ls)
+            o["bottom"] = scene(sp.get("bottom") or {}, s0, words, ls)
+        else:
+            o["title"] = sp.get("title", "")
+            items = []
+            for k, it in enumerate(sp.get("items") or []):
+                rel = max(0.35 if o["title"] else 0.0, _at(words, it.get("at"), ls, s0 + 0.5 + 0.6 * k) - s0)
+                pops.append(s0 + rel)
+                x = {kk: v for kk, v in it.items() if kk not in ("at", "icon")}
+                if it.get("icon") and asset(kit, cast, it["icon"])[0]:
+                    f, pub, _ = asset(kit, cast, it["icon"])
+                    x["icon"] = D._public(f, pub)
+                items.append({**x, "t": round(rel, 3)})
+            o["items"] = items
+            for k in ("layout", "source", "accent"):
+                if k in sp:
+                    o[k] = sp[k]
+        out_shots.append(o)
+    return {"comp": "Story", "fps": FPS, "width": 1080, "height": 1920, "duration": total, "audio": audio,
+            "shots": out_shots, "cameos": cameos, "_pops": sorted(pops), "_cuts": [s["start"] for s in out_shots[1:]],
+            "brand": {"name": "Smart Penguin Insights"}}
+
+
+def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr: int = 24000) -> Path:
+    """Tiếng 'bụp' nhỏ mỗi lần 1 món bật ra và tiếng 'vút' lúc đổi hình, như video Lóng. Tổng hợp bằng code, không cần file âm thanh."""
+    import random
+    buf = [0.0] * int(total * sr + sr)
+
+    def add(t0: float, samples: list[float]):
+        i0 = int(t0 * sr)
+        for k, v in enumerate(samples):
+            if 0 <= i0 + k < len(buf):
+                buf[i0 + k] += v
+
+    pop = []
+    n = int(0.09 * sr)
+    ph = 0.0
+    for k in range(n):
+        x = k / n
+        ph += 2 * math.pi * (720 - 420 * x) / sr
+        pop.append(0.55 * math.sin(ph) * math.exp(-x * 6))
+    rnd = random.Random(7)
+    whoosh, prev = [], 0.0
+    n = int(0.22 * sr)
+    for k in range(n):
+        x = k / n
+        prev = prev * 0.86 + rnd.uniform(-1, 1) * 0.14   # tiếng ồn lọc thấp
+        whoosh.append(prev * 1.6 * math.sin(math.pi * x))
+    last = -1.0
+    for p in pops:
+        if p - last >= 0.12:   # nhiều món bật cùng lúc chỉ kêu 1 lần
+            add(p, pop)
+            last = p
+    for c in cuts:
+        add(max(0.0, c - 0.08), whoosh)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, v)) * 20000)) for v in buf))
+    return out
+
+
+def _finish(props: dict, sfx_dir: Path) -> dict:
+    sfx = sfx_track(props.pop("_pops"), props.pop("_cuts"), props["duration"], sfx_dir / "sfx.wav")
+    props["sfx"] = D._public(sfx, "story/sfx.wav")
+    return props
+
+
+def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_voice")) -> dict:
+    kit, cast = load_kit(), D.load_cast()
+    err, miss = check(plan, kit, cast)
+    if err or miss:
+        raise RuntimeError("kịch bản chưa dựng được: " + "; ".join(err[:5] + [f"thiếu {m}" for m in miss[:5]]))
+    cast = json.loads(json.dumps(cast))
+    if voice:
+        cast["characters"]["penguin"]["voice"] = voice
+    spoken = {"lines": [{"speaker": "penguin", "text": ln["text"]} for ln in plan["lines"]]}
+    wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir)
+    props = _finish(build_props(plan, durs, heard, audio=D._public(wav, "story/voice.wav")), workdir)
+    D._remotion(props, out)
+    return {"path": out, "duration": props["duration"]}
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2 or argv[0] not in ("check", "stills", "render"):
+        print(__doc__)
+        return 2
+    cmd, script = argv[0], Path(argv[1])
+    plan = json.loads(script.read_text(encoding="utf-8"))
+    err, miss = check(plan, load_kit(), D.load_cast())
+    for e in err:
+        print("  LỖI:", e)
+    for m in miss:
+        print("  THIẾU trong bộ đồ nghề:", m)
+    if miss:
+        print("  -> thêm món thiếu vào assets/kit/kit.json rồi chạy: python draw_kit.py --first <tên>")
+    import os
+    if err or (miss and not (cmd == "stills" and os.environ.get("STORY_DRAFT"))):   # STORY_DRAFT=1: duyệt nháp khi bộ còn thiếu món
+        return 1
+    props = build_props(plan)
+    print(f"Kịch bản đạt ({len(plan['lines'])} câu, {len(props['shots'])} hình, khoảng {props['duration']:.0f} giây)")
+    if cmd == "check":
+        return 0
+    if cmd == "stills":
+        outd = Path(argv[2] if len(argv) > 2 else "story_stills")
+        outd.mkdir(parents=True, exist_ok=True)
+        props.pop("_pops"), props.pop("_cuts")
+        # mỗi hình 1 khung, lấy ở 85% thời lượng hình: mọi món đã bật ra hết
+        ts = [round(s["start"] + s["dur"] * 0.85, 2) for s in props["shots"]]
+        if len(argv) > 3:
+            ts = [float(x) for x in argv[3].split(",")]
+        D._remotion(props, outd / "khung.mp4", ",".join(str(x) for x in ts))
+        print(f"{len(ts)} khung ở {outd}/")
+        return 0
+    render(plan, Path(argv[2] if len(argv) > 2 else "story.mp4"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

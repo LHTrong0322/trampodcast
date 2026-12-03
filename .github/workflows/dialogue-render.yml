@@ -106,8 +106,11 @@ jobs:
           import json, os
           from pathlib import Path
           import dialogue as D
+          import story as S
           plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
-          res = D.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
+          # "kind": "story" = khuôn kể chuyện kiểu Lóng (story.py), còn lại là khuôn đối thoại cũ
+          M = S if plan.get("kind") == "story" else D
+          res = M.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
           print("Xong", res)
           EOF
 
