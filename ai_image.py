@@ -100,7 +100,8 @@ def codex(prompt: str, ref: bytes | None = None, size: tuple[int, int] = (1536, 
            + ("Keep the character in the attached reference image exactly the same (same face, bandana, sunglasses, coat). " if ref else "")
            + f"Image description: {prompt}\nSave the final image as {out}. Do nothing else.")
     t0 = time.time()
-    subprocess.run(args + [ask], capture_output=True, text=True, timeout=600)
+    # "--": nếu không có, cờ -i (ảnh mẫu) nuốt luôn câu lệnh vẽ thành tên ảnh thứ hai, Codex thoát mà không vẽ
+    subprocess.run(args + ["--", ask], capture_output=True, text=True, timeout=600)
     if out.exists() and _is_image(out.read_bytes()):
         return out.read_bytes()
     # công cụ ảnh có thể lưu chỗ khác: lấy ảnh mới nhất tạo sau lúc gọi
