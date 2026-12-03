@@ -1,48 +1,48 @@
 ---
 name: impact
-description: Báo cáo ảnh hưởng của thay đổi (nhánh, commit, việc đã làm) theo mẫu của Trọng - phạm vi, bảng "Phần / Bị ảnh hưởng? / Ghi chú", thay đổi ngoài code, rủi ro, cách quay lại. Dùng khi Trọng gõ /impact, hỏi "ảnh hưởng gì", "đụng tới cái gì", "có làm hỏng gì không" trước khi gộp, đẩy hoặc chạy thật.
+description: Tóm tắt bàn giao đoạn chat hiện tại thành 1 khối ngắn để Trọng dán sang chat mới, Claude nắm ngay bối cảnh mà không phải đọc lại cả chuỗi dài (tiết kiệm credit). Dùng khi Trọng gõ /impact, hoặc nói "tóm tắt để sang chat mới", "bàn giao", "chat dài quá rồi", "handoff".
 ---
 
-# /impact: báo cáo ảnh hưởng của thay đổi
+# /impact: tóm tắt bàn giao sang chat mới
 
-Mục tiêu: Trọng (không có nền code) đọc 1 lần là biết thay đổi này đụng tới đâu, có gì đã xảy ra thật, rủi ro gì, quay lại thế nào. Chỉ ĐỌC và báo cáo, không sửa code, không đẩy, không chạy workflow.
+Mục tiêu: chat mới chỉ cần đọc khối này (khoảng 300 đến 700 từ) là làm tiếp được đúng ý, không hỏi lại điều đã chốt, không làm lại việc đã xong. Chat càng dài thì mỗi tin nhắn càng tốn credit, nên bàn giao sớm khi chuyển sang việc mới.
 
-## Quy tắc viết
-- Tiếng Việt dễ hiểu, thuật ngữ giải thích ngay bên cạnh.
-- KHÔNG dùng dấu gạch ngang dài (em dash, en dash) ở bất kỳ đâu. Dùng dấu phẩy hoặc dấu hai chấm.
-- Mọi khẳng định phải kiểm chứng bằng lệnh (git diff, git ls-remote, đọc code). Không đoán. Chưa kiểm được thì ghi rõ "chưa kiểm tra được" và lý do.
+## Quy tắc
+- Tiếng Việt dễ hiểu. KHÔNG dùng dấu gạch ngang dài (em dash, en dash).
+- Chỉ ghi điều có trong đoạn chat hoặc đã kiểm chứng bằng lệnh. Trạng thái "đã đẩy lên GitHub", "workflow đã chạy" phải kiểm tra thật trước khi ghi (vd `git ls-remote`). Không chắc thì ghi "chưa kiểm tra".
+- Ghi QUYẾT ĐỊNH và LÝ DO của Trọng, không chép lại cả cuộc trao đổi.
+- Không ghi secret, token, mật khẩu, email. Chỉ ghi tên secret.
+- Không lặp lại điều đã có sẵn trong CLAUDE.md, HANDOFF.md hay skill (chat mới tự đọc được). Chỉ ghi điều MỚI của đoạn chat này.
+- Ghi đường dẫn file, tên nhánh, mã commit, link Release cụ thể để chat mới tìm ngay, khỏi dò lại.
 
-## Bước làm
-1. Xác định đang so cái gì với cái gì: nhánh hiện tại so với nhánh chính (thường `main`), hoặc commit Trọng chỉ định. Nếu có các thay đổi trong session này chưa commit hay chưa đẩy, tính cả vào.
-2. Kiểm tra trạng thái thật trên remote: `git ls-remote origin <nhánh>` để biết đã đẩy hay chưa, `main` đã bị đụng chưa.
-3. Đếm phạm vi: `git diff --shortstat <gốc>...<đích>` và `git diff --stat`. Tách số file ảnh/tài sản với file code.
-4. Đi qua từng PHẦN của hệ thống và đọc diff thật của phần đó. Với repo trampodcast (Smart Penguin Insights) luôn có đủ các dòng:
-   - Podcast 5h sáng (`podcast.py`, `.github/workflows/podcast.yml`)
-   - Tin nóng chạy theo lịch (`news_flash.py`, `news-flash.yml`): code mới có chạy ngay lượt lịch kế tiếp không
-   - Video Insight dài, short, ảnh bìa (`insight*.py`, `remotion/src`)
-   - Ảnh trong video (ảnh Google, ảnh AI)
-   - Kịch bản AI viết (PROMPT trong `insight_lab.py`, `script_review.py`)
-   - Workflow `.github/workflows/*` và secret mới
-   - Credit và quota (Claude, Gemini, Codex/ChatGPT Plus, Cloudflare, Vercel)
-   - Đăng mạng xã hội (`social_*.py`): có gì có thể tự đăng không (biến SOCIAL_AUTOPOST)
-   Repo khác: tự liệt kê các phần chạy thật (job theo lịch, thứ đang phục vụ người dùng, thứ tốn tiền) và làm tương tự.
-5. Soát công tắc: mỗi tuỳ chọn bật/tắt mới (vd trong `sources.yaml`), tìm MỌI chỗ code dùng tính năng đó và xác nhận công tắc thật sự chặn được hết. Chỗ nào lọt thì ghi vào Rủi ro.
-6. Liệt kê những thứ ĐÃ XẢY RA THẬT ngoài code trong session: dữ liệu bot đổi trạng thái, workflow đã chạy, Release đã tạo, tin Telegram đã gửi, file tạo trên máy, tab Terminal đang chờ, bài đã đăng. Không có thì ghi "Không đăng gì lên mạng xã hội".
+## Định dạng đầu ra
+In đúng 1 khối code (```text ... ```) để Trọng bấm copy, theo khung:
 
-## Định dạng đầu ra (giữ đúng thứ tự)
+```text
+BÀN GIAO TỪ CHAT TRƯỚC (<ngày giờ>) | Repo: <owner/repo>, nhánh <...>
 
-**Phạm vi:** N file trên nhánh X, thêm A dòng và sửa B dòng (trong đó M file ảnh). Nhánh main đã/chưa bị đụng tới. Đã/chưa đẩy lên GitHub.
+MỤC TIÊU: <1 đến 2 câu Trọng đang muốn đạt được>
 
-| Phần | Bị ảnh hưởng? | Ghi chú |
-|---|---|---|
-| ... | Không / Nhẹ / Có / Có, sau khi gộp / Chưa | 1 câu cụ thể, có tên file hoặc con số |
+ĐÃ CHỐT (không hỏi lại):
+- <quyết định> (lý do ngắn)
 
-**Những thứ đã thay đổi thật (không nằm trong code):** gạch đầu dòng.
+ĐÃ XONG (đã kiểm chứng):
+- <việc> | <file/commit/link>
 
-**Rủi ro:** mỗi rủi ro 1 dòng, in đậm tên ngắn, nói khi nào xảy ra và hậu quả.
+ĐANG DỞ / CHỜ TRỌNG:
+- <việc> | <đang kẹt ở đâu, ai cần làm gì>
 
-**Cách quay lại:**
-- Trước khi gộp/đẩy: ...
-- Sau khi gộp/đẩy: công tắc tắt nhanh (tên khoá + giá trị) hoặc revert commit (ghi mã commit).
+VIỆC TIẾP THEO (theo thứ tự):
+1. <bước cụ thể>
 
-Kết thúc bằng tối đa 1 câu hỏi nếu có quyết định thật sự cần Trọng chọn (vd có sửa chỗ công tắc bị lọt không). Không có thì không hỏi.
+BÀI HỌC / BẪY ĐÃ GẶP:
+- <lỗi, nguyên nhân, cách tránh>
+
+FILE VÀ ĐƯỜNG DẪN QUAN TRỌNG:
+- <đường dẫn>: <là gì>
+
+CÂU MỞ ĐẦU CHO CHAT MỚI: "Đọc bàn giao trên, <việc cần làm ngay>."
+```
+
+Sau khối code, viết 1 dòng: chat này nên dừng ở đây, mở chat mới và dán khối trên.
+Nếu đoạn chat có sửa code chưa gộp hay chưa đẩy, thêm vào ĐANG DỞ: nhánh nào, phần nào sẽ bị ảnh hưởng khi gộp, cách quay lại.

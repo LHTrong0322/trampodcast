@@ -28,6 +28,6 @@ Bộ skill nằm sẵn trong `.claude/skills/` (phiên bản ghi ở `.claude/AG
 
 - Test: chỉ viết test cho logic quan trọng (lọc tin, chấm điểm, lịch đăng, xử lý key dự phòng). Không bắt buộc TDD cho phần dựng hình, giọng đọc, giao diện.
 - Pipeline podcast chạy mỗi ngày khoảng 5:00 sáng giờ VN: không được làm hỏng nó. Thay đổi lớn ở `podcast.py`, `news_flash.py`, `insight*.py`, `.github/workflows/` phải nói rõ rủi ro và cách quay lại trước khi làm.
-- Trước khi gộp nhánh, đẩy lên main hoặc chạy thật: báo cáo ảnh hưởng theo skill `impact` (`.claude/skills/impact/`, Trọng gõ `/impact`).
+- Chat dài hoặc chuyển sang việc mới: Trọng gõ `/impact` (skill `.claude/skills/impact/`) để lấy bản tóm tắt bàn giao, dán sang chat mới cho đỡ tốn credit.
 - Những việc không hoàn tác được (đăng bài thật lên YouTube/Facebook/TikTok, xoá video, đổi secret): phải hỏi Trọng trước.
 - Giữ phạm vi: chỉ sửa đúng phần được giao, thấy chỗ khác cần cải thiện thì ghi lại và hỏi.
