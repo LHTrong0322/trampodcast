@@ -120,6 +120,13 @@ insight:
   title_tag: "INSIGHT CRYPTO"
   outro_line: "Đăng ký Smart Penguin Insights để nhận insight crypto mỗi tuần"
   cta_v: "Xem full trên YouTube · @smartpenguininsights"   # Trọng 26/11: @Trong0322 là X, kênh YouTube là @smartpenguininsights
+  # Trọng 02/12: ảnh AI từ nguồn free (ai_image.py) + MC penguin (mascot.py, assets/mascot)
+  ai_images: true          # thẻ photo có "gen" thì AI vẽ
+  ai_fallback: false       # Trọng 03/12: tạm tắt (phương án A), bật lại sau khi chốt khuôn video mới
+  max_ai_images: 8         # tối đa ảnh AI mỗi video (giữ quota free)
+  image_providers: [cloudflare, codex, vercel, gemini]
+  mascot_providers: [codex, vercel, cloudflare]
+  mascot: false            # Trọng 03/12: tạm tắt (phương án A). Thư viện 25 tư thế đã có ở assets/mascot, đổi true để bật
   voice_primary: "gemini:Ludo@kol"       # Trọng chốt 23/11: giọng Ludo KOL giọng Bắc nghiêm túc (lời dặn ở voice_ludo2.STYLE["kol"]) cho MỌI video về sau. Không đổi.
   voice_fallback: "vieneu:Hải Đăng"  # chỉ dùng khi Gemini hết lượt, cả video đổi sang giọng này
   voice_speed: {gemini: 1.0, vieneu: 1.0}   # Trọng chọn giọng Ludo KOL 21/11: giữ nguyên tốc độ đọc

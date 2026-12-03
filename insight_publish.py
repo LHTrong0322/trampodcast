@@ -207,6 +207,9 @@ def thumbnail(res: dict, out: Path) -> Path | None:
              "projectLogo": (proj or {}).get("logo"), "bg": None,
              "style": "", "icon": "none",
              "brand": (V.load_cfg().get("insight") or {}).get("brand", "Smart Penguin Insights")}
+    import mascot as MS   # Trọng 02/12: ảnh bìa không có logo dự án thì MC penguin làm chủ thể
+    if MS.enabled(V.load_cfg()):
+        props["mascot"] = MS.info("point")["src"]
     if not (props["before"] and props["after"]):
         props["before"] = props["after"] = None
     props["style"], props["icon"] = thumb_style(plan, len(props["vs"]) >= 2, bool(props["points"]), bool(props["stat"]), bool(props["before"]))

@@ -369,6 +369,8 @@ def prep_public(lab: Path):
     shutil.copy(ROOT / "logo.png", RD / "logo.png")
     if (ROOT / "assets" / "stickers").exists():   # hình dán 3D cho ảnh bìa (Fluent Emoji, MIT)
         shutil.copytree(ROOT / "assets" / "stickers", RD / "stickers")
+    import mascot as MS   # Trọng 02/12: thư viện tư thế MC penguin
+    MS.copy_public(RD)
 
 
 def spell_check(props: dict, ic: dict) -> tuple[dict, list[str]]:
@@ -502,6 +504,8 @@ def render(lab: Path, out_dir: Path, voice: str | None = None, frames: str = "",
                            "emphasis": P.nodash(str(s.get("emphasis") or "")).upper()[:32],
                            "beats": beats_for(s.get("beats") or [], sc["words"], sc["dur"], data)})
     chapters[0] = (0.0, chapters[0][1])
+    import mascot as MS   # Trọng 02/12: MC penguin xuất hiện ở mọi cảnh (video dài, short, ảnh bìa)
+    MS.attach(scenes, plan, cfg)
     pinfo = {"author": post.get("author", ""), "handle": post.get("handle", ""), "avatar": post.get("avatar"),
              "cover": post.get("cover"), "title": post.get("title", ""), "likes": post.get("likes"),
              "views": post.get("views"), "retweets": post.get("retweets")} if post else None

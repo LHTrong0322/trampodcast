@@ -1,0 +1,12 @@
+{
+ "_note": "Thư viện tư thế MC penguin. Mỗi tư thế 1 file PNG nền trong suốt, tên file = tên tư thế. Penguin mặc định nhìn sang TRÁI; file nào nhìn sang phải thì ghi tên vào FACING_RIGHT.",
+ "FACING_RIGHT": [
+  "point_right",
+  "chart_up",
+  "chart_down",
+  "idea",
+  "moon",
+  "rekt"
+ ],
+ "_source": "Trọng làm bằng ChatGPT 03/12. wave, point, explain: bản làm lại cuối theo PFP. shrug, sleepy, moon, rekt: cắt từ ảnh ghép đã làm sạch. cool: bản đạt QC đợt 3. Còn lại: đợt 1 đến 4."
+}

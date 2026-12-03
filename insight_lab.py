@@ -38,9 +38,13 @@ PROMPT = I.PROMPT.replace(
                 "title": "tiêu đề ngắn cho hình, ≤ 6 từ"}},
       "project": {{"name": "tên dự án/coin CHÍNH được bàn trong phần này (vd Hyperliquid), trống nếu không có", "ticker": "vd HYPE"}},
       "edu": "true nếu phần này giảng một kiến thức/khái niệm quan trọng (giọng tự đọc chậm 5%), không thì false",
+      "mood": "cảm xúc của MC penguin ở phần này: neutral | happy | sad | shock | think | point | explain | warn | celebrate | idea | chart_up | chart_down | rekt | moon | facepalm | thumbs_up | shrug",
       "emphasis": "nhãn ≤ 4 từ nếu đây là phần hook đã hứa riêng (vd CÂU NGƯỜI TA BỎ QUA), không thì trống",
       "beats": [{{"at": "3-5 chữ CHÉP NGUYÊN từ lời đọc, hình hiện đúng lúc giọng nói cụm này",
-                 "type": "bignum | versus | dots | flow | logos | race | chart | matrix | statement",
+                 "type": "bignum | versus | dots | flow | logos | race | chart | matrix | statement | photo",
+                 "gen": "(photo) mô tả cảnh bằng tiếng Anh để AI vẽ, khi cần minh hoạ một câu chuyện/khái niệm không có ảnh thật",
+                 "mascot": "(photo) true nếu cảnh có chú penguin của kênh đóng vai (kể chuyện kiểu hoạt hình)",
+                 "query": "(photo) 2-4 từ tiếng Anh để tìm ảnh thật, KHÔNG tên người",
                  "value": "số to (bignum)", "label": "chú thích ngắn", "logo": "TICKER", "tone": "up | down | flat",
                  "left": {{"label": "AAVE", "value": "-25%", "logo": "AAVE", "tone": "down"}}, "right": {{"...": "(versus)"}},
                  "steps": ["(flow) đúng số ý lời đọc nhắc"], "step_at": ["cụm chữ lời đọc cho từng bước"],
@@ -61,6 +65,10 @@ mỗi phần theo khuôn: câu hỏi 1 câu → 1 con số → 1 ví dụ coin t
   so sánh 2 phía thì điền "thumb_vs"; câu chuyện trước/sau thì điền "thumb_before" và "thumb_after" dạng {{"label", "value"}}
   (vd {{"label": "Mỗi năm bỏ vào", "value": "$10K"}} và {{"label": "Sau 30 năm", "value": "$1.6M"}}).
   Có thể chỉ định "thumb_style": stat | pill | vs | before | question.
+MASCOT (Trọng 02/12, kênh có MC là chú penguin đeo bandana xanh, kính phi công, áo blouse trắng):
+  chọn "mood" cho từng phần đúng cảm xúc lời đọc (giá sập → sad hoặc shock, cơ hội → happy, câu hỏi → think, cảnh báo rủi ro → warn).
+  Cả video thêm 1-2 beat photo kể chuyện có "gen" + "mascot": true (vd "the penguin buying at the top of a green candle chart,
+  then sweating as the price falls"), đặt ở ví dụ/câu chuyện đắt nhất, không dùng cho con số (con số luôn là bignum/versus/chart).
 Tiêu đề short (short_hooks) phải có con số hoặc dấu hỏi, ≤ 60 ký tự, tự đứng được một mình.
 Đoạn đầu MỖI short (câu hook và câu đọc đầu tiên, tức cụm "from" của short_spans) luôn là HIGHLIGHT đắt nhất để tạo tò mò:
 con số sốc, nghịch lý hoặc kết luận bất ngờ. CẤM mở bằng tên tác giả hay @handle (vd KHÔNG "Kyle gọi crypto là...",
@@ -865,16 +873,31 @@ def _image_models(gem, cfg) -> list[str]:
     return list(dict.fromkeys(want or ["gemini-2.5-flash-image"]))
 
 
-def gen_image(gem, cfg, prompt: str) -> bytes | None:
-    """Trọng 28/11: máy dựng gọi thẳng công cụ tạo ảnh của Google (Gemini, key có sẵn) để có ảnh minh hoạ ĐÚNG ý,
-    thay ảnh kho tìm theo từ khoá hay lạc đề. Lỗi (hết lượt, model không có) thì trả None, không làm hỏng lượt dựng."""
+def gen_image(gem, cfg, prompt: str, mascot: bool = False) -> tuple[bytes, str] | None:
+    """Trọng 02/12: tạo ảnh minh hoạ qua chuỗi nguồn free (ai_image.py: Cloudflare, Codex gói Plus, Vercel, rồi Gemini).
+    mascot=True: gửi kèm ảnh penguin mẫu để cảnh kể chuyện có đúng nhân vật của kênh.
+    Lỗi hết thì trả None, không làm hỏng lượt dựng. Trả (ảnh, tên nguồn)."""
+    import ai_image as AI
+    style = MASCOT_STYLE if mascot else IMG_STYLE
+    ref = None
+    if mascot:
+        import mascot as MS
+        ref = MS.reference_bytes()
+        if ref is None:
+            return None
+    return AI.generate(f"{prompt}. {style}", ref=ref, cfg=cfg,
+                       gemini_fn=(lambda pr: _gemini_image(gem, cfg, pr)) if gem is not None else None)
+
+
+def _gemini_image(gem, cfg, prompt: str) -> bytes | None:
+    """Trọng 28/11: tạo ảnh bằng Gemini (key có sẵn). Free tier thường không có quota ảnh nên đứng cuối chuỗi."""
     import base64
     global _IMG_MODELS
     if _IMG_MODELS is None:
         _IMG_MODELS = _image_models(gem, cfg)
     for m in list(_IMG_MODELS):
         try:
-            data = gem._post(m, {"contents": [{"role": "user", "parts": [{"text": f"{prompt}. {IMG_STYLE}"}]}],
+            data = gem._post(m, {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                                  "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]}}, timeout=180)
             for c in data.get("candidates") or []:
                 for p in (c.get("content") or {}).get("parts") or []:
@@ -889,6 +912,11 @@ def gen_image(gem, cfg, prompt: str) -> bytes | None:
 
 
 _IMG_MODELS = None
+
+# Trọng 02/12: cảnh kể chuyện có mascot (penguin của kênh: bandana xanh, kính phi công, áo blouse trắng)
+MASCOT_STYLE = ("Flat 2D cartoon in the exact style of the reference character: thick black outlines, flat colors, "
+                "the same penguin (blue bandana, mirrored aviator sunglasses, white lab coat) as the main character, "
+                "clean light background, 16:9 landscape, no text, no letters, no watermark, no real people.")
 
 
 def photo_relevant(gem, cfg, im, label: str) -> bool:
@@ -907,6 +935,23 @@ def photo_relevant(gem, cfg, im, label: str) -> bool:
         return True
 
 
+def _save_gen(img: Path, plan: dict, b: dict, got, k: int, desc: str) -> bool:
+    """Lưu ảnh AI vào thẻ photo, ghi nguồn tạo ảnh vào image_credits."""
+    if not got:
+        return False
+    from PIL import Image
+    import io
+    import ai_image as AI
+    raw, src = got
+    fn = f"gen_{k}.jpg"
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    im.save(img / fn, quality=92)
+    b["src"] = f"img/{fn}"
+    plan.setdefault("image_credits", {})[fn] = AI.credit(src)
+    log(f"   🎨 Ảnh AI {fn} ({src}): {desc[:70]} ({im.size[0]}x{im.size[1]})")
+    return True
+
+
 def photo_beats(lab: Path, plan: dict, gem=None, cfg=None):
     img = lab / "img"
     img.mkdir(parents=True, exist_ok=True)
@@ -915,20 +960,12 @@ def photo_beats(lab: Path, plan: dict, gem=None, cfg=None):
         for b in sec.get("beats") or []:
             if b.get("type") != "photo" or b.get("src"):
                 continue
-            if b.get("gen") and gem is not None and ((cfg or {}).get("insight") or {}).get("ai_images"):   # ảnh AI (tắt mặc định, Trọng 28/11)
-                raw = gen_image(gem, cfg or {}, str(b["gen"]))
-                if raw:
-                    from PIL import Image
-                    import io
-                    fn = f"gen_{k}.jpg"
-                    im = Image.open(io.BytesIO(raw)).convert("RGB")
-                    im.save(img / fn, quality=92)
-                    b["src"] = f"img/{fn}"
-                    plan.setdefault("image_credits", {})[fn] = "Ảnh minh hoạ tạo bằng AI (Google Gemini)"
-                    log(f"   🎨 Ảnh AI {fn}: {str(b['gen'])[:70]} ({im.size[0]}x{im.size[1]})")
+            ic_ = (cfg or {}).get("insight") or {}
+            if b.get("gen") and ic_.get("ai_images"):   # ảnh AI (Trọng 02/12 bật lại, nguồn free ở ai_image.py)
+                if _save_gen(img, plan, b, gen_image(gem, cfg or {}, str(b["gen"]), mascot=bool(b.get("mascot"))), k, str(b["gen"])):
                     k += 1
                     continue
-                log(f"   ! không tạo được ảnh AI '{str(b['gen'])[:60]}', thử ảnh kho rồi tới thẻ chữ")
+                log(f"   ! không tạo được ảnh AI '{str(b['gen'])[:60]}', thử ảnh Google rồi tới thẻ chữ")
             q = str(b.get("query") or "").strip()
             if not q or _PERSON_HINT.search(q):
                 log(f"   ! bỏ ảnh '{q}': không tìm ảnh theo tên người thật")
@@ -942,8 +979,13 @@ def photo_beats(lab: Path, plan: dict, gem=None, cfg=None):
                     res = None
                 if res:
                     break
+            if not res and ic_.get("ai_fallback") and not b.get("gen"):   # Trọng 02/12: Google thiếu ảnh thì AI vẽ thay
+                desc = f"Illustration of: {b.get('label') or q} ({q})"
+                if _save_gen(img, plan, b, gen_image(gem, cfg or {}, desc), k, desc):
+                    k += 1
+                    continue
             if not res:
-                log(f"   ! không tìm được ảnh kho cho '{q}', đổi thành thẻ chữ")
+                log(f"   ! không tìm được ảnh cho '{q}', đổi thành thẻ chữ")
                 b.update(type="statement", text=b.get("label") or "")
                 continue
             im, cred = res
