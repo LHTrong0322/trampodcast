@@ -94,7 +94,8 @@ jobs:
           IN_VOICE: ${{ env.REQ_VOICE }}
         run: |
           mkdir -p out
-          python - <<'EOF'
+          set -o pipefail
+          python -u - 2>&1 <<'EOF' | tee out/render.log
           import json, os
           from pathlib import Path
           import dialogue as D
@@ -121,6 +122,13 @@ jobs:
           name: dialogue-video
           path: out/video.mp4
           retention-days: 14
+
+      - name: Ghi lỗi thành chú thích (xem được qua API công khai, không cần đăng nhập)
+        if: failure()
+        run: |
+          [ -f out/render.log ] || exit 0
+          msg=$(grep -v "^\s*$" out/render.log | tail -n 25 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Dựng lỗi::${msg}"
 
       - name: Báo lỗi vào Telegram
         if: failure()
