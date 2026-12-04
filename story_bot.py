@@ -73,7 +73,12 @@ def kit_catalog() -> str:
     for cid, c in cast["characters"].items():
         if cid != "penguin" and c.get("poses"):
             ppl.append(f"  {cid} ({c.get('desc', '')[:90]}): {', '.join(c['poses'])}")
-    return f"PHÔNG (set):\n{sets}\n\nĐẠO CỤ (id): {props}\n\nNHÂN VẬT (id/tư thế):\n" + "\n".join(ppl)
+    logos = ", ".join(sorted(f"logo/{f.stem}" for f in (ROOT / "assets" / "logos").glob("*.png")))
+    people = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items() if v.get("person") and (S.KIT / "props" / f"{k}.png").exists())
+    return (f"PHÔNG (set):\n{sets}\n\nĐẠO CỤ (id): {props}\n\nNHÂN VẬT (id/tư thế):\n" + "\n".join(ppl)
+            + (f"\n  nhân vật vẽ thêm (dùng như đạo cụ, id): {people}" if people else "")
+            + f"\n\nLOGO THẬT (id, làm icon bảng hoặc món trong cảnh): {logos}\n"
+            "  Công ty, chỉ số, coin chưa có trong danh sách vẫn ghi được logo/<MÃ> (vd logo/TSLA, logo/ETH), máy tự tải.")
 
 
 FRAME_PORTRAIT = """TOẠ ĐỘ (tỉ lệ khung, 0 đến 1): x là giữa món, y là CHÂN món, h là chiều cao món.
@@ -113,10 +118,11 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
 - Câu đầu (2 giây đầu) phải có hình mạnh nhất: con số sốc hoặc nghịch lý của câu mở, hiện ngay giây 0.
 - Câu cuối (kêu gọi bình luận, theo dõi): cảnh có Smart Penguin vẫy tay hoặc chỉ tay, hoặc board câu hỏi.
 - Nhân vật: Smart Penguin là người dẫn và giải thích. FOMO đóng vai nhà đầu tư nhỏ lẻ (hoảng, tham, ngơ ngác), chỉ xuất hiện trên hình, KHÔNG nói: cả video 1 giọng kể Smart Penguin.
-  Người thật CHỈ dùng nhân vật có trong danh sách và chỉ khi lời đọc nói về đúng người đó (buffett = Warren Buffett).
-  Không vẽ người thật khác; nói tới ai không có trong danh sách thì kể bằng board (chữ, số) hoặc đạo cụ.
-- CHỈ dùng phông, đạo cụ, nhân vật, tư thế có trong bộ dưới đây. Thiếu món thật sự cần thì chọn món gần nhất,
-  và ghi món mong muốn vào "wish" (tên tiếng Anh ngắn + mô tả tiếng Việt) để lần sau vẽ thêm vào bộ.
+  Người thật chỉ dùng khi lời đọc nói về đúng người đó (buffett = Warren Buffett).
+- LUẬT SỐ 1 (Trọng 04/12): hình phải minh hoạ ĐÚNG thứ câu đang nói. Nói tới ai thì hình có người đó, nói tới vật gì thì có vật đó,
+  nói tới công ty, chỉ số, coin (S&P 500, Apple, Bitcoin, VN30...) thì có LOGO THẬT của nó (logo/<MÃ>, vd S&P 500 là logo/SPX).
+  KHÔNG dùng món "na ná" lạc nghĩa (vd nói vợ cụ Buffett mà vẽ trái tim, nói Apple mà vẽ tấm bằng khen).
+- Dùng phông, đạo cụ, nhân vật, tư thế, logo có trong bộ dưới đây. {new_rule}
 - Chữ trên hình tiếng Việt có dấu, ngắn (nhãn tối đa 18 ký tự, tiêu đề board tối đa 34 ký tự, chú thích ô tối đa 30 ký tự).
   Không dùng dấu gạch ngang dài. Không chép nguyên câu lời đọc lên hình.
 
@@ -145,6 +151,7 @@ CÁC CÂU ĐỌC (đánh số, giữ đúng thứ tự):
 {lines}
 
 Trả về JSON: {{"lines": [{{"n": 1, "shots": [...], "cameo": {{"at": "...", "pose": "<tư thế penguin>", "side": "left|right", "dur": 2.4}} hoặc null}}],
+ "new": [{{"id": "buffett_wife", "kind": "person|prop", "vi": "vợ cụ Buffett", "en": "an elderly lady in a pearl necklace and cardigan"}}],
  "wish": [{{"id": "...", "vi": "...", "en": "..."}}]}}
 Số phần tử "lines" phải đúng bằng số câu đọc."""
 
@@ -263,7 +270,7 @@ def add_sources(plan: dict, story: dict) -> int:
 
 
 def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool = False, hints: str | None = None,
-           title: str | None = None, cta: bool | None = None, extra: str = "") -> dict:
+           title: str | None = None, cta: bool | None = None, extra: str = "", lines: list[str] | None = None) -> dict:
     """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ.
     Mặc định: short thứ n của kế hoạch, khung dọc, kết bằng cảnh like + đăng ký kênh.
     Video dài (story_long.py): truyền text từng phần, wide=True, cta=False, extra = dặn riêng cho phần đó."""
@@ -271,14 +278,16 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
     if cta is None:
         cta = text is None
     # Trọng 04/12: câu kết không đọc short_cta trơn nữa, mà là cảnh kêu gọi like + đăng ký có giá trị (story_auto.cta_line)
-    lines = split_lines(text if text is not None else short_text(plan, cta=False, n=n))
+    lines = lines or split_lines(text if text is not None else short_text(plan, cta=False, n=n))
     shr = plan.get("short_hooks") or {}
     i_sec = (plan.get("shorts") or [0])[n] if plan.get("shorts") else 0
     prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints if hints is not None else hints_of(plan),
                                     frame_name="video dài ngang 16:9" if wide else "short dọc 9:16",
                                     frame_rules=FRAME_WIDE if wide else FRAME_PORTRAIT,
                                     title=title or plan.get("short_title") or shr.get(str(i_sec)) or shr.get(i_sec) or plan.get("title", ""),
-                                    lines="\n".join(f"{k}. {t}" for k, t in enumerate(lines, 1))) + (f"\n\nDẶN RIÊNG:\n{extra}" if extra else "")
+                                    new_rule=new_rule(),
+                                    lines="\n".join(f"{k}. {t}" for k, t in enumerate(lines, 1))) + logo_note(lines) \
+        + (f"\n\nDẶN RIÊNG:\n{extra}" if extra else "")
     err_note = ""
     for attempt in range(2):
         res = ask(prompt + err_note)
@@ -286,6 +295,9 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
         if len(got) != len(lines):
             err_note = f"\n\nLẦN TRƯỚC SAI: trả {len(got)} câu, phải đúng {len(lines)} câu."
             continue
+        want = [x for x in res.get("new") or [] if isinstance(x, dict)]
+        if want:
+            draw_wanted(want)
         story = {"kind": "story", "title": plan.get("title", ""),
                  "lines": [{"text": t, "shots": g.get("shots") or [], **({"cameo": g["cameo"]} if g.get("cameo") else {})}
                            for t, g in zip(lines, got)]}
@@ -304,6 +316,49 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
         story["dropped"] = dropped
         return story
     raise RuntimeError("đạo diễn hình trả sai số câu 2 lần")
+
+
+MISSING_LOGOS: list[str] = []   # dự án được nhắc mà kho chưa có logo: báo Trọng gửi file PNG
+_DRAWN: list[str] = []   # món đã vẽ thêm trong lượt chạy này (cả video dài nhiều khối dùng chung hạn mức)
+
+
+def new_rule() -> str:
+    import draw_kit as DK
+    left = DK.MAX_NEW - len(_DRAWN)
+    if left > 0 and DK.can_draw():
+        return ("Người hoặc vật lời đọc nói tới mà bộ CHƯA có món đúng nghĩa (vd vợ cụ Buffett, quỹ Vanguard, cô giáo, ngôi nhà mơ ước): "
+                f"KHAI BÁO món mới trong \"new\" (tối đa {left} món, id tiếng Anh viết thường nối bằng _, kind person cho người, "
+                "en là mô tả tiếng Anh để vẽ) và DÙNG LUÔN id đó trong hình. Máy vẽ ngay theo đúng nét của bộ. "
+                "Người thật vẽ thành penguin kiểu Pudgy thân thiện. Chỉ khai báo khi bộ thật sự không có món nào đúng nghĩa.")
+    return ("Bộ thiếu món đúng nghĩa thì kể bằng board (chữ, số, logo) thay vì dùng món lạc nghĩa, "
+            "và ghi món mong muốn vào \"wish\" để lần sau vẽ thêm vào bộ.")
+
+
+def logo_note(lines: list[str]) -> str:
+    """Dự án được nhắc trong từng câu: nhắc đạo diễn đặt logo thật đúng câu đó."""
+    import project_logos as PL
+    hits = []
+    for k, t in enumerate(lines, 1):
+        for tk, name, said in PL.mentions(t):
+            if PL.logo_file(tk):
+                hits.append(f"câu {k}: \"{said}\" -> logo/{tk} ({name})")
+            else:
+                if tk not in MISSING_LOGOS:
+                    MISSING_LOGOS.append(tk)
+                hits.append(f"câu {k}: \"{said}\" -> CHƯA CÓ logo {tk}, ghi tên bằng chữ trên bảng")
+    return ("\n\nDỰ ÁN ĐƯỢC NHẮC (hình của câu đó phải có logo thật, làm icon bảng hoặc món trong cảnh):\n" + "\n".join(hits[:20])) if hits else ""
+
+
+def draw_wanted(want: list[dict]) -> list[str]:
+    import draw_kit as DK
+    left = DK.MAX_NEW - len(_DRAWN)
+    if left <= 0 or not DK.can_draw():
+        return []
+    kit = S.load_kit()
+    todo = [w for w in want if DK._new_id(w.get("id", "")) not in kit["props"]][:left]
+    done = DK.draw_new(todo) if todo else []
+    _DRAWN.extend(done)
+    return done
 
 
 def main(argv: list[str]) -> int:

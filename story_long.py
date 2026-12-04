@@ -69,7 +69,7 @@ def blocks(plan: dict) -> list[dict]:
 
 def chapter_board(i: int, total: int, heading: str) -> dict:
     """Thẻ mở chương: tên phần làm tiêu đề gạch vàng, Smart Penguin cầm sổ ở giữa, dòng "Phần i/n" bên dưới."""
-    return {"kind": "board", "title": S.money(heading), "layout": "single",
+    return {"kind": "board", "title": S.money(heading), "layout": "single", "_fixed": True,
             "items": [{"icon": "penguin/clipboard", "text": f"Phần {i + 1}/{total}"}]}
 
 
@@ -101,6 +101,9 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
     out_dir.mkdir(parents=True, exist_ok=True)
     tag = lab.name
     story, marks = direct_long(plan, ask)
+    import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
+    story = RV.review(plan, story, WIDE, out_dir / "review-long")
+    print(RV.summary(story), flush=True)
     (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     long_path = out_dir / f"smart-penguin-{tag}-16x9.mp4"
     print(f"Dựng video dài khuôn kể chuyện · {len(story['lines'])} câu", flush=True)
@@ -116,6 +119,8 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
     for n, i in enumerate(plan.get("shorts") or []):
         try:
             st = SB.direct(plan, n=n, ask=ask)
+            st = RV.review(plan, st, TALL, out_dir / f"review-short{n + 1}")
+            print(f"Short {n + 1}: " + RV.summary(st), flush=True)
             (out_dir / f"hinh-short{n + 1}.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
             sp = out_dir / f"smart-penguin-{tag}-short{n + 1}-9x16.mp4"
             S.render(st, sp, voice=voice, workdir=Path(f"story_short{n + 1}_voice"), size=TALL)
@@ -146,7 +151,13 @@ def main(argv: list[str]) -> int:
         def ask(p: str) -> dict:
             m = re.search(r"\{.*\}", AI.codex_text(p + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác."), re.S)
             return json.loads(m.group(0)) if m else {}
+    if ask:
+        SB._ask = ask
     story, marks = direct_long(plan, ask)
+    if os.getenv("STORY_REVIEW", "1") != "0":
+        import story_review as RV
+        story = RV.review(plan, story, WIDE, out / "review")
+        print(RV.summary(story))
     (out / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Chương:", marks)
     os.environ["STORY_WIDE"] = "1"

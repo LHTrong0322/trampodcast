@@ -72,3 +72,14 @@ Trọng chốt 04/12: video dài cũng dùng khuôn hình này, nội dung vẫn
 - Công tắc: `sources.yaml` insight.style = story (để trống hoặc xoá dòng là quay về cách dựng cũ). Khuôn mới lỗi giữa chừng thì bot tự quay về cách cũ.
 - Khuôn mới mặc định KHÔNG tự đăng (insight.story_autopost: false), chỉ gửi Telegram cho Trọng duyệt.
 - Thử trên Mac: `STORY_ASK=gpt STORY_DRAFT=1 python story_long.py stills scripts/index-fund-approved.json out/`.
+
+## Bot chấm từng khung trước khi dựng (04/12/2026)
+
+Trọng chê "nội dung và hình ảnh chẳng liên quan" (nói vợ cụ Buffett mà hình trái tim, thiếu logo S&P 500). Nên giờ:
+
+- Luật số 1 của đạo diễn hình: nói tới ai thì có người đó, nói tới vật gì thì có vật đó, nói tới công ty, chỉ số, coin thì có LOGO THẬT (`logo/<MÃ>`, vd `logo/SPX`). Không dùng món na ná lạc nghĩa.
+- Món bộ chưa có: đạo diễn khai báo trong "new", máy vẽ NGAY bằng Codex theo tờ mẫu nét (`draw_kit.draw_new`, tối đa 4 món mỗi video), thêm vào `kit.json`. Người thật vẽ thành penguin kiểu Pudgy. Trên GitHub, `save_kit.sh` lưu món mới về nhánh main để video sau dùng lại.
+- `story_review.py`: dựng ảnh tĩnh từng cú hình (lúc món cuối đã bật ra), ghép 6 khung 1 tờ, Claude chấm 1 đến 10 từng khung so với câu đang đọc. Câu có khung dưới 7: đạo diễn làm lại theo góp ý, chấm lại, tối đa 2 vòng, chỉ nhận bản tốt hơn. Kết quả ghi vào tin Telegram ("Bot chấm khung: ...").
+- Chạy ở: video dài (story_long), short cắt ra, tin nóng (news_flash.build_story). Tắt: biến môi trường STORY_REVIEW=0.
+- Logo chỉ số, sàn Việt Nam (VN30, HOSE, VNDiamond...) máy không tự tải: tin Telegram báo "THIẾU LOGO", Trọng gửi file PNG vào `assets/logos/<MÃ>.png`.
+- Thử trên Mac: `STORY_ASK=gpt python story_review.py <kế hoạch.json> <kịch bản hình.json> <thư mục> wide`.

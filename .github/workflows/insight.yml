@@ -143,6 +143,10 @@ jobs:
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ Dựng video Insight (kiểu 2125) bị lỗi, bot đang tự kiểm tra và chạy lại. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
 
+      - name: Lưu món mới vẽ vào bộ đồ nghề (video sau dùng lại)
+        if: always()
+        run: bash save_kit.sh || true
+
       - name: Lưu dữ liệu (nhánh podcast-data)
         if: always()
         run: |

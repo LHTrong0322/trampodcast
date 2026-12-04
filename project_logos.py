@@ -30,10 +30,16 @@ NOT_PROJECT = {"AI", "ETF", "FED", "USD", "CEO", "IPO", "NSA", "SEC", "GDP", "CP
                "VC", "KOL", "DEX", "CEX", "APY", "TGE", "PMF", "FUD", "FOMO", "OK", "VN", "US", "EU", "UK"}
 
 
+# Trọng 04/12: chỉ số, sàn Việt Nam (logo chỉ lấy file Trọng gửi vào assets/logos, không tra mạng)
+VN_INDEX = {"vn30": "VN30", "vn-index": "VNINDEX", "vnindex": "VNINDEX", "hose": "HOSE", "hnx": "HNX",
+            "vndiamond": "VNDIAMOND", "vnfinlead": "VNFINLEAD"}
+
+
 def _tables():
     import insight_lab as L   # cùng danh sách cổ phiếu, chỉ số với khuôn cũ
     names = {**{k: v for k, v in L.NAME_TICKER.items()}, **COINS, "strategy": "MSTR", "circle": "CRCL", "meta": "META",
-             "intel": "INTC", "netflix": "NFLX", "tsmc": "TSM", "amd": "AMD", "s&p 500": "SPX", "nasdaq": "NDX"}
+             "intel": "INTC", "netflix": "NFLX", "tsmc": "TSM", "amd": "AMD", "s&p 500": "SPX", "nasdaq": "NDX",
+             **VN_INDEX}
     stocks = dict(L.STOCKS)
     return names, stocks, set(L.INDEXES), dict(L.INDEX_NAMES)
 
@@ -90,7 +96,7 @@ def logo_file(t: str) -> Path | None:
     if f.exists():
         return f
     _, stocks, indexes, _ = _tables()
-    if t in indexes:
+    if t in indexes or t in VN_INDEX.values():
         return None   # chỉ số: chỉ dùng logo Trọng gửi (assets/logos), không tra CoinGecko (dễ ra token trùng tên)
     if t in stocks:
         for url in (f"https://financialmodelingprep.com/image-stock/{t}.png", f"https://assets.parqet.com/logos/symbol/{t}?format=png"):

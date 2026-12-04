@@ -657,6 +657,9 @@ def build_story(out: Path, cfg: dict, d: dict, plan: dict, voice: str):
     if not plan.get("short_cta") and ncfg(cfg).get("short_cta"):
         plan["short_cta"] = ncfg(cfg)["short_cta"]
     st = SB.direct(plan)
+    import story_review as RV   # Trọng 04/12: chấm từng khung so với lời đọc, sửa khung lạc nghĩa trước khi dựng (lỗi thì dựng tiếp)
+    st = RV.review(plan, st, (1080, 1920), Path("render_out") / f"review-{did}")
+    log("⑧ " + RV.summary(st))
     sp = out / "flash" / "scripts" / f"{did}-hinh.json"
     sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
     d["story_script"] = str(sp.relative_to(out))
@@ -664,7 +667,7 @@ def build_story(out: Path, cfg: dict, d: dict, plan: dict, voice: str):
     mp4 = Path("render_out") / f"smart-penguin-tin-{did}-9x16.mp4"
     res = S.render(st, mp4, voice=voice)
     log(f"⑨ Dựng xong {mp4} ({res['duration']:.0f} giây)")
-    extra = ""
+    extra = RV.summary(st) + "\n"
     if st.get("wish"):   # món đạo diễn muốn mà bộ chưa có: Trọng chạy draw_kit.py trên Mac để vẽ thêm
         extra += "🎨 Bộ đồ nghề nên vẽ thêm: " + ", ".join(f"{w.get('id')} ({w.get('vi', '')[:40]})" for w in st["wish"][:5]) + "\n"
     d["release"] = _send_built(d, plan, mp4, res["duration"], "kiểu Lóng", extra)

@@ -160,6 +160,8 @@ insight:
   subtitle_lang: "vi"         # phụ đề: vi = tiếng Việt theo câu đầy đủ, khớp lời đọc (Trọng chốt 20/11) · en = tiếng Anh
   theme: "light"               # nền video: dark | light (sáng) | blue (xanh đại dương) | slate (xám xanh)
   fix_rounds: 0             # Trọng 03/12: không dựng lại theo review (trước là 2). Đổi 2 để quay lại
+  style: story              # Trọng 04/12 bật: video dài khuôn kể chuyện kiểu Lóng (story_long.py) + bot chấm từng khung. Xoá dòng này để quay về cách dựng cũ
+  story_autopost: false     # khuôn mới chỉ gửi Telegram cho Trọng duyệt, chưa tự đăng. Đổi true khi đã ưng
   two_pass: false           # Trọng 03/12: bỏ lượt dựng nháp giọng miễn phí trước bản chính (trước là true)
   review_runs: 1            # chấm sau dựng 1 lần (trước là 2 lần lấy trung bình)
   preflight_rounds: 0       # bot xem trước short chỉ chấm, không tự sửa nhiều vòng (trước là 2)

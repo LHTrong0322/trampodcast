@@ -24,7 +24,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: dialogue-render   # hàng riêng, không đụng hàng "podcast"
@@ -48,6 +48,7 @@ jobs:
       GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # đạo diễn hình (story_bot) khi kịch bản là khuôn cũ
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}   # vẽ món mới cho bộ đồ nghề (draw_kit.draw_new)
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
@@ -85,6 +86,7 @@ jobs:
           pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy faster-whisper   # tts_qa nghe lại giọng bằng whisper
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm i -g --silent @anthropic-ai/claude-code   # đạo diễn hình kiểu Lóng chọn cảnh cho kịch bản khuôn cũ
+          if [ -n "$CODEX_AUTH_JSON" ]; then npm i -g --silent @openai/codex || echo "Không cài được Codex, bỏ qua"; fi   # vẽ món mới cho bộ đồ nghề
 
       - name: Cài Remotion (bộ dựng video)
         working-directory: remotion
@@ -143,6 +145,10 @@ jobs:
           res = M.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
           print("Xong", res)
           EOF
+
+      - name: Lưu món mới vẽ vào bộ đồ nghề (video sau dùng lại)
+        if: always()
+        run: bash save_kit.sh || true
 
       - uses: actions/cache/save@v4
         if: always()

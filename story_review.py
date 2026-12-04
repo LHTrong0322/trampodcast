@@ -1,0 +1,326 @@
+"""Trọng 04/12: "bộ đồ nghề vẫn lỗi nhiều chỗ, nội dung và hình ảnh chẳng liên quan gì với nhau (nói vợ Warren thì phải có ảnh vợ ông),
+thiếu logo như S&P 500. Cần bot kiểm duyệt chấm điểm từng khung ảnh dựng lên, bảo đảm liên quan kịch bản TRƯỚC khi dựng."
+
+Cách làm (chạy sau đạo diễn hình, trước khi đọc giọng và dựng thật):
+  1. Xuất ảnh tĩnh mỗi cú hình (lúc mọi món đã bật ra), ghép 6 khung 1 tờ, đánh số to.
+  2. Claude xem từng tờ kèm đúng câu đang đọc, chấm 1 đến 10 từng khung: hình đúng nghĩa câu, có người/vật/logo được nhắc,
+     chữ trên hình đúng, bố cục gọn. Khung dưới PASS điểm phải có lý do + cách sửa.
+  3. Câu có khung dưới PASS: đạo diễn làm lại đúng câu đó theo góp ý (được khai báo món mới để máy vẽ ngay), chấm lại,
+     tối đa ROUNDS vòng. Bản làm lại điểm thấp hơn thì giữ bản cũ.
+Lỗi ở bước này (không có Claude, Remotion lỗi...) thì giữ nguyên kịch bản hình và dựng tiếp, không làm hỏng video.
+
+    STORY_ASK=gpt python story_review.py <kế hoạch.json> <kịch bản hình.json> <thư mục làm việc> [wide]   # thử trên Mac
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import dialogue as D
+import story as S
+
+PASS = 7
+ROUNDS = 2
+PER_SHEET = 6
+
+PROMPT = """Bạn là BIÊN TẬP VIÊN HÌNH khó tính của kênh YouTube "Smart Penguin Insights" (crypto, tài chính, tiếng Việt).
+Video kể chuyện kiểu Lóng: giọng đọc ngoài khung, mỗi câu có hình minh hoạ ghép từ bộ tranh vẽ tay (phông, đạo cụ, nhân vật penguin),
+bảng trắng infographic và logo thật. Bạn đang xem các khung hình TRƯỚC khi dựng thật.
+
+Mở TỪNG ảnh tờ duyệt (mỗi tờ {per} khung, số #k ghi trên dải đỏ phía TRÊN mỗi khung, dải đó không thuộc video):
+{files}
+
+Danh sách khung: số khung, câu đang đọc lúc khung đó hiện, máy định đặt gì trên hình:
+{frames}
+
+CHẤM từng khung 1 đến 10:
+- LIÊN QUAN (quan trọng nhất): hình phải minh hoạ ĐÚNG nghĩa câu đang đọc. Câu nói tới ai thì hình có người đó (vd "vợ cụ Buffett"
+  thì phải có nhân vật bà vợ, không phải trái tim). Câu nói tới công ty, chỉ số, coin (S&P 500, Apple, Bitcoin, VN30...) thì phải có
+  LOGO THẬT của nó. Thiếu người, vật, logo được nhắc: tối đa 5 điểm. Món lạc đề, vô nghĩa với câu (tấm bằng khen thay cho Apple,
+  bình cầu thuỷ tinh không ai hiểu): tối đa 4 điểm.
+- CHỮ: số trên hình khớp số trong câu, nhãn ngắn có nghĩa, đúng chính tả tiếng Việt, không bị che, tràn, cắt.
+- BỐ CỤC: món không đè nhau, nhân vật không bị cắt mất mặt, khung không trống trơn, logo không đè chữ.
+{no_logo}Từ {pass_} điểm là đạt. Khung dưới {pass_}: ghi "issue" (sai gì, cụ thể) và "fix" (nên đặt hình gì: người, vật, logo/<MÃ>, nhãn chữ gì).
+Nếu bộ tranh thiếu hẳn món cần (người, vật cụ thể), ghi vào "need" để máy vẽ thêm.
+
+Chỉ in ra JSON: {{"frames": [{{"k": 1, "score": 8, "issue": "", "fix": ""}}], "need": [{{"id": "buffett_wife", "kind": "person|prop", "vi": "...", "en": "..."}}]}}
+Phải đủ {n} khung."""
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def _fixed(sh: dict) -> bool:
+    """Cú hình máy tự đặt (thẻ chương, màn đăng ký kênh): không chấm, không sửa."""
+    return bool(sh.get("_fixed")) or sh.get("kind") == "subscribe"
+
+
+def _what(sh: dict) -> str:
+    k = sh.get("kind", "scene")
+    if k == "board":
+        its = "; ".join(" ".join(str(x) for x in (it.get("icon", ""), it.get("big", ""), it.get("text", "")) if x)
+                        for it in sh.get("items") or [])
+        return f"bảng trắng \"{sh.get('title', '')}\": {its}"
+    if k == "split":
+        half = lambda h: f"{h.get('set', '')} [{', '.join(str(t.get('id')) for t in h.get('things') or [])}] nhãn \"{h.get('label', '')}\""
+        return f"chia đôi: {half(sh.get('top') or {})} | {half(sh.get('bottom') or {})}"
+    things = ", ".join(str(t.get("id")) for t in sh.get("things") or [])
+    labels = ", ".join(f"\"{lb.get('text', '')}\"" for lb in sh.get("labels") or [])
+    return f"cảnh {sh.get('set', '')}: {things}" + (f"; nhãn {labels}" if labels else "")
+
+
+def _last_pop(o) -> float:
+    """Giây (tính từ đầu cú hình) món cuối cùng bật ra: chụp sau mốc này để thấy đủ món (vd vợ cụ Buffett bật ở chữ cuối câu)."""
+    best = 0.0
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in ("t", "labelT", "likeT", "subT") and isinstance(v, (int, float)):
+                best = max(best, float(v))
+            elif isinstance(v, (dict, list)):
+                best = max(best, _last_pop(v))
+    elif isinstance(o, list):
+        for v in o:
+            best = max(best, _last_pop(v))
+    return best
+
+
+def _stills(story: dict, size: tuple[int, int], work: Path, only: set[int] | None = None) -> list[dict]:
+    """Ảnh tĩnh mỗi cú hình. Trả [{k, line, shot, t, png}] (k đánh số từ 1 theo cả video)."""
+    props = S.build_props(story, size=size)
+    props.pop("_pops", None), props.pop("_cuts", None)
+    items, k = [], 0
+    for li, ln in enumerate(story["lines"]):
+        for si, sh in enumerate(ln["shots"]):
+            if k >= len(props["shots"]):
+                break
+            ps = props["shots"][k]
+            k += 1
+            if _fixed(sh) or (only is not None and li not in only):
+                continue
+            at = min(ps["dur"] - 0.08, max(ps["dur"] * 0.85, _last_pop(ps) + 0.6))
+            items.append({"k": k, "line": li, "shot": si, "t": round(ps["start"] + max(0.0, at), 2)})
+    if not items:
+        return []
+    work.mkdir(parents=True, exist_ok=True)
+    for old in work.glob("rv-f*.png"):
+        old.unlink()
+    D._remotion(props, work / "rv.mp4", ",".join(str(x["t"]) for x in items))
+    pngs = {}
+    for p in work.glob("rv-f*.png"):
+        try:
+            pngs[round(float(p.stem[4:]), 2)] = p
+        except ValueError:
+            pass
+    out = []
+    for x in items:
+        if x["t"] in pngs:
+            out.append({**x, "png": pngs[x["t"]]})
+    return out
+
+
+def _sheets(items: list[dict], work: Path, wide: bool) -> list[Path]:
+    from PIL import Image, ImageDraw, ImageFont
+    w, h = (640, 360) if wide else (360, 640)
+    cols, bar = 3, 56   # số khung nằm trên dải riêng phía trên ảnh, không che hình
+    try:
+        font = ImageFont.truetype(str(S.ROOT / "remotion" / "public" / "fonts" / "BeVietnamPro-Bold.ttf"), 44)
+    except Exception:
+        font = ImageFont.load_default()
+    out = []
+    for n in range(0, len(items), PER_SHEET):
+        part = items[n:n + PER_SHEET]
+        rows = (len(part) + cols - 1) // cols
+        sh = Image.new("RGB", (w * cols + 8 * (cols - 1), (h + bar) * rows + 8 * (rows - 1)), "white")
+        d = ImageDraw.Draw(sh)
+        for i, x in enumerate(part):
+            px, py = (i % cols) * (w + 8), (i // cols) * (h + bar + 8)
+            d.rectangle([px, py, px + w, py + bar - 4], fill="#E2504C")
+            d.text((px + 10, py + 2), f"#{x['k']}", fill="white", font=font)
+            sh.paste(Image.open(x["png"]).convert("RGB").resize((w, h)), (px, py + bar))
+        f = work / f"to-duyet-{n // PER_SHEET + 1}.jpg"
+        sh.save(f, quality=84)
+        out.append(f)
+    return out
+
+
+def _look(prompt: str, files: list[Path]) -> dict:
+    """Mô hình có mắt chấm ảnh: Claude (GitHub, như preflight), lùi về GPT qua Codex (Mac). Trả JSON."""
+    errs = []
+    if os.getenv("STORY_ASK") != "gpt" and shutil.which("claude"):
+        try:
+            import preflight as PF
+            return PF._claude(prompt, len(files))
+        except Exception as ex:
+            errs.append(f"Claude: {str(ex)[:200]}")
+    if shutil.which("codex"):
+        work = Path(tempfile.mkdtemp(prefix="codex-look-"))
+        last = work / "last.txt"
+        args = ["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "-C", str(work), "-o", str(last)]
+        for f in files:
+            args += ["-i", str(f)]
+        r = subprocess.run(args + ["--", prompt + "\n\nCác tờ duyệt đã đính kèm theo đúng thứ tự trên. Chỉ in ra JSON hợp lệ."],
+                           capture_output=True, text=True, timeout=1200, stdin=subprocess.DEVNULL)
+        txt = last.read_text(encoding="utf-8") if last.exists() else r.stdout
+        m = re.search(r"\{.*\}", txt or "", re.S)
+        if m:
+            return json.loads(m.group(0))
+        errs.append(f"GPT: {(txt or r.stderr)[:200]}")
+    raise RuntimeError("không có mô hình chấm ảnh: " + "; ".join(errs))
+
+
+def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None = None) -> tuple[list[dict], list[dict]]:
+    """Chấm các khung (chỉ các câu trong only nếu có). Trả (khung kèm điểm, món cần vẽ)."""
+    wide = size[0] > size[1]
+    items = _stills(story, size, work, only)
+    if not items:
+        return [], []
+    sheets = _sheets(items, work, wide)
+    frames = "\n".join(f"#{x['k']}: câu \"{story['lines'][x['line']]['text']}\" | đặt: "
+                       f"{_what(story['lines'][x['line']]['shots'][x['shot']])}" for x in items)
+    import story_bot as SB
+    no_logo = (f"- Kho CHƯA CÓ logo của: {', '.join(SB.MISSING_LOGOS)}. Thiếu các logo này KHÔNG trừ điểm (máy không có), "
+               "miễn tên được ghi rõ bằng chữ.\n") if SB.MISSING_LOGOS else ""
+    prompt = PROMPT.format(per=PER_SHEET, no_logo=no_logo, files="\n".join(str(f.resolve()) for f in sheets), frames=frames,
+                           pass_=PASS, n=len(items))
+    res = _look(prompt, sheets)
+    got = {int(f.get("k", -1)): f for f in res.get("frames") or [] if str(f.get("k", "")).lstrip("-").isdigit()}
+    for x in items:
+        f = got.get(x["k"]) or {}
+        try:
+            x["score"] = float(f.get("score"))
+        except (TypeError, ValueError):
+            x["score"] = float(PASS)   # không chấm khung này thì coi như đạt, không sửa mò
+        x["issue"], x["fix"] = str(f.get("issue") or ""), str(f.get("fix") or "")
+    return items, [n for n in res.get("need") or [] if isinstance(n, dict)]
+
+
+def _line_score(items: list[dict], li: int) -> float:
+    s = [x["score"] for x in items if x["line"] == li]
+    return min(s) if s else 10.0
+
+
+def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list[dict], wide: bool) -> dict[int, dict]:
+    """Đạo diễn làm lại đúng các câu bad theo góp ý. Trả {chỉ số câu: câu mới}."""
+    import story_bot as SB
+    if need:
+        SB.draw_wanted(need)
+    notes = []
+    for n, li in enumerate(bad, 1):
+        ln = story["lines"][li]
+        for x in items:
+            if x["line"] == li and x["score"] < PASS:
+                notes.append(f"Câu {n}, cú hình cũ \"{_what(ln['shots'][x['shot']])}\" bị chấm {x['score']:.0f}/10: "
+                             f"{x['issue']} Nên: {x['fix']}")
+    extra = ("BIÊN TẬP VIÊN HÌNH CHẤM CÁC CÂU NÀY CHƯA ĐẠT, làm lại hình cho đúng nghĩa từng câu:\n" + "\n".join(notes)
+             + "\nGiữ nguyên các cú hình đã đúng nghĩa, thay các cú bị chấm thấp.")
+    new = SB.direct(plan, lines=[story["lines"][li]["text"] for li in bad], wide=wide, cta=False, extra=extra,
+                    title=story.get("title") or plan.get("title", ""))
+    out = {}
+    for li, nl in zip(bad, new["lines"]):
+        old = story["lines"][li]
+        keep = [sh for sh in old["shots"] if _fixed(sh)]
+        shots = keep + (nl.get("shots") or [])
+        if keep and len(shots) > len(keep) and not shots[len(keep)].get("at"):   # cú sau thẻ chương phải có mốc chữ
+            ws = old["text"].split()
+            k = min(max(2, len(ws) // 3), max(0, len(ws) - 2))
+            shots[len(keep)]["at"] = " ".join(ws[k:k + 2])
+        out[li] = {**old, "shots": shots, **({"cameo": nl["cameo"]} if nl.get("cameo") else {})}
+    return out
+
+
+def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: Path = Path("story_review")) -> dict:
+    """Chấm + sửa kịch bản hình trước khi dựng. Trả kịch bản hình (đã sửa nếu được), ghi kết quả vào story["review"]."""
+    if os.getenv("STORY_REVIEW", "1") == "0":
+        return story
+    wide = size[0] > size[1]
+    story = json.loads(json.dumps(story))
+    try:
+        items, need = score(story, size, work / "v0")
+    except Exception as ex:
+        log(f"   ! bot chấm khung lỗi ({str(ex)[:300]}), dựng tiếp bản đạo diễn")
+        story["review"] = {"error": str(ex)[:300]}
+        return story
+    if not items:
+        return story
+    first = sum(x["score"] for x in items) / len(items)
+    log(f"   Chấm khung vòng 0: {len(items)} khung, trung bình {first:.1f}, dưới {PASS}: {sum(x['score'] < PASS for x in items)}")
+    best = {li: _line_score(items, li) for li in {x["line"] for x in items}}
+    history = [{"round": 0, "avg": round(first, 2), "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]}
+                                                          for x in items if x["score"] < PASS]}]
+    for rnd in range(1, ROUNDS + 1):
+        bad = sorted(li for li, sc in best.items() if sc < PASS)
+        if not bad:
+            break
+        try:
+            fixed = _redo(plan, story, bad, items, need, wide)
+            trial = json.loads(json.dumps(story))
+            for li, ln in fixed.items():
+                trial["lines"][li] = ln
+            err, miss = S.check(trial, S.load_kit(), D.load_cast())
+            if err or miss:
+                import story_bot as SB
+                trial, _ = SB._clean(trial)
+            items2, need = score(trial, size, work / f"v{rnd}", only=set(bad))
+        except Exception as ex:
+            log(f"   ! vòng sửa {rnd} lỗi ({str(ex)[:300]}), giữ bản trước")
+            break
+        better = 0
+        for li in bad:
+            sc = _line_score(items2, li)
+            if sc > best[li]:   # chỉ nhận câu làm lại tốt hơn
+                story["lines"][li] = trial["lines"][li]
+                best[li] = sc
+                better += 1
+        items = [x for x in items if x["line"] not in bad] + items2
+        log(f"   Chấm khung vòng {rnd}: làm lại {len(bad)} câu, tốt hơn {better}, "
+            f"còn dưới {PASS}: {sum(1 for v in best.values() if v < PASS)} câu")
+        history.append({"round": rnd, "redo": len(bad), "better": better,
+                        "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]} for x in items2 if x["score"] < PASS]})
+    story["review"] = {"pass": PASS, "lines": len(best), "low_lines": sum(1 for v in best.values() if v < PASS),
+                       "min": min(best.values()), "history": history}
+    return story
+
+
+def summary(story: dict) -> str:
+    rv = story.get("review") or {}
+    if not rv or rv.get("error"):
+        return "Bot chấm khung: không chạy được" + (f" ({rv['error'][:120]})" if rv.get("error") else "")
+    h = rv["history"]
+    import story_bot as SB
+    miss = f". THIẾU LOGO: {', '.join(SB.MISSING_LOGOS)} (gửi PNG vào assets/logos)" if SB.MISSING_LOGOS else ""
+    drawn = f". Máy vẽ thêm: {', '.join(SB._DRAWN)}" if SB._DRAWN else ""
+    return (f"Bot chấm khung: vòng đầu trung bình {h[0]['avg']}/10, sửa {len(h) - 1} vòng, "
+            f"còn {rv['low_lines']}/{rv['lines']} câu dưới {rv['pass']} điểm{drawn}{miss}")
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 3:
+        print(__doc__)
+        return 2
+    plan = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    story = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+    size = (1920, 1080) if len(argv) > 3 and argv[3] == "wide" else (1080, 1920)
+    if os.getenv("STORY_ASK") == "gpt":
+        import story_bot as SB
+        SB._ask = _gpt_ask
+    out = review(plan, story, size, Path(argv[2]))
+    Path(argv[2], "da-duyet.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(summary(out))
+    return 0
+
+
+def _gpt_ask(p: str) -> dict:
+    import ai_image as AI
+    m = re.search(r"\{.*\}", AI.codex_text(p + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác."), re.S)
+    return json.loads(m.group(0)) if m else {}
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

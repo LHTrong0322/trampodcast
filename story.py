@@ -50,6 +50,11 @@ def load_kit() -> dict:
 
 def asset(kit: dict, cast: dict, ident: str) -> tuple[Path | None, str, bool]:
     """Tìm file của 1 món. Trả (file hoặc None nếu thiếu, đường dẫn trong public, có phải nhân vật không)."""
+    if ident.startswith("logo/"):   # Trọng 04/12: logo thật của công ty, chỉ số, coin (vd logo/SPX) làm icon bảng hoặc món trong cảnh
+        import project_logos as PL
+        tk = ident.split("/", 1)[1].upper()
+        f = PL.logo_file(tk)
+        return f, f"logos/{tk}.png", False
     if "/" in ident:
         cid, pose = ident.split("/", 1)
         if cid not in cast["characters"]:
@@ -201,6 +206,8 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
             at = _at(words, said, t, t + 0.3)
             cur = [o for o in out_shots if o["start"] <= at + 0.05]
             if cur and cur[-1]["kind"] == "subscribe":   # cảnh kết đăng ký kênh: không chen logo
+                continue
+            if cur and f"logos/{tk}.png" in json.dumps(cur[-1]):   # hình đang có sẵn logo này: không bật huy hiệu góc trùng, đè chữ
                 continue
             if at - last.get(tk, -99) < LOGO_AGAIN:
                 continue

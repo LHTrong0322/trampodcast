@@ -17,6 +17,9 @@ from __future__ import annotations
 
 import html
 import json
+import os
+import re
+import shutil
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -83,6 +86,100 @@ def jobs(kit: dict, redo: set[str]) -> list[dict]:
     return out
 
 
+MAX_NEW = 4   # mỗi video vẽ thêm tối đa 4 món (giữ hạn mức gói Plus)
+
+
+def can_draw() -> bool:
+    """Máy này vẽ được bằng Codex không (Mac có đăng nhập, GitHub có secret CODEX_AUTH_JSON). STORY_DRAW=0 để tắt."""
+    if os.getenv("STORY_DRAW", "1") == "0":
+        return False
+    import ai_image as AI
+    try:
+        return bool(AI._codex_ready() or (shutil.which("codex") and (Path.home() / ".codex" / "auth.json").exists()))
+    except Exception:
+        return False
+
+
+def _new_id(x: str) -> str:
+    return re.sub(r"[^a-z0-9_]", "", re.sub(r"[\s-]+", "_", str(x).strip().lower()))[:40]
+
+
+def draw_new(items: list[dict]) -> list[str]:
+    """Trọng 04/12: đạo diễn khai báo món chưa có trong bộ (vd vợ cụ Buffett) -> vẽ NGAY theo đúng tờ mẫu nét, thêm vào kit.json
+    để dùng luôn và dùng lại cho video sau. items: [{"id", "kind": "person"|"prop", "vi", "en"}]. Trả danh sách id vẽ được."""
+    kit = load()
+    todo = []
+    for it in items[:MAX_NEW]:
+        name = _new_id(it.get("id", ""))
+        en = str(it.get("en") or "").strip()
+        if not name or not en or name in kit["props"]:
+            continue
+        person = it.get("kind") == "person"
+        what = (f"ONE character: a chubby Pudgy-style penguin with the SAME body shape, eyes and outline as the penguins on the sheet, "
+                f"dressed and styled as: {en}. A friendly caricature, NOT a realistic human. Full body, standing, 3/4 front view"
+                if person else f"ONE single object only: {en}. Centered, filling about 80% of the frame, slight front view")
+        todo.append({"id": f"prop/{name}", "key": name, "kind": "props", "ref": SHEET, "dst": KIT / "props" / f"{name}.png",
+                     "size": "1024x1024", "prompt": STYLE + f"Draw {what}. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT,
+                     "entry": {"vi": str(it.get("vi") or name)[:60], "en": en[:200], **({"person": True} if person else {})}})
+    if not todo:
+        return []
+    logd = KIT / "logs"
+    logd.mkdir(parents=True, exist_ok=True)
+
+    def run(j):
+        try:
+            ok = DC.codex_draw(j, logd)
+            if ok:
+                from PIL import Image
+                im = Image.open(j["dst"])
+                im.thumbnail((768, 768), Image.LANCZOS)
+                im.save(j["dst"], optimize=True)
+            return ok
+        except Exception as ex:
+            print("   ! vẽ", j["key"], "lỗi:", str(ex)[:200], flush=True)
+            return False
+
+    print(f"   Vẽ thêm {len(todo)} món mới cho bộ đồ nghề: {', '.join(j['key'] for j in todo)}", flush=True)
+    with ThreadPoolExecutor(3) as ex:
+        oks = list(ex.map(run, todo))
+    kit = load()
+    done = []
+    for j, ok in zip(todo, oks):
+        if ok:
+            kit["props"][j["key"]] = j["entry"]
+            done.append(j["key"])
+    (KIT / "kit.json").write_text(json.dumps(kit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"   Vẽ xong {len(done)}/{len(todo)} món", flush=True)
+    return done
+
+
+def sync_to(other: Path) -> int:
+    """GitHub: gộp món mới vẽ trong lượt chạy vào bản repo khác (nhánh main mới nhất) mà không ghi đè món người khác vừa thêm.
+    Trả số món đã gộp."""
+    mine = load()
+    path = other / "assets" / "kit" / "kit.json"
+    theirs = json.loads(path.read_text(encoding="utf-8"))
+    n = 0
+    for name, entry in mine["props"].items():
+        f = KIT / "props" / f"{name}.png"
+        if name in theirs["props"] or not f.exists():
+            continue
+        theirs["props"][name] = entry
+        dst = other / "assets" / "kit" / "props" / f.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(f, dst)
+        n += 1
+    for f in (ROOT / "assets" / "logos").glob("*.png"):   # logo mới tải
+        dst = other / "assets" / "logos" / f.name
+        if not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(f, dst)
+            n += 1
+    if n:
+        path.write_text(json.dumps(theirs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return n
+
+
 def review_page(kit: dict) -> Path:
     def cell(f: Path, label: str) -> str:
         rel = html.escape(str(Path("../..") / f.relative_to(ROOT))) if f.exists() else ""
@@ -106,6 +203,9 @@ def review_page(kit: dict) -> Path:
 
 def main(args: list[str]) -> int:
     kit = load()
+    if args[:1] == ["--sync"]:   # python draw_kit.py --sync <thư mục repo main>
+        print(f"Gộp {sync_to(Path(args[1]))} món mới")
+        return 0
     if args[:1] == ["--sheet"]:
         print(review_page(kit))
         return 0
