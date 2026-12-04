@@ -85,7 +85,8 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   thường là ô của bảng trắng (board) hoặc nhãn (label) trên cảnh.
 - Xen kẽ 3 kiểu cú hình, không 3 cú liền cùng 1 kiểu:
   scene: phông + nhân vật + đạo cụ + tối đa 2 nhãn chữ ngắn (ví von, tình huống, cảm xúc).
-  board: bảng trắng infographic: tiêu đề ngắn, 1 đến 3 ô (icon + số to + chú thích ngắn), dòng nguồn nếu biết.
+  board: bảng trắng infographic: tiêu đề ngắn, 1 đến 3 ô (icon + số to + chú thích ngắn). Bảng có số to thì ghi "source"
+         (tên báo, tổ chức, lấy từ gợi ý bên dưới); không biết nguồn thì để trống, máy tự tìm, KHÔNG bịa nguồn.
          layout: single (1 ô to), row (2 ô so sánh), list (3 ô), steps (các bước có mũi tên, cho phép tính, quy trình).
   split: chia trên dưới, 2 cảnh đối lập (người sợ / người tham, trước / sau, retail / cá voi), mỗi nửa 1 nhãn.
 - 2 cú hình liền nhau KHÔNG dùng cùng phông, cả video dùng ít nhất 3 phông khác nhau. Không lặp 1 nhân vật/tư thế quá 2 lần.
@@ -214,6 +215,41 @@ def _clean(story: dict) -> tuple[dict, list[str]]:
     return story, dropped
 
 
+def _beat_source(plan: dict, value: str) -> str:
+    """Nguồn ghi sẵn trong thẻ hình khuôn cũ (beat "source") có cùng con số."""
+    nums = re.findall(r"\d+(?:[.,]\d+)?", value)
+    if not nums:
+        return ""
+    for sec in plan.get("sections") or []:
+        for b in sec.get("beats") or []:
+            src = str(b.get("source") or "").strip()
+            blob = json.dumps({k: b.get(k) for k in ("value", "label", "text", "items", "left", "right")}, ensure_ascii=False)
+            if src and "minh hoạ" not in src.lower() and nums[0] in re.findall(r"\d+(?:[.,]\d+)?", blob):
+                return src
+    return ""
+
+
+def add_sources(plan: dict, story: dict) -> int:
+    """Trọng 04/12: thẻ số to phải có dòng nguồn nhỏ. Bảng nào đạo diễn chưa ghi nguồn thì máy tìm theo con số
+    (plan["sources"], rồi nguồn trong thẻ hình khuôn cũ, rồi báo gốc của tin nóng). Trả số bảng được gắn nguồn."""
+    import story_auto as SA
+    n = 0
+    for ln in story["lines"]:
+        for sh in ln["shots"]:
+            if sh.get("kind") != "board" or sh.get("source"):
+                continue
+            for it in sh.get("items") or []:
+                big = str(it.get("big") or "")
+                if not re.search(r"\d", big):
+                    continue
+                src = SA.source_of(plan, big) or _beat_source(plan, big) or str(plan.get("source_label") or "").strip()
+                if src:
+                    sh["source"] = src[:60]
+                    n += 1
+                    break
+    return n
+
+
 def direct(plan: dict, text: str | None = None, ask=None) -> dict:
     """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ."""
     ask = ask or _ask
@@ -242,6 +278,7 @@ def direct(plan: dict, text: str | None = None, ask=None) -> dict:
             import story_auto as SA
             cta = SA.cta_line(plan)
             story["lines"].append(cta)
+        add_sources(plan, story)
         story["wish"] = res.get("wish") or []
         story["dropped"] = dropped
         return story
