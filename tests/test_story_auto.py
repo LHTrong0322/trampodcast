@@ -45,3 +45,15 @@ def test_dao_dien_hinh_khuon_cu_ket_bang_canh_dang_ky():
     st = SB.direct(plan, ask=fake)
     assert st["lines"][-1]["shots"][0]["kind"] == "subscribe"
     assert all("Theo dõi kênh" not in ln["text"] for ln in st["lines"])
+
+
+def test_tien_tren_hinh_luon_kieu_2B():
+    # Trọng: luật cứng tiền trên hình là $2B, không "2 tỷ $" (04/12 video vẫn ra "2+ tỷ $")
+    assert S.money("2+ tỷ $") == "$2B+"
+    assert S.money("hơn 2 tỷ đô") == "hơn $2B"
+    assert S.money("~51.000 $") == "~$51K"
+    assert S.money("THẤP NHẤT TỪ 8/2024") == "THẤP NHẤT TỪ 8/2024"
+    plan = {"kind": "story", "lines": [{"text": "Hơn hai tỷ đô bị thanh lý.", "shots": [
+        {"kind": "board", "title": "Thanh lý", "items": [{"big": "2+ tỷ $", "text": "bị quét"}]}]}]}
+    props = S.build_props(plan)
+    assert props["shots"][0]["items"][0]["big"] == "$2B+"

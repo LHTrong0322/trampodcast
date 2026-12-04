@@ -140,6 +140,33 @@ def _norm_tok(w: str) -> str:
     return re.sub(r"[^\w%$.,]", "", w.lower()).strip(".,")
 
 
+def _short_num(v: float) -> str:
+    for lim, u in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if v >= lim:
+            return f"{v / lim:.2f}".rstrip("0").rstrip(".") + u
+    return f"{v:g}"
+
+
+def money(text: str) -> str:
+    """Trọng (luật cứng): tiền trên hình viết kiểu $2B, $51K, không "2 tỷ $", "51.000 $".
+    Dùng video.en_money (luật chung của kênh) + vá các dạng nó chưa bắt: "2+ tỷ $", "~51.000 $", "< 4 $"."""
+    import video as V
+    if not text or not re.search(r"\d", text):
+        return text
+    units = {"nghìn tỷ": "T", "nghìn": "K", "ngàn": "K", "triệu": "M", "tỷ": "B"}
+    # "2+ tỷ $", "100+ tỷ đô" -> "$2B+"
+    text = re.sub(r"(\d+(?:[.,]\d+)?)\+\s*(nghìn tỷ|nghìn|ngàn|triệu|tỷ)\s*(?:\$|đô(?: la)?|USD)",
+                  lambda m: f"${m.group(1).replace(',', '.')}{units[m.group(2)]}+", text)
+    # "51.000 $", "~51.000 $", "< 4 $" -> "$51K", "~$51K", "< $4"
+    def tail(m):
+        n = m.group(1)
+        if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", n):
+            return "$" + _short_num(float(n.replace(".", "")))
+        return "$" + n.replace(",", ".")
+    text = re.sub(r"(\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?)\s*\$", tail, text)
+    return V.en_money(text)
+
+
 def _at(words: list[dict], at: str | None, start: float, default: float, after: float = -1.0) -> float:
     """Mốc giây (tính từ đầu video) của cụm chữ "at" trong câu. after: chỉ nhận lần xuất hiện từ giây này trở đi
     (lỗi 04/12: "Lương tăng" khớp nhầm vào "hơn lương. Tăng lương" ở câu trước, cú hình chạy ngược thời gian)."""
@@ -214,10 +241,12 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
         for lb in sp.get("labels") or []:
             rel = max(0.0, _at(words, lb.get("at"), ls, s0 + 0.3) - s0)
             pops.append(s0 + rel)
-            o["labels"].append({**{k: v for k, v in lb.items() if k != "at"}, "t": round(rel, 3)})
+            o["labels"].append({**{k: v for k, v in lb.items() if k != "at"}, "text": money(str(lb.get("text", ""))), "t": round(rel, 3)})
         for k in ("zoom", "focus", "tint", "label", "labelColor"):
             if k in sp:
                 o[k] = sp[k]
+        if o.get("label"):   # mọi chữ trên hình đi qua luật tiền $2B
+            o["label"] = money(o["label"])
         if sp.get("label"):
             o["labelT"] = round(max(0.0, _at(words, sp.get("labelAt"), ls, s0 + 0.2) - s0), 3)
             pops.append(s0 + o["labelT"])
@@ -243,14 +272,17 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
             pops.extend([s0 + o["likeT"], s0 + o["subT"] + 0.45])
             for k in ("title", "note"):
                 if sp.get(k):
-                    o[k] = sp[k]
+                    o[k] = money(sp[k])
         else:
-            o["title"] = sp.get("title", "")
+            o["title"] = money(sp.get("title", ""))
             items = []
             for k, it in enumerate(sp.get("items") or []):
                 rel = max(0.35 if o["title"] else 0.0, _at(words, it.get("at"), ls, s0 + 0.5 + 0.6 * k) - s0)
                 pops.append(s0 + rel)
                 x = {kk: v for kk, v in it.items() if kk not in ("at", "icon")}
+                for kk in ("big", "text"):
+                    if x.get(kk):
+                        x[kk] = money(str(x[kk]))
                 if it.get("icon") and asset(kit, cast, it["icon"])[0]:
                     f, pub, _ = asset(kit, cast, it["icon"])
                     x["icon"] = D._public(f, pub)
