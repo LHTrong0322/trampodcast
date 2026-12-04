@@ -1,14 +1,13 @@
 {
   "kind": "story",
   "title": "Bitcoin sập 15% vì FUD lượng tử, bottom?",
-  "_note": "Tin nóng 04120112, Trọng duyệt 04/12/2026. Lời thoại giữ nguyên kịch bản bot tin nóng (khuôn đối thoại 8 câu), chỉ hình theo vibe Lóng (bộ đồ nghề assets/kit), chữ trên hình kiểu khuôn kể chuyện 03/12. Câu 8 thêm câu không phải lời khuyên đầu tư + like, subscribe theo lời Trọng. Câu 9: cảnh kêu gọi đăng ký có giá trị (story_auto.cta_line, Trọng 04/12).",
   "hook_screen": "BITCOIN SẬP 15%",
   "thumb_stat": "-15%",
   "thumb_text": "BITCOIN SẬP 15%",
+  "_note": "Tin nóng 04120112. Trọng 04/12: 100% giọng Ludo KOL, 1 người kể, bỏ lời thoại FOMO (FOMO chỉ còn trên hình). Số liệu: The Block, The Defiant, CoinDesk, Decrypt (flash/scripts/04120112.json nhánh podcast-data).",
   "lines": [
     {
-      "speaker": "fomo",
-      "text": "Bitcoin đỏ lòm hết rồi! Nghe nói máy tính lượng tử sắp bẻ khoá ví của tui, liệu BTC có về lòng đất?",
+      "text": "Bitcoin vừa mất khoảng mười lăm phần trăm chỉ trong một ngày, xuống quanh năm mươi mốt nghìn đô, thấp nhất từ tháng 8 năm 2024.",
       "shots": [
         {
           "kind": "scene",
@@ -27,8 +26,8 @@
             },
             {
               "id": "fomo/panic",
-              "x": 0.4,
-              "y": 0.92,
+              "x": 0.38,
+              "y": 0.93,
               "h": 0.42,
               "idle": "shake"
             }
@@ -44,145 +43,13 @@
           ]
         },
         {
-          "at": "máy tính lượng tử",
-          "kind": "scene",
-          "set": "city_night",
-          "zoom": "in",
-          "focus": [
-            0.5,
-            0.6
-          ],
-          "things": [
-            {
-              "id": "quantum_computer",
-              "x": 0.36,
-              "y": 0.78,
-              "h": 0.4,
-              "anim": "up"
-            },
-            {
-              "id": "wallet",
-              "x": 0.72,
-              "y": 0.7,
-              "h": 0.16,
-              "at": "bẻ khoá ví",
-              "idle": "shake"
-            },
-            {
-              "id": "lock",
-              "x": 0.72,
-              "y": 0.5,
-              "h": 0.12,
-              "at": "bẻ khoá ví"
-            }
-          ],
-          "labels": [
-            {
-              "text": "MÁY TÍNH LƯỢNG TỬ",
-              "x": 0.45,
-              "y": 0.18
-            }
-          ]
-        },
-        {
-          "at": "liệu BTC",
-          "kind": "scene",
-          "set": "street",
-          "focus": [
-            0.5,
-            0.8
-          ],
-          "things": [
-            {
-              "id": "fomo/cry",
-              "x": 0.3,
-              "y": 0.93,
-              "h": 0.4
-            },
-            {
-              "id": "btc_coin",
-              "x": 0.7,
-              "y": 0.9,
-              "h": 0.15,
-              "anim": "drop",
-              "idle": "none",
-              "at": "về lòng đất"
-            }
-          ],
-          "labels": [
-            {
-              "text": "VỀ LÒNG ĐẤT?",
-              "x": 0.45,
-              "y": 0.2,
-              "at": "lòng đất",
-              "color": "#FF6B6B"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Bình tĩnh. Chính phủ Mỹ chỉ giục chuyển sang mã hoá chống lượng tử sớm hơn, chứ chưa ai bẻ được gì.",
-      "shots": [
-        {
-          "kind": "scene",
-          "set": "studio",
-          "focus": [
-            0.5,
-            0.8
-          ],
-          "things": [
-            {
-              "id": "penguin/explain",
-              "x": 0.5,
-              "y": 0.92,
-              "h": 0.46,
-              "anim": "up"
-            }
-          ],
-          "labels": [
-            {
-              "text": "BÌNH TĨNH",
-              "x": 0.45,
-              "y": 0.2,
-              "color": "#7BE0A0"
-            }
-          ]
-        },
-        {
-          "at": "Chính phủ Mỹ",
-          "kind": "board",
-          "title": "Cảnh báo thật là gì?",
-          "layout": "list",
-          "source": "NSA và 8 hãng công nghệ lớn",
-          "items": [
-            {
-              "at": "giục chuyển",
-              "icon": "megaphone",
-              "big": "GIỤC",
-              "text": "chuyển sang mã hoá chống lượng tử sớm hơn"
-            },
-            {
-              "at": "chưa ai bẻ được",
-              "icon": "shield",
-              "big": "CHƯA AI",
-              "text": "bẻ được ví Bitcoin",
-              "color": "#2E9D5B"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Thị trường vẫn hoảng: Bitcoin giảm khoảng mười lăm phần trăm, xuống quanh năm mươi mốt nghìn đô, thấp nhất từ tháng 8 năm 2024.",
-      "shots": [
-        {
+          "at": "năm mươi mốt nghìn",
           "kind": "board",
           "title": "Bitcoin trong 1 ngày",
           "layout": "row",
+          "source": "The Block, The Defiant",
           "items": [
             {
-              "at": "mười lăm phần trăm",
               "icon": "candles_down",
               "big": "-15%",
               "text": "giảm trong ngày",
@@ -209,7 +76,7 @@
             {
               "id": "crowd_panic",
               "x": 0.5,
-              "y": 0.94,
+              "y": 0.95,
               "h": 0.3,
               "idle": "shake"
             },
@@ -229,64 +96,137 @@
             }
           ]
         }
-      ],
-      "cameo": {
-        "at": "Thị trường vẫn hoảng",
-        "pose": "calculator",
-        "side": "right",
-        "dur": 2.4
-      }
+      ]
     },
     {
-      "speaker": "fomo",
-      "text": "Á? Sáng nay tui mới mua đuổi xong, giờ lại lõm thêm 1 đoạn rồi lol!",
+      "text": "Thủ phạm là nỗi sợ máy tính lượng tử: nhiều người tin nó sắp bẻ khoá được ví Bitcoin.",
       "shots": [
         {
           "kind": "scene",
-          "set": "home",
+          "set": "city_night",
+          "zoom": "in",
           "focus": [
-            0.45,
-            0.8
+            0.5,
+            0.6
           ],
           "things": [
             {
-              "id": "fomo/phone",
-              "x": 0.42,
-              "y": 0.93,
-              "h": 0.44
-            },
-            {
-              "id": "phone_down",
-              "x": 0.76,
-              "y": 0.62,
-              "h": 0.2,
-              "at": "lõm thêm",
-              "idle": "shake"
+              "id": "quantum_computer",
+              "x": 0.5,
+              "y": 0.82,
+              "h": 0.44,
+              "anim": "up"
             }
           ],
           "labels": [
             {
-              "text": "MUA ĐUỔI",
+              "text": "MÁY TÍNH LƯỢNG TỬ",
+              "x": 0.45,
+              "y": 0.18,
+              "at": "máy tính lượng tử"
+            }
+          ]
+        },
+        {
+          "at": "bẻ khoá",
+          "kind": "scene",
+          "set": "city_night",
+          "focus": [
+            0.5,
+            0.7
+          ],
+          "things": [
+            {
+              "id": "hacker_mask",
+              "x": 0.34,
+              "y": 0.93,
+              "h": 0.36
+            },
+            {
+              "id": "wallet",
+              "x": 0.72,
+              "y": 0.72,
+              "h": 0.16,
+              "idle": "shake"
+            },
+            {
+              "id": "lock",
+              "x": 0.72,
+              "y": 0.5,
+              "h": 0.12,
+              "at": "ví Bitcoin"
+            }
+          ],
+          "labels": [
+            {
+              "text": "BẺ KHOÁ VÍ?",
               "x": 0.45,
               "y": 0.2,
-              "at": "mua đuổi"
+              "color": "#FF6B6B"
             }
           ]
         }
-      ],
-      "cameo": {
-        "at": "lõm thêm",
-        "pose": "popcorn",
-        "side": "right",
-        "dur": 2.2
-      }
+      ]
     },
     {
-      "text": "Hơn hai tỷ đô lệnh đòn bẩy bị quét sạch trong ngày. Người vay tiền để mua đuổi chính là mồi ngon.",
+      "text": "Nhưng sự thật là chính phủ Mỹ và các hãng công nghệ lớn chỉ giục chuyển sang mã hoá chống lượng tử sớm hơn. Chưa ai bẻ được ví nào cả.",
+      "shots": [
+        {
+          "kind": "scene",
+          "set": "studio",
+          "focus": [
+            0.5,
+            0.8
+          ],
+          "things": [
+            {
+              "id": "penguin/explain",
+              "x": 0.5,
+              "y": 0.93,
+              "h": 0.46,
+              "anim": "up"
+            }
+          ],
+          "labels": [
+            {
+              "text": "SỰ THẬT LÀ...",
+              "x": 0.45,
+              "y": 0.2,
+              "color": "#7BE0A0"
+            }
+          ]
+        },
+        {
+          "at": "chính phủ Mỹ",
+          "kind": "board",
+          "title": "Cảnh báo thật là gì?",
+          "layout": "list",
+          "source": "CoinDesk, Decrypt",
+          "items": [
+            {
+              "at": "giục chuyển",
+              "icon": "megaphone",
+              "big": "NÂNG CẤP SỚM",
+              "text": "chuyển sang mã hoá chống lượng tử"
+            },
+            {
+              "at": "Chưa ai",
+              "icon": "shield",
+              "big": "0 VÍ",
+              "text": "bị bẻ khoá",
+              "color": "#2E9D5B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Vậy mà thị trường vẫn hoảng: hơn hai tỷ đô lệnh đòn bẩy bị thanh lý trong ngày. Ai vay tiền để mua đuổi là cháy đầu tiên.",
       "shots": [
         {
           "kind": "board",
           "title": "Thanh lý trong 1 ngày",
+          "source": "The Block",
           "items": [
             {
               "at": "hai tỷ đô",
@@ -298,7 +238,7 @@
           ]
         },
         {
-          "at": "Người vay tiền",
+          "at": "Ai vay tiền",
           "kind": "scene",
           "set": "trade_night",
           "focus": [
@@ -313,20 +253,18 @@
               "h": 0.3
             },
             {
-              "id": "mouse_trap",
-              "x": 0.72,
-              "y": 0.9,
-              "h": 0.2,
-              "at": "mồi ngon",
-              "anim": "drop",
-              "idle": "none"
-            },
-            {
               "id": "money_bag",
               "x": 0.72,
               "y": 0.76,
               "h": 0.12,
               "at": "vay tiền"
+            },
+            {
+              "id": "fire",
+              "x": 0.72,
+              "y": 0.93,
+              "h": 0.22,
+              "at": "cháy đầu tiên"
             }
           ],
           "labels": [
@@ -334,7 +272,7 @@
               "text": "ĐÒN BẨY = MỒI NGON",
               "x": 0.45,
               "y": 0.2,
-              "at": "mồi ngon",
+              "at": "mua đuổi",
               "color": "#FF6B6B"
             }
           ]
@@ -342,94 +280,9 @@
       ]
     },
     {
-      "speaker": "fomo",
-      "text": "Vậy tui nên bán hết cho khỏe, hay thôi cứ nhìn bảng giá tiếp?",
+      "text": "Phía Bitcoin, giới phân tích đang giục các developer sớm chốt cách nâng cấp mạng lưới chống lượng tử.",
       "shots": [
         {
-          "kind": "split",
-          "top": {
-            "set": "trade_night",
-            "label": "NHÌN BẢNG GIÁ",
-            "labelColor": "#FF6B6B",
-            "labelAt": "bảng giá",
-            "things": [
-              {
-                "id": "fomo/phone",
-                "x": 0.5,
-                "y": 0.74,
-                "h": 0.4,
-                "idle": "shake"
-              }
-            ]
-          },
-          "bottom": {
-            "set": "office",
-            "label": "ĐỌC NGUYÊN NHÂN",
-            "labelColor": "#7BE0A0",
-            "labelAt": "bảng giá",
-            "things": [
-              {
-                "id": "penguin/think",
-                "x": 0.42,
-                "y": 0.74,
-                "h": 0.4
-              },
-              {
-                "id": "magnifier",
-                "x": 0.72,
-                "y": 0.66,
-                "h": 0.16,
-                "at": "bảng giá"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "text": "Quan trọng là nhìn nguyên nhân, không nhìn vào đám đông hoảng loạn. Các developer đang bàn cách nâng cấp mạng lưới chống lượng tử. Nếu máy tính lượng tử mà bẻ khoá được BTC thì các ngân hàng, công ty, chính phủ đều hẹo chung luôn có gì phải lo?",
-      "shots": [
-        {
-          "kind": "scene",
-          "set": "street",
-          "focus": [
-            0.5,
-            0.8
-          ],
-          "things": [
-            {
-              "id": "penguin/point",
-              "x": 0.28,
-              "y": 0.92,
-              "h": 0.4
-            },
-            {
-              "id": "magnifier",
-              "x": 0.3,
-              "y": 0.5,
-              "h": 0.15,
-              "at": "nguyên nhân"
-            },
-            {
-              "id": "crowd_panic",
-              "x": 0.72,
-              "y": 0.92,
-              "h": 0.28,
-              "at": "đám đông",
-              "idle": "shake"
-            }
-          ],
-          "labels": [
-            {
-              "text": "NHÌN NGUYÊN NHÂN",
-              "x": 0.45,
-              "y": 0.2,
-              "color": "#7BE0A0"
-            }
-          ]
-        },
-        {
-          "at": "Các developer",
           "kind": "scene",
           "set": "office",
           "zoom": "in",
@@ -447,7 +300,7 @@
             {
               "id": "penguin/explain",
               "x": 0.3,
-              "y": 0.92,
+              "y": 0.93,
               "h": 0.4
             },
             {
@@ -466,9 +319,13 @@
               "at": "nâng cấp"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "text": "Mà nếu máy tính lượng tử bẻ khoá được BTC thật, thì ngân hàng, công ty, chính phủ đều hẹo chung luôn, có gì phải lo?",
+      "shots": [
         {
-          "at": "Nếu máy tính",
           "kind": "board",
           "title": "Nếu lượng tử bẻ được BTC thì...",
           "layout": "row",
@@ -492,7 +349,7 @@
         }
       ],
       "cameo": {
-        "at": "hẹo chung",
+        "at": "có gì phải lo",
         "pose": "shrug",
         "side": "right",
         "dur": 2.4
@@ -530,7 +387,6 @@
       ]
     },
     {
-      "speaker": "penguin",
       "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
       "shots": [
         {
