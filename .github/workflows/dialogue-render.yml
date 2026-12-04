@@ -117,7 +117,7 @@ jobs:
           if plan.get("sections"):
               import story_bot as SB
               if not plan.get("short_cta"):
-                  plan["short_cta"] = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!"
+                  plan["short_cta"] = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
               st = SB.direct(plan)
               print("Đạo diễn hình:", json.dumps(st, ensure_ascii=False)[:3000])
               Path("out/hinh.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")

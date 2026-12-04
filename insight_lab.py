@@ -1282,6 +1282,10 @@ def prepare(posts_or_links, out: Path, voices: list[str] | None = None, release:
     photo_beats(lab, plan, gem, cfg)
     parts = [("hook", plan.get("hook", "")), ("intro", plan.get("intro", ""))]
     parts += [(f"s{k}", s["narration"]) for k, s in enumerate(plan["sections"])]
+    # Trọng 04/12: "like và đăng ký kênh, kể cả video dài": video dài kết bằng đúng câu kêu gọi đã chốt, nối sau câu outro
+    lcta = P.nodash(str(ic.get("long_cta") or "")).strip()
+    if lcta and lcta.lower() not in str(plan.get("outro", "")).lower():
+        plan["outro"] = (str(plan.get("outro", "")).strip() + " " + lcta).strip()
     parts += [("outro", plan.get("outro", ""))]
     plan["shorts"] = [i for i in plan.get("shorts", []) if isinstance(i, int) and 0 <= i < len(plan["sections"])][
                      : int(ic.get("shorts", 3))]

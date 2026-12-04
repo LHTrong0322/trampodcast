@@ -18,7 +18,7 @@ def test_luon_ket_bang_cau_like_sub_cua_trong():
     st = SA.convert(json.loads(json.dumps(GOOD)))
     cta = st["lines"][-1]
     assert cta["shots"][0]["kind"] == "subscribe"
-    assert cta["text"] == "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!"
+    assert cta["text"] == "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
 
 
 def test_chi_dung_mon_co_san_va_dung_luat_kich_ban():

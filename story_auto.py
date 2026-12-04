@@ -76,7 +76,7 @@ GROUND = {"crowd_panic", "crowd_cheer", "safe", "house", "bull", "bear", "whale"
 RED, GREEN = "#FF6B6B", "#7BE0A0"
 
 # Trọng 04/12: câu kết đúng NGUYÊN VĂN Trọng đưa, mọi video dùng chung (bỏ các bộ lời "tách tin thật khỏi FUD": Trọng chê nhảm).
-CTA_TEXT = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!"
+CTA_TEXT = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
 CTA_TITLE = "THẤY HỮU ÍCH?"
 
 
@@ -140,7 +140,7 @@ def cta_line(plan: dict | None = None) -> dict:
     """Câu kết kêu gọi like + sub (Smart Penguin đọc) + cảnh nút đăng ký: like bật ở chữ "like", nút bị bấm ở chữ "sub"."""
     return {"speaker": "penguin", "text": CTA_TEXT,
             "shots": [{"kind": "subscribe", "set": "studio", "zoom": "none", "title": CTA_TITLE,
-                       "likeAt": "like", "subAt": "sub",
+                       "likeAt": "like", "subAt": "đăng ký kênh",
                        "note": "Không phải lời khuyên đầu tư",
                        "things": [{"id": "penguin/point_right", "x": 0.26, "y": 0.97, "h": 0.34},
                                   {"id": "fomo/happy", "x": 0.74, "y": 0.97, "h": 0.3, "at": "video giá trị"}]}]}
