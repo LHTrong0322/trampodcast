@@ -1,0 +1,124 @@
+{
+  "kind": "story",
+  "title": "Bitcoin sập 15% vì FUD lượng tử, bottom?",
+  "_note": "Tin nóng 04120112, Trọng duyệt 04/12/2026. Hình: vibe kiểu Lóng (bộ đồ nghề assets/kit). Chữ trên hình: thẻ trắng sạch kiểu video Smart Penguin cũ. Câu 8 thêm câu không phải lời khuyên đầu tư + like, subscribe theo lời Trọng.",
+  "hook_screen": "BITCOIN SẬP 15%",
+  "thumb_stat": "-15%",
+  "thumb_text": "BITCOIN SẬP 15%",
+  "lines": [
+    {
+      "speaker": "fomo",
+      "text": "Bitcoin đỏ lòm hết rồi! Nghe nói máy tính lượng tử sắp bẻ khoá ví của tui, liệu BTC có về lòng đất?",
+      "shots": [
+        {"kind": "scene", "set": "trade_night", "focus": [0.5, 0.75],
+         "things": [{"id": "candles_down", "x": 0.68, "y": 0.6, "h": 0.22, "idle": "shake"},
+                    {"id": "fomo/panic", "x": 0.4, "y": 0.92, "h": 0.42, "idle": "shake"}],
+         "labels": [{"text": "BITCOIN SẬP 15%", "x": 0.45, "y": 0.2, "size": 92, "color": "#D9465F"}]},
+        {"at": "máy tính lượng tử", "kind": "scene", "set": "city_night", "zoom": "in", "focus": [0.5, 0.6],
+         "things": [{"id": "quantum_computer", "x": 0.36, "y": 0.78, "h": 0.4, "anim": "up"},
+                    {"id": "wallet", "x": 0.72, "y": 0.7, "h": 0.16, "at": "bẻ khoá ví", "idle": "shake"},
+                    {"id": "lock", "x": 0.72, "y": 0.5, "h": 0.12, "at": "bẻ khoá ví"}],
+         "labels": [{"text": "MÁY TÍNH LƯỢNG TỬ", "x": 0.45, "y": 0.18}]},
+        {"at": "liệu BTC", "kind": "scene", "set": "street", "focus": [0.5, 0.8],
+         "things": [{"id": "fomo/cry", "x": 0.3, "y": 0.93, "h": 0.4},
+                    {"id": "btc_coin", "x": 0.7, "y": 0.9, "h": 0.15, "anim": "drop", "idle": "none", "at": "về lòng đất"}],
+         "labels": [{"text": "VỀ LÒNG ĐẤT?", "x": 0.45, "y": 0.2, "at": "lòng đất", "color": "#D9465F"}]}
+      ]
+    },
+    {
+      "text": "Bình tĩnh. Chính phủ Mỹ chỉ giục chuyển sang mã hoá chống lượng tử sớm hơn, chứ chưa ai bẻ được gì.",
+      "shots": [
+        {"kind": "scene", "set": "studio", "focus": [0.5, 0.8],
+         "things": [{"id": "penguin/explain", "x": 0.5, "y": 0.92, "h": 0.46, "anim": "up"}],
+         "labels": [{"text": "BÌNH TĨNH", "x": 0.45, "y": 0.2, "color": "#16A673"}]},
+        {"at": "Chính phủ Mỹ", "kind": "board", "set": "fed_hall", "title": "Cảnh báo thật ra là gì?", "layout": "list",
+         "source": "NSA và 8 hãng công nghệ lớn",
+         "items": [{"at": "giục chuyển", "icon": "megaphone", "big": "GIỤC", "text": "chuyển sang mã hoá chống lượng tử sớm hơn"},
+                   {"at": "chưa ai bẻ được", "icon": "shield", "big": "CHƯA AI", "text": "bẻ được ví Bitcoin", "color": "#16A673"}]}
+      ]
+    },
+    {
+      "text": "Thị trường vẫn hoảng: Bitcoin giảm khoảng mười lăm phần trăm, xuống quanh năm mươi mốt nghìn đô, thấp nhất từ tháng 8 năm 2024.",
+      "shots": [
+        {"kind": "board", "set": "trading_floor", "title": "Bitcoin trong 1 ngày", "layout": "row",
+         "items": [{"at": "mười lăm phần trăm", "icon": "candles_down", "big": "-15%", "text": "giảm trong ngày", "color": "#D9465F", "count": true},
+                   {"at": "năm mươi mốt nghìn", "icon": "btc_coin", "big": "~51.000 $", "text": "giá quanh đáy"}]},
+        {"at": "thấp nhất", "kind": "scene", "set": "trading_floor", "focus": [0.5, 0.7],
+         "things": [{"id": "crowd_panic", "x": 0.5, "y": 0.94, "h": 0.3, "idle": "shake"},
+                    {"id": "candles_down", "x": 0.5, "y": 0.6, "h": 0.22}],
+         "labels": [{"text": "THẤP NHẤT TỪ 8/2024", "x": 0.45, "y": 0.2, "color": "#D9465F"}]}
+      ],
+      "cameo": {"at": "Thị trường vẫn hoảng", "pose": "calculator", "side": "right", "dur": 2.4}
+    },
+    {
+      "speaker": "fomo",
+      "text": "Á? Sáng nay tui mới mua đuổi xong, giờ lại lõm thêm 1 đoạn rồi lol!",
+      "shots": [
+        {"kind": "scene", "set": "home", "focus": [0.45, 0.8],
+         "things": [{"id": "fomo/phone", "x": 0.42, "y": 0.93, "h": 0.44},
+                    {"id": "phone_down", "x": 0.76, "y": 0.62, "h": 0.2, "at": "lõm thêm", "idle": "shake"}],
+         "labels": [{"text": "MUA ĐUỔI", "x": 0.45, "y": 0.2, "at": "mua đuổi"}]}
+      ],
+      "cameo": {"at": "lõm thêm", "pose": "popcorn", "side": "right", "dur": 2.2}
+    },
+    {
+      "text": "Hơn hai tỷ đô lệnh đòn bẩy bị quét sạch trong ngày. Người vay tiền để mua đuổi chính là mồi ngon.",
+      "shots": [
+        {"kind": "board", "set": "trade_night", "title": "Thanh lý trong 1 ngày",
+         "items": [{"at": "hai tỷ đô", "icon": "fire", "big": "2+ tỷ $", "text": "lệnh đòn bẩy bị quét sạch", "color": "#D9465F"}]},
+        {"at": "Người vay tiền", "kind": "scene", "set": "trade_night", "focus": [0.5, 0.8],
+         "things": [{"id": "fomo/rekt", "x": 0.34, "y": 0.94, "h": 0.3},
+                    {"id": "mouse_trap", "x": 0.72, "y": 0.9, "h": 0.2, "at": "mồi ngon", "anim": "drop", "idle": "none"},
+                    {"id": "money_bag", "x": 0.72, "y": 0.76, "h": 0.12, "at": "vay tiền"}],
+         "labels": [{"text": "ĐÒN BẨY = MỒI NGON", "x": 0.45, "y": 0.2, "at": "mồi ngon", "color": "#D9465F"}]}
+      ]
+    },
+    {
+      "speaker": "fomo",
+      "text": "Vậy tui nên bán hết cho khỏe, hay thôi cứ nhìn bảng giá tiếp?",
+      "shots": [
+        {"kind": "split",
+         "top": {"set": "trade_night", "label": "NHÌN BẢNG GIÁ", "labelColor": "#D9465F", "labelAt": "bảng giá",
+                 "things": [{"id": "fomo/phone", "x": 0.5, "y": 0.74, "h": 0.4, "idle": "shake"}]},
+         "bottom": {"set": "office", "label": "ĐỌC NGUYÊN NHÂN", "labelColor": "#16A673", "labelAt": "bảng giá",
+                    "things": [{"id": "penguin/think", "x": 0.42, "y": 0.74, "h": 0.4},
+                               {"id": "magnifier", "x": 0.72, "y": 0.66, "h": 0.16, "at": "bảng giá"}]}}
+      ]
+    },
+    {
+      "text": "Quan trọng là nhìn nguyên nhân, không nhìn vào đám đông hoảng loạn. Các developer đang bàn cách nâng cấp mạng lưới chống lượng tử. Nếu máy tính lượng tử mà bẻ khoá được BTC thì các ngân hàng, công ty, chính phủ đều hẹo chung luôn có gì phải lo?",
+      "shots": [
+        {"kind": "scene", "set": "street", "focus": [0.5, 0.8],
+         "things": [{"id": "penguin/point", "x": 0.28, "y": 0.92, "h": 0.4},
+                    {"id": "magnifier", "x": 0.3, "y": 0.5, "h": 0.15, "at": "nguyên nhân"},
+                    {"id": "crowd_panic", "x": 0.72, "y": 0.92, "h": 0.28, "at": "đám đông", "idle": "shake"}],
+         "labels": [{"text": "NHÌN NGUYÊN NHÂN", "x": 0.45, "y": 0.2, "color": "#16A673"}]},
+        {"at": "Các developer", "kind": "scene", "set": "office", "zoom": "in", "focus": [0.5, 0.7],
+         "things": [{"id": "laptop_chart", "x": 0.66, "y": 0.84, "h": 0.22},
+                    {"id": "penguin/explain", "x": 0.3, "y": 0.92, "h": 0.4},
+                    {"id": "shield", "x": 0.66, "y": 0.52, "h": 0.15, "at": "chống lượng tử"}],
+         "labels": [{"text": "NÂNG CẤP\nCHỐNG LƯỢNG TỬ", "x": 0.45, "y": 0.2, "at": "nâng cấp"}]},
+        {"at": "Nếu máy tính", "kind": "board", "set": "city_night", "title": "Nếu lượng tử bẻ được BTC thì...", "layout": "row",
+         "items": [{"at": "ngân hàng", "icon": "bank_building", "text": "Ngân hàng"},
+                   {"at": "công ty", "icon": "laptop_chart", "text": "Công ty"},
+                   {"at": "chính phủ", "icon": "central_bank", "text": "Chính phủ"}]}
+      ],
+      "cameo": {"at": "hẹo chung", "pose": "shrug", "side": "right", "dur": 2.4}
+    },
+    {
+      "text": "Bài học: Giá phản ứng theo FUD, việc của chúng ta là tỉnh táo nhìn vào gốc rễ của vấn đề. Hãy tách khỏi tâm lý đám đông và phân bổ vốn một cách thông minh nhé mọi người. Đây không phải lời khuyên đầu tư. Thấy hữu ích thì like và subscribe Smart Penguin Insights để nhận tin nóng sớm nhất nhé!",
+      "shots": [
+        {"kind": "board", "set": "studio", "title": "Bài học hôm nay", "layout": "list",
+         "items": [{"at": "FUD", "icon": "megaphone", "big": "FUD", "text": "đẩy giá theo nỗi sợ"},
+                   {"at": "gốc rễ", "icon": "magnifier", "big": "GỐC RỄ", "text": "tỉnh táo nhìn nguyên nhân", "color": "#16A673"},
+                   {"at": "phân bổ vốn", "icon": "pie_chart", "big": "PHÂN BỔ", "text": "vốn thông minh, không theo đám đông"}]},
+        {"at": "Đây không phải", "kind": "scene", "set": "studio", "zoom": "none",
+         "things": [{"id": "penguin/thumbs_up", "x": 0.32, "y": 0.92, "h": 0.42},
+                    {"id": "fomo/happy", "x": 0.72, "y": 0.93, "h": 0.36, "at": "like"},
+                    {"id": "heart", "x": 0.52, "y": 0.5, "h": 0.12, "at": "subscribe"}],
+         "labels": [{"text": "Không phải lời khuyên đầu tư", "x": 0.45, "y": 0.14, "size": 40, "color": "#5D6688"},
+                    {"text": "LIKE + SUBSCRIBE", "x": 0.45, "y": 0.25, "at": "like", "size": 80, "color": "#D9465F"}]}
+      ]
+    }
+  ]
+}

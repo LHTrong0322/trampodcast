@@ -113,12 +113,16 @@ def check(plan: dict, kit: dict, cast: dict) -> tuple[list[str], list[str]]:
                 for side in ("top", "bottom"):
                     scene_ok(sh.get(side) or {}, text, where)
             elif k == "board":
+                if sh.get("set") and not set_file(kit, sh["set"]):
+                    missing.append(f"sets/{sh['set']}")
                 for it in sh.get("items") or []:
                     need_at(it.get("at"), text, where)
                     if it.get("icon") and not asset(kit, cast, it["icon"])[0]:
                         missing.append(it["icon"] if "/" in it["icon"] else f"props/{it['icon']}")
             else:
                 err.append(f"{where}: kiểu hình \"{k}\" không có")
+        if ln.get("speaker", "penguin") not in cast["characters"]:
+            err.append(f"câu {i}: người nói \"{ln.get('speaker')}\" không có trong cast.json")
         cm = ln.get("cameo")
         if cm:
             need_at(cm.get("at"), text, f"câu {i} cameo")
@@ -219,6 +223,9 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
                     x["icon"] = D._public(f, pub)
                 items.append({**x, "t": round(rel, 3)})
             o["items"] = items
+            if sp.get("set") and set_file(kit, sp["set"]):   # phông mờ phía sau thẻ chữ, giữ vibe cảnh vẽ tay
+                sf = set_file(kit, sp["set"])
+                o["set"] = D._public(sf, f"kit/sets/{sf.name}")
             for k in ("layout", "source", "accent"):
                 if k in sp:
                     o[k] = sp[k]
@@ -283,7 +290,8 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_v
     cast = json.loads(json.dumps(cast))
     if voice:
         cast["characters"]["penguin"]["voice"] = voice
-    spoken = {"lines": [{"speaker": "penguin", "text": ln["text"]} for ln in plan["lines"]]}
+    # câu có "speaker" (vd "fomo") đọc bằng giọng của nhân vật đó trong cast.json, mặc định là Smart Penguin
+    spoken = {"lines": [{"speaker": ln.get("speaker", "penguin"), "text": ln["text"]} for ln in plan["lines"]]}
     wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir)
     props = _finish(build_props(plan, durs, heard, audio=D._public(wav, "story/voice.wav")), workdir)
     D._remotion(props, out)

@@ -90,7 +90,8 @@
     "crowd_panic": {"vi": "đám đông penguin hoảng loạn", "en": "a small crowd of five plain generic penguins with NO clothes, NO hats, NO glasses, NO accessories, panicking and running, waving their flippers"},
     "crowd_cheer": {"vi": "đám đông penguin hò reo", "en": "a small crowd of five plain generic penguins with NO clothes, NO hats, NO glasses, NO accessories, cheering and jumping with joy"},
     "tombstone": {"vi": "bia mộ (dự án chết)", "en": "a grey cartoon tombstone with a blank face and a little grass"},
-    "hacker_mask": {"vi": "kẻ trộm/hacker", "en": "a sneaky penguin thief in a black mask holding a laptop"}
+    "hacker_mask": {"vi": "kẻ trộm/hacker", "en": "a sneaky penguin thief in a black mask holding a laptop"},
+    "quantum_computer": {"vi": "máy tính lượng tử", "en": "a big golden quantum computer: a shiny chandelier-like stack of round gold plates connected by many thin copper tubes, hanging inside a glass cylinder, faint blue glow"}
   },
   "cameos": {
     "peek": "peeking in from the left edge of the frame, only head and one flipper visible, curious eyes",
