@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import struct
 import sys
 import wave
@@ -129,11 +130,23 @@ def check(plan: dict, kit: dict, cast: dict) -> tuple[list[str], list[str]]:
     return err, sorted(set(missing))
 
 
-def _at(words: list[dict], at: str | None, start: float, default: float) -> float:
+def _norm_tok(w: str) -> str:
+    return re.sub(r"[^\w%$.,]", "", w.lower()).strip(".,")
+
+
+def _at(words: list[dict], at: str | None, start: float, default: float, after: float = -1.0) -> float:
+    """Mốc giây (tính từ đầu video) của cụm chữ "at" trong câu. after: chỉ nhận lần xuất hiện từ giây này trở đi
+    (lỗi 04/12: "Lương tăng" khớp nhầm vào "hơn lương. Tăng lương" ở câu trước, cú hình chạy ngược thời gian)."""
     if not at:
         return default
-    bt = D.beat_time(words, at)
-    return round(start + bt, 3) if bt is not None else default
+    want = [_norm_tok(x) for x in D.words_of(at)]
+    want = [x for x in want if x]
+    toks = [_norm_tok(w["t"]) for w in words]
+    hits = [words[i]["s"] for i in range(len(toks) - len(want) + 1) if want and toks[i:i + len(want)] == want]
+    for h in hits:
+        if start + h >= after - 0.01:
+            return round(start + h, 3)
+    return round(start + hits[0], 3) if hits else default
 
 
 def build_props(plan: dict, durs: list[float] | None = None, heard: list | None = None, audio: str = "") -> dict:
@@ -145,7 +158,10 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
         real = heard[i] if heard and i < len(heard) else None
         words = real or D.word_times(ln["text"], d)
         for j, sh in enumerate(ln["shots"]):
-            st = t if j == 0 else _at(words, sh.get("at"), t, t + d * j / len(ln["shots"]))
+            prev = shots[-1]["_abs"] + 0.4 if shots else 0.0
+            st = t if j == 0 else _at(words, sh.get("at"), t, t + d * j / len(ln["shots"]), after=prev)
+            if j and st < prev:   # vẫn ngược thời gian thì đẩy lên sau cú trước
+                st = round(prev, 3)
             shots.append({"_abs": st, "_spec": sh, "_words": words, "_line_start": t})
         cm = ln.get("cameo")
         if cm and asset(kit, cast, "penguin/" + cm["pose"])[0]:
@@ -176,7 +192,9 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
         if is_actor and "idle" not in out:
             out["idle"] = "breathe"
         if not is_actor and "idle" not in out:
-            out["idle"] = "float"
+            out["idle"] = "float" if out["y"] < 0.75 else "none"
+        if not is_actor and out.get("idle") == "float" and out["y"] >= 0.8:   # đặt trên sàn mà lơ lửng trông như lỗi
+            out["idle"] = "none"
         return out
 
     def scene(sp: dict, s0: float, words, ls) -> dict:
@@ -225,6 +243,10 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
                 if k in sp:
                     o[k] = sp[k]
         out_shots.append(o)
+    for c in cameos:   # thò vào lúc đang là bảng trắng: nhỏ lại, nép sát đáy để không che ô số
+        cur = [o for o in out_shots if o["start"] <= c["t"] + 0.05]
+        if cur and cur[-1]["kind"] == "board":
+            c["small"] = True
     return {"comp": "Story", "fps": FPS, "width": 1080, "height": 1920, "duration": total, "audio": audio,
             "shots": out_shots, "cameos": cameos, "_pops": sorted(pops), "_cuts": [s["start"] for s in out_shots[1:]],
             "brand": {"name": "Smart Penguin Insights"}}

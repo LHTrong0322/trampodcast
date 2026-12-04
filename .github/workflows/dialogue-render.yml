@@ -47,6 +47,7 @@ jobs:
       GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
       GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # đạo diễn hình (story_bot) khi kịch bản là khuôn cũ
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
@@ -83,6 +84,7 @@ jobs:
         run: |
           pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy faster-whisper   # tts_qa nghe lại giọng bằng whisper
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm i -g --silent @anthropic-ai/claude-code   # đạo diễn hình kiểu Lóng chọn cảnh cho kịch bản khuôn cũ
 
       - name: Cài Remotion (bộ dựng video)
         working-directory: remotion
@@ -108,7 +110,17 @@ jobs:
           import dialogue as D
           import story as S
           plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
-          # "kind": "story" = khuôn kể chuyện kiểu Lóng (story.py), còn lại là khuôn đối thoại cũ
+          # "kind": "story" = khuôn kể chuyện kiểu Lóng (story.py)
+          # Kịch bản khuôn cũ của kênh (có "sections", vd scripts/rat-race-approved.json): giữ nguyên lời,
+          # đạo diễn hình (story_bot) chọn cảnh kiểu Lóng rồi dựng. Còn lại là khuôn đối thoại.
+          if plan.get("sections"):
+              import story_bot as SB
+              if not plan.get("short_cta"):
+                  plan["short_cta"] = "Theo dõi Smart Penguin Insights để không lỡ bài học nào nhé!"
+              st = SB.direct(plan)
+              print("Đạo diễn hình:", json.dumps(st, ensure_ascii=False)[:3000])
+              Path("out/hinh.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+              plan = st
           M = S if plan.get("kind") == "story" else D
           res = M.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
           print("Xong", res)

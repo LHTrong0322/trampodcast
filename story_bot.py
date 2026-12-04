@@ -1,0 +1,259 @@
+"""Trọng 04/12: "bộ rule Lóng ngon khi làm video nhưng đừng học content của Lóng. Content giữ nguyên như video index fund,
+những video đã push trên kênh".
+
+Nên chia 2 việc tách bạch:
+  1. NỘI DUNG: viết bằng đúng bộ viết cũ của kênh (insight_lab: prompt cũ, Claude chấm kịch bản, luật giá trị), Trọng duyệt
+     trên Telegram như trước. File này KHÔNG đụng vào lời đọc.
+  2. HÌNH: "đạo diễn hình" (Claude) đọc lời đã duyệt, chọn cảnh trong bộ đồ nghề cố định (assets/kit) theo luật dựng kiểu Lóng,
+     ra kịch bản hình cho story.py. Câu chữ giữ nguyên từng chữ (máy ghép lại lời gốc, không lấy lời từ AI).
+
+    python story_bot.py <kế hoạch đã duyệt.json> <ra kịch bản hình.json>     # thử trên máy có Claude
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+import dialogue as D
+import story as S
+
+ROOT = Path(__file__).resolve().parent
+MAX_LINE_WORDS = 38   # mỗi lần đọc giọng tối đa khoảng 12 giây, ngắt ở cuối câu
+
+
+def _nodash(s: str) -> str:
+    return re.sub(r"\s*[\u2013\u2014]\s*", ", ", s)
+
+
+def short_text(plan: dict) -> str:
+    """Lời đọc của short đúng như khuôn cũ: đoạn tinh tuý của phần (short_spans from..to) + câu kết short_cta."""
+    i = (plan.get("shorts") or [0])[0]
+    sec = (plan.get("sections") or [{}])[i]
+    body = str(sec.get("narration") or "").strip()
+    sp = (plan.get("short_spans") or [{}])[0] if plan.get("short_spans") else {}
+    if isinstance(sp, dict) and sp.get("from"):
+        k = body.lower().find(str(sp["from"]).lower())
+        if k >= 0:
+            body = body[k:]
+    if isinstance(sp, dict) and sp.get("to"):
+        k = body.lower().find(str(sp["to"]).lower())
+        if k >= 0:
+            body = body[:k + len(sp["to"])]
+            if not re.search(r"[.!?…]$", body):
+                body += "."
+    cta = str(plan.get("short_cta") or "").strip()
+    return _nodash((body + (" " + cta if cta else "")).strip())
+
+
+def split_lines(text: str, max_words: int = MAX_LINE_WORDS) -> list[str]:
+    """Chia lời đọc thành các lượt đọc giọng: gộp câu liền nhau, mỗi lượt tối đa max_words chữ, không cắt giữa câu."""
+    sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", text.strip()) if s.strip()]
+    out, cur = [], ""
+    for s in sents:
+        if cur and len((cur + " " + s).split()) > max_words:
+            out.append(cur)
+            cur = s
+        else:
+            cur = (cur + " " + s).strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def kit_catalog() -> str:
+    kit, cast = S.load_kit(), D.load_cast()
+    import mascot as MS
+    sets = "\n".join(f"  {k}: {v.get('vi', '')}" for k, v in kit["sets"].items() if S.set_file(kit, k))
+    props = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items() if not k.startswith("_") and (S.KIT / "props" / f"{k}.png").exists())
+    ppl = [f"  penguin (Smart Penguin, MC của kênh, kính râm, áo blouse): {', '.join(sorted(MS.poses()))}"]
+    for cid, c in cast["characters"].items():
+        if cid != "penguin" and c.get("poses"):
+            ppl.append(f"  {cid} ({c.get('desc', '')[:90]}): {', '.join(c['poses'])}")
+    return f"PHÔNG (set):\n{sets}\n\nĐẠO CỤ (id): {props}\n\nNHÂN VẬT (id/tư thế):\n" + "\n".join(ppl)
+
+
+DIRECTOR_PROMPT = """Bạn là đạo diễn hình cho short dọc 9:16 kênh crypto "Smart Penguin Insights".
+Lời đọc ĐÃ ĐƯỢC DUYỆT, bạn KHÔNG sửa, KHÔNG thêm, KHÔNG bỏ chữ nào. Việc của bạn chỉ là chọn HÌNH cho từng câu.
+
+CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung của Lóng):
+- Giọng đọc ở ngoài khung. Không bong bóng thoại, không phụ đề. Hình phải tự kể được câu chuyện.
+- Câu nào cũng có hình riêng, đổi hình mỗi 2 đến 5 giây. Mỗi món trong hình bật ra ĐÚNG lúc giọng đọc tới chữ đó ("at").
+- Mỗi CON SỐ trong lời đọc phải hiện trên hình đúng lúc đọc tới nó, viết đúng như lời đọc (vd "5 tỷ $", "8%", "1958"),
+  thường là ô của bảng trắng (board) hoặc nhãn (label) trên cảnh.
+- Xen kẽ 3 kiểu cú hình, không 3 cú liền cùng 1 kiểu:
+  scene: phông + nhân vật + đạo cụ + tối đa 2 nhãn chữ ngắn (ví von, tình huống, cảm xúc).
+  board: bảng trắng infographic: tiêu đề ngắn, 1 đến 3 ô (icon + số to + chú thích ngắn), dòng nguồn nếu biết.
+         layout: single (1 ô to), row (2 ô so sánh), list (3 ô), steps (các bước có mũi tên, cho phép tính, quy trình).
+  split: chia trên dưới, 2 cảnh đối lập (người sợ / người tham, trước / sau, retail / cá voi), mỗi nửa 1 nhãn.
+- 2 cú hình liền nhau KHÔNG dùng cùng phông, cả video dùng ít nhất 3 phông khác nhau. Không lặp 1 nhân vật/tư thế quá 2 lần.
+- Nhãn chữ trên cảnh phải THÊM ý (kết luận, cảm xúc, con số), không chép lại đúng cụm vừa đọc.
+- Smart Penguin thò vào góc (cameo) tối đa 2 lần cả video, đúng lúc có câu đùa, câu bất ngờ hay câu hỏi người xem,
+  ưu tiên lúc đang là cảnh (scene), tránh lúc bảng trắng.
+- Câu đầu (2 giây đầu) phải có hình mạnh nhất: con số sốc hoặc nghịch lý của câu mở, hiện ngay giây 0.
+- Câu cuối (kêu gọi bình luận, theo dõi): cảnh có Smart Penguin vẫy tay hoặc chỉ tay, hoặc board câu hỏi.
+- Nhân vật: Smart Penguin là người dẫn và giải thích. FOMO đóng vai nhà đầu tư nhỏ lẻ (hoảng, tham, ngơ ngác).
+  Người thật CHỈ dùng nhân vật có trong danh sách và chỉ khi lời đọc nói về đúng người đó (buffett = Warren Buffett).
+  Không vẽ người thật khác; nói tới ai không có trong danh sách thì kể bằng board (chữ, số) hoặc đạo cụ.
+- CHỈ dùng phông, đạo cụ, nhân vật, tư thế có trong bộ dưới đây. Thiếu món thật sự cần thì chọn món gần nhất,
+  và ghi món mong muốn vào "wish" (tên tiếng Anh ngắn + mô tả tiếng Việt) để lần sau vẽ thêm vào bộ.
+- Chữ trên hình tiếng Việt có dấu, ngắn (nhãn tối đa 18 ký tự, tiêu đề board tối đa 34 ký tự, chú thích ô tối đa 30 ký tự).
+  Không dùng dấu gạch ngang dài. Không chép nguyên câu lời đọc lên hình.
+
+TOẠ ĐỘ (tỉ lệ khung, 0 đến 1): x là giữa món, y là CHÂN món, h là chiều cao món.
+- Nhân vật đứng: y 0.9 đến 0.95, h 0.32 đến 0.45. 2 nhân vật: x 0.3 và 0.72. 3 nhân vật: 0.17, 0.5, 0.83 với h nhỏ hơn.
+- Đạo cụ: h 0.12 đến 0.3, đặt chỗ trống, không đè mặt nhân vật. Nhãn: y 0.15 đến 0.3, x khoảng 0.45.
+- Mép phải 12% và đáy 20% bị nút ứng dụng che: không đặt chữ ở đó.
+- Trong split, mỗi nửa chỉ thấy phần y 0.25 đến 0.75 của cảnh: nhân vật đặt y 0.74, h 0.4.
+
+BỘ ĐỒ NGHỀ:
+{kit}
+
+KHUÔN JSON 1 cú hình:
+  {{"kind": "scene", "set": "<phông>", "things": [{{"id": "<đạo cụ hoặc nhân vật/tư thế>", "x": 0.5, "y": 0.9, "h": 0.4, "at": "<cụm chữ>",
+     "anim": "pop|left|right|up|drop", "idle": "breathe|bounce|shake|float|none", "flip": false}}],
+   "labels": [{{"text": "...", "x": 0.45, "y": 0.2, "at": "...", "color": "#FFC93C"}}], "zoom": "in|out|none"}}
+  {{"kind": "board", "title": "...", "layout": "single|row|list|steps", "source": "...",
+   "items": [{{"at": "...", "icon": "<đạo cụ hoặc nhân vật/tư thế>", "big": "8%", "text": "...", "count": true, "color": "#E2504C"}}]}}
+  {{"kind": "split", "top": {{"set": "...", "things": [...], "label": "...", "labelColor": "#7BE0A0", "labelAt": "..."}}, "bottom": {{...}}}}
+- Cú hình thứ 2 trở đi trong 1 câu phải có "at" (cú hình bắt đầu khi đọc tới cụm đó).
+- MỌI "at" phải là cụm 1 đến 4 chữ có NGUYÊN VĂN trong đúng câu đó (giữ nguyên chữ số, dấu).
+- count: true chỉ cho số thuần (vd "8%", "5.502.284%"), không cho khoảng hay số có chữ.
+- color số: xanh #2E9D5B cho tăng/tốt, đỏ #E2504C cho giảm/xấu, vàng #FFC93C trung tính.
+
+GỢI Ý TỪ KỊCH BẢN DUYỆT (các thẻ hình khuôn cũ, dùng để biết con số và ý chính, không bắt buộc theo):
+{hints}
+
+TIÊU ĐỀ SHORT: {title}
+
+CÁC CÂU ĐỌC (đánh số, giữ đúng thứ tự):
+{lines}
+
+Trả về JSON: {{"lines": [{{"n": 1, "shots": [...], "cameo": {{"at": "...", "pose": "<tư thế penguin>", "side": "left|right", "dur": 2.4}} hoặc null}}],
+ "wish": [{{"id": "...", "vi": "...", "en": "..."}}]}}
+Số phần tử "lines" phải đúng bằng số câu đọc."""
+
+
+def hints_of(plan: dict) -> str:
+    out = []
+    for sec in plan.get("sections") or []:
+        for b in sec.get("beats") or []:
+            what = {k: b[k] for k in ("type", "value", "label", "text", "items", "left", "right", "steps", "source") if b.get(k)}
+            out.append(f"- \"{b.get('at', '')}\": {json.dumps(what, ensure_ascii=False)[:300]}")
+    return "\n".join(out[:24]) or "(không có)"
+
+
+def _ask(prompt: str) -> dict:
+    import news_flash as NF
+    return NF.ask_json(prompt)
+
+
+def _clean(story: dict) -> tuple[dict, list[str]]:
+    """Gỡ phần sai thay vì bỏ cả video: món không có trong bộ, "at" không có trong câu. Trả (kịch bản, danh sách đã gỡ)."""
+    kit, cast = S.load_kit(), D.load_cast()
+    dropped = []
+    for i, ln in enumerate(story["lines"], 1):
+        low = ln["text"].lower()
+
+        def ok_at(o: dict, key: str = "at"):
+            if o.get(key) and str(o[key]).lower() not in low:
+                dropped.append(f"câu {i}: cụm \"{o[key]}\" không có trong câu")
+                o.pop(key)
+
+        def fix_scene(sc: dict):
+            if sc.get("set") and not S.set_file(kit, sc["set"]):
+                dropped.append(f"câu {i}: phông {sc['set']}")
+                sc["set"] = "studio"
+            keep = []
+            for th in sc.get("things") or []:
+                if not S.asset(kit, cast, str(th.get("id", "")))[0]:
+                    dropped.append(f"câu {i}: món {th.get('id')}")
+                    continue
+                ok_at(th)
+                ok_at(th, "out")
+                keep.append(th)
+            sc["things"] = keep
+            for lb in sc.get("labels") or []:
+                ok_at(lb)
+            ok_at(sc, "labelAt")
+
+        shots = []
+        for j, sh in enumerate(ln.get("shots") or []):
+            ok_at(sh)
+            if j and not sh.get("at"):   # cú sau mất mốc: bỏ cú đó, không để 2 cú đè cùng lúc
+                dropped.append(f"câu {i}: bỏ cú hình {j + 1} (không có mốc)")
+                continue
+            k = sh.get("kind", "scene")
+            if k == "scene":
+                fix_scene(sh)
+            elif k == "split":
+                fix_scene(sh.setdefault("top", {}))
+                fix_scene(sh.setdefault("bottom", {}))
+            elif k == "board":
+                for it in sh.get("items") or []:
+                    ok_at(it)
+                    if it.get("icon") and not S.asset(kit, cast, str(it["icon"]))[0]:
+                        dropped.append(f"câu {i}: icon {it['icon']}")
+                        it.pop("icon")
+            else:
+                dropped.append(f"câu {i}: kiểu {k}")
+                continue
+            shots.append(sh)
+        if not shots:
+            shots = [{"kind": "scene", "set": "studio", "things": [{"id": "penguin/explain", "x": 0.5, "y": 0.92, "h": 0.42}]}]
+        ln["shots"] = shots
+        cm = ln.get("cameo")
+        if cm:
+            if not S.asset(kit, cast, "penguin/" + str(cm.get("pose", "")))[0]:
+                dropped.append(f"câu {i}: cameo {cm.get('pose')}")
+                ln.pop("cameo")
+            else:
+                ok_at(cm)
+    return story, dropped
+
+
+def direct(plan: dict, text: str | None = None, ask=None) -> dict:
+    """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ."""
+    ask = ask or _ask
+    lines = split_lines(text if text is not None else short_text(plan))
+    prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints_of(plan),
+                                    title=plan.get("short_title") or (plan.get("short_hooks") or {}).get("0") or plan.get("title", ""),
+                                    lines="\n".join(f"{n}. {t}" for n, t in enumerate(lines, 1)))
+    err_note = ""
+    for attempt in range(2):
+        res = ask(prompt + err_note)
+        got = res.get("lines") or []
+        if len(got) != len(lines):
+            err_note = f"\n\nLẦN TRƯỚC SAI: trả {len(got)} câu, phải đúng {len(lines)} câu."
+            continue
+        story = {"kind": "story", "title": plan.get("title", ""),
+                 "lines": [{"text": t, "shots": g.get("shots") or [], **({"cameo": g["cameo"]} if g.get("cameo") else {})}
+                           for t, g in zip(lines, got)]}
+        err, miss = S.check(story, S.load_kit(), D.load_cast())
+        if (err or miss) and attempt == 0:
+            err_note = "\n\nLẦN TRƯỚC SAI, sửa lại:\n" + "\n".join(f"- {e}" for e in err[:12]) + \
+                       "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])
+            continue
+        story, dropped = _clean(story)
+        story["wish"] = res.get("wish") or []
+        story["dropped"] = dropped
+        return story
+    raise RuntimeError("đạo diễn hình trả sai số câu 2 lần")
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    plan = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    st = direct(plan)
+    Path(argv[1]).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(st['lines'])} câu, {sum(len(l['shots']) for l in st['lines'])} cú hình, gỡ {len(st['dropped'])} chỗ sai, "
+          f"mong muốn thêm {len(st['wish'])} món -> {argv[1]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

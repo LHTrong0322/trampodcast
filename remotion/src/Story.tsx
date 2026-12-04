@@ -22,7 +22,7 @@ export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split
   title?: string; items?: Item[]; layout?: 'single' | 'row' | 'list' | 'steps'; source?: string; accent?: string;
   top?: HalfSpec; bottom?: HalfSpec; titleT?: number;
 };
-export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean};
+export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean; small?: boolean};
 export type StoryProps = {fps: number; width: number; height: number; duration: number; audio?: string; sfx?: string;
   shots: Shot[]; cameos?: Cameo[]; brand?: {name?: string}};
 
@@ -224,10 +224,10 @@ const CameoView: React.FC<{c: Cameo; W: number; H: number}> = ({c, W, H}) => {
   const inK = spring({frame: f, fps, config: {damping: 12, stiffness: 150}});
   const outK = interpolate(f, [c.dur * fps - 8, c.dur * fps], [0, 1], clamp);
   const k = inK - outK;
-  const size = 560;
+  const size = c.small ? 380 : 560;
   const left = c.side === 'left';
   return (
-    <div style={{position: 'absolute', bottom: SAFE_B - 200, [left ? 'left' : 'right']: left ? -40 : SAFE_R - 70, height: size, zIndex: 20,
+    <div style={{position: 'absolute', bottom: c.small ? SAFE_B - 330 : SAFE_B - 200, [left ? 'left' : 'right']: left ? -40 : SAFE_R - 70, height: size, zIndex: 20,
       transform: `translateY(${(1 - k) * (size + 260)}px) rotate(${(left ? 7 : -7) + Math.sin(t * 2.6) * 2}deg)`,
       transformOrigin: '50% 100%'}}>
       <Img src={staticFile(c.src)} style={{height: size, transform: c.flip ? 'scaleX(-1)' : undefined,

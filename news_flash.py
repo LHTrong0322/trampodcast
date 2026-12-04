@@ -585,17 +585,78 @@ def build_dialogue(out: Path, d: dict, plan: dict, voice: str):
     d["release"] = url
 
 
+def is_story(cfg: dict | None = None) -> bool:
+    """Trọng 04/12: news_flash.format = story: nội dung viết như khuôn cũ (insight), hình dựng kiểu Lóng (story_bot + story.py)."""
+    return str(ncfg(cfg or V.load_cfg()).get("format", "insight")).strip() == "story"
+
+
+def _send_built(d: dict, plan: dict, mp4: Path, seconds: float, kind: str, extra: str = "") -> str:
+    """Gửi short đã dựng vào Telegram (kèm release nếu có quyền). KHÔNG tự đăng."""
+    import subprocess
+    import insight_publish as PB
+    did = d["id"]
+    title = plan.get("short_title") or plan.get("title", "")
+    url = ""
+    repo = os.getenv("GITHUB_REPOSITORY")
+    if repo and os.getenv("GH_TOKEN"):
+        tag = f"tin-{did}"
+        meta = Path("render_out") / f"caption-{did}.json"
+        meta.write_text(json.dumps({k: plan.get(k) for k in ("title", "short_title", "thumb_text", "caption", "hashtags", "sources")},
+                                   ensure_ascii=False, indent=1), encoding="utf-8")
+        subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag", "-R", repo], capture_output=True)
+        r = subprocess.run(["gh", "release", "create", tag, str(mp4), str(meta), "-R", repo, "-t", title or tag,
+                            "-n", f"Short tin nóng {kind}, chờ Trọng xem rồi đăng tay."], capture_output=True, text=True)
+        url = (r.stdout or "").strip() if r.returncode == 0 else ""
+        if r.returncode:
+            log(f"   ! tạo release lỗi: {(r.stderr or '')[:200]}")
+    tag_line = " ".join(plan.get("hashtags") or [])
+    PB.tg_text(f"⚡ TIN NÓNG · short {kind} đã dựng xong ({seconds:.0f} giây)\n{title}\n"
+               + (f"📦 File gốc: {url}\n" if url else "") + extra + "Xem rồi đăng tay nếu ổn nhé.")
+    PB.tg_video(mp4, f"📱 {title}")
+    PB.tg_text("🎵 CAPTION copy dán khi đăng\n\n"
+               f"Shorts title: {title}\n\nTikTok/Reels: {plan.get('caption') or plan.get('description', '')[:300]} {tag_line}".strip())
+    return url
+
+
+def build_story(out: Path, cfg: dict, d: dict, plan: dict, voice: str):
+    """Trọng 04/12: lời đọc giữ đúng bản đã duyệt (khuôn cũ), đạo diễn hình chọn cảnh từ bộ đồ nghề, dựng kiểu Lóng."""
+    import story as S
+    import story_bot as SB
+    did = d["id"]
+    if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") and os.getenv("VALUE_FIX", "1") != "0":
+        value_gate_script(out, d, did, rounds=int(ncfg(cfg).get("value_rounds", 1)))
+        plan = json.loads((out / d["script"]).read_text(encoding="utf-8"))
+    if not plan.get("short_cta") and ncfg(cfg).get("short_cta"):
+        plan["short_cta"] = ncfg(cfg)["short_cta"]
+    st = SB.direct(plan)
+    sp = out / "flash" / "scripts" / f"{did}-hinh.json"
+    sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    d["story_script"] = str(sp.relative_to(out))
+    log(f"⑧ Đạo diễn hình: {len(st['lines'])} câu, {sum(len(x['shots']) for x in st['lines'])} cú hình, gỡ {len(st['dropped'])} chỗ sai")
+    mp4 = Path("render_out") / f"smart-penguin-tin-{did}-9x16.mp4"
+    res = S.render(st, mp4, voice=voice)
+    log(f"⑨ Dựng xong {mp4} ({res['duration']:.0f} giây)")
+    extra = ""
+    if st.get("wish"):   # món đạo diễn muốn mà bộ chưa có: Trọng chạy draw_kit.py trên Mac để vẽ thêm
+        extra += "🎨 Bộ đồ nghề nên vẽ thêm: " + ", ".join(f"{w.get('id')} ({w.get('vi', '')[:40]})" for w in st["wish"][:5]) + "\n"
+    d["release"] = _send_built(d, plan, mp4, res["duration"], "kiểu Lóng", extra)
+
+
 def build(out: Path, cfg: dict, did: str):
     st = load_state(out)
     d = st["drafts"][did]
     plan = json.loads((out / d["script"]).read_text(encoding="utf-8"))
-    if plan.get("format") != "dialogue":
+    story_mode = plan.get("format") != "dialogue" and is_story(cfg)
+    if plan.get("format") != "dialogue" and not story_mode:
         return build_insight(out, cfg, did)
     d["status"] = "building"
     save_state(out, st)
     voice = os.getenv("NF_VOICE", "").strip() or d.get("voice") or ""
     try:
-        build_dialogue(out, d, plan, voice)
+        if story_mode:
+            build_story(out, cfg, d, plan, voice or str(ncfg(cfg).get("voice", "")))
+        else:
+            build_dialogue(out, d, plan, voice)
         d["status"] = "built"
         d["built"] = now_vn().isoformat()
     except Exception as ex:

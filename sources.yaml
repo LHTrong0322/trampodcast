@@ -112,7 +112,8 @@ news_flash:
   fix_rounds: 0                # số lần dựng lại theo review (trước là 2). Đổi 2 để quay lại
   value_rounds: 1              # số vòng chấm 'đáng xem' kịch bản trước khi đọc giọng (trước là 2)
   # Trọng 03/12: bot tin nóng chạy khuôn đối thoại penguin (docs/khuon-video-doi-thoai.md): máy kiểm luật khuôn, dựng 1 lần, không bot chấm
-  format: dialogue             # đổi "insight" để quay lại khuôn cũ (nền trắng, 1 giọng đọc, có vòng chấm)
+  # Trọng 04/12: "story" = nội dung viết như khuôn cũ (Trọng duyệt trên Telegram), hình dựng kiểu Lóng từ bộ đồ nghề (docs/khuon-ke-chuyen.md)
+  format: story                # quay lại: "dialogue" (khuôn đối thoại penguin) hoặc "insight" (khuôn cũ nền trắng, có vòng chấm)
   cast: [penguin, fomo]        # nhân vật được dùng trong tin nóng (thêm mã khách trong assets/cast/cast.json nếu cần)
 
 # ---------------------------------------------------------------------
