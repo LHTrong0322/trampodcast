@@ -113,8 +113,6 @@ def check(plan: dict, kit: dict, cast: dict) -> tuple[list[str], list[str]]:
                 for side in ("top", "bottom"):
                     scene_ok(sh.get(side) or {}, text, where)
             elif k == "board":
-                if sh.get("set") and not set_file(kit, sh["set"]):
-                    missing.append(f"sets/{sh['set']}")
                 for it in sh.get("items") or []:
                     need_at(it.get("at"), text, where)
                     if it.get("icon") and not asset(kit, cast, it["icon"])[0]:
@@ -223,9 +221,6 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
                     x["icon"] = D._public(f, pub)
                 items.append({**x, "t": round(rel, 3)})
             o["items"] = items
-            if sp.get("set") and set_file(kit, sp["set"]):   # phông mờ phía sau thẻ chữ, giữ vibe cảnh vẽ tay
-                sf = set_file(kit, sp["set"])
-                o["set"] = D._public(sf, f"kit/sets/{sf.name}")
             for k in ("layout", "source", "accent"):
                 if k in sp:
                     o[k] = sp[k]

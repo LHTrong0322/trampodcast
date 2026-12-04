@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, clamp, FONT, useFonts} from './ui';
+import {clamp, FONT, useFonts} from './ui';
 
 // Trọng 03/12: khuôn "kể chuyện kiểu Lóng". Lời đọc ở ngoài khung (không bong bóng, không phụ đề),
 // câu nào cũng có hình riêng, và từng món trong hình bật ra ĐÚNG lúc giọng đọc tới chữ đó (mốc chữ đo bằng Whisper).
@@ -29,7 +29,6 @@ export type StoryProps = {fps: number; width: number; height: number; duration: 
 const INK = '#1C1A2E';
 const PAPER = '#FBF8F1';
 const GOLD = '#FFC93C';
-const ACCENT = '#4F5BD5';   // màu nhấn mặc định của video cũ (tone() trong ui.tsx)
 const SAFE_R = 130;      // mép phải bị nút của app che
 const SAFE_B = 380;      // mép dưới bị tên kênh, mô tả che
 
@@ -75,19 +74,16 @@ const ThingView: React.FC<{th: Thing; W: number; H: number}> = ({th, W, H}) => {
   );
 };
 
-// Trọng 04/12: kênh Lóng chỉ mượn vibe HÌNH, còn CHỮ trên hình quay về kiểu thẻ trắng sạch của video Smart Penguin cũ
-// (beats.tsx Card: nền trắng, viền nhấn trên, chữ Be Vietnam Pro đậm, bóng mềm). Không còn nhãn vàng viền đen kiểu truyện tranh.
 const LabelView: React.FC<{lb: Label; W: number; H: number}> = ({lb, W, H}) => {
   const {f, fps} = useT();
   const {k, o, on} = appear(f, fps, lb.t ?? 0);
   if (!on) return null;
-  const ac = lb.color ?? ACCENT;
   return (
     <div style={{position: 'absolute', left: lb.x * W, top: lb.y * H, zIndex: 5, opacity: o,
-      transform: `translate(-50%, -50%) translateY(${(1 - k) * 24}px) scale(${0.9 + 0.1 * k})`,
-      fontFamily: FONT, fontWeight: 800, fontSize: lb.size ?? 60, lineHeight: 1.1, color: C.ink, whiteSpace: 'pre',
-      background: C.panel, padding: '18px 34px', borderRadius: 24, border: `1px solid ${C.line}`, borderTop: `6px solid ${ac}`,
-      boxShadow: '0 20px 56px rgba(40,50,110,0.22)', textAlign: 'center', letterSpacing: -0.5}}>{lb.text}</div>
+      transform: `translate(-50%, -50%) rotate(${lb.rot ?? -2}deg) scale(${0.5 + 0.5 * k})`,
+      fontFamily: FONT, fontWeight: 900, fontSize: lb.size ?? 64, lineHeight: 1.05, color: INK, whiteSpace: 'pre',
+      background: lb.color ?? GOLD, padding: '12px 26px', borderRadius: 20, border: `5px solid ${INK}`,
+      boxShadow: `0 8px 0 ${INK}`, textAlign: 'center'}}>{lb.text}</div>
   );
 };
 
@@ -128,69 +124,60 @@ const ItemView: React.FC<{it: Item; size: 'xl' | 'md' | 'sm'; accent: string; di
   const {f, fps} = useT();
   const {k, o, on} = appear(f, fps, it.t);
   if (!on) return null;
-  const ic = size === 'xl' ? 300 : size === 'md' ? 210 : 150;
-  const bs = size === 'xl' ? 150 : size === 'md' ? 100 : 80;
+  const ic = size === 'xl' ? 460 : size === 'md' ? 300 : 210;
+  const bs = size === 'xl' ? 150 : size === 'md' ? 104 : 88;
   const big = it.big ?? '';
   const fs = big.length > 10 ? bs * 0.62 : big.length > 7 ? bs * 0.8 : bs;
   return (
-    <div style={{display: 'flex', flexDirection: dir === 'col' ? 'column' : 'row', alignItems: 'center', gap: dir === 'col' ? 14 : 34,
-      opacity: o, transform: `translateY(${(1 - k) * 20}px)`, flex: dir === 'col' ? 1 : undefined}}>
+    <div style={{display: 'flex', flexDirection: dir === 'col' ? 'column' : 'row', alignItems: 'center', gap: dir === 'col' ? 10 : 34,
+      opacity: o, transform: `scale(${0.55 + 0.45 * k})`, flex: dir === 'col' ? 1 : undefined}}>
       {it.icon ? <Img src={staticFile(it.icon)} style={{height: ic, width: ic, objectFit: 'contain'}} /> : null}
       <div style={{display: 'flex', flexDirection: 'column', alignItems: dir === 'col' ? 'center' : 'flex-start'}}>
-        {big ? <div style={{fontFamily: FONT, fontWeight: 800, fontSize: fs, color: it.color ?? accent, lineHeight: 1,
-          whiteSpace: 'nowrap', letterSpacing: -1}}>
+        {big ? <div style={{fontFamily: FONT, fontWeight: 900, fontSize: fs, color: it.color ?? accent, lineHeight: 1,
+          whiteSpace: 'nowrap', WebkitTextStroke: `3px ${INK}`, textShadow: `0 6px 0 ${INK}`}}>
           <Counted value={big} t0={it.t} count={it.count} /></div> : null}
-        {it.text ? <div style={{fontFamily: FONT, fontWeight: big ? 700 : 800, fontSize: (size === 'xl' ? 50 : 40) * (big ? 1 : 1.3),
-          color: big ? C.muted : C.ink, lineHeight: 1.2, marginTop: 12, textAlign: dir === 'col' ? 'center' : 'left',
-          maxWidth: dir === 'col' ? 760 : 540, textWrap: 'balance'} as React.CSSProperties}>{it.text}</div> : null}
+        {it.text ? <div style={{fontFamily: FONT, fontWeight: 800, fontSize: (size === 'xl' ? 60 : 48) * (big ? 1 : 1.4), color: INK, lineHeight: 1.12,
+          marginTop: 12, textAlign: dir === 'col' ? 'center' : 'left', maxWidth: dir === 'col' ? 820 : 560}}>{it.text}</div> : null}
       </div>
     </div>
   );
 };
 
-// Bảng chữ kiểu video cũ: phông của bộ đồ nghề (nếu có) mờ phía sau giữ vibe, thẻ trắng nổi ở giữa
 const Board: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
   const {f, fps} = useT();
   const items = s.items ?? [];
   const lay = s.layout ?? (items.length <= 1 ? 'single' : items.length === 2 ? 'row' : 'list');
-  const accent = s.accent ?? ACCENT;
-  const ck = spring({frame: f, fps, config: {damping: 16, stiffness: 150}});
-  const tk = spring({frame: f - Math.round((s.titleT ?? 0) * fps), fps, config: {damping: 14, stiffness: 160}});
+  const accent = s.accent ?? '#2E9D5B';
+  const tk = spring({frame: f - Math.round((s.titleT ?? 0) * fps), fps, config: {damping: 13, stiffness: 160}});
   const src = s.source ? interpolate(f, [fps * 0.6, fps * 0.9], [0, 1], clamp) : 0;
-  const cardW = W - 60 - SAFE_R;
   return (
-    <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
-      {s.set ? <Img src={staticFile(s.set)} style={{position: 'absolute', inset: -40, width: W + 80, height: H + 80, objectFit: 'cover',
-        filter: 'blur(14px) saturate(0.85)', opacity: 0.55}} /> : null}
-      <AbsoluteFill style={{background: s.set ? 'rgba(243,245,251,0.55)'
-        : 'linear-gradient(150deg, #FFFFFF 0%, #F1F4FC 50%, #E7EDFB 100%)'}} />
-      <div style={{position: 'absolute', top: 230, left: 60, width: cardW, bottom: SAFE_B - 40, display: 'flex', alignItems: 'center'}}>
-        <div style={{width: '100%', borderRadius: 32, background: C.panel, border: `1px solid ${C.line}`, borderTop: `8px solid ${accent}`,
-          boxShadow: '0 24px 64px rgba(40,50,110,0.18)', padding: '56px 52px 64px', boxSizing: 'border-box', position: 'relative',
-          opacity: Math.min(1, ck * 1.4), transform: `translateY(${(1 - ck) * 60}px)`}}>
-          {s.title ? (
-            <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 64, lineHeight: 1.15, color: C.ink, letterSpacing: -0.5,
-              textAlign: lay === 'list' || lay === 'steps' ? 'left' : 'center', marginBottom: 44, opacity: tk,
-              textWrap: 'balance'} as React.CSSProperties}>{s.title}</div>
-          ) : null}
-          <div style={{display: 'flex', flexDirection: lay === 'row' ? 'row' : 'column',
-            alignItems: lay === 'row' ? 'flex-start' : lay === 'single' ? 'center' : 'flex-start',
-            justifyContent: 'center', gap: lay === 'list' || lay === 'steps' ? 36 : 30}}>
-            {items.map((it, i) => (
-              <React.Fragment key={i}>
-                {lay === 'steps' && i > 0 && f >= Math.round(it.t * fps) ? (
-                  <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 56, color: accent, marginLeft: 60, marginTop: -24, marginBottom: -24}}>↓</div>
-                ) : null}
-                <ItemView it={it} accent={accent} size={lay === 'single' ? 'xl' : lay === 'row' ? 'md' : 'sm'} dir={lay === 'row' || lay === 'single' ? 'col' : 'row'} />
-              </React.Fragment>
-            ))}
-          </div>
-          {s.source ? (
-            <div style={{position: 'absolute', left: 52, right: 52, bottom: 20, fontFamily: FONT, fontWeight: 600, fontSize: 26,
-              color: `${C.muted}AA`, opacity: src}}>Nguồn: {s.source}</div>
-          ) : null}
+    <AbsoluteFill style={{background: PAPER}}>
+      {/* lưới chấm mờ như giấy kẻ */}
+      <AbsoluteFill style={{backgroundImage: 'radial-gradient(#E4DDCB 2.4px, transparent 2.6px)', backgroundSize: '44px 44px', opacity: 0.8}} />
+      {s.title ? (
+        <div style={{position: 'absolute', top: 210, left: 60, right: SAFE_R, textAlign: 'center', opacity: Math.min(1, tk * 1.5),
+          transform: `translateY(${(1 - tk) * -40}px)`}}>
+          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 82, lineHeight: 1.12, color: INK,
+            backgroundImage: `linear-gradient(transparent 58%, ${GOLD} 58%, ${GOLD} 92%, transparent 92%)`, padding: '0 12px',
+            boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{s.title}</span>
         </div>
+      ) : null}
+      <div style={{position: 'absolute', top: s.title ? 420 : 260, bottom: SAFE_B, left: 60, right: SAFE_R,
+        display: 'flex', flexDirection: lay === 'row' ? 'row' : 'column', alignItems: lay === 'row' ? 'center' : lay === 'single' ? 'center' : 'flex-start',
+        justifyContent: 'center', gap: lay === 'list' || lay === 'steps' ? 46 : 30}}>
+        {items.map((it, i) => (
+          <React.Fragment key={i}>
+            {lay === 'steps' && i > 0 && f >= Math.round(it.t * fps) ? (
+              <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, color: INK, marginLeft: 90, marginTop: -30, marginBottom: -30}}>↓</div>
+            ) : null}
+            <ItemView it={it} accent={accent} size={lay === 'single' ? 'xl' : lay === 'row' ? 'md' : 'sm'} dir={lay === 'row' || lay === 'single' ? 'col' : 'row'} />
+          </React.Fragment>
+        ))}
       </div>
+      {s.source ? (
+        <div style={{position: 'absolute', left: 60, right: SAFE_R, bottom: SAFE_B - 70, fontFamily: FONT, fontWeight: 600, fontSize: 30,
+          color: '#8A8577', opacity: src}}>Nguồn: {s.source}</div>
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -201,10 +188,9 @@ const HalfLabel: React.FC<{s: HalfSpec; top: boolean}> = ({s, top}) => {
   const {k, o, on} = appear(f, fps, s.labelT ?? 0.2);
   if (!on || !s.label) return null;
   return (
-    <div style={{position: 'absolute', left: 50, top: top ? 190 : 40, fontFamily: FONT, fontWeight: 800, fontSize: 54, color: C.ink, opacity: o,
-      transform: `scale(${0.9 + 0.1 * k})`, transformOrigin: '0% 50%',
-      background: C.panel, padding: '12px 28px', borderRadius: 20, border: `1px solid ${C.line}`, borderLeft: `10px solid ${s.labelColor ?? ACCENT}`,
-      boxShadow: '0 16px 44px rgba(40,50,110,0.22)'}}>{s.label}</div>
+    <div style={{position: 'absolute', left: 50, top: top ? 190 : 40, fontFamily: FONT, fontWeight: 900, fontSize: 58, color: INK, opacity: o,
+      transform: `scale(${0.5 + 0.5 * k}) rotate(-2deg)`, transformOrigin: '0% 50%',
+      background: s.labelColor ?? GOLD, padding: '8px 24px', borderRadius: 16, border: `5px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`}}>{s.label}</div>
   );
 };
 const Half: React.FC<{s: HalfSpec; W: number; H: number; dur: number; top: boolean}> = ({s, W, H, dur, top}) => (
