@@ -335,8 +335,9 @@ const LogoView: React.FC<{lg: Logo}> = ({lg}) => {
   const D = 118;
   const label = lg.name.length <= 14 ? lg.name : lg.ticker;
   return (
+    // khung ngang: tiêu đề bảng nằm trên cùng, nên logo xuống góc dưới trái (Smart Penguin thò góc phải)
     <div style={{position: 'absolute', ...(WIDE ? {bottom: SAFE_B + 20} : {top: 64}), left: 50 + (lg.slot ?? 0) * (WIDE ? 290 : 330), zIndex: 25,
-      // khung ngang: tiêu đề bảng nằm trên cùng, nên logo xuống góc dưới trái (Smart Penguin thò góc phải) display: 'flex', alignItems: 'center', gap: 16,
+      display: 'flex', alignItems: 'center', gap: 16,
       padding: '10px 30px 10px 10px', background: PAPER, border: `6px solid ${INK}`, borderRadius: 999,
       boxShadow: `0 8px 0 ${INK}`, transform: `scale(${k * (WIDE ? 0.85 : 1)}) rotate(${(1 - k) * -12 - 2}deg)`, transformOrigin: WIDE ? '0% 100%' : '20% 50%', opacity: Math.min(1, k * 2)}}>
       <div style={{width: D, height: D, borderRadius: '50%', background: '#fff', border: `4px solid ${INK}`, overflow: 'hidden',

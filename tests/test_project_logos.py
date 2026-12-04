@@ -29,3 +29,13 @@ def test_video_co_lop_logo_dung_luc_nhac(monkeypatch):
     assert [lg["ticker"] for lg in logos] == ["NVDA", "BTC"]
     assert logos[0]["t"] > 0.5 and logos[1]["t"] > logos[0]["t"]
     assert "src" not in logos[0]   # thiếu file thì hiện huy hiệu chữ, không làm hỏng video
+
+
+def test_huy_hieu_logo_khong_bi_chu_thich_nuot_mat_bo_cuc():
+    # lỗi 04/12: 1 dòng chú thích "//" chèn giữa dòng style làm mất display flex, logo và tên dự án chồng lên nhau
+    import re
+    from pathlib import Path
+    src = Path(__file__).resolve().parent.parent / "remotion" / "src" / "Story.tsx"
+    view = re.search(r"const LogoView.*?\n};", src.read_text(encoding="utf-8"), re.S).group(0)
+    assert not any("//" in ln and "display" in ln.split("//", 1)[1] for ln in view.splitlines())
+    assert "display: 'flex'" in view
