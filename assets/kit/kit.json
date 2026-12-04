@@ -413,6 +413,11 @@
     "stock_account_app": {
       "vi": "màn hình điện thoại app tài khoản chứng khoán",
       "en": "phone showing a stock brokerage app"
+    },
+    "buffett": {
+      "vi": "Warren Buffett, cụ ông đeo kính, mặc vest",
+      "en": "Warren Buffett, elderly man with glasses in a suit, hand-drawn style",
+      "person": true
     }
   },
   "cameos": {
