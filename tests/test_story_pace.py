@@ -46,3 +46,13 @@ def test_doan_gia_tri_mac_dinh():
     assert S.shot_value(BOARD) == "high"
     assert S.shot_value(SCENE) == "mid"
     assert S.shot_value({**SCENE, "value": "low"}) == "low"
+
+
+def test_the_chuong_va_man_dang_ky_khong_bi_bo():
+    chap = {"kind": "board", "title": "Phần 1", "_fixed": True, "value": "none"}
+    sub = {"kind": "subscribe", "set": "studio", "value": "none"}
+    assert S.shot_value(chap) == "fixed" and S.shot_value(sub) == "high"
+    plan = {"kind": "story", "lines": [_line(TEXT, [chap, {**SCENE, "at": "mười lăm"}]),
+                                       _line("Nhớ đăng ký kênh nhé.", [sub])]}
+    shots = S.build_props(plan)["shots"]
+    assert [s["kind"] for s in shots] == ["board", "scene", "subscribe"]

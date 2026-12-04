@@ -232,11 +232,13 @@ CARRY = 1.5       # cú high ở cuối câu được giữ lấn sang đầu c�
 
 def shot_value(sh: dict) -> str:
     """Mức giá trị của cú hình: ghi tay (đạo diễn, bot chấm khung) thì theo đó, không ghi thì máy đoán."""
+    if sh.get("_fixed"):   # thẻ chương video dài: máy đặt, không bỏ, không giữ thêm
+        return "fixed"
+    if sh.get("kind") == "subscribe":   # màn đăng ký kênh: không bao giờ bỏ hay cắt
+        return "high"
     v = str(sh.get("value") or "").lower()
     if v in ("high", "low", "none", "mid"):
         return v
-    if sh.get("kind") == "subscribe":
-        return "high"
     if sh.get("kind") == "board" and any(it.get("big") for it in sh.get("items") or []):
         return "high"
     return "mid"
@@ -266,7 +268,7 @@ def pace(shots: list[dict], line_end: list[float]) -> list[dict]:
         if first:   # sang câu mới: chỉ cho cú high trước lấn sang chút ít
             start = min(start, s["_abs"] + CARRY, max(s["_abs"], bound))
         elif start > bound:
-            if val != "high":
+            if val not in ("high", "fixed"):
                 continue   # cú sau ít giá trị hơn, không còn chỗ: bỏ để cú high trước được giữ lâu
             start = max(s["_abs"], prev["_abs"] + MIN_SHOT)
         s["_abs"] = round(start, 3)
