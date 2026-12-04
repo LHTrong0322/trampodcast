@@ -10,6 +10,7 @@ def test_bo_cau_khong_phai_loi_khuyen_dau_tu():
         == "Tóm lại, index fund rẻ."
     assert SA.strip_not_advice("Bài học là đừng all-in, và đây không phải lời khuyên đầu tư.") == "Bài học là đừng all-in."
     assert SA.strip_not_advice("Đây không phải lời khuyên đầu tư đâu nha, cả nhà tự nghiên cứu kỹ nhé.") == ""
+    assert SA.strip_not_advice("Tóm lại, quỹ rẻ nhất. Đây là nội dung giáo dục, không phải lời khuyên đầu tư.") == "Tóm lại, quỹ rẻ nhất."
     assert SA.strip_not_advice("Giá giảm 5 phần trăm.") == "Giá giảm 5 phần trăm."
 
 

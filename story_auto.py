@@ -81,7 +81,7 @@ CTA_TITLE = "THẤY HỮU ÍCH?"
 
 # Trọng 04/12: KHÔNG đọc/không viết "không phải lời khuyên đầu tư" trong video (lời + chữ), màn đăng ký cuối đã hiện dòng này.
 _NOT_ADVICE = re.compile(r"(không\s+phải|chẳng\s+phải|không\s+là)\s+(là\s+)?(lời\s+)?(khuyên|khuyến\s+nghị)\s+(đầu\s+tư|tài\s+chính)", re.I)
-_DYOR = re.compile(r"\bDYOR\b|tự\s+(nghiên\s+cứu|tìm\s+hiểu)|cân\s+nhắc\s+kỹ", re.I)
+_DYOR = re.compile(r"\bDYOR\b|tự\s+(nghiên\s+cứu|tìm\s+hiểu)|cân\s+nhắc\s+kỹ|nội\s+dung\s+(giáo\s+dục|tham\s+khảo)|mang\s+tính\s+(giáo\s+dục|tham\s+khảo)", re.I)
 
 
 def strip_not_advice(text: str) -> str:
