@@ -4,7 +4,7 @@
   "hook_screen": "BITCOIN SẬP 15%",
   "thumb_stat": "-15%",
   "thumb_text": "BITCOIN SẬP 15%",
-  "_note": "Tin nóng 04120112. Trọng 04/12: 100% giọng Ludo KOL, 1 người kể, bỏ lời thoại FOMO (FOMO chỉ còn trên hình). Số liệu: The Block, The Defiant, CoinDesk, Decrypt (flash/scripts/04120112.json nhánh podcast-data). Câu 3 (ví thời Satoshi): CoinDesk 03/12/2026, Crypto Briefing (coin của Satoshi không chuyển, có vẻ đổi sang ví an toàn).",
+  "_note": "Tin nóng 04120112. Trọng 04/12: 100% giọng Ludo KOL, 1 người kể, bỏ lời thoại FOMO (FOMO chỉ còn trên hình). Số liệu: The Block, The Defiant, CoinDesk, Decrypt (flash/scripts/04120112.json nhánh podcast-data). Câu 3 (ví thời Satoshi): CoinDesk 03/12/2026, Crypto Briefing (coin của Satoshi không chuyển, có vẻ đổi sang ví an toàn). Trọng 04/12 tối: thẻ -15% / $51K giữ lâu (value high), bỏ cảnh 'thấp nhất từ 8/2024' (value none), không đọc câu miễn trừ (màn cuối đã hiện).",
   "lines": [
     {
       "text": "Bitcoin vừa mất mười lăm phần trăm trong một ngày, xuống quanh năm mươi mốt nghìn đô, thấp nhất từ tháng 8 năm 2024.",
@@ -43,7 +43,7 @@
           ]
         },
         {
-          "at": "năm mươi mốt nghìn",
+          "at": "trong một ngày",
           "kind": "board",
           "title": "Bitcoin trong 1 ngày",
           "layout": "row",
@@ -54,7 +54,8 @@
               "big": "-15%",
               "text": "giảm trong ngày",
               "color": "#E2504C",
-              "count": true
+              "count": true,
+              "at": "trong một ngày"
             },
             {
               "at": "năm mươi mốt nghìn",
@@ -62,7 +63,8 @@
               "big": "~$51K",
               "text": "giá quanh đáy"
             }
-          ]
+          ],
+          "value": "high"
         },
         {
           "at": "thấp nhất",
@@ -94,7 +96,8 @@
               "y": 0.2,
               "color": "#FF6B6B"
             }
-          ]
+          ],
+          "value": "none"
         }
       ]
     },
@@ -421,7 +424,7 @@
       }
     },
     {
-      "text": "Bài học: Giá phản ứng theo FUD, việc của chúng ta là tỉnh táo nhìn vào gốc rễ của vấn đề. Hãy tách khỏi tâm lý đám đông và phân bổ vốn một cách thông minh nhé mọi người. Đây không phải lời khuyên đầu tư.",
+      "text": "Bài học: Giá phản ứng theo FUD, việc của chúng ta là tỉnh táo nhìn vào gốc rễ của vấn đề. Hãy tách khỏi tâm lý đám đông và phân bổ vốn một cách thông minh nhé mọi người.",
       "shots": [
         {
           "kind": "board",

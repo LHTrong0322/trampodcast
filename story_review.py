@@ -46,10 +46,13 @@ CHẤM từng khung 1 đến 10:
   bình cầu thuỷ tinh không ai hiểu): tối đa 4 điểm.
 - CHỮ: số trên hình khớp số trong câu, nhãn ngắn có nghĩa, đúng chính tả tiếng Việt, không bị che, tràn, cắt.
 - BỐ CỤC: món không đè nhau, nhân vật không bị cắt mất mặt, khung không trống trơn, logo không đè chữ.
+- GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
+  "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý
+  với thẻ số ngay trước). Máy giữ khung high ít nhất 4 giây, khung low lướt 2,5 giây, khung none bị bỏ.
 {no_logo}Từ {pass_} điểm là đạt. Khung dưới {pass_}: ghi "issue" (sai gì, cụ thể) và "fix" (nên đặt hình gì: người, vật, logo/<MÃ>, nhãn chữ gì).
 Nếu bộ tranh thiếu hẳn món cần (người, vật cụ thể), ghi vào "need" để máy vẽ thêm.
 
-Chỉ in ra JSON: {{"frames": [{{"k": 1, "score": 8, "issue": "", "fix": ""}}], "need": [{{"id": "buffett_wife", "kind": "person|prop", "vi": "...", "en": "..."}}]}}
+Chỉ in ra JSON: {{"frames": [{{"k": 1, "score": 8, "value": "high", "issue": "", "fix": ""}}], "need": [{{"id": "buffett_wife", "kind": "person|prop", "vi": "...", "en": "..."}}]}}
 Phải đủ {n} khung."""
 
 
@@ -93,7 +96,7 @@ def _last_pop(o) -> float:
 
 def _stills(story: dict, size: tuple[int, int], work: Path, only: set[int] | None = None) -> list[dict]:
     """Ảnh tĩnh mỗi cú hình. Trả [{k, line, shot, t, png}] (k đánh số từ 1 theo cả video)."""
-    props = S.build_props(story, size=size)
+    props = S.build_props(story, size=size, pace_shots=False)   # chấm đủ mọi cú, kể cả cú sẽ bị bỏ vì ít giá trị
     props.pop("_pops", None), props.pop("_cuts", None)
     items, k = [], 0
     for li, ln in enumerate(story["lines"]):
@@ -201,6 +204,9 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
         except (TypeError, ValueError):
             x["score"] = float(PASS)   # không chấm khung này thì coi như đạt, không sửa mò
         x["issue"], x["fix"] = str(f.get("issue") or ""), str(f.get("fix") or "")
+        v = str(f.get("value") or "").lower()
+        if v in ("high", "low", "none"):   # ghi mức giá trị vào cú hình: lúc dựng máy giữ lâu, lướt nhanh hoặc bỏ theo đó
+            story["lines"][x["line"]]["shots"][x["shot"]]["value"] = v
     return items, [n for n in res.get("need") or [] if isinstance(n, dict)]
 
 

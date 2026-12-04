@@ -222,14 +222,72 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
     return out
 
 
+# Trọng 04/12: "đoạn nào value thì giữ lâu, đoạn nào ít value thì lướt nhanh, no value thì không cần nữa".
+# Mỗi cú hình có "value": high (thẻ số, so sánh, ý chính), low (minh hoạ phụ, nhắc lại ý đã có), none (bỏ hẳn).
+HOLD_HIGH = 4.0   # cú high giữ ít nhất chừng này giây: cú sau trong cùng câu lùi lại, hết chỗ thì bỏ cú sau
+LOW_MAX = 2.5     # cú low hiện tối đa chừng này giây, phần dư nhường cho cú trước
+MIN_SHOT = 1.2    # cú nào ngắn hơn chừng này thì bỏ (chớp qua người xem không kịp thấy)
+CARRY = 1.5       # cú high ở cuối câu được giữ lấn sang đầu câu sau tối đa chừng này giây
+
+
+def shot_value(sh: dict) -> str:
+    """Mức giá trị của cú hình: ghi tay (đạo diễn, bot chấm khung) thì theo đó, không ghi thì máy đoán."""
+    v = str(sh.get("value") or "").lower()
+    if v in ("high", "low", "none", "mid"):
+        return v
+    if sh.get("kind") == "subscribe":
+        return "high"
+    if sh.get("kind") == "board" and any(it.get("big") for it in sh.get("items") or []):
+        return "high"
+    return "mid"
+
+
+def pace(shots: list[dict], line_end: list[float]) -> list[dict]:
+    """Xếp lại mốc bắt đầu các cú hình theo giá trị. shots: [{_abs, _spec, _line}] theo thứ tự; line_end[i]: giây hết câu i.
+    Câu nào cũng còn ít nhất 1 cú; cú đầu video (hook) không bao giờ dời."""
+    by_line: dict[int, list[dict]] = {}
+    for s in shots:
+        by_line.setdefault(s["_line"], []).append(s)
+    keep = []
+    for li in sorted(by_line):
+        grp = by_line[li]
+        kept = [s for s in grp if shot_value(s["_spec"]) != "none"]
+        keep += kept or grp[:1]
+    out: list[dict] = []
+    for s in keep:
+        if not out:
+            out.append(s)
+            continue
+        prev, val = out[-1], shot_value(s["_spec"])
+        first = s["_line"] != prev["_line"]
+        need = HOLD_HIGH if shot_value(prev["_spec"]) == "high" else MIN_SHOT
+        start = max(s["_abs"], prev["_abs"] + need)
+        bound = line_end[s["_line"]] - MIN_SHOT
+        if first:   # sang câu mới: chỉ cho cú high trước lấn sang chút ít
+            start = min(start, s["_abs"] + CARRY, max(s["_abs"], bound))
+        elif start > bound:
+            if val != "high":
+                continue   # cú sau ít giá trị hơn, không còn chỗ: bỏ để cú high trước được giữ lâu
+            start = max(s["_abs"], prev["_abs"] + MIN_SHOT)
+        s["_abs"] = round(start, 3)
+        out.append(s)
+    for n, s in enumerate(out):   # cú low trong câu: chỉ hiện LOW_MAX giây cuối của chỗ nó, cú trước giữ lâu hơn
+        if n == 0 or out[n - 1]["_line"] != s["_line"] or shot_value(s["_spec"]) != "low":
+            continue
+        end = out[n + 1]["_abs"] if n + 1 < len(out) else line_end[s["_line"]]
+        if end - s["_abs"] > LOW_MAX:
+            s["_abs"] = round(end - LOW_MAX, 3)
+    return out
+
+
 def build_props(plan: dict, durs: list[float] | None = None, heard: list | None = None, audio: str = "",
-                size: tuple[int, int] = (1080, 1920)) -> dict:
+                size: tuple[int, int] = (1080, 1920), pace_shots: bool = True) -> dict:
     """size: (rộng, cao). (1080, 1920) short dọc; (1920, 1080) video dài ngang (phông lấy bản ngang)."""
     wide = size[0] > size[1]
     kit, cast = load_kit(), D.load_cast()
     lines = plan["lines"]
     durs = durs or [D.est_seconds(ln["text"]) for ln in lines]
-    shots, cameos, pops, t = [], [], [], 0.0
+    shots, cameos, pops, t, line_end = [], [], [], 0.0, []
     for i, (ln, d) in enumerate(zip(lines, durs)):
         real = heard[i] if heard and i < len(heard) else None
         words = real or D.word_times(ln["text"], d)
@@ -238,7 +296,7 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
             st = t if j == 0 else _at(words, sh.get("at"), t, t + d * j / len(ln["shots"]), after=prev)
             if j and st < prev:   # vẫn ngược thời gian thì đẩy lên sau cú trước
                 st = round(prev, 3)
-            shots.append({"_abs": st, "_spec": sh, "_words": words, "_line_start": t})
+            shots.append({"_abs": st, "_spec": sh, "_words": words, "_line_start": t, "_line": i})
         cm = ln.get("cameo")
         if cm and asset(kit, cast, "penguin/" + cm["pose"])[0]:
             ct = _at(words, cm.get("at"), t, t + 0.3)
@@ -250,8 +308,11 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
                            # nhìn vào giữa khung: đứng góc phải thì quay mặt sang trái
                            "flip": (side == "right") == right_facing})
             pops.append(ct)
+        line_end.append(round(t + d, 3))
         t = round(t + d + GAP, 3)
     total = round(t + 0.5, 3)
+    if pace_shots:   # bot chấm khung tắt cái này để chấm đủ mọi cú
+        shots = pace(shots, line_end)
 
     def thing(th: dict, s0: float, words, ls, k: int, actor_default_y=0.9) -> dict:
         f, pub, is_actor = asset(kit, cast, th["id"])

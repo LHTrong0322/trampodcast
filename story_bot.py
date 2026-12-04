@@ -123,6 +123,10 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   nói tới công ty, chỉ số, coin (S&P 500, Apple, Bitcoin, VN30...) thì có LOGO THẬT của nó (logo/<MÃ>, vd S&P 500 là logo/SPX).
   KHÔNG dùng món "na ná" lạc nghĩa (vd nói vợ cụ Buffett mà vẽ trái tim, nói Apple mà vẽ tấm bằng khen).
 - Dùng phông, đạo cụ, nhân vật, tư thế, logo có trong bộ dưới đây. {new_rule}
+- GIÁ TRỊ CÚ HÌNH (Trọng 04/12): mỗi cú hình ghi "value": "high" (thẻ số, so sánh, ý chính người xem cần đọc kịp),
+  "low" (minh hoạ phụ, nhắc lại ý đã có trên hình), "none" (không thêm gì cho người xem: đừng làm, hoặc ghi none để máy bỏ).
+  Máy giữ cú high ít nhất 4 giây (cú low phía sau bị lùi hoặc bỏ), cú low chỉ lướt 2,5 giây. Đặt thẻ số high SỚM trong câu
+  (ngay chữ đầu của con số), đừng để ở cuối câu rồi chèn cú low ngay sau. Câu ngắn chỉ cần 1 cú high.
 - Chữ trên hình tiếng Việt có dấu, ngắn (nhãn tối đa 18 ký tự, tiêu đề board tối đa 34 ký tự, chú thích ô tối đa 30 ký tự).
   Không dùng dấu gạch ngang dài. Không chép nguyên câu lời đọc lên hình.
 
@@ -135,7 +139,7 @@ KHUÔN JSON 1 cú hình:
      "anim": "pop|left|right|up|drop", "idle": "breathe|bounce|shake|float|none", "flip": false}}],
    "labels": [{{"text": "...", "x": 0.45, "y": 0.2, "at": "...", "color": "#FFC93C"}}], "zoom": "in|out|none"}}
   {{"kind": "board", "title": "...", "layout": "single|row|list|steps", "source": "...",
-   "items": [{{"at": "...", "icon": "<đạo cụ hoặc nhân vật/tư thế>", "big": "8%", "text": "...", "count": true, "color": "#E2504C"}}]}}
+   "items": [{{"at": "...", "icon": "<đạo cụ hoặc nhân vật/tư thế>", "big": "8%", "text": "...", "count": true, "color": "#E2504C"}}], "value": "high"}}
   {{"kind": "split", "top": {{"set": "...", "things": [...], "label": "...", "labelColor": "#7BE0A0", "labelAt": "..."}}, "bottom": {{...}}}}
 - Cú hình thứ 2 trở đi trong 1 câu phải có "at" (cú hình bắt đầu khi đọc tới cụm đó).
 - MỌI "at" phải là cụm 1 đến 4 chữ có NGUYÊN VĂN trong đúng câu đó (giữ nguyên chữ số, dấu).
