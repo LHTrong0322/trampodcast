@@ -319,26 +319,54 @@ def _has_num(blob: str, tok: str) -> bool:
     return re.search(r"(?<![\d.,])" + re.escape(core) + r"(?![\d])", blob.replace(" %", "%")) is not None
 
 
+_STOP = {"có", "thể", "nhờ", "là", "và", "nhưng", "thì", "mà", "để", "của", "đúng", "với", "cho", "sẽ", "đã", "vừa", "bạn", "nếu"}
+_SOFT = {"hơn", "khoảng", "gần", "tới", "đến", "trung", "bình"}
+
+
 def _caption(text: str, pos: int, tok_len: int) -> str:
-    """Chú thích ngắn cho ô số: chữ ngay sau số (cùng vế câu, dừng trước số khác), không có thì chữ ngay trước. Năm thì để trống."""
+    """Chú thích ngắn cho ô số: chữ ngay sau số (cùng vế câu, dừng trước số khác hay chữ nối như "có", "nhờ"),
+    không có thì chữ ngay trước (bỏ chữ đệm "khoảng", "hơn"). Năm thì để trống."""
     tok = text[pos:pos + tok_len]
     if re.fullmatch(r"(19|20)\d\d", tok):
         return ""
     rest = text[pos + tok_len:]
     after = []
     for w in rest[:re.search(r"[,.?!:;]|$", rest).start()].split():
-        if re.search(r"\d", w):
+        if re.search(r"\d", w) or w.lower() in _STOP or len(after) == 3:
             break
         after.append(w)
     if after:
-        return " ".join(after[:3]).strip(" ,.")[:30]
+        return " ".join(after).strip(" ,.")[:30]
     start = max(text.rfind(c, 0, pos) for c in ",.?!:;") + 1
     before = []
     for w in reversed(text[start:pos].split()):
-        if re.search(r"\d", w):
+        if re.search(r"\d", w) or w.lower() in _STOP or len(before) == 3:
             break
         before.insert(0, w)
-    return " ".join(before[-3:]).strip(" ,.")[:30]
+    while before and before[-1].lower() in _SOFT:
+        before.pop()
+    return " ".join(before).strip(" ,.")[:30]
+
+
+def no_empty_start(story: dict) -> int:
+    """Trọng 05/12 (lần 5): cảnh mở ra mà mọi món đều chờ "at" thì khoảng 1 giây đầu chỉ có phông trống.
+    Món đầu tiên (ưu tiên nhân vật) hiện ngay từ đầu cảnh. Trả số cảnh đã sửa."""
+    n = 0
+
+    def fix(sc: dict) -> int:
+        things = sc.get("things") or []
+        if not things or any(not th.get("at") for th in things):
+            return 0
+        first = next((th for th in things if "/" in str(th.get("id", ""))), things[0])   # nhân vật có dạng id/tư thế
+        first.pop("at", None)
+        return 1
+    for ln in story.get("lines") or []:
+        for sh in ln.get("shots") or []:
+            if sh.get("kind", "scene") == "scene":
+                n += fix(sh)
+            elif sh.get("kind") == "split":
+                n += sum(fix(sh[h]) for h in ("top", "bottom") if isinstance(sh.get(h), dict))
+    return n
 
 
 def ensure_numbers(story: dict) -> list[str]:
@@ -417,6 +445,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
             continue
         story, dropped = _clean(story)
         nums = ensure_numbers(story)
+        no_empty_start(story)
         if nums:
             print(f"   + máy chèn bảng số còn thiếu trên hình: {', '.join(nums)}", flush=True)
         if cta:

@@ -207,7 +207,9 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
             cur = [o for o in out_shots if o["start"] <= at + 0.05]
             if cur and cur[-1]["kind"] == "subscribe":   # cảnh kết đăng ký kênh: không chen logo
                 continue
-            if cur and f"logos/{tk}.png" in json.dumps(cur[-1]):   # hình đang có sẵn logo này: không bật huy hiệu góc trùng, đè chữ
+            # hình đang có (hoặc sắp bật trong lúc huy hiệu còn hiện) logo này: không bật huy hiệu góc trùng, đè chữ
+            near = [o for o in out_shots if o["start"] < at + LOGO_DUR and at < o["start"] + o.get("dur", 99)]
+            if any(f"logos/{tk}.png" in json.dumps(o) or f"logo/{tk}" in json.dumps(o) for o in near):
                 continue
             if tk in PL.NO_LOGO:   # Trọng 04/12: VN30/HOSE/VNDiamond không có logo, khung đã ghi tên bằng chữ: không bật huy hiệu góc
                 continue

@@ -65,3 +65,22 @@ def test_ensure_numbers_keeps_line_when_numbers_shown():
     st = {"lines": [{"text": t, "shots": [{"kind": "board", "items": [{"big": "30"}, {"big": "$300K"}, {"big": "$1.6M"}]}]}]}
     assert SB.ensure_numbers(st) == []
     assert len(st["lines"][0]["shots"]) == 1
+
+
+def test_number_caption_drops_linking_words():
+    import story_bot as SB
+    t = "Bạn có tin $10K mỗi năm có thể thành hơn $1.6M nhờ đúng cái rổ đó?"
+    st = {"lines": [{"text": t, "shots": [{"kind": "scene", "labels": [{"text": "Nghe khó tin?"}]}]}]}
+    SB.ensure_numbers(st)
+    caps = [(i["big"], i["text"]) for i in st["lines"][0]["shots"][1]["items"]]
+    assert caps == [("$10K", "mỗi năm"), ("$1.6M", "thành")]
+
+
+def test_no_empty_start_shows_first_character_at_once():
+    import story_bot as SB
+    st = {"lines": [{"text": "x", "shots": [
+        {"kind": "scene", "things": [{"id": "basket", "at": "cả rổ"}, {"id": "penguin/explain", "at": "mua"}]},
+        {"kind": "split", "at": "y", "top": {"things": [{"id": "fomo/cry"}]}, "bottom": {"things": [{"id": "coin", "at": "z"}]}}]}]}
+    assert SB.no_empty_start(st) == 2
+    sc = st["lines"][0]["shots"][0]["things"]
+    assert "at" not in sc[1] and sc[0]["at"] == "cả rổ"
