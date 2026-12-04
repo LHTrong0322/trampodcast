@@ -28,7 +28,7 @@ def _nodash(s: str) -> str:
     return re.sub(r"\s*[\u2013\u2014]\s*", ", ", s)
 
 
-def short_text(plan: dict) -> str:
+def short_text(plan: dict, cta: bool = True) -> str:
     """Lời đọc của short đúng như khuôn cũ: đoạn tinh tuý của phần (short_spans from..to) + câu kết short_cta."""
     i = (plan.get("shorts") or [0])[0]
     sec = (plan.get("sections") or [{}])[i]
@@ -44,7 +44,7 @@ def short_text(plan: dict) -> str:
             body = body[:k + len(sp["to"])]
             if not re.search(r"[.!?…]$", body):
                 body += "."
-    cta = str(plan.get("short_cta") or "").strip()
+    cta = str(plan.get("short_cta") or "").strip() if cta else ""
     return _nodash((body + (" " + cta if cta else "")).strip())
 
 
@@ -217,7 +217,8 @@ def _clean(story: dict) -> tuple[dict, list[str]]:
 def direct(plan: dict, text: str | None = None, ask=None) -> dict:
     """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ."""
     ask = ask or _ask
-    lines = split_lines(text if text is not None else short_text(plan))
+    # Trọng 04/12: câu kết không đọc short_cta trơn nữa, mà là cảnh kêu gọi like + đăng ký có giá trị (story_auto.cta_line)
+    lines = split_lines(text if text is not None else short_text(plan, cta=False))
     prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints_of(plan),
                                     title=plan.get("short_title") or (plan.get("short_hooks") or {}).get("0") or plan.get("title", ""),
                                     lines="\n".join(f"{n}. {t}" for n, t in enumerate(lines, 1)))
@@ -237,6 +238,11 @@ def direct(plan: dict, text: str | None = None, ask=None) -> dict:
                        "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])
             continue
         story, dropped = _clean(story)
+        if text is None:
+            import story_auto as SA
+            cta = SA.cta_line(plan)
+            cta.pop("_cta", None)
+            story["lines"].append(cta)
         story["wish"] = res.get("wish") or []
         story["dropped"] = dropped
         return story

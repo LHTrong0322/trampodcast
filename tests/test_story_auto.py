@@ -1,5 +1,6 @@
 """Trọng 04/12: máy tự ghép cảnh kiểu Lóng từ kịch bản đối thoại tin nóng (story_auto.py)."""
 import json
+import re
 
 import dialogue as D
 import story as S
@@ -39,3 +40,17 @@ def test_khop_tron_tu_khong_khop_giua_chu():
     assert SA.find("Bitcoin đỏ lòm hết rồi!", "đỏ") == "đỏ"
     assert SA.find("Đọc nguyên nhân", "đô") is None
     assert SA.find("tôi lại thấy", "ai") is None
+
+
+def test_dao_dien_hinh_khuon_cu_ket_bang_canh_dang_ky():
+    import story_bot as SB
+    plan = {"title": "BTC sập", "short_cta": "Theo dõi kênh nhé!", "shorts": [0],
+            "sections": [{"narration": "Bitcoin giảm mười phần trăm trong một ngày. Đám đông hoảng loạn bán tháo."}]}
+    assert "Theo dõi" not in SB.short_text(plan, cta=False)
+
+    def fake(prompt):
+        n = len([l for l in prompt.splitlines() if re.match(r"^\d+\. ", l)])   # số câu lời đọc đưa cho đạo diễn
+        return {"lines": [{"shots": [{"kind": "scene", "set": "street"}]} for _ in range(n)]}
+    st = SB.direct(plan, ask=fake)
+    assert st["lines"][-1]["shots"][0]["kind"] == "subscribe"
+    assert all("Theo dõi kênh" not in ln["text"] for ln in st["lines"])

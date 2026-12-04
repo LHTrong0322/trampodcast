@@ -154,7 +154,9 @@ def who_id(cid: str, pose: str | None) -> str:
 
 def cta_line(plan: dict, kind: str | None = None) -> dict:
     """Câu kết kêu gọi like + đăng ký (Smart Penguin đọc) + cảnh nút đăng ký."""
-    all_text = " ".join(str(ln.get("text", "")) for ln in plan.get("lines") or [])
+    all_text = " ".join([str(ln.get("text", "")) for ln in plan.get("lines") or []] +    # khuôn đối thoại
+                        [str(sc.get("narration", "")) for sc in plan.get("sections") or []] +   # khuôn insight cũ
+                        [str(plan.get("hook", "")), str(plan.get("short_title", ""))])
     if not kind:
         kind = "panic" if DROP.search(all_text + " " + str(plan.get("title", ""))) else \
             ("lesson" if plan.get("edu_label") else "news")
