@@ -103,7 +103,7 @@ CÁCH LÀM ĐÚNG (gỡ xung đột với luật "chữ trên hình khớp lời
   Thẻ versus: nhãn 2 bên ngắn (≤ 16 ký tự, cùng 1 dòng), thêm "note" nhỏ dưới số (vd "+103% so với cùng kỳ") nếu nguồn có số đó.
   Mỗi con số trong lời đọc có đúng 1 thẻ hiện cùng lúc; thẻ chữ không khẳng định mạnh hơn nguồn.
 - short_title: tiêu đề hiện trên đầu short, ≤ 44 ký tự (tối đa 2 dòng), có con số.
-- hook, intro, outro giữ thật ngắn (intro 1 câu, outro 1 câu "không phải lời khuyên đầu tư"); chúng chỉ dùng cho bản 16:9 phụ.
+- hook, intro, outro giữ thật ngắn (intro 1 câu, outro 1 câu chốt ý chính; KHÔNG đọc câu "không phải lời khuyên đầu tư", màn đăng ký cuối đã hiện); chúng chỉ dùng cho bản 16:9 phụ.
 - title ≤ 70 ký tự kiểu tin nóng, có con số; thumb_text ≤ 24 ký tự (viết thường có dấu, nên là câu hỏi); thumb_stat là con số sốc nhất; thumb_tag "TIN NÓNG".
 """
 

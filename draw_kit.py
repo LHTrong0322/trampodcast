@@ -86,7 +86,7 @@ def jobs(kit: dict, redo: set[str]) -> list[dict]:
     return out
 
 
-MAX_NEW = 4   # mỗi video vẽ thêm tối đa 4 món (giữ hạn mức gói Plus)
+MAX_NEW = 10_000   # Trọng 04/12: không giới hạn số món vẽ thêm mỗi video (trước là 4)
 
 
 def can_draw() -> bool:

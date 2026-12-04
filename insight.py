@@ -224,7 +224,7 @@ Trả về DUY NHẤT JSON:
       "visual_queries": ["4 từ khoá TIẾNG ANH tìm ảnh stock, 2-4 từ, mô tả VẬT/CẢNH CỤ THỂ nhìn thấy được và đúng chủ đề tài chính/công nghệ (vd 'revenue growth chart', 'business handshake contract', 'trader laptop charts'); tránh từ trừu tượng dễ ra ảnh lạc đề"],
       "source_ids": [id bài nguồn]}}
   ],
-  "outro": "tổng kết 2-3 ý chính + nhắc không phải lời khuyên đầu tư + mời đăng ký (~280 ký tự)",
+  "outro": "tổng kết 2-3 ý chính + mời đăng ký (~240 ký tự); KHÔNG nói câu không phải lời khuyên đầu tư, màn cuối đã hiện",
   "shorts": [số thứ tự (bắt đầu từ 0) của 2-3 section hay nhất để cắt video ngắn],
   "short_hooks": {{"số thứ tự section": "câu hook ≤ 12 từ đọc ~2 giây, là HIGHLIGHT đắt nhất của phần (con số sốc, nghịch lý, kết luận bất ngờ), CẤM mở bằng tên tác giả"}},
   "thumb_stat": "1 con số gây sốc làm nhân vật chính ảnh bìa (vd -$6T, 79%, $0), gần như bắt buộc",

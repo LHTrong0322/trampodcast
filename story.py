@@ -346,7 +346,7 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
 
 
 def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr: int = 24000) -> Path:
-    """Tiếng 'bụp' nhỏ mỗi lần 1 món bật ra và tiếng 'vút' lúc đổi hình, như video Lóng. Tổng hợp bằng code, không cần file âm thanh."""
+    """Tiếng 'vút' nhẹ lúc đổi hình. Trọng 04/12: BỎ tiếng 'bụp' (nghe như tiếng bíp) mỗi lần món bật ra, pops không còn kêu."""
     import random
     buf = [0.0] * int(total * sr + sr)
 
@@ -371,7 +371,7 @@ def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr:
         prev = prev * 0.86 + rnd.uniform(-1, 1) * 0.14   # tiếng ồn lọc thấp
         whoosh.append(prev * 1.6 * math.sin(math.pi * x))
     last = -1.0
-    for p in pops:
+    for p in pops if os.getenv("STORY_POP") == "1" else []:   # mặc định tắt tiếng bíp
         if p - last >= 0.12:   # nhiều món bật cùng lúc chỉ kêu 1 lần
             add(p, pop)
             last = p

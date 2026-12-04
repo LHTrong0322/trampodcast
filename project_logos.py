@@ -33,6 +33,8 @@ NOT_PROJECT = {"AI", "ETF", "FED", "USD", "CEO", "IPO", "NSA", "SEC", "GDP", "CP
 # Trọng 04/12: chỉ số, sàn Việt Nam (logo chỉ lấy file Trọng gửi vào assets/logos, không tra mạng)
 VN_INDEX = {"vn30": "VN30", "vn-index": "VNINDEX", "vnindex": "VNINDEX", "hose": "HOSE", "hnx": "HNX",
             "vndiamond": "VNDIAMOND", "vnfinlead": "VNFINLEAD"}
+# Trọng 04/12: chỉ số, sàn VN KHÔNG có logo -> ghi tên bằng chữ, không báo thiếu, bot chấm không trừ điểm
+NO_LOGO = set(VN_INDEX.values())
 
 
 def _tables():

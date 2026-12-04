@@ -468,7 +468,7 @@ LUẬT CỨNG:
 - Con số do Smart Penguin (penguin) nói, FOMO phản ứng ngay sau. Ít nhất 1 cảnh bignum.
 - Không 2 câu liền cùng người nói cùng kiểu cảnh. Có ít nhất 1 nhịp đùa (đùa vào FOMO, không đùa vào người thật hay nạn nhân thật).
 - Tự do sáng tạo: được thêm so sánh, ví von, con số minh hoạ cho dễ hiểu (chủ kênh duyệt sau). Ghi mọi con số và nơi lấy vào "sources" (tự nghĩ ra thì ghi "minh hoạ"). Không khuyên mua bán.
-- Câu cuối là cảnh end: Smart Penguin chốt bài học, có câu "Đây không phải lời khuyên đầu tư". KHÔNG mời theo dõi, đăng ký, like: máy tự thêm cảnh kêu gọi đăng ký ngay sau câu này.
+- Câu cuối là cảnh end: Smart Penguin chốt bài học. KHÔNG nói "không phải lời khuyên đầu tư" (màn đăng ký cuối đã hiện dòng này). KHÔNG mời theo dõi, đăng ký, like: máy tự thêm cảnh kêu gọi đăng ký ngay sau câu này.
 - Lời thoại là văn NÓI để máy đọc: số đọc tự nhiên ("1,2 tỷ đô", "tăng 8 phần trăm"), ticker đọc thành tên coin, không emoji.
 - Không dùng dấu gạch ngang dài (em dash, en dash) ở bất cứ đâu.
 - "pose" chọn trong danh sách tư thế của đúng nhân vật đó.

@@ -278,7 +278,9 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
     if cta is None:
         cta = text is None
     # Trọng 04/12: câu kết không đọc short_cta trơn nữa, mà là cảnh kêu gọi like + đăng ký có giá trị (story_auto.cta_line)
-    lines = lines or split_lines(text if text is not None else short_text(plan, cta=False, n=n))
+    import story_auto as SA   # Trọng 04/12: không đọc "không phải lời khuyên đầu tư", màn đăng ký cuối đã hiện
+    lines = [t for t in (SA.strip_not_advice(x) for x in (lines or split_lines(
+        text if text is not None else short_text(plan, cta=False, n=n)))) if t]
     shr = plan.get("short_hooks") or {}
     i_sec = (plan.get("shorts") or [0])[n] if plan.get("shorts") else 0
     prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints if hints is not None else hints_of(plan),
@@ -327,7 +329,7 @@ def new_rule() -> str:
     left = DK.MAX_NEW - len(_DRAWN)
     if left > 0 and DK.can_draw():
         return ("Người hoặc vật lời đọc nói tới mà bộ CHƯA có món đúng nghĩa (vd vợ cụ Buffett, quỹ Vanguard, cô giáo, ngôi nhà mơ ước): "
-                f"KHAI BÁO món mới trong \"new\" (tối đa {left} món, id tiếng Anh viết thường nối bằng _, kind person cho người, "
+                f"KHAI BÁO món mới trong \"new\" (id tiếng Anh viết thường nối bằng _, kind person cho người, "
                 "en là mô tả tiếng Anh để vẽ) và DÙNG LUÔN id đó trong hình. Máy vẽ ngay theo đúng nét của bộ. "
                 "Người thật vẽ thành penguin kiểu Pudgy thân thiện. Chỉ khai báo khi bộ thật sự không có món nào đúng nghĩa.")
     return ("Bộ thiếu món đúng nghĩa thì kể bằng board (chữ, số, logo) thay vì dùng món lạc nghĩa, "
@@ -340,7 +342,9 @@ def logo_note(lines: list[str]) -> str:
     hits = []
     for k, t in enumerate(lines, 1):
         for tk, name, said in PL.mentions(t):
-            if PL.logo_file(tk):
+            if tk in PL.NO_LOGO:
+                hits.append(f"câu {k}: \"{said}\" -> {tk} KHÔNG có logo: ghi tên {name} bằng chữ to rõ trên bảng (big hoặc title)")
+            elif PL.logo_file(tk):
                 hits.append(f"câu {k}: \"{said}\" -> logo/{tk} ({name})")
             else:
                 if tk not in MISSING_LOGOS:

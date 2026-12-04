@@ -37,7 +37,7 @@ Chấm THẲNG TAY từng tiêu chí trên thang 10 (số thập phân được)
 - giu_chan: cứ 40 đến 60 giây có câu móc hoặc câu hỏi chuyển phần; không có đoạn lý thuyết khô kéo dài
 - gia_tri: mỗi phần có ví dụ thật + "vậy bạn làm gì" dùng được ngay; đúng với tiêu đề
 - de_hieu: câu ngắn (đa số dưới 20 từ), đọc to nghe tự nhiên; thuật ngữ thường có giải thích ngắn, nhưng KHÔNG bắt buộc giải thích hết (Trọng chốt 21/11: có đoạn được viết chuyên nghiệp như pro researcher), không trừ điểm vì thế
-- chinh_xac: không nói điều biết là sai, không hô hào mua bán, có câu "không phải lời khuyên đầu tư" Trọng 28/11: KHÔNG kiểm chứng nguồn, KHÔNG đòi nguồn, KHÔNG trừ điểm vì số không có trong bài gốc. Người viết được tự do thêm số liệu, ví dụ, câu chuyện cho hay hơn; chỉ đòi sửa khi biết chắc một số là sai
+- chinh_xac: không nói điều biết là sai, không hô hào mua bán (Trọng 04/12: KHÔNG đòi câu "không phải lời khuyên đầu tư" trong lời đọc, màn cuối video đã hiện; có câu đó trong lời đọc thì đòi bỏ) Trọng 28/11: KHÔNG kiểm chứng nguồn, KHÔNG đòi nguồn, KHÔNG trừ điểm vì số không có trong bài gốc. Người viết được tự do thêm số liệu, ví dụ, câu chuyện cho hay hơn; chỉ đòi sửa khi biết chắc một số là sai
 - quy_tac: đúng quy tắc từ ngữ của Trọng (xem bên dưới)
 - ket: kết bằng nhắc lại ý chính trong 1 câu + kêu gọi bình luận cụ thể; có sẵn 1 câu hỏi cho bình luận ghim (kéo thảo luận, vd "Bạn đang hold coin nào?")
 - hinh_anh: chữ trên hình ngắn gọn, đổi kiểu hình thường xuyên, ảnh bìa đọc được khi thu nhỏ (tối đa 2 dòng chữ lớn)
@@ -64,7 +64,7 @@ QUY TẮC TỪ NGỮ CỦA TRỌNG (vi phạm thì quy_tac tối đa 5):
 - Thuật ngữ giữ tiếng Anh (buyback, tokenomics, holder, narrative...). Viết tắt phổ thông (FDV, DCA, TVL, VC, ETF, ATH, TGE,
   DEX, CEX, KOL...) dùng nguyên, KHÔNG giải thích. Chỉ viết tắt dài hoặc ít gặp mới kèm giải thích ngắn.
 - An toàn niche crypto (Trọng chốt 26/11): không dùng từ mồi scam như "x100 chắc chắn", "giveaway", "gửi coin nhận lại",
-  "airdrop miễn phí", "lãi đảm bảo", "cam kết lợi nhuận"; phải có câu "không phải lời khuyên đầu tư".
+  "airdrop miễn phí", "lãi đảm bảo", "cam kết lợi nhuận". Lời đọc KHÔNG nói "không phải lời khuyên đầu tư" (màn cuối đã hiện).
 
 LUẬT GIÁ TRỊ (Trọng chốt 27/11, áp dụng cho MỌI câu lời đọc, MỌI thẻ hình, ảnh, chữ trên màn hình, kể cả câu mở và câu kết):
 từng câu, từng hình có xứng với thời gian người xem bỏ ra không? Mỗi câu phải mang lại 1 điều MỚI: thông tin mới, con số mới,
@@ -123,7 +123,7 @@ QUY TẮC TỪ NGỮ CỦA TRỌNG (vi phạm thì quy_tac tối đa 5):
   revenue hoặc doanh thu (không "lợi nhuận") với dự án crypto.
 - Thuật ngữ giữ tiếng Anh. Viết tắt phổ thông (FDV, DCA, TVL, VC, ETF, ATH...) dùng nguyên, KHÔNG giải thích.
 - An toàn niche crypto (Trọng chốt 26/11): không dùng từ mồi scam như "x100 chắc chắn", "giveaway", "gửi coin nhận lại",
-  "airdrop miễn phí", "lãi đảm bảo", "cam kết lợi nhuận"; phải có câu "không phải lời khuyên đầu tư".
+  "airdrop miễn phí", "lãi đảm bảo", "cam kết lợi nhuận". Lời đọc KHÔNG nói "không phải lời khuyên đầu tư" (màn cuối đã hiện).
 
 LUẬT GIÁ TRỊ (Trọng chốt 27/11, áp dụng cho MỌI câu lời đọc, MỌI thẻ hình, ảnh, chữ trên màn hình, kể cả câu mở và câu kết):
 từng câu, từng hình có xứng với thời gian người xem bỏ ra không? Mỗi câu phải mang lại 1 điều MỚI: thông tin mới, con số mới,

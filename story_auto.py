@@ -79,6 +79,28 @@ RED, GREEN = "#FF6B6B", "#7BE0A0"
 CTA_TEXT = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
 CTA_TITLE = "THẤY HỮU ÍCH?"
 
+# Trọng 04/12: KHÔNG đọc/không viết "không phải lời khuyên đầu tư" trong video (lời + chữ), màn đăng ký cuối đã hiện dòng này.
+_NOT_ADVICE = re.compile(r"(không\s+phải|chẳng\s+phải|không\s+là)\s+(là\s+)?(lời\s+)?(khuyên|khuyến\s+nghị)\s+(đầu\s+tư|tài\s+chính)", re.I)
+_DYOR = re.compile(r"\bDYOR\b|tự\s+(nghiên\s+cứu|tìm\s+hiểu)|cân\s+nhắc\s+kỹ", re.I)
+
+
+def strip_not_advice(text: str) -> str:
+    """Bỏ vế "đây không phải lời khuyên đầu tư" (và vế "tự nghiên cứu kỹ" đi kèm) khỏi lời đọc, giữ phần còn lại của câu."""
+    if not text or not _NOT_ADVICE.search(text):
+        return text
+    out = []
+    for sent in re.split(r"(?<=[.!?…])\s+", text.strip()):
+        if not _NOT_ADVICE.search(sent):
+            out.append(sent)
+            continue
+        end = sent[-1] if sent[-1:] in ".!?…" else "."
+        parts = [p.strip() for p in re.split(r"[,;]|\s+(?:và|nên|vì vậy|nhưng)\s+(?=(?:đây|mọi|cả|bạn|hãy|nhớ|anh)\b)", sent.rstrip(".!?… "))]
+        keep = [p for p in parts if p and not _NOT_ADVICE.search(p) and not _DYOR.search(p)]
+        rest = ", ".join(keep).strip()
+        if len(rest.split()) >= 4:
+            out.append(rest[0].upper() + rest[1:] + end)
+    return " ".join(out).strip()
+
 
 def _norm(w: str) -> str:
     return re.sub(r"[^\w%]", "", w.lower())
@@ -165,7 +187,9 @@ def convert(plan: dict) -> dict:
     has_set = lambda sid: S.set_file(kit, sid) is not None
     lines, prev_set, cameos = [], None, 0
     for i, ln in enumerate(plan.get("lines") or []):
-        text = str(ln.get("text") or "")
+        text = strip_not_advice(str(ln.get("text") or ""))
+        if not text:
+            continue
         sc, sp, pose = ln.get("scene", "skit"), ln.get("speaker", "penguin"), ln.get("pose")
         withs = [w for w in ln.get("with") or [] if w.get("id") in cast["characters"]]
         ins = [x for x in ln.get("inserts") or [] if find(text, " ".join(str(x.get("at", "")).split()).lower()) or

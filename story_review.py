@@ -185,8 +185,11 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
     frames = "\n".join(f"#{x['k']}: câu \"{story['lines'][x['line']]['text']}\" | đặt: "
                        f"{_what(story['lines'][x['line']]['shots'][x['shot']])}" for x in items)
     import story_bot as SB
-    no_logo = (f"- Kho CHƯA CÓ logo của: {', '.join(SB.MISSING_LOGOS)}. Thiếu các logo này KHÔNG trừ điểm (máy không có), "
-               "miễn tên được ghi rõ bằng chữ.\n") if SB.MISSING_LOGOS else ""
+    import project_logos as PL
+    said = " ".join(ln["text"] for ln in story["lines"])
+    none = list(SB.MISSING_LOGOS) + [t for t, _, _ in PL.mentions(said) if t in PL.NO_LOGO and t not in SB.MISSING_LOGOS]
+    no_logo = (f"- Các tên sau KHÔNG có logo: {', '.join(none)}. Không trừ điểm vì thiếu logo, "
+               "miễn tên được ghi rõ bằng chữ.\n") if none else ""
     prompt = PROMPT.format(per=PER_SHEET, no_logo=no_logo, files="\n".join(str(f.resolve()) for f in sheets), frames=frames,
                            pass_=PASS, n=len(items))
     res = _look(prompt, sheets)
