@@ -391,6 +391,24 @@
     "foreign_room_meter": {
       "vi": "Thanh hiển thị giới hạn sở hữu nước ngoài, gần đầy nhưng còn",
       "en": "Foreign ownership limit meter that is nearly full with a small visible remainder"
+    },
+    "research_team": {
+      "vi": "Đội phân tích cổ phiếu",
+      "en": "A compact group of three friendly Pudgy-style penguin stock analysts in business casual clothing, seated together at a desk comparing company reports and stock charts. Keep the group and desk within o",
+      "person": true
+    },
+    "index_fund": {
+      "vi": "quỹ chỉ số",
+      "en": "A friendly cartoon index fund share card backed by a fan of stock holdings, with two matching small line charts showing the fund tracking its benchmark, labeled Quỹ chỉ số in Vietnamese, with clean bo"
+    },
+    "hose_exchange": {
+      "vi": "Sở Giao dịch Chứng khoán TP.HCM",
+      "en": "A friendly illustrated Ho Chi Minh Stock Exchange building with the plain text sign HOSE on its facade, using no invented logo."
+    },
+    "foreign_investor": {
+      "vi": "Nhà đầu tư nước ngoài",
+      "en": "A friendly Pudgy-style penguin investor in a navy blazer holding a passport with a globe symbol and a stock order slip, looking thoughtfully at the ownership limit.",
+      "person": true
     }
   },
   "cameos": {
