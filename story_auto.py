@@ -132,6 +132,19 @@ def pick_set(text: str, bg: str | None, prev: str | None, has_set) -> str:
     return "studio"
 
 
+def source_of(plan: dict, value: str) -> str:
+    """Nguồn của 1 con số: tìm trong plan["sources"] mục có cùng con số (bỏ qua nguồn 'minh hoạ')."""
+    nums = re.findall(r"\d+(?:[.,]\d+)?", value)
+    if not nums:
+        return ""
+    for x in plan.get("sources") or []:
+        got = re.findall(r"\d+(?:[.,]\d+)?", str(x.get("value", "")))
+        src = str(x.get("source", "")).strip()
+        if src and "minh hoạ" not in src.lower() and nums[0] in got:
+            return src
+    return ""
+
+
 def who_id(cid: str, pose: str | None) -> str:
     return f"{cid}/{pose or 'neutral'}"
 
@@ -209,7 +222,11 @@ def convert(plan: dict) -> dict:
                 item["icon"] = pid
             if re.match(r"^[+\-]?\d[\d.,]*\s*%?$", item["big"]):
                 item["count"] = True
-            shots.append({"kind": "board", "title": str(ln.get("label") or ""), "items": [item]})
+            board = {"kind": "board", "title": str(ln.get("label") or ""), "items": [item]}
+            src = source_of(plan, str(ln.get("value", "")))
+            if src:   # Trọng 04/12: thẻ số phải có dòng nguồn nhỏ
+                board["source"] = src
+            shots.append(board)
             if withs:   # người khác phản ứng ở câu sau, hoặc ở tranh chèn
                 sent = re.split(r"(?<=[.!?:])\s+", text)
                 at = ins[0]["at"] if ins else (sent[1].split()[0] if len(sent) > 1 and sent[1].split() else None)

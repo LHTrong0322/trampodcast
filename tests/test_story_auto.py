@@ -57,3 +57,9 @@ def test_tien_tren_hinh_luon_kieu_2B():
         {"kind": "board", "title": "Thanh lý", "items": [{"big": "2+ tỷ $", "text": "bị quét"}]}]}]}
     props = S.build_props(plan)
     assert props["shots"][0]["items"][0]["big"] == "$2B+"
+
+
+def test_the_so_co_dong_nguon():
+    st = SA.convert(json.loads(json.dumps(GOOD)))
+    boards = [s for ln in st["lines"] for s in ln["shots"] if s["kind"] == "board"]
+    assert boards and boards[0].get("source") == "tin"

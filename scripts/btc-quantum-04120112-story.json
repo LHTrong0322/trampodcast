@@ -4,10 +4,10 @@
   "hook_screen": "BITCOIN SẬP 15%",
   "thumb_stat": "-15%",
   "thumb_text": "BITCOIN SẬP 15%",
-  "_note": "Tin nóng 04120112. Trọng 04/12: 100% giọng Ludo KOL, 1 người kể, bỏ lời thoại FOMO (FOMO chỉ còn trên hình). Số liệu: The Block, The Defiant, CoinDesk, Decrypt (flash/scripts/04120112.json nhánh podcast-data).",
+  "_note": "Tin nóng 04120112. Trọng 04/12: 100% giọng Ludo KOL, 1 người kể, bỏ lời thoại FOMO (FOMO chỉ còn trên hình). Số liệu: The Block, The Defiant, CoinDesk, Decrypt (flash/scripts/04120112.json nhánh podcast-data). Câu 3 (ví thời Satoshi): CoinDesk 03/12/2026, Crypto Briefing (coin của Satoshi không chuyển, có vẻ đổi sang ví an toàn).",
   "lines": [
     {
-      "text": "Bitcoin vừa mất khoảng mười lăm phần trăm chỉ trong một ngày, xuống quanh năm mươi mốt nghìn đô, thấp nhất từ tháng 8 năm 2024.",
+      "text": "Bitcoin vừa mất mười lăm phần trăm trong một ngày, xuống quanh năm mươi mốt nghìn đô, thấp nhất từ tháng 8 năm 2024.",
       "shots": [
         {
           "kind": "scene",
@@ -163,6 +163,71 @@
               "x": 0.45,
               "y": 0.2,
               "color": "#FF6B6B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Thêm dầu vào lửa: bốn ví thời Satoshi, mỗi ví năm mươi BTC, nằm im gần mười bảy năm bỗng chuyển đi. Nhưng chưa đồng nào của chính Satoshi nhúc nhích, có vẻ chủ ví chỉ chuyển coin sang loại ví an toàn hơn.",
+      "shots": [
+        {
+          "kind": "board",
+          "title": "Ví thời Satoshi thức dậy",
+          "layout": "row",
+          "source": "CoinDesk",
+          "items": [
+            {
+              "at": "bốn ví",
+              "icon": "btc_coin",
+              "big": "4 × 50 BTC",
+              "text": "vừa chuyển đi"
+            },
+            {
+              "at": "mười bảy năm",
+              "icon": "hourglass",
+              "big": "~17 NĂM",
+              "text": "nằm im"
+            }
+          ]
+        },
+        {
+          "at": "Nhưng chưa",
+          "kind": "scene",
+          "set": "bank_hall",
+          "focus": [
+            0.5,
+            0.75
+          ],
+          "things": [
+            {
+              "id": "penguin/explain",
+              "x": 0.32,
+              "y": 0.93,
+              "h": 0.42
+            },
+            {
+              "id": "safe",
+              "x": 0.74,
+              "y": 0.93,
+              "h": 0.26,
+              "at": "chuyển coin"
+            },
+            {
+              "id": "shield",
+              "x": 0.74,
+              "y": 0.56,
+              "h": 0.14,
+              "at": "an toàn hơn"
+            }
+          ],
+          "labels": [
+            {
+              "text": "CHUYỂN SANG VÍ AN TOÀN",
+              "x": 0.45,
+              "y": 0.2,
+              "at": "chuyển coin",
+              "color": "#7BE0A0"
             }
           ]
         }
