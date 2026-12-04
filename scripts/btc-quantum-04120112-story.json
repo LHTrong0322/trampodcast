@@ -531,7 +531,7 @@
     },
     {
       "speaker": "penguin",
-      "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!",
+      "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
       "shots": [
         {
           "kind": "subscribe",
@@ -539,7 +539,7 @@
           "zoom": "none",
           "title": "THẤY HỮU ÍCH?",
           "likeAt": "like",
-          "subAt": "sub",
+          "subAt": "đăng ký kênh",
           "note": "Không phải lời khuyên đầu tư",
           "things": [
             {
