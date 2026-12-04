@@ -84,6 +84,10 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
         if b["section"] is not None and story["lines"]:
             first = story["lines"][0]
             first["shots"] = [chapter_board(b["section"], len(secs), b["chapter"])] + first["shots"]
+            if len(first["shots"]) > 1 and not first["shots"][1].get("at"):   # cú hình cũ thành cú thứ 2: phải có "at"
+                ws = first["text"].split()
+                k = min(max(2, len(ws) // 3), max(0, len(ws) - 2))
+                first["shots"][1]["at"] = " ".join(ws[k:k + 2])
         marks.append((len(lines), b["chapter"]))
         lines += story["lines"]
         wish += story.get("wish") or []
