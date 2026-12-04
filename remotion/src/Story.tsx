@@ -18,9 +18,11 @@ export type Thing = {src: string; x: number; y: number; h: number; t?: number; o
 export type Label = {text: string; x: number; y: number; t?: number; color?: string; size?: number; rot?: number};
 export type SceneSpec = {set?: string; tint?: string; things?: Thing[]; labels?: Label[]; zoom?: 'in' | 'out' | 'none'; focus?: [number, number]};
 export type Item = {t: number; icon?: string; big?: string; text?: string; count?: boolean; color?: string};
-export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split'} & SceneSpec & {
+export type Chip = {text: string; t: number};
+export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split' | 'subscribe'} & SceneSpec & {
   title?: string; items?: Item[]; layout?: 'single' | 'row' | 'list' | 'steps'; source?: string; accent?: string;
   top?: HalfSpec; bottom?: HalfSpec; titleT?: number;
+  chips?: Chip[]; likeT?: number; subT?: number; note?: string;   // subscribe: cảnh kết kêu gọi đăng ký
 };
 export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean; small?: boolean};
 export type StoryProps = {fps: number; width: number; height: number; duration: number; audio?: string; sfx?: string;
@@ -218,6 +220,83 @@ const Split: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
   );
 };
 
+
+// Trọng 04/12: cảnh kết kêu gọi like + đăng ký phải cho người xem thấy GIÁ TRỊ (đăng ký thì được gì), không chỉ "nhớ sub nhé".
+// Bố cục: tiêu đề lời hứa, 3 thẻ lợi ích bật ra đúng lúc giọng đọc nhắc tới, ngón cái like bật ở chữ "Like",
+// nút ĐĂNG KÝ bị con trỏ bấm đúng lúc đọc "đăng ký" thì chuyển thành ĐÃ ĐĂNG KÝ + chuông lắc. Nhân vật đứng dưới.
+// Không dùng logo YouTube (luật: không logo thương hiệu thật), nút đỏ chung chung.
+const RED = '#E5383B';
+const ThumbIcon: React.FC<{size: number; color: string}> = ({size, color}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24"><path fill={color} stroke={INK} strokeWidth={1.1} strokeLinejoin="round"
+    d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
+);
+const BellIcon: React.FC<{size: number; color: string}> = ({size, color}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24"><path fill={color} stroke={INK} strokeWidth={1.1} strokeLinejoin="round"
+    d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" /></svg>
+);
+const Cursor: React.FC<{size: number}> = ({size}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24"><path fill="#FFFFFF" stroke={INK} strokeWidth={1.4} strokeLinejoin="round"
+    d="M5 2 L5 19 L9.2 15.2 L12 21.5 L15 20.2 L12.3 14 L18 14 Z" /></svg>
+);
+
+const Subscribe: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
+  const {f, fps, t} = useT();
+  const chips = s.chips ?? [];
+  const subT = s.subT ?? Math.max(0.8, s.dur * 0.6);
+  const likeT = s.likeT ?? Math.max(0.5, subT - 0.8);
+  const click = subT + 0.45;                       // con trỏ tới nơi rồi mới bấm
+  const done = t >= click;
+  const curK = interpolate(t, [subT - 0.25, click], [0, 1], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)});
+  const press = done ? 1 - 0.08 * Math.max(0, 1 - (t - click) * 6) : 1;
+  const btnK = spring({frame: f - Math.round(Math.max(0, likeT - 0.3) * fps), fps, config: {damping: 12, stiffness: 160}});
+  const likeK = spring({frame: f - Math.round(likeT * fps), fps, config: {damping: 9, stiffness: 180, mass: 0.6}});
+  const ring = done ? Math.sin((t - click) * 30) * 18 * Math.max(0, 1 - (t - click) * 1.2) : 0;
+  const btnY = H * 0.545;
+  return (
+    <AbsoluteFill>
+      <SceneView s={s} W={W} H={H} dur={s.dur} />
+      {s.title ? <LabelView lb={{text: s.title, x: 0.45, y: 0.105, size: 70, t: 0}} W={W} H={H} /> : null}
+      <div style={{position: 'absolute', left: 70, right: SAFE_R + 10, top: H * 0.165, display: 'flex', flexDirection: 'column', gap: 22, zIndex: 6}}>
+        {chips.map((c, i) => {
+          const {k, o, on} = appear(f, fps, c.t);
+          if (!on) return null;
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, opacity: o, transform: `translateX(${(1 - k) * -120}px)`,
+              background: PAPER, border: `5px solid ${INK}`, borderRadius: 22, boxShadow: `0 7px 0 ${INK}`, padding: '16px 26px'}}>
+              <div style={{width: 62, height: 62, borderRadius: 999, background: '#2E9D5B', border: `4px solid ${INK}`, flexShrink: 0,
+                display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontFamily: FONT, fontWeight: 900, fontSize: 40}}>✓</div>
+              <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 52, color: INK, lineHeight: 1.1}}>{c.text}</div>
+            </div>
+          );
+        })}
+      </div>
+      {/* like + nút đăng ký + chuông */}
+      <div style={{position: 'absolute', left: 0, width: W - SAFE_R + 60, top: btnY, display: 'flex', justifyContent: 'center', alignItems: 'center',
+        gap: 26, zIndex: 7, opacity: Math.min(1, btnK * 1.5), transform: `translateY(${(1 - btnK) * 80}px)`}}>
+        <div style={{transform: `scale(${likeK}) rotate(${(1 - likeK) * -40}deg)`, background: PAPER, borderRadius: 999, padding: 18,
+          border: `5px solid ${INK}`, boxShadow: `0 7px 0 ${INK}`, display: 'flex'}}>
+          <ThumbIcon size={96} color={t >= likeT ? '#4F8DF5' : '#FFFFFF'} />
+        </div>
+        <div style={{position: 'relative', transform: `scale(${press})`, background: done ? '#D7D9E0' : RED, color: done ? INK : '#FFFFFF',
+          fontFamily: FONT, fontWeight: 900, fontSize: 70, padding: '22px 46px', borderRadius: 26, border: `5px solid ${INK}`,
+          boxShadow: `0 8px 0 ${INK}`, whiteSpace: 'nowrap'}}>
+          {done ? '✓ ĐÃ ĐĂNG KÝ' : 'ĐĂNG KÝ'}
+          <div style={{position: 'absolute', right: -40 + (1 - curK) * -220, bottom: -70 + (1 - curK) * -260, opacity: Math.min(1, curK * 3)}}>
+            <Cursor size={120} />
+          </div>
+        </div>
+        <div style={{transform: `rotate(${ring}deg)`, transformOrigin: '50% 10%', display: 'flex'}}>
+          <BellIcon size={110} color={done ? GOLD : '#FFFFFF'} />
+        </div>
+      </div>
+      {s.note ? (
+        <div style={{position: 'absolute', left: 60, right: SAFE_R, top: btnY + 200, textAlign: 'center', zIndex: 7, fontFamily: FONT, fontWeight: 700,
+          fontSize: 34, color: '#FFFFFF', textShadow: `0 3px 0 ${INK}, 0 0 12px ${INK}`}}>{s.note}</div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 // Smart Penguin thò vào từ góc dưới, nghiêng người, rồi rút ra
 const CameoView: React.FC<{c: Cameo; W: number; H: number}> = ({c, W, H}) => {
   const {f, fps, t} = useT();
@@ -245,6 +324,7 @@ export const Story: React.FC<StoryProps> = (p) => {
         <Sequence key={i} from={Math.round(s.start * p.fps)} durationInFrames={Math.max(1, Math.round(s.dur * p.fps))}>
           {s.kind === 'board' ? <Board s={s} W={W} H={H} />
             : s.kind === 'split' ? <Split s={s} W={W} H={H} />
+            : s.kind === 'subscribe' ? <Subscribe s={s} W={W} H={H} />
             : <SceneView s={s} W={W} H={H} dur={s.dur} />}
         </Sequence>
       ))}

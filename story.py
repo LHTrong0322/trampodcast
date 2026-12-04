@@ -113,6 +113,12 @@ def check(plan: dict, kit: dict, cast: dict) -> tuple[list[str], list[str]]:
             elif k == "split":
                 for side in ("top", "bottom"):
                     scene_ok(sh.get(side) or {}, text, where)
+            elif k == "subscribe":
+                scene_ok(sh, text, where)
+                for c in sh.get("chips") or []:
+                    need_at(c.get("at"), text, where)
+                need_at(sh.get("likeAt"), text, where)
+                need_at(sh.get("subAt"), text, where)
             elif k == "board":
                 for it in sh.get("items") or []:
                     need_at(it.get("at"), text, where)
@@ -227,6 +233,17 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
         elif o["kind"] == "split":
             o["top"] = scene(sp.get("top") or {}, s0, words, ls)
             o["bottom"] = scene(sp.get("bottom") or {}, s0, words, ls)
+        elif o["kind"] == "subscribe":   # cảnh kết kêu gọi đăng ký: thẻ lợi ích, like, nút đăng ký theo mốc chữ
+            o.update(scene(sp, s0, words, ls))
+            rel = lambda at, dflt: round(max(0.0, _at(words, at, ls, s0 + dflt) - s0), 3)
+            o["chips"] = [{"text": c["text"], "t": rel(c.get("at"), 0.4 + 0.7 * k)} for k, c in enumerate(sp.get("chips") or [])]
+            o["likeT"] = rel(sp.get("likeAt"), 2.5)
+            o["subT"] = rel(sp.get("subAt"), 3.2)
+            pops.extend(s0 + c["t"] for c in o["chips"])
+            pops.extend([s0 + o["likeT"], s0 + o["subT"] + 0.45])
+            for k in ("title", "note"):
+                if sp.get(k):
+                    o[k] = sp[k]
         else:
             o["title"] = sp.get("title", "")
             items = []
@@ -300,6 +317,9 @@ def _finish(props: dict, sfx_dir: Path) -> dict:
 
 
 def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_voice")) -> dict:
+    if plan.get("format") == "dialogue":   # kịch bản đối thoại của bot tin nóng: máy tự ghép cảnh (story_auto.py)
+        import story_auto as SA
+        plan = SA.convert(plan)
     kit, cast = load_kit(), D.load_cast()
     err, miss = check(plan, kit, cast)
     if err or miss:

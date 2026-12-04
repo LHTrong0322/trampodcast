@@ -69,12 +69,12 @@ jobs:
           python - <<'EOF'
           import json, os
           from pathlib import Path
-          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", "")}
+          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": ""}
           if not req["script"]:
               req.update(json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8")))
           assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              for k in ("script", "note", "voice"):
+              for k in ("script", "note", "voice", "visual"):
                   v = str(req.get(k) or "").replace("\n", " ")
                   f.write(f"REQ_{k.upper()}={v}\n")
           print("Dựng:", req)
@@ -101,6 +101,7 @@ jobs:
         env:
           IN_SCRIPT: ${{ env.REQ_SCRIPT }}
           IN_VOICE: ${{ env.REQ_VOICE }}
+          IN_VISUAL: ${{ env.REQ_VISUAL }}
         run: |
           mkdir -p out
           set -o pipefail
@@ -121,7 +122,8 @@ jobs:
               print("Đạo diễn hình:", json.dumps(st, ensure_ascii=False)[:3000])
               Path("out/hinh.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
               plan = st
-          M = S if plan.get("kind") == "story" else D
+          # "visual": "story" (Trọng 04/12): kịch bản đối thoại nhưng hình kiểu Lóng, máy tự ghép cảnh (story_auto.py)
+          M = S if plan.get("kind") == "story" or os.environ.get("IN_VISUAL", "").strip() == "story" else D
           res = M.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
           print("Xong", res)
           EOF

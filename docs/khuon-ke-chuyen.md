@@ -40,3 +40,14 @@ Xem ví dụ đầy đủ `scripts/buffett-story.json`. Mỗi câu: `text` (lờ
 - scene: `set`, `things` (món: tên đạo cụ hoặc "nhân vật/tư thế", x, y là chân món tính theo tỉ lệ khung, h là chiều cao), `labels` (nhãn chữ ngắn).
 - board: `title`, `items` (icon, big, text, count để đếm số), `layout` (single, row, list, steps), `source`.
 - split: `top`, `bottom` là 2 cảnh nhỏ, mỗi cảnh có `label`, `labelColor`, `labelAt`.
+
+## Tin nóng tự ghép cảnh (04/12/2026)
+
+Trọng chốt: kịch bản và nội dung giữ đúng cách bot tin nóng viết (khuôn đối thoại 8 câu, duyệt trên Telegram), chữ trên hình giữ kiểu ở trên. Kênh Lóng chỉ là vibe HÌNH.
+
+- `story_auto.py` đổi kịch bản đối thoại thành kịch bản kể chuyện, không đổi 1 chữ lời thoại: skit/teach thành cảnh có nhân vật + đạo cụ bật ra đúng từ khoá, bignum thành bảng số to rồi cảnh phản ứng, versus thành màn hình chia đôi, tranh chèn của bot thành cảnh ghép từ bộ đồ nghề. Câu nhỏ nào chưa có hình riêng thì máy ghép 1 cảnh từ đạo cụ của câu đó.
+- Mỗi câu đọc bằng giọng người nói (FOMO giọng FOMO, Smart Penguin giọng Ludo).
+- Cuối video luôn có cảnh kêu gọi like + đăng ký có giá trị (`cta_line`, kiểu hình `subscribe`): tiêu đề lời hứa, 3 thẻ lợi ích bật đúng lúc đọc, nút ĐĂNG KÝ bị bấm thành ĐÃ ĐĂNG KÝ, chuông, like, dòng "Không phải lời khuyên đầu tư". 3 bộ lời (tin sập/hoảng, tin lớn, bài học) để không lặp.
+- Công tắc: `sources.yaml` news_flash.visual = story (đổi dialogue để quay lại hình khuôn đối thoại cũ). Ghép cảnh lỗi thì bot tự lùi về khuôn cũ.
+- Dựng tay 1 kịch bản đối thoại theo kiểu này: `render-requests/dung.json` ghi `{"script": "...", "visual": "story", "note": "..."}`.
+- Thử trên máy: `python story_auto.py kịch_bản_đối_thoại.json ra.json` rồi `STORY_DRAFT=1 python story.py stills ra.json out/`.

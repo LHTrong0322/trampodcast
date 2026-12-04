@@ -146,13 +146,24 @@ def buttons_for(did: str) -> list:
             [{"text": "✏️ Sửa", "callback_data": f"nf:edit:{did}"}, {"text": "❌ Bỏ", "callback_data": f"nf:no:{did}"}]]
 
 
+def _cta_preview(plan: dict) -> list[str]:
+    """Hình kiểu Lóng tự thêm 1 câu kêu gọi đăng ký sau câu chốt: hiện luôn trong tin nhắn duyệt để Trọng thấy đủ lời đọc."""
+    try:
+        if str(ncfg(V.load_cfg()).get("visual", "dialogue")).strip() != "story":
+            return []
+        import story_auto as SA
+        return [f"{len(plan.get('lines') or []) + 1}. (đăng ký, máy tự thêm) Smart Penguin: {SA.cta_line(plan)['text']}"]
+    except Exception:
+        return []
+
+
 def draft_text(d: dict, plan: dict) -> str:
     if plan.get("format") == "dialogue":   # Trọng 03/12: khuôn đối thoại
         import dialogue as DL
         return "\n".join([f"⚡ KỊCH BẢN TIN NÓNG · mã {d['id']} · chờ Trọng duyệt",
                           f"Tin: {d.get('story', '')}", f"Vì sao chọn: {d.get('why', '')}",
                           f"Quan trọng {d.get('importance', '?')}/10 · Câu view {d.get('viral', '?')}/10", "",
-                          *DL.draft_text(plan), "",
+                          *DL.draft_text(plan), *_cta_preview(plan), "",
                           "Nguồn: " + " · ".join(d.get("sources", [])[:4]), "",
                           "Bấm nút bên dưới, hoặc trả lời (reply) tin này: \"ok\" để duyệt, \"bỏ\" để bỏ, viết góp ý để mình sửa."])
     sec = (plan.get("sections") or [{}])[0]
@@ -553,7 +564,7 @@ def head_to_head(gem, cfg, res: dict, old_tag: str) -> tuple[float, float] | Non
     log(f"   Chấm đối đầu cùng luật: bản mới {sc[0]} / bản cũ {sc[1]}")
     return sc[0], sc[1]
 
-def build_dialogue(out: Path, d: dict, plan: dict, voice: str):
+def build_dialogue(out: Path, d: dict, plan: dict, voice: str, cfg: dict | None = None):
     """Trọng 03/12: khuôn đối thoại. Máy kiểm luật khuôn rồi dựng ĐÚNG 1 lần, không bot chấm, không dựng lại.
     Gửi Telegram cho Trọng xem, KHÔNG tự đăng."""
     import subprocess
@@ -561,7 +572,24 @@ def build_dialogue(out: Path, d: dict, plan: dict, voice: str):
     import insight_publish as PB
     did = d["id"]
     mp4 = Path("render_out") / f"smart-penguin-tin-{did}-9x16.mp4"
-    res = DL.render(plan, mp4, voice=voice if voice.startswith("vieneu") else "")
+    res = None
+    # Trọng 04/12: lời thoại giữ đúng bản duyệt, hình ghép kiểu Lóng từ bộ đồ nghề (story_auto.py) + cảnh kêu gọi đăng ký.
+    # news_flash.visual: dialogue để quay lại hình khuôn đối thoại cũ. Ghép cảnh lỗi (chưa đọc giọng) thì tự lùi về khuôn cũ.
+    if str(ncfg(cfg or V.load_cfg()).get("visual", "dialogue")).strip() == "story":
+        import story as ST
+        import story_auto as SA
+        try:
+            splan = SA.convert(plan)
+            err, miss = ST.check(splan, ST.load_kit(), DL.load_cast())
+            if err or miss:
+                raise RuntimeError("; ".join((err + [f"thiếu {m}" for m in miss])[:4]))
+        except Exception as ex:
+            log(f"   ! ghép cảnh kiểu Lóng lỗi ({str(ex)[:200]}), dựng bằng khuôn đối thoại cũ")
+            splan = None
+        if splan:
+            res = ST.render(splan, mp4, voice=voice if voice.startswith("vieneu") else "")
+    if res is None:
+        res = DL.render(plan, mp4, voice=voice if voice.startswith("vieneu") else "")
     log(f"⑨ Dựng xong {mp4} ({res['duration']:.0f} giây), 1 lần, không vòng chấm")
     url = ""
     repo = os.getenv("GITHUB_REPOSITORY")
@@ -656,7 +684,7 @@ def build(out: Path, cfg: dict, did: str):
         if story_mode:
             build_story(out, cfg, d, plan, voice or str(ncfg(cfg).get("voice", "")))
         else:
-            build_dialogue(out, d, plan, voice)
+            build_dialogue(out, d, plan, voice, cfg)
         d["status"] = "built"
         d["built"] = now_vn().isoformat()
     except Exception as ex:

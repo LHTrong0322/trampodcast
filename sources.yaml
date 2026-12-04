@@ -115,6 +115,9 @@ news_flash:
   # Trọng 04/12: "story" = nội dung viết như khuôn cũ (Trọng duyệt trên Telegram), hình dựng kiểu Lóng từ bộ đồ nghề (docs/khuon-ke-chuyen.md)
   format: story                # quay lại: "dialogue" (khuôn đối thoại penguin) hoặc "insight" (khuôn cũ nền trắng, có vòng chấm)
   cast: [penguin, fomo]        # nhân vật được dùng trong tin nóng (thêm mã khách trong assets/cast/cast.json nếu cần)
+  # Trọng 04/12: kịch bản giữ khuôn đối thoại (bản duyệt trên Telegram), HÌNH ghép kiểu kênh Lóng từ bộ đồ nghề (story_auto.py)
+  # + cảnh kết kêu gọi like, đăng ký có giá trị. Đổi "dialogue" để quay lại hình khuôn đối thoại cũ
+  visual: story
 
 # ---------------------------------------------------------------------
 #  TRẠM INSIGHT, link bài X → video chia sẻ insight

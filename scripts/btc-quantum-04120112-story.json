@@ -1,7 +1,7 @@
 {
   "kind": "story",
   "title": "Bitcoin sập 15% vì FUD lượng tử, bottom?",
-  "_note": "Tin nóng 04120112, Trọng duyệt 04/12/2026. Lời thoại giữ nguyên kịch bản bot tin nóng (khuôn đối thoại 8 câu), chỉ hình theo vibe Lóng (bộ đồ nghề assets/kit), chữ trên hình kiểu khuôn kể chuyện 03/12. Câu 8 thêm câu không phải lời khuyên đầu tư + like, subscribe theo lời Trọng.",
+  "_note": "Tin nóng 04120112, Trọng duyệt 04/12/2026. Lời thoại giữ nguyên kịch bản bot tin nóng (khuôn đối thoại 8 câu), chỉ hình theo vibe Lóng (bộ đồ nghề assets/kit), chữ trên hình kiểu khuôn kể chuyện 03/12. Câu 8 thêm câu không phải lời khuyên đầu tư + like, subscribe theo lời Trọng. Câu 9: cảnh kêu gọi đăng ký có giá trị (story_auto.cta_line, Trọng 04/12).",
   "hook_screen": "BITCOIN SẬP 15%",
   "thumb_stat": "-15%",
   "thumb_text": "BITCOIN SẬP 15%",
@@ -499,7 +499,7 @@
       }
     },
     {
-      "text": "Bài học: Giá phản ứng theo FUD, việc của chúng ta là tỉnh táo nhìn vào gốc rễ của vấn đề. Hãy tách khỏi tâm lý đám đông và phân bổ vốn một cách thông minh nhé mọi người. Đây không phải lời khuyên đầu tư. Thấy hữu ích thì like và subscribe Smart Penguin Insights để nhận tin nóng sớm nhất nhé!",
+      "text": "Bài học: Giá phản ứng theo FUD, việc của chúng ta là tỉnh táo nhìn vào gốc rễ của vấn đề. Hãy tách khỏi tâm lý đám đông và phân bổ vốn một cách thông minh nhé mọi người. Đây không phải lời khuyên đầu tư.",
       "shots": [
         {
           "kind": "board",
@@ -526,49 +526,48 @@
               "text": "vốn thông minh, không theo đám đông"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "penguin",
+      "text": "Mỗi lần thị trường hoảng, Smart Penguin tách tin thật khỏi FUD cho bạn trong một phút. Like và đăng ký kênh để lần sau bạn bình tĩnh hơn đám đông nhé!",
+      "shots": [
         {
-          "at": "Đây không phải",
-          "kind": "scene",
+          "kind": "subscribe",
           "set": "studio",
           "zoom": "none",
+          "title": "LẦN SAU KHÔNG HOẢNG",
+          "chips": [
+            {
+              "text": "Tách tin thật khỏi FUD",
+              "at": "tách tin thật"
+            },
+            {
+              "text": "Hiểu tin trong 1 phút",
+              "at": "một phút"
+            },
+            {
+              "text": "Bình tĩnh hơn đám đông",
+              "at": "bình tĩnh"
+            }
+          ],
+          "likeAt": "Like",
+          "subAt": "đăng ký kênh",
+          "note": "Không phải lời khuyên đầu tư",
           "things": [
             {
-              "id": "penguin/thumbs_up",
-              "x": 0.32,
-              "y": 0.92,
-              "h": 0.42
+              "id": "penguin/point_right",
+              "x": 0.26,
+              "y": 0.97,
+              "h": 0.3
             },
             {
               "id": "fomo/happy",
-              "x": 0.72,
-              "y": 0.93,
-              "h": 0.36,
-              "at": "like"
-            },
-            {
-              "id": "heart",
-              "x": 0.52,
-              "y": 0.5,
-              "h": 0.12,
-              "at": "subscribe"
-            }
-          ],
-          "labels": [
-            {
-              "text": "Không phải lời khuyên đầu tư",
-              "x": 0.45,
-              "y": 0.14,
-              "size": 40,
-              "color": "#FFFFFF"
-            },
-            {
-              "text": "LIKE + SUBSCRIBE",
-              "x": 0.45,
-              "y": 0.25,
-              "at": "like",
-              "size": 80,
-              "color": "#FF6B6B"
+              "x": 0.74,
+              "y": 0.97,
+              "h": 0.27,
+              "at": "bình tĩnh"
             }
           ]
         }
