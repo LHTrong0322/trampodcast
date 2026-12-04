@@ -94,7 +94,7 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   ưu tiên lúc đang là cảnh (scene), tránh lúc bảng trắng.
 - Câu đầu (2 giây đầu) phải có hình mạnh nhất: con số sốc hoặc nghịch lý của câu mở, hiện ngay giây 0.
 - Câu cuối (kêu gọi bình luận, theo dõi): cảnh có Smart Penguin vẫy tay hoặc chỉ tay, hoặc board câu hỏi.
-- Nhân vật: Smart Penguin là người dẫn và giải thích. FOMO đóng vai nhà đầu tư nhỏ lẻ (hoảng, tham, ngơ ngác).
+- Nhân vật: Smart Penguin là người dẫn và giải thích. FOMO đóng vai nhà đầu tư nhỏ lẻ (hoảng, tham, ngơ ngác), chỉ xuất hiện trên hình, KHÔNG nói: cả video 1 giọng kể Smart Penguin.
   Người thật CHỈ dùng nhân vật có trong danh sách và chỉ khi lời đọc nói về đúng người đó (buffett = Warren Buffett).
   Không vẽ người thật khác; nói tới ai không có trong danh sách thì kể bằng board (chữ, số) hoặc đạo cụ.
 - CHỈ dùng phông, đạo cụ, nhân vật, tư thế có trong bộ dưới đây. Thiếu món thật sự cần thì chọn món gần nhất,
