@@ -531,43 +531,29 @@
     },
     {
       "speaker": "penguin",
-      "text": "Mỗi lần thị trường hoảng, Smart Penguin tách tin thật khỏi FUD cho bạn trong một phút. Like và đăng ký kênh để lần sau bạn bình tĩnh hơn đám đông nhé!",
+      "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!",
       "shots": [
         {
           "kind": "subscribe",
           "set": "studio",
           "zoom": "none",
-          "title": "LẦN SAU KHÔNG HOẢNG",
-          "chips": [
-            {
-              "text": "Tách tin thật khỏi FUD",
-              "at": "tách tin thật"
-            },
-            {
-              "text": "Hiểu tin trong 1 phút",
-              "at": "một phút"
-            },
-            {
-              "text": "Bình tĩnh hơn đám đông",
-              "at": "bình tĩnh"
-            }
-          ],
-          "likeAt": "Like",
-          "subAt": "đăng ký kênh",
+          "title": "THẤY HỮU ÍCH?",
+          "likeAt": "like",
+          "subAt": "sub",
           "note": "Không phải lời khuyên đầu tư",
           "things": [
             {
               "id": "penguin/point_right",
               "x": 0.26,
               "y": 0.97,
-              "h": 0.3
+              "h": 0.34
             },
             {
               "id": "fomo/happy",
               "x": 0.74,
               "y": 0.97,
-              "h": 0.27,
-              "at": "bình tĩnh"
+              "h": 0.3,
+              "at": "video giá trị"
             }
           ]
         }

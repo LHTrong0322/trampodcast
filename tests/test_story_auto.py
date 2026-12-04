@@ -14,20 +14,11 @@ def test_giu_nguyen_loi_thoai_va_nguoi_noi():
     assert st["lines"][0].get("speaker") == "fomo" and "speaker" not in st["lines"][1]
 
 
-def test_luon_co_canh_dang_ky_co_gia_tri():
+def test_luon_ket_bang_cau_like_sub_cua_trong():
     st = SA.convert(json.loads(json.dumps(GOOD)))
     cta = st["lines"][-1]
-    shot = cta["shots"][0]
-    assert shot["kind"] == "subscribe" and len(shot["chips"]) == 3
-    assert "đăng ký kênh" in cta["text"] and "Like" in cta["text"]
-    for c in shot["chips"]:   # thẻ lợi ích bật đúng lúc đọc tới
-        assert c["at"].lower() in cta["text"].lower()
-
-
-def test_tin_sap_dung_loi_keu_goi_ve_hoang_loan():
-    assert SA.cta_line(GOOD)["_cta"] == "panic"
-    calm = {"title": "ETF mới ra", "lines": [{"text": "Quỹ ETF mới được duyệt."}]}
-    assert SA.cta_line(calm)["_cta"] == "news"
+    assert cta["shots"][0]["kind"] == "subscribe"
+    assert cta["text"] == "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!"
 
 
 def test_chi_dung_mon_co_san_va_dung_luat_kich_ban():

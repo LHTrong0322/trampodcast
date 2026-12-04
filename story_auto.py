@@ -75,25 +75,9 @@ GROUND = {"crowd_panic", "crowd_cheer", "safe", "house", "bull", "bear", "whale"
           "shopping_cart", "money_tree", "tombstone", "hacker_mask", "robot", "oil_barrel", "scale"}
 RED, GREEN = "#FF6B6B", "#7BE0A0"
 
-# Trọng 04/12: kêu gọi like + đăng ký phải nói rõ GIÁ TRỊ người xem nhận được, gắn với cảm giác của video vừa xem.
-# 3 thẻ lợi ích bật ra đúng lúc giọng đọc nhắc tới; nút ĐĂNG KÝ bị bấm đúng chữ "đăng ký". Đổi lời theo loại tin để không lặp.
-CTAS = {
-    "panic": {"text": "Mỗi lần thị trường hoảng, Smart Penguin tách tin thật khỏi FUD cho bạn trong một phút. "
-                      "Like và đăng ký kênh để lần sau bạn bình tĩnh hơn đám đông nhé!",
-              "title": "LẦN SAU KHÔNG HOẢNG",
-              "chips": [("Tách tin thật khỏi FUD", "tách tin thật"), ("Hiểu tin trong 1 phút", "một phút"),
-                        ("Bình tĩnh hơn đám đông", "bình tĩnh")]},
-    "news": {"text": "Tin lớn nào ra, Smart Penguin cũng giải thích dễ hiểu trong một phút, không hô hào mua bán. "
-                     "Like và đăng ký kênh để bạn luôn hiểu trước khi bấm nhé!",
-             "title": "HIỂU TRƯỚC, BẤM SAU",
-             "chips": [("Tin lớn, giải thích dễ hiểu", "dễ hiểu"), ("Chỉ 1 phút mỗi tin", "một phút"),
-                       ("Không hô hào mua bán", "không hô hào")]},
-    "lesson": {"text": "Mỗi video ở đây là một bài học đầu tư bạn dùng được ngay, chỉ trong một phút. "
-                       "Like và đăng ký kênh để không lỡ bài học tiếp theo nhé!",
-               "title": "1 PHÚT, 1 BÀI HỌC",
-               "chips": [("Bài học dùng được ngay", "dùng được ngay"), ("Chỉ 1 phút mỗi video", "một phút"),
-                         ("Không lỡ bài tiếp theo", "bài học tiếp theo")]},
-}
+# Trọng 04/12: câu kết đúng NGUYÊN VĂN Trọng đưa, mọi video dùng chung (bỏ các bộ lời "tách tin thật khỏi FUD": Trọng chê nhảm).
+CTA_TEXT = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!"
+CTA_TITLE = "THẤY HỮU ÍCH?"
 
 
 def _norm(w: str) -> str:
@@ -152,22 +136,14 @@ def who_id(cid: str, pose: str | None) -> str:
     return f"{cid}/{pose or 'neutral'}"
 
 
-def cta_line(plan: dict, kind: str | None = None) -> dict:
-    """Câu kết kêu gọi like + đăng ký (Smart Penguin đọc) + cảnh nút đăng ký."""
-    all_text = " ".join([str(ln.get("text", "")) for ln in plan.get("lines") or []] +    # khuôn đối thoại
-                        [str(sc.get("narration", "")) for sc in plan.get("sections") or []] +   # khuôn insight cũ
-                        [str(plan.get("hook", "")), str(plan.get("short_title", ""))])
-    if not kind:
-        kind = "panic" if DROP.search(all_text + " " + str(plan.get("title", ""))) else \
-            ("lesson" if plan.get("edu_label") else "news")
-    c = CTAS[kind]
-    return {"speaker": "penguin", "text": c["text"], "_cta": kind,
-            "shots": [{"kind": "subscribe", "set": "studio", "zoom": "none", "title": c["title"],
-                       "chips": [{"text": t, "at": at} for t, at in c["chips"]],
-                       "likeAt": "Like", "subAt": "đăng ký kênh",
+def cta_line(plan: dict | None = None) -> dict:
+    """Câu kết kêu gọi like + sub (Smart Penguin đọc) + cảnh nút đăng ký: like bật ở chữ "like", nút bị bấm ở chữ "sub"."""
+    return {"speaker": "penguin", "text": CTA_TEXT,
+            "shots": [{"kind": "subscribe", "set": "studio", "zoom": "none", "title": CTA_TITLE,
+                       "likeAt": "like", "subAt": "sub",
                        "note": "Không phải lời khuyên đầu tư",
-                       "things": [{"id": "penguin/point_right", "x": 0.26, "y": 0.97, "h": 0.3},
-                                  {"id": "fomo/happy", "x": 0.74, "y": 0.97, "h": 0.27, "at": "bình tĩnh" if kind == "panic" else "Like"}]}]}
+                       "things": [{"id": "penguin/point_right", "x": 0.26, "y": 0.97, "h": 0.34},
+                                  {"id": "fomo/happy", "x": 0.74, "y": 0.97, "h": 0.3, "at": "video giá trị"}]}]}
 
 
 def convert(plan: dict) -> dict:

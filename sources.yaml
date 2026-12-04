@@ -107,7 +107,7 @@ news_flash:
   max_per_day: 1              # Trọng 26/11: tối đa 1 kịch bản tin nóng/ngày (đăng đều, không spam; trước là 3). Lệnh topic của Trọng vẫn bỏ qua giới hạn
   expire_hours: 10            # kịch bản chờ duyệt quá bao lâu thì bỏ (tin đã cũ)
   lookback_hours: 9           # mỗi lần lọc xem tin trong bao nhiêu giờ gần nhất (Trọng 02/12: lọc 8 tiếng/lần, xem 9 tiếng để không sót tin)
-  short_cta: "Theo dõi Smart Penguin Insights để không lỡ tin nóng nhé!"
+  short_cta: "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và sub để nhận thêm nhiều video giá trị hơn nhé!"   # Trọng 04/12: nguyên văn, mọi short
   # Trọng 03/12: bỏ vòng tự sửa và dựng lại (57 lần dựng, điểm vẫn kẹt 5,6 đến 6,6: giới hạn nằm ở khuôn, không ở chi tiết)
   fix_rounds: 0                # số lần dựng lại theo review (trước là 2). Đổi 2 để quay lại
   value_rounds: 1              # số vòng chấm 'đáng xem' kịch bản trước khi đọc giọng (trước là 2)

@@ -241,7 +241,6 @@ def direct(plan: dict, text: str | None = None, ask=None) -> dict:
         if text is None:
             import story_auto as SA
             cta = SA.cta_line(plan)
-            cta.pop("_cta", None)
             story["lines"].append(cta)
         story["wish"] = res.get("wish") or []
         story["dropped"] = dropped

@@ -251,11 +251,11 @@ const Subscribe: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
   const btnK = spring({frame: f - Math.round(Math.max(0, likeT - 0.3) * fps), fps, config: {damping: 12, stiffness: 160}});
   const likeK = spring({frame: f - Math.round(likeT * fps), fps, config: {damping: 9, stiffness: 180, mass: 0.6}});
   const ring = done ? Math.sin((t - click) * 30) * 18 * Math.max(0, 1 - (t - click) * 1.2) : 0;
-  const btnY = H * 0.545;
+  const btnY = chips.length ? H * 0.545 : H * 0.36;   // không có thẻ lợi ích thì nút lên gần tiêu đề
   return (
     <AbsoluteFill>
       <SceneView s={s} W={W} H={H} dur={s.dur} />
-      {s.title ? <LabelView lb={{text: s.title, x: 0.45, y: 0.105, size: 70, t: 0}} W={W} H={H} /> : null}
+      {s.title ? <LabelView lb={{text: s.title, x: 0.45, y: chips.length ? 0.105 : 0.22, size: chips.length ? 70 : 96, t: 0}} W={W} H={H} /> : null}
       <div style={{position: 'absolute', left: 70, right: SAFE_R + 10, top: H * 0.165, display: 'flex', flexDirection: 'column', gap: 22, zIndex: 6}}>
         {chips.map((c, i) => {
           const {k, o, on} = appear(f, fps, c.t);

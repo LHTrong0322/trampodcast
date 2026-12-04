@@ -152,7 +152,7 @@ def _cta_preview(plan: dict) -> list[str]:
         if str(ncfg(V.load_cfg()).get("visual", "dialogue")).strip() != "story":
             return []
         import story_auto as SA
-        return [f"{len(plan.get('lines') or []) + 1}. (đăng ký, máy tự thêm) Smart Penguin: {SA.cta_line(plan)['text']}"]
+        return [f"{len(plan.get('lines') or []) + 1}. (đăng ký, máy tự thêm) Smart Penguin: {SA.CTA_TEXT}"]
     except Exception:
         return []
 
