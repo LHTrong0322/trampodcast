@@ -409,6 +409,10 @@
       "vi": "Nhà đầu tư nước ngoài",
       "en": "A friendly Pudgy-style penguin investor in a navy blazer holding a passport with a globe symbol and a stock order slip, looking thoughtfully at the ownership limit.",
       "person": true
+    },
+    "stock_account_app": {
+      "vi": "màn hình điện thoại app tài khoản chứng khoán",
+      "en": "phone showing a stock brokerage app"
     }
   },
   "cameos": {
