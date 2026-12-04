@@ -81,7 +81,7 @@ Lời đọc ĐÃ ĐƯỢC DUYỆT, bạn KHÔNG sửa, KHÔNG thêm, KHÔNG b�
 CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung của Lóng):
 - Giọng đọc ở ngoài khung. Không bong bóng thoại, không phụ đề. Hình phải tự kể được câu chuyện.
 - Câu nào cũng có hình riêng, đổi hình mỗi 2 đến 5 giây. Mỗi món trong hình bật ra ĐÚNG lúc giọng đọc tới chữ đó ("at").
-- Mỗi CON SỐ trong lời đọc phải hiện trên hình đúng lúc đọc tới nó, viết đúng như lời đọc (vd "5 tỷ $", "8%", "1958"),
+- Mỗi CON SỐ trong lời đọc phải hiện trên hình đúng lúc đọc tới nó, viết theo luật tiền của kênh: tiền đô ghi kiểu "$5B", "$51K", "$1.5M" (máy cũng tự đổi), còn lại đúng như lời đọc (vd "8%", "1958"),
   thường là ô của bảng trắng (board) hoặc nhãn (label) trên cảnh.
 - Xen kẽ 3 kiểu cú hình, không 3 cú liền cùng 1 kiểu:
   scene: phông + nhân vật + đạo cụ + tối đa 2 nhãn chữ ngắn (ví von, tình huống, cảm xúc).
