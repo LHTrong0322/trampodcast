@@ -26,6 +26,7 @@ Kịch bản (JSON):
 from __future__ import annotations
 
 import json
+import os
 import math
 import re
 import struct
@@ -67,10 +68,13 @@ def asset(kit: dict, cast: dict, ident: str) -> tuple[Path | None, str, bool]:
     return (f if f.exists() else None), f"kit/props/{ident}.png", False
 
 
-def set_file(kit: dict, name: str) -> Path | None:
+def set_file(kit: dict, name: str, wide: bool = False) -> Path | None:
+    """wide: video dài 16:9 dùng bản ngang (assets/kit/sets_wide, vẽ lại từ chính phông dọc), chưa có thì lùi về bản dọc."""
     s = kit["sets"].get(name)
     if not s:
         return None
+    if wide and (KIT / "sets_wide" / f"{name}.jpg").exists():
+        return KIT / "sets_wide" / f"{name}.jpg"
     f = ROOT / s["file"] if "file" in s else KIT / "sets" / f"{name}.jpg"
     return f if f.exists() else None
 
@@ -211,7 +215,10 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
     return out
 
 
-def build_props(plan: dict, durs: list[float] | None = None, heard: list | None = None, audio: str = "") -> dict:
+def build_props(plan: dict, durs: list[float] | None = None, heard: list | None = None, audio: str = "",
+                size: tuple[int, int] = (1080, 1920)) -> dict:
+    """size: (rộng, cao). (1080, 1920) short dọc; (1920, 1080) video dài ngang (phông lấy bản ngang)."""
+    wide = size[0] > size[1]
     kit, cast = load_kit(), D.load_cast()
     lines = plan["lines"]
     durs = durs or [D.est_seconds(ln["text"]) for ln in lines]
@@ -261,9 +268,9 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
 
     def scene(sp: dict, s0: float, words, ls) -> dict:
         o = {}
-        if sp.get("set") and set_file(kit, sp["set"]):
-            sf = set_file(kit, sp["set"])
-            o["set"] = D._public(sf, f"kit/sets/{sf.name}")
+        if sp.get("set") and set_file(kit, sp["set"], wide):
+            sf = set_file(kit, sp["set"], wide)
+            o["set"] = D._public(sf, f"kit/{sf.parent.name}/{sf.name}")
         # món chưa vẽ (chỉ xảy ra khi duyệt nháp, bản dựng thật bị check chặn trước) thì bỏ qua
         o["things"] = [thing(th, s0, words, ls, k) for k, th in enumerate(sp.get("things") or []) if asset(kit, cast, th["id"])[0]]
         o["labels"] = []
@@ -326,7 +333,7 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
         cur = [o for o in out_shots if o["start"] <= c["t"] + 0.05]
         if cur and cur[-1]["kind"] == "board":
             c["small"] = True
-    return {"comp": "Story", "fps": FPS, "width": 1080, "height": 1920, "duration": total, "audio": audio,
+    return {"comp": "Story", "fps": FPS, "width": size[0], "height": size[1], "duration": total, "audio": audio,
             "shots": out_shots, "cameos": cameos, "logos": logos, "_pops": sorted(pops), "_cuts": [s["start"] for s in out_shots[1:]],
             "brand": {"name": "Smart Penguin Insights"}}
 
@@ -374,11 +381,12 @@ def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr:
 
 def _finish(props: dict, sfx_dir: Path) -> dict:
     sfx = sfx_track(props.pop("_pops"), props.pop("_cuts"), props["duration"], sfx_dir / "sfx.wav")
-    props["sfx"] = D._public(sfx, "story/sfx.wav")
+    props["sfx"] = D._public(sfx, f"story/{sfx_dir.name}-sfx.wav")
     return props
 
 
-def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_voice")) -> dict:
+def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_voice"),
+           size: tuple[int, int] = (1080, 1920)) -> dict:
     if plan.get("format") == "dialogue":   # kịch bản đối thoại của bot tin nóng: máy tự ghép cảnh (story_auto.py)
         import story_auto as SA
         plan = SA.convert(plan)
@@ -392,9 +400,13 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_v
     # câu có "speaker" (vd "fomo") đọc bằng giọng của nhân vật đó trong cast.json, mặc định là Smart Penguin
     spoken = {"lines": [{"speaker": ln.get("speaker", "penguin"), "text": ln["text"]} for ln in plan["lines"]]}
     wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir)
-    props = _finish(build_props(plan, durs, heard, audio=D._public(wav, "story/voice.wav")), workdir)
+    props = _finish(build_props(plan, durs, heard, audio=D._public(wav, f"story/{workdir.name}-voice.wav"), size=size), workdir)
     D._remotion(props, out)
-    return {"path": out, "duration": props["duration"]}
+    starts, t = [], 0.0   # giây bắt đầu từng câu (video dài cần để ghi mốc chương)
+    for d in durs:
+        starts.append(t)
+        t = round(t + d + GAP, 3)
+    return {"path": out, "duration": props["duration"], "starts": starts}
 
 
 def main(argv: list[str]) -> int:
@@ -413,7 +425,7 @@ def main(argv: list[str]) -> int:
     import os
     if err or (miss and not (cmd == "stills" and os.environ.get("STORY_DRAFT"))):   # STORY_DRAFT=1: duyệt nháp khi bộ còn thiếu món
         return 1
-    props = build_props(plan)
+    props = build_props(plan, size=(1920, 1080) if os.environ.get("STORY_WIDE") else (1080, 1920))   # STORY_WIDE=1: duyệt khung ngang
     print(f"Kịch bản đạt ({len(plan['lines'])} câu, {len(props['shots'])} hình, khoảng {props['duration']:.0f} giây)")
     if cmd == "check":
         return 0

@@ -1,0 +1,153 @@
+"""Trọng 04/12: video dài 16:9 theo khuôn hình kiểu Lóng, NỘI DUNG giữ nguyên cách viết cũ của kênh (như video index fund).
+
+Kế hoạch đã duyệt (lab/plan.json, do insight_lab viết như cũ) -> chia khối: Mở đầu (hook + intro), từng phần, Tóm lại.
+Mỗi khối nhờ story_bot làm đạo diễn hình (khung ngang, không đổi 1 chữ lời đọc), mỗi phần mở bằng bảng tên chương.
+Sau đó dựng thêm các short 9:16 (plan["shorts"]), mỗi short kết bằng cảnh like + đăng ký kênh.
+Trả về res giống insight_render.render để insight_publish đăng như cũ (SEO, ảnh bìa, chương, Release, Telegram).
+
+    python story_long.py stills lab/plan.json out/      # chỉ đạo diễn + xuất ảnh tĩnh khung ngang, kiểm nhanh trên Mac
+    python story_long.py render lab/plan.json out/      # dựng thật (chạy trên GitHub, có key giọng đọc)
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import story as S
+import story_bot as SB
+
+WIDE = (1920, 1080)
+TALL = (1080, 1920)
+
+
+def _say(t: str) -> str:
+    try:
+        import podcast as P
+        return P.sanitize_script(t)
+    except Exception:
+        return t
+
+
+def section_hints(sec: dict) -> str:
+    out = []
+    if sec.get("key_stat"):
+        out.append(f"- số chính của phần: {sec['key_stat']} ({sec.get('key_label', '')})")
+    for b in sec.get("beats") or []:
+        what = {k: b[k] for k in ("type", "value", "label", "text", "items", "left", "right", "steps", "source") if b.get(k)}
+        out.append(f"- \"{b.get('at', '')}\": {json.dumps(what, ensure_ascii=False)[:300]}")
+    for x in sec.get("bullets") or []:
+        out.append(f"- ý chính: {x}")
+    return "\n".join(out[:20]) or "(không có)"
+
+
+def blocks(plan: dict) -> list[dict]:
+    """[{chapter, text, hints, extra, section}] theo đúng thứ tự đọc."""
+    secs = plan.get("sections") or []
+    out = []
+    opening = " ".join(x for x in (plan.get("hook", ""), plan.get("intro", "")) if x and x.strip())
+    if opening:
+        out.append({"chapter": "Mở đầu", "text": opening, "section": None,
+                    "hints": "\n".join(f"- \"{b.get('at', '')}\": {json.dumps(b, ensure_ascii=False)[:300]}"
+                                       for b in plan.get("hook_beats") or []) or "(không có)",
+                    "extra": "Đây là đoạn MỞ ĐẦU video dài: câu 1 là cú móc, hình phải bật ngay con số hoặc tình huống gây tò mò. "
+                             "Câu giới thiệu các phần thì dùng board layout list, mỗi phần 1 ô."})
+    for i, s in enumerate(secs):
+        out.append({"chapter": s["heading"], "text": s["narration"], "section": i, "hints": section_hints(s),
+                    "extra": f"Đây là PHẦN {i + 1}/{len(secs)} của video dài: \"{s['heading']}\". Máy đã tự chèn bảng tên chương "
+                             "ở đầu câu 1, nên cú hình đầu tiên của câu 1 phải có \"at\" (bật sau vài chữ đầu)."})
+    outro = plan.get("outro", "")
+    import story_auto as SA
+    outro = " ".join(outro.replace(SA.CTA_TEXT, " ").split())   # câu like + đăng ký đọc ở màn đăng ký kênh riêng (cta_line)
+    if outro:
+        out.append({"chapter": "Tóm lại", "text": outro, "section": None, "hints": "(không có)",
+                    "extra": "Đây là đoạn TÓM LẠI cuối video dài: câu tóm tắt dùng board layout list các ý chính. "
+                             "Máy tự thêm màn like và đăng ký kênh sau đoạn này, không cần làm."})
+    return out
+
+
+def chapter_board(i: int, total: int, heading: str) -> dict:
+    """Thẻ mở chương: tên phần làm tiêu đề gạch vàng, Smart Penguin cầm sổ ở giữa, dòng "Phần i/n" bên dưới."""
+    return {"kind": "board", "title": S.money(heading), "layout": "single",
+            "items": [{"icon": "penguin/clipboard", "text": f"Phần {i + 1}/{total}"}]}
+
+
+def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
+    """Kịch bản hình cả video dài + [(chỉ số câu bắt đầu, tên chương)]."""
+    lines, marks, wish, dropped = [], [], [], []
+    secs = plan.get("sections") or []
+    bl = blocks(plan)
+    for b in bl:
+        story = SB.direct(plan, text=_say(b["text"]), ask=ask, wide=True, hints=b["hints"], title=b["chapter"],
+                          cta=b is bl[-1], extra=b["extra"])   # khối cuối kết bằng màn like + đăng ký kênh
+        if b["section"] is not None and story["lines"]:
+            first = story["lines"][0]
+            first["shots"] = [chapter_board(b["section"], len(secs), b["chapter"])] + first["shots"]
+        marks.append((len(lines), b["chapter"]))
+        lines += story["lines"]
+        wish += story.get("wish") or []
+        dropped += story.get("dropped") or []
+    return {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped}, marks
+
+
+def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None) -> dict:
+    plan = json.loads((lab / "plan.json").read_text(encoding="utf-8"))
+    data = json.loads((lab / "data.json").read_text(encoding="utf-8")) if (lab / "data.json").exists() else {}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tag = lab.name
+    story, marks = direct_long(plan, ask)
+    (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
+    long_path = out_dir / f"smart-penguin-{tag}-16x9.mp4"
+    print(f"Dựng video dài khuôn kể chuyện · {len(story['lines'])} câu", flush=True)
+    r = S.render(story, long_path, voice=voice, workdir=Path("story_long_voice"), size=WIDE)
+    chapters = [(round(r["starts"][k], 2) if k < len(r["starts"]) else 0.0, name) for k, name in marks]
+    if chapters:
+        chapters[0] = (0.0, chapters[0][1])
+    res = {"long": long_path, "shorts": [], "chapters": chapters, "duration": r["duration"], "voice": voice or "story",
+           "plan": plan, "data": data, "scenes": [], "story": story}
+    if not shorts:
+        return res
+    shr = plan.get("short_hooks") or {}
+    for n, i in enumerate(plan.get("shorts") or []):
+        try:
+            st = SB.direct(plan, n=n, ask=ask)
+            (out_dir / f"hinh-short{n + 1}.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+            sp = out_dir / f"smart-penguin-{tag}-short{n + 1}-9x16.mp4"
+            S.render(st, sp, voice=voice, workdir=Path(f"story_short{n + 1}_voice"), size=TALL)
+            title = str(shr.get(str(i)) or shr.get(i) or plan["sections"][i]["heading"])
+            res["shorts"].append({"path": sp, "section": i, "title": S.money(title)})
+        except Exception as ex:   # 1 short lỗi không làm mất video dài
+            print(f"   ! short {n + 1} lỗi: {str(ex)[:300]}", flush=True)
+    return res
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 3 or argv[0] not in ("stills", "render"):
+        print(__doc__)
+        return 1
+    plan_path, out = Path(argv[1]), Path(argv[2])
+    out.mkdir(parents=True, exist_ok=True)
+    if argv[0] == "render":
+        lab = plan_path.parent
+        res = render(lab, out)
+        print(json.dumps({k: str(v) for k, v in res.items() if k in ("long", "shorts", "chapters", "duration")}, ensure_ascii=False))
+        return 0
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    ask = None
+    if os.getenv("STORY_ASK") == "gpt":   # trên Mac claude -p hay lỗi đăng nhập: thử bằng GPT qua Codex
+        import re
+        import ai_image as AI
+
+        def ask(p: str) -> dict:
+            m = re.search(r"\{.*\}", AI.codex_text(p + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác."), re.S)
+            return json.loads(m.group(0)) if m else {}
+    story, marks = direct_long(plan, ask)
+    (out / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Chương:", marks)
+    os.environ["STORY_WIDE"] = "1"
+    return S.main(["stills", str(out / "hinh-long.json"), str(out)])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

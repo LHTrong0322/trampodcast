@@ -28,12 +28,13 @@ def _nodash(s: str) -> str:
     return re.sub(r"\s*[\u2013\u2014]\s*", ", ", s)
 
 
-def short_text(plan: dict, cta: bool = True) -> str:
-    """Lời đọc của short đúng như khuôn cũ: đoạn tinh tuý của phần (short_spans from..to) + câu kết short_cta."""
-    i = (plan.get("shorts") or [0])[0]
+def short_text(plan: dict, cta: bool = True, n: int = 0) -> str:
+    """Lời đọc của short thứ n đúng như khuôn cũ: đoạn tinh tuý của phần (short_spans from..to) + câu kết short_cta."""
+    i = (plan.get("shorts") or [0])[n]
     sec = (plan.get("sections") or [{}])[i]
     body = str(sec.get("narration") or "").strip()
-    sp = (plan.get("short_spans") or [{}])[0] if plan.get("short_spans") else {}
+    spans = plan.get("short_spans") or []
+    sp = spans[n] if n < len(spans) else {}
     if isinstance(sp, dict) and sp.get("from"):
         k = body.lower().find(str(sp["from"]).lower())
         if k >= 0:
@@ -75,7 +76,23 @@ def kit_catalog() -> str:
     return f"PHÔNG (set):\n{sets}\n\nĐẠO CỤ (id): {props}\n\nNHÂN VẬT (id/tư thế):\n" + "\n".join(ppl)
 
 
-DIRECTOR_PROMPT = """Bạn là đạo diễn hình cho short dọc 9:16 kênh crypto "Smart Penguin Insights".
+FRAME_PORTRAIT = """TOẠ ĐỘ (tỉ lệ khung, 0 đến 1): x là giữa món, y là CHÂN món, h là chiều cao món.
+- Nhân vật đứng: y 0.9 đến 0.95, h 0.32 đến 0.45. 2 nhân vật: x 0.3 và 0.72. 3 nhân vật: 0.17, 0.5, 0.83 với h nhỏ hơn.
+- Đạo cụ: h 0.12 đến 0.3, đặt chỗ trống, không đè mặt nhân vật. Nhãn: y 0.15 đến 0.3, x khoảng 0.45.
+- Mép phải 12% và đáy 20% bị nút ứng dụng che: không đặt chữ ở đó.
+- Trong split, mỗi nửa chỉ thấy phần y 0.25 đến 0.75 của cảnh: nhân vật đặt y 0.74, h 0.4.
+
+"""
+
+FRAME_WIDE = """TOẠ ĐỘ (tỉ lệ khung, 0 đến 1), khung NGANG 16:9: x là giữa món, y là CHÂN món, h là chiều cao món (theo chiều cao khung).
+- Nhân vật đứng: y 0.92 đến 0.96, h 0.5 đến 0.65 (khung ngang thấp, nhân vật phải to). 2 nhân vật: x 0.28 và 0.72. 3 nhân vật: 0.2, 0.5, 0.8.
+- Đạo cụ: h 0.2 đến 0.4, đặt chỗ trống 2 bên nhân vật. Nhãn: y 0.12 đến 0.25, x 0.25 đến 0.75.
+- Không có nút ứng dụng che, chỉ chừa 5% mỗi mép.
+- split ở khung ngang là chia TRÁI/PHẢI: "top" là nửa trái, "bottom" là nửa phải; mỗi nửa chỉ thấy phần x 0.25 đến 0.75 của cảnh, nhân vật đặt x 0.5, y 0.94, h 0.55.
+- board ở khung ngang: tối đa 3 ô xếp ngang (layout row hoặc list).
+"""
+
+DIRECTOR_PROMPT = """Bạn là đạo diễn hình cho {frame_name} kênh crypto "Smart Penguin Insights".
 Lời đọc ĐÃ ĐƯỢC DUYỆT, bạn KHÔNG sửa, KHÔNG thêm, KHÔNG bỏ chữ nào. Việc của bạn chỉ là chọn HÌNH cho từng câu.
 
 CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung của Lóng):
@@ -103,12 +120,7 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
 - Chữ trên hình tiếng Việt có dấu, ngắn (nhãn tối đa 18 ký tự, tiêu đề board tối đa 34 ký tự, chú thích ô tối đa 30 ký tự).
   Không dùng dấu gạch ngang dài. Không chép nguyên câu lời đọc lên hình.
 
-TOẠ ĐỘ (tỉ lệ khung, 0 đến 1): x là giữa món, y là CHÂN món, h là chiều cao món.
-- Nhân vật đứng: y 0.9 đến 0.95, h 0.32 đến 0.45. 2 nhân vật: x 0.3 và 0.72. 3 nhân vật: 0.17, 0.5, 0.83 với h nhỏ hơn.
-- Đạo cụ: h 0.12 đến 0.3, đặt chỗ trống, không đè mặt nhân vật. Nhãn: y 0.15 đến 0.3, x khoảng 0.45.
-- Mép phải 12% và đáy 20% bị nút ứng dụng che: không đặt chữ ở đó.
-- Trong split, mỗi nửa chỉ thấy phần y 0.25 đến 0.75 của cảnh: nhân vật đặt y 0.74, h 0.4.
-
+{frame_rules}
 BỘ ĐỒ NGHỀ:
 {kit}
 
@@ -250,14 +262,23 @@ def add_sources(plan: dict, story: dict) -> int:
     return n
 
 
-def direct(plan: dict, text: str | None = None, ask=None) -> dict:
-    """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ."""
+def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool = False, hints: str | None = None,
+           title: str | None = None, cta: bool | None = None, extra: str = "") -> dict:
+    """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ.
+    Mặc định: short thứ n của kế hoạch, khung dọc, kết bằng cảnh like + đăng ký kênh.
+    Video dài (story_long.py): truyền text từng phần, wide=True, cta=False, extra = dặn riêng cho phần đó."""
     ask = ask or _ask
+    if cta is None:
+        cta = text is None
     # Trọng 04/12: câu kết không đọc short_cta trơn nữa, mà là cảnh kêu gọi like + đăng ký có giá trị (story_auto.cta_line)
-    lines = split_lines(text if text is not None else short_text(plan, cta=False))
-    prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints_of(plan),
-                                    title=plan.get("short_title") or (plan.get("short_hooks") or {}).get("0") or plan.get("title", ""),
-                                    lines="\n".join(f"{n}. {t}" for n, t in enumerate(lines, 1)))
+    lines = split_lines(text if text is not None else short_text(plan, cta=False, n=n))
+    shr = plan.get("short_hooks") or {}
+    i_sec = (plan.get("shorts") or [0])[n] if plan.get("shorts") else 0
+    prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints if hints is not None else hints_of(plan),
+                                    frame_name="video dài ngang 16:9" if wide else "short dọc 9:16",
+                                    frame_rules=FRAME_WIDE if wide else FRAME_PORTRAIT,
+                                    title=title or plan.get("short_title") or shr.get(str(i_sec)) or shr.get(i_sec) or plan.get("title", ""),
+                                    lines="\n".join(f"{k}. {t}" for k, t in enumerate(lines, 1))) + (f"\n\nDẶN RIÊNG:\n{extra}" if extra else "")
     err_note = ""
     for attempt in range(2):
         res = ask(prompt + err_note)
@@ -274,7 +295,7 @@ def direct(plan: dict, text: str | None = None, ask=None) -> dict:
                        "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])
             continue
         story, dropped = _clean(story)
-        if text is None:
+        if cta:
             import story_auto as SA
             cta = SA.cta_line(plan)
             story["lines"].append(cta)

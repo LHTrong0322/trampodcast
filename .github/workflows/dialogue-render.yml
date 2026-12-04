@@ -114,6 +114,22 @@ jobs:
           # "kind": "story" = khuôn kể chuyện kiểu Lóng (story.py)
           # Kịch bản khuôn cũ của kênh (có "sections", vd scripts/rat-race-approved.json): giữ nguyên lời,
           # đạo diễn hình (story_bot) chọn cảnh kiểu Lóng rồi dựng. Còn lại là khuôn đối thoại.
+          # "visual": "long" (Trọng 04/12): thử video dài 16:9 khuôn kể chuyện (story_long.py) từ kịch bản đã duyệt, không dựng short
+          if plan.get("sections") and os.environ.get("IN_VISUAL", "").strip() == "long":
+              import shutil
+              import story_long as SL
+              cta = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
+              if cta not in plan.get("outro", ""):
+                  plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
+              lab = Path("lab_long")
+              lab.mkdir(exist_ok=True)
+              (lab / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+              res = SL.render(lab, Path("out"), voice=os.environ.get("IN_VOICE", "").strip(), shorts=False)
+              shutil.copy(res["long"], "out/video.mp4")
+              shutil.copy("out/hinh-long.json", "out/hinh.json")
+              print("Chương:", res["chapters"])
+              print("Xong", res["duration"])
+              raise SystemExit(0)
           if plan.get("sections"):
               import story_bot as SB
               if not plan.get("short_cta"):

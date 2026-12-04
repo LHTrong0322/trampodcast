@@ -558,6 +558,39 @@ def two_pass_draft(src, tips, ic) -> dict:
             "review": rv, "changes": changes, "voice": dv.split(":")[-1], "sent": True}
 
 
+def produce_story(src, tips, ic: dict, out: Path) -> dict:
+    """Video dài khuôn kể chuyện: viết kịch bản như cũ (insight_lab), story_long dựng hình + giọng, đăng như cũ.
+    Khuôn mới chưa được Trọng duyệt nên mặc định KHÔNG tự đăng (insight.story_autopost: true để bật)."""
+    import insight_lab as L
+    import insight_publish as PB
+    import story_long as SL
+    had = os.environ.get("INSIGHT_SCRIPT_ONLY")
+    os.environ["INSIGHT_SCRIPT_ONLY"] = "1"   # chỉ viết kịch bản, không đọc giọng 2 lần (story_long tự đọc từng câu)
+    try:
+        lab = L.prepare(src, Path("lab"), notes=tips)
+    finally:
+        if had is None:
+            os.environ.pop("INSIGHT_SCRIPT_ONLY", None)
+    plan = json.loads((lab / "plan.json").read_text(encoding="utf-8"))
+    plan["posts"] = plan.get("posts") or ([plan["source_post"]] if plan.get("source_post") else [])
+    lcta = P.nodash(str(ic.get("long_cta") or "")).strip()
+    if lcta and lcta not in plan.get("outro", ""):
+        plan["outro"] = (plan.get("outro", "").rstrip() + " " + lcta).strip()
+    (lab / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    res = SL.render(lab, Path("render_out"))
+    auto = os.environ.get("SOCIAL_AUTOPOST")
+    if not ic.get("story_autopost", False):
+        os.environ["SOCIAL_AUTOPOST"] = "0"
+    try:
+        PB.publish(lab, res, Path("render_out"), data_dir=out)
+    finally:
+        if auto is None:
+            os.environ.pop("SOCIAL_AUTOPOST", None)
+        else:
+            os.environ["SOCIAL_AUTOPOST"] = auto
+    return res
+
+
 def produce(out: Path, cfg: dict, st: dict, links: str = ""):
     """Quy trình chính thức (kiểu video 2): nguyên liệu → dựng Remotion → SEO + Release + Telegram → bot review."""
     import insight_lab as L
@@ -582,6 +615,21 @@ def produce(out: Path, cfg: dict, st: dict, links: str = ""):
     tips = LS.tips_for_script(out)
     log(f"   Học từ review + số liệu thật: {len(tips)} bài học")
     draft = None
+    # Trọng 04/12: khuôn hình kiểu Lóng cho video dài (story_long.py), nội dung vẫn viết như cũ.
+    # Bật bằng insight.style: story. Lỗi giữa chừng thì tự quay về cách dựng cũ ngay bên dưới.
+    if str(ic.get("style", "")).lower() == "story":
+        try:
+            res = produce_story(src, tips, ic, out)
+            for p in st["posts"]:
+                if (links.strip() and p.get("url") and p["url"].split("?")[0] in links) or (not links.strip() and p in posts):
+                    p["used"] = True
+            st["force"] = False
+            st["videos"].append({"date": datetime.now(P.VN_TZ).isoformat(), "title": res["plan"].get("title", ""),
+                                 "posts": [p.get("url") for p in res["plan"].get("posts", [])], "style": "story"})
+            save_store(out, st)
+            return
+        except Exception as ex:
+            log(f"   ! khuôn kể chuyện lỗi ({str(ex)[:300]}), quay về cách dựng cũ")
     # Trọng 22/11: quy trình 2 lượt. Lượt 1 dựng bằng giọng miễn phí (VieNeu Hải Đăng) → bot review → bot sửa hình
     # → lượt 2 dựng bằng giọng chính. Gửi Telegram cả 2 video để so sánh. Tắt bằng config insight.two_pass: false.
     if ic.get("two_pass", True) and os.getenv("INSIGHT_TWO_PASS", "1") != "0":

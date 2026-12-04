@@ -50,6 +50,19 @@ def jobs(kit: dict, redo: set[str]) -> list[dict]:
                     "prompt": STYLE + f"Vertical 2:3 empty background set: {s['en']}. Eye-level view, the floor or ground "
                               "fills the bottom third and is flat and EMPTY in the middle so characters can stand on "
                               "it later. No characters, no animals, no people." + NO_TEXT})
+    # Trọng 04/12 (video dài 16:9): bản NGANG của từng phông, vẽ lại từ chính phông dọc để vẫn là cùng 1 nơi, cùng đồ vật
+    for name, s in kit["sets"].items():
+        vert = ROOT / s["file"] if "file" in s else KIT / "sets" / f"{name}.jpg"
+        dst = KIT / "sets_wide" / f"{name}.jpg"
+        if not vert.exists() or (dst.exists() and f"wide/{name}" not in redo):
+            continue
+        out.append({"id": f"bg/wide_{name}", "key": name, "kind": "wide", "ref": vert, "dst": dst.with_suffix(".png"),
+                    "jpg": True, "size": "1536x1024",
+                    "prompt": ("Redraw the attached vertical scene as a WIDE horizontal 3:2 view of the SAME place: same objects, "
+                               "same colors, same lighting, EXACTLY the same flat cartoon art style and outline weight, "
+                               "simply extended to the left and right. Eye-level view, the floor or ground fills the bottom "
+                               "third and is flat and EMPTY in the middle so characters can stand on it. No characters, "
+                               "no animals, no people." + NO_TEXT)})
     for name, p in kit["props"].items():
         dst = KIT / "props" / f"{name}.png"
         if name.startswith("_") or dst.exists() and f"props/{name}" not in redo:

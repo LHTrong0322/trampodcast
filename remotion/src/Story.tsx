@@ -32,8 +32,10 @@ export type StoryProps = {fps: number; width: number; height: number; duration: 
 const INK = '#1C1A2E';
 const PAPER = '#FBF8F1';
 const GOLD = '#FFC93C';
-const SAFE_R = 130;      // mép phải bị nút của app che
-const SAFE_B = 380;      // mép dưới bị tên kênh, mô tả che
+// Trọng 04/12: cùng khuôn chạy cả short dọc 9:16 và video dài ngang 16:9. Story() đặt lại 3 giá trị này theo khung trước khi vẽ.
+let SAFE_R = 130;        // mép phải bị nút của app che (short)
+let SAFE_B = 380;        // mép dưới bị tên kênh, mô tả che (short)
+let WIDE = false;        // khung ngang (video dài)
 
 const useT = () => {
   const f = useCurrentFrame();
@@ -158,22 +160,23 @@ const Board: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
       {/* lưới chấm mờ như giấy kẻ */}
       <AbsoluteFill style={{backgroundImage: 'radial-gradient(#E4DDCB 2.4px, transparent 2.6px)', backgroundSize: '44px 44px', opacity: 0.8}} />
       {s.title ? (
-        <div style={{position: 'absolute', top: 210, left: 60, right: SAFE_R, textAlign: 'center', opacity: Math.min(1, tk * 1.5),
+        <div style={{position: 'absolute', top: WIDE ? 70 : 210, left: 60, right: SAFE_R, textAlign: 'center', opacity: Math.min(1, tk * 1.5),
           transform: `translateY(${(1 - tk) * -40}px)`}}>
           <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 82, lineHeight: 1.12, color: INK,
             backgroundImage: `linear-gradient(transparent 58%, ${GOLD} 58%, ${GOLD} 92%, transparent 92%)`, padding: '0 12px',
             boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{s.title}</span>
         </div>
       ) : null}
-      <div style={{position: 'absolute', top: s.title ? 420 : 260, bottom: SAFE_B, left: 60, right: SAFE_R,
-        display: 'flex', flexDirection: lay === 'row' ? 'row' : 'column', alignItems: lay === 'row' ? 'center' : lay === 'single' ? 'center' : 'flex-start',
+      <div style={{position: 'absolute', top: s.title ? (WIDE ? 230 : 420) : (WIDE ? 90 : 260), bottom: SAFE_B, left: 60, right: SAFE_R,
+        display: 'flex', flexDirection: lay === 'row' || (WIDE && lay === 'list') ? 'row' : 'column', alignItems: lay === 'row' ? 'center' : lay === 'single' ? 'center' : 'flex-start',
         justifyContent: 'center', gap: lay === 'list' || lay === 'steps' ? 46 : 30}}>
         {items.map((it, i) => (
           <React.Fragment key={i}>
             {lay === 'steps' && i > 0 && f >= Math.round(it.t * fps) ? (
               <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, color: INK, marginLeft: 90, marginTop: -30, marginBottom: -30}}>↓</div>
             ) : null}
-            <ItemView it={it} accent={accent} size={lay === 'single' ? 'xl' : lay === 'row' ? 'md' : 'sm'} dir={lay === 'row' || lay === 'single' ? 'col' : 'row'} />
+            <ItemView it={it} accent={accent} size={lay === 'single' ? 'xl' : lay === 'row' ? 'md' : 'sm'}
+              dir={lay === 'row' || lay === 'single' || (WIDE && lay === 'list') ? 'col' : 'row'} />
           </React.Fragment>
         ))}
       </div>
@@ -191,14 +194,16 @@ const HalfLabel: React.FC<{s: HalfSpec; top: boolean}> = ({s, top}) => {
   const {k, o, on} = appear(f, fps, s.labelT ?? 0.2);
   if (!on || !s.label) return null;
   return (
-    <div style={{position: 'absolute', left: 50, top: top ? 190 : 40, fontFamily: FONT, fontWeight: 900, fontSize: 58, color: INK, opacity: o,
+    <div style={{position: 'absolute', left: 50, top: WIDE ? 60 : top ? 190 : 40, fontFamily: FONT, fontWeight: 900, fontSize: 58, color: INK, opacity: o,
       transform: `scale(${0.5 + 0.5 * k}) rotate(-2deg)`, transformOrigin: '0% 50%',
       background: s.labelColor ?? GOLD, padding: '8px 24px', borderRadius: 16, border: `5px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`}}>{s.label}</div>
   );
 };
 const Half: React.FC<{s: HalfSpec; W: number; H: number; dur: number; top: boolean}> = ({s, W, H, dur, top}) => (
-  <div style={{position: 'absolute', left: 0, right: 0, top: top ? 0 : H / 2, height: H / 2, overflow: 'hidden'}}>
-    <div style={{position: 'absolute', left: 0, top: -H / 4, width: W, height: H}}>
+  // khung dọc: chia trên/dưới; khung ngang (video dài): chia trái/phải
+  <div style={WIDE ? {position: 'absolute', top: 0, bottom: 0, left: top ? 0 : W / 2, width: W / 2, overflow: 'hidden'}
+    : {position: 'absolute', left: 0, right: 0, top: top ? 0 : H / 2, height: H / 2, overflow: 'hidden'}}>
+    <div style={WIDE ? {position: 'absolute', top: 0, left: -W / 4, width: W, height: H} : {position: 'absolute', left: 0, top: -H / 4, width: W, height: H}}>
       <SceneView s={s} W={W} H={H} dur={dur} />
     </div>
     <HalfLabel s={s} top={top} />
@@ -216,7 +221,8 @@ const Split: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
       <div style={{position: 'absolute', inset: 0, transform: `translateX(${(1 - k) * W}px)`}}>
         {s.bottom ? <Half s={s.bottom} W={W} H={H} dur={s.dur} top={false} /> : null}
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: H / 2 - 7, height: 14, background: INK}} />
+      <div style={WIDE ? {position: 'absolute', top: 0, bottom: 0, left: W / 2 - 7, width: 14, background: INK}
+        : {position: 'absolute', left: 0, right: 0, top: H / 2 - 7, height: 14, background: INK}} />
     </AbsoluteFill>
   );
 };
@@ -304,10 +310,10 @@ const CameoView: React.FC<{c: Cameo; W: number; H: number}> = ({c, W, H}) => {
   const inK = spring({frame: f, fps, config: {damping: 12, stiffness: 150}});
   const outK = interpolate(f, [c.dur * fps - 8, c.dur * fps], [0, 1], clamp);
   const k = inK - outK;
-  const size = c.small ? 380 : 560;
+  const size = WIDE ? (c.small ? 300 : 420) : c.small ? 380 : 560;
   const left = c.side === 'left';
   return (
-    <div style={{position: 'absolute', bottom: c.small ? SAFE_B - 330 : SAFE_B - 200, [left ? 'left' : 'right']: left ? -40 : SAFE_R - 70, height: size, zIndex: 20,
+    <div style={{position: 'absolute', bottom: WIDE ? (c.small ? -50 : -60) : c.small ? SAFE_B - 330 : SAFE_B - 200, [left ? 'left' : 'right']: left ? -40 : SAFE_R - 70, height: size, zIndex: 20,
       transform: `translateY(${(1 - k) * (size + 260)}px) rotate(${(left ? 7 : -7) + Math.sin(t * 2.6) * 2}deg)`,
       transformOrigin: '50% 100%'}}>
       <Img src={staticFile(c.src)} style={{height: size, transform: c.flip ? 'scaleX(-1)' : undefined,
@@ -326,9 +332,10 @@ const LogoView: React.FC<{lg: Logo}> = ({lg}) => {
   const D = 118;
   const label = lg.name.length <= 14 ? lg.name : lg.ticker;
   return (
-    <div style={{position: 'absolute', top: 64, left: 50 + (lg.slot ?? 0) * 330, zIndex: 25, display: 'flex', alignItems: 'center', gap: 16,
+    <div style={{position: 'absolute', ...(WIDE ? {bottom: SAFE_B + 20} : {top: 64}), left: 50 + (lg.slot ?? 0) * (WIDE ? 290 : 330), zIndex: 25,
+      // khung ngang: tiêu đề bảng nằm trên cùng, nên logo xuống góc dưới trái (Smart Penguin thò góc phải) display: 'flex', alignItems: 'center', gap: 16,
       padding: '10px 30px 10px 10px', background: PAPER, border: `6px solid ${INK}`, borderRadius: 999,
-      boxShadow: `0 8px 0 ${INK}`, transform: `scale(${k}) rotate(${(1 - k) * -12 - 2}deg)`, transformOrigin: '20% 50%', opacity: Math.min(1, k * 2)}}>
+      boxShadow: `0 8px 0 ${INK}`, transform: `scale(${k * (WIDE ? 0.85 : 1)}) rotate(${(1 - k) * -12 - 2}deg)`, transformOrigin: WIDE ? '0% 100%' : '20% 50%', opacity: Math.min(1, k * 2)}}>
       <div style={{width: D, height: D, borderRadius: '50%', background: '#fff', border: `4px solid ${INK}`, overflow: 'hidden',
         display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         {lg.src ? <Img src={staticFile(lg.src)} style={{width: D - 14, height: D - 14, objectFit: 'contain'}} />
@@ -342,6 +349,9 @@ const LogoView: React.FC<{lg: Logo}> = ({lg}) => {
 export const Story: React.FC<StoryProps> = (p) => {
   useFonts();
   const {width: W, height: H} = useVideoConfig();
+  WIDE = W > H;
+  SAFE_R = WIDE ? 60 : 130;
+  SAFE_B = WIDE ? 110 : 380;
   return (
     <AbsoluteFill style={{background: PAPER}}>
       {p.shots.map((s, i) => (

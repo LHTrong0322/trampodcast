@@ -59,3 +59,16 @@ Dự án nào được nhắc trong lời đọc (coin, cổ phiếu, chỉ số
 Cùng 1 dự án nhắc lại trong 15 giây thì không bật lần nữa; cảnh kết đăng ký kênh không chen logo.
 Logo lưu ở `assets/logos/<MÃ>.png` (thiếu thì tự tải 1 lần: coin từ CoinGecko, cổ phiếu từ kho logo công ty).
 Tải không được thì hiện mã dự án trong vòng tròn và log báo "THIẾU LOGO": thêm file PNG vào `assets/logos/` là xong.
+
+## Video dài 16:9 (04/12/2026)
+
+Trọng chốt 04/12: video dài cũng dùng khuôn hình này, nội dung vẫn viết như cũ (insight_lab, kiểu video index fund).
+
+- `story_long.py` chia kế hoạch đã duyệt thành: Mở đầu (hook + intro), từng phần, Tóm lại. Mỗi khối nhờ `story_bot.direct(..., wide=True)` làm đạo diễn hình cho khung ngang. Lời đọc không đổi 1 chữ.
+- Mỗi phần tự mở bằng bảng tên chương "Phần i/n", mốc chương YouTube lấy đúng giây câu đầu của phần.
+- Phông ngang: `assets/kit/sets_wide/` (vẽ lại từ chính phông dọc nên cùng 1 nơi). Thiếu bản ngang thì dùng tạm phông dọc. Vẽ bù: `python draw_kit.py --redo wide/<tên>`.
+- Short 9:16 cắt ra (plan["shorts"]) dựng bằng khuôn short như tin nóng, kết bằng cảnh like + đăng ký kênh.
+- Phần Tóm lại luôn có câu `insight.long_cta` (like và đăng ký kênh).
+- Công tắc: `sources.yaml` insight.style = story (để trống hoặc xoá dòng là quay về cách dựng cũ). Khuôn mới lỗi giữa chừng thì bot tự quay về cách cũ.
+- Khuôn mới mặc định KHÔNG tự đăng (insight.story_autopost: false), chỉ gửi Telegram cho Trọng duyệt.
+- Thử trên Mac: `STORY_ASK=gpt STORY_DRAFT=1 python story_long.py stills scripts/index-fund-approved.json out/`.
