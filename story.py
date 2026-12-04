@@ -182,6 +182,35 @@ def _at(words: list[dict], at: str | None, start: float, default: float, after: 
     return round(start + hits[0], 3) if hits else default
 
 
+LOGO_DUR = 3.2       # logo dự án hiện bao lâu mỗi lần nhắc
+LOGO_AGAIN = 15.0    # cùng 1 dự án nhắc lại trong khoảng này thì không bật logo lần nữa
+
+
+def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_shots: list[dict]) -> list[dict]:
+    """Trọng 04/12 (luật cứng): dự án nào được nhắc trong lời đọc (coin, cổ phiếu, chỉ số) thì bật logo dự án đó
+    ở góc trên, đúng lúc giọng đọc tới tên. Thiếu file logo thì hiện huy hiệu chữ (mã) và báo to trong log."""
+    import project_logos as PL
+    out, last, t = [], {}, 0.0
+    for i, (ln, d) in enumerate(zip(lines, durs)):
+        words = (heard[i] if heard and i < len(heard) else None) or D.word_times(ln["text"], d)
+        for tk, name, said in PL.mentions(ln["text"]):
+            at = _at(words, said, t, t + 0.3)
+            cur = [o for o in out_shots if o["start"] <= at + 0.05]
+            if cur and cur[-1]["kind"] == "subscribe":   # cảnh kết đăng ký kênh: không chen logo
+                continue
+            if at - last.get(tk, -99) < LOGO_AGAIN:
+                continue
+            last[tk] = at
+            f = PL.logo_file(tk)
+            if not f:
+                print(f"   !! THIẾU LOGO {tk} ({name}): hiện huy hiệu chữ, nên thêm assets/logos/{tk}.png", flush=True)
+            busy = [o for o in out if o["t"] < at + LOGO_DUR and at < o["t"] + o["dur"]]   # trùng lúc thì xếp ô bên cạnh
+            out.append({"t": round(at, 3), "dur": LOGO_DUR, "ticker": tk, "name": name, "slot": len(busy),
+                        **({"src": D._public(f, f"logos/{f.name}")} if f else {})})
+        t = round(t + d + GAP, 3)
+    return out
+
+
 def build_props(plan: dict, durs: list[float] | None = None, heard: list | None = None, audio: str = "") -> dict:
     kit, cast = load_kit(), D.load_cast()
     lines = plan["lines"]
@@ -292,12 +321,13 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
                 if k in sp:
                     o[k] = sp[k]
         out_shots.append(o)
+    logos = project_logos(lines, durs, heard, out_shots)
     for c in cameos:   # thò vào lúc đang là bảng trắng: nhỏ lại, nép sát đáy để không che ô số
         cur = [o for o in out_shots if o["start"] <= c["t"] + 0.05]
         if cur and cur[-1]["kind"] == "board":
             c["small"] = True
     return {"comp": "Story", "fps": FPS, "width": 1080, "height": 1920, "duration": total, "audio": audio,
-            "shots": out_shots, "cameos": cameos, "_pops": sorted(pops), "_cuts": [s["start"] for s in out_shots[1:]],
+            "shots": out_shots, "cameos": cameos, "logos": logos, "_pops": sorted(pops), "_cuts": [s["start"] for s in out_shots[1:]],
             "brand": {"name": "Smart Penguin Insights"}}
 
 

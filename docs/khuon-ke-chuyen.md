@@ -51,3 +51,11 @@ Trọng chốt 04/12: kênh Lóng chỉ là vibe HÌNH, nội dung giữ cách v
 - Công tắc: `sources.yaml` news_flash.visual = story (đổi dialogue để quay lại hình khuôn đối thoại cũ). Ghép cảnh lỗi thì bot tự lùi về khuôn cũ.
 - Dựng tay 1 kịch bản đối thoại theo kiểu này: `render-requests/dung.json` ghi `{"script": "...", "visual": "story", "note": "..."}`.
 - Thử trên máy: `python story_auto.py kịch_bản_đối_thoại.json ra.json` rồi `STORY_DRAFT=1 python story.py stills ra.json out/`.
+
+## Logo dự án (luật cứng, Trọng 04/12/2026)
+
+Dự án nào được nhắc trong lời đọc (coin, cổ phiếu, chỉ số) thì video tự bật logo dự án đó ở góc trên, đúng lúc giọng đọc tới tên
+(`project_logos.py` dò tên, `story.project_logos` đặt mốc, `LogoView` trong `remotion/src/Story.tsx` vẽ huy hiệu).
+Cùng 1 dự án nhắc lại trong 15 giây thì không bật lần nữa; cảnh kết đăng ký kênh không chen logo.
+Logo lưu ở `assets/logos/<MÃ>.png` (thiếu thì tự tải 1 lần: coin từ CoinGecko, cổ phiếu từ kho logo công ty).
+Tải không được thì hiện mã dự án trong vòng tròn và log báo "THIẾU LOGO": thêm file PNG vào `assets/logos/` là xong.

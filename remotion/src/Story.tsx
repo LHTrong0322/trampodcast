@@ -25,8 +25,9 @@ export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split
   chips?: Chip[]; likeT?: number; subT?: number; note?: string;   // subscribe: cảnh kết kêu gọi đăng ký
 };
 export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean; small?: boolean};
+export type Logo = {t: number; dur: number; ticker: string; name: string; slot?: number; src?: string};
 export type StoryProps = {fps: number; width: number; height: number; duration: number; audio?: string; sfx?: string;
-  shots: Shot[]; cameos?: Cameo[]; brand?: {name?: string}};
+  shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}};
 
 const INK = '#1C1A2E';
 const PAPER = '#FBF8F1';
@@ -315,6 +316,29 @@ const CameoView: React.FC<{c: Cameo; W: number; H: number}> = ({c, W, H}) => {
   );
 };
 
+// Trọng 04/12 (luật cứng): dự án nào được nhắc (coin, cổ phiếu, chỉ số) thì logo dự án đó bật ở góc trên, đúng lúc đọc tới tên.
+// Huy hiệu giấy viền mực cùng nét với nhãn chữ; thiếu file logo thì hiện mã dự án trong vòng tròn.
+const LogoView: React.FC<{lg: Logo}> = ({lg}) => {
+  const {f, fps} = useT();
+  const inK = spring({frame: f, fps, config: {damping: 10, stiffness: 190, mass: 0.6}});
+  const outK = interpolate(f, [lg.dur * fps - 7, lg.dur * fps], [0, 1], clamp);
+  const k = Math.max(0, inK - outK);
+  const D = 118;
+  const label = lg.name.length <= 14 ? lg.name : lg.ticker;
+  return (
+    <div style={{position: 'absolute', top: 64, left: 50 + (lg.slot ?? 0) * 330, zIndex: 25, display: 'flex', alignItems: 'center', gap: 16,
+      padding: '10px 30px 10px 10px', background: PAPER, border: `6px solid ${INK}`, borderRadius: 999,
+      boxShadow: `0 8px 0 ${INK}`, transform: `scale(${k}) rotate(${(1 - k) * -12 - 2}deg)`, transformOrigin: '20% 50%', opacity: Math.min(1, k * 2)}}>
+      <div style={{width: D, height: D, borderRadius: '50%', background: '#fff', border: `4px solid ${INK}`, overflow: 'hidden',
+        display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        {lg.src ? <Img src={staticFile(lg.src)} style={{width: D - 14, height: D - 14, objectFit: 'contain'}} />
+          : <span style={{fontFamily: FONT, fontWeight: 900, fontSize: lg.ticker.length > 4 ? 30 : 40, color: INK}}>{lg.ticker}</span>}
+      </div>
+      <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 52, color: INK, whiteSpace: 'nowrap'}}>{label}</span>
+    </div>
+  );
+};
+
 export const Story: React.FC<StoryProps> = (p) => {
   useFonts();
   const {width: W, height: H} = useVideoConfig();
@@ -331,6 +355,11 @@ export const Story: React.FC<StoryProps> = (p) => {
       {(p.cameos ?? []).map((c, i) => (
         <Sequence key={'c' + i} from={Math.round(c.t * p.fps)} durationInFrames={Math.max(1, Math.round(c.dur * p.fps))}>
           <CameoView c={c} W={W} H={H} />
+        </Sequence>
+      ))}
+      {(p.logos ?? []).map((lg, i) => (
+        <Sequence key={'l' + i} from={Math.round(lg.t * p.fps)} durationInFrames={Math.max(1, Math.round(lg.dur * p.fps))}>
+          <LogoView lg={lg} />
         </Sequence>
       ))}
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
