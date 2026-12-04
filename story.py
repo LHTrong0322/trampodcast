@@ -209,6 +209,8 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
                 continue
             if cur and f"logos/{tk}.png" in json.dumps(cur[-1]):   # hình đang có sẵn logo này: không bật huy hiệu góc trùng, đè chữ
                 continue
+            if tk in PL.NO_LOGO:   # Trọng 04/12: VN30/HOSE/VNDiamond không có logo, khung đã ghi tên bằng chữ: không bật huy hiệu góc
+                continue
             if at - last.get(tk, -99) < LOGO_AGAIN:
                 continue
             last[tk] = at

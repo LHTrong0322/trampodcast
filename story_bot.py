@@ -117,6 +117,11 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   ưu tiên lúc đang là cảnh (scene), tránh lúc bảng trắng.
 - Câu đầu (2 giây đầu) phải có hình mạnh nhất: con số sốc hoặc nghịch lý của câu mở, hiện ngay giây 0.
 - Câu cuối (kêu gọi bình luận, theo dõi): cảnh có Smart Penguin vẫy tay hoặc chỉ tay, hoặc board câu hỏi.
+- LUẬT CHỌN KIỂU HÌNH (Trọng 04/12, lần 4b bị chê nhiều cảnh làm dáng không nói gì):
+  câu giải thích khái niệm, cách làm, có con số -> board (hoặc scene có nhãn chữ nói đúng ý câu, nhãn số).
+  scene nhân vật biểu cảm chỉ cho câu kể chuyện, tình huống, cảm xúc; biểu cảm phải đúng nghĩa câu (không cho FOMO khóc ở câu trung tính).
+  split: CẢ 2 nửa phải có nhân vật hoặc đạo cụ ngay từ đầu, không nửa nào chỉ có phông trống.
+  Câu tóm tắt ("Tóm lại", "3 điều") -> board layout list liệt kê đủ các ý, mỗi ý 1 ô bật đúng lúc đọc tới.
 - Nhân vật: Smart Penguin là người dẫn và giải thích. FOMO đóng vai nhà đầu tư nhỏ lẻ (hoảng, tham, ngơ ngác), chỉ xuất hiện trên hình, KHÔNG nói: cả video 1 giọng kể Smart Penguin.
   Người thật chỉ dùng khi lời đọc nói về đúng người đó (buffett = Warren Buffett).
 - LUẬT SỐ 1 (Trọng 04/12): hình phải minh hoạ ĐÚNG thứ câu đang nói. Nói tới ai thì hình có người đó, nói tới vật gì thì có vật đó,
@@ -273,6 +278,104 @@ def add_sources(plan: dict, story: dict) -> int:
     return n
 
 
+# Trọng 04/12 (lần 4b): đạo diễn hay bỏ rơi con số (10%/năm, 2008 giảm 37%, $10K...) dù prompt đã dặn.
+# Máy tự kiểm: số nào đọc lên mà không có trên hình của câu đó thì chèn 1 bảng số đúng lúc đọc tới.
+_NUM = re.compile(r"(?<![\w.,])(\$?\d+(?:[.,]\d+)*(?:\s?[%KMBT]\b|%)?)(?![\w])")
+_DOWN = ("giảm", "sập", "mất", "thua", "lỗ", "rơi", "phá sản")
+_UP = ("tăng", "lãi", "thành", "lên", "hồi phục", "lập đỉnh")
+
+
+def spoken_numbers(text: str) -> list[tuple[str, int]]:
+    """Các con số người xem cần thấy trong 1 câu: [(số như hiện trên hình, vị trí trong câu)].
+    Bỏ số đếm nhỏ 1 đến 9 đứng trơn ("3 điều", "1 công ty") và số dính chữ (VN30, S&P 500 vẫn tính 500)."""
+    out = []
+    for m in _NUM.finditer(text):
+        tok = m.group(1).replace(" ", "")
+        if not tok.startswith("$") and not tok.endswith("%") and not tok[-1] in "KMBT":
+            plain = tok.replace(".", "").replace(",", "")
+            if not plain.isdigit() or int(plain) < 10:
+                continue
+        prev = text[:m.start()].split()[-1:] or [""]
+        if re.search(r"[A-Z&]", prev[0]) and not tok.startswith("$") and not tok.endswith("%"):   # tên chỉ số: S&P 500, Top 100
+            continue
+        out.append((S.money(tok), m.start()))
+    return out
+
+
+def _shot_blob(sh: dict) -> str:
+    """Toàn bộ chữ người xem thấy trên 1 cú hình (nhãn, tiêu đề, ô bảng, nhãn 2 nửa)."""
+    bits = [sh.get("title"), sh.get("label")]
+    bits += [lb.get("text") for lb in sh.get("labels") or []]
+    for it in sh.get("items") or []:
+        bits += [it.get("big"), it.get("text")]
+    for half in ("top", "bottom"):
+        if isinstance(sh.get(half), dict):
+            bits.append(_shot_blob(sh[half]))
+    return " ".join(S.money(str(b)) for b in bits if b)
+
+
+def _has_num(blob: str, tok: str) -> bool:
+    core = tok.lstrip("$")
+    return re.search(r"(?<![\d.,])" + re.escape(core) + r"(?![\d])", blob.replace(" %", "%")) is not None
+
+
+def _caption(text: str, pos: int, tok_len: int) -> str:
+    """Chú thích ngắn cho ô số: chữ ngay sau số (cùng vế câu, dừng trước số khác), không có thì chữ ngay trước. Năm thì để trống."""
+    tok = text[pos:pos + tok_len]
+    if re.fullmatch(r"(19|20)\d\d", tok):
+        return ""
+    rest = text[pos + tok_len:]
+    after = []
+    for w in rest[:re.search(r"[,.?!:;]|$", rest).start()].split():
+        if re.search(r"\d", w):
+            break
+        after.append(w)
+    if after:
+        return " ".join(after[:3]).strip(" ,.")[:30]
+    start = max(text.rfind(c, 0, pos) for c in ",.?!:;") + 1
+    before = []
+    for w in reversed(text[start:pos].split()):
+        if re.search(r"\d", w):
+            break
+        before.insert(0, w)
+    return " ".join(before[-3:]).strip(" ,.")[:30]
+
+
+def ensure_numbers(story: dict) -> list[str]:
+    """Chèn bảng số cho các số bị thiếu trên hình. Trả danh sách số đã chèn (để ghi log)."""
+    added = []
+    for ln in story.get("lines") or []:
+        shots = ln.get("shots") or []
+        if not shots or any(sh.get("kind") == "subscribe" for sh in shots):
+            continue
+        text = ln.get("text", "")
+        blob = " ".join(_shot_blob(sh) for sh in shots)
+        miss = [(tok, p) for tok, p in spoken_numbers(text) if not _has_num(blob, tok)]
+        if not miss:
+            continue
+        miss = miss[:3]
+        low = text.lower()
+        items = []
+        for k, (tok, p) in enumerate(miss):
+            word = text[p:].split()[0].rstrip(",.?!:;")
+            near = low[max(0, p - 30):p + 40]
+            color = "#E2504C" if any(w in near for w in _DOWN) else "#2E9D5B" if any(w in near for w in _UP) else "#FFC93C"
+            it = {"big": tok, "text": _caption(text, p, len(word)), "color": color}
+            if k:   # ô thứ 2, 3 bật đúng lúc đọc tới số của nó
+                it["at"] = word.strip(",.?!:;")
+            items.append(it)
+        board = {"kind": "board", "layout": "single" if len(items) == 1 else "row", "items": items, "value": "high",
+                 "at": text[miss[0][1]:].split()[0].strip(",.?!:;"), "_num": True}
+
+        def pos_of(sh, j):   # vị trí chữ bắt đầu cú hình trong câu (cú đầu tính từ 0)
+            k = low.find(str(sh.get("at") or "").lower()) if j and sh.get("at") else 0
+            return max(k, 0)
+        idx = max(1, sum(1 for j, sh in enumerate(shots) if pos_of(sh, j) <= miss[0][1]))
+        ln["shots"] = shots[:idx] + [board] + shots[idx:]
+        added += [tok for tok, _ in miss]
+    return added
+
+
 def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool = False, hints: str | None = None,
            title: str | None = None, cta: bool | None = None, extra: str = "", lines: list[str] | None = None) -> dict:
     """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ.
@@ -313,6 +416,9 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                        "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])
             continue
         story, dropped = _clean(story)
+        nums = ensure_numbers(story)
+        if nums:
+            print(f"   + máy chèn bảng số còn thiếu trên hình: {', '.join(nums)}", flush=True)
         if cta:
             import story_auto as SA
             cta = SA.cta_line(plan)

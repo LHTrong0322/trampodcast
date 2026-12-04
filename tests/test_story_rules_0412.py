@@ -27,3 +27,41 @@ def test_chi_so_vn_khong_co_logo_khong_bao_thieu():
 
 def test_khong_gioi_han_mon_ve():
     assert DK.MAX_NEW >= 1000
+
+
+def test_first_json_ignores_trailing_text():
+    import script_review as SR
+    assert SR.first_json('ok {"a": 1}\n\n{"b": 2} xong') == {"a": 1}
+    assert SR.first_json('{"a": {"b": [1, 2]}} ghi chú') == {"a": {"b": [1, 2]}}
+    assert SR.first_json("không có json") is None
+
+
+def test_no_corner_badge_for_vn_index():
+    import inspect, story
+    assert "if tk in PL.NO_LOGO:" in inspect.getsource(story)
+
+
+def test_spoken_numbers_skip_small_counts_and_index_names():
+    import story_bot as SB
+    got = [t for t, _ in SB.spoken_numbers("Hôm nay có 3 điều, 1 công ty, VN30 và S&P 500 tăng 10% từ 1957, bỏ $10K.")]
+    assert got == ["10%", "1957", "$10K"]
+
+
+def test_ensure_numbers_adds_board_for_missing_numbers():
+    import story_bot as SB
+    t = "Có năm giảm sâu, như năm 2008 giảm khoảng 37%, nhưng thị trường đã hồi phục và lập đỉnh mới."
+    st = {"lines": [{"text": t, "shots": [{"kind": "scene", "labels": [{"text": "Tim đập chân run"}]},
+                                           {"kind": "scene", "at": "hồi phục", "labels": [{"text": "Qua bão rồi"}]}]}]}
+    assert SB.ensure_numbers(st) == ["2008", "37%"]
+    shots = st["lines"][0]["shots"]
+    assert [s["kind"] for s in shots] == ["scene", "board", "scene"]   # bảng số nằm đúng giữa, trước "hồi phục"
+    assert shots[1]["at"] == "2008" and shots[1]["items"][1]["at"] == "37%"
+    assert shots[1]["items"][1]["color"] == "#E2504C"
+
+
+def test_ensure_numbers_keeps_line_when_numbers_shown():
+    import story_bot as SB
+    t = "Sau 30 năm, bạn bỏ ra tổng cộng $300K, nhưng tài khoản có thể lên khoảng $1.6M."
+    st = {"lines": [{"text": t, "shots": [{"kind": "board", "items": [{"big": "30"}, {"big": "$300K"}, {"big": "$1.6M"}]}]}]}
+    assert SB.ensure_numbers(st) == []
+    assert len(st["lines"][0]["shots"]) == 1

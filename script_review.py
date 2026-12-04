@@ -172,10 +172,23 @@ def run_claude(prompt: str, tools: str = "", turns: int = 6, timeout: int = 900)
     if tools:
         cmd += ["--allowedTools", tools]
     r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout)
-    m = re.search(r"\{.*\}", r.stdout, re.S)
-    if not m:
+    j = first_json(r.stdout)
+    if j is None:
         raise RuntimeError(f"Claude không trả JSON: {(r.stdout or r.stderr)[:300]}")
-    return json.loads(m.group(0))
+    return j
+
+
+def first_json(text: str):
+    """Lấy object JSON đầu tiên trong chữ (Claude đôi khi in thêm chữ hoặc object thứ 2 sau JSON -> lỗi 'Extra data')."""
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"\{", text or ""):
+        try:
+            obj, _ = dec.raw_decode(text, m.start())
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            return obj
+    return None
 
 
 def review(draft: str, source: str = "", lessons: str = "", fmt: str = "") -> dict:

@@ -213,12 +213,15 @@ const Half: React.FC<{s: HalfSpec; W: number; H: number; dur: number; top: boole
 const Split: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
   const {f, fps} = useT();
   const k = spring({frame: f, fps, config: {damping: 16, stiffness: 150}});
+  // Trọng 04/12: trước đây 2 nửa bay từ ngoài màn hình vào, khoảng 4 khung đầu chỉ thấy nền mực tối (chớp đen).
+  // Giờ 2 nửa đứng sẵn tại chỗ, chỉ nhích nhẹ vào giữa.
+  const nudge = (1 - k) * 120;
   return (
     <AbsoluteFill style={{background: INK}}>
-      <div style={{position: 'absolute', inset: 0, transform: `translateX(${(1 - k) * -W}px)`}}>
+      <div style={{position: 'absolute', inset: 0, transform: `translateX(${-nudge}px)`}}>
         {s.top ? <Half s={s.top} W={W} H={H} dur={s.dur} top /> : null}
       </div>
-      <div style={{position: 'absolute', inset: 0, transform: `translateX(${(1 - k) * W}px)`}}>
+      <div style={{position: 'absolute', inset: 0, transform: `translateX(${nudge}px)`}}>
         {s.bottom ? <Half s={s.bottom} W={W} H={H} dur={s.dur} top={false} /> : null}
       </div>
       <div style={WIDE ? {position: 'absolute', top: 0, bottom: 0, left: W / 2 - 7, width: 14, background: INK}

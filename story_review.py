@@ -46,6 +46,14 @@ CHẤM từng khung 1 đến 10:
   bình cầu thuỷ tinh không ai hiểu): tối đa 4 điểm.
 - CHỮ: số trên hình khớp số trong câu, nhãn ngắn có nghĩa, đúng chính tả tiếng Việt, không bị che, tràn, cắt.
 - BỐ CỤC: món không đè nhau, nhân vật không bị cắt mất mặt, khung không trống trơn, logo không đè chữ.
+- LUẬT CỨNG (Trọng 04/12, lần 4b bị chê "hình không khớp nội dung"), mỗi lỗi sau chặn trần điểm:
+  + Câu có con số (%, $, năm, số liệu) mà khung không hiện con số đó: tối đa 5.
+  + Khung hoặc 1 nửa khung chia đôi chỉ có phông trống, không nhân vật, không đạo cụ, không chữ: tối đa 4.
+  + Biểu cảm nhân vật ngược nghĩa câu (khóc, hoảng ở câu trung tính hay tin tốt; cười ở câu tin xấu): tối đa 5.
+  + Câu giải thích khái niệm, cách làm, con số mà chỉ có nhân vật đứng làm dáng, không chữ nào nói ý của câu: tối đa 5.
+  + Hình còn kể ý của câu TRƯỚC, chưa sang ý câu đang đọc: tối đa 5.
+  + Câu tóm tắt ("Tóm lại...") mà không có bảng liệt kê đủ các ý: tối đa 4.
+  Chấm như người xem lần đầu: tắt tiếng mà vẫn hiểu câu đang nói gì thì mới từ 8 điểm.
 - GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
   "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý
   với thẻ số ngay trước). Máy giữ khung high ít nhất 4 giây, khung low lướt 2,5 giây, khung none bị bỏ.
