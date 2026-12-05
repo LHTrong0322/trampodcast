@@ -299,8 +299,16 @@
  "thumb_kicker": "Sau 30 năm",
  "thumb_points": [],
  "thumb_vs": [
-  "Lương 20 triệu, nợ xe",
-  "Lương 20 triệu, 10,3 tỷ"
+  {
+   "label": "Hoàng",
+   "value": "Nợ xe",
+   "tone": "down"
+  },
+  {
+   "label": "Nam",
+   "value": "10,3 tỷ",
+   "tone": "up"
+  }
  ],
  "thumb_before": null,
  "thumb_after": null,
