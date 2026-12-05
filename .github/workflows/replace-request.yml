@@ -1,0 +1,77 @@
+name: Thay short đã hẹn giờ bằng bản dựng lại (file replace-requests/thay.json)
+
+# Trọng 05/12 ("Thay đi"): thay 2 short index fund đã hẹn giờ bằng bản khuôn kể chuyện dựng lại.
+# Đẩy file replace-requests/thay.json {"tag": "...", "items": [{"run_id", "file", "item", "plan"}]} thì workflow này:
+#   1. lấy từng video (file trong gói dialogue-video của lượt dựng run_id), đưa vào Release insight-<tag>
+#      tên smart-penguin-<tag>-r3-<item>-9x16.mp4 (file cũ giữ nguyên, máy đặt lịch tự chọn file mới)
+#   2. social_schedule.py replace: xoá video YouTube và Reel Facebook cũ CÒN ĐANG HẸN GIỜ, tải bản mới với đúng tiêu đề, mô tả, giờ cũ
+# Không đụng workflow khác. Quay lại: xoá file này.
+
+on:
+  push:
+    branches: [main]
+    paths: ["replace-requests/*.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: social-schedule
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
+      - name: Cài ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Lấy video từ lượt dựng, đưa vào Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'EOF'
+          import json, os, subprocess
+          from pathlib import Path
+          req = json.loads(Path("replace-requests/thay.json").read_text(encoding="utf-8"))
+          tag, repo = req["tag"], os.environ["GITHUB_REPOSITORY"]
+          rel = Path("rel_new")
+          rel.mkdir(exist_ok=True)
+          plans = []
+          for it in req["items"]:
+              art = Path(f"art_{it['run_id']}")
+              if not art.exists():
+                  subprocess.run(["gh", "run", "download", str(it["run_id"]), "-R", repo, "-n", "dialogue-video", "-D", str(art)], check=True)
+              dst = rel / f"smart-penguin-{tag}-r3-{it['item']}-9x16.mp4"
+              dst.write_bytes((art / it["file"]).read_bytes())
+              plans.append(it["plan"])
+          subprocess.run(["gh", "release", "upload", f"insight-{tag}", *map(str, rel.iterdir()), "-R", repo, "--clobber"], check=True)
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("PLANS=" + ",".join(plans) + "\n")
+          print("Đã đưa vào Release:", [p.name for p in rel.iterdir()])
+          EOF
+      - name: Xoá bản cũ đang hẹn giờ, đặt lịch bản mới
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python social_schedule.py replace "$PLANS"
+      - name: Lưu trạng thái
+        if: always()
+        run: |
+          git config user.name "tram-podcast-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add scripts/posts/*.state.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Trạng thái thay short $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

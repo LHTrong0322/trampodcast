@@ -158,6 +158,8 @@ def post(plan_path: Path):
                             "defaultLanguage": "vi", "defaultAudioLanguage": "vi"},
                 "status": {"privacyStatus": "private", "publishAt": y["publish_at"], **SU.YT_STATUS_BASE}}
         same = yt_existing(tok, y["title"][:100])
+        if same in st.get("replaced_yt", []):   # bản cũ vừa xoá (lệnh replace) có thể còn trong danh sách vài phút: không dùng lại
+            same = None
     if y and not st.get("yt_id") and same:   # lần chạy trước đã tải lên nhưng chưa kịp lưu trạng thái: dùng lại, không tải trùng
         st["yt_id"] = same
         save()
@@ -355,6 +357,53 @@ def comments():
         sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def replace(plan_path: Path):
+    """Trọng 05/12 ("Thay đi"): thay short đã hẹn giờ bằng bản dựng lại. Xoá video YouTube và Reel Facebook cũ còn đang hẹn giờ
+    (chưa công khai), xoá id trong trạng thái, rồi post() tải bản mới (Release có file mới) với đúng tiêu đề, mô tả, giờ cũ.
+    Chạy lại sau khi lỗi giữa chừng vẫn an toàn: id cũ đã xoá thì không xoá lại."""
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    sp = _state_path(plan_path)
+    st = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    y, fb = plan.get("youtube") or {}, plan.get("facebook") or {}
+    now_utc = datetime.now(timezone.utc)
+    if y.get("publish_at") and datetime.fromisoformat(y["publish_at"].replace("Z", "+00:00")) <= now_utc + timedelta(minutes=30):
+        raise RuntimeError(f"{plan_path.name}: sắp hoặc đã tới giờ đăng YouTube, không thay nữa")
+    if fb.get("publish_unix") and fb["publish_unix"] <= now_utc.timestamp() + 1800:
+        raise RuntimeError(f"{plan_path.name}: sắp hoặc đã tới giờ đăng Facebook, không thay nữa")
+    report = []
+    if st.get("yt_id"):
+        tok = SU._yt_token()
+        info = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "status", "id": st["yt_id"]},
+                            headers={"Authorization": f"Bearer {tok}"}, timeout=60).json().get("items") or []
+        if info and info[0]["status"].get("privacyStatus") != "private":
+            raise RuntimeError(f"YouTube {st['yt_id']} đã công khai, không xoá")
+        r = requests.delete("https://www.googleapis.com/youtube/v3/videos", params={"id": st["yt_id"]},
+                            headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+        if not (r.ok or r.status_code == 404):
+            raise RuntimeError(f"YouTube xoá bản cũ lỗi ({r.status_code}): {r.text[:300]}")
+        report.append(f"YouTube: đã xoá bản cũ đang hẹn giờ {st['yt_id']}")
+        st.setdefault("replaced_yt", []).append(st.pop("yt_id"))
+        for k in ("thumb_ok", "asr_removed"):
+            st.pop(k, None)
+        sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    if st.get("fb_id"):
+        tok = os.environ["FB_PAGE_TOKEN"].strip()
+        r = requests.delete(f"https://graph.facebook.com/{FB}/{st['fb_id']}", params={"access_token": tok}, timeout=60)
+        if not (r.ok or r.status_code == 404):
+            raise RuntimeError(f"Facebook xoá Reel cũ lỗi ({r.status_code}): {r.text[:300]}")
+        report.append(f"Facebook: đã xoá Reel cũ đang hẹn giờ {st['fb_id']}")
+        st.setdefault("replaced_fb", []).append(st.pop("fb_id"))
+        for k in ("fb_caption_clean", "fb_thumb_ok"):
+            st.pop(k, None)
+        sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    st["comments_done"] = []
+    st.pop("tiktok_sent", None)
+    sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    for line in report:
+        print("KẾT QUẢ:", line, flush=True)
+    post(plan_path)
+
+
 def now(plan_path: Path):
     """Trọng 24/11 "sớm hơn được không": bài đã đặt lịch thì đưa lên NGAY (YouTube công khai, Reel Facebook đăng luôn),
     dời giờ bình luận về bây giờ."""
@@ -417,6 +466,16 @@ if __name__ == "__main__":
         for one in [x.strip() for x in sys.argv[2].split(",") if x.strip()]:
             try:
                 post(Path(one))
+            except Exception as ex:
+                print("LỖI", one, ex)
+                errs.append(one)
+        if errs:
+            raise SystemExit(f"Lỗi ở: {', '.join(errs)}")
+    elif sys.argv[1] == "replace":
+        errs = []
+        for one in [x.strip() for x in sys.argv[2].split(",") if x.strip()]:
+            try:
+                replace(Path(one))
             except Exception as ex:
                 print("LỖI", one, ex)
                 errs.append(one)

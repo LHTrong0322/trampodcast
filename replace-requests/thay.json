@@ -1,0 +1,8 @@
+{
+ "tag": "20261123-1718",
+ "note": "Trọng 05/12 'Thay đi': thay 2 short index fund đã hẹn giờ (6/12 và 8/12 19:00) bằng bản khuôn kể chuyện lần 3",
+ "items": [
+  {"run_id": 47490728578, "file": "video.mp4", "item": "short1", "plan": "scripts/posts/20261123-1718-s1.json"},
+  {"run_id": 47486680176, "file": "short2.mp4", "item": "short2", "plan": "scripts/posts/20261123-1718-s2.json"}
+ ]
+}
