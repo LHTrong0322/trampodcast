@@ -419,6 +419,14 @@
       "vi": "Warren Buffett, cụ ông đeo kính, mặc vest",
       "en": "Warren Buffett, elderly man with glasses in a suit, hand-drawn style",
       "person": true
+    },
+    "coin_fee_big": {
+      "vi": "đống tiền phí lớn",
+      "en": "large pile of coins"
+    },
+    "coin_fee_small": {
+      "vi": "đồng tiền phí nhỏ",
+      "en": "single small coin"
     }
   },
   "cameos": {
