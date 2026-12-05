@@ -427,6 +427,10 @@
     "coin_fee_small": {
       "vi": "đồng tiền phí nhỏ",
       "en": "single small coin"
+    },
+    "bankrupt_company_cross": {
+      "vi": "Biển hoặc dấu X đỏ gạch chéo lên logo công ty phá sản",
+      "en": "Red cross-out X stamp over a company logo, bankrupt"
     }
   },
   "cameos": {
