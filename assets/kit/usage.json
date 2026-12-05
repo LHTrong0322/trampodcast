@@ -1,0 +1,88 @@
+[
+ {
+  "key": "f28428a9562a",
+  "at": "2026-12-04T16:36Z",
+  "title": "Bitcoin sập 15% vì FUD lượng tử, bottom?",
+  "sets": [
+   "bank_hall",
+   "city_night",
+   "office",
+   "studio",
+   "trade_night",
+   "trading_floor"
+  ],
+  "props": [
+   "candles_down",
+   "crowd_panic",
+   "fire",
+   "hacker_mask",
+   "laptop_chart",
+   "lock",
+   "money_bag",
+   "quantum_computer",
+   "safe",
+   "shield",
+   "wallet"
+  ]
+ },
+ {
+  "key": "d7b82ab3bacc",
+  "at": "2026-12-05T06:25Z",
+  "title": "Index fund: vì sao 79% chuyên gia thua?",
+  "sets": [
+   "bank_hall",
+   "studio",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "buffett_wife",
+   "etf_basket",
+   "failed_company_card",
+   "index_fund",
+   "shield"
+  ]
+ },
+ {
+  "key": "ed9964644c43",
+  "at": "2026-12-05T11:20Z",
+  "title": "3 bài học đắt giá nhất cụ Buffett để lại",
+  "sets": [
+   "bank_hall",
+   "home",
+   "park",
+   "street",
+   "studio",
+   "trade_night",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "books",
+   "burger_breakfast",
+   "candles_down",
+   "candles_up",
+   "crowd_panic",
+   "gift_box",
+   "heart",
+   "hourglass",
+   "house",
+   "lightbulb",
+   "money_bag",
+   "poison_bottle",
+   "question",
+   "rocket",
+   "snowball"
+  ]
+ },
+ {
+  "key": "48a8d55e6787",
+  "at": "2026-12-05T11:33Z",
+  "title": "BTC sập",
+  "sets": [
+   "street",
+   "studio"
+  ],
+  "props": []
+ }
+]

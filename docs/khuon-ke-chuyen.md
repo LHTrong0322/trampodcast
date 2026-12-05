@@ -83,3 +83,13 @@ Trọng chê "nội dung và hình ảnh chẳng liên quan" (nói vợ cụ Buf
 - Chạy ở: video dài (story_long), short cắt ra, tin nóng (news_flash.build_story). Tắt: biến môi trường STORY_REVIEW=0.
 - Logo chỉ số, sàn Việt Nam (VN30, HOSE, VNDiamond...) máy không tự tải: tin Telegram báo "THIẾU LOGO", Trọng gửi file PNG vào `assets/logos/<MÃ>.png`.
 - Thử trên Mac: `STORY_ASK=gpt python story_review.py <kế hoạch.json> <kịch bản hình.json> <thư mục> wide`.
+
+## Mỗi video có cảnh mới (05/12/2026)
+
+Trọng duyệt Buffett lần 6 và dặn: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán, cần vẽ thêm".
+
+- `assets/kit/usage.json`: nhật ký phông, đạo cụ của 60 video gần nhất (`story_bot._record` ghi sau mỗi lần đạo diễn, bot chấm làm lại vài câu thì không ghi).
+- Danh sách phông gửi đạo diễn có nhãn "[đã dùng N/10 video gần nhất]" hoặc "[MỚI, chưa dùng gần đây]"; luật ĐA DẠNG CẢNH: ưu tiên phông mới hoặc ít dùng, phông dùng nhiều chỉ 1 cú hình, bảng trắng 1 ô tối đa 2 cái.
+- Đạo diễn được khai báo PHÔNG mới (`"new": [{"kind": "set", ...}]`), máy vẽ ngay bằng Codex theo tờ mẫu nét (`draw_kit.draw_new`), tối đa `MAX_NEW_SETS` = 2 phông mỗi lượt; video dài vẽ thêm bản ngang.
+- `save_kit.sh` lưu phông mới (sets, sets_wide) và nhật ký về nhánh main để video sau dùng lại.
+- Quay lại như cũ: đặt `MAX_NEW_SETS = 0` trong draw_kit.py (đạo diễn không được vẽ phông mới), hoặc `STORY_DRAW=0` để tắt vẽ thêm hoàn toàn.

@@ -85,7 +85,10 @@ def split_lines(text: str, max_words: int = MAX_LINE_WORDS) -> list[str]:
 def kit_catalog() -> str:
     kit, cast = S.load_kit(), D.load_cast()
     import mascot as MS
-    sets = "\n".join(f"  {k}: {v.get('vi', '')}" for k, v in kit["sets"].items() if S.set_file(kit, k))
+    import draw_kit as DK
+    used, _, nvid = DK.recent_counts()   # Trọng 05/12: cho đạo diễn thấy phông nào đã dùng nhiều gần đây để tránh lặp
+    sets = "\n".join(f"  {k}: {v.get('vi', '')}" + (f"  [đã dùng {used[k]}/{nvid} video gần nhất]" if used.get(k) else "  [MỚI, chưa dùng gần đây]")
+                     for k, v in kit["sets"].items() if S.set_file(kit, k))
     props = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items()
                       if not k.startswith("_") and not v.get("hide") and (S.KIT / "props" / f"{k}.png").exists())
     ppl = [f"  penguin (Smart Penguin, MC của kênh, kính râm, áo blouse): {', '.join(sorted(MS.poses()))}"]
@@ -131,6 +134,10 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
          layout: single (1 ô to), row (2 ô so sánh), list (3 ô), steps (các bước có mũi tên, cho phép tính, quy trình).
   split: chia trên dưới, 2 cảnh đối lập (người sợ / người tham, trước / sau, retail / cá voi), mỗi nửa 1 nhãn.
 - 2 cú hình liền nhau KHÔNG dùng cùng phông, cả video dùng ít nhất 3 phông khác nhau. Không lặp 1 nhân vật/tư thế quá 2 lần.
+- ĐA DẠNG CẢNH (Trọng 05/12: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán"):
+  ưu tiên phông ghi [MỚI, chưa dùng gần đây] hoặc dùng ít; phông đã dùng ở nhiều video gần đây thì hạn chế (tối đa 1 cú hình).
+  Cảnh hợp nội dung hơn mà bộ chưa có (vd văn phòng sàn Binance, phòng họp Fed, hầm đào coin, nhà máy chip, cửa hàng vàng) thì khai báo phông mới, xem luật vẽ thêm bên dưới.
+  Bảng trắng (board) chỉ 1 ô là khung trống trơn, người xem chán: tối đa 2 cái cả video; ý có 1 con số thì ưu tiên scene có nhân vật + đạo cụ + nhãn số to.
 - Nhãn chữ trên cảnh phải THÊM ý (kết luận, cảm xúc, con số), không chép lại đúng cụm vừa đọc.
 - Smart Penguin thò vào góc (cameo) tối đa 2 lần cả video, đúng lúc có câu đùa, câu bất ngờ hay câu hỏi người xem,
   ưu tiên lúc đang là cảnh (scene), tránh lúc bảng trắng.
@@ -179,7 +186,7 @@ CÁC CÂU ĐỌC (đánh số, giữ đúng thứ tự):
 {lines}
 
 Trả về JSON: {{"lines": [{{"n": 1, "shots": [...], "cameo": {{"at": "...", "pose": "<tư thế penguin>", "side": "left|right", "dur": 2.4}} hoặc null}}],
- "new": [{{"id": "buffett_wife", "kind": "person|prop", "vi": "vợ cụ Buffett", "en": "an elderly lady in a pearl necklace and cardigan"}}],
+ "new": [{{"id": "buffett_wife", "kind": "person|prop|set", "vi": "vợ cụ Buffett", "en": "an elderly lady in a pearl necklace and cardigan"}}],
  "wish": [{{"id": "...", "vi": "...", "en": "..."}}]}}
 Số phần tử "lines" phải đúng bằng số câu đọc."""
 
@@ -430,6 +437,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
     Mặc định: short thứ n của kế hoạch, khung dọc, kết bằng cảnh like + đăng ký kênh.
     Video dài (story_long.py): truyền text từng phần, wide=True, cta=False, extra = dặn riêng cho phần đó."""
     ask = ask or _ask
+    redo = lines is not None   # bot chấm khung gọi làm lại vài câu: không ghi nhật ký cảnh (đã ghi cả video lúc đầu)
     if cta is None:
         cta = text is None
     # Trọng 04/12: câu kết không đọc short_cta trơn nữa, mà là cảnh kêu gọi like + đăng ký có giá trị (story_auto.cta_line)
@@ -463,7 +471,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
             continue
         want = [x for x in res.get("new") or [] if isinstance(x, dict)]
         if want:
-            draw_wanted(want)
+            draw_wanted(want, wide=wide)
         story = {"kind": "story", "title": plan.get("title", ""),
                  "lines": [{"text": t, "shots": g.get("shots") or [], **({"cameo": g["cameo"]} if g.get("cameo") else {})}
                            for t, g in zip(lines, got)]}
@@ -485,6 +493,8 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
         add_sources(plan, story)
         story["wish"] = res.get("wish") or []
         story["dropped"] = dropped
+        if not redo:
+            _record(story, title or plan.get("title", ""), lines)
         return story
     raise RuntimeError("đạo diễn hình trả sai số câu 2 lần")
 
@@ -493,14 +503,44 @@ MISSING_LOGOS: list[str] = []   # dự án được nhắc mà kho chưa có log
 _DRAWN: list[str] = []   # món đã vẽ thêm trong lượt chạy này (cả video dài nhiều khối dùng chung hạn mức)
 
 
+def _record(story: dict, title: str, lines: list[str]) -> None:
+    """Trọng 05/12: ghi phông, đạo cụ video này dùng (assets/kit/usage.json) để video sau đạo diễn tránh lặp."""
+    import draw_kit as DK
+    sets, props = [], []
+
+    def scene(sc: dict):
+        if sc.get("set"):
+            sets.append(sc["set"])
+        props.extend(t.get("id", "") for t in sc.get("things") or [] if "/" not in t.get("id", "/"))
+    for ln in story.get("lines") or []:
+        for sh in ln.get("shots") or []:
+            scene(sh)
+            for half in ("top", "bottom"):
+                if isinstance(sh.get(half), dict):
+                    scene(sh[half])
+    if not sets:
+        return
+    import hashlib
+    key = hashlib.md5((title + "|" + (lines[0] if lines else "")).encode()).hexdigest()[:12]
+    try:
+        DK.record_usage(key, title, sets, props)
+    except Exception as ex:   # ghi nhật ký hỏng không được làm hỏng video
+        print("   ! ghi nhật ký cảnh lỗi:", str(ex)[:120], flush=True)
+
+
 def new_rule() -> str:
     import draw_kit as DK
     left = DK.MAX_NEW - len(_DRAWN)
     if left > 0 and DK.can_draw():
+        n_sets = DK.MAX_NEW_SETS - sum(1 for x in _DRAWN if x in S.load_kit()["sets"])
         return ("Người hoặc vật lời đọc nói tới mà bộ CHƯA có món đúng nghĩa (vd vợ cụ Buffett, quỹ Vanguard, cô giáo, ngôi nhà mơ ước): "
                 f"KHAI BÁO món mới trong \"new\" (id tiếng Anh viết thường nối bằng _, kind person cho người, "
                 "en là mô tả tiếng Anh để vẽ) và DÙNG LUÔN id đó trong hình. Máy vẽ ngay theo đúng nét của bộ. "
-                "Người thật vẽ thành penguin kiểu Pudgy thân thiện. Chỉ khai báo khi bộ thật sự không có món nào đúng nghĩa.")
+                "Người thật vẽ thành penguin kiểu Pudgy thân thiện. Chỉ khai báo khi bộ thật sự không có món nào đúng nghĩa."
+                + (f"\n  VẼ THÊM PHÔNG (Trọng 05/12): video này NÊN khai báo 1 đến {n_sets} phông MỚI hợp nội dung (kind set, "
+                   "en là mô tả tiếng Anh 1 nơi chốn cụ thể, trống người, sàn trống ở giữa, KHÔNG chữ, KHÔNG logo) và dùng luôn cho 1 đến 2 cú hình, "
+                   "để mỗi video có cảnh mới. Chỉ nơi chốn hợp chủ đề kênh (crypto, tiền, chứng khoán, vĩ mô, đầu tư), không trùng phông đã có."
+                   if n_sets > 0 else ""))
     return ("Bộ thiếu món đúng nghĩa thì kể bằng board (chữ, số, logo) thay vì dùng món lạc nghĩa, "
             "và ghi món mong muốn vào \"wish\" để lần sau vẽ thêm vào bộ.")
 
@@ -558,14 +598,14 @@ def logo_note(lines: list[str]) -> str:
     return ("\n\nDỰ ÁN ĐƯỢC NHẮC (hình của câu đó phải có logo thật, làm icon bảng hoặc món trong cảnh):\n" + "\n".join(hits[:20])) if hits else ""
 
 
-def draw_wanted(want: list[dict]) -> list[str]:
+def draw_wanted(want: list[dict], wide: bool = False) -> list[str]:
     import draw_kit as DK
     left = DK.MAX_NEW - len(_DRAWN)
     if left <= 0 or not DK.can_draw():
         return []
     kit = S.load_kit()
-    todo = [w for w in want if DK._new_id(w.get("id", "")) not in kit["props"]][:left]
-    done = DK.draw_new(todo) if todo else []
+    todo = [w for w in want if DK._new_id(w.get("id", "")) not in kit["props"] and DK._new_id(w.get("id", "")) not in kit["sets"]][:left]
+    done = DK.draw_new(todo, wide=wide) if todo else []
     _DRAWN.extend(done)
     return done
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Trọng 04/12: món mới máy vẽ trong lúc dựng (draw_kit.draw_new) và logo mới tải được lưu về nhánh main,
+# Trọng 04/12 (05/12 thêm phông mới + nhật ký phông đã dùng): món mới máy vẽ trong lúc dựng (draw_kit.draw_new) và logo mới tải được lưu về nhánh main,
 # để video sau dùng lại, không vẽ lại. Gộp vào bản main MỚI NHẤT (không ghi đè món người khác vừa thêm).
 # Không có món mới thì không làm gì. Lỗi ở đây không làm hỏng video (workflow gọi với "|| true").
 set -u
-if git diff --quiet -- assets/kit/kit.json && [ -z "$(git ls-files --others --exclude-standard assets/kit/props assets/logos)" ]; then
+if git diff --quiet -- assets/kit/kit.json assets/kit/usage.json && [ -z "$(git ls-files --others --exclude-standard assets/kit/props assets/kit/sets assets/kit/sets_wide assets/kit/usage.json assets/logos)" ]; then
   echo "Không có món mới vẽ thêm"
   exit 0
 fi

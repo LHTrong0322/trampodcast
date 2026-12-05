@@ -104,15 +104,83 @@ def _new_id(x: str) -> str:
     return re.sub(r"[^a-z0-9_]", "", re.sub(r"[\s-]+", "_", str(x).strip().lower()))[:40]
 
 
-def draw_new(items: list[dict]) -> list[str]:
+MAX_NEW_SETS = 2   # Trọng 05/12: mỗi lượt chạy vẽ thêm tối đa 2 phông mới (phông tốn lượt vẽ hơn đạo cụ)
+USAGE = KIT / "usage.json"   # phông, đạo cụ từng video đã dùng: để đạo diễn tránh lặp cảnh quen
+
+
+def _set_job(name: str, en: str, wide: bool) -> list[dict]:
+    """Phông mới: bản dọc 2:3 theo tờ mẫu nét; video dài thì vẽ thêm bản ngang từ chính bản dọc (cùng 1 nơi)."""
+    vert = KIT / "sets" / f"{name}.jpg"
+    jobs_ = [{"id": f"bg/set_{name}", "key": name, "kind": "sets", "ref": SHEET, "dst": vert.with_suffix(".png"), "jpg": True,
+              "size": "1024x1536",
+              "prompt": STYLE + f"Vertical 2:3 empty background set: {en}. Eye-level view, the floor or ground "
+                        "fills the bottom third and is flat and EMPTY in the middle so characters can stand on "
+                        "it later. No characters, no animals, no people." + NO_TEXT}]
+    if wide:
+        jobs_.append({"id": f"bg/wide_{name}", "key": name, "kind": "wide", "ref": vert,
+                      "dst": (KIT / "sets_wide" / f"{name}.jpg").with_suffix(".png"), "jpg": True, "size": "1536x1024",
+                      "prompt": ("Redraw the attached vertical scene as a WIDE horizontal 3:2 view of the SAME place: same objects, "
+                                 "same colors, same lighting, EXACTLY the same flat cartoon art style and outline weight, "
+                                 "simply extended to the left and right. Eye-level view, the floor or ground fills the bottom "
+                                 "third and is flat and EMPTY in the middle so characters can stand on it. No characters, "
+                                 "no animals, no people." + NO_TEXT)})
+    return jobs_
+
+
+def _save_drawn(j: dict) -> None:
+    from PIL import Image
+    if j.get("jpg"):   # phông: lưu JPG cho nhẹ repo
+        Image.open(j["dst"]).convert("RGB").save(j["dst"].with_suffix(".jpg"), quality=88, optimize=True, progressive=True)
+        j["dst"].unlink()
+    else:
+        im = Image.open(j["dst"])
+        im.thumbnail((768, 768), Image.LANCZOS)
+        im.save(j["dst"], optimize=True)
+
+
+def load_usage() -> list[dict]:
+    try:
+        return json.loads(USAGE.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+
+def record_usage(key: str, title: str, sets: list[str], props: list[str]) -> None:
+    """Ghi phông, đạo cụ 1 video đã dùng (cùng key thì ghi đè, vd đạo diễn làm lại sau khi bot chấm). Giữ 60 video gần nhất."""
+    from datetime import datetime, timezone
+    rows = [r for r in load_usage() if r.get("key") != key]
+    rows.append({"key": key, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "title": title[:80],
+                 "sets": sorted(set(sets)), "props": sorted(set(props))})
+    USAGE.write_text(json.dumps(rows[-60:], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def recent_counts(n: int = 10) -> tuple[dict, dict, int]:
+    """Số video (trong n video gần nhất) đã dùng từng phông, từng đạo cụ. Trả (phông, đạo cụ, số video)."""
+    from collections import Counter
+    rows = sorted(load_usage(), key=lambda r: r.get("at", ""))[-n:]
+    return (Counter(x for r in rows for x in r.get("sets", [])), Counter(x for r in rows for x in r.get("props", [])), len(rows))
+
+
+def draw_new(items: list[dict], wide: bool = False) -> list[str]:
     """Trọng 04/12: đạo diễn khai báo món chưa có trong bộ (vd vợ cụ Buffett) -> vẽ NGAY theo đúng tờ mẫu nét, thêm vào kit.json
-    để dùng luôn và dùng lại cho video sau. items: [{"id", "kind": "person"|"prop", "vi", "en"}]. Trả danh sách id vẽ được."""
+    để dùng luôn và dùng lại cho video sau. items: [{"id", "kind": "person"|"prop"|"set", "vi", "en"}]. Trả danh sách id vẽ được.
+    Trọng 05/12: kind "set" là PHÔNG mới (cảnh lặp mãi vài phông quen thì người xem chán), tối đa MAX_NEW_SETS mỗi lượt."""
     kit = load()
     todo = []
+    n_sets = 0
     for it in items[:MAX_NEW]:
         name = _new_id(it.get("id", ""))
         en = str(it.get("en") or "").strip()
-        if not name or not en or name in kit["props"]:
+        if not name or not en or name in kit["props"] or name in kit["sets"]:
+            continue
+        if it.get("kind") == "set":
+            if n_sets >= MAX_NEW_SETS:
+                continue
+            n_sets += 1
+            sj = _set_job(name, en, wide)
+            sj[0]["entry"] = {"vi": str(it.get("vi") or name)[:80], "en": en[:300]}
+            sj[0]["then"] = sj[1:]
+            todo.append(sj[0])
             continue
         person = it.get("kind") == "person"
         if person and DC.PUDGY_SHEET.exists():   # Trọng 05/12: người vẽ theo dàn Pudgy đã duyệt, không theo tờ mẫu nét chung
@@ -135,10 +203,13 @@ def draw_new(items: list[dict]) -> list[str]:
         try:
             ok = DC.codex_draw(j, logd)
             if ok:
-                from PIL import Image
-                im = Image.open(j["dst"])
-                im.thumbnail((768, 768), Image.LANCZOS)
-                im.save(j["dst"], optimize=True)
+                _save_drawn(j)
+                for k in j.get("then") or []:   # bản ngang của phông mới: hỏng thì video dài dùng tạm bản dọc
+                    try:
+                        if DC.codex_draw(k, logd):
+                            _save_drawn(k)
+                    except Exception as ex:
+                        print("   ! vẽ bản ngang", k["key"], "lỗi:", str(ex)[:200], flush=True)
             return ok
         except Exception as ex:
             print("   ! vẽ", j["key"], "lỗi:", str(ex)[:200], flush=True)
@@ -151,7 +222,7 @@ def draw_new(items: list[dict]) -> list[str]:
     done = []
     for j, ok in zip(todo, oks):
         if ok:
-            kit["props"][j["key"]] = j["entry"]
+            kit["sets" if j["kind"] == "sets" else "props"][j["key"]] = j["entry"]
             done.append(j["key"])
     (KIT / "kit.json").write_text(json.dumps(kit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"   Vẽ xong {len(done)}/{len(todo)} món", flush=True)
@@ -174,6 +245,30 @@ def sync_to(other: Path) -> int:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(f, dst)
         n += 1
+    for name, entry in mine["sets"].items():   # Trọng 05/12: phông mới vẽ khi dựng
+        f = KIT / "sets" / f"{name}.jpg"
+        if name in theirs["sets"] or "file" in entry or not f.exists():
+            continue
+        theirs["sets"][name] = entry
+        for sub in ("sets", "sets_wide"):
+            g = KIT / sub / f"{name}.jpg"
+            if g.exists():
+                dst = other / "assets" / "kit" / sub / g.name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(g, dst)
+        n += 1
+    if USAGE.exists():   # gộp nhật ký phông/đạo cụ đã dùng (theo key, không mất dòng của lượt khác)
+        up = other / "assets" / "kit" / "usage.json"
+        try:
+            rows = json.loads(up.read_text(encoding="utf-8")) if up.exists() else []
+        except Exception:
+            rows = []
+        keys = {r.get("key") for r in rows}
+        add = [r for r in load_usage() if r.get("key") not in keys]
+        if add:
+            rows = sorted(rows + add, key=lambda r: r.get("at", ""))[-60:]
+            up.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            n += len(add)
     for f in (ROOT / "assets" / "logos").glob("*.png"):   # logo mới tải
         dst = other / "assets" / "logos" / f.name
         if not dst.exists():

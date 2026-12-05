@@ -227,7 +227,7 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
     """Đạo diễn làm lại đúng các câu bad theo góp ý. Trả {chỉ số câu: câu mới}."""
     import story_bot as SB
     if need:
-        SB.draw_wanted(need)
+        SB.draw_wanted(need, wide=wide)
     notes = []
     for n, li in enumerate(bad, 1):
         ln = story["lines"][li]
