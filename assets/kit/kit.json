@@ -431,6 +431,32 @@
     "bankrupt_company_cross": {
       "vi": "Biển hoặc dấu X đỏ gạch chéo lên logo công ty phá sản",
       "en": "Red cross-out X stamp over a company logo, bankrupt"
+    },
+    "falling_price_dominoes": {
+      "vi": "Các quân domino đổ theo bậc giá",
+      "en": "A row of domino tiles tipping into one another down a descending red price staircase, with no text or numbers, in the channel’s friendly cartoon style"
+    },
+    "clipboard_checklist": {
+      "vi": "Bảng kẹp giấy có hai ô đánh dấu",
+      "en": "A simple clipboard with two empty checkboxes and two short horizontal strokes, with no words or numbers, in the channel’s friendly cartoon style"
+    },
+    "analyst_100y": {
+      "vi": "100y, trưởng bộ phận nghiên cứu Four Pillars",
+      "en": "A friendly Pudgy-style penguin avatar representing the pseudonymous Four Pillars research lead 100y, holding an open Bitcoin market research notebook, with no invented human likeness or text",
+      "person": true
+    },
+    "domino_chain": {
+      "vi": "Dãy quân domino đang đổ",
+      "en": "A side-on chain of large ivory domino tiles with black pips, arranged on descending steps and visibly toppling in sequence from left to right. Transparent background."
+    },
+    "researcher_100y": {
+      "vi": "100y, Head of Research tại Four Pillars",
+      "en": "A friendly Pudgy-style penguin representing crypto researcher 100y, dressed in a simple navy blazer and holding an open research notebook, with an attentive expression.",
+      "person": true
+    },
+    "four_pillars_nameplate": {
+      "vi": "Biển tên Four Pillars",
+      "en": "A clean office nameplate reading Four Pillars in large high-contrast lettering, with Head of Research as a smaller line. Use plain typography without a fabricated emblem."
     }
   },
   "cameos": {
