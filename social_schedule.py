@@ -483,7 +483,8 @@ if __name__ == "__main__":
             raise SystemExit(f"Lỗi ở: {', '.join(errs)}")
     elif sys.argv[1] == "now":
         now(Path(sys.argv[2]))
-    elif sys.argv[1] == "retime":
-        retime(Path(sys.argv[2]))
+    elif sys.argv[1] == "retime":   # Trọng 05/12: dời nhiều bài 1 lượt (plan cách nhau dấu phẩy)
+        for one in [x.strip() for x in sys.argv[2].split(",") if x.strip()]:
+            retime(Path(one))
     else:
         comments()
