@@ -215,14 +215,22 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
                 continue
             if at - last.get(tk, -99) < LOGO_AGAIN:
                 continue
+            # Trọng 05/12: 1 câu nhắc liền nhiều tên (Apple, Microsoft, Nvidia) thì chỉ bật 1 huy hiệu, không xếp 2, 3 cái cạnh nhau.
+            # Sang câu khác mà huy hiệu cũ còn hiện thì tắt sớm huy hiệu cũ, mỗi lúc chỉ 1 cái.
+            on = [o for o in out if o["t"] < at + LOGO_DUR and at < o["t"] + o["dur"]]
+            if any(o["_line"] == i for o in on):
+                continue
+            for o in on:
+                o["dur"] = round(max(0.8, at - o["t"]), 3)
             last[tk] = at
             f = PL.logo_file(tk)
             if not f:
                 print(f"   !! THIẾU LOGO {tk} ({name}): hiện huy hiệu chữ, nên thêm assets/logos/{tk}.png", flush=True)
-            busy = [o for o in out if o["t"] < at + LOGO_DUR and at < o["t"] + o["dur"]]   # trùng lúc thì xếp ô bên cạnh
-            out.append({"t": round(at, 3), "dur": LOGO_DUR, "ticker": tk, "name": name, "slot": len(busy),
+            out.append({"t": round(at, 3), "dur": LOGO_DUR, "ticker": tk, "name": name, "slot": 0, "_line": i,
                         **({"src": D._public(f, f"logos/{f.name}")} if f else {})})
         t = round(t + d + GAP, 3)
+    for o in out:
+        o.pop("_line", None)
     return out
 
 

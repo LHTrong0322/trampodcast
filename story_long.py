@@ -115,7 +115,17 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
            "plan": plan, "data": data, "scenes": [], "story": story}
     if not shorts:
         return res
+    res["shorts"] = render_shorts(plan, out_dir, tag, voice, ask)
+    return res
+
+
+def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None) -> list[dict]:
+    """Các short 9:16 của kế hoạch (plan["shorts"]), mỗi short chấm khung rồi dựng, kết bằng màn like + đăng ký kênh.
+    Trọng 05/12: dựng riêng short (không dựng video dài) để thay short cũ đã lên lịch."""
+    import story_review as RV
+    out_dir.mkdir(parents=True, exist_ok=True)
     shr = plan.get("short_hooks") or {}
+    out = []
     for n, i in enumerate(plan.get("shorts") or []):
         try:
             st = SB.direct(plan, n=n, ask=ask)
@@ -125,10 +135,10 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
             sp = out_dir / f"smart-penguin-{tag}-short{n + 1}-9x16.mp4"
             S.render(st, sp, voice=voice, workdir=Path(f"story_short{n + 1}_voice"), size=TALL)
             title = str(shr.get(str(i)) or shr.get(i) or plan["sections"][i]["heading"])
-            res["shorts"].append({"path": sp, "section": i, "title": S.money(title)})
-        except Exception as ex:   # 1 short lỗi không làm mất video dài
+            out.append({"path": sp, "section": i, "title": S.money(title)})
+        except Exception as ex:   # 1 short lỗi không làm mất các phần khác
             print(f"   ! short {n + 1} lỗi: {str(ex)[:300]}", flush=True)
-    return res
+    return out
 
 
 def main(argv: list[str]) -> int:

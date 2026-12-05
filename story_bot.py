@@ -423,7 +423,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                                     frame_rules=FRAME_WIDE if wide else FRAME_PORTRAIT,
                                     title=title or plan.get("short_title") or shr.get(str(i_sec)) or shr.get(i_sec) or plan.get("title", ""),
                                     new_rule=new_rule(),
-                                    lines="\n".join(f"{k}. {t}" for k, t in enumerate(lines, 1))) + logo_note(lines) \
+                                    lines="\n".join(f"{k}. {t}" for k, t in enumerate(lines, 1))) + logo_note(lines) + people_note(lines) \
         + (f"\n\nDẶN RIÊNG:\n{extra}" if extra else "")
     err_note = ""
     for attempt in range(2):
@@ -473,6 +473,23 @@ def new_rule() -> str:
                 "Người thật vẽ thành penguin kiểu Pudgy thân thiện. Chỉ khai báo khi bộ thật sự không có món nào đúng nghĩa.")
     return ("Bộ thiếu món đúng nghĩa thì kể bằng board (chữ, số, logo) thay vì dùng món lạc nghĩa, "
             "và ghi món mong muốn vào \"wish\" để lần sau vẽ thêm vào bộ.")
+
+
+# Trọng 05/12: "đoạn Warren Buffett với vợ là quan trọng nhưng lại bỏ qua luôn". Người được nhắc mà bộ đã có hình thì nhắc
+# đạo diễn bắt buộc đặt đúng nhân vật đó (cả 2 người khi câu nói tới cả 2).
+PEOPLE = [("buffett_wife", ("buffett", "vợ")), ("buffett", ("buffett",))]
+
+
+def people_note(lines: list[str]) -> str:
+    kit = S.load_kit()
+    hits = []
+    for k, t in enumerate(lines, 1):
+        low = t.lower()
+        ids = [pid for pid, words in PEOPLE if all(w in low for w in words) and (S.KIT / "props" / f"{pid}.png").exists()]
+        if ids:
+            names = ", ".join(f"{pid} ({kit['props'].get(pid, {}).get('vi', '')[:40]})" for pid in ids)
+            hits.append(f"câu {k}: BẮT BUỘC có {names} trên hình, đứng cạnh nhau nếu có từ 2 người")
+    return ("\n\nNGƯỜI ĐƯỢC NHẮC (thiếu là hỏng câu):\n" + "\n".join(hits)) if hits else ""
 
 
 def logo_note(lines: list[str]) -> str:

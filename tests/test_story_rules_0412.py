@@ -84,3 +84,16 @@ def test_no_empty_start_shows_first_character_at_once():
     assert SB.no_empty_start(st) == 2
     sc = st["lines"][0]["shots"][0]["things"]
     assert "at" not in sc[1] and sc[0]["at"] == "cả rổ"
+
+
+def test_only_one_logo_badge_at_a_time():
+    import story as S
+    lines = [{"text": "Ví dụ rổ như Apple, Microsoft, Nvidia và nhiều công ty khác nữa trong rổ này."}]
+    out = S.project_logos(lines, [6.0], None, [{"start": 0.0, "dur": 6.0, "kind": "scene"}])
+    assert len(out) == 1 and out[0]["slot"] == 0
+
+
+def test_people_note_requires_buffett_and_wife():
+    import story_bot as SB
+    note = SB.people_note(["Index fund là thứ Warren Buffett dặn dùng cho số tiền ông để lại cho vợ.", "Mua cả rổ."])
+    assert "câu 1" in note and "buffett_wife" in note and "buffett (" in note and "câu 2" not in note

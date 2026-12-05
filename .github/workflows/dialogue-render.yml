@@ -117,6 +117,21 @@ jobs:
           # Kịch bản khuôn cũ của kênh (có "sections", vd scripts/rat-race-approved.json): giữ nguyên lời,
           # đạo diễn hình (story_bot) chọn cảnh kiểu Lóng rồi dựng. Còn lại là khuôn đối thoại.
           # "visual": "long" (Trọng 04/12): thử video dài 16:9 khuôn kể chuyện (story_long.py) từ kịch bản đã duyệt, không dựng short
+          # "visual": "shorts" (Trọng 05/12): chỉ dựng các short 9:16 khuôn kể chuyện từ kịch bản đã duyệt (thay short cũ đã lên lịch)
+          if plan.get("sections") and os.environ.get("IN_VISUAL", "").strip() == "shorts":
+              import shutil
+              import story_long as SL
+              if not plan.get("short_cta"):
+                  plan["short_cta"] = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
+              tag = Path(os.environ["IN_SCRIPT"]).stem
+              res = SL.render_shorts(plan, Path("out"), tag, voice=os.environ.get("IN_VOICE", "").strip())
+              if not res:
+                  raise SystemExit("không dựng được short nào")
+              for k, x in enumerate(res, 1):
+                  shutil.copy(x["path"], f"out/short{k}.mp4")
+                  print(f"Short {k}: {x['title']}")
+              shutil.copy(res[0]["path"], "out/video.mp4")
+              raise SystemExit(0)
           if plan.get("sections") and os.environ.get("IN_VISUAL", "").strip() == "long":
               import shutil
               import story_long as SL
@@ -166,13 +181,21 @@ jobs:
           from pathlib import Path
           import insight_publish as PB
           cap = f"🎬 Khuôn đối thoại: {os.environ['IN_SCRIPT']}\n{os.environ.get('IN_NOTE', '')}".strip()
-          PB.tg_video(Path("out/video.mp4"), cap)
+          shorts = sorted(Path("out").glob("short*.mp4"))
+          if shorts:   # chế độ "shorts": gửi từng short
+              for k, f in enumerate(shorts, 1):
+                  PB.tg_video(f, f"{cap}\n(short {k}/{len(shorts)})")
+          else:
+              PB.tg_video(Path("out/video.mp4"), cap)
           EOF
 
       - uses: actions/upload-artifact@v4
         with:
           name: dialogue-video
-          path: out/video.mp4
+          path: |
+            out/video.mp4
+            out/short*.mp4
+            out/hinh-short*.json
           retention-days: 14
 
       - name: Ghi lỗi thành chú thích (xem được qua API công khai, không cần đăng nhập)
