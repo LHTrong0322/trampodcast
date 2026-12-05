@@ -1,7 +1,12 @@
 {
- "yt_id": "z9ANohq6Zlk",
- "thumb_ok": true,
- "fb_id": "4432806736980578",
  "comments_done": [],
- "fb_caption_clean": true
+ "replaced_yt": [
+  "z9ANohq6Zlk"
+ ],
+ "replaced_fb": [
+  "4432806736980578"
+ ],
+ "yt_id": "miljBhseMCk",
+ "thumb_ok": true,
+ "fb_id": "1817075562739413"
 }
