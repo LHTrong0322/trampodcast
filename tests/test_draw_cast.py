@@ -11,6 +11,8 @@ def _cast(d):
 
 def test_chi_ve_anh_con_thieu_va_anh_ve_lai(tmp_path):
     (tmp_path / "neutral.png").write_bytes(b"x")
+    assert [j["id"] for j in DC.jobs(_cast(tmp_path), {"x"})] == ["x/reference"]   # 05/12: nhân vật mới vẽ mẫu gốc trước
+    (tmp_path / "reference.png").write_bytes(b"x")
     assert [j["id"] for j in DC.jobs(_cast(tmp_path), {"x"})] == ["x/cry"]
     assert [j["id"] for j in DC.jobs(_cast(tmp_path), {"x"}, {"x/neutral"})] == ["x/neutral", "x/cry"]
 

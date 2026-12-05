@@ -329,7 +329,9 @@ def spoken_numbers(text: str) -> list[tuple[str, int]]:
         tok = m.group(1).replace(" ", "")
         if not tok.startswith("$") and not tok.endswith("%") and not tok[-1] in "KMBT":
             plain = tok.replace(".", "").replace(",", "")
-            if not plain.isdigit() or int(plain) < 10:
+            if re.fullmatch(r"\d,\d{1,2}", tok) and re.match(r"\s*(tỷ|triệu|nghìn|ngàn)", text[m.end():]):
+                pass   # "1,9 tỷ": số thập phân có đơn vị, vẫn cần hiện
+            elif not plain.isdigit() or int(plain) < 10:
                 continue
         prev = text[:m.start()].split()[-1:] or [""]
         if re.search(r"[A-Z&]", prev[0]) and not tok.startswith("$") and not tok.endswith("%"):   # tên chỉ số: S&P 500, Top 100
@@ -351,8 +353,13 @@ def _shot_blob(sh: dict) -> str:
 
 
 def _has_num(blob: str, tok: str) -> bool:
+    """Trọng 05/12: "1,9" đọc là 1 phẩy 9 và "$1.9B" trên bảng là CÙNG số (trước máy coi là thiếu, chèn khung trơn chỉ có số)."""
     core = tok.lstrip("$")
-    return re.search(r"(?<![\d.,])" + re.escape(core) + r"(?![\d])", blob.replace(" %", "%")) is not None
+    blob = blob.replace(" %", "%")
+    for c in {core, core.replace(",", "."), core.replace(".", ",")}:
+        if re.search(r"(?<![\d.,])" + re.escape(c) + r"(?![\d])", blob):
+            return True
+    return False
 
 
 _STOP = {"có", "thể", "nhờ", "là", "và", "nhưng", "thì", "mà", "để", "của", "đúng", "với", "cho", "sẽ", "đã", "vừa", "bạn", "nếu"}
@@ -428,6 +435,16 @@ def ensure_numbers(story: dict) -> list[str]:
             if k:   # ô thứ 2, 3 bật đúng lúc đọc tới số của nó
                 it["at"] = word.strip(",.?!:;")
             items.append(it)
+        host = next((sh for sh in shots if sh.get("kind") == "board" and len(sh.get("items") or []) + len(items) <= 3), None)
+        if host:   # Trọng 05/12 ("hiển thị nhạt quá"): thêm ô vào bảng đã có, không tạo khung chỉ có 1 con số trên nền trắng
+            for it in items:
+                it.setdefault("at", text[[p for t, p in miss if t == it["big"]][0]:].split()[0].strip(",.?!:;"))
+            host["items"] = (host.get("items") or []) + items
+            host["layout"] = "row" if len(host["items"]) > 1 else host.get("layout", "single")
+            added += [tok for tok, _ in miss]
+            continue
+        for it in items:   # khung mới: ô nào cũng có hình (Smart Penguin chỉ vào số), không để số trơn giữa nền trắng
+            it.setdefault("icon", "penguin/point")
         board = {"kind": "board", "layout": "single" if len(items) == 1 else "row", "items": items, "value": "high",
                  "at": text[miss[0][1]:].split()[0].strip(",.?!:;"), "_num": True}
 

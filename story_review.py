@@ -49,6 +49,8 @@ CHẤM từng khung 1 đến 10:
 - LUẬT CỨNG (Trọng 04/12, lần 4b bị chê "hình không khớp nội dung"), mỗi lỗi sau chặn trần điểm:
   + Câu có con số (%, $, năm, số liệu) mà khung không hiện con số đó: tối đa 5.
   + Khung hoặc 1 nửa khung chia đôi chỉ có phông trống, không nhân vật, không đạo cụ, không chữ: tối đa 4.
+  + Khung NHẠT (Trọng 05/12): hơn nửa khung là nền trắng trống, chỉ 1 con số hay 1 dòng chữ lơ lửng, không nhân vật, không đạo cụ,
+    không logo: tối đa 4. Con số đó đã hiện ở khung ngay trước (lặp lại): tối đa 3, fix = bỏ khung hoặc gộp vào bảng trước.
   + Biểu cảm nhân vật ngược nghĩa câu (khóc, hoảng ở câu trung tính hay tin tốt; cười ở câu tin xấu): tối đa 5.
   + Câu giải thích khái niệm, cách làm, con số mà chỉ có nhân vật đứng làm dáng, không chữ nào nói ý của câu: tối đa 5.
   + Hình còn kể ý của câu TRƯỚC, chưa sang ý câu đang đọc: tối đa 5.

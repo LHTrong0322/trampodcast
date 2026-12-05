@@ -109,5 +109,17 @@
     "id": "S-JAKAH6cpQ",
     "url": "https://www.youtube.com/watch?v=S-JAKAH6cpQ",
     "title": "$55K có phải cơ hội thế hệ của BTC trong chu kỳ?"
-  }
+  },
+  "hook_beats": [
+    {
+      "at": "1,9 tỷ đô",
+      "type": "text",
+      "label": "CẢNH, không phải bảng trơn: degen/rekt nằm ngất giữa sàn giao dịch, chồng tiền dollar_stack bay mất, nhãn đỏ to $1.9B; Smart Penguin sốc ở góc"
+    },
+    {
+      "at": "5 phút đầu",
+      "type": "text",
+      "label": "đồng hồ cát hourglass + số 5 phút, fomo/panic"
+    }
+  ]
 }
