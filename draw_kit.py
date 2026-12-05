@@ -115,11 +115,16 @@ def draw_new(items: list[dict]) -> list[str]:
         if not name or not en or name in kit["props"]:
             continue
         person = it.get("kind") == "person"
-        what = (f"ONE character: a chubby Pudgy-style penguin with the SAME body shape, eyes and outline as the penguins on the sheet, "
-                f"dressed and styled as: {en}. A friendly caricature, NOT a realistic human. Full body, standing, 3/4 front view"
-                if person else f"ONE single object only: {en}. Centered, filling about 80% of the frame, slight front view")
-        todo.append({"id": f"prop/{name}", "key": name, "kind": "props", "ref": SHEET, "dst": KIT / "props" / f"{name}.png",
-                     "size": "1024x1024", "prompt": STYLE + f"Draw {what}. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT,
+        if person and DC.PUDGY_SHEET.exists():   # Trọng 05/12: người vẽ theo dàn Pudgy đã duyệt, không theo tờ mẫu nét chung
+            ref, prompt = DC.PUDGY_SHEET, (DC.PUDGY.replace("{color}", __import__("random").choice(DC.PUDGY_COLORS)) + f"The ONE detail that tells who it is: {en}. Full body, "
+                                           "standing, facing the viewer. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT)
+        else:
+            what = (f"ONE character: a chubby Pudgy-style penguin with the SAME body shape, eyes and outline as the penguins on the sheet, "
+                    f"dressed and styled as: {en}. A friendly caricature, NOT a realistic human. Full body, standing, 3/4 front view"
+                    if person else f"ONE single object only: {en}. Centered, filling about 80% of the frame, slight front view")
+            ref, prompt = SHEET, STYLE + f"Draw {what}. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT
+        todo.append({"id": f"prop/{name}", "key": name, "kind": "props", "ref": ref, "dst": KIT / "props" / f"{name}.png",
+                     "size": "1024x1024", "prompt": prompt,
                      "entry": {"vi": str(it.get("vi") or name)[:60], "en": en[:200], **({"person": True} if person else {})}})
     if not todo:
         return []

@@ -27,6 +27,20 @@ CAST = ROOT / "assets" / "cast"
 STYLE_REF = ROOT / "assets" / "mascot" / "reference.png"
 STYLE = ("Pudgy Penguins art style: chubby round penguin body, thick black outlines, flat colors, simple shading, "
          "clean vector cartoon look")
+# Trọng 05/12: nhân vật mới = ĐÚNG con Pudgy Penguin gốc (mẫu assets/mascot/reference.png), chỉ đổi 1 chi tiết nhỏ
+# làm dấu hiệu nhận ra (mũ, kính, găng...). Trọng có giấy phép Pudgy. Không vẽ chim cánh cụt thường, không vẽ người.
+# Trọng 05/12: màu thân ngẫu nhiên như bộ NFT, không đồng bộ 1 màu. Nhân vật ghi "color" trong cast.json thì dùng màu đó.
+PUDGY_COLORS = ["classic black", "soft light sky blue", "soft pastel pink", "warm light grey", "chocolate brown",
+                "deep navy blue", "soft lilac purple", "mint green"]
+PUDGY_SHEET = CAST / "pudgy_nft_ref.png"   # 10 ô NFT Pudgy Penguins thật (OpenSea), Trọng 05/12: "tham khảo bộ NFT y hệt"
+PUDGY = ("The attached sheet shows real Pudgy Penguins NFTs. Draw ONE new Pudgy Penguin in EXACTLY that NFT art style, "
+         "as if it were one more NFT from the collection: same framing (portrait from the chest up, character facing "
+         "the viewer, slightly turned), same head and body shape: the top of the head is a smooth, perfectly ROUND "
+         "dome (no point, no tuft, no crest), the body widens gently below it like the NFTs, taller than wide, not fat, same big white face patch with a soft point at the bottom, small black dot "
+         "eyes set wide apart with a tiny white shine, small soft pink oval cheeks, tiny orange triangle beak, thick "
+         "black outlines, flat colors, no gradients. Body color: {color}, with the white face. "
+         "Add only ONE trait, given below. TRANSPARENT background (no colored square), no text, no logos. "
+         "Everything else stays the original Pudgy Penguin. ")
 
 
 def load(path: Path = CAST / "cast.json") -> dict:
@@ -41,6 +55,11 @@ def jobs(cast: dict, only: set[str] | None = None, redo: set[str] | None = None)
         if only and cid not in only or not c.get("poses"):
             continue
         d = ROOT / c["dir"]
+        if not (d / "reference.png").exists() and c.get("desc"):   # nhân vật mới: vẽ mẫu gốc trước, tư thế vẽ ở lượt sau
+            out.append({"id": f"{cid}/reference", "dst": d / "reference.png", "ref": PUDGY_SHEET, "size": "1024x1024",
+                        "prompt": (PUDGY.replace("{color}", c.get("color") or __import__("random").choice(PUDGY_COLORS))
+                                   + f"The ONE trait: {c['desc']}. Friendly expression.")})
+            continue
         for pose, how in c["poses"].items():
             dst = d / f"{pose}.png"
             if dst.exists() and f"{cid}/{pose}" not in redo:
@@ -48,7 +67,9 @@ def jobs(cast: dict, only: set[str] | None = None, redo: set[str] | None = None)
             out.append({"id": f"{cid}/{pose}", "dst": dst, "ref": d / "reference.png", "size": "1024x1024",
                         "prompt": (f"Keep the character in the attached reference image EXACTLY the same: same face, same "
                                    f"head shape, same clothing and colors ({c['desc']}). {STYLE}. New pose: {how}. "
-                                   "Full body, centered, the character only, TRANSPARENT background, no text, no logos.")})
+                                   + ("Same Pudgy NFT framing as the reference (chest-up portrait, round head), show the "
+                                      "flippers when the pose needs them. " if c.get("color") else "Full body, centered. ")
+                                   + "The character only, TRANSPARENT background, no text, no logos.")})
     if not only or "bg" in only:
         for name, how in (cast.get("backgrounds") or {}).items():
             dst = CAST / "bg" / f"{name}.png"

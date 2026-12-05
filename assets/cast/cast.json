@@ -40,6 +40,99 @@
     "read": "sitting in a simple wooden chair reading a newspaper, calm and focused",
     "wave": "a gentle warm goodbye wave with one wing, soft peaceful smile"
    }
+  },
+  "y100": {
+   "name": "100y",
+   "dir": "assets/cast/y100",
+   "voice": "gemini:Ludo@kol",
+   "role": "Nhà nghiên cứu crypto (bản penguin của 100y, Head of Research Four Pillars): điềm đạm, đọc dữ liệu on-chain",
+   "desc": "thin round wire-frame glasses (a calm crypto researcher)",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly",
+    "explain": "explaining calmly, one flipper raised",
+    "read": "reading a tablet with a simple chart, focused",
+    "point": "one flipper stretched out clearly pointing DOWN toward the bottom edge, a big arrow-like gesture, inviting smile"
+   },
+   "color": "classic black"
+  },
+  "whale": {
+   "name": "Cá voi",
+   "dir": "assets/cast/whale",
+   "voice": "gemini:Ludo@kol",
+   "role": "Cá voi crypto: tay to, gom hàng lúc người khác hoảng, bình thản và giàu",
+   "desc": "a small soft blue whale-shaped hat with a tiny water spout on top",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly",
+    "happy": "calm satisfied smirk, flippers on belly",
+    "shock": "jaw dropped, eyes wide, frozen in shock"
+   },
+   "color": "soft light sky blue"
+  },
+  "degen": {
+   "name": "Degen",
+   "dir": "assets/cast/degen",
+   "voice": "gemini:Ludo@kol",
+   "role": "Dân chơi đòn bẩy 100x: liều, ồn ào, hay bị thanh lý",
+   "desc": "a backwards neon green baseball cap",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly",
+    "happy": "yelling with joy, both flippers up",
+    "rekt": "lying flat on his back fainted, eyes as X marks, cap fallen off",
+    "shock": "jaw dropped, eyes wide, frozen in shock"
+   },
+   "color": "soft pastel pink"
+  },
+  "hodler": {
+   "name": "Ông HODL",
+   "dir": "assets/cast/hodler",
+   "voice": "gemini:Ludo@kol",
+   "role": "Lão HODL tay kim cương: giữ coin qua mọi mùa, chậm rãi, kể chuyện chu kỳ cũ",
+   "desc": "sparkling diamond-studded mittens on both flippers",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly",
+    "explain": "explaining wisely, one diamond mitten raised",
+    "laugh": "laughing heartily with eyes closed, belly shaking"
+   },
+   "color": "warm light grey"
+  },
+  "bear": {
+   "name": "Gấu",
+   "dir": "assets/cast/bear",
+   "voice": "gemini:Ludo@kol",
+   "role": "Phe gấu: bi quan, luôn nói giá sẽ còn giảm",
+   "desc": "a brown hood with round bear ears",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly",
+    "explain": "lecturing with one flipper pointing down, smug frown",
+    "happy": "smug laugh, rubbing flippers together"
+   },
+   "color": "soft light sky blue"
+  },
+  "bull": {
+   "name": "Bò",
+   "dir": "assets/cast/bull",
+   "voice": "gemini:Ludo@kol",
+   "role": "Phe bò: lạc quan, luôn nói giá sắp bay",
+   "desc": "a red helmet with two bull horns",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly",
+    "happy": "cheering with both flippers up, big smile",
+    "shock": "jaw dropped, eyes wide, frozen in shock"
+   },
+   "color": "soft light sky blue"
+  },
+  "newbie": {
+   "name": "Gen Z mới vào",
+   "dir": "assets/cast/newbie",
+   "voice": "gemini:Ludo@kol",
+   "role": "Người mới Gen Z: tò mò, hỏi câu cơ bản, cầm điện thoại xem TikTok crypto",
+   "desc": "a pastel lilac bucket hat",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly",
+    "ask": "raising one flipper eagerly like asking a question, curious hopeful face",
+    "shock": "jaw dropped, eyes wide, frozen in shock"
+   },
+   "color": "soft light sky blue"
   }
  },
  "backgrounds": {

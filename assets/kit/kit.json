@@ -440,19 +440,9 @@
       "vi": "Bảng kẹp giấy có hai ô đánh dấu",
       "en": "A simple clipboard with two empty checkboxes and two short horizontal strokes, with no words or numbers, in the channel’s friendly cartoon style"
     },
-    "analyst_100y": {
-      "vi": "100y, trưởng bộ phận nghiên cứu Four Pillars",
-      "en": "A friendly Pudgy-style penguin avatar representing the pseudonymous Four Pillars research lead 100y, holding an open Bitcoin market research notebook, with no invented human likeness or text",
-      "person": true
-    },
     "domino_chain": {
       "vi": "Dãy quân domino đang đổ",
       "en": "A side-on chain of large ivory domino tiles with black pips, arranged on descending steps and visibly toppling in sequence from left to right. Transparent background."
-    },
-    "researcher_100y": {
-      "vi": "100y, Head of Research tại Four Pillars",
-      "en": "A friendly Pudgy-style penguin representing crypto researcher 100y, dressed in a simple navy blazer and holding an open research notebook, with an attentive expression.",
-      "person": true
     },
     "four_pillars_nameplate": {
       "vi": "Biển tên Four Pillars",
@@ -473,6 +463,7 @@
   },
   "people": {
     "_note": "Người thật vẽ thành penguin kiểu Pudgy (bản biếm hoạ thân thiện), vẽ 1 lần rồi dùng lại. Thêm người mới thì thêm vào đây.",
-    "buffett": "assets/cast/buffett"
+    "buffett": "assets/cast/buffett",
+    "y100": "assets/cast/y100"
   }
 }
