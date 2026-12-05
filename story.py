@@ -413,7 +413,8 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
 
 
 def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr: int = 24000) -> Path:
-    """Tiếng 'vút' nhẹ lúc đổi hình. Trọng 04/12: BỎ tiếng 'bụp' (nghe như tiếng bíp) mỗi lần món bật ra, pops không còn kêu."""
+    """Mặc định IM LẶNG. Trọng 04/12: BỎ tiếng 'bụp' (nghe như tiếng bíp) mỗi lần món bật ra.
+    Trọng 05/12: BỎ luôn tiếng 'vút' lúc đổi hình (nghe huỵt huỵt mỗi lần chữ hiện). Bật lại: STORY_POP=1, STORY_WHOOSH=1."""
     import random
     buf = [0.0] * int(total * sr + sr)
 
@@ -442,7 +443,7 @@ def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr:
         if p - last >= 0.12:   # nhiều món bật cùng lúc chỉ kêu 1 lần
             add(p, pop)
             last = p
-    for c in cuts:
+    for c in cuts if os.getenv("STORY_WHOOSH") == "1" else []:   # mặc định tắt tiếng vút
         add(max(0.0, c - 0.08), whoosh)
     out.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(out), "wb") as w:

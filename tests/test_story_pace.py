@@ -56,3 +56,13 @@ def test_the_chuong_va_man_dang_ky_khong_bi_bo():
                                        _line("Nhớ đăng ký kênh nhé.", [sub])]}
     shots = S.build_props(plan)["shots"]
     assert [s["kind"] for s in shots] == ["board", "scene", "subscribe"]
+
+
+def test_khong_con_tieng_vut_hay_bip(tmp_path, monkeypatch):
+    # Trọng 05/12: "fix cái âm thanh huỵt huỵt mỗi lần chữ hiện lên"
+    import wave
+    monkeypatch.delenv("STORY_WHOOSH", raising=False)
+    monkeypatch.delenv("STORY_POP", raising=False)
+    f = S.sfx_track([0.5, 1.0, 2.0], [1.0, 3.0], 4.0, tmp_path / "sfx.wav")
+    with wave.open(str(f)) as w:
+        assert set(w.readframes(w.getnframes())) == {0}
