@@ -68,6 +68,34 @@
     "phone_store": {
       "vi": "cửa hàng điện thoại",
       "en": "an empty bright mobile phone store interior with glass display counters and shelves of phones, no people, open floor in the middle, no text, no logos"
+    },
+    "chip_factory": {
+      "vi": "nhà máy chip",
+      "en": "a clean high-tech semiconductor factory interior with glowing wafer machines and robotic arms, empty open floor in the center, no people, no text, no logos"
+    },
+    "ai_datacenter": {
+      "vi": "trung tâm dữ liệu AI",
+      "en": "a large AI data center hall with rows of server racks and blue glowing GPU lights, empty open floor in the center, no people, no text, no logos"
+    },
+    "boarding_school": {
+      "vi": "trường nội trú vùng quê Kentucky",
+      "en": "a plain rural boarding school hallway with a bathroom door, wooden floor and a countryside window"
+    },
+    "diner_kitchen": {
+      "vi": "bếp quán ăn kiểu Mỹ",
+      "en": "a busy American diner kitchen with a steel sink, stove and hanging pans"
+    },
+    "diner_booth": {
+      "vi": "bàn ghế đỏ quán ăn Mỹ",
+      "en": "an American diner interior with a red booth and table"
+    },
+    "lab_university": {
+      "vi": "phòng thí nghiệm đại học",
+      "en": "a university computer science lab with desks, monitors and whiteboards"
+    },
+    "boardroom": {
+      "vi": "phòng họp hội đồng quản trị",
+      "en": "a corporate boardroom with a long table, leather chairs and a big window, empty CEO chair at the head"
     }
   },
   "props": {
@@ -499,6 +527,176 @@
     "clock_72h": {
       "vi": "đồng hồ báo thức",
       "en": "alarm clock"
+    },
+    "jensen_kid": {
+      "vi": "Jensen Huang lúc nhỏ",
+      "en": "a small child penguin in Pudgy style with a school backpack, cute and shy, representing young Jensen Huang",
+      "person": true
+    },
+    "jensen_brother": {
+      "vi": "anh trai Jensen",
+      "en": "a slightly older child penguin in Pudgy style with a plain shirt, the brother of young Jensen Huang",
+      "person": true
+    },
+    "jensen_teen": {
+      "vi": "Jensen tuổi teen",
+      "en": "a teenage penguin in Pudgy style wearing a white apron and rubber gloves, washing dishes",
+      "person": true
+    },
+    "jensen_young": {
+      "vi": "Jensen Huang trưởng thành",
+      "en": "an adult friendly penguin in Pudgy style wearing a black leather jacket, representing Jensen Huang",
+      "person": true
+    },
+    "chris_malachowsky": {
+      "vi": "Chris Malachowsky",
+      "en": "an adult engineer penguin in Pudgy style with a plaid shirt and glasses",
+      "person": true
+    },
+    "curtis_priem": {
+      "vi": "Curtis Priem",
+      "en": "an adult engineer penguin in Pudgy style with a gray sweater and a laptop bag",
+      "person": true
+    },
+    "taiwan_map": {
+      "vi": "bản đồ Đài Loan",
+      "en": "a small cute icon map of Taiwan island with a red pin"
+    },
+    "mop": {
+      "vi": "cây lau nhà",
+      "en": "a wet mop leaning with a yellow bucket"
+    },
+    "dishes_pile": {
+      "vi": "chồng bát đĩa",
+      "en": "a tall pile of dirty dishes with soap bubbles"
+    },
+    "game_controller": {
+      "vi": "tay cầm chơi game",
+      "en": "a game controller with a 3D cube floating above it"
+    },
+    "geforce_box": {
+      "vi": "hộp card GeForce 256 in chữ GPU",
+      "en": "a graphics card retail box printed with the big letters GPU and GeForce 256"
+    },
+    "voodoo_card": {
+      "vi": "card đồ hoạ 3dfx Voodoo",
+      "en": "a vintage 1990s PC graphics card with a green circuit board and the word Voodoo"
+    },
+    "xbox_console": {
+      "vi": "máy chơi game Xbox đời đầu",
+      "en": "a first generation black and green game console with a big X logo"
+    },
+    "castle_moat_nvda": {
+      "vi": "lâu đài có hào nước mang logo NVDA",
+      "en": "a small castle surrounded by a water moat with a green NVDA flag on top"
+    },
+    "cat": {
+      "vi": "con mèo",
+      "en": "a cute cat"
+    },
+    "car": {
+      "vi": "cái xe hơi",
+      "en": "a small cartoon car"
+    },
+    "dog": {
+      "vi": "con chó",
+      "en": "a cute dog"
+    },
+    "alex_krizhevsky": {
+      "vi": "Alex Krizhevsky",
+      "en": "a young researcher penguin with a hoodie and laptop",
+      "person": true
+    },
+    "ilya_sutskever": {
+      "vi": "Ilya Sutskever",
+      "en": "a young researcher penguin with short dark hair and a thoughtful look",
+      "person": true
+    },
+    "geoffrey_hinton": {
+      "vi": "Geoffrey Hinton",
+      "en": "an elderly professor penguin with a professor cap and glasses",
+      "person": true
+    },
+    "dgx1_box": {
+      "vi": "siêu máy tính DGX-1",
+      "en": "a black and green server box labeled DGX-1 with a green glow"
+    },
+    "sec_building": {
+      "vi": "trụ sở SEC Mỹ",
+      "en": "a small US government regulator headquarters building with columns and a sign reading SEC"
+    },
+    "colette_kress": {
+      "vi": "Colette Kress, giám đốc tài chính",
+      "en": "a friendly Pudgy-style penguin businesswoman in a dark blazer with short hair, a chief financial officer",
+      "person": true
+    },
+    "taiwan_island_fabs": {
+      "vi": "hòn đảo có nhà máy chip TSMC",
+      "en": "a small island with several chip fabrication factories with smokestacks and a TSMC sign"
+    },
+    "kentucky_boarding_school": {
+      "vi": "Biển trường nội trú Kentucky và cửa nhà vệ sinh để đặt trong",
+      "en": "Kentucky boarding school sign and restroom doorway for young Jensen's school scene"
+    },
+    "restroom_cleaning_kit": {
+      "vi": "Bàn chải cọ, xô và găng tay dùng trong cảnh Jensen cọ nhà vệ",
+      "en": "Scrub brush, bucket, and gloves for Jensen's restroom cleaning scene"
+    },
+    "electronics_workbench": {
+      "vi": "Bàn thử mạch có bảng mạch và thiết bị đo dành cho cảnh kỹ sư",
+      "en": "Electronics test bench with a circuit board and measuring equipment for the electrical engineer scene"
+    },
+    "nv1_diamond_edge_3d": {
+      "vi": "Card NV1 đời 1995 theo mẫu Diamond Edge 3D",
+      "en": "1995 NVIDIA NV1 graphics card based on the Diamond Edge 3D"
+    },
+    "riva_128_card": {
+      "vi": "Card đồ hoạ RIVA 128 đời 1997, phân biệt được với NV1 và GeF",
+      "en": "1997 RIVA 128 graphics card, visually distinct from the NV1 and GeForce cards"
+    },
+    "mesh_primitives_comparison": {
+      "vi": "Cùng một vật 3D dưới dạng lưới tam giác và miếng vá bậc hai ",
+      "en": "The same 3D object rendered as a triangle mesh and as quadratic patches for a rendering comparison"
+    },
+    "gpu_parallel_cores": {
+      "vi": "Sơ đồ GPU với nhiều ô lõi và nhiều phép tính đơn giản chạy đ",
+      "en": "GPU diagram with many small cores executing simple operations in parallel"
+    },
+    "code_editor_screen": {
+      "vi": "Cửa sổ trình soạn mã, dùng cho các cảnh lập trình CUDA và ph",
+      "en": "Code editor window for CUDA programming and lab software scenes"
+    },
+    "faulty_laptop_gpu": {
+      "vi": "Laptop có lỗi hiển thị và cận cảnh chip đồ hoạ bị lỗi để kể ",
+      "en": "Laptop with display artifacts and an inset of its faulty graphics chip for the 2008 failure scene"
+    },
+    "geforce_gtx_580": {
+      "vi": "Card GeForce GTX 580 để đặt hai chiếc cạnh nhau trong cảnh h",
+      "en": "GeForce GTX 580 card to show two units side by side in the AlexNet training scene"
+    },
+    "geforce_mining_era_card": {
+      "vi": "Card GeForce thời kỳ đào Ethereum 2017–2018, phân biệt được ",
+      "en": "GeForce graphics card from the 2017–2018 Ethereum mining era, distinct from Voodoo and GeForce 256"
+    },
+    "nvidia_h100_sxm": {
+      "vi": "Module H100 SXM dành cho trung tâm dữ liệu, với đế và cụm bộ",
+      "en": "NVIDIA H100 SXM data center module with a distinctive substrate and memory packages"
+    },
+    "gpu_inventory_pallet": {
+      "vi": "Pallet chất nhiều hộp card đồ hoạ tồn kho",
+      "en": "Warehouse pallet stacked with unsold graphics card boxes"
+    },
+    "regulatory_case_document": {
+      "vi": "Hồ sơ hoặc trang công bố của cơ quan quản lý, có vùng ghi tê",
+      "en": "Regulatory filing or announcement sheet with space for the agency name, date, and finding"
+    },
+    "semiconductor_fab": {
+      "vi": "Biểu tượng nhà máy chế tạo bán dẫn để đặt lên bản đồ Đài Loa",
+      "en": "Semiconductor fabrication plant icon for placement on a map of Taiwan"
+    },
+    "margin_position_ticket": {
+      "vi": "Phiếu vị thế ký quỹ có các dòng vốn tự có, tiền vay và giá t",
+      "en": "Margin position ticket with fields for equity, borrowed funds, and position value"
     }
   },
   "cameos": {
