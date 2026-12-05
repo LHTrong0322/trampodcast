@@ -52,6 +52,14 @@
     "studio": {
       "vi": "phông studio xanh",
       "file": "assets/cast/bg/studio.png"
+    },
+    "exchange_office": {
+      "vi": "văn phòng sàn giao dịch crypto",
+      "en": "an empty modern crypto exchange office with rows of desks, multiple monitors showing candlestick charts, glass walls, no people, open floor in the center, no text, no logos"
+    },
+    "mining_cave": {
+      "vi": "hầm đào coin",
+      "en": "an empty underground crypto mining cave with racks of mining rigs glowing with blinking lights and cables, stone walls, open floor in the center, no people, no text, no logos"
     }
   },
   "props": {

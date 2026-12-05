@@ -74,5 +74,30 @@
    "rocket",
    "snowball"
   ]
+ },
+ {
+  "key": "1a1873343cc5",
+  "at": "2026-12-05T11:42Z",
+  "title": "BTC thủng 42K: Bottom?",
+  "sets": [
+   "beach",
+   "city_night",
+   "exchange_office",
+   "fed_hall",
+   "home",
+   "mining_cave",
+   "news_desk",
+   "office",
+   "studio"
+  ],
+  "props": [
+   "crystal_ball",
+   "dollar_stack",
+   "domino_chain",
+   "four_pillars_nameplate",
+   "hourglass",
+   "phone_down",
+   "scale"
+  ]
  }
 ]
