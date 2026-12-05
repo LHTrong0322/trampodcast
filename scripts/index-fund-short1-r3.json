@@ -1,0 +1,256 @@
+{
+ "kind": "story",
+ "title": "Index fund: vì sao 79% chuyên gia thua?",
+ "lines": [
+  {
+   "text": "79% chuyên gia ở Mỹ vừa thua một rổ cổ phiếu không ai chọn, trong năm 2025.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Chuyên gia Mỹ năm 2025",
+     "layout": "single",
+     "source": "SPIVA 2025 (S&P Dow Jones Indices)",
+     "items": [
+      {
+       "at": "79%",
+       "icon": "research_team",
+       "big": "79%",
+       "text": "quỹ chuyên gia thua S&P 500",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Index fund cũng là thứ Warren Buffett dặn dùng cho chính số tiền ông để lại cho vợ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.42,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "buffett_wife",
+       "x": 0.72,
+       "y": 0.93,
+       "h": 0.38,
+       "at": "cho vợ",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "index_fund",
+       "x": 0.5,
+       "y": 0.55,
+       "h": 0.16,
+       "at": "Index fund",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Dặn: mua rổ chỉ số",
+       "x": 0.45,
+       "y": 0.2,
+       "at": "Index fund",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Index fund, hay quỹ chỉ số, không cố chọn cổ phiếu ngon. Nó mua cả rổ theo một chỉ số.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Index fund = quỹ chỉ số",
+     "layout": "single",
+     "source": "",
+     "items": [
+      {
+       "at": "Index fund",
+       "icon": "index_fund",
+       "big": "Quỹ chỉ số",
+       "text": "không cố chọn cổ phiếu ngon",
+       "count": false,
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Ví dụ S&P 500, rổ 500 công ty lớn nhất nước Mỹ như Apple, Microsoft, Nvidia.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "S&P 500: 500 công ty lớn nhất Mỹ",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "S&P 500",
+       "icon": "logo/SPX",
+       "big": "500",
+       "text": "công ty lớn nhất nước Mỹ",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "Apple",
+       "icon": "logo/AAPL",
+       "text": "Apple"
+      },
+      {
+       "at": "Microsoft",
+       "icon": "logo/MSFT",
+       "text": "Microsoft"
+      },
+      {
+       "at": "Nvidia",
+       "icon": "logo/NVDA",
+       "text": "Nvidia"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Không đặt cược vào riêng ai, nên 1 công ty phá sản cũng không kéo sập khoản đầu tư của bạn.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "trading_floor",
+      "things": [
+       {
+        "id": "failed_company_card",
+        "x": 0.5,
+        "y": 0.74,
+        "h": 0.4,
+        "anim": "drop",
+        "idle": "shake",
+        "flip": false
+       }
+      ],
+      "label": "1 công ty sập",
+      "labelColor": "#E2504C",
+      "labelAt": "phá sản"
+     },
+     "bottom": {
+      "set": "bank_hall",
+      "things": [
+       {
+        "id": "etf_basket",
+        "x": 0.4,
+        "y": 0.74,
+        "h": 0.36,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "shield",
+        "x": 0.72,
+        "y": 0.74,
+        "h": 0.26,
+        "at": "không kéo sập",
+        "anim": "pop",
+        "idle": "float",
+        "flip": false
+       }
+      ],
+      "label": "Rổ vẫn đứng vững",
+      "labelColor": "#2E9D5B",
+      "labelAt": "không kéo sập"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Và vì không cần đội phân tích tốn kém, phí của index fund rất thấp.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Phí quỹ chủ động và index fund",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "đội phân tích tốn kém",
+       "icon": "coin_fee_big",
+       "big": "Phí cao",
+       "text": "Quỹ chủ động, nuôi đội ngũ",
+       "color": "#E2504C"
+      },
+      {
+       "at": "phí của index fund",
+       "icon": "coin_fee_small",
+       "big": "Phí thấp",
+       "text": "Index fund, không cần đội",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "speaker": "penguin",
+   "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+   "shots": [
+    {
+     "kind": "subscribe",
+     "set": "studio",
+     "zoom": "none",
+     "title": "THẤY HỮU ÍCH?",
+     "likeAt": "like",
+     "subAt": "đăng ký kênh",
+     "note": "Không phải lời khuyên đầu tư",
+     "things": [
+      {
+       "id": "penguin/point_right",
+       "x": 0.26,
+       "y": 0.97,
+       "h": 0.34
+      },
+      {
+       "id": "fomo/happy",
+       "x": 0.74,
+       "y": 0.97,
+       "h": 0.3,
+       "at": "video giá trị"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wish": [],
+ "dropped": [
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 4: bỏ cú hình 2 (không có mốc)",
+  "câu 6: bỏ cú hình 2 (không có mốc)"
+ ],
+ "note": "Trọng 05/12: bản short 1 lần 3 đã duyệt, bỏ cameo cuối câu phí (thò sang màn đăng ký thành đoạn lặp)"
+}
