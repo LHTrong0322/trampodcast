@@ -60,6 +60,14 @@
     "mining_cave": {
       "vi": "hầm đào coin",
       "en": "an empty underground crypto mining cave with racks of mining rigs glowing with blinking lights and cables, stone walls, open floor in the center, no people, no text, no logos"
+    },
+    "luxury_lobby": {
+      "vi": "sảnh căn hộ cao cấp",
+      "en": "an empty luxury apartment lobby with marble floor, a chandelier and a reception desk, no people, open floor in the middle, no text, no logos"
+    },
+    "phone_store": {
+      "vi": "cửa hàng điện thoại",
+      "en": "an empty bright mobile phone store interior with glass display counters and shelves of phones, no people, open floor in the middle, no text, no logos"
     }
   },
   "props": {
@@ -455,6 +463,42 @@
     "four_pillars_nameplate": {
       "vi": "Biển tên Four Pillars",
       "en": "A clean office nameplate reading Four Pillars in large high-contrast lettering, with Head of Research as a smaller line. Use plain typography without a fabricated emblem."
+    },
+    "sports_car": {
+      "vi": "xe hơi sang",
+      "en": "a shiny luxury sports car in red, side view"
+    },
+    "luxury_apartment": {
+      "vi": "căn hộ sang",
+      "en": "a tall modern luxury apartment tower with glass balconies"
+    },
+    "farmer": {
+      "vi": "nông dân",
+      "en": "a Pudgy-style friendly penguin farmer with a straw conical hat and a rake",
+      "person": true
+    },
+    "construction_worker": {
+      "vi": "công nhân xây dựng",
+      "en": "a Pudgy-style friendly penguin construction worker with a yellow hard hat and orange vest",
+      "person": true
+    },
+    "shipper": {
+      "vi": "shipper",
+      "en": "a Pudgy-style friendly penguin delivery rider with a helmet and a green delivery box backpack",
+      "person": true
+    },
+    "fancy_restaurant": {
+      "vi": "nhà hàng xịn",
+      "en": "an upscale restaurant table with a cloche dish, wine glass and candle"
+    },
+    "tutor_teacher": {
+      "vi": "giáo viên dạy kèm",
+      "en": "a friendly teacher penguin with round glasses holding a pointer stick next to a small whiteboard",
+      "person": true
+    },
+    "clock_72h": {
+      "vi": "đồng hồ báo thức",
+      "en": "alarm clock"
     }
   },
   "cameos": {
