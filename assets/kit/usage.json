@@ -1,8 +1,11 @@
 [
  {
-  "key": "f28428a9562a",
-  "at": "2026-12-04T16:36Z",
-  "title": "Bitcoin sập 15% vì FUD lượng tử, bottom?",
+  "key": "04120112|short1",
+  "tag": "04120112",
+  "item": "short1",
+  "public": true,
+  "at": "2026-12-05T06:10:00Z",
+  "title": "Bitcoin sập 15% vì FUD lượng tử",
   "sets": [
    "bank_hall",
    "city_night",
@@ -26,26 +29,39 @@
   ]
  },
  {
-  "key": "d7b82ab3bacc",
-  "at": "2026-12-05T06:25Z",
-  "title": "Index fund: vì sao 79% chuyên gia thua?",
+  "key": "05120616|short1",
+  "tag": "05120616",
+  "item": "short1",
+  "public": true,
+  "at": "2026-12-05T13:00:00Z",
+  "title": "BTC thủng 42K: Bottom?",
   "sets": [
-   "bank_hall",
-   "studio",
-   "trading_floor",
-   "wood_room"
+   "beach",
+   "city_night",
+   "exchange_office",
+   "fed_hall",
+   "home",
+   "mining_cave",
+   "news_desk",
+   "office",
+   "studio"
   ],
   "props": [
-   "buffett_wife",
-   "etf_basket",
-   "failed_company_card",
-   "index_fund",
-   "shield"
+   "crystal_ball",
+   "dollar_stack",
+   "domino_chain",
+   "four_pillars_nameplate",
+   "hourglass",
+   "phone_down",
+   "scale"
   ]
  },
  {
-  "key": "ed9964644c43",
-  "at": "2026-12-05T11:20Z",
+  "key": "buffett-0612|short1",
+  "tag": "buffett-0612",
+  "item": "short1",
+  "public": true,
+  "at": "2026-12-06T05:00:00Z",
   "title": "3 bài học đắt giá nhất cụ Buffett để lại",
   "sets": [
    "bank_hall",
@@ -76,28 +92,24 @@
   ]
  },
  {
-  "key": "1a1873343cc5",
-  "at": "2026-12-05T11:42Z",
-  "title": "BTC thủng 42K: Bottom?",
+  "key": "20261123-1718|short1",
+  "tag": "20261123-1718",
+  "item": "short1",
+  "public": true,
+  "at": "2026-12-07T12:00:00Z",
+  "title": "Index fund: vì sao 79% chuyên gia thua?",
   "sets": [
-   "beach",
-   "city_night",
-   "exchange_office",
-   "fed_hall",
-   "home",
-   "mining_cave",
-   "news_desk",
-   "office",
-   "studio"
+   "bank_hall",
+   "studio",
+   "trading_floor",
+   "wood_room"
   ],
   "props": [
-   "crystal_ball",
-   "dollar_stack",
-   "domino_chain",
-   "four_pillars_nameplate",
-   "hourglass",
-   "phone_down",
-   "scale"
+   "buffett_wife",
+   "etf_basket",
+   "failed_company_card",
+   "index_fund",
+   "shield"
   ]
  }
 ]

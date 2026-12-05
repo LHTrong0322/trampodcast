@@ -266,10 +266,31 @@ def post(plan_path: Path):
         report.append(line)
     st.setdefault("comments_done", [])
     _state_path(plan_path).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    if st.get("yt_id") or st.get("fb_id"):
+        _mark_public(plan)
     for line in report:
         print("KẾT QUẢ:", line)
     if report:
         _tg("🗓 ĐÃ ĐẶT LỊCH ĐĂNG\n" + "\n".join(report))
+
+
+def _mark_public(plan: dict) -> None:
+    """Trọng 05/12: chỉ video đăng công khai mới tính vào nhật ký cảnh (tránh 2 video cạnh nhau trùng phông).
+    plan["story"] (tuỳ chọn): kịch bản hình dựng tay, ghi thẳng thành công khai."""
+    try:
+        import draw_kit as DK
+        y, fb = plan.get("youtube") or {}, plan.get("facebook") or {}
+        when = y.get("publish_at") or (datetime.fromtimestamp(fb["publish_unix"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                                      if fb.get("publish_unix") else datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        item = y.get("item") or fb.get("item") or "short1"
+        tag = str(plan.get("tag", ""))
+        if plan.get("story") and Path(plan["story"]).exists():
+            sets, props = DK.story_parts(json.loads(Path(plan["story"]).read_text(encoding="utf-8")))
+            DK.record_usage(f"{tag}|{item}", plan.get("youtube", {}).get("title", tag), sets, props, tag=tag, item=item, public_at=when)
+        else:
+            DK.mark_public(tag, item, when)
+    except Exception as ex:   # nhật ký cảnh hỏng không được làm hỏng việc đăng
+        print("   ! ghi nhật ký cảnh lỗi:", str(ex)[:150], flush=True)
 
 
 def comments():

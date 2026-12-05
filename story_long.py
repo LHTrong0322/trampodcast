@@ -100,6 +100,7 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
     data = json.loads((lab / "data.json").read_text(encoding="utf-8")) if (lab / "data.json").exists() else {}
     out_dir.mkdir(parents=True, exist_ok=True)
     tag = lab.name
+    plan.setdefault("tag", tag)   # Trọng 05/12: mã video để nhật ký cảnh biết bản nào được đăng công khai
     story, marks = direct_long(plan, ask)
     import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
     story = RV.review(plan, story, WIDE, out_dir / "review-long")

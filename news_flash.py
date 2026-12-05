@@ -665,6 +665,7 @@ def build_story(out: Path, cfg: dict, d: dict, plan: dict, voice: str):
         plan = json.loads((out / d["script"]).read_text(encoding="utf-8"))
     if not plan.get("short_cta") and ncfg(cfg).get("short_cta"):
         plan["short_cta"] = ncfg(cfg)["short_cta"]
+    plan.setdefault("tag", did)   # Trọng 05/12: mã video để nhật ký cảnh biết bản nào được đăng công khai
     st = SB.direct(plan)
     import story_review as RV   # Trọng 04/12: chấm từng khung so với lời đọc, sửa khung lạc nghĩa trước khi dựng (lỗi thì dựng tiếp)
     st = RV.review(plan, st, (1080, 1920), Path("render_out") / f"review-{did}")

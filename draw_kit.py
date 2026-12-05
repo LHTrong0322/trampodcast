@@ -145,28 +145,74 @@ def load_usage() -> list[dict]:
         return []
 
 
-def record_usage(key: str, title: str, sets: list[str], props: list[str]) -> None:
-    """Ghi phông, đạo cụ 1 video đã dùng (cùng key thì ghi đè, vd đạo diễn làm lại sau khi bot chấm). Giữ 60 video gần nhất."""
+def story_parts(story: dict) -> tuple[list[str], list[str]]:
+    """Phông và đạo cụ 1 kịch bản hình dùng."""
+    sets, props = [], []
+
+    def scene(sc: dict):
+        if sc.get("set"):
+            sets.append(sc["set"])
+        props.extend(t.get("id", "") for t in sc.get("things") or [] if "/" not in t.get("id", "/"))
+    for ln in story.get("lines") or []:
+        for sh in ln.get("shots") or []:
+            scene(sh)
+            for half in ("top", "bottom"):
+                if isinstance(sh.get(half), dict):
+                    scene(sh[half])
+    return sets, props
+
+
+def _write_usage(rows: list[dict]) -> None:
+    # giữ 40 video công khai gần nhất + 40 nháp gần nhất
+    pub = sorted((r for r in rows if r.get("public")), key=lambda r: r.get("at", ""))[-40:]
+    dr = sorted((r for r in rows if not r.get("public")), key=lambda r: r.get("at", ""))[-40:]
+    USAGE.write_text(json.dumps(pub + dr, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def record_usage(key: str, title: str, sets: list[str], props: list[str], tag: str = "", item: str = "",
+                 public_at: str = "") -> None:
+    """Ghi phông, đạo cụ 1 video. Trọng 05/12: chỉ video ĐĂNG CÔNG KHAI mới tính để tránh lặp, bản sửa lúc đang dựng
+    chỉ là NHÁP (public false), tới lúc đặt lịch đăng mới chuyển thành công khai (mark_public). Cùng key thì ghi đè."""
     from datetime import datetime, timezone
     rows = [r for r in load_usage() if r.get("key") != key]
-    rows.append({"key": key, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "title": title[:80],
+    rows.append({"key": key, "tag": tag, "item": item, "public": bool(public_at),
+                 "at": public_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "title": title[:80],
                  "sets": sorted(set(sets)), "props": sorted(set(props))})
-    USAGE.write_text(json.dumps(rows[-60:], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    _write_usage(rows)
 
 
-def recent_counts(n: int = 10) -> tuple[dict, dict, int]:
-    """Số video (trong n video gần nhất) đã dùng từng phông, từng đạo cụ. Trả (phông, đạo cụ, số video)."""
-    from collections import Counter
-    rows = sorted(load_usage(), key=lambda r: r.get("at", ""))[-n:]
-    return (Counter(x for r in rows for x in r.get("sets", [])), Counter(x for r in rows for x in r.get("props", [])), len(rows))
+def mark_public(tag: str, item: str, when: str) -> int:
+    """Lúc đặt lịch đăng: nháp cùng mã (tag) + cùng mục (short1, long...) thành video công khai, mốc giờ = giờ đăng.
+    Trả số dòng đã chuyển."""
+    rows = load_usage()
+    n = 0
+    for r in rows:
+        if r.get("tag") == tag and (r.get("item") or "short1") == (item or "short1"):
+            r["public"], r["at"] = True, when
+            n += 1
+    if n:
+        _write_usage(rows)
+    return n
+
+
+def public_videos() -> list[dict]:
+    """Video công khai (đã đặt lịch đăng), mỗi video 1 dòng (video dài ghi nhiều khối thì gộp), xếp theo giờ đăng."""
+    vids: dict = {}
+    for r in load_usage():
+        if not r.get("public"):
+            continue
+        k = (r.get("tag") or r.get("key"), r.get("item") or "")
+        v = vids.setdefault(k, {"at": r.get("at", ""), "sets": set(), "props": set()})
+        v["sets"] |= set(r.get("sets", []))
+        v["props"] |= set(r.get("props", []))
+    return sorted(vids.values(), key=lambda v: v["at"])
 
 
 def last_seen(n: int = 10) -> dict:
-    """Trọng 05/12: phông dùng cách đây bao nhiêu video (1 = video ngay trước). Không có trong n video gần nhất thì không ghi."""
-    rows = sorted(load_usage(), key=lambda r: r.get("at", ""))[-n:]
+    """Trọng 05/12: phông dùng cách đây bao nhiêu video CÔNG KHAI (1 = video đăng gần nhất). Nháp không tính."""
     out: dict = {}
-    for ago, r in enumerate(reversed(rows), 1):
-        for x in r.get("sets", []):
+    for ago, v in enumerate(reversed(public_videos()[-n:]), 1):
+        for x in v["sets"]:
             out.setdefault(x, ago)
     return out
 
@@ -273,12 +319,19 @@ def sync_to(other: Path) -> int:
             rows = json.loads(up.read_text(encoding="utf-8")) if up.exists() else []
         except Exception:
             rows = []
-        keys = {r.get("key") for r in rows}
-        add = [r for r in load_usage() if r.get("key") not in keys]
+        have = {r.get("key"): r for r in rows}
+        add = 0
+        for r in load_usage():
+            old = have.get(r.get("key"))
+            if old is None:
+                rows.append(r)
+                add += 1
+            elif r.get("public") and not old.get("public"):   # bản này vừa thành công khai
+                old.update(r)
+                add += 1
         if add:
-            rows = sorted(rows + add, key=lambda r: r.get("at", ""))[-60:]
             up.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-            n += len(add)
+            n += add
     for f in (ROOT / "assets" / "logos").glob("*.png"):   # logo mới tải
         dst = other / "assets" / "logos" / f.name
         if not dst.exists():

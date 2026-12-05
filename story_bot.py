@@ -147,6 +147,10 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   phông dùng cách đây từ 3 video trở lên hoặc lâu chưa dùng thì dùng lại thoải mái.
   Cảnh hợp nội dung hơn mà bộ chưa có (vd văn phòng sàn Binance, phòng họp Fed, hầm đào coin, nhà máy chip, cửa hàng vàng) thì khai báo phông mới, xem luật vẽ thêm bên dưới.
   Bảng trắng (board) chỉ 1 ô là khung trống trơn, người xem chán: tối đa 2 cái cả video; ý có 1 con số thì ưu tiên scene có nhân vật + đạo cụ + nhãn số to.
+- SỐ LIỆU PHẢI CÓ HÌNH MINH HOẠ (Trọng 05/12: "số liệu kèm thêm 1 hình là đạt, còn số trống trơn không có gì minh hoạ là tệ"):
+  con số nào hiện trên hình cũng phải đi cùng ít nhất 1 hình đúng nghĩa: trong board thì ô có số BẮT BUỘC có "icon" (đạo cụ, logo, nhân vật đúng ý số đó);
+  trong scene thì nhãn số đặt cạnh nhân vật hoặc đạo cụ minh hoạ số đó (vd "< $4" cạnh hamburger, "$5B" cạnh túi tiền + logo Goldman Sachs).
+  KHÔNG có khung chỉ có con số trên nền trắng.
 - Nhãn chữ trên cảnh phải THÊM ý (kết luận, cảm xúc, con số), không chép lại đúng cụm vừa đọc.
 - Smart Penguin thò vào góc (cameo) tối đa 2 lần cả video, đúng lúc có câu đùa, câu bất ngờ hay câu hỏi người xem,
   ưu tiên lúc đang là cảnh (scene), tránh lúc bảng trắng.
@@ -412,6 +416,21 @@ def no_empty_start(story: dict) -> int:
     return n
 
 
+def numbers_have_icons(story: dict) -> int:
+    """Trọng 05/12: "số trống trơn không có gì minh hoạ là tệ". Ô bảng có số mà đạo diễn quên hình thì máy gắn
+    Smart Penguin chỉ vào số (hình tối thiểu). Trả số ô đã gắn."""
+    n = 0
+    for ln in story.get("lines") or []:
+        for sh in ln.get("shots") or []:
+            if sh.get("kind") != "board":
+                continue
+            for it in sh.get("items") or []:
+                if it.get("big") and not it.get("icon"):
+                    it["icon"] = "penguin/point"
+                    n += 1
+    return n
+
+
 def ensure_numbers(story: dict) -> list[str]:
     """Chèn bảng số cho các số bị thiếu trên hình. Trả danh sách số đã chèn (để ghi log)."""
     added = []
@@ -508,6 +527,9 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
             continue
         story, dropped = _clean(story)
         nums = ensure_numbers(story)
+        bare = numbers_have_icons(story)
+        if bare:
+            print(f"   + máy gắn hình cho {bare} ô số đang trống trơn", flush=True)
         no_empty_start(story)
         show_people(story)
         if nums:
@@ -519,8 +541,9 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
         add_sources(plan, story)
         story["wish"] = res.get("wish") or []
         story["dropped"] = dropped
-        if not redo:
-            _record(story, title or plan.get("title", ""), lines)
+        if not redo:   # mã video: plan["tag"] (tin nóng, video dài), mục: long nếu khung ngang, không thì short n
+            _record(story, title or plan.get("title", ""), lines, tag=str(plan.get("tag") or ""),
+                    item="long" if wide else f"short{n + 1}")
         return story
     raise RuntimeError("đạo diễn hình trả sai số câu 2 lần")
 
@@ -529,30 +552,20 @@ MISSING_LOGOS: list[str] = []   # dự án được nhắc mà kho chưa có log
 _DRAWN: list[str] = []   # món đã vẽ thêm trong lượt chạy này (cả video dài nhiều khối dùng chung hạn mức)
 
 
-def _record(story: dict, title: str, lines: list[str]) -> None:
-    """Trọng 05/12: ghi phông, đạo cụ video này dùng (assets/kit/usage.json) để video sau đạo diễn tránh lặp."""
+def _record(story: dict, title: str, lines: list[str], tag: str = "", item: str = "") -> None:
+    """Trọng 05/12: ghi phông, đạo cụ video này dùng (assets/kit/usage.json) dưới dạng NHÁP. Chỉ khi đặt lịch đăng
+    (social_schedule.post -> draw_kit.mark_public) mới thành video công khai và được tính để tránh lặp."""
     import draw_kit as DK
     import os
     if os.getenv("PYTEST_CURRENT_TEST"):   # test gọi đạo diễn giả: không ghi vào nhật ký thật
         return
-    sets, props = [], []
-
-    def scene(sc: dict):
-        if sc.get("set"):
-            sets.append(sc["set"])
-        props.extend(t.get("id", "") for t in sc.get("things") or [] if "/" not in t.get("id", "/"))
-    for ln in story.get("lines") or []:
-        for sh in ln.get("shots") or []:
-            scene(sh)
-            for half in ("top", "bottom"):
-                if isinstance(sh.get(half), dict):
-                    scene(sh[half])
+    sets, props = DK.story_parts(story)
     if not sets:
         return
     import hashlib
-    key = hashlib.md5((title + "|" + (lines[0] if lines else "")).encode()).hexdigest()[:12]
+    key = hashlib.md5((tag + "|" + item + "|" + title + "|" + (lines[0] if lines else "")).encode()).hexdigest()[:12]
     try:
-        DK.record_usage(key, title, sets, props)
+        DK.record_usage(key, title, sets, props, tag=tag, item=item)
     except Exception as ex:   # ghi nhật ký hỏng không được làm hỏng video
         print("   ! ghi nhật ký cảnh lỗi:", str(ex)[:120], flush=True)
 
