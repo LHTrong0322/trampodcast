@@ -363,5 +363,10 @@
  "thumb_stat": "10%/NĂM",
  "thumb_points": [],
  "thumb_warn": false,
- "thumb_tag": "ĐẦU TƯ TỪ SỐ 0"
+ "thumb_tag": "ĐẦU TƯ TỪ SỐ 0",
+ "short_scripts": [
+  "79% chuyên gia ở Mỹ vừa thua một rổ cổ phiếu không ai chọn, trong năm 2025. Index fund cũng là thứ Warren Buffett dặn dùng cho chính số tiền ông để lại cho vợ. Index fund, hay quỹ chỉ số, không cố chọn cổ phiếu ngon. Nó mua cả rổ theo một chỉ số. Ví dụ S&P 500, rổ 500 công ty lớn nhất nước Mỹ như Apple, Microsoft, Nvidia. Không đặt cược vào riêng ai, nên 1 công ty phá sản cũng không kéo sập khoản đầu tư của bạn. Và vì không cần đội phân tích tốn kém, phí của index fund rất thấp.",
+  "Bạn có tin $10K mỗi năm có thể thành hơn $1.6M nhờ đúng cái rổ đó? Tính từ năm 1957, S&P 500 tăng trung bình khoảng 10% mỗi năm, tính cả cổ tức tái đầu tư. Có năm giảm sâu, như năm 2008 giảm khoảng 37%, nhưng thị trường đã hồi phục và lập đỉnh mới. Ví dụ, mỗi năm bạn bỏ đều $10K, lãi trung bình 10%. Sau 30 năm, bạn bỏ ra tổng cộng $300K, nhưng tài khoản có thể lên khoảng $1.6M. Hơn 80% số đó đến từ lãi kép, tức lãi chồng lên lãi. Đây là số liệu quá khứ, không phải lời hứa cho tương lai."
+ ],
+ "short_scripts_note": "Trọng 05/12: short = đoạn highlight cắt từ video dài, mở bằng cú móc của video (79%, $10K thành $1.6M, Buffett và vợ). Mỗi câu nguyên văn trong hook/intro/sections."
 }

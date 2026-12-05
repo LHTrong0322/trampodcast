@@ -110,3 +110,17 @@ def test_story_lines_one_sentence_each():
 def test_hidden_prop_not_offered_to_director():
     import story_bot as SB
     assert "fund_unit_card" not in SB.kit_catalog()
+
+
+def test_index_fund_shorts_are_verbatim_highlights_with_hook():
+    import json, re
+    from pathlib import Path
+    import story_bot as SB
+    plan = json.loads((Path(__file__).resolve().parent.parent / "scripts" / "index-fund-approved.json").read_text(encoding="utf-8"))
+    full = " ".join([plan["hook"], plan["intro"]] + [s["narration"] for s in plan["sections"]])
+    for n, must in ((0, "79% chuyên gia"), (1, "$10K mỗi năm")):
+        t = SB.short_text(plan, cta=False, n=n)
+        assert t.startswith(t[:5]) and must in t.split(".")[0] + t.split("?")[0]
+        for sent in re.split(r"(?<=[.?!])\s+", t):
+            assert sent in full, sent   # câu nào cũng nguyên văn trong video dài
+    assert "Buffett" in SB.short_text(plan, cta=False, n=0)

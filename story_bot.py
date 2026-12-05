@@ -33,6 +33,10 @@ def _nodash(s: str) -> str:
 
 def short_text(plan: dict, cta: bool = True, n: int = 0) -> str:
     """Lời đọc của short thứ n đúng như khuôn cũ: đoạn tinh tuý của phần (short_spans from..to) + câu kết short_cta."""
+    scripts = plan.get("short_scripts") or []
+    if n < len(scripts) and str(scripts[n]).strip():   # Trọng 05/12: short = highlight ghép sẵn từ video dài (có cú móc mở đầu)
+        cta = str(plan.get("short_cta") or "").strip() if cta else ""
+        return _nodash((str(scripts[n]).strip() + (" " + cta if cta else "")).strip())
     i = (plan.get("shorts") or [0])[n]
     sec = (plan.get("sections") or [{}])[i]
     body = str(sec.get("narration") or "").strip()
@@ -170,7 +174,8 @@ Số phần tử "lines" phải đúng bằng số câu đọc."""
 
 
 def hints_of(plan: dict) -> str:
-    out = []
+    out = [f"- \"{b.get('at', '')}\": {json.dumps({k: b[k] for k in ('type', 'value', 'label', 'source') if b.get(k)}, ensure_ascii=False)[:300]}"
+           for b in plan.get("hook_beats") or []]   # short mở bằng cú móc của video dài: cần thẻ số của cú móc
     for sec in plan.get("sections") or []:
         for b in sec.get("beats") or []:
             what = {k: b[k] for k in ("type", "value", "label", "text", "items", "left", "right", "steps", "source") if b.get(k)}
