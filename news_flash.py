@@ -504,6 +504,15 @@ def revise_all(out: Path, cfg: dict):
 # 3. DỰNG SAU KHI DUYỆT
 # ---------------------------------------------------------------------------
 
+def may_rewrite(d: dict) -> bool:
+    """Bot được tự viết lại lời đọc không. Trọng 05/12: bản Trọng duyệt trong chat (setscript + approve) là KHOÁ,
+    giữ nguyên từng chữ, bot chỉ dựng hình theo lời đọc đó."""
+    if d.get("locked"):
+        log("   Lời đọc Trọng đã duyệt trong chat: khoá, bot không tự viết lại câu nào")
+        return False
+    return bool(os.getenv("CLAUDE_CODE_OAUTH_TOKEN")) and os.getenv("VALUE_FIX", "1") != "0"
+
+
 def value_gate_script(out: Path, d: dict, did: str, rounds: int = 2):
     """Trọng 27/11 (cách A): kịch bản nào cũng chấm "đáng xem" TRƯỚC khi đọc giọng, kể cả bản viết tay hoặc đã duyệt.
     Dưới mức thì viết lại câu không đáng ngay (chưa tốn lượt giọng), báo Telegram câu cũ và câu mới."""
@@ -651,7 +660,7 @@ def build_story(out: Path, cfg: dict, d: dict, plan: dict, voice: str):
     import story as S
     import story_bot as SB
     did = d["id"]
-    if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") and os.getenv("VALUE_FIX", "1") != "0":
+    if may_rewrite(d):
         value_gate_script(out, d, did, rounds=int(ncfg(cfg).get("value_rounds", 1)))
         plan = json.loads((out / d["script"]).read_text(encoding="utf-8"))
     if not plan.get("short_cta") and ncfg(cfg).get("short_cta"):
@@ -716,7 +725,7 @@ def build_insight(out: Path, cfg: dict, did: str):
     try:
         import preflight as PF
         import value_fix as VF
-        if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") and os.getenv("VALUE_FIX", "1") != "0":
+        if may_rewrite(d):
             value_gate_script(out, d, did, rounds=int(ncfg(cfg).get("value_rounds", 1)))
         lab = L.prepare("", Path("lab"))
         revoiced = 0
@@ -740,7 +749,7 @@ def build_insight(out: Path, cfg: dict, did: str):
                 break
             # Trọng 27/11 (cách B): lỗi KHÔNG ĐÁNG ở lời đọc thì viết lại câu, đọc giọng lại, dựng lại (tối đa 1 lần mỗi lượt)
             probs = VF.problems_from(rv, (res.get("shorts") or [{}])[0].get("preflight"))
-            if probs and revoiced < 1 and os.getenv("CLAUDE_CODE_OAUTH_TOKEN") and os.getenv("VALUE_FIX", "1") != "0":
+            if probs and revoiced < 1 and may_rewrite(d):
                 new, ch, why = VF.rewrite(json.loads((lab / "plan.json").read_text(encoding="utf-8")), probs)
                 if new and any(c.get("cu") for c in ch):
                     (out / d["script"]).write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -929,12 +938,12 @@ def main():
         plan = json.loads(Path(a.script).read_text(encoding="utf-8"))
         save_script(out, a.id, plan)
         if os.getenv("NF_APPROVE") == "1":   # Trọng đã nói rõ "cook video" trong chat: duyệt luôn, dựng ngay
-            d.update(status="approved", approved=now_vn().isoformat(), version=d.get("version", 1) + 1)
+            d.update(status="approved", approved=now_vn().isoformat(), version=d.get("version", 1) + 1, locked=True)
             save_state(out, st)
             say(f"✅ Đã cập nhật kịch bản {a.id} theo bản Trọng sửa (tiêu đề, ảnh bìa). Bot bắt đầu dựng short, "
                 "khoảng 20 đến 40 phút sẽ gửi video.", reply_to=d.get("msg_id"))
             return output("build", a.id)
-        d.update(status="waiting", version=d.get("version", 1) + 1)
+        d.update(status="waiting", version=d.get("version", 1) + 1, locked=False)
         send_draft(out, d)
         save_state(out, st)
         return output("build", wait_reply(out, cfg))
