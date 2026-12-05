@@ -288,14 +288,16 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
         except Exception as ex:
             log(f"   ! vòng sửa {rnd} lỗi ({str(ex)[:300]}), giữ bản trước")
             break
-        better = 0
+        better, took = 0, set()
         for li in bad:
             sc = _line_score(items2, li)
             if sc > best[li]:   # chỉ nhận câu làm lại tốt hơn
                 story["lines"][li] = trial["lines"][li]
                 best[li] = sc
                 better += 1
-        items = [x for x in items if x["line"] not in bad] + items2
+                took.add(li)
+        # câu không nhận bản làm lại thì giữ lời chấm của hình cũ (lời chấm bản mới trỏ sai số thứ tự cú hình: lỗi 05/12)
+        items = [x for x in items if x["line"] not in took] + [x for x in items2 if x["line"] in took]
         log(f"   Chấm khung vòng {rnd}: làm lại {len(bad)} câu, tốt hơn {better}, "
             f"còn dưới {PASS}: {sum(1 for v in best.values() if v < PASS)} câu")
         history.append({"round": rnd, "redo": len(bad), "better": better,

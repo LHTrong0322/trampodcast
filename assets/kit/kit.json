@@ -382,7 +382,8 @@
     },
     "fund_unit_card": {
       "vi": "Thẻ chứng chỉ quỹ có dòng «1 phần quỹ»",
-      "en": "Fund unit card labeled “1 phần quỹ”"
+      "en": "Fund unit card labeled “1 phần quỹ”",
+      "hide": true
     },
     "vietnam_map": {
       "vi": "Bản đồ Việt Nam dạng biểu tượng nhỏ dùng cạnh rổ ETF",

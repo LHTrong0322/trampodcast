@@ -22,6 +22,9 @@ import story as S
 
 ROOT = Path(__file__).resolve().parent
 MAX_LINE_WORDS = 38   # mỗi lần đọc giọng tối đa khoảng 12 giây, ngắt ở cuối câu
+# Trọng 05/12: short index fund có câu dài 3 câu, 12 giây mà chỉ 1 hình. Khuôn kể chuyện: mỗi câu 1 lượt (câu ngắn dưới
+# STORY_MIN_WORDS chữ thì gộp với câu sau), để câu nào cũng có hình riêng.
+STORY_LINE_WORDS = 22
 
 
 def _nodash(s: str) -> str:
@@ -68,7 +71,8 @@ def kit_catalog() -> str:
     kit, cast = S.load_kit(), D.load_cast()
     import mascot as MS
     sets = "\n".join(f"  {k}: {v.get('vi', '')}" for k, v in kit["sets"].items() if S.set_file(kit, k))
-    props = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items() if not k.startswith("_") and (S.KIT / "props" / f"{k}.png").exists())
+    props = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items()
+                      if not k.startswith("_") and not v.get("hide") and (S.KIT / "props" / f"{k}.png").exists())
     ppl = [f"  penguin (Smart Penguin, MC của kênh, kính râm, áo blouse): {', '.join(sorted(MS.poses()))}"]
     for cid, c in cast["characters"].items():
         if cid != "penguin" and c.get("poses"):
@@ -415,7 +419,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
     # Trọng 04/12: câu kết không đọc short_cta trơn nữa, mà là cảnh kêu gọi like + đăng ký có giá trị (story_auto.cta_line)
     import story_auto as SA   # Trọng 04/12: không đọc "không phải lời khuyên đầu tư", màn đăng ký cuối đã hiện
     lines = [t for t in (SA.strip_not_advice(x) for x in (lines or split_lines(
-        text if text is not None else short_text(plan, cta=False, n=n)))) if t]
+        text if text is not None else short_text(plan, cta=False, n=n), STORY_LINE_WORDS))) if t]
     shr = plan.get("short_hooks") or {}
     i_sec = (plan.get("shorts") or [0])[n] if plan.get("shorts") else 0
     prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints if hints is not None else hints_of(plan),

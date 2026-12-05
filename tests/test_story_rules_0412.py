@@ -97,3 +97,16 @@ def test_people_note_requires_buffett_and_wife():
     import story_bot as SB
     note = SB.people_note(["Index fund là thứ Warren Buffett dặn dùng cho số tiền ông để lại cho vợ.", "Mua cả rổ."])
     assert "câu 1" in note and "buffett_wife" in note and "buffett (" in note and "câu 2" not in note
+
+
+def test_story_lines_one_sentence_each():
+    import story_bot as SB
+    t = "Đầu tiên, index fund là gì? Và vì sao nó được xem là cách đầu tư dài hạn an toàn bậc nhất cho người mới? " \
+        "Index fund, hay quỹ chỉ số, không cố chọn cổ phiếu ngon."
+    ls = SB.split_lines(t, SB.STORY_LINE_WORDS)
+    assert len(ls) >= 2 and all(len(x.split()) <= 25 for x in ls)
+
+
+def test_hidden_prop_not_offered_to_director():
+    import story_bot as SB
+    assert "fund_unit_card" not in SB.kit_catalog()
