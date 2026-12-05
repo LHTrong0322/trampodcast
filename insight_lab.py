@@ -1058,9 +1058,18 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
         key = hashlib.sha1(f"{name}|{style}|{cfg['podcast'].get('voice_style','')}|{txt}".encode()).hexdigest()[:20]
         hit = cache / f"{key}.wav"
         if hit.exists():
-            shutil.copy(hit, outdir / f"{i:02d}.wav")
-            log(f"   ♻ đoạn {i}: dùng lại giọng đã đọc (không tốn lượt)")
-            continue
+            # Trọng 05/12 (short index fund: "không đặt cược vào riêng ai" đọc 2 lần): giọng trong kho cũng phải nghe lại,
+            # kho có bản đọc lặp thì bỏ bản đó, đọc mới
+            try:
+                good, why_hit = tts_qa.check(str(hit), txt)
+            except Exception as ex:
+                good, why_hit = True, f"không nghe lại được ({str(ex)[:80]})"
+            if good:
+                shutil.copy(hit, outdir / f"{i:02d}.wav")
+                log(f"   ♻ đoạn {i}: dùng lại giọng đã đọc (không tốn lượt)")
+                continue
+            log(f"   ! đoạn {i}: giọng trong kho lỗi ({why_hit}), bỏ và đọc lại")
+            hit.unlink()
         raw = outdir / f"{i:02d}.raw.wav"
         # Trọng chốt 21/11: nghe lại từng đoạn trước khi dựng, lặp/thiếu/thừa thì đọc lại (tối đa 4 lần)
         for attempt in range(4):

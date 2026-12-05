@@ -1,6 +1,6 @@
 {
  "script": "scripts/index-fund-short1-r3.json",
- "note": "Short 1 index fund: bỏ đoạn lặp cuối (cameo chim cánh cụt)",
+ "note": "Short 1 index fund: bỏ câu \"không đặt cược vào riêng ai\" bị đọc 2 lần, bỏ cameo cuối",
  "voice": "",
  "visual": ""
 }
