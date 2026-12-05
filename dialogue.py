@@ -414,6 +414,35 @@ def heard_times(text: str, pcm: bytes, sr: int, dur: float) -> list[dict] | None
         return None
 
 
+def trim_breath(pcm: bytes, sr: int, frame: float = 0.01, rel: float = 0.22, lead: float = 0.08, tail: float = 0.16) -> bytes:
+    """Trọng 05/12: "tiếng huỵt huỵt mỗi khi đổi khung hình". Mỗi câu Gemini đọc riêng 1 đoạn, đầu và cuối đoạn có khoảng lặng
+    kèm tiếng hít/thở ra; nối các đoạn lại thì tiếng hơi rơi đúng lúc đổi hình. Cắt bỏ phần trước tiếng nói đầu tiên và sau tiếng nói
+    cuối cùng (chừa lead/tail giây cho phụ âm nhẹ và đuôi chữ), rồi vuốt to dần/nhỏ dần cho khỏi kêu tách ở chỗ nối.
+    Tiếng nói = khung 10 ms có độ lớn từ rel lần mức to của câu trở lên (hơi thở nhỏ hơn hẳn giọng)."""
+    import array
+    a = array.array("h", pcm[: len(pcm) // 2 * 2])
+    n = max(1, int(sr * frame))
+    if len(a) < n * 10:
+        return pcm
+    rms = [(sum(x * x for x in a[i:i + n]) / n) ** 0.5 for i in range(0, len(a) - n + 1, n)]
+    loud = sorted(rms)[int(len(rms) * 0.95)] or 1.0
+    on = [r >= loud * rel for r in rms]
+    run = 3   # 3 khung liền (30 ms) mới tính là tiếng nói, tránh 1 tiếng tách lẻ
+    first = next((i for i in range(len(on) - run) if all(on[i:i + run])), None)
+    last = next((i + run for i in range(len(on) - run, -1, -1) if all(on[i:i + run])), None)
+    if first is None or last is None or last <= first:
+        return pcm
+    s0 = max(0, first * n - int(lead * sr))
+    s1 = min(len(a), last * n + int(tail * sr))
+    out = a[s0:s1]
+    fi, fo = int(0.012 * sr), int(0.04 * sr)
+    for k in range(min(fi, len(out))):
+        out[k] = int(out[k] * k / fi)
+    for k in range(min(fo, len(out))):
+        out[len(out) - 1 - k] = int(out[len(out) - 1 - k] * k / fo)
+    return out.tobytes()
+
+
 def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại bằng giọng riêng của nhân vật, ghép thành 1 file.
     Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu, mốc chữ thật từng câu hoặc None)."""
@@ -430,6 +459,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
         with wave.open(str(d / "00.wav")) as w:
             sr = w.getframerate()
             pcm = w.readframes(w.getnframes())
+        pcm = trim_breath(pcm, sr)   # bỏ tiếng hít/thở ở đầu, cuối câu (nghe "huỵt" mỗi lần đổi hình)
         durs.append(round(len(pcm) / 2 / sr, 3))
         mouths.append(mouth_track(pcm, sr))
         hw = heard_times(ln["text"], pcm, sr, durs[-1])
