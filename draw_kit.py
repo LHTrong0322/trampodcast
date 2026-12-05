@@ -161,6 +161,16 @@ def recent_counts(n: int = 10) -> tuple[dict, dict, int]:
     return (Counter(x for r in rows for x in r.get("sets", [])), Counter(x for r in rows for x in r.get("props", [])), len(rows))
 
 
+def last_seen(n: int = 10) -> dict:
+    """Trọng 05/12: phông dùng cách đây bao nhiêu video (1 = video ngay trước). Không có trong n video gần nhất thì không ghi."""
+    rows = sorted(load_usage(), key=lambda r: r.get("at", ""))[-n:]
+    out: dict = {}
+    for ago, r in enumerate(reversed(rows), 1):
+        for x in r.get("sets", []):
+            out.setdefault(x, ago)
+    return out
+
+
 def draw_new(items: list[dict], wide: bool = False) -> list[str]:
     """Trọng 04/12: đạo diễn khai báo món chưa có trong bộ (vd vợ cụ Buffett) -> vẽ NGAY theo đúng tờ mẫu nét, thêm vào kit.json
     để dùng luôn và dùng lại cho video sau. items: [{"id", "kind": "person"|"prop"|"set", "vi", "en"}]. Trả danh sách id vẽ được.

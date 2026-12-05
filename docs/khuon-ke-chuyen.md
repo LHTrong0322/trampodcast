@@ -89,7 +89,7 @@ Trọng chê "nội dung và hình ảnh chẳng liên quan" (nói vợ cụ Buf
 Trọng duyệt Buffett lần 6 và dặn: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán, cần vẽ thêm".
 
 - `assets/kit/usage.json`: nhật ký phông, đạo cụ của 60 video gần nhất (`story_bot._record` ghi sau mỗi lần đạo diễn, bot chấm làm lại vài câu thì không ghi).
-- Danh sách phông gửi đạo diễn có nhãn "[đã dùng N/10 video gần nhất]" hoặc "[MỚI, chưa dùng gần đây]"; luật ĐA DẠNG CẢNH: ưu tiên phông mới hoặc ít dùng, phông dùng nhiều chỉ 1 cú hình, bảng trắng 1 ô tối đa 2 cái.
+- Danh sách phông gửi đạo diễn có nhãn theo khoảng cách (Trọng 05/12: "cách nhau xa xa có thể dùng lại còn 2 video cạnh nhau thì hạn chế, không phải cấm hẳn"): phông 2 video gần nhất vừa dùng ghi "VỪA DÙNG: hạn chế" (tối đa 1 cú hình), dùng cách đây từ 3 video trở lên hoặc lâu chưa dùng thì dùng lại thoải mái. Bảng trắng 1 ô tối đa 2 cái.
 - Đạo diễn được khai báo PHÔNG mới (`"new": [{"kind": "set", ...}]`), máy vẽ ngay bằng Codex theo tờ mẫu nét (`draw_kit.draw_new`), tối đa `MAX_NEW_SETS` = 2 phông mỗi lượt; video dài vẽ thêm bản ngang.
 - `save_kit.sh` lưu phông mới (sets, sets_wide) và nhật ký về nhánh main để video sau dùng lại.
 - Quay lại như cũ: đặt `MAX_NEW_SETS = 0` trong draw_kit.py (đạo diễn không được vẽ phông mới), hoặc `STORY_DRAW=0` để tắt vẽ thêm hoàn toàn.

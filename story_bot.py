@@ -86,9 +86,17 @@ def kit_catalog() -> str:
     kit, cast = S.load_kit(), D.load_cast()
     import mascot as MS
     import draw_kit as DK
-    used, _, nvid = DK.recent_counts()   # Trọng 05/12: cho đạo diễn thấy phông nào đã dùng nhiều gần đây để tránh lặp
-    sets = "\n".join(f"  {k}: {v.get('vi', '')}" + (f"  [đã dùng {used[k]}/{nvid} video gần nhất]" if used.get(k) else "  [MỚI, chưa dùng gần đây]")
-                     for k, v in kit["sets"].items() if S.set_file(kit, k))
+    # Trọng 05/12: video cạnh nhau thì hạn chế trùng phông, cách xa thì dùng lại được (không cấm hẳn)
+    seen = DK.last_seen()
+
+    def tag(k: str) -> str:
+        ago = seen.get(k)
+        if not ago:
+            return "  [lâu chưa dùng, dùng thoải mái]"
+        if ago <= 2:
+            return f"  [VỪA DÙNG ở {'video ngay trước' if ago == 1 else '2 video trước'}: hạn chế]"
+        return f"  [dùng cách đây {ago} video, dùng lại được]"
+    sets = "\n".join(f"  {k}: {v.get('vi', '')}" + tag(k) for k, v in kit["sets"].items() if S.set_file(kit, k))
     props = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items()
                       if not k.startswith("_") and not v.get("hide") and (S.KIT / "props" / f"{k}.png").exists())
     ppl = [f"  penguin (Smart Penguin, MC của kênh, kính râm, áo blouse): {', '.join(sorted(MS.poses()))}"]
@@ -135,7 +143,8 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   split: chia trên dưới, 2 cảnh đối lập (người sợ / người tham, trước / sau, retail / cá voi), mỗi nửa 1 nhãn.
 - 2 cú hình liền nhau KHÔNG dùng cùng phông, cả video dùng ít nhất 3 phông khác nhau. Không lặp 1 nhân vật/tư thế quá 2 lần.
 - ĐA DẠNG CẢNH (Trọng 05/12: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán"):
-  ưu tiên phông ghi [MỚI, chưa dùng gần đây] hoặc dùng ít; phông đã dùng ở nhiều video gần đây thì hạn chế (tối đa 1 cú hình).
+  phông ghi [VỪA DÙNG...] (2 video gần nhất đã dùng) thì hạn chế, tối đa 1 cú hình, không cấm hẳn;
+  phông dùng cách đây từ 3 video trở lên hoặc lâu chưa dùng thì dùng lại thoải mái.
   Cảnh hợp nội dung hơn mà bộ chưa có (vd văn phòng sàn Binance, phòng họp Fed, hầm đào coin, nhà máy chip, cửa hàng vàng) thì khai báo phông mới, xem luật vẽ thêm bên dưới.
   Bảng trắng (board) chỉ 1 ô là khung trống trơn, người xem chán: tối đa 2 cái cả video; ý có 1 con số thì ưu tiên scene có nhân vật + đạo cụ + nhãn số to.
 - Nhãn chữ trên cảnh phải THÊM ý (kết luận, cảm xúc, con số), không chép lại đúng cụm vừa đọc.
