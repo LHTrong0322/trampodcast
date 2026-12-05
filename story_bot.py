@@ -515,6 +515,9 @@ _DRAWN: list[str] = []   # món đã vẽ thêm trong lượt chạy này (cả 
 def _record(story: dict, title: str, lines: list[str]) -> None:
     """Trọng 05/12: ghi phông, đạo cụ video này dùng (assets/kit/usage.json) để video sau đạo diễn tránh lặp."""
     import draw_kit as DK
+    import os
+    if os.getenv("PYTEST_CURRENT_TEST"):   # test gọi đạo diễn giả: không ghi vào nhật ký thật
+        return
     sets, props = [], []
 
     def scene(sc: dict):
