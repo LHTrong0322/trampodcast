@@ -746,16 +746,26 @@ def write_feed(out: Path, cfg: dict, episodes: list[dict], site_url: str):
     <pubDate>{format_datetime(dt)}</pubDate>
     <enclosure url="{base}/{e['audio']}" length="{e['size']}" type="audio/mpeg"/>
     <itunes:duration>{int(e['duration'])}</itunes:duration>
+    <itunes:image href="{base}/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
   </item>""")
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>{esc(pc['name'])}</title>
   <link>{base}/</link>
   <language>vi</language>
   <description>Tin crypto chọn lọc cho nhà đầu tư, đọc bởi {esc(pc.get('host_name', ''))}. Agent build by @Trong0322.</description>
+  <atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>
   <itunes:author>{esc(pc.get('author', ''))}</itunes:author>
+  <itunes:owner>
+    <itunes:name>{esc(pc.get('author', ''))}</itunes:name>
+    <itunes:email>{esc(pc.get('owner_email', ''))}</itunes:email>
+  </itunes:owner>
+  <image><url>{base}/cover.png</url><title>{esc(pc['name'])}</title><link>{base}/</link></image>
   <itunes:image href="{base}/cover.png"/>
+  <itunes:category text="Business"><itunes:category text="Investing"/></itunes:category>
+  <itunes:type>episodic</itunes:type>
   <itunes:explicit>false</itunes:explicit>
 {chr(10).join(items_xml)}
 </channel>

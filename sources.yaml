@@ -12,6 +12,7 @@ podcast:
   # Dịch vụ đọc giọng: "gemini" (miễn phí) hoặc "elevenlabs" (giọng Việt thật, trả phí)
   tts_provider: "gemini"
   author: "Trọng"
+  owner_email: "lehoangtrong0302@gmail.com"   # email chủ podcast trong feed (YouTube/Spotify gửi mã xác minh tới đây)
   # Giọng đọc Gemini (tên giọng xem trong AI Studio → Playground), vd Fola, Leda, Puck
   voice: "Fola"
   # Để trống = đọc tự nhiên y như lúc nghe thử trên AI Studio.
