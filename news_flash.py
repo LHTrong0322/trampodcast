@@ -936,6 +936,7 @@ def main():
         st = load_state(out)
         d = st["drafts"][a.id]
         plan = json.loads(Path(a.script).read_text(encoding="utf-8"))
+        plan["locked"] = os.getenv("NF_APPROVE") == "1"   # Trọng 05/12: bản duyệt trong chat đọc đúng từng chữ, kể cả câu mở và câu kết
         save_script(out, a.id, plan)
         if os.getenv("NF_APPROVE") == "1":   # Trọng đã nói rõ "cook video" trong chat: duyệt luôn, dựng ngay
             d.update(status="approved", approved=now_vn().isoformat(), version=d.get("version", 1) + 1, locked=True)

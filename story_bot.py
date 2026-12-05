@@ -56,6 +56,17 @@ def short_text(plan: dict, cta: bool = True, n: int = 0) -> str:
     return _nodash((body + (" " + cta if cta else "")).strip())
 
 
+def locked_text(plan: dict, n: int = 0) -> str:
+    """Lời đọc short của kịch bản đã khoá: câu mở (short_hooks/hook) nếu thân bài chưa có, rồi thân bài và câu kết short_cta."""
+    i = (plan.get("shorts") or [0])[n] if plan.get("shorts") else 0
+    shr = plan.get("short_hooks") or {}
+    hook = str(shr.get(str(i)) or shr.get(i) or plan.get("hook") or "").strip()
+    body = short_text(plan, cta=True, n=n)
+    if hook and hook.lower()[:40] not in body.lower():
+        body = _nodash(hook + " " + body)
+    return body
+
+
 def split_lines(text: str, max_words: int = MAX_LINE_WORDS) -> list[str]:
     """Chia lời đọc thành các lượt đọc giọng: gộp câu liền nhau, mỗi lượt tối đa max_words chữ, không cắt giữa câu."""
     sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", text.strip()) if s.strip()]
@@ -427,6 +438,11 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
     if text is None and lines is None and n < len(vis) and vis[n]:   # Trọng 05/12: short dùng lại hình đã duyệt trong video dài
         extra = (extra + "\n" if extra else "") + ("HÌNH ĐÃ DUYỆT TRONG VIDEO DÀI (Trọng ưng, short PHẢI dựng lại đúng các cảnh này, "
                                                    "chuyển sang khung dọc, mỗi câu 2 cú hình như ghi):\n" + str(vis[n]))
+    if text is None and lines is None and plan.get("locked"):
+        # Trọng 05/12: kịch bản Trọng duyệt trong chat đọc ĐÚNG như bản duyệt: câu mở (hook) + lời đọc + câu kết của Trọng,
+        # không thay câu kết bằng cảnh like/đăng ký chung.
+        text = locked_text(plan, n)
+        cta = False
     lines = [t for t in (SA.strip_not_advice(x) for x in (lines or split_lines(
         text if text is not None else short_text(plan, cta=False, n=n), STORY_LINE_WORDS))) if t]
     shr = plan.get("short_hooks") or {}
