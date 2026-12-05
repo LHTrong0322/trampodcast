@@ -91,6 +91,52 @@ def double_cut(path: str) -> float | None:
     return None
 
 
+def _pcm16k(path: str):
+    import subprocess
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
+def doubled(path: str, text: str, audio=None) -> float | None:
+    """Trọng 05/12 (short index fund: "không đặt cược vào riêng ai" đọc 2 lần mà vẫn lọt): nghe cả đoạn 1 lượt thì Whisper
+    hay nuốt mất lần đọc thứ 2, check() và double_cut() đều không thấy. Cách chắc hơn: tìm các chỗ ngắt hơi quanh giữa đoạn,
+    nghe RIÊNG từng nửa; nếu nửa nào cũng giống gần đủ cả câu thì là đọc 2 lần, trả giây nên cắt. Không thấy thì None."""
+    import numpy as np
+    script = words(text)
+    if len(script) < 6:
+        return None
+    a = _pcm16k(path) if audio is None else audio
+    sr, n = 16000, 160
+    rms = np.array([np.sqrt((a[i:i + n] ** 2).mean()) for i in range(0, len(a) - n, n)])
+    if len(rms) < 200:
+        return None
+    quiet = rms < max(1e-4, np.percentile(rms, 95) * 0.08)
+    gaps, k = [], 0
+    while k < len(quiet):   # khoảng lặng từ 0,15 giây trong 30% đến 70% đoạn
+        if quiet[k]:
+            j = k
+            while j < len(quiet) and quiet[j]:
+                j += 1
+            mid = (k + j) / 2
+            if j - k >= 15 and 0.3 * len(rms) <= mid <= 0.7 * len(rms):
+                gaps.append(mid)
+            k = j
+        else:
+            k += 1
+
+    def sim(seg):
+        r, _ = _model().transcribe(seg, language="vi", beam_size=1)
+        heard = words(" ".join(s.text for s in r))
+        return difflib.SequenceMatcher(None, heard, script, autojunk=False).ratio()
+    for g in sorted(gaps, key=lambda x: abs(x - len(rms) / 2))[:3]:
+        cut = int(g * n)
+        if sim(a[:cut]) >= 0.7 and sim(a[cut:]) >= 0.7:
+            return round(cut / sr, 2)
+    return None
+
+
 def check_video(path: str, script_json: str | None = None) -> list[str]:
     """Nghe cả video, liệt kê chỗ lặp kèm thời điểm."""
     segs = transcribe(path)

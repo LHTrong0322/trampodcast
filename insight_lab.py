@@ -1062,6 +1062,8 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
             # kho có bản đọc lặp thì bỏ bản đó, đọc mới
             try:
                 good, why_hit = tts_qa.check(str(hit), txt)
+                if good and tts_qa.doubled(str(hit), txt):
+                    good, why_hit = False, "đọc cả đoạn 2 lần"
             except Exception as ex:
                 good, why_hit = True, f"không nghe lại được ({str(ex)[:80]})"
             if good:
@@ -1077,6 +1079,12 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
             sec = len(pcm) / (P.SAMPLE_RATE * 2)
             V.pcm_to_wav(pcm, raw)
             ok, why = tts_qa.check(str(raw), txt)
+            if ok:   # Trọng 05/12: nghe riêng từng nửa, bắt lỗi đọc cả đoạn 2 lần mà nghe 1 lượt bị Whisper nuốt mất
+                cut = tts_qa.doubled(str(raw), txt)
+                if cut:
+                    V.pcm_to_wav(pcm[: int(cut * P.SAMPLE_RATE) * 2], raw)
+                    ok, why2 = tts_qa.check(str(raw), txt)
+                    why = f"cắt lần đọc thừa ở giây {cut}: {why2}" if ok else f"đọc cả đoạn 2 lần, cắt rồi vẫn lỗi: {why2}"
             if not ok and ("lặp" in why or "thừa" in why):
                 # đo 23/11: Gemini đọc cả đoạn 2 lần liền. Cắt bỏ lần thứ 2 rồi nghe lại, khỏi tốn thêm lượt đọc
                 cut = tts_qa.double_cut(str(raw))
