@@ -1,6 +1,6 @@
 {
- "script": "scripts/index-fund-short1-r3.json",
- "note": "Short 1 index fund lần 3c: bỏ câu \"không đặt cược vào riêng ai\" bị đọc 2 lần (kiểm từng nửa), bỏ cameo cuối",
+ "script": "scripts/buffett-story.json",
+ "note": "Buffett lần 6: bỏ bảng trắng trống (bữa sáng, tài sản, Goldman...), thay bằng cảnh có cụ, logo thật Berkshire và Goldman Sachs",
  "voice": "",
  "visual": ""
 }

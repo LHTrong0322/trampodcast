@@ -1,105 +1,709 @@
 {
-  "kind": "story",
-  "title": "3 bài học đắt giá nhất cụ Buffett để lại",
-  "_note": "Lời đọc giữ nguyên bản Trọng duyệt (scripts/buffett-tribute-draft.md), dựng lại theo khuôn kể chuyện kiểu Lóng 03/12/2026.",
-  "lines": [
+ "kind": "story",
+ "title": "3 bài học đắt giá nhất cụ Buffett để lại",
+ "_note": "Lời đọc giữ nguyên bản Trọng duyệt (scripts/buffett-tribute-draft.md), dựng lại theo khuôn kể chuyện kiểu Lóng 03/12/2026.",
+ "lines": [
+  {
+   "text": "Huyền thoại Warren Buffett vừa rời xa chúng ta. Với khối tài sản hơn 100 tỷ đô, cụ hứa cho đi 99%. Cụ đã rời đi, nhưng di sản cụ để lại còn đáng giá hơn số tiền đó gấp trăm lần.",
+   "shots": [
     {
-      "text": "Huyền thoại Warren Buffett vừa rời xa chúng ta. Với khối tài sản hơn 100 tỷ đô, cụ hứa cho đi 99%. Cụ đã rời đi, nhưng di sản cụ để lại còn đáng giá hơn số tiền đó gấp trăm lần.",
-      "shots": [
-        {"kind": "scene", "set": "wood_room", "focus": [0.5, 0.75],
-         "things": [{"id": "buffett/wave", "x": 0.5, "y": 0.9, "h": 0.5, "anim": "up"}],
-         "labels": [{"text": "WARREN BUFFETT", "x": 0.45, "y": 0.17, "at": "Warren Buffett"},
-                    {"text": "1930 · 2026", "x": 0.45, "y": 0.27, "at": "rời xa", "color": "#FFFFFF", "size": 52}]},
-        {"at": "Với khối", "kind": "board", "title": "Tài sản của cụ", "source": "Giving Pledge 2010",
-         "items": [{"at": "100 tỷ đô", "icon": "money_bag", "big": "100+ tỷ $", "text": "tài sản"},
-                   {"at": "99%", "icon": "gift_box", "big": "99%", "text": "hứa cho đi", "color": "#E2504C", "count": true}]},
-        {"at": "Cụ đã rời đi", "kind": "scene", "set": "wood_room", "zoom": "in", "focus": [0.3, 0.7],
-         "things": [{"id": "books", "x": 0.68, "y": 0.86, "h": 0.2, "at": "di sản"},
-                    {"id": "heart", "x": 0.5, "y": 0.5, "h": 0.2, "at": "gấp trăm lần"}],
-         "labels": [{"text": "DI SẢN", "x": 0.45, "y": 0.2, "at": "di sản"},
-                    {"text": "× 100", "x": 0.45, "y": 0.3, "at": "gấp trăm lần", "color": "#7BE0A0", "size": 80}]}
-      ]
+     "kind": "scene",
+     "set": "wood_room",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.5,
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "WARREN BUFFETT",
+       "x": 0.45,
+       "y": 0.17,
+       "at": "Warren Buffett"
+      },
+      {
+       "text": "1930 · 2026",
+       "x": 0.45,
+       "y": 0.27,
+       "at": "rời xa",
+       "color": "#FFFFFF",
+       "size": 52
+      }
+     ]
     },
     {
-      "text": "Gần 60 năm, cổ phiếu Berkshire tăng hơn 5 triệu phần trăm. Vậy mà cụ vẫn ở căn nhà mua năm 1958, bữa sáng chưa tới 4 đô.",
-      "shots": [
-        {"kind": "board", "title": "Cổ phiếu Berkshire, 1965 đến 2024", "source": "Thư cổ đông Berkshire 2024",
-         "items": [{"at": "5 triệu phần trăm", "icon": "candles_up", "big": "5.502.284%", "count": true, "text": "gần 60 năm"}]},
-        {"at": "Vậy mà", "kind": "scene", "set": "street", "focus": [0.4, 0.8],
-         "things": [{"id": "house", "x": 0.27, "y": 0.9, "h": 0.3, "anim": "drop", "idle": "none", "at": "căn nhà"},
-                    {"id": "buffett/neutral", "x": 0.74, "y": 0.93, "h": 0.36}],
-         "labels": [{"text": "MUA NĂM 1958", "x": 0.3, "y": 0.47, "at": "1958"}]},
-        {"at": "bữa sáng", "kind": "board", "title": "Bữa sáng của tỷ phú",
-         "items": [{"at": "bữa sáng", "icon": "burger_breakfast", "big": "< 4 $", "text": "mỗi sáng"}]}
-      ]
+     "at": "Với khối",
+     "kind": "scene",
+     "set": "bank_hall",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.4
+      },
+      {
+       "id": "money_bag",
+       "x": 0.72,
+       "y": 0.62,
+       "h": 0.22,
+       "at": "100 tỷ đô"
+      },
+      {
+       "id": "gift_box",
+       "x": 0.72,
+       "y": 0.92,
+       "h": 0.2,
+       "at": "cho đi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "100+ TỶ $",
+       "x": 0.45,
+       "y": 0.17,
+       "at": "100 tỷ đô",
+       "color": "#7BE0A0",
+       "size": 80
+      },
+      {
+       "text": "HỨA CHO ĐI 99%",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "cho đi",
+       "color": "#FFC93C"
+      }
+     ]
     },
     {
-      "text": "Bài học thứ nhất: thời gian. Phần lớn tài sản của cụ đến sau tuổi 65. Lãi kép không cần bạn giỏi, chỉ cần bạn đủ kiên nhẫn.",
-      "shots": [
-        {"kind": "board", "title": "Bài học thứ nhất",
-         "items": [{"at": "thời gian", "icon": "hourglass", "big": "THỜI GIAN", "color": "#FFC93C"}]},
-        {"at": "Phần lớn", "kind": "board", "title": "Tài sản của cụ đến lúc nào?", "layout": "row",
-         "items": [{"at": "Phần lớn", "icon": "seedling", "big": "trước 65", "text": "phần nhỏ", "color": "#9AA3B5"},
-                   {"at": "sau tuổi 65", "icon": "money_tree", "big": "sau 65", "text": "phần lớn"}]},
-        {"at": "Lãi kép", "kind": "scene", "set": "park", "focus": [0.5, 0.85],
-         "things": [{"id": "snowball", "x": 0.42, "y": 0.9, "h": 0.32, "anim": "left", "idle": "none"},
-                    {"id": "penguin/point", "x": 0.74, "y": 0.92, "h": 0.34, "at": "không cần bạn giỏi"}],
-         "labels": [{"text": "LÃI KÉP", "x": 0.45, "y": 0.18},
-                    {"text": "= KIÊN NHẪN", "x": 0.45, "y": 0.28, "at": "kiên nhẫn", "color": "#7BE0A0"}]}
-      ]
-    },
-    {
-      "text": "Bài học thứ hai: tham lam khi người khác sợ hãi. Năm 2008, cả thế giới bán tháo, cụ rót 5 tỷ đô vào Goldman Sachs.",
-      "shots": [
-        {"kind": "split",
-         "top": {"set": "wood_room", "label": "CỤ: THAM LAM", "labelColor": "#7BE0A0", "labelAt": "tham lam",
-                 "things": [{"id": "buffett/read", "x": 0.5, "y": 0.74, "h": 0.42, "at": "tham lam"}]},
-         "bottom": {"set": "trade_night", "label": "ĐÁM ĐÔNG: SỢ HÃI", "labelColor": "#FF6B6B", "labelAt": "sợ hãi",
-                    "things": [{"id": "fomo/panic", "x": 0.5, "y": 0.74, "h": 0.42, "idle": "shake", "at": "người khác"}]}},
-        {"at": "Năm 2008", "kind": "scene", "set": "trading_floor", "focus": [0.5, 0.6],
-         "things": [{"id": "candles_down", "x": 0.5, "y": 0.55, "h": 0.24, "at": "Năm 2008"},
-                    {"id": "crowd_panic", "x": 0.3, "y": 0.92, "h": 0.28, "idle": "shake", "at": "bán tháo"}],
-         "labels": [{"text": "2008", "x": 0.45, "y": 0.17, "size": 90, "color": "#FF6B6B"}]},
-        {"at": "cụ rót", "kind": "board", "title": "Cụ làm ngược lại", "source": "tháng 9/2008", "layout": "row",
-         "items": [{"at": "5 tỷ đô", "icon": "money_bag", "big": "5 tỷ $", "text": "cụ rót vào"},
-                   {"at": "Goldman Sachs", "icon": "bank_building", "text": "Goldman Sachs"}]}
-      ],
-      "cameo": {"at": "cả thế giới", "pose": "shock", "side": "right", "dur": 2.2}
-    },
-    {
-      "text": "Bài học thứ ba: đừng mua thứ bạn không hiểu. Cụ từng gọi Bitcoin là thuốc chuột. Bạn không cần đồng ý với cụ, nhưng quy tắc vẫn đúng: hiểu thứ mình cầm, rồi mới cầm lâu.",
-      "shots": [
-        {"kind": "board", "title": "Bài học thứ ba",
-         "items": [{"at": "đừng mua", "icon": "magnifier", "text": "Đừng mua thứ bạn không hiểu"}]},
-        {"at": "Cụ từng gọi", "kind": "scene", "set": "wood_room", "focus": [0.4, 0.75],
-         "things": [{"id": "buffett/explain", "x": 0.32, "y": 0.92, "h": 0.42},
-                    {"id": "btc_coin", "x": 0.74, "y": 0.5, "h": 0.17, "at": "Bitcoin"},
-                    {"id": "poison_bottle", "x": 0.74, "y": 0.8, "h": 0.22, "at": "thuốc chuột", "idle": "shake"}],
-         "labels": [{"text": "\"THUỐC CHUỘT\"", "x": 0.45, "y": 0.18, "at": "thuốc chuột"}]},
-        {"at": "Bạn không cần", "kind": "scene", "set": "home", "focus": [0.4, 0.8],
-         "things": [{"id": "fomo/think", "x": 0.28, "y": 0.92, "h": 0.38},
-                    {"id": "btc_coin", "x": 0.62, "y": 0.42, "h": 0.12, "at": "đồng ý"}]},
-        {"at": "hiểu thứ mình cầm", "kind": "board", "title": "Quy tắc vẫn đúng", "layout": "steps",
-         "items": [{"at": "hiểu thứ mình cầm", "icon": "books", "big": "HIỂU", "text": "thứ mình cầm"},
-                   {"at": "cầm lâu", "icon": "hourglass", "big": "CẦM LÂU", "text": "rồi mới giữ lâu"}]}
-      ],
-      "cameo": {"at": "Bạn không cần", "pose": "shrug", "side": "right", "dur": 2.4}
-    },
-    {
-      "text": "Cảm ơn cụ, người thầy đã dạy mình về đầu tư giá trị. Những bài học của Warren Buffett sẽ còn mãi trong lòng chúng ta. Trong 3 bài học này, bạn đang thiếu bài nào nhất? Bình luận cho mình biết nhé.",
-      "shots": [
-        {"kind": "scene", "set": "wood_room", "zoom": "none",
-         "things": [{"id": "buffett/wave", "x": 0.5, "y": 0.86, "h": 0.4},
-                    {"id": "penguin/bow", "x": 0.17, "y": 0.95, "h": 0.24, "at": "người thầy"},
-                    {"id": "fomo/happy", "x": 0.83, "y": 0.95, "h": 0.24, "at": "người thầy"},
-                    {"id": "heart", "x": 0.5, "y": 0.38, "h": 0.14, "at": "trong lòng"}],
-         "labels": [{"text": "CẢM ƠN CỤ", "x": 0.45, "y": 0.15},
-                    {"text": "1930 · 2026", "x": 0.45, "y": 0.24, "at": "Warren Buffett", "color": "#FFFFFF", "size": 52}]},
-        {"at": "Trong 3 bài học", "kind": "board", "title": "Bạn thiếu bài nào nhất?", "layout": "list",
-         "items": [{"at": "Trong 3 bài học", "icon": "hourglass", "big": "1", "text": "Thời gian"},
-                   {"icon": "bull", "big": "2", "text": "Tham lam khi người khác sợ"},
-                   {"icon": "magnifier", "big": "3", "text": "Hiểu rồi mới cầm"}]}
-      ]
+     "at": "Cụ đã rời đi",
+     "kind": "scene",
+     "set": "wood_room",
+     "zoom": "in",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "things": [
+      {
+       "id": "buffett/read",
+       "x": 0.36,
+       "y": 0.93,
+       "h": 0.42
+      },
+      {
+       "id": "books",
+       "x": 0.76,
+       "y": 0.92,
+       "h": 0.24,
+       "at": "di sản"
+      },
+      {
+       "id": "lightbulb",
+       "x": 0.76,
+       "y": 0.6,
+       "h": 0.18,
+       "at": "gấp trăm lần"
+      }
+     ],
+     "labels": [
+      {
+       "text": "DI SẢN",
+       "x": 0.45,
+       "y": 0.17,
+       "at": "di sản"
+      },
+      {
+       "text": "> TIỀN × 100",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "gấp trăm lần",
+       "color": "#7BE0A0",
+       "size": 72
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "text": "Gần 60 năm, cổ phiếu Berkshire tăng hơn 5 triệu phần trăm. Vậy mà cụ vẫn ở căn nhà mua năm 1958, bữa sáng chưa tới 4 đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "trading_floor",
+     "focus": [
+      0.5,
+      0.7
+     ],
+     "things": [
+      {
+       "id": "logo/BRK",
+       "x": 0.5,
+       "y": 0.62,
+       "h": 0.16,
+       "at": "Berkshire"
+      },
+      {
+       "id": "candles_up",
+       "x": 0.3,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "tăng"
+      },
+      {
+       "id": "rocket",
+       "x": 0.75,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "5 triệu phần trăm"
+      }
+     ],
+     "labels": [
+      {
+       "text": "GẦN 60 NĂM",
+       "x": 0.45,
+       "y": 0.17,
+       "at": "60 năm"
+      },
+      {
+       "text": "+5.502.284%",
+       "x": 0.45,
+       "y": 0.27,
+       "at": "5 triệu phần trăm",
+       "color": "#7BE0A0",
+       "size": 80
+      }
+     ]
+    },
+    {
+     "at": "Vậy mà",
+     "kind": "scene",
+     "set": "street",
+     "focus": [
+      0.4,
+      0.8
+     ],
+     "things": [
+      {
+       "id": "house",
+       "x": 0.27,
+       "y": 0.9,
+       "h": 0.3,
+       "anim": "drop",
+       "idle": "none",
+       "at": "căn nhà"
+      },
+      {
+       "id": "buffett/neutral",
+       "x": 0.74,
+       "y": 0.93,
+       "h": 0.36
+      }
+     ],
+     "labels": [
+      {
+       "text": "MUA NĂM 1958",
+       "x": 0.3,
+       "y": 0.47,
+       "at": "1958"
+      }
+     ]
+    },
+    {
+     "at": "bữa sáng",
+     "kind": "scene",
+     "set": "street",
+     "zoom": "in",
+     "focus": [
+      0.5,
+      0.8
+     ],
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.34,
+       "y": 0.93,
+       "h": 0.42
+      },
+      {
+       "id": "burger_breakfast",
+       "x": 0.75,
+       "y": 0.9,
+       "h": 0.22,
+       "at": "bữa sáng"
+      }
+     ],
+     "labels": [
+      {
+       "text": "BỮA SÁNG TỶ PHÚ",
+       "x": 0.45,
+       "y": 0.17,
+       "at": "bữa sáng"
+      },
+      {
+       "text": "< 4 $",
+       "x": 0.72,
+       "y": 0.56,
+       "at": "4 đô",
+       "color": "#7BE0A0",
+       "size": 96
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bài học thứ nhất: thời gian. Phần lớn tài sản của cụ đến sau tuổi 65. Lãi kép không cần bạn giỏi, chỉ cần bạn đủ kiên nhẫn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.32,
+       "y": 0.93,
+       "h": 0.4
+      },
+      {
+       "id": "hourglass",
+       "x": 0.74,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "thời gian"
+      }
+     ],
+     "labels": [
+      {
+       "text": "BÀI HỌC 1",
+       "x": 0.45,
+       "y": 0.17
+      },
+      {
+       "text": "THỜI GIAN",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "thời gian",
+       "color": "#FFC93C",
+       "size": 80
+      }
+     ]
+    },
+    {
+     "at": "Phần lớn",
+     "kind": "board",
+     "title": "Tài sản của cụ đến lúc nào?",
+     "layout": "row",
+     "items": [
+      {
+       "at": "Phần lớn",
+       "icon": "seedling",
+       "big": "trước 65",
+       "text": "phần nhỏ",
+       "color": "#9AA3B5"
+      },
+      {
+       "at": "sau tuổi 65",
+       "icon": "money_tree",
+       "big": "sau 65",
+       "text": "phần lớn"
+      }
+     ]
+    },
+    {
+     "at": "Lãi kép",
+     "kind": "scene",
+     "set": "park",
+     "focus": [
+      0.5,
+      0.85
+     ],
+     "things": [
+      {
+       "id": "snowball",
+       "x": 0.42,
+       "y": 0.9,
+       "h": 0.32,
+       "anim": "left",
+       "idle": "none"
+      },
+      {
+       "id": "penguin/point",
+       "x": 0.74,
+       "y": 0.92,
+       "h": 0.34,
+       "at": "không cần bạn giỏi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "LÃI KÉP",
+       "x": 0.45,
+       "y": 0.18
+      },
+      {
+       "text": "= KIÊN NHẪN",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "kiên nhẫn",
+       "color": "#7BE0A0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bài học thứ hai: tham lam khi người khác sợ hãi. Năm 2008, cả thế giới bán tháo, cụ rót 5 tỷ đô vào Goldman Sachs.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "wood_room",
+      "label": "CỤ: THAM LAM",
+      "labelColor": "#7BE0A0",
+      "labelAt": "tham lam",
+      "things": [
+       {
+        "id": "buffett/read",
+        "x": 0.5,
+        "y": 0.74,
+        "h": 0.42,
+        "at": "tham lam"
+       }
+      ]
+     },
+     "bottom": {
+      "set": "trade_night",
+      "label": "ĐÁM ĐÔNG: SỢ HÃI",
+      "labelColor": "#FF6B6B",
+      "labelAt": "sợ hãi",
+      "things": [
+       {
+        "id": "fomo/panic",
+        "x": 0.5,
+        "y": 0.74,
+        "h": 0.42,
+        "idle": "shake",
+        "at": "người khác"
+       }
+      ]
+     }
+    },
+    {
+     "at": "Năm 2008",
+     "kind": "scene",
+     "set": "trading_floor",
+     "focus": [
+      0.5,
+      0.6
+     ],
+     "things": [
+      {
+       "id": "candles_down",
+       "x": 0.5,
+       "y": 0.55,
+       "h": 0.24,
+       "at": "Năm 2008"
+      },
+      {
+       "id": "crowd_panic",
+       "x": 0.3,
+       "y": 0.92,
+       "h": 0.28,
+       "idle": "shake",
+       "at": "bán tháo"
+      }
+     ],
+     "labels": [
+      {
+       "text": "2008",
+       "x": 0.45,
+       "y": 0.17,
+       "size": 90,
+       "color": "#FF6B6B"
+      }
+     ]
+    },
+    {
+     "at": "cụ rót",
+     "kind": "scene",
+     "set": "bank_hall",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.28,
+       "y": 0.93,
+       "h": 0.4
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.92,
+       "h": 0.22,
+       "at": "5 tỷ đô"
+      },
+      {
+       "id": "logo/GS",
+       "x": 0.7,
+       "y": 0.6,
+       "h": 0.18,
+       "at": "Goldman Sachs"
+      }
+     ],
+     "labels": [
+      {
+       "text": "NGƯỢC ĐÁM ĐÔNG",
+       "x": 0.45,
+       "y": 0.17
+      },
+      {
+       "text": "5 TỶ $",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "5 tỷ đô",
+       "color": "#7BE0A0",
+       "size": 80
+      }
+     ]
+    }
+   ],
+   "cameo": {
+    "at": "cả thế giới",
+    "pose": "shock",
+    "side": "right",
+    "dur": 2.2
+   }
+  },
+  {
+   "text": "Bài học thứ ba: đừng mua thứ bạn không hiểu. Cụ từng gọi Bitcoin là thuốc chuột. Bạn không cần đồng ý với cụ, nhưng quy tắc vẫn đúng: hiểu thứ mình cầm, rồi mới cầm lâu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "things": [
+      {
+       "id": "penguin/magnifier",
+       "x": 0.32,
+       "y": 0.93,
+       "h": 0.4
+      },
+      {
+       "id": "question",
+       "x": 0.74,
+       "y": 0.8,
+       "h": 0.24,
+       "at": "không hiểu"
+      }
+     ],
+     "labels": [
+      {
+       "text": "BÀI HỌC 3",
+       "x": 0.45,
+       "y": 0.17
+      },
+      {
+       "text": "ĐỪNG MUA THỨ\nBẠN KHÔNG HIỂU",
+       "x": 0.45,
+       "y": 0.3,
+       "at": "đừng mua",
+       "color": "#FFC93C",
+       "size": 58
+      }
+     ]
+    },
+    {
+     "at": "Cụ từng gọi",
+     "kind": "scene",
+     "set": "wood_room",
+     "focus": [
+      0.4,
+      0.75
+     ],
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.32,
+       "y": 0.92,
+       "h": 0.42
+      },
+      {
+       "id": "logo/BTC",
+       "x": 0.74,
+       "y": 0.5,
+       "h": 0.17,
+       "at": "Bitcoin"
+      },
+      {
+       "id": "poison_bottle",
+       "x": 0.74,
+       "y": 0.8,
+       "h": 0.22,
+       "at": "thuốc chuột",
+       "idle": "shake"
+      }
+     ],
+     "labels": [
+      {
+       "text": "\"THUỐC CHUỘT\"",
+       "x": 0.45,
+       "y": 0.18,
+       "at": "thuốc chuột"
+      }
+     ]
+    },
+    {
+     "at": "Bạn không cần",
+     "kind": "scene",
+     "set": "home",
+     "focus": [
+      0.4,
+      0.8
+     ],
+     "things": [
+      {
+       "id": "fomo/think",
+       "x": 0.28,
+       "y": 0.92,
+       "h": 0.38
+      },
+      {
+       "id": "logo/BTC",
+       "x": 0.62,
+       "y": 0.42,
+       "h": 0.12,
+       "at": "đồng ý"
+      }
+     ]
+    },
+    {
+     "at": "hiểu thứ mình cầm",
+     "kind": "board",
+     "title": "Quy tắc vẫn đúng",
+     "layout": "steps",
+     "items": [
+      {
+       "at": "hiểu thứ mình cầm",
+       "icon": "books",
+       "big": "HIỂU",
+       "text": "thứ mình cầm"
+      },
+      {
+       "at": "cầm lâu",
+       "icon": "hourglass",
+       "big": "CẦM LÂU",
+       "text": "rồi mới giữ lâu"
+      }
+     ]
+    }
+   ],
+   "cameo": {
+    "at": "Bạn không cần",
+    "pose": "shrug",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Cảm ơn cụ, người thầy đã dạy mình về đầu tư giá trị. Những bài học của Warren Buffett sẽ còn mãi trong lòng chúng ta. Trong 3 bài học này, bạn đang thiếu bài nào nhất? Bình luận cho mình biết nhé.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "zoom": "none",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.5,
+       "y": 0.86,
+       "h": 0.4
+      },
+      {
+       "id": "penguin/bow",
+       "x": 0.17,
+       "y": 0.95,
+       "h": 0.24,
+       "at": "người thầy"
+      },
+      {
+       "id": "fomo/happy",
+       "x": 0.83,
+       "y": 0.95,
+       "h": 0.24,
+       "at": "người thầy"
+      },
+      {
+       "id": "heart",
+       "x": 0.5,
+       "y": 0.38,
+       "h": 0.14,
+       "at": "trong lòng"
+      }
+     ],
+     "labels": [
+      {
+       "text": "CẢM ƠN CỤ",
+       "x": 0.45,
+       "y": 0.15
+      },
+      {
+       "text": "1930 · 2026",
+       "x": 0.45,
+       "y": 0.24,
+       "at": "Warren Buffett",
+       "color": "#FFFFFF",
+       "size": 52
+      }
+     ]
+    },
+    {
+     "at": "Trong 3 bài học",
+     "kind": "board",
+     "title": "Bạn thiếu bài nào nhất?",
+     "layout": "list",
+     "items": [
+      {
+       "at": "Trong 3 bài học",
+       "icon": "hourglass",
+       "big": "1",
+       "text": "Thời gian"
+      },
+      {
+       "icon": "bull",
+       "big": "2",
+       "text": "Tham lam khi người khác sợ"
+      },
+      {
+       "icon": "magnifier",
+       "big": "3",
+       "text": "Hiểu rồi mới cầm"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
