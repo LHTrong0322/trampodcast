@@ -133,6 +133,34 @@
     "shock": "jaw dropped, eyes wide, frozen in shock"
    },
    "color": "soft light sky blue"
+  },
+  "hoang": {
+   "name": "Hoàng",
+   "dir": "assets/cast/hoang",
+   "voice": "gemini:Ludo@kol",
+   "role": "Hoàng (series Tư duy tiền bạc): lương khá, tiêu hết để trông thành đạt, xe sang trả góp, căn hộ cao cấp, ít dự phòng",
+   "desc": "a shiny gold wristwatch on one flipper and a sharp dark business suit jacket with a red tie",
+   "color": "classic black",
+   "poses": {
+    "neutral": "standing, looking at the viewer, confident smile",
+    "proud": "showing off proudly, chin up, holding up a shiny new smartphone, smug happy face",
+    "stressed": "sweating nervously, biting lip, holding a pile of bills, worried eyes",
+    "shock": "jaw dropped, eyes wide, frozen in shock"
+   }
+  },
+  "nam": {
+   "name": "Nam",
+   "dir": "assets/cast/nam",
+   "voice": "gemini:Ludo@kol",
+   "role": "Nam (series Tư duy tiền bạc): cùng lương với Hoàng, sống vừa phải, trả cho mình trước, đầu tư index fund đều đặn, có quỹ dự phòng",
+   "desc": "a cozy navy blue hoodie and a small orange backpack strap on the shoulder",
+   "color": "mint green",
+   "poses": {
+    "neutral": "standing, looking at the viewer, friendly calm smile",
+    "calm": "relaxed and confident, arms crossed, gentle reassuring smile",
+    "sleep": "sleeping peacefully with eyes closed and a small happy smile, tiny Zzz above the head",
+    "happy": "cheerful, giving a thumbs up with one flipper, big smile"
+   }
   }
  },
  "backgrounds": {

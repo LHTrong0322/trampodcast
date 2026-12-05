@@ -1,0 +1,309 @@
+{
+ "title": "Vì sao bạn làm việc chăm chỉ mà vẫn không giàu có?",
+ "video_series": "Tư duy tiền bạc",
+ "description": "Câu chuyện Hoàng và Nam: cùng 25 tuổi, cùng lương 20 triệu, 10 năm sau cùng bị cắt giảm nhân sự nhưng kết cục khác hẳn. 3 cái bẫy khiến người làm chăm vẫn kẹt tiền (lạm phát lối sống, quên sức mạnh của thời gian và lãi kép, thu nhập chỉ đến từ giờ làm) và 4 việc nhỏ để biến lương thành tài sản.",
+ "theme": "Tư duy tiền bạc",
+ "own_source": true,
+ "source_post": {
+  "author": "Smart Penguin Insights",
+  "handle": "Trong0322",
+  "url": "https://x.com/Trong0322",
+  "title": "Kịch bản Trọng tự viết: kiếm tiền khác với xây dựng sự giàu có",
+  "text": "Câu chuyện giả định Hoàng và Nam, lương 20 triệu. Ví dụ: 5 triệu mỗi tháng vào index fund, giả định lợi suất 10% một năm (mức trung bình dài hạn của S&P 500, Fidelity, SmartAsset), lãi kép: 10 năm khoảng 1 tỷ, 20 năm khoảng 3,6 tỷ, 30 năm khoảng 10,3 tỷ, tiền góp 1,8 tỷ. 100 triệu, lạm phát 4% một năm, sau 10 năm sức mua khoảng 67,6 triệu. Ô tô 800 triệu trả góp. Khoá học 300 nghìn x 1.000 học viên = 300 triệu doanh thu."
+ },
+ "hook_screen": "Cùng lương 20 triệu, kết cục khác hẳn",
+ "hook_stat": "20 triệu",
+ "hook_label": "cùng lương, cùng 25 tuổi",
+ "hook": "Hai người bạn cùng 25 tuổi, cùng lương 20 triệu. 10 năm sau, cả hai cùng bị cắt giảm nhân sự. Người trông thành đạt hơn, xe đẹp, căn hộ sang, lại là người rơi vào khủng hoảng. Người kia vẫn bình tĩnh. Hết video, bạn sẽ biết 3 cái bẫy khiến người làm chăm vẫn kẹt tiền, và 4 việc nhỏ để biến lương thành tài sản.",
+ "hook_beats": [
+  {
+   "at": "cùng lương 20 triệu",
+   "type": "bignum",
+   "value": "20 triệu",
+   "label": "Hoàng và Nam: cùng 25 tuổi, cùng lương",
+   "tone": "neutral"
+  },
+  {
+   "at": "cắt giảm nhân sự",
+   "type": "statement",
+   "text": "10 năm sau: cùng bị cắt giảm nhân sự"
+  },
+  {
+   "at": "3 cái bẫy",
+   "type": "checklist",
+   "title": "Hết video bạn sẽ biết",
+   "items": [
+    "3 cái bẫy khiến làm chăm vẫn kẹt tiền",
+    "4 việc nhỏ biến lương thành tài sản"
+   ]
+  }
+ ],
+ "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+ "agenda_label": "3 CÁI BẪY + 4 VIỆC NHỎ",
+ "visual_queries": [],
+ "sections": [
+  {
+   "heading": "Kiếm tiền khác với giàu có",
+   "edu": true,
+   "key_stat": "100 vs 30 triệu",
+   "key_label": "tiêu hết và nợ nhiều, hay tích luỹ đều",
+   "bullets": [
+    "Thu nhập: tiền bạn kiếm được",
+    "Net worth: sở hữu trừ hết nợ",
+    "Chăm nhất chưa chắc giàu nhất"
+   ],
+   "narration": "Gọi hai người bạn đó là Hoàng và Nam. Câu chuyện là giả định, nhưng chắc bạn sẽ thấy rất quen. Tháng lương đầu, Hoàng tự thưởng một chiếc điện thoại mới. Nam cũng tiêu một ít, nhưng bắt đầu để dành quỹ dự phòng. Ba năm sau, cả hai được tăng lương. Hoàng mua ô tô trả góp. Nam vẫn đi xe máy cũ, phần lương tăng thêm đem đầu tư dài hạn. Năm năm sau, Hoàng lên căn hộ cao cấp. Nam thì bận rộn xây thêm một nguồn thu nhập ngoài giờ. Cùng chăm chỉ, cùng cơ hội. Vậy khác biệt ở đâu? Ở hai khái niệm. Thu nhập là số tiền bạn kiếm được. Net worth, hay tài sản ròng, là những gì bạn sở hữu sau khi trừ hết nợ. Người kiếm 100 triệu mỗi tháng mà tiêu hết, nợ nhiều, chưa chắc vững hơn người kiếm 30 triệu nhưng tích luỹ đều. Và nếu chỉ chăm chỉ là đủ giàu, thì những cô chú nông dân, công nhân xây dựng, shipper đã là những người giàu nhất thế giới. Thị trường trả tiền theo kỹ năng, nhu cầu và quyền sở hữu, không phải theo độ vất vả.",
+   "beats": [
+    {
+     "at": "Tháng lương đầu",
+     "type": "statement",
+     "text": "Hoàng: điện thoại mới. Nam: quỹ dự phòng"
+    },
+    {
+     "at": "Hoàng mua ô tô trả góp",
+     "type": "statement",
+     "text": "Hoàng: ô tô trả góp. Nam: đầu tư dài hạn"
+    },
+    {
+     "at": "Net worth",
+     "type": "statement",
+     "text": "Net worth = tài sản trừ nợ"
+    },
+    {
+     "at": "Người kiếm 100 triệu",
+     "type": "bignum",
+     "value": "100 vs 30 triệu",
+     "label": "tiêu hết, nợ nhiều vs tích luỹ đều",
+     "tone": "neutral"
+    }
+   ],
+   "visual_queries": [],
+   "source_ids": [
+    0
+   ]
+  },
+  {
+   "heading": "Bẫy 1: lạm phát lối sống",
+   "edu": true,
+   "key_stat": "800 triệu",
+   "key_label": "ô tô trả góp của Hoàng, chưa tính xăng, bảo hiểm, gửi xe",
+   "bullets": [
+    "Lương tăng, mong muốn tăng theo",
+    "Rat race: chạy mãi vẫn đứng yên",
+    "Hỏi trước khi mua món đắt"
+   ],
+   "narration": "Cái bẫy đầu tiên tên là lạm phát lối sống, lifestyle inflation. Lương 10 triệu, bạn nghĩ lên 20 triệu là hết lo. Nhưng khi lên 20 triệu, bạn muốn căn hộ đẹp hơn, điện thoại mới hơn, nhà hàng xịn hơn. Lên 50 triệu, mong muốn cũng lên theo để xứng với đẳng cấp của mình. Lương gấp mấy lần mà vẫn thấy thiếu. Đó là rat race, vòng quay chuột: chạy rất nhanh mà vẫn đứng yên một chỗ. Lương tăng không giúp bạn thoát ra, bạn chỉ đổi sang một vòng quay đắt tiền hơn. Tệ hơn, xã hội lại vỗ tay cho những nâng cấp đó. Chiếc xe sang thì trăm người thấy. Tài khoản đầu tư đang lớn thì không ai thấy. Nhìn lại chiếc ô tô 800 triệu trả góp của Hoàng: ngoài tiền góp, còn xăng, bảo hiểm, gửi xe, bảo dưỡng. Món đồ không chỉ tốn tiền lúc mua, mà còn tốn tiền mỗi tháng sau đó. Không phải cứ mua xe, mua nhà là sai. Trước món đồ đắt tiền, hãy hỏi một câu: nó giúp mình sống tốt hơn, kiếm nhiều hơn, hay chỉ giúp mình trông thành công hơn?",
+   "beats": [
+    {
+     "at": "Lương 10 triệu",
+     "type": "flow",
+     "label": "Lương tăng, mong muốn tăng theo",
+     "items": [
+      "10 triệu",
+      "20 triệu",
+      "50 triệu: vẫn thiếu"
+     ]
+    },
+    {
+     "at": "rat race",
+     "type": "statement",
+     "text": "Rat race: chạy rất nhanh, vẫn đứng yên"
+    },
+    {
+     "at": "chiếc ô tô 800 triệu",
+     "type": "bignum",
+     "value": "800 triệu",
+     "label": "ô tô trả góp + xăng, bảo hiểm, gửi xe, bảo dưỡng",
+     "tone": "down"
+    }
+   ],
+   "visual_queries": [],
+   "source_ids": [
+    0
+   ]
+  },
+  {
+   "heading": "Bẫy 2: quên sức mạnh của thời gian",
+   "edu": true,
+   "key_stat": "10,3 tỷ",
+   "key_label": "5 triệu mỗi tháng, 30 năm, lợi suất giả định 10% một năm",
+   "bullets": [
+    "5 triệu mỗi tháng vào index fund",
+    "Tiền làm việc cả khi bạn ngủ",
+    "Quy tắc 72 giờ"
+   ],
+   "narration": "Cái bẫy thứ hai khó thấy hơn: nghĩ rằng vài triệu mỗi tháng thì chẳng thay đổi được gì. Hoàng tiêu thêm 5 triệu cho đồ không thật cần. Nam đem 5 triệu đó bỏ đều vào một quỹ index fund, quỹ mua cả rổ cổ phiếu lớn như S&P 500 hay VN30. Giả sử index fund cho lợi suất trung bình 10% một năm, gần mức S&P 500 trong nhiều thập kỷ, cộng với lãi kép. Sau 10 năm, khoảng 1 tỷ. Sau 20 năm, khoảng 3,6 tỷ. Sau 30 năm, khoảng 10,3 tỷ. Trong khi tiền Nam thật sự bỏ vào chỉ 1,8 tỷ. Hơn 8,5 tỷ còn lại là tiền đẻ ra tiền. Hình dung thế này: mỗi đồng Nam bỏ vào là một nhân viên nhỏ. Nhân viên đó đi làm kiếm thêm tiền, kể cả khi Nam đi ngủ, đi chơi, đi du lịch. Đến năm thứ 10, chỉ riêng 1 tỷ đó, nếu tăng 10%, đã tự kiếm khoảng 100 triệu một năm. Chỉ khi bạn tạo được nguồn thu nhập thụ động như vậy, bạn mới thật sự có tự do. Tất nhiên, vì lạm phát, 10,3 tỷ của 30 năm sau sẽ không mua được nhiều như 10,3 tỷ hôm nay. Nhưng để 1,8 tỷ đó nằm im thì nó còn mỏng đi nhiều hơn. Bài học ở đây: thời gian phóng to những quyết định nhỏ. Vấn đề là não người thích phần thưởng ngay. Mua ngay trả sau, trả góp 0%, sale chớp nhoáng, chỉ còn 1 sản phẩm. Với dân đầu tư, đó là cảm giác FOMO khi một mã vừa tăng 50%. Một mẹo đơn giản: quy tắc 72 giờ. Muốn mua món đắt mà không cần thiết, chờ 3 ngày. Còn muốn, đủ tiền, hiểu rõ giá trị thì mua. Hết muốn, bạn vừa tiết kiệm được tiền mà không phải làm thêm giờ nào.",
+   "beats": [
+    {
+     "at": "quỹ index fund",
+     "type": "logos",
+     "label": "Index fund: mua cả rổ cổ phiếu lớn",
+     "items": [
+      {
+       "label": "S&P 500",
+       "value": "",
+       "logo": "SPX"
+      },
+      {
+       "label": "VN30",
+       "value": "",
+       "logo": "VN30"
+      }
+     ]
+    },
+    {
+     "at": "Sau 10 năm",
+     "type": "bignum",
+     "value": "1 tỷ → 3,6 tỷ → 10,3 tỷ",
+     "label": "sau 10, 20, 30 năm (giả định 10% một năm)",
+     "tone": "up"
+    },
+    {
+     "at": "Hơn 8,5 tỷ",
+     "type": "bignum",
+     "value": "8,5 tỷ",
+     "label": "tiền đẻ ra tiền, tiền góp chỉ 1,8 tỷ",
+     "tone": "up"
+    },
+    {
+     "at": "một nhân viên nhỏ",
+     "type": "statement",
+     "text": "Mỗi đồng là một nhân viên làm ca đêm"
+    },
+    {
+     "at": "quy tắc 72 giờ",
+     "type": "statement",
+     "text": "Muốn mua món đắt? Chờ 72 giờ"
+    }
+   ],
+   "visual_queries": [],
+   "source_ids": [
+    0
+   ]
+  },
+  {
+   "heading": "Bẫy 3: thu nhập chỉ đến từ giờ làm",
+   "edu": true,
+   "key_stat": "300 triệu",
+   "key_label": "khoá học 300 nghìn x 1.000 học viên (doanh thu)",
+   "bullets": [
+    "Ai cũng chỉ có 24 giờ",
+    "Đòn bẩy: bán kết quả cho nhiều người",
+    "Passive income không phải tiền miễn phí"
+   ],
+   "narration": "Nhưng không phải ai cũng dư sẵn 5 triệu mỗi tháng để đầu tư. Cái bẫy thứ ba nằm ở cách bạn kiếm tiền. Thử hỏi: nếu mai bạn nghỉ làm, thu nhập còn chảy về bao lâu? Với đa số, đi làm thì có tiền, nghỉ thì hết. Đó là thu nhập chủ động. Không có gì sai, công việc tốt là nền móng để tích vốn. Nhưng ai cũng chỉ có 24 giờ, không ai làm ra giờ thứ 25. Lối ra là đòn bẩy. Một giáo viên dạy kèm 1 giờ được 300 nghìn. Muốn 3 triệu thì dạy 10 giờ. Nhưng nếu làm khoá học online giá 300 nghìn và bán được cho 1.000 học viên, doanh thu là 300 triệu. Vẫn tốn công làm, quảng bá, hỗ trợ, và có thể thất bại. Nhưng cách tạo giá trị đã đổi: bán kết quả cho nhiều người, không bán từng giờ cho một người. Phần mềm, sách, video, quy trình kinh doanh đều là đòn bẩy. Có điều, passive income, thu nhập thụ động, không phải tiền miễn phí. Nhà cho thuê vẫn cần sửa, danh mục vẫn có lúc giảm. Và bạn không cần nghỉ việc để bắt đầu.",
+   "beats": [
+    {
+     "at": "giờ thứ 25",
+     "type": "statement",
+     "text": "Không ai làm ra giờ thứ 25"
+    },
+    {
+     "at": "Một giáo viên dạy kèm",
+     "type": "versus",
+     "left": {
+      "label": "Dạy kèm",
+      "value": "1 giờ = 300 nghìn"
+     },
+     "right": {
+      "label": "Khoá học online",
+      "value": "1.000 học viên = 300 triệu"
+     }
+    },
+    {
+     "at": "passive income",
+     "type": "statement",
+     "text": "Passive income ≠ tiền miễn phí"
+    }
+   ],
+   "visual_queries": [],
+   "source_ids": [
+    0
+   ]
+  },
+  {
+   "heading": "Hệ thống thắng ý chí",
+   "edu": true,
+   "key_stat": "67,6 triệu",
+   "key_label": "sức mua còn lại của 100 triệu sau 10 năm, lạm phát 4%",
+   "bullets": [
+    "Trả cho mình trước, tự động",
+    "Lạm phát làm tiền mỏng đi",
+    "4 câu hỏi trước khi đầu tư"
+   ],
+   "narration": "Muốn có vốn làm đòn bẩy, trước hết phải giữ được tiền. Hoàng nhận lương, trả hoá đơn, mua sắm, rồi mong cuối tháng còn dư. Thường thì không còn gì. Nam làm ngược lại: trả cho mình trước. Lương về là lệnh chuyển tự động đẩy một phần sang tài khoản tích luỹ, rồi mới tiêu phần còn lại. Lương 20 triệu, để 10% là 2 triệu mỗi tháng, 24 triệu mỗi năm. Chưa đủ 10% thì bắt đầu 5% hay 2%. Còn nếu lương chưa đủ sống, ưu tiên tăng thu nhập trước. Hoàng dựa vào ý chí. Nam dựa vào hệ thống. Ý chí thay đổi theo cảm xúc, hệ thống thì chạy đều cả những ngày bạn chán đời. Nhưng giữ tiền chưa phải bảo toàn tiền. 100 triệu để im 10 năm, lạm phát 4% một năm, sức mua chỉ còn khoảng 67,6 triệu. Số dư không đổi, nhưng tiền vẫn âm thầm mỏng đi. Và đừng để ba năm tiết kiệm 200 triệu bay mất trong ba phút vì một lời hứa lãi cao trên mạng. Trước mọi khoản đầu tư, kể cả một dự án đang hot, hãy hỏi 4 câu: nó tạo ra giá trị bằng cách nào, khi nào mình mất tiền, chi phí và rủi ro là gì, và mình để tiền ở đó được bao lâu. Không giải thích được bằng vài câu đơn giản thì chưa nên xuống tiền. Hãy thật sự hiểu rõ thứ bạn đầu tư thì mới giữ lâu được.",
+   "beats": [
+    {
+     "at": "trả cho mình trước",
+     "type": "statement",
+     "text": "Lương về: tích luỹ trước, tiêu sau"
+    },
+    {
+     "at": "để 10% là 2 triệu",
+     "type": "bignum",
+     "value": "2 triệu",
+     "label": "10% lương 20 triệu, 24 triệu mỗi năm",
+     "tone": "up"
+    },
+    {
+     "at": "100 triệu để im 10 năm",
+     "type": "bignum",
+     "value": "100 → 67,6 triệu",
+     "label": "sức mua sau 10 năm, lạm phát 4% một năm",
+     "tone": "down"
+    },
+    {
+     "at": "hãy hỏi 4 câu",
+     "type": "checklist",
+     "title": "4 câu hỏi trước khi đầu tư",
+     "items": [
+      "Tạo ra giá trị bằng cách nào?",
+      "Khi nào mình mất tiền?",
+      "Chi phí và rủi ro là gì?",
+      "Để tiền ở đó được bao lâu?"
+     ]
+    }
+   ],
+   "visual_queries": [],
+   "source_ids": [
+    0
+   ]
+  }
+ ],
+ "outro": "Quay lại ngày Hoàng và Nam cùng bị cắt giảm nhân sự. Lúc đó cả hai đều kiếm 40 triệu một tháng. Hoàng tiêu và trả nợ hết 38 triệu, gần như không có dự phòng. Với anh, mất việc là khủng hoảng. Nam chỉ tiêu 25 triệu. Anh sống bằng quỹ dự phòng, không phải bán khoản đầu tư lúc thị trường xấu. Riêng khoản 5 triệu mỗi tháng sau 10 năm, khoảng 1 tỷ, đã đủ cho hơn 3 năm sống với mức chi đó. Mất việc vẫn đáng lo, nhưng anh có thời gian để chọn việc tiếp theo. Cùng một biến cố, hai mức tự do khác nhau. Tất nhiên, xuất phát điểm mỗi người không giống nhau, may mắn và hoàn cảnh đều có vai trò. Nhưng trong phạm vi của mình, ai cũng làm được 4 việc nhỏ: ghi lại chi tiêu 30 ngày, học tài chính 15 phút mỗi ngày, cài lệnh tự trả cho mình trước vào quỹ dự phòng và đầu tư dài hạn, và áp quy tắc 72 giờ. Tiền không phải đích đến, tiền là công cụ mua thời gian và quyền lựa chọn. Đây chỉ là kiến thức, không phải lời khuyên đầu tư. Bạn đang giống Hoàng hay Nam hơn? Comment cho mình biết nhé.",
+ "outro_points": [
+  "Ghi chi tiêu 30 ngày",
+  "Học tài chính 15 phút mỗi ngày",
+  "Tự trả cho mình trước",
+  "Quy tắc 72 giờ"
+ ],
+ "outro_cta": "BẠN GIỐNG HOÀNG HAY NAM? BÌNH LUẬN NHÉ",
+ "shorts": [
+  2,
+  1
+ ],
+ "short_hooks": {
+  "2": "5 triệu mỗi tháng thành 10,3 tỷ?",
+  "1": "Lương 50 triệu vẫn thấy thiếu?"
+ },
+ "short_cta": "",
+ "short_scripts": [
+  "5 triệu mỗi tháng, 30 năm sau có thể thành khoảng 10,3 tỷ. Trong khi tiền bạn thật sự bỏ vào chỉ 1,8 tỷ. Cách làm là bỏ đều vào một quỹ index fund, quỹ mua cả rổ cổ phiếu lớn như S&P 500 hay VN30. Giả sử index fund cho lợi suất trung bình 10% một năm, cộng với lãi kép. Sau 10 năm, khoảng 1 tỷ. Sau 20 năm, khoảng 3,6 tỷ. Sau 30 năm, khoảng 10,3 tỷ. Hơn 8,5 tỷ là tiền đẻ ra tiền. Hình dung thế này: mỗi đồng bạn bỏ vào là một nhân viên nhỏ. Nhân viên đó đi làm kiếm thêm tiền, kể cả khi bạn đi ngủ, đi chơi, đi du lịch. Chỉ khi bạn tạo được nguồn thu nhập thụ động như vậy, bạn mới thật sự có tự do. Bài học ở đây: thời gian phóng to những quyết định nhỏ. Vậy 5 triệu tháng này của bạn, đang đi đâu?",
+  "Lương 50 triệu mà vẫn thấy thiếu tiền? Đó là lạm phát lối sống. Lương 10 triệu, bạn nghĩ lên 20 triệu là hết lo. Nhưng khi lên 20 triệu, bạn muốn căn hộ đẹp hơn, điện thoại mới hơn, nhà hàng xịn hơn. Lên 50 triệu, mong muốn cũng lên theo để xứng với đẳng cấp của mình. Đó là rat race, vòng quay chuột: chạy rất nhanh mà vẫn đứng yên một chỗ. Lương tăng không giúp bạn thoát ra, bạn chỉ đổi sang một vòng quay đắt tiền hơn. Một mẹo đơn giản: quy tắc 72 giờ. Muốn mua món đắt mà không cần thiết, chờ 3 ngày. Còn muốn, đủ tiền, hiểu rõ giá trị thì mua. Không có thói quen đó, lên 50 triệu bạn vẫn sẽ thấy thiếu."
+ ],
+ "short_scripts_note": "Short = highlight cắt từ Phần 3 và Phần 2, câu mở là cú móc số, câu cuối nối vòng về câu mở. Trọng duyệt 05/12.",
+ "pinned_comment": "Bạn đang giống Hoàng hay Nam hơn? Và nếu mai nghỉ việc, quỹ dự phòng của bạn đủ sống mấy tháng? Kể mình nghe nhé. Muốn học tiếp cách hiểu tiền và đầu tư từ số 0, vào nhóm Telegram: https://t.me/SmartPanda0322",
+ "thumb_stat": "10,3 tỷ",
+ "thumb_text": "Cùng lương, sao khác?",
+ "thumb_tag": "CÙNG 20 TRIỆU",
+ "thumb_kicker": "Sau 30 năm",
+ "thumb_points": [],
+ "thumb_vs": [
+  "Lương 20 triệu, nợ xe",
+  "Lương 20 triệu, 10,3 tỷ"
+ ],
+ "thumb_before": null,
+ "thumb_after": null,
+ "thumb_warn": false,
+ "thumb_style": "vs"
+}
