@@ -124,3 +124,12 @@ def test_index_fund_shorts_are_verbatim_highlights_with_hook():
         for sent in re.split(r"(?<=[.?!])\s+", t):
             assert sent in full, sent   # câu nào cũng nguyên văn trong video dài
     assert "Buffett" in SB.short_text(plan, cta=False, n=0)
+
+
+def test_show_people_makes_wife_visible_from_start():
+    import story_bot as SB
+    st = {"lines": [{"text": "Index fund cũng là thứ Warren Buffett dặn dùng cho chính số tiền ông để lại cho vợ.", "shots": [
+        {"kind": "scene", "zoom": "in", "things": [{"id": "buffett/explain"}, {"id": "buffett_wife", "at": "cho vợ"}]}]}]}
+    assert SB.show_people(st) == 1
+    sh = st["lines"][0]["shots"][0]
+    assert "at" not in sh["things"][1] and sh["zoom"] == "none"

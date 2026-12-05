@@ -423,6 +423,10 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
         cta = text is None
     # Trọng 04/12: câu kết không đọc short_cta trơn nữa, mà là cảnh kêu gọi like + đăng ký có giá trị (story_auto.cta_line)
     import story_auto as SA   # Trọng 04/12: không đọc "không phải lời khuyên đầu tư", màn đăng ký cuối đã hiện
+    vis = plan.get("short_visuals") or []
+    if text is None and lines is None and n < len(vis) and vis[n]:   # Trọng 05/12: short dùng lại hình đã duyệt trong video dài
+        extra = (extra + "\n" if extra else "") + ("HÌNH ĐÃ DUYỆT TRONG VIDEO DÀI (Trọng ưng, short PHẢI dựng lại đúng các cảnh này, "
+                                                   "chuyển sang khung dọc, mỗi câu 2 cú hình như ghi):\n" + str(vis[n]))
     lines = [t for t in (SA.strip_not_advice(x) for x in (lines or split_lines(
         text if text is not None else short_text(plan, cta=False, n=n), STORY_LINE_WORDS))) if t]
     shr = plan.get("short_hooks") or {}
@@ -455,6 +459,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
         story, dropped = _clean(story)
         nums = ensure_numbers(story)
         no_empty_start(story)
+        show_people(story)
         if nums:
             print(f"   + máy chèn bảng số còn thiếu trên hình: {', '.join(nums)}", flush=True)
         if cta:
@@ -487,6 +492,25 @@ def new_rule() -> str:
 # Trọng 05/12: "đoạn Warren Buffett với vợ là quan trọng nhưng lại bỏ qua luôn". Người được nhắc mà bộ đã có hình thì nhắc
 # đạo diễn bắt buộc đặt đúng nhân vật đó (cả 2 người khi câu nói tới cả 2).
 PEOPLE = [("buffett_wife", ("buffett", "vợ")), ("buffett", ("buffett",))]
+
+
+def show_people(story: dict) -> int:
+    """Trọng 05/12: vợ cụ Buffett có trong kịch bản nhưng bật ở chữ cuối câu ("cho vợ") và cảnh phóng to nên không thấy.
+    Người được nhắc (PEOPLE) hiện ngay từ đầu cảnh, cảnh có họ không phóng to. Trả số cảnh đã sửa."""
+    n = 0
+    for ln in story.get("lines") or []:
+        low = ln.get("text", "").lower()
+        ids = {pid for pid, words in PEOPLE if all(w in low for w in words)}
+        if not ids:
+            continue
+        for sh in ln.get("shots") or []:
+            hit = [th for th in sh.get("things") or [] if str(th.get("id", "")).split("/")[0] in ids]
+            if hit:
+                for th in hit:
+                    th.pop("at", None)
+                sh["zoom"] = "none"
+                n += 1
+    return n
 
 
 def people_note(lines: list[str]) -> str:
