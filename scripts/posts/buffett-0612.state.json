@@ -1,6 +1,10 @@
 {
  "yt_id": "i93x6tmJD7o",
  "fb_id": "1091117327321518",
- "comments_done": [],
- "fb_caption_clean": true
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
+ "fb_caption_clean": true,
+ "asr_removed": true
 }
