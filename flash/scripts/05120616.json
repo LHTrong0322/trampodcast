@@ -1,0 +1,126 @@
+{
+ "title": "BTC thủng 42K: Bottom?",
+ "description": "Bitcoin rơi dưới 42.000 đô, 1,9 tỷ đô bị liquidation trong 30 phút, riêng 1 tỷ đô mất trong 5 phút đầu. Video giải thích cơ chế bị quét và cách retail giảm rủi ro.",
+ "theme": "Bitcoin sập, liquidation 1,9 tỷ đô",
+ "hook": "Chỉ 30 phút, 1,9 tỷ đô của trader bị xoá sạch, và phần lớn trong số đó mất trong 5 phút đầu.",
+ "hook_stat": "$1,9B",
+ "hook_label": "bị quét trong 30 phút",
+ "intro": "Bitcoin vừa rơi dưới 42K, mình điểm nhanh chuyện gì xảy ra.",
+ "sections": [
+  {
+   "heading": "BTC thủng 42K: domino đòn bẩy",
+   "key_stat": "$1,9B",
+   "key_label": "bị quét trong 30 phút",
+   "narration": "Rạng sáng hôm qua Bitcoin còn ở 50.700. Giờ nó thủng luôn 42.000, mức thấp nhất gần 3 năm, rơi thêm hơn 17% chỉ trong khoảng 1 ngày. Đây không phải ai đó bán tháo. Đây là domino. Người chơi đòn bẩy bị sàn tự động bán, giá rơi tiếp, chạm mức thanh lý của lớp người kế tiếp, rồi lại bán tiếp. 5 phút đầu chính là lúc các quân domino đổ. Vốn hoá Bitcoin giờ đã rơi dưới 1.000 tỷ đô. Quét đòn bẩy xong không có nghĩa là chạm đáy. Nó chỉ có nghĩa là thị trường vừa bớt nặng. Mình sẽ nhìn 2 thứ: giá có giữ được trên 42.000 không, và người chơi đòn bẩy có lại lao vào bắt đáy không. Nếu họ lại lao vào thì sắp có đợt domino thứ hai. Hôm trước mình đã mổ 5 tín hiệu đáy Bitcoin của 100y, Head of Research tại Four Pillars, lúc giá còn ở 55.000. Giờ giá đã về đúng như trong dự báo. Anh em có thể xem lại video đó nhé.",
+   "visual_queries": [
+    "stock market red screen",
+    "bitcoin price crash chart",
+    "trader laptop charts",
+    "crypto trading screen"
+   ],
+   "source_ids": [
+    0
+   ],
+   "bullets": [
+    "50.700 → dưới 42.000, -17%",
+    "$1,9B bị quét trong 30 phút",
+    "Vốn hoá BTC dưới $1T"
+   ],
+   "quote": "",
+   "data": {
+    "type": "coin_chart",
+    "tickers": [
+     "BTC"
+    ],
+    "items": [],
+    "title": "BTC 1 ngày"
+   },
+   "project": {
+    "name": "Bitcoin",
+    "ticker": "BTC"
+   },
+   "edu": "false",
+   "mood": "shock",
+   "emphasis": "",
+   "beats": [
+    {
+     "at": "Rạng sáng hôm qua",
+     "type": "text",
+     "label": "penguin trader nhìn màn hình đỏ, số $1,9B đếm lên nhanh (cảnh câu mở)"
+    },
+    {
+     "at": "rơi thêm hơn 17%",
+     "type": "bignum",
+     "value": "-17%",
+     "label": "50.7K → 42K, chart 2 mốc, nhãn đỏ",
+     "tone": "down"
+    },
+    {
+     "at": "Đây là domino",
+     "type": "text",
+     "label": "hàng penguin trượt trên các bậc giá, đổ lần lượt từng tầng"
+    },
+    {
+     "at": "dưới 1.000 tỷ đô",
+     "type": "bignum",
+     "value": "<$1T",
+     "label": "con số $1T vỡ đôi",
+     "tone": "down"
+    },
+    {
+     "at": "Mình sẽ nhìn 2 thứ",
+     "type": "text",
+     "label": "penguin cầm kính lúp soi 2 ô checklist: giữ trên 42.000? đòn bẩy quay lại bắt đáy?"
+    },
+    {
+     "at": "5 tín hiệu đáy",
+     "type": "text",
+     "label": "penguin chỉ xuống, thumbnail video \"$55K\" trượt lên, gạch đỏ đè \"$55K\", chữ \"42K\" hiện bên cạnh"
+    }
+   ]
+  }
+ ],
+ "outro": "Anh em nghĩ $42.000 đã là đáy của chu kỳ này chưa? Comment cho mình biết với nhé.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "Chỉ 30 phút, 1,9 tỷ đô của trader bị xoá sạch, và phần lớn trong số đó mất trong 5 phút đầu."
+ },
+ "short_title": "BTC thủng 42K: Bottom?",
+ "short_cta": "Anh em nghĩ $42.000 đã là đáy của chu kỳ này chưa? Comment cho mình biết với nhé.",
+ "pinned_comment": "Anh em nghĩ $42.000 đã là đáy của chu kỳ này chưa?",
+ "thumb_stat": "$1,9B",
+ "thumb_text": "Long thủ bị quét sạch",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "",
+ "thumb_style": "stat",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "source_post": {
+  "author": "Telegram @WatcherGuru, Telegram @Fivemincryptoann, Telegram @unfolded",
+  "handle": "",
+  "url": "https://t.me/WatcherGuru/16568",
+  "title": "JUST IN: Bitcoin crashes under $42,000 as $1.9 billion is liquidated from the crypto market in the past 30 minutes.",
+  "text": "Nguồn: Telegram @WatcherGuru (06:11 05/12 giờ VN)\nJUST IN: Bitcoin crashes under $42,000 as $1.9 billion is liquidated from the crypto market in the past 30 minutes.\nJUST IN: Bitcoin crashes under $42,000 as $1.9 billion is liquidated from the crypto market in the past 30 minutes.\n\n🔴Live Crypto Liquidations\n\n@WatcherGuru\n\nNguồn: Telegram @Fivemincryptoann (05:59 05/12 giờ VN)\nToàn thị trường cháy hơn $1B trong 5 phút khi cụ Bê quét về 44K\nToàn thị trường cháy hơn $1B trong 5 phút khi cụ Bê quét về 44K\n\nNguồn: Telegram @WatcherGuru (05:57 05/12 giờ VN)\nJUST IN: $1,000,000,000 liquidated from the crypto market in the past 5 minutes.\nJUST IN: $1,000,000,000 liquidated from the crypto market in the past 5 minutes.\n\n🔴Live Crypto Liquidations\n\nNguồn: Telegram @WatcherGuru (05:50 05/12 giờ VN)\nBREAKING: Bitcoin crashes under $45,000 and ETH falls under $1,400\nBREAKING: Bitcoin crashes under $45,000 and ETH falls under $1,400\n\n🔴Live Crypto Liquidations \n\n@WatcherGuru\n\nNguồn: Telegram @unfolded (05:49 05/12 giờ VN)\nnew ฿ yearly low: $44,995\nnew ฿ yearly low: $44,995"
+ },
+ "related_video": {
+  "id": "S-JAKAH6cpQ",
+  "url": "https://www.youtube.com/watch?v=S-JAKAH6cpQ",
+  "title": "$55K có phải cơ hội thế hệ của BTC trong chu kỳ?"
+ },
+ "hook_beats": [
+  {
+   "at": "1,9 tỷ đô",
+   "type": "text",
+   "label": "CẢNH, không phải bảng trơn: degen/rekt nằm ngất giữa sàn giao dịch, chồng tiền dollar_stack bay mất, nhãn đỏ to $1.9B; Smart Penguin sốc ở góc"
+  },
+  {
+   "at": "5 phút đầu",
+   "type": "text",
+   "label": "đồng hồ cát hourglass + số 5 phút, fomo/panic"
+  }
+ ],
+ "locked": true
+}

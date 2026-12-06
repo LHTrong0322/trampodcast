@@ -1,0 +1,135 @@
+{
+ "title": "Gia đình Trump âm thầm gỡ hình ảnh khỏi World Liberty Financial",
+ "description": "World Liberty Financial vừa có động thái lạ khi gỡ bỏ mục giới thiệu đội ngũ sáng lập. Liệu đây là bước đi pháp lý hay sự thay đổi trong cấu trúc dự án?",
+ "theme": "Tin nóng World Liberty Financial",
+ "hook": "Website World Liberty Financial vừa âm thầm xoá sạch hình ảnh của ông Trump và ba con trai.",
+ "hook_stat": "0",
+ "hook_label": "hình ảnh nhà sáng lập còn lại",
+ "intro": "Chào mọi người, mình là Smart Penguin Insights. Một thông tin quan trọng vừa xuất hiện liên quan đến dự án DeFi của gia đình Tổng Thống Trump mà mọi người cần lưu ý.",
+ "sections": [
+  {
+   "heading": "Động thái lạ từ World Liberty Financial",
+   "key_stat": "4",
+   "key_label": "nhân vật cốt cán bị xoá",
+   "narration": "Mọi người có để ý một biến động lạ tại World Liberty Financial không? Theo ghi nhận từ cộng đồng, trang About của dự án DeFi này vừa âm thầm gỡ bỏ toàn bộ mục giới thiệu đội ngũ và ảnh của các nhà sáng lập. Điều này đồng nghĩa với việc hình ảnh của Tổng Thống Trump cùng ba người con trai đã hoàn toàn biến mất khỏi website chính thức. Dự án World Liberty Financial vốn được biết đến là nền tảng DeFi do gia đình Trump trực tiếp hậu thuẫn, nên động thái này đang gây ra nhiều đồn đoán. Có thể đây là bước đi pháp lý nhằm tách biệt hình ảnh của một vị tổng thống đương nhiệm khỏi các dự án kinh doanh crypto nhạy cảm để tránh xung đột lợi ích. Tuy nhiên, với các retail đang quan tâm dự án, việc mất đi sự hiện diện trực tiếp của gương mặt đại diện uy tín nhất chắc chắn là một tín hiệu cần quan sát kỹ. Mọi người nghĩ đây là bước lùi hay chỉ là sự thay đổi để chuẩn bị cho các kế hoạch lớn hơn?",
+   "visual_queries": [
+    "donald trump portrait serious",
+    "empty website team section",
+    "cryptocurrency legal document",
+    "business chart uncertainty"
+   ],
+   "source_ids": [
+    0
+   ],
+   "bullets": [
+    "Gỡ ảnh Trump và 3 con trai",
+    "Xoá danh sách đội ngũ sáng lập",
+    "Nghi vấn né tránh xung đột lợi ích"
+   ],
+   "quote": "Hình ảnh của tổng thống và các con đã biến mất khỏi trang chủ dự án",
+   "data": {
+    "type": "stat_compare",
+    "tickers": [],
+    "items": [
+     {
+      "label": "Trước đó",
+      "value": "Đầy đủ ảnh"
+     },
+     {
+      "label": "Hiện tại",
+      "value": "Đã xoá bỏ"
+     }
+    ],
+    "title": "Thay đổi trên website chính thức"
+   },
+   "project": {
+    "name": "World Liberty Financial",
+    "ticker": "WLF"
+   },
+   "edu": false,
+   "emphasis": "BIẾN ĐỘNG NHÂN SỰ",
+   "beats": [
+    {
+     "at": "biến động lạ",
+     "type": "statement",
+     "text": "World Liberty Financial xoá ảnh đội ngũ?"
+    },
+    {
+     "at": "trang About",
+     "type": "photo",
+     "query": "website layout design empty",
+     "label": "Trang giới thiệu dự án thay đổi"
+    },
+    {
+     "at": "biến mất",
+     "type": "versus",
+     "left": {
+      "label": "Gia đình Trump",
+      "value": "Sáng lập",
+      "logo": "WLF",
+      "tone": "up"
+     },
+     "right": {
+      "label": "Website",
+      "value": "Đã xoá",
+      "logo": "WLF",
+      "tone": "down"
+     }
+    },
+    {
+     "at": "ba người con trai",
+     "type": "bignum",
+     "value": "4",
+     "label": "Thành viên gia đình bị ẩn ảnh"
+    },
+    {
+     "at": "tách biệt hình ảnh",
+     "type": "photo",
+     "query": "justice scales hammer",
+     "label": "Rào cản pháp lý tiềm ẩn"
+    },
+    {
+     "at": "đang nắm giữ",
+     "type": "statement",
+     "text": "Retail cần cẩn trọng quan sát"
+    },
+    {
+     "at": "bước lùi",
+     "type": "photo",
+     "query": "chess piece move",
+     "label": "Chiến lược mới của dự án?"
+    }
+   ]
+  }
+ ],
+ "outro": "Dự án của gia đình Trump luôn thu hút sự chú ý, nhưng sự thay đổi này nhắc nhở chúng ta về rủi ro pháp lý. Đây không phải lời khuyên đầu tư. Đừng quên đăng ký kênh để cập nhật tin nóng crypto cùng mình nhé.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "Website WLF vừa xoá sạch hình ảnh của ông Trump và ba con trai."
+ },
+ "thumb_stat": "0",
+ "thumb_text": "âm thầm xoá tên?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "Dự án World Liberty Financial",
+ "short_title": "WLF gỡ ảnh ông Trump: Chuyện gì đang xảy ra?",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Theo dõi Smart Penguin Insights để không lỡ tin nóng nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "Telegram @ThuanCapital",
+  "handle": "",
+  "url": "https://t.me/ThuanCapital/33827",
+  "title": "World Liberty Financial đã gỡ mục giới thiệu đội ngũ và ảnh các nhà sáng lập khỏi trang About. Nghĩa là không còn hình của Tổng Thống Trump và 3 con trai.",
+  "text": "Nguồn: Telegram @ThuanCapital (02:08 30/11 giờ VN)\nWorld Liberty Financial đã gỡ mục giới thiệu đội ngũ và ảnh các nhà sáng lập khỏi trang About. Nghĩa là không còn hình của Tổng Thống Trump và 3 con trai.\nWorld Liberty Financial đã gỡ mục giới thiệu đội ngũ và ảnh các nhà sáng lập khỏi trang About. Nghĩa là không còn hình của Tổng Thống Trump và 3 con trai.\n\nhttps://worldlibertyfinancial.com/about"
+ }
+}

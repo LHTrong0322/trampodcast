@@ -1,0 +1,220 @@
+{
+ "title": "Bitcoin sập 15% vì lượng tử: có đáng sợ không?",
+ "thumb_text": "BITCOIN SẬP 15%",
+ "caption": "Bitcoin rơi về vùng 51 nghìn đô vì lo ngại lượng tử, hơn 2 tỷ đô lệnh bị thanh lý. Xem Penguin giải thích cho FOMO bình tĩnh lại.",
+ "hashtags": [
+  "#crypto",
+  "#bitcoin",
+  "#luongtu",
+  "#smartpenguin",
+  "#tinnong"
+ ],
+ "sources": [
+  {
+   "value": "15%",
+   "claim": "Bitcoin giảm khoảng 15% trong ngày, theo The Block và The Defiant (15,4% trên Coinbase)",
+   "source": "The Block, The Defiant",
+   "url": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627"
+  },
+  {
+   "value": "51 nghìn đô",
+   "claim": "Bitcoin xuống dưới 51.000 đô trên Coinbase, thấp nhất từ tháng 8 năm 2024",
+   "source": "The Defiant",
+   "url": ""
+  },
+  {
+   "value": "2 tỷ đô",
+   "claim": "Lượng thanh lý vượt 2 tỷ đô",
+   "source": "The Block",
+   "url": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627"
+  },
+  {
+   "value": "Chính phủ Mỹ giục chuyển sang mã hoá chống lượng tử",
+   "claim": "Chính phủ Mỹ và các hãng công nghệ lớn kêu gọi chuyển nhanh hơn sang mã hoá chống lượng tử",
+   "source": "CoinDesk, Decrypt",
+   "url": ""
+  },
+  {
+   "value": "nhà phát triển bàn nâng cấp",
+   "claim": "Giới phân tích giục các nhà phát triển Bitcoin sớm thống nhất cách nâng cấp mạng lưới chống tấn công lượng tử",
+   "source": "The Block",
+   "url": ""
+  },
+  {
+   "value": "Sáng nay mới mua đuổi",
+   "claim": "Chi tiết của nhân vật FOMO",
+   "source": "minh hoạ",
+   "url": ""
+  }
+ ],
+ "lines": [
+  {
+   "scene": "skit",
+   "bg": "trade_night",
+   "speaker": "fomo",
+   "pose": "panic",
+   "text": "Bitcoin đỏ lòm hết rồi! Nghe nói máy tính lượng tử sắp bẻ khoá ví của tui, thật không?",
+   "with": [
+    {
+     "id": "penguin",
+     "pose": "think"
+    }
+   ],
+   "inserts": [
+    {
+     "at": "đỏ lòm",
+     "img": "market_crash",
+     "title": "BITCOIN ĐỎ LÒM"
+    },
+    {
+     "at": "bẻ khoá ví",
+     "img": "hacker",
+     "title": "NỖI SỢ LƯỢNG TỬ"
+    }
+   ]
+  },
+  {
+   "scene": "teach",
+   "speaker": "penguin",
+   "pose": "explain",
+   "label": "MÃ HOÁ CHỐNG LƯỢNG TỬ",
+   "text": "Bình tĩnh. Chính phủ Mỹ chỉ giục chuyển sang mã hoá chống lượng tử sớm hơn, chưa ai bẻ được gì.",
+   "inserts": [
+    {
+     "at": "Chính phủ Mỹ",
+     "img": "regulator",
+     "title": "MỸ RA CẢNH BÁO"
+    }
+   ]
+  },
+  {
+   "scene": "bignum",
+   "speaker": "penguin",
+   "pose": "point",
+   "value": "15%",
+   "label": "Bitcoin giảm trong ngày",
+   "text": "Thị trường vẫn hoảng: Bitcoin giảm khoảng mười lăm phần trăm, xuống quanh năm mươi mốt nghìn đô, thấp nhất từ tháng 8 năm 2024.",
+   "with": [
+    {
+     "id": "fomo",
+     "pose": "shock"
+    }
+   ],
+   "inserts": [
+    {
+     "at": "giảm khoảng mười lăm phần trăm",
+     "img": "market_crash",
+     "title": "BITCOIN SẬP MẠNH"
+    }
+   ],
+   "beats": [
+    {
+     "at": "thấp nhất",
+     "pose": "chart_down",
+     "cam": "punch"
+    }
+   ]
+  },
+  {
+   "scene": "skit",
+   "bg": "wood_room",
+   "speaker": "fomo",
+   "pose": "cry",
+   "text": "Á? Sáng nay tui mới mua đuổi xong, giờ ví tui đang khóc luôn rồi!",
+   "with": [
+    {
+     "id": "penguin",
+     "pose": "cool"
+    }
+   ],
+   "inserts": [
+    {
+     "at": "mua đuổi",
+     "img": "fomo_crowd",
+     "title": "MUA ĐUỔI"
+    }
+   ]
+  },
+  {
+   "scene": "bignum",
+   "speaker": "penguin",
+   "pose": "calculator",
+   "value": "2 tỷ đô",
+   "label": "lệnh bị thanh lý",
+   "text": "Hơn hai tỷ đô lệnh đòn bẩy bị quét sạch trong ngày. Người vay tiền để mua đuổi chính là mồi ngon.",
+   "with": [
+    {
+     "id": "fomo",
+     "pose": "rekt"
+    }
+   ],
+   "inserts": [
+    {
+     "at": "đòn bẩy bị quét sạch",
+     "img": "liquidation",
+     "title": "THANH LÝ DÂY CHUYỀN"
+    }
+   ]
+  },
+  {
+   "scene": "versus",
+   "speaker": "fomo",
+   "pose": "think",
+   "text": "Vậy tui nên bán hết cho khỏe, hay thôi cứ nhìn bảng giá tiếp?",
+   "left": {
+    "id": "fomo",
+    "pose": "phone",
+    "label": "Nhìn bảng giá"
+   },
+   "right": {
+    "id": "penguin",
+    "pose": "cool",
+    "label": "Đọc nguyên nhân"
+   },
+   "inserts": [
+    {
+     "at": "bán hết",
+     "img": "fear_greed",
+     "title": "SỢ HÃI THAM LAM"
+    }
+   ]
+  },
+  {
+   "scene": "teach",
+   "speaker": "penguin",
+   "pose": "idea",
+   "label": "NÂNG CẤP CHỐNG LƯỢNG TỬ",
+   "text": "Quan trọng là đọc nguyên nhân, không đọc màu đỏ. Các nhà phát triển đang bàn cách nâng cấp mạng lưới chống lượng tử.",
+   "inserts": [
+    {
+     "at": "nâng cấp mạng lưới",
+     "img": "stablecoin_vault",
+     "title": "NÂNG CẤP BẢO MẬT"
+    }
+   ]
+  },
+  {
+   "scene": "end",
+   "bg": "studio",
+   "speaker": "penguin",
+   "pose": "wave",
+   "text": "Bài học: tin đáng sợ thì giá giật trước, hiểu sau. Đừng khóc như FOMO, theo dõi Smart Penguin để hiểu trước khi bấm.",
+   "caption": "Hiểu trước, bấm sau",
+   "with": [
+    {
+     "id": "fomo",
+     "pose": "happy"
+    }
+   ]
+  }
+ ],
+ "format": "dialogue",
+ "check_warnings": [],
+ "source_post": {
+  "author": "The Block, Cointelegraph, The Defiant, Decrypt, CoinDesk",
+  "handle": "",
+  "url": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
+  "title": "Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
+  "text": "Nguồn: The Block (19:21 03/12 giờ VN)\nBitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion\nBitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion. Analysts urged Bitcoin developers to swiftly agree on how to upgrade the network against future quantum attacks.\n\nNguồn: Cointelegraph (19:02 03/12 giờ VN)\nBitcoin falls to 28-month low of $52K on quantum, AI security fears\nBitcoin falls to 28-month low of $52K on quantum, AI security fears. Bitcoin extended daily losses to 12.7% on Thursday amid increasing panic of AI and quantum’s impact on algorithm security.\n\nNguồn: The Defiant (20:09 03/12 giờ VN)\nBitcoin Falls Below $51,000 on Coinbase, Lowest Since August 2024\nBitcoin Falls Below $51,000 on Coinbase, Lowest Since August 2024. Bitcoin fell to $50,730.05 on Coinbase at 7:55 a.m. ET, down 15.4% from the same time a day earlier.\n\nNguồn: Decrypt (17:12 03/12 giờ VN)\nBitcoin Plunges Double Digits as Big Tech Urges Switch to Post-Quantum Cryptography\nBitcoin Plunges Double Digits as Big Tech Urges Switch to Post-Quantum Cryptography. Bitcoin crashed by more than 11% on the day after tech giants and U.S. agencies urged a faster move to quantum-resistant encryption.\n\nNguồn: CoinDesk (17:27 03/12 giờ VN)\nU.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000\nU.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000. "
+ }
+}
