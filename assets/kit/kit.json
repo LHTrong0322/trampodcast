@@ -96,6 +96,14 @@
     "boardroom": {
       "vi": "phòng họp hội đồng quản trị",
       "en": "a corporate boardroom with a long table, leather chairs and a big window, empty CEO chair at the head"
+    },
+    "hr_room": {
+      "vi": "phòng họp nhân sự",
+      "en": "a small empty corporate HR meeting room with a long table, a whiteboard and a window, floor empty in the center, no people, no text, no logos"
+    },
+    "advisor_office": {
+      "vi": "văn phòng cố vấn tài chính",
+      "en": "a quiet financial advisor's office with a wooden desk, bookshelves, a large window and a clear empty floor in the middle, no people, no text, no logos"
     }
   },
   "props": {
