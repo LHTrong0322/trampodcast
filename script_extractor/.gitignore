@@ -1,0 +1,11 @@
+.venv/
+cache/
+temp/
+logs/
+models/
+transcripts/
+analysis/
+rewritten_scripts/
+tests/fixtures/*.wav
+__pycache__/
+tests/fixtures/*.mp3

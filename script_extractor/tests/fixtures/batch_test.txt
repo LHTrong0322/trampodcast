@@ -1,0 +1,11 @@
+# Batch thử: YouTube tiếng Việt, tiếng Anh, TikTok, Instagram, link hỏng, file mp3
+https://www.youtube.com/watch?v=_MCEmVjPcbk
+https://www.youtube.com/watch?v=tmXuRn2Ml_o
+https://www.youtube.com/watch?v=sJP5y0o5d2I
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+https://www.tiktok.com/@tiktok/video/7715596235788307725
+https://www.tiktok.com/@tiktok/video/7715589198731939103
+https://www.instagram.com/reel/DCx0ZqXyQ2b/
+https://www.youtube.com/watch?v=xxxxxxxxxxx
+tests/fixtures/sp_60s.mp3
+~/Desktop/welcome.mp4

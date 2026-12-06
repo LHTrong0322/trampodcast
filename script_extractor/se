@@ -1,0 +1,7 @@
+#!/bin/bash
+# Lệnh tắt: ./se get <link>  |  ./se file <đường dẫn>  |  ./se list  |  ./se analyze <key>
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ ! -x "$DIR/.venv/bin/python" ]; then
+  echo "Chưa cài môi trường. Chạy: $DIR/setup.sh"; exit 1
+fi
+cd "$DIR" && exec "$DIR/.venv/bin/python" -m extractor.cli "$@"

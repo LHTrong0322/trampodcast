@@ -1,0 +1,28 @@
+{
+  "_ghi_chu": "Sửa file này để đổi cách chạy. Không cần sửa code.",
+
+  "engine": "mlx",
+  "_engine_ghi_chu": "mlx = MLX Whisper chạy GPU Metal của M2 (mặc định, nhanh nhất theo benchmark). faster = faster-whisper chạy CPU (dự phòng).",
+  "mlx_model": "mlx-community/whisper-large-v3-turbo",
+  "faster_model": "small",
+  "language": null,
+  "_language_ghi_chu": "null = tự nhận diện. Ghi 'vi' hoặc 'en' để ép một ngôn ngữ.",
+
+  "prefer_native_subtitles": true,
+  "accept_auto_subtitles": true,
+  "whisper_over_auto_langs": ["vi"],
+  "_whisper_over_auto_ghi_chu": "Ngôn ngữ mà phụ đề TỰ ĐỘNG của nền tảng kém hơn Whisper: gặp thì nghe lại bằng Whisper. Phụ đề chủ kênh tự đăng vẫn dùng như thường.",
+  "keep_audio": false,
+
+  "fetch_workers": 3,
+  "_fetch_workers_ghi_chu": "Số video lấy phụ đề / tải audio song song. Whisper luôn chạy 1 video mỗi lúc để giữ RAM 16GB an toàn.",
+  "transcribe_workers": 1,
+  "max_retries": 3,
+  "retry_backoff_seconds": 5,
+
+  "cookies_from_browser": null,
+  "_cookies_ghi_chu": "Instagram/Facebook thường đòi đăng nhập. Muốn dùng phiên đăng nhập của chính Trọng thì ghi tên trình duyệt, ví dụ 'brave' hoặc 'chrome'. Mặc định tắt.",
+
+  "unclear_logprob": -1.0,
+  "unclear_no_speech": 0.6
+}

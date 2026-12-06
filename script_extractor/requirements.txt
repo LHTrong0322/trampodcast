@@ -1,0 +1,5 @@
+yt-dlp[default,curl-cffi]>=2026.11.23
+mlx-whisper>=0.4.2
+faster-whisper>=1.2.1
+imageio-ffmpeg>=0.6.0
+pytest>=8
