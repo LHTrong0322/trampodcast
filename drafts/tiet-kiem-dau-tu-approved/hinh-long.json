@@ -1,0 +1,5716 @@
+{
+ "kind": "story",
+ "title": "Chỉ tiết kiệm có giàu nổi không? câu chuyện của Phúc và Minh.",
+ "lines": [
+  {
+   "text": "Cùng từ con số 0, làm cùng một nghề, sao 20 năm sau người em phải đi làm thuê cho anh ruột?",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "minh_ceo_office",
+      "things": [
+       {
+        "id": "minh_ceo_seated",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.58
+       }
+      ],
+      "label": "20 năm: CEO",
+      "labelColor": "#2E9D5B",
+      "labelAt": "20 năm sau"
+     },
+     "bottom": {
+      "set": "corporate_workstations",
+      "things": [
+       {
+        "id": "phuc_employee_seated",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.58
+       }
+      ],
+      "label": "20 năm: nhân viên",
+      "labelColor": "#E2504C",
+      "labelAt": "đi làm thuê"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hết video này, bạn sẽ biết một quyết định nhỏ đã tách đôi số phận họ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "value": "high",
+     "things": [
+      {
+       "id": "fork_marker",
+       "x": 0.5,
+       "y": 0.7,
+       "h": 0.36,
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "1 quyết định",
+       "x": 0.36,
+       "y": 0.16,
+       "at": "một quyết định",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "2 ngã rẽ",
+       "x": 0.64,
+       "y": 0.16,
+       "at": "tách đôi",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none"
+    }
+   ]
+  },
+  {
+   "text": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.62,
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Smart Penguin Insights",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Smart Penguin Insights",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Ở một xóm nghèo ven sông miền Tây, có hai anh em tên Minh và Phúc.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Rời xóm nghèo miền Tây lên Sài Gòn",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 1/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "thatched_house",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "có hai anh em",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "nam/calm",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.75,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "Phúc",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hai bàn tay trắng",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "có hai anh em",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high",
+     "at": "sông miền"
+    }
+   ]
+  },
+  {
+   "text": "Ba má mất sớm sau một vụ tai nạn giao thông, bỏ lại căn nhà lá trống trải.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "value": "high",
+     "things": [
+      {
+       "id": "parents_memorial_photo",
+       "x": 0.49,
+       "y": 0.57,
+       "h": 0.23,
+       "anim": "pop"
+      },
+      {
+       "id": "thatched_house",
+       "x": 0.5,
+       "y": 0.91,
+       "h": 0.4,
+       "at": "căn nhà lá",
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "1 vụ tai nạn",
+       "x": 0.74,
+       "y": 0.23,
+       "at": "một vụ",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "out"
+    }
+   ]
+  },
+  {
+   "text": "Không còn ai lo cơm nước, Minh là anh, Phúc là em, cả hai buộc phải lớn lên rất nhanh.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "Phúc là em",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "Anh gánh em",
+       "x": 0.3,
+       "y": 0.14,
+       "at": "Minh là anh",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Lớn quá nhanh",
+       "x": 0.7,
+       "y": 0.14,
+       "at": "lớn lên rất nhanh",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Có những buổi sáng thức dậy bụng đói cồn cào.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "thatched_home_interior",
+       "x": 0.5,
+       "y": 0.98,
+       "h": 0.95
+      },
+      {
+       "id": "minh_waking_hungry",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "thức dậy"
+      },
+      {
+       "id": "empty_rice_bowls",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "bụng đói cồn cào"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bụng đói meo",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "bụng đói cồn cào",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đêm nằm nghe tiếng bụng sôi, Phúc khẽ hỏi anh xem ngày mai có gì ăn không.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "thatched_home_interior",
+       "x": 0.5,
+       "y": 0.98,
+       "h": 0.95
+      },
+      {
+       "id": "brothers_on_sleeping_mat",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.5,
+       "at": "tiếng bụng sôi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mai ăn gì đây?",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "có gì ăn",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Dù chính mình cũng không chắc, Minh vẫn trấn an em là kiểu gì hai anh em cũng kiếm được cơm ăn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "em là",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      },
+      {
+       "id": "heart",
+       "x": 0.5,
+       "y": 0.55,
+       "h": 0.2,
+       "at": "hai anh em",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Anh lo hết rồi",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "kiểu gì",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Từ hôm sau, hai đứa xin làm thuê đủ việc cho một nhà khá giả trong xóm, từ khuân lúa, dọn dẹp tới chạy việc vặt, mệt rã rời từ sáng tới tối.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "river_slum",
+      "things": [
+       {
+        "id": "minh_carrying_rice",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.58
+       }
+      ],
+      "label": "Khuân lúa",
+      "labelColor": "#FFC93C",
+      "labelAt": "khuân lúa"
+     },
+     "bottom": {
+      "set": "diner_kitchen",
+      "things": [
+       {
+        "id": "phuc_mopping",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.58
+       }
+      ],
+      "label": "Dọn dẹp, chạy việc",
+      "labelColor": "#FFC93C",
+      "labelAt": "dọn dẹp"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng làm quần quật cả ngày vẫn chỉ đủ đắp đổi qua bữa.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "minh_exhausted_after_work",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "empty_rice_bowls",
+       "x": 0.68,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "qua bữa"
+      },
+      {
+       "id": "coin_stack",
+       "x": 0.85,
+       "y": 0.9,
+       "h": 0.15,
+       "at": "đủ đắp đổi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chỉ đủ ăn qua ngày",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "đủ đắp đổi",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Một tối ngồi nhìn ánh đèn bên kia sông, Phúc hỏi anh liệu đời mình có mắc kẹt ở đây mãi không.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "riverside_night",
+       "x": 0.5,
+       "y": 0.98,
+       "h": 0.98,
+       "at": "Một tối"
+      },
+      {
+       "id": "nam/calm",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.5
+      },
+      {
+       "id": "newbie/ask",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "Phúc hỏi anh"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mắc kẹt mãi sao?",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "mắc kẹt",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Minh im lặng một lúc rồi nói thẳng: nếu cứ ở lại đây làm mãi những việc cũ, thì sẽ chẳng có gì thay đổi.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "river_slum",
+      "things": [
+       {
+        "id": "hamster_wheel",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.35,
+        "at": "làm mãi",
+        "anim": "pop",
+        "idle": "bounce",
+        "flip": false
+       },
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "left",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Ở lại, làm mãi",
+      "labelColor": "#E2504C",
+      "labelAt": "làm mãi"
+     },
+     "bottom": {
+      "set": "street",
+      "things": [
+       {
+        "id": "question",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.35,
+        "at": "chẳng có gì",
+        "anim": "pop",
+        "idle": "bounce",
+        "flip": false
+       },
+       {
+        "id": "newbie/ask",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.5,
+        "anim": "right",
+        "idle": "float",
+        "flip": false
+       }
+      ],
+      "label": "Vẫn nguyên đó",
+      "labelColor": "#FFC93C",
+      "labelAt": "thay đổi"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Minh quyết định rủ em lên Sài Gòn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.58,
+       "y": 0.94,
+       "h": 0.52,
+       "at": "rủ em"
+      },
+      {
+       "id": "coach_bus",
+       "x": 0.86,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "lên Sài Gòn"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lên Sài Gòn thôi!",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "lên Sài Gòn",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Vài ngày sau, hai anh em gói ghém vài bộ quần áo cũ, đứng lặng nhìn căn nhà nơi ba má từng ở lần cuối, rồi ra bến bắt chuyến xe đò lên thành phố.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "riverside_night",
+       "x": 0.5,
+       "y": 0.98,
+       "h": 0.98,
+       "at": "Vài ngày sau"
+      },
+      {
+       "id": "thatched_house",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.4,
+       "at": "căn nhà nơi"
+      },
+      {
+       "id": "nam/calm",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.5
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.8,
+       "y": 0.94,
+       "h": 0.45,
+       "at": "đứng lặng nhìn"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vài bộ đồ cũ",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "vài bộ quần áo cũ",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "coach_bus",
+       "x": 0.6,
+       "y": 0.9,
+       "h": 0.45,
+       "at": "xe đò"
+      },
+      {
+       "id": "nam/calm",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.38,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "xe đò"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ra bến xe",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "ra bến",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "none",
+     "at": "ra bến"
+    }
+   ]
+  },
+  {
+   "text": "Cả hai đều không ngờ quyết định sáng hôm đó lại dẫn tới hai ngã rẽ hoàn toàn khác nhau.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "value": "high",
+     "things": [
+      {
+       "id": "fork_marker",
+       "x": 0.5,
+       "y": 0.73,
+       "h": 0.36,
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cùng vạch xuất phát",
+       "x": 0.5,
+       "y": 0.13,
+       "at": "Cả hai",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "2 ngã rẽ",
+       "x": 0.5,
+       "y": 0.23,
+       "at": "hai ngã rẽ",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "out"
+    }
+   ]
+  },
+  {
+   "text": "Ở Sài Gòn, mọi thứ xoay nhanh tới mức choáng ngợp.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "saigon_busy_street",
+     "things": [
+      {
+       "id": "newbie/shock",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.52,
+       "anim": "left",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "xoay nhanh",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "Choáng ngợp",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "choáng ngợp",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "choáng ngợp",
+    "pose": "shock",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Sau nhiều giờ đi bộ xin việc và bị từ chối vì chưa có kinh nghiệm, hai anh em được một quản đốc nhà máy ở khu công nghiệp nhận vào làm công nhân.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "factory_foreman",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6
+      },
+      {
+       "id": "minh_factory_uniform",
+       "x": 0.22,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "nhận vào làm"
+      },
+      {
+       "id": "phuc_factory_uniform",
+       "x": 0.78,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "nhận vào làm"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Được nhận vào làm",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "nhận vào làm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tháng lương đầu tiên giúp họ thuê được một phòng trọ nhỏ xíu, tường cũ, cửa sổ bé, kê vừa đúng hai chiếc giường.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "coin_stack",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.22,
+       "at": "Tháng lương đầu tiên",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "nam/calm",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.78,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "hai chiếc giường",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "Phòng nhỏ, đủ hai giường",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "phòng trọ nhỏ xíu",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bước vào căn phòng chật chội ấy, Phúc vẫn mỉm cười vì lần đầu tiên hai anh em có chỗ ở của riêng mình.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "mỉm cười"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Có chỗ ở riêng rồi",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "chỗ ở của riêng",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng có lương ổn định rồi, tại sao chỉ vài tháng sau, hai anh em lại tiêu sạch không còn một đồng?",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Có lương, sao vẫn hết sạch?",
+     "layout": "single",
+     "source": "",
+     "items": [
+      {
+       "at": "không còn một đồng",
+       "icon": "wallet_empty",
+       "big": "$0",
+       "text": "Vài tháng sau còn gì?",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Sài Gòn cho họ thấy một thế giới chưa từng biết tới: quán nhậu đông vui, nhà hàng sáng đèn, quần áo đẹp và những buổi tụ tập cuối tuần.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Lương đầu tiên, tiêu sạch rồi chia hai ngả",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 2/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "saigon_busy_street",
+     "things": [
+      {
+       "id": "nam/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "newbie/shock",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "một thế giới"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thế giới mới",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "thế giới chưa",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low",
+     "at": "biết tới:"
+    },
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "nam/neutral",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newbie/shock",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "nhà hàng sáng đèn"
+      },
+      {
+       "id": "fancy_restaurant",
+       "x": 0.8,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "nhà hàng sáng đèn"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hàng quán sáng đèn",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "nhà hàng sáng đèn",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "none",
+     "at": "nhà hàng sáng đèn"
+    },
+    {
+     "kind": "scene",
+     "set": "home",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.22,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "tụ tập cuối tuần"
+      },
+      {
+       "id": "crowd_cheer",
+       "x": 0.75,
+       "y": 0.92,
+       "h": 0.45,
+       "at": "tụ tập cuối tuần"
+      },
+      {
+       "id": "burger_breakfast",
+       "x": 0.55,
+       "y": 0.85,
+       "h": 0.2,
+       "at": "tụ tập cuối tuần"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cuối tuần tụ tập",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "tụ tập cuối tuần",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "none",
+     "at": "tụ tập cuối tuần"
+    }
+   ]
+  },
+  {
+   "text": "Ban đầu, Minh và Phúc đặt ra một nguyên tắc rất đơn giản: nhận lương là cất ngay một phần để dành rồi mới tiêu.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Luật của hai anh em",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "nhận lương",
+       "icon": "money_bag",
+       "text": "Lương về tay"
+      },
+      {
+       "at": "cất ngay một phần",
+       "icon": "piggy_bank",
+       "text": "Để dành trước",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "rồi mới tiêu",
+       "icon": "wallet",
+       "text": "Chi tiêu sau"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Số tiền tích góp lớn dần, giúp họ tạm quên nỗi sợ đói ngày xưa.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.56
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.45,
+       "y": 0.94,
+       "h": 0.52,
+       "at": "tích góp"
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "lớn dần"
+      },
+      {
+       "id": "coin_stack",
+       "x": 0.88,
+       "y": 0.9,
+       "h": 0.22,
+       "at": "lớn dần"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Để dành tăng dần",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "lớn dần",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng áp lực làm ca nặng nhọc khiến cả hai dễ tặc lưỡi tự thưởng cho mình.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "minh_factory_uniform",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "phuc_factory_uniform",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "ca nặng nhọc"
+      },
+      {
+       "id": "burger_breakfast",
+       "x": 0.8,
+       "y": 0.88,
+       "h": 0.25,
+       "at": "tự thưởng"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mệt rã người",
+       "x": 0.3,
+       "y": 0.15,
+       "at": "ca nặng nhọc",
+       "color": "#E2504C"
+      },
+      {
+       "text": "Thôi thưởng chút",
+       "x": 0.7,
+       "y": 0.2,
+       "at": "tự thưởng",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Ban đầu chỉ là một bữa ăn đắt tiền, vài bộ đồ mới, rồi tới những buổi hẹn hò, đi chơi khuya để gây ấn tượng với bạn bè.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Tiêu dần từng chút",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "một bữa ăn đắt tiền",
+       "icon": "fancy_restaurant",
+       "text": "Bữa ăn đắt tiền",
+       "color": "#E2504C"
+      },
+      {
+       "at": "vài bộ đồ mới",
+       "icon": "gift_box",
+       "text": "Vài bộ đồ mới",
+       "color": "#E2504C"
+      },
+      {
+       "at": "đi chơi khuya",
+       "icon": "crowd_cheer",
+       "text": "Đi chơi gây ấn tượng",
+       "color": "#E2504C"
+      }
+     ],
+     "at": "một bữa ăn đắt tiền",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tới một tháng mở tài khoản ra xem, gần như toàn bộ số tiền chắt chiu suốt nhiều tháng đã bốc hơi sạch sẽ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newbie/shock",
+       "x": 0.8,
+       "y": 0.94,
+       "h": 0.52,
+       "at": "mở tài khoản"
+      },
+      {
+       "id": "stock_account_app",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.45,
+       "at": "mở tài khoản"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Gần 0 đồng",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "bốc hơi sạch sẽ",
+       "color": "#E2504C"
+      },
+      {
+       "text": "Sau nhiều tháng",
+       "x": 0.5,
+       "y": 0.22,
+       "at": "nhiều tháng",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Đêm đó, Phúc ngồi thụp xuống mép giường, cả hai anh em gạt tự ái làm lại từ đầu, lần này kỷ luật hơn hẳn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "newbie/ask",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.52
+      },
+      {
+       "id": "nam/calm",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "cả hai anh em"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Làm lại từ đầu",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "làm lại từ đầu",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Một năm sau, họ cầm trên tay cuốn sổ tiết kiệm đầu tiên ở ngân hàng, số tiền mà hồi ở quê cả hai chưa từng dám mơ tới.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Kỷ luật được đền đáp",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "Một năm sau",
+       "icon": "calendar",
+       "big": "1 năm",
+       "text": "Kỷ luật không bỏ cuộc",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "cuốn sổ tiết kiệm",
+       "icon": "savings_book",
+       "text": "Sổ tiết kiệm đầu tiên"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "bank_hall",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.75,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "ngân hàng"
+      },
+      {
+       "id": "savings_book",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "chưa từng dám mơ"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sau 1 năm",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "ngân hàng",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low",
+     "at": "ngân hàng"
+    }
+   ]
+  },
+  {
+   "text": "Thế nhưng đúng lúc vừa có tiền, Minh lại nghĩ tới một bước đi khác.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe"
+      },
+      {
+       "id": "lightbulb",
+       "x": 0.72,
+       "y": 0.6,
+       "h": 0.3,
+       "at": "bước đi khác",
+       "anim": "drop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tiền phải sinh lời",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "bước đi khác",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "at": "Minh lại nghĩ",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Một tối, Minh hỏi em trai xem liệu họ có nên giữ một phần làm quỹ dự phòng, rồi trích riêng một phần nhỏ đem đi đầu tư dài hạn hay không.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "newbie/ask",
+       "x": 0.75,
+       "y": 0.94,
+       "h": 0.52,
+       "at": "Minh hỏi"
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.45,
+       "y": 0.82,
+       "h": 0.22,
+       "at": "quỹ dự phòng"
+      },
+      {
+       "id": "seedling",
+       "x": 0.58,
+       "y": 0.82,
+       "h": 0.22,
+       "at": "đầu tư dài hạn"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Quỹ dự phòng",
+       "x": 0.33,
+       "y": 0.15,
+       "at": "quỹ dự phòng",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Phần nhỏ đầu tư",
+       "x": 0.68,
+       "y": 0.15,
+       "at": "đầu tư dài hạn",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "hay không",
+    "pose": "think",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Phúc lắc đầu ngay lập tức vì không muốn đánh mất số tiền hai anh em vừa đổ mồ hôi mới giữ được.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "newbie/shock",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "idle": "shake"
+      },
+      {
+       "id": "nam/calm",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "lắc đầu"
+      },
+      {
+       "id": "savings_book",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.22,
+       "at": "lắc đầu"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Em sợ mất tiền",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "lắc đầu",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "phuc_factory_uniform",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "đổ mồ hôi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Từng đồng mồ hôi",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "đổ mồ hôi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "none",
+     "at": "đổ mồ hôi"
+    }
+   ]
+  },
+  {
+   "text": "Minh giải thích rằng mình không bao giờ đem hết tiền đi mạo hiểm, chỉ dùng phần nhỏ cho thứ bản thân hiểu rõ.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "piggy_bank",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "chỉ dùng phần nhỏ"
+       }
+      ],
+      "label": "Chỉ dùng phần nhỏ",
+      "labelColor": "#2E9D5B",
+      "labelAt": "chỉ dùng phần nhỏ"
+     },
+     "bottom": {
+      "set": "lab_university",
+      "things": [
+       {
+        "id": "nam/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "books",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "bản thân hiểu rõ"
+       }
+      ],
+      "label": "Thứ mình hiểu rõ",
+      "labelColor": "#FFC93C",
+      "labelAt": "bản thân hiểu rõ"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng Phúc vẫn khăng khăng giữ tiền mặt cho tới khi đủ vốn về quê.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "newbie/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.48,
+       "y": 0.88,
+       "h": 0.22,
+       "at": "giữ tiền mặt"
+      },
+      {
+       "id": "thatched_house",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "đủ vốn về quê"
+      },
+      {
+       "id": "coach_bus",
+       "x": 0.9,
+       "y": 0.9,
+       "h": 0.22,
+       "at": "đủ vốn về quê"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vốn về quê",
+       "x": 0.7,
+       "y": 0.15,
+       "at": "đủ vốn về quê",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Từ tối hôm đó, hai anh em vẫn ăn cơm chung nhưng không còn nhìn đồng tiền giống nhau nữa.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_kitchen",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newbie/ask",
+       "x": 0.68,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "ăn cơm chung",
+       "flip": true
+      },
+      {
+       "id": "seedling",
+       "x": 0.12,
+       "y": 0.9,
+       "h": 0.2,
+       "at": "đồng tiền"
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.2,
+       "y": 0.9,
+       "h": 0.2,
+       "at": "đồng tiền"
+      },
+      {
+       "id": "safe",
+       "x": 0.88,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "đồng tiền"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chung bàn, khác ví",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "ăn cơm chung",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Một bên tin con đường an toàn nhất là đi làm, tiết kiệm thật chặt rồi về quê.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Đường của Phúc",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "đi làm",
+       "icon": "construction_worker",
+       "text": "Đi làm",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "tiết kiệm thật chặt",
+       "icon": "piggy_bank",
+       "text": "Tiết kiệm chặt",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "về quê",
+       "icon": "thatched_house",
+       "text": "Về quê",
+       "color": "#2E9D5B"
+      }
+     ],
+     "at": "Một bên tin",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bên kia tin rằng ngoài tiết kiệm, cần phải học hỏi và đầu tư cẩn thận để tiền tự sinh sôi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "books",
+       "x": 0.55,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "học hỏi",
+       "anim": "drop",
+       "idle": "none"
+      },
+      {
+       "id": "money_tree",
+       "x": 0.8,
+       "y": 0.9,
+       "h": 0.45,
+       "at": "tự sinh sôi",
+       "anim": "up",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Học rồi mới đầu tư",
+       "x": 0.4,
+       "y": 0.15,
+       "at": "học hỏi",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Tiền đẻ ra tiền",
+       "x": 0.7,
+       "y": 0.24,
+       "at": "tự sinh sôi",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "at": "Bên kia tin",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Căng thẳng dồn nén nhiều tuần bùng lên thành trận cãi vã lớn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "nam/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newbie/shock",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.52,
+       "at": "cãi vã lớn",
+       "flip": true,
+       "idle": "shake"
+      },
+      {
+       "id": "savings_book",
+       "x": 0.5,
+       "y": 0.82,
+       "h": 0.22,
+       "at": "cãi vã lớn"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cãi nhau to",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cãi vã lớn",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Sáng hôm sau, Phúc dọn đồ sang thuê một phòng trọ khác.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "newbie/neutral",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.52
+      },
+      {
+       "id": "layoff_box",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "dọn đồ"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Xách đồ ra đi",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "dọn đồ",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "corporate_workstations",
+     "things": [
+      {
+       "id": "single_bed_rental_room",
+       "x": 0.5,
+       "y": 0.99,
+       "h": 0.95,
+       "at": "phòng trọ khác"
+      },
+      {
+       "id": "newbie/neutral",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.5
+      },
+      {
+       "id": "layoff_box",
+       "x": 0.6,
+       "y": 0.92,
+       "h": 0.2,
+       "at": "phòng trọ khác"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Phòng một giường",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "phòng trọ khác",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "none",
+     "at": "phòng trọ khác"
+    }
+   ]
+  },
+  {
+   "text": "Lần đầu tiên kể từ ngày mất ba má, hai anh em không còn sống chung một mái nhà.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "tiny_rental_room",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       }
+      ],
+      "label": "Minh một mình",
+      "labelColor": "#FFC93C",
+      "labelAt": "ba má"
+     },
+     "bottom": {
+      "set": "corporate_workstations",
+      "things": [
+       {
+        "id": "single_bed_rental_room",
+        "x": 0.5,
+        "y": 0.99,
+        "h": 0.95,
+        "at": "một mái nhà"
+       },
+       {
+        "id": "newbie/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.5
+       }
+      ],
+      "label": "Phúc một mình",
+      "labelColor": "#FFC93C",
+      "labelAt": "một mái nhà"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cùng một xuất phát điểm, mười năm sau hai con đường ấy sẽ kéo họ xa nhau tới mức nào?",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "seedling",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "mười năm sau"
+       }
+      ],
+      "label": "10 năm: đầu tư",
+      "labelColor": "#2E9D5B",
+      "labelAt": "mười năm sau"
+     },
+     "bottom": {
+      "set": "river_slum",
+      "things": [
+       {
+        "id": "newbie/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "piggy_bank",
+        "x": 0.65,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "hai con đường"
+       }
+      ],
+      "label": "10 năm: giữ tiền",
+      "labelColor": "#FFC93C",
+      "labelAt": "hai con đường"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Ở phòng trọ mới, Phúc giữ kỷ luật thép.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Mười năm hai lối đi và sức mạnh tái đầu tư",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 3/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "safe",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "kỷ luật thép",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Kỷ luật thép",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "kỷ luật thép",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low",
+     "at": "mới, Phúc"
+    }
+   ]
+  },
+  {
+   "text": "Kỳ lương nào cậu cũng trích tiền gửi vào ngân hàng, cắt sạch các khoản chi vô bổ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.66,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "trích tiền gửi",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      },
+      {
+       "id": "bank_building",
+       "x": 0.85,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "ngân hàng",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cắt chi linh tinh",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "chi vô bổ",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhìn số dư tăng dần mỗi năm, Phúc tự hào vì mình có một tấm đệm an toàn vững chắc.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "savings_book",
+       "x": 0.66,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "số dư tăng dần",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "shield",
+       "x": 0.85,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "tấm đệm an toàn",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đệm an toàn",
+       "x": 0.6,
+       "y": 0.15,
+       "at": "tấm đệm an toàn",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cậu đã làm đúng ở bước bảo vệ bản thân, nhưng cậu vẫn tin giữ tiền mặt là toàn bộ hành trình.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "diner_booth",
+      "things": [
+       {
+        "id": "newbie/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "shield",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.25,
+        "at": "bước bảo vệ"
+       }
+      ],
+      "label": "Có quỹ dự phòng",
+      "labelColor": "#2E9D5B",
+      "labelAt": "bước bảo vệ"
+     },
+     "bottom": {
+      "set": "tiny_rental_room",
+      "things": [
+       {
+        "id": "newbie/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "safe",
+        "x": 0.65,
+        "y": 0.9,
+        "h": 0.25,
+        "at": "giữ tiền mặt"
+       }
+      ],
+      "label": "Chỉ giữ tiền?",
+      "labelColor": "#E2504C",
+      "labelAt": "giữ tiền mặt"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Trong khi đó, Minh vừa đi làm công nhân, vừa âm thầm học về tài chính.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "construction_worker",
+       "x": 0.8,
+       "y": 0.9,
+       "h": 0.45,
+       "at": "công nhân",
+       "anim": "right",
+       "idle": "none",
+       "flip": true
+      },
+      {
+       "id": "books",
+       "x": 0.62,
+       "y": 0.88,
+       "h": 0.25,
+       "at": "âm thầm học về",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vừa làm vừa học",
+       "x": 0.4,
+       "y": 0.15,
+       "at": "âm thầm học về",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cậu không nhắm mắt dồn hết tiền vào một kênh nào.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.55,
+       "y": 0.85,
+       "h": 0.25,
+       "at": "dồn hết tiền",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "gold_bars",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.22,
+       "at": "một kênh",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "etf_basket",
+       "x": 0.85,
+       "y": 0.85,
+       "h": 0.28,
+       "at": "một kênh",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chia nhiều giỏ",
+       "x": 0.6,
+       "y": 0.15,
+       "at": "một kênh",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Minh học cách phân tích rủi ro, hiểu rằng khoản đầu tư nào cũng có thể mất giá, nên luôn giữ chặt quỹ dự phòng trước khi bỏ ra một số tiền rất nhỏ để thử nghiệm.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cách Minh làm",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "phân tích rủi ro",
+       "icon": "magnifier",
+       "text": "Soi rủi ro kỹ",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "quỹ dự phòng",
+       "icon": "shield",
+       "text": "Giữ quỹ dự phòng",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "số tiền rất nhỏ",
+       "icon": "coin_stack",
+       "text": "Thử vốn nhỏ xíu",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tháng đầu tiên trôi qua, chẳng có phép màu nào xảy ra.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "value": "high",
+     "things": [
+      {
+       "id": "calendar",
+       "x": 0.34,
+       "y": 0.58,
+       "h": 0.29,
+       "anim": "pop"
+      },
+      {
+       "id": "seedling",
+       "x": 0.75,
+       "y": 0.85,
+       "h": 0.23,
+       "at": "chẳng có phép màu",
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tháng 1",
+       "x": 0.34,
+       "y": 0.16,
+       "at": "Tháng đầu tiên",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Mầm vẫn còn nhỏ",
+       "x": 0.7,
+       "y": 0.22,
+       "at": "phép màu",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none"
+    }
+   ]
+  },
+  {
+   "text": "Rồi từ từ, khoản tiền nhỏ ấy mang về những đồng tiền lời đầu tiên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      },
+      {
+       "id": "coin_stack",
+       "x": 0.68,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "tiền lời đầu tiên",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      },
+      {
+       "id": "seedling",
+       "x": 0.85,
+       "y": 0.88,
+       "h": 0.25,
+       "at": "khoản tiền nhỏ ấy",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nảy mầm rồi",
+       "x": 0.6,
+       "y": 0.15,
+       "at": "tiền lời đầu tiên",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Không tiêu xài, Minh đem toàn bộ số tiền lời đó gộp vào đầu tư tiếp.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Lời đẻ ra lời",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "Không tiêu xài",
+       "icon": "lock",
+       "text": "Giữ lại hết",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "số tiền lời đó",
+       "icon": "coin_stack",
+       "text": "Cả khoản lời",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "gộp vào đầu tư",
+       "icon": "snowball",
+       "text": "Lăn tiếp thành cục lớn",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Để dễ hình dung sự khác biệt sau mười năm, hãy nhìn vào ví dụ minh hoạ này.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "So sánh sau 10 năm",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "mười năm",
+       "icon": "piggy_bank",
+       "big": "10 năm",
+       "text": "Chỉ tiết kiệm",
+       "color": "#E2504C"
+      },
+      {
+       "at": "ví dụ minh hoạ",
+       "icon": "seedling",
+       "big": "10 năm",
+       "text": "Dự phòng + đầu tư",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "nhìn vào ví dụ",
+    "pose": "point_right",
+    "side": "left",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Giả sử mỗi tháng hai người cùng trích ra 2 triệu đồng.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Mỗi người mỗi tháng",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "mỗi tháng",
+       "icon": "newbie/neutral",
+       "big": "2 triệu đồng",
+       "text": "Phúc trích mỗi tháng"
+      },
+      {
+       "at": "2 triệu đồng",
+       "icon": "nam/neutral",
+       "big": "2 triệu đồng",
+       "text": "Minh trích mỗi tháng"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nếu chỉ cất két hoặc gửi tiết kiệm đều đặn, đường tiền đi lên theo đường thẳng: sau 10 năm gom được 240 triệu đồng gốc, cộng thêm một phần lãi nhỏ nhưng lại bị lạm phát bào mòn sức mua.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Gom đều trong 10 năm",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "sau 10 năm",
+       "icon": "calendar",
+       "big": "10 năm",
+       "text": "120 tháng"
+      },
+      {
+       "at": "240 triệu đồng gốc",
+       "icon": "dollar_stack",
+       "big": "240 triệu",
+       "text": "2 triệu × 120 tháng"
+      },
+      {
+       "at": "lạm phát bào mòn",
+       "icon": "shopping_cart",
+       "text": "Lãi nhỏ, sức mua giảm",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Còn với người giữ một nửa làm quỹ dự phòng và nửa kia biết cách tái đầu tư sinh lời đều đặn, mấy năm đầu đường tiền đi khá chậm, nhưng càng về sau độ dốc càng tăng vọt nhờ lãi kép.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Lãi đều, chia nửa nửa",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "quỹ dự phòng",
+       "icon": "shield",
+       "text": "1/2 dự phòng, 1/2 đầu tư"
+      },
+      {
+       "at": "mấy năm đầu",
+       "icon": "snowball",
+       "text": "Đầu: đi chậm"
+      },
+      {
+       "at": "càng về sau",
+       "icon": "rocket",
+       "text": "Sau: dốc tăng vọt",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhờ thu nhập từ các khoản đầu tư lớn dần, Minh bớt phải tăng ca, có thêm thời gian để học và tìm cơ hội mới.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hourglass",
+       "x": 0.68,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "có thêm thời gian",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "books",
+       "x": 0.85,
+       "y": 0.88,
+       "h": 0.25,
+       "at": "để học",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bớt tăng ca",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "bớt phải tăng ca",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cậu chuyển dần sang góp vốn làm ăn tạo giá trị thật và mua một mảnh đất nhỏ làm nền.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "boardroom",
+      "things": [
+       {
+        "id": "nam/happy",
+        "x": 0.4,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "handshake",
+        "x": 0.62,
+        "y": 0.8,
+        "h": 0.22,
+        "at": "góp vốn làm ăn"
+       }
+      ],
+      "label": "Góp vốn",
+      "labelColor": "#2E9D5B",
+      "labelAt": "góp vốn làm ăn"
+     },
+     "bottom": {
+      "set": "river_slum",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.4,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "small_land_plot",
+        "x": 0.62,
+        "y": 0.9,
+        "h": 0.3,
+        "at": "mảnh đất nhỏ"
+       }
+      ],
+      "label": "Mua mảnh đất nhỏ",
+      "labelColor": "#2E9D5B",
+      "labelAt": "mảnh đất nhỏ"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Minh cũng không ít lần chọn sai, có lúc thua lỗ và suýt bỏ cuộc, nhưng nhờ luôn giữ quỹ dự phòng nên cậu trụ vững và sửa sai được.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "city_night",
+      "things": [
+       {
+        "id": "nam/neutral",
+        "x": 0.42,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "candles_down",
+        "x": 0.64,
+        "y": 0.88,
+        "h": 0.28,
+        "at": "thua lỗ"
+       }
+      ],
+      "label": "Thua lỗ, suýt bỏ",
+      "labelColor": "#E2504C",
+      "labelAt": "thua lỗ"
+     },
+     "bottom": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.42,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "shield",
+        "x": 0.64,
+        "y": 0.88,
+        "h": 0.25,
+        "at": "trụ vững"
+       }
+      ],
+      "label": "Có quỹ nên trụ",
+      "labelColor": "#2E9D5B",
+      "labelAt": "trụ vững"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhiều năm nữa trôi qua, Minh mở một công ty nhỏ chỉ với 5 nhân viên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "research_team",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "5 nhân viên",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "5 nhân viên",
+       "x": 0.6,
+       "y": 0.15,
+       "at": "5 nhân viên",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cậu tới sớm nhất, về muộn nhất, lấy doanh thu tái đầu tư mở rộng từng bước.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "office",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "clock",
+        "x": 0.34,
+        "y": 0.55,
+        "h": 0.18,
+        "at": "tới sớm nhất"
+       }
+      ],
+      "label": "Đến sớm nhất",
+      "labelColor": "#FFC93C",
+      "labelAt": "tới sớm nhất"
+     },
+     "bottom": {
+      "set": "corporate_workstations",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "clock",
+        "x": 0.34,
+        "y": 0.55,
+        "h": 0.18,
+        "at": "về muộn nhất"
+       }
+      ],
+      "label": "Về muộn nhất",
+      "labelColor": "#FFC93C",
+      "labelAt": "về muộn nhất"
+     },
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Doanh thu thành mở rộng",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "lấy doanh thu",
+       "icon": "money_bag",
+       "text": "Doanh thu"
+      },
+      {
+       "at": "tái đầu tư",
+       "icon": "seedling",
+       "text": "Tái đầu tư"
+      },
+      {
+       "at": "mở rộng từng bước",
+       "icon": "research_team",
+       "text": "Mở rộng",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low",
+     "at": "lấy doanh thu"
+    }
+   ]
+  },
+  {
+   "text": "Từ 5 người lên 20 người, lên 100 người, rồi vượt mốc hơn 500 nhân viên với nhiều chi nhánh.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Công ty lớn dần",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "Từ 5 người",
+       "icon": "research_team",
+       "big": "5",
+       "text": "nhân viên",
+       "count": true
+      },
+      {
+       "at": "lên 20 người",
+       "icon": "crowd_cheer",
+       "big": "20",
+       "text": "nhân viên",
+       "count": true
+      },
+      {
+       "at": "lên 100 người",
+       "icon": "bank_building",
+       "big": "100",
+       "text": "nhiều văn phòng",
+       "count": true
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "research_team",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "hơn 500 nhân viên"
+      }
+     ],
+     "labels": [
+      {
+       "text": "500+ nhân viên",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "hơn 500 nhân viên",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high",
+     "at": "hơn 500 nhân viên"
+    }
+   ]
+  },
+  {
+   "text": "Trong khi đó, Phúc vẫn cần mẫn đi làm nhà máy mỗi sáng, có nhiều tiền hơn hồi ở quê rất nhiều, nhưng cuộc sống vẫn phụ thuộc hoàn toàn vào đồng lương tháng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "coach_bus",
+       "x": 0.78,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "nhà máy",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "thatched_house",
+       "x": 0.14,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "ở quê",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Khá hơn hồi xưa",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "nhiều tiền hơn",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "wallet",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "đồng lương tháng",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sống nhờ lương",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "đồng lương tháng",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "at": "cuộc sống vẫn",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tưởng như cả hai đều ổn định theo cách riêng, cho tới một buổi sáng biến cố bất ngờ ập tới với Phúc.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "minh_ceo_office",
+      "things": [
+       {
+        "id": "minh_ceo_seated",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "shield",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "cả hai đều"
+       }
+      ],
+      "label": "Minh: có dự phòng",
+      "labelColor": "#2E9D5B",
+      "labelAt": "cả hai đều"
+     },
+     "bottom": {
+      "set": "tiny_rental_room",
+      "things": [
+       {
+        "id": "phuc_factory_uniform",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "money_bag",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "theo cách riêng"
+       }
+      ],
+      "label": "Phúc: lương đều",
+      "labelColor": "#FFC93C",
+      "labelAt": "theo cách riêng"
+     },
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "bất ngờ ập tới",
+    "pose": "shock",
+    "side": "left",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Một buổi sáng bình thường, quản lý gọi Phúc vào phòng riêng thông báo công ty cắt giảm nhân sự.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Ngày mất việc và cú sốc phòng tổng giám đốc",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 4/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "hr_room",
+     "things": [
+      {
+       "id": "factory_foreman",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "phuc_factory_uniform",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "gọi Phúc"
+      },
+      {
+       "id": "newspaper",
+       "x": 0.5,
+       "y": 0.78,
+       "h": 0.22,
+       "at": "cắt giảm nhân sự"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cắt giảm nhân sự",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cắt giảm nhân sự",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low",
+     "at": "lý gọi"
+    }
+   ]
+  },
+  {
+   "text": "Ôm chiếc hộp các tông đựng đồ cá nhân ngồi bệt xuống trước cổng nhà máy, tay Phúc run lên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "phuc_factory_uniform",
+       "x": 0.45,
+       "y": 0.94,
+       "h": 0.52,
+       "idle": "shake"
+      },
+      {
+       "id": "layoff_box",
+       "x": 0.68,
+       "y": 0.92,
+       "h": 0.28,
+       "at": "ôm chiếc hộp"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tan ca lần cuối",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "ngồi bệt",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Bao nhiêu năm gắn bó, thu nhập bỗng dưng cắt đứt chỉ trong một câu nói.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "layoff_hallway",
+     "things": [
+      {
+       "id": "phuc_factory_uniform",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "warning_sign",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "một câu nói"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lương cũ: 0 đồng",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "một câu nói",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhìn lại cuốn sổ tiết kiệm, Phúc bỗng nhận ra một sự thật phũ phàng: tiền tiết kiệm giúp cậu không chết đói vài tháng tới, nhưng toàn bộ tương lai tài chính của cậu vẫn nằm trong tay người chủ thuê mình.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "tiny_rental_room",
+      "things": [
+       {
+        "id": "hoang/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "savings_book",
+        "x": 0.66,
+        "y": 0.85,
+        "h": 0.22,
+        "at": "cuốn sổ tiết kiệm"
+       },
+       {
+        "id": "calendar",
+        "x": 0.34,
+        "y": 0.85,
+        "h": 0.2,
+        "at": "vài tháng tới"
+       }
+      ],
+      "label": "Đủ sống vài tháng",
+      "labelColor": "#FFC93C",
+      "labelAt": "vài tháng tới"
+     },
+     "bottom": {
+      "set": "hr_room",
+      "things": [
+       {
+        "id": "factory_foreman",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "newspaper",
+        "x": 0.67,
+        "y": 0.85,
+        "h": 0.22,
+        "at": "người chủ thuê"
+       }
+      ],
+      "label": "Chủ nắm lương",
+      "labelColor": "#E2504C",
+      "labelAt": "người chủ thuê"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Phúc vội vã rải hồ sơ đi xin việc khắp nơi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "saigon_busy_street",
+     "things": [
+      {
+       "id": "phuc_factory_uniform",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "clipboard_checklist",
+       "x": 0.58,
+       "y": 0.85,
+       "h": 0.25,
+       "at": "rải hồ sơ"
+      },
+      {
+       "id": "bank_building",
+       "x": 0.85,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "khắp nơi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hồ sơ ứng tuyển",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "rải hồ sơ",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Sau nhiều tuần bị từ chối hoặc im lặng không hồi âm, cậu cuối cùng cũng trúng tuyển vào một doanh nghiệp lớn khang trang bậc nhất khu vực.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tiny_rental_room",
+     "things": [
+      {
+       "id": "phuc_employee_seated",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.65,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "im lặng không hồi âm"
+      },
+      {
+       "id": "calendar",
+       "x": 0.88,
+       "y": 0.85,
+       "h": 0.22,
+       "at": "Sau nhiều tuần"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chưa ai hồi âm",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "im lặng không hồi âm",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "newspaper",
+       "x": 0.64,
+       "y": 0.85,
+       "h": 0.25,
+       "at": "trúng tuyển"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bạn đã trúng tuyển",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "trúng tuyển",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low",
+     "at": "trúng tuyển"
+    }
+   ]
+  },
+  {
+   "text": "Ngày đầu nhận việc, nhìn toà nhà đồ sộ và hàng trăm nhân viên tấp nập, Phúc thấy nhẹ cả người.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "crowd_cheer",
+       "x": 0.75,
+       "y": 0.92,
+       "h": 0.45,
+       "at": "hàng trăm nhân viên"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cả trăm nhân viên",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "hàng trăm nhân viên",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Vài tiếng sau, một nhân sự tới bàn gọi Phúc lên gặp tổng giám đốc.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "office_hr_staff",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "phuc_employee_seated",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "gọi Phúc"
+      },
+      {
+       "id": "clock",
+       "x": 0.9,
+       "y": 0.4,
+       "h": 0.15,
+       "at": "Vài tiếng sau"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vài tiếng sau",
+       "x": 0.3,
+       "y": 0.12,
+       "at": "Vài tiếng sau",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Sếp tổng gọi",
+       "x": 0.7,
+       "y": 0.12,
+       "at": "gặp tổng giám đốc",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cậu hồi hộp đi dọc hành lang dài, bước qua cánh cửa gỗ lớn, rồi khựng lại chết lặng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "layoff_hallway",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.58
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hồi hộp quá",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "hành lang dài",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "hoang/shock",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "text": "Khựng lại",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "khựng lại chết lặng",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low",
+     "at": "cánh cửa gỗ"
+    }
+   ]
+  },
+  {
+   "text": "Ngồi sau chiếc bàn làm việc là Minh, người anh ruột mà cậu đã xa cách nhiều năm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "minh_ceo_office",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.15,
+       "y": 0.98,
+       "h": 0.8
+      },
+      {
+       "id": "minh_ceo_seated",
+       "x": 0.62,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Minh"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sếp tổng là anh!",
+       "x": 0.55,
+       "y": 0.15,
+       "at": "người anh ruột",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Phúc sững sờ hỏi anh đã làm cách nào để gây dựng được cơ ngơi hơn 500 nhân viên như vậy.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "hoang/shock",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "minh_ceo_seated",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "sững sờ hỏi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Làm sao được vậy?",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "sững sờ hỏi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Cơ ngơi của Minh",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "cơ ngơi",
+       "icon": "bank_building",
+       "text": "Nhiều chi nhánh"
+      },
+      {
+       "at": "hơn 500 nhân viên",
+       "icon": "research_team",
+       "big": "500+",
+       "text": "nhân viên",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high",
+     "at": "cơ ngơi"
+    }
+   ]
+  },
+  {
+   "text": "Minh chỉ mỉm cười, nhắc lại ý tưởng đầu tư mà anh từng nói trong phòng trọ năm nào.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "minh_ceo_office",
+     "things": [
+      {
+       "id": "minh_ceo_seated",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58
+      }
+     ],
+     "labels": [
+      {
+       "text": "Minh mỉm cười",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "mỉm cười",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Ý tưởng năm xưa",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "ý tưởng đầu tư",
+       "icon": "shield",
+       "text": "Quỹ dự phòng"
+      },
+      {
+       "at": "phòng trọ năm nào",
+       "icon": "seedling",
+       "text": "Vốn đầu tư nhỏ"
+      }
+     ],
+     "value": "high",
+     "at": "ý tưởng đầu tư"
+    }
+   ]
+  },
+  {
+   "text": "Khoảnh khắc đó, bao nhiêu ký ức ùa về khiến Phúc bật khóc nức nở và nhận lỗi vì ngày xưa đã tưởng anh mình muốn phung phí số tiền cực khổ mới kiếm được.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "minh_ceo_office",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "minh_ceo_seated",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Khoảnh khắc đó"
+      },
+      {
+       "id": "savings_book",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.22,
+       "at": "ký ức ùa về"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Xin lỗi anh",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "nhận lỗi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Minh bước tới ôm chặt em trai, không một lời trách móc.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "value": "high",
+     "things": [
+      {
+       "id": "minh_phuc_hug",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.64,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "0 lời trách móc",
+       "x": 0.54,
+       "y": 0.16,
+       "at": "không một lời",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in"
+    }
+   ]
+  },
+  {
+   "text": "Minh nói thẳng mình không giàu lên nhờ một cú đánh cược may mắn nào cả.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "hoang/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "nói thẳng"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không phải may rủi",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "đánh cược may mắn",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "may mắn",
+    "pose": "cool",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Tất cả chỉ là một vòng tròn lặp đi lặp lại suốt hai mươi năm: đi làm, tiết kiệm, học hỏi, đầu tư, chấp nhận sai lầm, rồi tái đầu tư.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Vòng lặp suốt 20 năm",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "đi làm",
+       "icon": "piggy_bank",
+       "text": "Đi làm, tiết kiệm"
+      },
+      {
+       "at": "học hỏi",
+       "icon": "books",
+       "text": "Học, đầu tư"
+      },
+      {
+       "at": "chấp nhận sai lầm",
+       "icon": "magnifier",
+       "text": "Rút kinh nghiệm"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "snowball",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.35
+      }
+     ],
+     "labels": [
+      {
+       "text": "Quay lại từ đầu",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "rồi tái đầu tư",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low",
+     "at": "rồi tái đầu tư"
+    }
+   ]
+  },
+  {
+   "text": "Vậy rốt cuộc, sai lầm lớn nhất của Phúc là tiết kiệm, hay là một điều hoàn toàn khác?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "question",
+       "x": 0.75,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "sai lầm lớn nhất",
+       "anim": "pop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tiết kiệm?",
+       "x": 0.3,
+       "y": 0.14,
+       "at": "tiết kiệm",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Hay gì khác?",
+       "x": 0.7,
+       "y": 0.14,
+       "at": "hoàn toàn khác",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Ngồi xuống cạnh em, Minh nói một câu mà Phúc nhớ suốt đời: tiết kiệm chưa bao giờ là sai lầm, tiết kiệm chính là nền móng đã cứu hai anh em từ thời đói ăn và dạy Phúc tính kỷ luật.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Nền móng, 4 nguyên tắc và chuyến về quê giáp Tết",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 5/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "hoang/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Ngồi xuống cạnh em"
+      },
+      {
+       "id": "savings_book",
+       "x": 0.5,
+       "y": 0.78,
+       "h": 0.22,
+       "at": "chính là nền móng"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nền móng tiết kiệm",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "chính là nền móng",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low",
+     "at": "kiệm chưa"
+    }
+   ]
+  },
+  {
+   "text": "Điều Phúc bỏ lỡ không phải là tiền tiết kiệm, mà là cậu đã dừng lại ngay ở vạch xuất phát đó.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Dừng ở bước đầu",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "tiền tiết kiệm",
+       "icon": "hoang/neutral",
+       "text": "Đứng ở: Tiết kiệm"
+      },
+      {
+       "at": "vạch xuất phát",
+       "icon": "books",
+       "text": "Bước kế: học đầu tư",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chỉ tiết kiệm giúp bạn sống sót qua biến cố, còn kết hợp tiết kiệm với đầu tư mới giúp bạn tự do và gây dựng tương lai.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "tiny_rental_room",
+      "things": [
+       {
+        "id": "nam/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "piggy_bank",
+        "x": 0.34,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "sống sót"
+       },
+       {
+        "id": "shield",
+        "x": 0.66,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "sống sót"
+       }
+      ],
+      "label": "Qua được biến cố",
+      "labelColor": "#2E9D5B",
+      "labelAt": "sống sót"
+     },
+     "bottom": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/happy",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "books",
+        "x": 0.34,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "tự do"
+       },
+       {
+        "id": "money_tree",
+        "x": 0.66,
+        "y": 0.9,
+        "h": 0.28,
+        "at": "tự do"
+       }
+      ],
+      "label": "Thêm lựa chọn",
+      "labelColor": "#FFC93C",
+      "labelAt": "tự do"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Minh chỉ ra 4 điều tối kỵ cho người mới trước khi bỏ đồng tiền đầu tiên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "clipboard_checklist",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "4 điều tối kỵ"
+      },
+      {
+       "id": "warning_sign",
+       "x": 0.9,
+       "y": 0.85,
+       "h": 0.25,
+       "at": "4 điều tối kỵ"
+      }
+     ],
+     "labels": [
+      {
+       "text": "4 điều cần tránh",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "4 điều tối kỵ",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thứ nhất, đừng bao giờ đầu tư số tiền bạn cần để ăn uống, trả tiền trọ vào ngày mai.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "1. Giữ riêng tiền sinh hoạt",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "ăn uống",
+       "icon": "burger_breakfast",
+       "text": "Tiền ăn"
+      },
+      {
+       "at": "trả tiền trọ",
+       "icon": "key",
+       "text": "Tiền trọ"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thứ hai, đừng dồn hết tài sản vào một chỗ duy nhất, hãy đa dạng hoá, tức là chia tiền ra nhiều giỏ khác nhau để lỡ một giỏ rơi thì vẫn còn chỗ dựa.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "etf_basket",
+       "x": 0.2,
+       "y": 0.88,
+       "h": 0.3
+      },
+      {
+       "id": "etf_basket",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "nhiều giỏ khác nhau"
+      },
+      {
+       "id": "etf_basket",
+       "x": 0.8,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "nhiều giỏ khác nhau"
+      },
+      {
+       "id": "candles_down",
+       "x": 0.5,
+       "y": 0.55,
+       "h": 0.22,
+       "at": "một giỏ rơi"
+      }
+     ],
+     "labels": [
+      {
+       "text": "2. Chia nhiều giỏ",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "Thứ hai",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Rơi 1, còn 2 giỏ",
+       "x": 0.5,
+       "y": 0.25,
+       "at": "một giỏ rơi",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thứ ba, đừng tin lời hứa kiếm tiền dễ dàng hay giàu nhanh sau một đêm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "mouse_trap",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.4
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.5,
+       "y": 0.72,
+       "h": 0.15,
+       "at": "sau một đêm"
+      }
+     ],
+     "labels": [
+      {
+       "text": "3. Giàu nhanh? Bẫy",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "Thứ ba",
+       "color": "#E2504C"
+      },
+      {
+       "text": "Giàu sau một đêm",
+       "x": 0.5,
+       "y": 0.25,
+       "at": "sau một đêm",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Và thứ tư, đừng bao giờ nhầm lẫn giữa đầu tư bài bản với trò cờ bạc đỏ đen.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "clipboard_checklist",
+        "x": 0.68,
+        "y": 0.85,
+        "h": 0.25,
+        "at": "đầu tư bài bản"
+       }
+      ],
+      "label": "4. Đầu tư bài bản",
+      "labelColor": "#2E9D5B",
+      "labelAt": "đầu tư bài bản"
+     },
+     "bottom": {
+      "set": "exchange_office",
+      "things": [
+       {
+        "id": "dice",
+        "x": 0.4,
+        "y": 0.88,
+        "h": 0.28
+       },
+       {
+        "id": "slot_machine",
+        "x": 0.62,
+        "y": 0.9,
+        "h": 0.4,
+        "at": "cờ bạc đỏ đen"
+       }
+      ],
+      "label": "Cờ bạc đỏ đen",
+      "labelColor": "#E2504C",
+      "labelAt": "cờ bạc đỏ đen"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Minh mời Phúc vào công ty làm việc, không phải vì thương hại, mà vì cậu cần một người có tính kỷ luật thép và kinh nghiệm thực chiến như em mình.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "minh_ceo_office",
+     "things": [
+      {
+       "id": "minh_ceo_seated",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Minh mời Phúc"
+      },
+      {
+       "id": "hoang/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "newspaper",
+       "x": 0.5,
+       "y": 0.78,
+       "h": 0.22,
+       "at": "thương hại"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cần kỷ luật của em",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tính kỷ luật thép",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Từ ngày đó, Phúc vừa giữ thói quen tiết kiệm, vừa bắt đầu học đầu tư từ con số không.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "phuc_employee_seated",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.58,
+       "y": 0.88,
+       "h": 0.25,
+       "at": "tiết kiệm"
+      },
+      {
+       "id": "books",
+       "x": 0.8,
+       "y": 0.88,
+       "h": 0.25,
+       "at": "học đầu tư"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Học đầu tư từ 0",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "con số không",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cậu học về rủi ro, học cách kiên nhẫn khi thị trường lên xuống, và hiểu rằng tiết kiệm là tấm khiên, còn đầu tư là vũ khí đi đường dài.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "trading_floor",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "candles_up",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "lên xuống"
+      },
+      {
+       "id": "books",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.22,
+       "at": "học về rủi ro"
+      },
+      {
+       "id": "shield",
+       "x": 0.88,
+       "y": 0.88,
+       "h": 0.22,
+       "at": "tấm khiên"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Học rủi ro + quỹ",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "kiên nhẫn",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Một dịp gần Tết nhiều năm sau, hai anh em lái xe về lại xóm nhỏ ven sông miền Tây, đứng trước căn nhà lá cũ năm xưa.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "thatched_house",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.5,
+       "at": "căn nhà lá"
+      },
+      {
+       "id": "hoang/neutral",
+       "x": 0.22,
+       "y": 0.94,
+       "h": 0.5
+      },
+      {
+       "id": "nam/happy",
+       "x": 0.78,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "hai anh em"
+      },
+      {
+       "id": "car",
+       "x": 0.07,
+       "y": 0.9,
+       "h": 0.2,
+       "at": "lái xe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Về quê giáp Tết",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "gần Tết",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhìn mái nhà bạc màu, Phúc cười trong nước mắt, tiếc rằng giá như mình nghe lời anh sớm hơn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "park",
+     "things": [
+      {
+       "id": "thatched_house",
+       "x": 0.82,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "mái nhà bạc màu"
+      },
+      {
+       "id": "hoang/stressed",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.7
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giá như nghe anh",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "giá như mình",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Minh chỉ mỉm cười vỗ vai em: chưa bao giờ là quá muộn để học, miễn là bắt đầu đúng cách ngay từ hôm nay.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "river_slum",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.58
+      },
+      {
+       "id": "hoang/neutral",
+       "x": 0.62,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "vỗ vai em"
+      },
+      {
+       "id": "thatched_house",
+       "x": 0.9,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "quá muộn"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chưa muộn đâu em",
+       "x": 0.5,
+       "y": 0.12,
+       "at": "quá muộn",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hai anh em cùng khởi đầu từ hai bàn tay trắng, không có tiền tỷ trong túi, thứ duy nhất tách đôi cuộc đời họ chính là những quyết định lặp đi lặp lại mỗi ngày.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cùng từ 0 đồng",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "hai bàn tay trắng",
+       "icon": "empty_hands_badge",
+       "big": "0",
+       "text": "Cùng từ 0 đồng",
+       "count": true,
+       "color": "#FFC93C"
+      },
+      {
+       "at": "tách đôi cuộc đời",
+       "icon": "fork_marker",
+       "text": "Hai đường tách dần"
+      },
+      {
+       "at": "lặp đi lặp lại",
+       "icon": "calendar",
+       "text": "Quyết định mỗi ngày"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hãy tự hỏi mình một câu ngay lúc này: bạn đang giữ tiền trong két cho yên tâm, hay đã bắt đầu học cách để tiền làm việc cho mình?",
+   "shots": [
+    {
+     "kind": "split",
+     "value": "high",
+     "top": {
+      "set": "studio",
+      "things": [
+       {
+        "id": "safe",
+        "x": 0.5,
+        "y": 0.87,
+        "h": 0.38,
+        "anim": "pop"
+       }
+      ],
+      "label": "Giữ tiền trong két",
+      "labelAt": "giữ tiền trong két"
+     },
+     "bottom": {
+      "set": "studio",
+      "things": [
+       {
+        "id": "seedling",
+        "x": 0.61,
+        "y": 0.86,
+        "h": 0.25,
+        "anim": "up"
+       }
+      ],
+      "label": "Học đầu tư?",
+      "labelAt": "đã bắt đầu học"
+     },
+     "labels": [
+      {
+       "text": "1 câu để tự hỏi",
+       "x": 0.5,
+       "y": 0.13,
+       "at": "một câu",
+       "color": "#FFC93C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Khoảng cách giữa vị trí bạn đứng hôm nay và mười năm nữa không nằm ở một cú trúng mánh nào cả, mà nằm ở một quyết định đúng lặp lại đều đặn suốt nhiều năm.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Hôm nay → 10 năm nữa",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "hôm nay",
+       "icon": "ladder",
+       "text": "Hôm nay"
+      },
+      {
+       "at": "mười năm nữa",
+       "icon": "calendar",
+       "big": "10 năm",
+       "text": "Đều đặn mỗi năm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "một quyết định đúng",
+       "icon": "lightbulb",
+       "text": "Một quyết định đúng, lặp lại"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tiết kiệm để xây nền móng vững chắc, học đầu tư để xây tương lai lâu dài.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Tóm lại: hai trụ cột",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "Tiết kiệm",
+       "icon": "piggy_bank",
+       "text": "Nền móng vững chắc",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "học đầu tư",
+       "icon": "books",
+       "text": "Học cách đầu tư",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "tương lai lâu dài",
+       "icon": "money_tree",
+       "text": "Tương lai lâu dài",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bạn đang đi con đường của ai: comment số 1 nếu giống Phúc đang ưu tiên giữ tiền mặt, hoặc comment số 2 nếu giống Minh vừa giữ quỹ dự phòng vừa học đầu tư.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "tiny_rental_room",
+      "things": [
+       {
+        "id": "hoang/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "wallet",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.2,
+        "at": "comment số 1"
+       }
+      ],
+      "label": "1: Giữ tiền mặt",
+      "labelColor": "#FFC93C",
+      "labelAt": "comment số 1"
+     },
+     "bottom": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/happy",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       },
+       {
+        "id": "shield",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "comment số 2"
+       },
+       {
+        "id": "seedling",
+        "x": 0.65,
+        "y": 0.9,
+        "h": 0.22,
+        "at": "comment số 2"
+       }
+      ],
+      "label": "2: Quỹ, học đầu tư",
+      "labelColor": "#2E9D5B",
+      "labelAt": "comment số 2"
+     },
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "Bạn đang đi",
+    "pose": "wave",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Nếu câu chuyện này cho bạn một góc nhìn mới, hãy đăng ký Smart Penguin Insights để đồng hành cùng tụi mình ở những video tiếp theo.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "value": "high",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.62,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đăng ký kênh",
+       "x": 0.67,
+       "y": 0.18,
+       "at": "đăng ký",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none"
+    }
+   ]
+  },
+  {
+   "speaker": "penguin",
+   "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+   "shots": [
+    {
+     "kind": "subscribe",
+     "set": "studio",
+     "zoom": "none",
+     "title": "THẤY HỮU ÍCH?",
+     "likeAt": "like",
+     "subAt": "đăng ký kênh",
+     "note": "Không phải lời khuyên đầu tư",
+     "things": [
+      {
+       "id": "penguin/point_right",
+       "x": 0.26,
+       "y": 0.97,
+       "h": 0.34
+      },
+      {
+       "id": "fomo/happy",
+       "x": 0.74,
+       "y": 0.97,
+       "h": 0.3,
+       "at": "video giá trị"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wish": [],
+ "dropped": [
+  "câu 1: món fomo/stressed",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 7: bỏ cú hình 2 (không có mốc)",
+  "câu 12: bỏ cú hình 2 (không có mốc)",
+  "câu 15: bỏ cú hình 2 (không có mốc)",
+  "câu 13: bỏ cú hình 2 (không có mốc)",
+  "câu 1: món nam/sad",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 3 (không có mốc)",
+  "câu 2: món nam/sad",
+  "câu 5: món nam/shock",
+  "câu 6: bỏ cú hình 2 (không có mốc)",
+  "câu 7: món nam/shock",
+  "câu 9: bỏ cú hình 2 (không có mốc)",
+  "câu 10: bỏ cú hình 2 (không có mốc)",
+  "câu 11: món nam/think",
+  "câu 11: bỏ cú hình 2 (không có mốc)",
+  "câu 12: bỏ cú hình 2 (không có mốc)",
+  "câu 13: món nam/sad",
+  "câu 14: món nam/sad",
+  "câu 15: bỏ cú hình 2 (không có mốc)",
+  "câu 15: bỏ cú hình 3 (không có mốc)"
+ ],
+ "review": {
+  "pass": 7,
+  "lines": 100,
+  "low_lines": 11,
+  "min": 5.0,
+  "history": [
+   {
+    "round": 0,
+    "avg": 5.62,
+    "low": [
+     {
+      "k": 1,
+      "score": 4.0,
+      "issue": "CEO mang tạo hình FOMO, nửa nhân viên thiếu Phúc và khung thiếu mốc 20 năm."
+     },
+     {
+      "k": 2,
+      "score": 4.0,
+      "issue": "Cụm «năm sau người» bị cụt; mascot không kể được quan hệ giữa hai anh em."
+     },
+     {
+      "k": 3,
+      "score": 5.0,
+      "issue": "Sảnh sang, mascot và dấu hỏi chỉ gợi bí mật chung chung; thiếu hai anh em và quyết định chia đường."
+     },
+     {
+      "k": 7,
+      "score": 4.0,
+      "issue": "Dãy ngân hàng và quán phố lạc khỏi căn nhà lá ven sông vừa mất chủ."
+     },
+     {
+      "k": 9,
+      "score": 4.0,
+      "issue": "Minh đang ngủ trong phòng tiện nghi; ví rỗng chỉ nói thiếu tiền, không cho thấy vừa thức dậy vì đói."
+     },
+     {
+      "k": 10,
+      "score": 4.0,
+      "issue": "Hai anh em đứng ngoài sân thành phố; lời hỏi diễn ra khi đang nằm ban đêm."
+     },
+     {
+      "k": 12,
+      "score": 4.0,
+      "issue": "Nửa «Khuân lúa» thiếu bao lúa và đặt Minh trước dãy cửa hàng; cả hai chỉ đứng yên."
+     },
+     {
+      "k": 13,
+      "score": 6.0,
+      "issue": "Minh nhắm mắt như đang ngủ; chồng xu và ví chưa cho thấy tiền công chỉ đủ mua một bữa."
+     },
+     {
+      "k": 14,
+      "score": 4.0,
+      "issue": "Sân thượng thành phố thay cho bờ sông; bánh xe lồng lấn át cuộc trò chuyện."
+     },
+     {
+      "k": 15,
+      "score": 5.0,
+      "issue": "Nửa phải chuyển sang phố làm đứt ý «ở lại đây»; hình chưa cho thấy Minh trả lời."
+     },
+     {
+      "k": 16,
+      "score": 6.0,
+      "issue": "Hai anh em đã đứng ở Sài Gòn trong lúc Minh mới rủ em đi."
+     },
+     {
+      "k": 17,
+      "score": 5.0,
+      "issue": "Có cảnh từ biệt nhà nhưng thiếu túi quần áo và chuyến xe đò được nhắc."
+     },
+     {
+      "k": 18,
+      "score": 4.0,
+      "issue": "Cái thang chỉ gợi đi lên, không minh hoạ hai hướng; số 2 và dòng dưới lặp tiêu đề."
+     },
+     {
+      "k": 20,
+      "score": 5.0,
+      "issue": "Chỉ thấy hai anh em ở phố; thiếu quản đốc và kết quả được nhận vào nhà máy."
+     },
+     {
+      "k": 22,
+      "score": 4.0,
+      "issue": "Phòng trọ cũ biến thành phòng khách tiện nghi; Minh cười thay cho Phúc và mô hình nhà dễ gợi mua nhà."
+     },
+     {
+      "k": 25,
+      "score": 5.0,
+      "issue": "Lặp cảnh choáng ngợp #19, Phúc đột ngột đổi tạo hình và chưa có thú vui nào trong câu."
+     },
+     {
+      "k": 26,
+      "score": 4.0,
+      "issue": "Bàn tiệc lẻ loi trên sân thượng; nhóm người đứng tách rời và nhãn nói ví cạn trước nhịp kể."
+     },
+     {
+      "k": 27,
+      "score": 6.0,
+      "issue": "Hộp quà giữa quán vắng không diễn tả buổi tụ tập cuối tuần."
+     },
+     {
+      "k": 28,
+      "score": 6.0,
+      "issue": "Bóng đèn và nhãn chỉ báo có một quy tắc, chưa cho thấy quy tắc ấy là gì."
+     },
+     {
+      "k": 30,
+      "score": 5.0,
+      "issue": "Thiếu Phúc trong khoản tích góp chung; văn phòng và «Hết đói rồi?» làm ý bị lệch."
+     },
+     {
+      "k": 31,
+      "score": 5.0,
+      "issue": "Minh bị thay bằng công nhân vô danh; hộp quà chưa rõ là khoản tự thưởng sau ca."
+     },
+     {
+      "k": 33,
+      "score": 4.0,
+      "issue": "Biểu đồ nến đỏ khiến người xem tưởng lỗ giao dịch, trong khi tiền hao vì chi tiêu."
+     },
+     {
+      "k": 34,
+      "score": 6.0,
+      "issue": "«0 đồng» khẳng định hết sạch trong khi lời đọc nói «gần như toàn bộ»; thẻ cũng lặp ví rỗng của #23."
+     },
+     {
+      "k": 35,
+      "score": 4.0,
+      "issue": "Phúc ở sân thượng ôm tiền, trái với cảnh ngồi thụp bên mép giường vì tiền gần cạn."
+     },
+     {
+      "k": 37,
+      "score": 5.0,
+      "issue": "Mốc 1 năm rõ nhưng thiếu cuốn sổ tiết kiệm, phần thưởng cụ thể của câu."
+     },
+     {
+      "k": 38,
+      "score": 5.0,
+      "issue": "Thiếu mốc 1 năm và sổ tiết kiệm; điện thoại cùng heo đất thay sai vật."
+     },
+     {
+      "k": 40,
+      "score": 6.0,
+      "issue": "Dấu hỏi ở quán chỉ gợi cuộc bàn bạc chung chung, thiếu hai phần tiền Minh đề xuất."
+     },
+     {
+      "k": 42,
+      "score": 5.0,
+      "issue": "Chỉ có Phúc ôm tiền; thiếu Minh là người đang nghe lời từ chối, và không có động tác lắc đầu."
+     },
+     {
+      "k": 43,
+      "score": 5.0,
+      "issue": "Công nhân hồng vô danh thay Phúc; hình tách mồ hôi lao động khỏi nỗi lo mất tiền của cậu."
+     },
+     {
+      "k": 44,
+      "score": 5.0,
+      "issue": "Đạo cụ chia tiền và sách không đọc được trong hai nửa; «Chỉ thứ mình hiểu» thiếu động từ nên mơ hồ."
+     },
+     {
+      "k": 46,
+      "score": 6.0,
+      "issue": "Thiếu Phúc; bao lúa không nói được mục tiêu tích đủ vốn để về quê."
+     },
+     {
+      "k": 47,
+      "score": 5.0,
+      "issue": "Phông bếp có hai anh em nhưng thiếu bàn cơm chung; một chồng xu không nói được hai quan điểm."
+     },
+     {
+      "k": 50,
+      "score": 6.0,
+      "issue": "Minh bình thản, Phúc ôm tiền và biểu tượng lửa kể thay cho hành động cãi nhau."
+     },
+     {
+      "k": 51,
+      "score": 5.0,
+      "issue": "Phúc đứng cách xa hộp trước dãy cửa hàng; chưa thấy hành động dọn khỏi phòng."
+     },
+     {
+      "k": 52,
+      "score": 6.0,
+      "issue": "Phòng «mới» trùng nguyên phòng cũ hai giường; Phúc ôm tiền thay vì đồ chuyển nhà."
+     },
+     {
+      "k": 53,
+      "score": 5.0,
+      "issue": "Phúc đứng ngoài phố thay vì ở một mái nhà riêng; Minh ngủ làm nhẹ mất khoảnh khắc chia xa."
+     },
+     {
+      "k": 54,
+      "score": 5.0,
+      "issue": "Thiếu mốc 10 năm; heo đất bị xén và chậu mầm không thấy rõ."
+     },
+     {
+      "k": 55,
+      "score": 5.0,
+      "issue": "Đồng hồ cát không cho biết 10 năm; câu hỏi lặp #54 và không thêm thông tin."
+     },
+     {
+      "k": 60,
+      "score": 6.0,
+      "issue": "Khiên và túi tiền bị xén; Phúc ôm tiền hoảng hốt dù câu nói về niềm tin giữ tiền là đủ."
+     },
+     {
+      "k": 64,
+      "score": 5.0,
+      "issue": "Lịch trống, thiếu mốc «tháng đầu tiên»."
+     },
+     {
+      "k": 67,
+      "score": 6.0,
+      "issue": "Có mốc 10 năm nhưng bảng chính trống; hai biểu đồ nến rời không cho biết đang so sánh điều gì."
+     },
+     {
+      "k": 68,
+      "score": 6.0,
+      "issue": "«2M» thiếu đơn vị tiền, phải suy ra đây là 2 triệu đồng mỗi người mỗi tháng."
+     },
+     {
+      "k": 69,
+      "score": 5.0,
+      "issue": "Thiếu 10 năm và 240 triệu đồng; két không diễn tả đường tiền tăng hoặc sức mua giảm."
+     },
+     {
+      "k": 70,
+      "score": 6.0,
+      "issue": "Hai mascot đứng rời, dòng «10 năm gom được» bị cụt và thẻ thiếu quan hệ giữa thời gian với tiền gốc."
+     },
+     {
+      "k": 72,
+      "score": 5.0,
+      "issue": "Thiếu tỷ lệ hai nửa; tên lửa bị xén và hình không cho thấy độ dốc tăng theo thời gian."
+     },
+     {
+      "k": 74,
+      "score": 5.0,
+      "issue": "Nhà xây sẵn thay cho mảnh đất nhỏ; cái bắt tay rời không rõ Minh góp vốn với ai."
+     },
+     {
+      "k": 75,
+      "score": 5.0,
+      "issue": "Minh bình thản ở nhịp suýt bỏ cuộc; biểu đồ giảm và khiên đều bị xén."
+     },
+     {
+      "k": 77,
+      "score": 4.0,
+      "issue": "Sân thượng và quả cầu tuyết không minh hoạ làm việc sớm muộn hay đem doanh thu mở rộng công ty."
+     },
+     {
+      "k": 78,
+      "score": 5.0,
+      "issue": "Bảng thiếu mốc 500+ và biểu tượng ngân hàng dễ khiến người xem hiểu sai loại chi nhánh."
+     },
+     {
+      "k": 79,
+      "score": 5.0,
+      "issue": "Chỉ có 500+, thiếu các mốc 5, 20 và 100 trong câu; nhóm nhỏ cạnh cúp không cho thấy quy mô mới."
+     },
+     {
+      "k": 80,
+      "score": 6.0,
+      "issue": "Phúc mặc vest ở cổng nhà máy; xe đò và nhà lá kéo ý về quê, thiếu dấu hiệu nhận lương đều."
+     },
+     {
+      "k": 82,
+      "score": 6.0,
+      "issue": "Ví và khiên bị xén; dấu hỏi báo trước biến cố khi khung này cần dựng trạng thái ổn định của cả hai."
+     },
+     {
+      "k": 85,
+      "score": 5.0,
+      "issue": "Minh đứng thế vai quản lý của nhà máy; Phúc ôm tiền và hình chưa cho thấy quyết định cắt giảm."
+     },
+     {
+      "k": 86,
+      "score": 4.0,
+      "issue": "Phúc bị thay bằng FOMO đứng hoảng vì biểu đồ giảm; hộp đồ nằm rời dù câu nói cậu ôm hộp ngồi bệt."
+     },
+     {
+      "k": 87,
+      "score": 6.0,
+      "issue": "«$0» và ví rỗng dễ bị hiểu là mất hết tiết kiệm; thứ rơi về 0 là lương từ việc cũ."
+     },
+     {
+      "k": 88,
+      "score": 5.0,
+      "issue": "FOMO thay Phúc; sổ đặt rời và hình chưa diễn tả tiền dự phòng chỉ đủ trang trải vài tháng."
+     },
+     {
+      "k": 89,
+      "score": 4.0,
+      "issue": "Phúc trong nửa «Chủ nắm tương lai» dễ bị hiểu là chính ông chủ; túi tiền lại bị cắt."
+     },
+     {
+      "k": 90,
+      "score": 5.0,
+      "issue": "Phúc trở về tạo hình mũ tím thời trẻ; bảng checklist không nhận ra là hồ sơ xin việc."
+     },
+     {
+      "k": 91,
+      "score": 4.0,
+      "issue": "FOMO và biểu đồ giá giảm kể chuyện thua lỗ; thiếu hộp thư ứng tuyển không hồi âm."
+     },
+     {
+      "k": 92,
+      "score": 4.0,
+      "issue": "Minh và cúp khiến người xem hiểu Minh được vinh danh thay vì Phúc trúng tuyển."
+     },
+     {
+      "k": 93,
+      "score": 4.0,
+      "issue": "Phúc mang tạo hình trẻ và vẻ hoảng; tòa ngân hàng thu nhỏ không phải công ty đông nhân viên."
+     },
+     {
+      "k": 94,
+      "score": 4.0,
+      "issue": "Minh và loa phóng thanh thay cho nhân sự tới bàn gọi Phúc."
+     },
+     {
+      "k": 95,
+      "score": 5.0,
+      "issue": "Người đi hành lang là Minh, trong khi lời kể theo Phúc; cửa kính và thùng đồ còn gợi cảnh sa thải."
+     },
+     {
+      "k": 96,
+      "score": 5.0,
+      "issue": "FOMO thay Phúc và Phúc mặc vest lại đứng ở phía sếp; cuộc gặp dễ bị đọc sai."
+     },
+     {
+      "k": 97,
+      "score": 4.0,
+      "issue": "Người mang tạo hình Phúc xuất hiện như sếp; Minh không có mặt sau bàn và FOMO đứng vai người em."
+     },
+     {
+      "k": 98,
+      "score": 5.0,
+      "issue": "Số 500+ đúng nhưng FOMO thay Phúc, Minh vắng mặt và nhóm nhỏ không diễn tả cơ ngơi đang được hỏi."
+     },
+     {
+      "k": 99,
+      "score": 4.0,
+      "issue": "Phúc cầm điện thoại thay Minh; bóng đèn thiếu ý tưởng đầu tư cụ thể được nhắc lại."
+     },
+     {
+      "k": 100,
+      "score": 5.0,
+      "issue": "FOMO khóc thay Phúc; Minh vắng mặt nên lời xin lỗi không có người nhận."
+     },
+     {
+      "k": 101,
+      "score": 4.0,
+      "issue": "Sai nhận diện hai vai và không có cái ôm; trái tim nổi không thay được hành động chính."
+     },
+     {
+      "k": 102,
+      "score": 5.0,
+      "issue": "Phúc mặc vest đứng nói thay Minh; xúc xắc lấn vào ý chính mà chưa thấy quá trình tích luỹ."
+     },
+     {
+      "k": 103,
+      "score": 4.0,
+      "issue": "Bánh xe lồng gợi mắc kẹt, không phải chu trình học hỏi và tái đầu tư suốt 20 năm."
+     },
+     {
+      "k": 104,
+      "score": 6.0,
+      "issue": "Tiêu đề gọi là vòng tròn nhưng luồng chỉ đi xuống; «Sai rồi tái đầu tư» bỏ mất bước rút kinh nghiệm."
+     },
+     {
+      "k": 107,
+      "score": 5.0,
+      "issue": "Phúc đứng cầm điện thoại thay Minh; thiếu cảnh hai anh em ngồi cạnh nhau và ý tiết kiệm là nền móng."
+     },
+     {
+      "k": 108,
+      "score": 5.0,
+      "issue": "Thiếu Phúc; đồng hồ cát chỉ nói thời gian trôi, không cho thấy cậu dừng ở bước tiết kiệm."
+     },
+     {
+      "k": 109,
+      "score": 6.0,
+      "issue": "Heo đất và cây bị xén; chữ «Tự do» với sảnh sang làm kết quả trông như lời hứa giàu chắc chắn."
+     },
+     {
+      "k": 110,
+      "score": 5.0,
+      "issue": "Mốc 4 hiện đúng nhưng Phúc thay Minh và bảng chỉ có hai ô trống."
+     },
+     {
+      "k": 111,
+      "score": 5.0,
+      "issue": "Thiếu số thứ tự 1 và tiền trọ; ví rỗng chỉ gợi đã hết tiền."
+     },
+     {
+      "k": 112,
+      "score": 5.0,
+      "issue": "Thiếu số thứ tự 2; hình chỉ có cục tiền dồn một chỗ, bỏ mất cách chia giỏ và tác dụng khi một giỏ rơi."
+     },
+     {
+      "k": 113,
+      "score": 5.0,
+      "issue": "Thiếu số thứ tự 3; bẫy chuột đứng rời chưa nối với lời mời làm giàu nhanh."
+     },
+     {
+      "k": 114,
+      "score": 5.0,
+      "issue": "Thiếu số thứ tự 4; phòng máy đào khiến câu bị hiểu thành cảnh báo riêng về đào coin, và khung chỉ minh hoạ phía cờ bạc."
+     },
+     {
+      "k": 115,
+      "score": 6.0,
+      "issue": "Cái bắt tay rời và nhãn phủ định chưa cho thấy Minh mời Phúc vào làm vì năng lực."
+     },
+     {
+      "k": 116,
+      "score": 5.0,
+      "issue": "Minh thay Phúc, thiếu việc học đầu tư và thiếu mốc «từ con số không»."
+     },
+     {
+      "k": 117,
+      "score": 4.0,
+      "issue": "Tàu lượn trong phòng trống không cho thấy Phúc đang học, quỹ dự phòng hay cách đối diện thị trường lên xuống."
+     },
+     {
+      "k": 118,
+      "score": 6.0,
+      "issue": "Hai anh em và xe vẫn ở phố Sài Gòn; thiếu cảnh tới xóm ven sông và đứng trước nhà cũ."
+     },
+     {
+      "k": 119,
+      "score": 5.0,
+      "issue": "Thiếu Phúc đang cười trong nước mắt; nửa phải chỉ có phông và nhãn tiếc nuối."
+     },
+     {
+      "k": 120,
+      "score": 5.0,
+      "issue": "Chỉ có Phúc mặc vest cầm điện thoại; thiếu Minh an ủi và động tác vỗ vai em."
+     },
+     {
+      "k": 121,
+      "score": 5.0,
+      "issue": "Hai người ở cổng nhà máy chỉ minh hoạ điểm xuất phát; thiếu mốc 0 và chuỗi quyết định lặp lại."
+     },
+     {
+      "k": 122,
+      "score": 5.0,
+      "issue": "«Bạn là ai?» và dấu hỏi không nêu hai lựa chọn; #123 đã dành một khung cho cùng câu."
+     },
+     {
+      "k": 123,
+      "score": 5.0,
+      "issue": "Két và cây bị xén; mascot ôm tiền gợi giàu nhanh, trong khi lời đọc hỏi đã bắt đầu học hay chưa."
+     },
+     {
+      "k": 124,
+      "score": 5.0,
+      "issue": "Có «10 năm nữa» nhưng mascot và thang không thể hiện quyết định được lặp lại."
+     },
+     {
+      "k": 125,
+      "score": 5.0,
+      "issue": "Thiếu mốc 10 năm; mũi tên sau «Trúng mánh: hiếm» khiến trúng mánh trông như bước đầu của quy trình."
+     },
+     {
+      "k": 127,
+      "score": 5.0,
+      "issue": "Thiếu số 1 và 2; mascot chỉ vào dấu hỏi, chưa cho người xem biết bình luận gì."
+     },
+     {
+      "k": 128,
+      "score": 5.0,
+      "issue": "FOMO chiếm vai Phúc, ví và chậu mầm bị xén; «Giữ và học» chưa rõ giữ quỹ gì."
+     },
+     {
+      "k": 129,
+      "score": 6.0,
+      "issue": "Chỉ có lời chào; thiếu tên kênh và lời mời đăng ký đang được đọc."
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "redo": 77,
+    "better": 12,
+    "low": [
+     {
+      "k": 1,
+      "score": 4.0,
+      "issue": "Nửa phải thiếu Phúc, lịch không thể hiện vai trò nhân viên. Khung thiếu mốc 0 và 20 năm."
+     },
+     {
+      "k": 8,
+      "score": 3.0,
+      "issue": "Chữ nói chén trống nhưng hình thiếu cả chén lẫn hai anh em đang đói."
+     },
+     {
+      "k": 9,
+      "score": 3.0,
+      "issue": "Thiếu Phúc, Minh và cảnh nằm nói chuyện ban đêm."
+     },
+     {
+      "k": 11,
+      "score": 4.0,
+      "issue": "Bao lúa đứng riêng, nửa phải chỉ có nhãn. Thiếu hai anh em và hành động làm thuê."
+     },
+     {
+      "k": 12,
+      "score": 4.0,
+      "issue": "Bảng có hai dòng rời trên nền trắng, thiếu hành động và đặt kiệt sức trước lúc bắt đầu làm."
+     },
+     {
+      "k": 13,
+      "score": 5.0,
+      "issue": "Chồng xu đơn lẻ chưa cho thấy công cả ngày chỉ mua đủ một bữa."
+     },
+     {
+      "k": 14,
+      "score": 3.0,
+      "issue": "Thiếu cả hai anh em, bờ sông buổi tối và ánh đèn bờ bên kia."
+     },
+     {
+      "k": 15,
+      "score": 3.0,
+      "issue": "Nhãn chỉ gọi tên công việc lặp lại. Thiếu Minh đáp lời và hệ quả đứng yên."
+     },
+     {
+      "k": 16,
+      "score": 3.0,
+      "issue": "Không thấy Minh rủ Phúc, nhãn cũng bỏ mất đích đến Sài Gòn."
+     },
+     {
+      "k": 17,
+      "score": 5.0,
+      "issue": "Có nhà lá và số 2 nhưng thiếu hai anh em, quần áo gói ghém và khoảnh khắc ngoái nhìn nhà."
+     },
+     {
+      "k": 18,
+      "score": 5.0,
+      "issue": "Xe đò lơ lửng, thiếu hai người lên xe, bến và hướng đi Sài Gòn."
+     },
+     {
+      "k": 19,
+      "score": 5.0,
+      "issue": "Biển rẽ lặp hình #2, chưa gắn hai đường với hai anh em cùng xuất phát trong buổi sáng đó."
+     },
+     {
+      "k": 21,
+      "score": 4.0,
+      "issue": "Bảng chữ thiếu hai anh em đi xin việc và cảnh bị từ chối vì chưa có kinh nghiệm."
+     },
+     {
+      "k": 22,
+      "score": 5.0,
+      "issue": "Có quản đốc và nhà máy nhưng thiếu Minh và Phúc được nhận vào làm."
+     },
+     {
+      "k": 24,
+      "score": 3.0,
+      "issue": "Hai nhãn gần như trùng nhau. Thiếu phòng chật, Phúc mỉm cười và Minh cùng bước vào."
+     },
+     {
+      "k": 27,
+      "score": 3.0,
+      "issue": "Hai nửa chỉ có chữ. Thiếu hai anh em, phố đèn và cuộc tụ tập cuối tuần."
+     },
+     {
+      "k": 28,
+      "score": 5.0,
+      "issue": "Mascot thay Minh và Phúc. Chuỗi đúng thứ tự nhưng dồn sát trái và thiếu hình nhận lương."
+     },
+     {
+      "k": 29,
+      "score": 3.0,
+      "issue": "Nhãn báo quỹ tăng nhưng hình thiếu quỹ và tiền tích góp."
+     },
+     {
+      "k": 30,
+      "score": 3.0,
+      "issue": "Thiếu cả hai người sau ca nặng và món họ mua để tự thưởng."
+     },
+     {
+      "k": 32,
+      "score": 5.0,
+      "issue": "Hai mascot giống nhau thay nhân vật và tài khoản. «1 tháng» dễ bị đọc thành thời gian dành dụm chỉ một tháng."
+     },
+     {
+      "k": 33,
+      "score": 3.0,
+      "issue": "Thiếu Phúc ngồi thụp ở mép giường, Minh và hành động bắt đầu lại."
+     },
+     {
+      "k": 34,
+      "score": 5.0,
+      "issue": "Đúng bối cảnh và mốc 1 năm nhưng cuốn sổ lơ lửng, thiếu hai anh em cầm cuốn sổ đầu tiên."
+     },
+     {
+      "k": 36,
+      "score": 4.0,
+      "issue": "Đồng hồ chiếm trọng tâm nhưng không thể hiện hai phần tiền. Thiếu Minh hỏi Phúc và dấu hiệu đầu tư dài hạn."
+     },
+     {
+      "k": 37,
+      "score": 5.0,
+      "issue": "Sổ đúng ngữ cảnh nhưng thiếu Phúc lắc đầu và giữ chặt tiền công."
+     },
+     {
+      "k": 38,
+      "score": 3.0,
+      "issue": "Chữ lặp nỗi lo ở #37 trên nền trống, thiếu Phúc và dấu hiệu lao động vất vả."
+     },
+     {
+      "k": 39,
+      "score": 4.0,
+      "issue": "Hai nửa chỉ có nhãn, không thấy tỷ lệ lớn–nhỏ hay việc tìm hiểu trước khi góp."
+     },
+     {
+      "k": 40,
+      "score": 3.0,
+      "issue": "«Vốn về quê» thiếu Phúc, tiền mặt và ý chờ đến khi đủ vốn."
+     },
+     {
+      "k": 41,
+      "score": 5.0,
+      "issue": "Có số 2 nhưng chỉ thấy một két, thiếu hai người ngồi chung bàn ăn và hai lựa chọn."
+     },
+     {
+      "k": 44,
+      "score": 5.0,
+      "issue": "Cuốn sổ có liên quan đến mâu thuẫn nhưng hình không có ai cãi nhau."
+     },
+     {
+      "k": 45,
+      "score": 3.0,
+      "issue": "Hai nửa nền giống nhau, thiếu Phúc dọn đồ và không phân biệt được phòng cũ với phòng mới."
+     },
+     {
+      "k": 46,
+      "score": 3.0,
+      "issue": "Chỉ có hai nhãn trên nền xanh, thiếu Minh, Phúc và hai chỗ ở riêng."
+     },
+     {
+      "k": 47,
+      "score": 4.0,
+      "issue": "Có mốc 10 năm nhưng không thấy cùng điểm xuất phát hay hai tuyến đi xa dần."
+     },
+     {
+      "k": 52,
+      "score": 5.0,
+      "issue": "Khiên và két gợi hai ý nhưng thiếu Phúc, người được nói tới. Két chưa cho thấy cậu dừng ở bước giữ tiền."
+     },
+     {
+      "k": 59,
+      "score": 5.0,
+      "issue": "Một bên có mascot và mốc 10 năm, bên kia chỉ có chữ. Mốc thời gian nhìn như chỉ áp dụng cho tiết kiệm."
+     },
+     {
+      "k": 60,
+      "score": 5.0,
+      "issue": "Có đúng số tiền ở cả hai nhãn nhưng không có hai người hay hình minh họa phần tiền được trích ra."
+     },
+     {
+      "k": 61,
+      "score": 5.0,
+      "issue": "Có số gốc nhưng thiếu đường tăng đều, thiếu sức mua giảm và dễ hiểu nhầm cất két cũng sinh lãi. Ba mascot giống nhau chiếm chỗ của dữ liệu."
+     },
+     {
+      "k": 62,
+      "score": 3.0,
+      "issue": "Chỉ có chữ, thiếu giỏ hàng để thấy sức mua giảm. Không hiện lại các mốc số trong câu."
+     },
+     {
+      "k": 63,
+      "score": 5.0,
+      "issue": "Có hai tỷ lệ ½ nhưng hai mascot giống nhau không thể hiện cách chia tiền hay quỹ và vốn đi đâu."
+     },
+     {
+      "k": 64,
+      "score": 3.0,
+      "issue": "Hai nhãn thiếu đồ thị tăng chậm rồi dốc lên, cơ chế lãi kép và hai phần ½ trong câu."
+     },
+     {
+      "k": 66,
+      "score": 5.0,
+      "issue": "Mảnh đất đúng ý nhưng nửa góp vốn chỉ có chữ. Thiếu Minh và hoạt động làm ăn được góp vốn."
+     },
+     {
+      "k": 67,
+      "score": 4.0,
+      "issue": "Nửa trái chỉ có chữ, nửa phải có khiên nhưng không thấy Minh, khoản lỗ hay quỹ giúp sửa sai thế nào."
+     },
+     {
+      "k": 69,
+      "score": 3.0,
+      "issue": "Thiếu Minh, cơ sở mở sớm đóng muộn và hình thể hiện doanh thu đi vào mở rộng."
+     },
+     {
+      "k": 70,
+      "score": 5.0,
+      "issue": "Thiếu mốc hơn 500 và nhiều chi nhánh. Một mascot lặp ba lần không cho thấy đội ngũ lớn lên."
+     },
+     {
+      "k": 71,
+      "score": 5.0,
+      "issue": "Có các mốc nhưng phòng họp rỗng không minh họa hàng trăm nhân viên hay mạng lưới chi nhánh."
+     },
+     {
+      "k": 72,
+      "score": 5.0,
+      "issue": "Nhà máy đúng bối cảnh nhưng thiếu Phúc đi ca sáng và tiền lương tháng."
+     },
+     {
+      "k": 73,
+      "score": 4.0,
+      "issue": "Mascot hoảng hốt nằm dưới phía Minh dù biến cố xảy ra với Phúc. Thiếu hai nhân vật và hai hình minh họa sự ổn định."
+     },
+     {
+      "k": 75,
+      "score": 5.0,
+      "issue": "Phòng họp trống, thiếu quản lý gọi Phúc vào và đưa thông báo cắt giảm."
+     },
+     {
+      "k": 76,
+      "score": 5.0,
+      "issue": "Đúng Phúc, hộp đồ và cổng xưởng, nhưng Phúc đứng với nét mặt bình thản. Câu đọc tả cậu ngồi bệt và run tay."
+     },
+     {
+      "k": 77,
+      "score": 5.0,
+      "issue": "Có mức 0 đồng/tháng và một thông báo nhưng mascot chỉ tay thay Phúc. Nửa trái chỉ có dòng «Nhiều năm gắn bó» lơ lửng."
+     },
+     {
+      "k": 78,
+      "score": 5.0,
+      "issue": "Có sổ nhưng thiếu Phúc nhìn sổ. Phòng họp rỗng không thể hiện người chủ quyết định nguồn lương."
+     },
+     {
+      "k": 79,
+      "score": 3.0,
+      "issue": "Thiếu Phúc, hồ sơ và hành động nộp ở nhiều nơi."
+     },
+     {
+      "k": 80,
+      "score": 3.0,
+      "issue": "Không thấy hộp thư, Phúc hay thời gian chờ nhiều tuần."
+     },
+     {
+      "k": 81,
+      "score": 3.0,
+      "issue": "Nhãn báo được nhận nhưng không có Phúc, thư trúng tuyển hay hình doanh nghiệp lớn."
+     },
+     {
+      "k": 82,
+      "score": 4.0,
+      "issue": "Có chữ về ngày đầu và hàng trăm người nhưng không thấy Phúc, tòa nhà hay nhân viên tấp nập. «Ngày 1 đi làm» đọc cứng."
+     },
+     {
+      "k": 83,
+      "score": 5.0,
+      "issue": "Có nhân sự và văn phòng nhưng thiếu Phúc ở bàn. Đồng hồ lớn chưa cho thấy vài tiếng đã trôi qua."
+     },
+     {
+      "k": 84,
+      "score": 3.0,
+      "issue": "Thiếu Phúc, hành lang, cửa gỗ và phản ứng khựng lại."
+     },
+     {
+      "k": 85,
+      "score": 5.0,
+      "issue": "Có đúng Minh nhưng trông như đang đứng trên nền xanh. Thiếu bàn giám đốc và điểm nhìn của Phúc ở cửa."
+     },
+     {
+      "k": 86,
+      "score": 4.0,
+      "issue": "Chỉ lặp số 500+ từ #71. Thiếu Phúc hỏi Minh và ý cậu muốn biết anh đã xây dựng công ty thế nào."
+     },
+     {
+      "k": 87,
+      "score": 3.0,
+      "issue": "Hai nửa chỉ có nhãn. Thiếu Minh mỉm cười và hồi tưởng về cuộc đối thoại trong phòng trọ."
+     },
+     {
+      "k": 88,
+      "score": 5.0,
+      "issue": "Cuốn sổ và nhãn gợi chuyện cũ nhưng thiếu Phúc bật khóc và Minh nghe em nhận lỗi."
+     },
+     {
+      "k": 90,
+      "score": 4.0,
+      "issue": "Có ý «0 cú cược» nhưng mascot ở góc thay người đang nói là Minh, phần tích lũy chỉ có chữ."
+     },
+     {
+      "k": 91,
+      "score": 4.0,
+      "issue": "Có «20 năm» nhưng bảng chỉ nói vòng lặp mà bỏ cả sáu bước. Mũi tên thẳng cũng không thể hiện chu trình."
+     },
+     {
+      "k": 92,
+      "score": 3.0,
+      "issue": "«20 năm» lặp nguyên số vừa hiện ở #91, thiếu mọi bước của chu trình."
+     },
+     {
+      "k": 95,
+      "score": 5.0,
+      "issue": "Sổ tiết kiệm đúng vật nhưng thiếu Minh ngồi cạnh Phúc. Hai nhãn quá chung, chưa nối tiết kiệm với vượt thời đói và rèn kỷ luật."
+     },
+     {
+      "k": 96,
+      "score": 3.0,
+      "issue": "Hai nhãn trên nền trống, thiếu Phúc đứng lại và thiếu vạch xuất phát trong phép so sánh."
+     },
+     {
+      "k": 97,
+      "score": 4.0,
+      "issue": "Nửa trái chỉ có chữ. Sách ở nửa phải gợi việc học nhưng không cho thấy kết hợp tiết kiệm và đầu tư."
+     },
+     {
+      "k": 98,
+      "score": 4.0,
+      "issue": "Hai nhãn đè nhau, thiếu Minh và thiếu hình gợi bốn điều sắp được nêu."
+     },
+     {
+      "k": 99,
+      "score": 5.0,
+      "issue": "Có số 1 nhưng mascot không minh họa tiền sinh hoạt được để riêng. Hai mục tiền ăn và tiền trọ chỉ là chữ."
+     },
+     {
+      "k": 100,
+      "score": 3.0,
+      "issue": "Hai nhãn chạm nhau, thiếu các giỏ vốn và tình huống một giỏ rơi."
+     },
+     {
+      "k": 101,
+      "score": 5.0,
+      "issue": "Bẫy và trăng gợi nguy cơ và ban đêm, nhưng thiếu lời chào mời kiếm tiền. Hai nhãn đè nhau và che phần cuối nhãn đỏ."
+     },
+     {
+      "k": 102,
+      "score": 5.0,
+      "issue": "Nửa cờ bạc đọc được, nửa đầu tư chỉ có chữ nên thiếu vế đầu của so sánh."
+     },
+     {
+      "k": 103,
+      "score": 3.0,
+      "issue": "Hai nhãn nêu phẩm chất nhưng thiếu cả Minh, Phúc và lời mời vào công ty."
+     },
+     {
+      "k": 104,
+      "score": 5.0,
+      "issue": "Heo đất minh họa tiết kiệm, vế học đầu tư chỉ có chữ và thiếu Phúc."
+     },
+     {
+      "k": 105,
+      "score": 4.0,
+      "issue": "Ba ý có mặt dưới dạng chữ nhưng bảng thiếu Phúc, hình biến động và hình thể hiện vai trò khác nhau của quỹ và vốn."
+     },
+     {
+      "k": 106,
+      "score": 5.0,
+      "issue": "Có xe, nhà và số 2 nhưng không thấy hai anh em, xóm ven sông hay cảnh họ đứng trước nhà cũ."
+     },
+     {
+      "k": 107,
+      "score": 3.0,
+      "issue": "Chỉ có lời tiếc nuối, thiếu Phúc cười trong nước mắt và mái nhà bạc màu."
+     },
+     {
+      "k": 108,
+      "score": 3.0,
+      "issue": "Hai nhãn sát nhau, thiếu Minh mỉm cười vỗ vai Phúc và mất bối cảnh trước nhà cũ."
+     },
+     {
+      "k": 109,
+      "score": 4.0,
+      "issue": "Bảng tóm tắt dùng hai mascot giống nhau thay hai anh em. Ý thói quen hằng ngày chỉ ghi «tách hai đường» mà không cho thấy các lựa chọn lặp lại."
+     },
+     {
+      "k": 111,
+      "score": 4.0,
+      "issue": "Có mốc 10 năm nhưng hai nhãn sát nhau, thiếu hình cho thấy cùng một việc lặp đều qua thời gian."
+     },
+     {
+      "k": 113,
+      "score": 5.0,
+      "issue": "Hai lựa chọn và số 1–2 đúng, nhưng hai mascot giống nhau thay Phúc và Minh nên không nhận ra hai con đường của truyện."
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "redo": 71,
+    "better": 68,
+    "low": [
+     {
+      "k": 9,
+      "score": 6.0,
+      "issue": "Câu nói hai anh em nằm cạnh nhau, hình chỉ có Phúc đứng một mình trong chòi giữa phòng trọ, không có Minh, không có chiếu hai người."
+     },
+     {
+      "k": 14,
+      "score": 5.0,
+      "issue": "Thiếu nhãn 'Ở lại là y nguyên', hình chỉ có hai nhân vật đứng, không nói ý câu 'ở lại thì không đổi'."
+     },
+     {
+      "k": 19,
+      "score": 5.0,
+      "issue": "Hai nhân vật màu xanh ngọc và hồng, không phải Minh và Phúc đã xuất hiện từ đầu, người xem không nhận ra anh em. Không có brothers_at_fork nên chưa thể hiện 'hai ngã rẽ'."
+     },
+     {
+      "k": 40,
+      "score": 6.0,
+      "issue": "Phúc đang ôm hộp các tông như bị sa thải, sai mạch truyện, và trùng ý khung #39."
+     },
+     {
+      "k": 48,
+      "score": 6.0,
+      "issue": "Phòng một giường là nhà mẫu đặt giữa văn phòng, rối mắt, trùng ý khung #47 và #49."
+     },
+     {
+      "k": 67,
+      "score": 6.0,
+      "issue": "Nửa 'Góp vốn' không thấy rõ bắt tay, chỉ có vật xám mờ dưới bàn."
+     },
+     {
+      "k": 72,
+      "score": 6.0,
+      "issue": "Câu có 4 mốc 5, 20, 100, 500 nhưng bảng thiếu mốc 500."
+     },
+     {
+      "k": 74,
+      "score": 6.0,
+      "issue": "Phúc ôm hộp các tông như đã bị sa thải, mà câu nói vẫn đang đi làm đều."
+     },
+     {
+      "k": 86,
+      "score": 6.0,
+      "issue": "Nhân vật ôm cọc tiền, không liên quan câu đi hành lang hồi hộp."
+     },
+     {
+      "k": 97,
+      "score": 5.0,
+      "issue": "Chỉ có quả cầu tuyết lăn trước bàn trống, không nói ý vòng lặp quay lại từ đầu, người xem khó hiểu."
+     },
+     {
+      "k": 112,
+      "score": 6.0,
+      "issue": "Câu 'cười trong nước mắt', hình chỉ hoảng và đổ mồ hôi, ôm tiền không liên quan."
+     }
+    ]
+   }
+  ]
+ },
+ "marks": [
+  [
+   0,
+   "Mở đầu"
+  ],
+  [
+   3,
+   "Rời xóm nghèo miền Tây lên Sài Gòn"
+  ],
+  [
+   21,
+   "Lương đầu tiên, tiêu sạch rồi chia hai ngả"
+  ],
+  [
+   41,
+   "Mười năm hai lối đi và sức mạnh tái đầu tư"
+  ],
+  [
+   63,
+   "Ngày mất việc và cú sốc phòng tổng giám đốc"
+  ],
+  [
+   80,
+   "Nền móng, 4 nguyên tắc và chuyến về quê giáp Tết"
+  ],
+  [
+   95,
+   "Tóm lại"
+  ]
+ ]
+}
