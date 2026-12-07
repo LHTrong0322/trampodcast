@@ -1012,6 +1012,28 @@ def photo_beats(lab: Path, plan: dict, gem=None, cfg=None):
         log(f"   Ảnh kho cho thẻ hình: {k} ảnh")
 
 
+def _tts_key(name: str, style: str, voice_style: str, txt: str) -> str:
+    import hashlib
+    return hashlib.sha1(f"{name}|{style}|{voice_style}|{txt}".encode()).hexdigest()[:20]
+
+
+def gemini_cached(voice: str, text: str) -> bool:
+    """Câu này đã có trong kho giọng chưa (dùng lại, không tốn lượt Gemini). Trọng 07/12: để báo trước số lượt cần."""
+    prov, name = voice.split(":", 1)
+    if prov != "gemini":
+        return True
+    if name == "Ludo":
+        name = "Ludo@kol"
+    name, _, style = name.partition("@")
+    if not style:
+        return False   # giọng không lời dặn không dùng kho
+    import voice_ab as VA
+    import voice_ludo2 as VL
+    txt = VA.speakable(text) if len(text.split()) < 60 else VL.lines(VA.speakable(text))
+    cache = Path(os.getenv("TTS_CACHE", "public/insight/tts-cache"))
+    return (cache / f"{_tts_key(name, style, VL.STYLE[style], txt)}.wav").exists()
+
+
 def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
     prov, name = voice.split(":", 1)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -1055,8 +1077,7 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
         # Kho giọng đã đọc (nhánh podcast-data): đoạn nào đã đọc đạt rồi thì lần dựng sau dùng lại, không tốn lượt Gemini
         import hashlib
         cache = Path(os.getenv("TTS_CACHE", "public/insight/tts-cache"))
-        key = hashlib.sha1(f"{name}|{style}|{cfg['podcast'].get('voice_style','')}|{txt}".encode()).hexdigest()[:20]
-        hit = cache / f"{key}.wav"
+        hit = cache / f"{_tts_key(name, style, cfg['podcast'].get('voice_style', ''), txt)}.wav"
         if hit.exists():
             # Trọng 05/12 (short index fund: "không đặt cược vào riêng ai" đọc 2 lần): giọng trong kho cũng phải nghe lại,
             # kho có bản đọc lặp thì bỏ bản đó, đọc mới

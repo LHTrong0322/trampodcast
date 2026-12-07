@@ -33,7 +33,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180   # bản nháp giọng free (VieNeu) đọc trên CPU, chậm hơn Gemini
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
@@ -70,12 +70,18 @@ jobs:
           python - <<'EOF'
           import json, os
           from pathlib import Path
-          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": ""}
+          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": ""}
           if not req["script"]:
               req.update(json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8")))
           assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
+          # Trọng 07/12: "draft": true = bản nháp giọng free (nhap.py), không tốn lượt Gemini
+          req["draft"] = "1" if str(req.get("draft")).lower() in ("1", "true", "yes") else ""
+          req["fresh"] = "1" if str(req.get("fresh")).lower() in ("1", "true", "yes") else ""
+          if req["draft"]:
+              import nhap
+              req["voice"] = nhap.DRAFT_VOICE
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              for k in ("script", "note", "voice", "visual"):
+              for k in ("script", "note", "voice", "visual", "draft", "fresh"):
                   v = str(req.get(k) or "").replace("\n", " ")
                   f.write(f"REQ_{k.upper()}={v}\n")
           print("Dựng:", req)
@@ -87,6 +93,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm i -g --silent @anthropic-ai/claude-code   # đạo diễn hình kiểu Lóng chọn cảnh cho kịch bản khuôn cũ
           if [ -n "$CODEX_AUTH_JSON" ]; then npm i -g --silent @openai/codex || echo "Không cài được Codex, bỏ qua"; fi   # vẽ món mới cho bộ đồ nghề
+          if [ "$REQ_DRAFT" = "1" ]; then pip install -q vieneu; fi   # giọng free cho bản nháp
 
       - name: Cài Remotion (bộ dựng video)
         working-directory: remotion
@@ -112,7 +119,13 @@ jobs:
           from pathlib import Path
           import dialogue as D
           import story as S
+          import nhap
           plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
+          # Trọng 07/12: bản chính dùng lại khung hình bản nháp đã duyệt (drafts/<tên>/), không đạo diễn lại
+          preset = None
+          if os.environ.get("REQ_DRAFT") != "1" and os.environ.get("REQ_FRESH") != "1":
+              preset, why = nhap.load(os.environ["IN_SCRIPT"])
+              print("Khung bản nháp:", why)
           # "kind": "story" = khuôn kể chuyện kiểu Lóng (story.py)
           # Kịch bản khuôn cũ của kênh (có "sections", vd scripts/rat-race-approved.json): giữ nguyên lời,
           # đạo diễn hình (story_bot) chọn cảnh kiểu Lóng rồi dựng. Còn lại là khuôn đối thoại.
@@ -124,7 +137,8 @@ jobs:
               if not plan.get("short_cta"):
                   plan["short_cta"] = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
               tag = Path(os.environ["IN_SCRIPT"]).stem
-              res = SL.render_shorts(plan, Path("out"), tag, voice=os.environ.get("IN_VOICE", "").strip())
+              res = SL.render_shorts(plan, Path("out"), tag, voice=os.environ.get("IN_VOICE", "").strip(),
+                                     presets=(preset or {}).get("shorts"))
               if not res:
                   raise SystemExit("không dựng được short nào")
               for k, x in enumerate(res, 1):
@@ -141,7 +155,7 @@ jobs:
               lab = Path("lab_long")
               lab.mkdir(exist_ok=True)
               (lab / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
-              res = SL.render(lab, Path("out"), voice=os.environ.get("IN_VOICE", "").strip(), shorts=False)
+              res = SL.render(lab, Path("out"), voice=os.environ.get("IN_VOICE", "").strip(), shorts=False, preset=preset)
               shutil.copy(res["long"], "out/video.mp4")
               shutil.copy("out/hinh-long.json", "out/hinh.json")
               print("Chương:", res["chapters"])
@@ -151,7 +165,7 @@ jobs:
               import story_bot as SB
               if not plan.get("short_cta"):
                   plan["short_cta"] = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
-              st = SB.direct(plan)
+              st = (preset or {}).get("dialog") or SB.direct(plan)
               print("Đạo diễn hình:", json.dumps(st, ensure_ascii=False)[:3000])
               Path("out/hinh.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
               plan = st
@@ -160,6 +174,18 @@ jobs:
           res = M.render(plan, Path("out/video.mp4"), voice=os.environ.get("IN_VOICE", "").strip())
           print("Xong", res)
           EOF
+
+      - name: Lưu khung hình bản nháp (bản giọng chính dùng lại)
+        if: success() && env.REQ_DRAFT == '1'
+        run: |
+          python -c "import nhap; print('Lưu nháp vào', nhap.save('$REQ_SCRIPT', __import__('pathlib').Path('out'), '$REQ_VISUAL'))"
+          W="${RUNNER_TEMP}/draftmain"
+          git fetch -q origin main && git worktree add -q --detach "$W" origin/main
+          N=$(basename "$REQ_SCRIPT" .json); mkdir -p "$W/drafts" && rm -rf "$W/drafts/$N" && cp -r "drafts/$N" "$W/drafts/$N"
+          cd "$W" && git add drafts
+          git diff --cached --quiet && exit 0
+          git -c user.name="tram-podcast-bot" -c user.email="bot@users.noreply.github.com" commit -q -m "Nháp giọng free: lưu khung hình $(basename "$REQ_SCRIPT" .json)"
+          for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git fetch -q origin main && git rebase -q origin/main || exit 1; done
 
       - name: Lưu món mới vẽ vào bộ đồ nghề (video sau dùng lại)
         if: always()
@@ -181,6 +207,9 @@ jobs:
           from pathlib import Path
           import insight_publish as PB
           cap = f"🎬 Khuôn đối thoại: {os.environ['IN_SCRIPT']}\n{os.environ.get('IN_NOTE', '')}".strip()
+          if os.environ.get("REQ_DRAFT") == "1":
+              cap = ("🧪 BẢN NHÁP giọng free, CHƯA tốn lượt Gemini. Xem hình + nhịp + chữ.\n"
+                     "Duyệt thì nhắn Claude 'duyệt nháp', bản chính sẽ đọc giọng Ludo trên đúng khung này.\n") + cap
           shorts = sorted(Path("out").glob("short*.mp4"))
           if shorts:   # chế độ "shorts": gửi từng short
               for k, f in enumerate(shorts, 1):

@@ -1,0 +1,25 @@
+# Tiêu chí chấm hình (QC khung hình)
+
+Bot chấm khung (`story_review.py`) đọc mục "Ví dụ từ Trọng" bên dưới và đưa vào lời chấm.
+Luật chính đã nằm sẵn trong lời chấm của bot. File này là chỗ Trọng (hoặc Claude) thêm ví dụ mỗi lần Trọng chê
+một khung mà bot đã cho đạt, để lần sau bot không cho đạt kiểu đó nữa.
+
+## Luật chính (tóm tắt để đọc, bot đã có)
+
+1. Hình minh hoạ ĐÚNG nghĩa câu đang đọc: có đúng người, vật, logo được nhắc.
+2. Câu có con số thì khung phải hiện con số đó, kèm một hình minh hoạ đúng nghĩa. Số trống trơn là tệ.
+3. Không khung nhạt: hơn nửa khung là nền trắng, chỉ một dòng chữ lơ lửng.
+4. Biểu cảm nhân vật khớp nghĩa câu (tin xấu không cười, tin tốt không khóc).
+5. Hình không kể lại ý câu trước.
+6. Câu "Tóm lại" phải có bảng liệt kê đủ các ý.
+7. Không lặp vài phông quen ở hai video công khai liền nhau. Mỗi video vẽ thêm vài phông, món mới hợp nội dung.
+8. Chỉ vẽ món hợp chủ đề kênh (crypto, tiền, vĩ mô, bài học đầu tư).
+
+## Ví dụ từ Trọng
+
+Mỗi dòng: câu đang đọc, hình bot đã làm, vì sao sai, nên làm gì.
+
+- Câu nói về vợ cụ Buffett, hình là một trái tim. Sai: thiếu đúng người được nhắc. Phải có nhân vật bà vợ (vẽ thêm nếu thiếu). (04/12)
+- Câu nhắc S&P 500 nhưng khung không có logo S&P 500. Sai: thiếu logo thật. Phải có logo. (04/12)
+- Khung bảng trắng chỉ một con số, không nhân vật, không đạo cụ. Sai: khung nhạt. Thay bằng cảnh có nhân vật cùng logo thật. (05/12, Buffett lần 6)
+- Hình và chữ không liên quan nhau ở bản Buffett khuôn đối thoại ("quá tệ"). Tắt tiếng mà không hiểu câu đang nói gì thì không đạt. (03/12)

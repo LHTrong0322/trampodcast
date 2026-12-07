@@ -41,6 +41,10 @@ Trọng chốt 06/12/2026: video tiếng Anh được clone 100% sang tiếng Vi
    CẤM mở bằng tên tác giả hay lời chào, câu cuối nối về câu mở để loop, 20 đến 50 giây.
    Video dài: 15 giây đầu = hook + lời hứa cụ thể, lời chào 1 câu đặt SAU lời hứa, đổi hình mỗi 20 đến 30 giây.
 6. Chỉ lấy video công khai. Video riêng tư, trả phí, DRM: báo lỗi và dừng, không tìm cách vượt.
+7. Góc nhìn của kênh (Trọng duyệt 07/12/2026): đọc `qc/kho_loi.md` (ở thư mục gốc repo). Góc nhìn riêng chỉ lấy từ đó,
+   không tự nghĩ quan điểm rồi gán cho kênh. Chế độ dịch 100%: vẫn dịch đủ, nhưng THÊM 1 đến 2 câu "Góc nhìn Smart Penguin"
+   ngay trước câu kết, theo đúng 1 dòng lõi hợp nhất, đánh dấu rõ để Trọng giữ hoặc bỏ (giảm rủi ro YouTube coi là nội dung
+   dùng lại). Không dòng nào hợp: ghi "Lõi đề xuất: ..." để Trọng chốt.
 
 ### Bước 1: Lấy transcript
 ```
@@ -77,9 +81,9 @@ Chế độ `tìm ý tưởng`: dừng ở đây, đưa pattern chung + 3 đến
 vì sao hợp kênh), chờ Trọng chọn.
 
 ### Bước 4: Góc nhìn riêng + số liệu thật
-Chế độ dịch 100%: chỉ làm mục 2 (số liệu kéo mới, ghi rõ số nào đã cập nhật so với video gốc, số cũ là bao nhiêu).
+Chế độ dịch 100%: làm mục 2 (số liệu kéo mới, ghi rõ số nào đã cập nhật so với video gốc, số cũ là bao nhiêu) và chọn 1 dòng lõi cho đoạn "Góc nhìn Smart Penguin" (luật 7).
 Chế độ học khung: trước khi viết, chốt 3 thứ và ghi vào nháp:
-1. Góc nhìn riêng của kênh: nhận định, so sánh hoặc bối cảnh mà video gốc KHÔNG có (ví dụ "vậy retail nên làm gì").
+1. Góc nhìn riêng của kênh: 1 dòng trong `qc/kho_loi.md` (luật 7), cùng nhận định, so sánh hoặc bối cảnh mà video gốc KHÔNG có (ví dụ "vậy retail nên làm gì").
 2. Số liệu thật kéo mới (có nguồn + ngày kéo), mỗi số đi kèm 1 hình minh hoạ đúng nghĩa.
 3. Ví dụ đời thường cho newbie và Gen Z.
 

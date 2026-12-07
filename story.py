@@ -480,6 +480,9 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_v
     cast = json.loads(json.dumps(cast))
     if voice:
         cast["characters"]["penguin"]["voice"] = voice
+        if voice.startswith("vieneu:"):   # Trọng 07/12: bản nháp giọng free thì MỌI nhân vật đọc giọng free, không tốn lượt Gemini
+            for c in cast["characters"].values():
+                c["voice"] = voice
     # câu có "speaker" (vd "fomo") đọc bằng giọng của nhân vật đó trong cast.json, mặc định là Smart Penguin
     spoken = {"lines": [{"speaker": ln.get("speaker", "penguin"), "text": ln["text"]} for ln in plan["lines"]]}
     wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir)

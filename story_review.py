@@ -205,6 +205,8 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
                "miễn tên được ghi rõ bằng chữ.\n") if none else ""
     prompt = PROMPT.format(per=PER_SHEET, no_logo=no_logo, files="\n".join(str(f.resolve()) for f in sheets), frames=frames,
                            pass_=PASS, n=len(items))
+    import qc_vidu   # Trọng 07/12: ví dụ khung Trọng đã chê (qc/qc_hinh.md)
+    prompt += qc_vidu.block("qc_hinh", "Khung")
     res = _look(prompt, sheets)
     got = {int(f.get("k", -1)): f for f in res.get("frames") or [] if str(f.get("k", "")).lstrip("-").isdigit()}
     for x in items:

@@ -443,6 +443,34 @@ def trim_breath(pcm: bytes, sr: int, frame: float = 0.01, rel: float = 0.22, lea
     return out.tobytes()
 
 
+GEMINI_DAY = int(__import__("os").getenv("GEMINI_LINES_PER_DAY", "40"))   # khoảng 40 câu mới/ngày (đo 05 và 06/12)
+
+
+def gemini_budget_note(plan: dict, cast: dict) -> int:
+    """Trọng 07/12 (trần lượt giọng): đếm trước số câu phải đọc MỚI bằng Gemini (câu đã có trong kho thì không tốn).
+    Vượt lượt 1 ngày thì báo Telegram ngay từ đầu: cần mấy ngày, để Trọng biết trước thay vì dựng hỏng giữa chừng."""
+    import insight_lab as L
+    need = 0
+    for ln in plan["lines"]:
+        voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
+        try:
+            if not L.gemini_cached(voice, ln["text"]):
+                need += 1
+        except Exception:
+            need += voice.startswith("gemini")
+    print(f"   Giọng Gemini: cần đọc mới {need}/{len(plan['lines'])} câu (còn lại có sẵn trong kho)", flush=True)
+    if need > GEMINI_DAY:
+        days = -(-need // GEMINI_DAY)
+        try:
+            import insight_publish as PB
+            PB.tg_text(f"⚠️ Video này cần đọc mới {need} câu Gemini, quá lượt 1 ngày (khoảng {GEMINI_DAY} câu). "
+                       f"Sẽ mất khoảng {days} ngày: hôm nay đọc được phần đầu, câu đã đọc giữ trong kho, "
+                       "mai chạy lại chỉ đọc phần còn thiếu.")
+        except Exception:
+            pass
+    return need
+
+
 def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại bằng giọng riêng của nhân vật, ghép thành 1 file.
     Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu, mốc chữ thật từng câu hoặc None)."""
@@ -451,6 +479,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
     cfg = V.load_cfg()
     outdir.mkdir(parents=True, exist_ok=True)
     pcm_all, durs, mouths, heard, sr = b"", [], [], [], V.SR
+    gemini_budget_note(plan, cast)
     for i, ln in enumerate(plan["lines"]):
         voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
         d = outdir / f"{i:02d}"

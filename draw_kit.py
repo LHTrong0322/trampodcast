@@ -104,6 +104,10 @@ def _new_id(x: str) -> str:
     return re.sub(r"[^a-z0-9_]", "", re.sub(r"[\s-]+", "_", str(x).strip().lower()))[:40]
 
 
+# Trọng 07/12 (trần lượt vẽ): Codex Plus hết lượt sau khoảng 90 ảnh/ngày (03/12). Mỗi lượt chạy vẽ tối đa
+# KIT_DRAW_BUDGET ảnh (mặc định 40, mỗi phông tính 2 vì có bản ngang). Chạm trần thì dừng vẽ, báo Telegram, dùng món đang có.
+DRAW_BUDGET = int(os.getenv("KIT_DRAW_BUDGET", "40"))
+_drawn = 0   # số ảnh đã gọi vẽ trong lượt chạy này
 MAX_NEW_SETS = 2   # Trọng 05/12: mỗi lượt chạy vẽ thêm tối đa 2 phông mới (phông tốn lượt vẽ hơn đạo cụ)
 USAGE = KIT / "usage.json"   # phông, đạo cụ từng video đã dùng: để đạo diễn tránh lặp cảnh quen
 
@@ -250,6 +254,28 @@ def draw_new(items: list[dict], wide: bool = False) -> list[str]:
         todo.append({"id": f"prop/{name}", "key": name, "kind": "props", "ref": ref, "dst": KIT / "props" / f"{name}.png",
                      "size": "1024x1024", "prompt": prompt,
                      "entry": {"vi": str(it.get("vi") or name)[:60], "en": en[:200], **({"person": True} if person else {})}})
+    if not todo:
+        return []
+    global _drawn
+    keep, cost = [], 0
+    for j in todo:
+        c = 1 + len(j.get("then") or [])
+        if _drawn + cost + c > DRAW_BUDGET:
+            break
+        keep.append(j)
+        cost += c
+    if len(keep) < len(todo):
+        skip = [j["key"] for j in todo[len(keep):]]
+        msg = (f"⛔ Chạm trần vẽ {DRAW_BUDGET} ảnh/lượt (đã dùng {_drawn}). Bỏ vẽ: {', '.join(skip)}. "
+               "Khung đó dùng món đang có. Cần thêm thì chạy lại với KIT_DRAW_BUDGET lớn hơn.")
+        print("   " + msg, flush=True)
+        try:
+            import insight_publish as PB
+            PB.tg_text(msg)
+        except Exception:
+            pass
+    todo = keep
+    _drawn += cost
     if not todo:
         return []
     logd = KIT / "logs"

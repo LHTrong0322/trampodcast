@@ -95,16 +95,24 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
     return {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped}, marks
 
 
-def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None) -> dict:
+def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None) -> dict:
+    """preset (Trọng 07/12): khung hình của bản nháp giọng free đã duyệt (nhap.py). Có thì dựng đúng khung đó,
+    không đạo diễn hay chấm lại, để bản giọng chính giống hệt bản nháp Trọng đã xem."""
     plan = json.loads((lab / "plan.json").read_text(encoding="utf-8"))
     data = json.loads((lab / "data.json").read_text(encoding="utf-8")) if (lab / "data.json").exists() else {}
     out_dir.mkdir(parents=True, exist_ok=True)
     tag = lab.name
     plan.setdefault("tag", tag)   # Trọng 05/12: mã video để nhật ký cảnh biết bản nào được đăng công khai
-    story, marks = direct_long(plan, ask)
-    import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
-    story = RV.review(plan, story, WIDE, out_dir / "review-long")
-    print(RV.summary(story), flush=True)
+    if preset and preset.get("lines"):
+        story = preset
+        marks = [(int(k), str(n)) for k, n in preset.get("marks") or []]
+        print(f"Dùng khung hình bản nháp đã duyệt ({len(story['lines'])} câu), không đạo diễn lại", flush=True)
+    else:
+        story, marks = direct_long(plan, ask)
+        import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
+        story = RV.review(plan, story, WIDE, out_dir / "review-long")
+        print(RV.summary(story), flush=True)
+        story["marks"] = [[k, n] for k, n in marks]   # lưu mốc chương để bản giọng chính dùng lại
     (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     long_path = out_dir / f"smart-penguin-{tag}-16x9.mp4"
     print(f"Dựng video dài khuôn kể chuyện · {len(story['lines'])} câu", flush=True)
@@ -116,11 +124,12 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
            "plan": plan, "data": data, "scenes": [], "story": story}
     if not shorts:
         return res
-    res["shorts"] = render_shorts(plan, out_dir, tag, voice, ask)
+    res["shorts"] = render_shorts(plan, out_dir, tag, voice, ask, presets=(preset or {}).get("shorts"))
     return res
 
 
-def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None) -> list[dict]:
+def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None,
+                  presets: dict | None = None) -> list[dict]:
     """Các short 9:16 của kế hoạch (plan["shorts"]), mỗi short chấm khung rồi dựng, kết bằng màn like + đăng ký kênh.
     Trọng 05/12: dựng riêng short (không dựng video dài) để thay short cũ đã lên lịch."""
     import story_review as RV
@@ -129,9 +138,13 @@ def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None
     out = []
     for n, i in enumerate(plan.get("shorts") or []):
         try:
-            st = SB.direct(plan, n=n, ask=ask)
-            st = RV.review(plan, st, TALL, out_dir / f"review-short{n + 1}")
-            print(f"Short {n + 1}: " + RV.summary(st), flush=True)
+            st = (presets or {}).get(str(n + 1))   # khung hình bản nháp đã duyệt (nhap.py)
+            if st:
+                print(f"Short {n + 1}: dùng khung hình bản nháp đã duyệt", flush=True)
+            else:
+                st = SB.direct(plan, n=n, ask=ask)
+                st = RV.review(plan, st, TALL, out_dir / f"review-short{n + 1}")
+                print(f"Short {n + 1}: " + RV.summary(st), flush=True)
             (out_dir / f"hinh-short{n + 1}.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
             sp = out_dir / f"smart-penguin-{tag}-short{n + 1}-9x16.mp4"
             S.render(st, sp, voice=voice, workdir=Path(f"story_short{n + 1}_voice"), size=TALL)

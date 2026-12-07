@@ -193,7 +193,9 @@ def first_json(text: str):
 
 def review(draft: str, source: str = "", lessons: str = "", fmt: str = "") -> dict:
     short = fmt == "short" or (not fmt and is_short(draft))
-    rv = run_claude((RUBRIC_SHORT if short else RUBRIC).format(draft=draft, source=source or "(không có)", lessons=lessons or "(chưa có)"))
+    import qc_vidu   # Trọng 07/12: ví dụ kịch bản Trọng đã chê (qc/qc_script.md)
+    prompt = (RUBRIC_SHORT if short else RUBRIC).format(draft=draft, source=source or "(không có)", lessons=lessons or "(chưa có)")
+    rv = run_claude(prompt + qc_vidu.block("qc_script", "Đoạn kịch bản"))
     sc = rv.get("scores") or {}
     if sc and not rv.get("score"):
         rv["score"] = round(sum(float(v) for v in sc.values()) / len(sc), 1)

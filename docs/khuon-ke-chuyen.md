@@ -94,3 +94,17 @@ Trọng duyệt Buffett lần 6 và dặn: "cứ lặp đi lặp lại vài cả
 - `save_kit.sh` lưu phông mới (sets, sets_wide) và nhật ký về nhánh main để video sau dùng lại.
 - Quay lại như cũ: đặt `MAX_NEW_SETS = 0` trong draw_kit.py (đạo diễn không được vẽ phông mới), hoặc `STORY_DRAW=0` để tắt vẽ thêm hoàn toàn.
 - Số liệu phải có hình minh hoạ (Trọng 05/12: "số liệu kèm thêm 1 hình là đạt, còn số trống trơn không có gì minh hoạ là tệ"): luật trong lời dặn đạo diễn, và `story_bot.numbers_have_icons` gắn Smart Penguin chỉ vào số cho ô bảng có số mà thiếu hình.
+
+## Bản nháp giọng free trước khi đốt lượt Gemini (Trọng duyệt 07/12/2026)
+
+1. Nháp: `render-requests/dung.json` thêm `"draft": true`, ví dụ
+   `{"script": "scripts/x-approved.json", "visual": "long", "draft": true, "note": "..."}` rồi push.
+   Đọc giọng free VieNeu Hải Đăng (không tốn lượt Gemini), đạo diễn + chấm khung như thường, gửi Telegram
+   có nhãn "BẢN NHÁP", lưu khung hình vào `drafts/<tên kịch bản>/` trên main (`nhap.py`).
+2. Trọng chê thì sửa kịch bản, chạy nháp lại. Kịch bản sửa lời thì khung nháp cũ tự bỏ.
+3. Trọng duyệt: bỏ `"draft"`. Bản chính đọc giọng Ludo trên ĐÚNG khung của bản nháp, không đạo diễn hay chấm lại
+   (đỡ cả lượt Claude, Codex). Muốn đạo diễn lại từ đầu: `"fresh": true`.
+
+Trần lượt: mỗi lượt chạy vẽ tối đa `KIT_DRAW_BUDGET` ảnh (mặc định 40, phông tính 2), chạm trần thì báo Telegram.
+Trước khi đọc giọng Gemini, máy đếm số câu phải đọc mới (câu có trong kho không tính); quá khoảng 40 câu/ngày thì báo
+trước trên Telegram là mất mấy ngày. Ví dụ Trọng chê thêm vào `qc/qc_hinh.md`, `qc/qc_script.md`; góc nhìn kênh ở `qc/kho_loi.md`.
