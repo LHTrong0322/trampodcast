@@ -104,6 +104,14 @@
     "advisor_office": {
       "vi": "văn phòng cố vấn tài chính",
       "en": "a quiet financial advisor's office with a wooden desk, bookshelves, a large window and a clear empty floor in the middle, no people, no text, no logos"
+    },
+    "layoff_hallway": {
+      "vi": "hành lang công ty ngày cắt giảm nhân sự",
+      "en": "an empty corporate office hallway with glass doors, rows of desks in the background, cardboard moving boxes stacked along the wall, cool grey lighting, empty floor in the center, no text, no logos"
+    },
+    "car_showroom": {
+      "vi": "showroom ô tô",
+      "en": "an empty modern car dealership showroom with glass walls, polished floor and soft spotlights, no people, no text, no logos, clear empty floor in the center"
     }
   },
   "props": {
@@ -705,6 +713,14 @@
     "margin_position_ticket": {
       "vi": "Phiếu vị thế ký quỹ có các dòng vốn tự có, tiền vay và giá t",
       "en": "Margin position ticket with fields for equity, borrowed funds, and position value"
+    },
+    "luxury_car": {
+      "vi": "xe sang",
+      "en": "luxury car"
+    },
+    "layoff_box": {
+      "vi": "hộp đồ cá nhân khi bị cắt giảm",
+      "en": "cardboard box of personal belongings"
     }
   },
   "cameos": {
