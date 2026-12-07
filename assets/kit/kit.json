@@ -112,6 +112,26 @@
     "car_showroom": {
       "vi": "showroom ô tô",
       "en": "an empty modern car dealership showroom with glass walls, polished floor and soft spotlights, no people, no text, no logos, clear empty floor in the center"
+    },
+    "mall_atrium": {
+      "vi": "sảnh trung tâm thương mại",
+      "en": "an empty bright shopping mall atrium with polished floor, glass storefronts and escalators, no people, open floor in the center, no text, no logos"
+    },
+    "night_office": {
+      "vi": "Văn phòng làm việc ca đêm",
+      "en": "Wide cartoon office interior at night with an amber desk lamp, dark blue city windows and open floor in the center for a character, no people or text"
+    },
+    "seaside_boardwalk": {
+      "vi": "Phố đi chơi ven biển",
+      "en": "Wide cartoon seaside boardwalk with a distant Ferris wheel, warm daytime light, and open space in the foreground, no people or text"
+    },
+    "tutoring_room": {
+      "vi": "Phòng dạy kèm",
+      "en": "A small one-on-one tutoring room with a low study table, a whiteboard behind it and warm afternoon light, with clear foreground space."
+    },
+    "course_recording_room": {
+      "vi": "Phòng sản xuất khoá học",
+      "en": "A modest creator workspace with a softbox, acoustic panels and a background workstation, framed with clear space for foreground props."
     }
   },
   "props": {
@@ -721,6 +741,119 @@
     "layoff_box": {
       "vi": "hộp đồ cá nhân khi bị cắt giảm",
       "en": "cardboard box of personal belongings"
+    },
+    "coin_shadow_growth": {
+      "vi": "Đồng xu nhỏ đổ bóng thành núi tiền",
+      "en": "A tiny coin in the foreground casting a huge clearly recognizable shadow shaped like a mountain of stacked coins, clean friendly cartoon linework, transparent background, no text"
+    },
+    "impulse_gadgets": {
+      "vi": "Mớ đồ điện tử mua theo hứng",
+      "en": "A cluster of colorful boxed novelty electronics including a miniature desktop fan and a decorative LED lamp, arranged to sit inside a shopping cart, friendly cartoon linework, transparent background, "
+    },
+    "coin_worker": {
+      "vi": "Nhân viên đồng xu tí hon",
+      "en": "A friendly tiny Pudgy-style penguin office worker wearing a round gold coin costume and carrying a small briefcase, recognizable both as a coin and as a worker, no lettering",
+      "person": true
+    },
+    "bed": {
+      "vi": "Giường ngủ",
+      "en": "A compact bed with a soft pillow and blue blanket shown from a slightly raised side angle so a sleeping penguin can be composited above the mattress, friendly cartoon linework, transparent background"
+    },
+    "travel_suitcase": {
+      "vi": "Vali du lịch",
+      "en": "A small upright rolling travel suitcase with a telescoping handle and simple colorful travel stickers, clean friendly cartoon linework, transparent background, no readable text"
+    },
+    "rising_grocery_prices": {
+      "vi": "Hàng tạp hóa tăng giá",
+      "en": "A loaf of bread and a carton of milk next to a price tag with a bold upward arrow, friendly cartoon icon, no numerals or text"
+    },
+    "sparse_grocery_cart": {
+      "vi": "Xe đẩy chỉ có ít hàng",
+      "en": "A grocery cart with only a loaf of bread and one small milk carton, lots of visible empty space inside, clean friendly cartoon linework, transparent background"
+    },
+    "full_grocery_cart": {
+      "vi": "Xe đẩy đầy hàng",
+      "en": "A grocery cart matching the sparse cart but piled high with bread, milk, produce and pantry items, clean friendly cartoon linework, transparent background"
+    },
+    "brain": {
+      "vi": "Não người",
+      "en": "A clearly recognizable pink human brain diagram with rounded folds, friendly simple cartoon linework, transparent background"
+    },
+    "pay_later_checkout": {
+      "vi": "Đơn mua hàng trả sau",
+      "en": "A checkout parcel ready to take home next to a deferred bill marked by a calendar and a right-pointing arrow, friendly cartoon icon, no letters or numerals"
+    },
+    "flash_sale_timer": {
+      "vi": "Đồng hồ đếm ngược của đợt giảm giá",
+      "en": "A bright retail price tag with a lightning bolt and an analogue countdown dial, compact friendly cartoon icon, no letters or numerals"
+    },
+    "last_item_shelf": {
+      "vi": "Kệ chỉ còn một sản phẩm",
+      "en": "A small retail shelf with several conspicuously empty product slots and a single boxed item in the center, friendly cartoon linework, transparent background, no lettering"
+    },
+    "price_tag_headphones": {
+      "vi": "Tai nghe cao cấp gắn thẻ giá",
+      "en": "Premium over-ear headphones with a conspicuous gold price tag on the headband, clean friendly cartoon linework, transparent background, no letters or numerals"
+    },
+    "paycheck": {
+      "vi": "Phiếu lương",
+      "en": "A clean illustrated payroll slip with a small employer stamp and no legible microtext, in the friendly channel art style."
+    },
+    "lever_fulcrum": {
+      "vi": "Đòn bẩy cơ học",
+      "en": "A clear mechanical lever with a long bar on a triangular fulcrum lifting a heavy block, drawn in the friendly channel art style."
+    },
+    "online_course": {
+      "vi": "Khoá học online",
+      "en": "A compact online course dashboard with a recorded teacher thumbnail, a play symbol and a short stack of lesson tiles, with no legible microtext."
+    },
+    "online_students": {
+      "vi": "Nhóm học viên online",
+      "en": "A compact cluster of friendly penguin students at separate laptops, arranged to read as many learners accessing the same class."
+    },
+    "video_camera": {
+      "vi": "Máy quay bài giảng",
+      "en": "A compact video camera on a tabletop tripod with a small red recording light."
+    },
+    "support_headset": {
+      "vi": "Tai nghe hỗ trợ học viên",
+      "en": "A customer support headset with a boom microphone resting against a small support ticket card."
+    },
+    "software_app": {
+      "vi": "Ứng dụng phần mềm",
+      "en": "A compact software application window showing interface controls and a completed task."
+    },
+    "video_player": {
+      "vi": "Trình phát video",
+      "en": "A video player with a clear play button, a playback timeline and a colorful still frame."
+    },
+    "business_workflow": {
+      "vi": "Sơ đồ quy trình kinh doanh",
+      "en": "A compact workflow diagram with arrows between an order icon, a packing box and a completed delivery seal."
+    },
+    "maintenance_tools": {
+      "vi": "Hộp đồ sửa chữa",
+      "en": "An open maintenance toolbox with a wrench and a screwdriver, drawn with clear shapes in the friendly channel art style."
+    },
+    "time_clock": {
+      "vi": "Máy chấm công",
+      "en": "A compact workplace time clock with a readable analog face and a punch card resting in its slot, no numbers or lettering beyond simple clock marks, bold cartoon outlines."
+    },
+    "crossed_out_clock": {
+      "vi": "Đồng hồ bị gạch",
+      "en": "A clean analog clock icon with a bold red diagonal cancellation mark, no number markings, isolated."
+    },
+    "lever": {
+      "vi": "Đòn bẩy",
+      "en": "A simple rigid beam balanced on a triangular fulcrum, with a small weight on the long arm lifting a large load on the short arm, clean educational cartoon, no lettering."
+    },
+    "online_learners": {
+      "vi": "Nhóm học viên online",
+      "en": "A compact arrangement of multiple friendly Pudgy-style penguin students each watching an individual lesson screen, legible as remote learners at icon size, no text or numbers."
+    },
+    "video_production_kit": {
+      "vi": "Bộ dụng cụ quay bài giảng",
+      "en": "A compact tripod camera and a small clip-on microphone for recording an online lesson, grouped as one isolated cartoon prop."
     }
   },
   "cameos": {
