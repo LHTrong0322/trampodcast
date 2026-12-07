@@ -226,7 +226,8 @@
      "zoom": "none",
      "value": "low"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Gọi hai người bạn đó là Hoàng và Nam. Câu chuyện là giả định, nhưng chắc bạn sẽ thấy rất quen.",
@@ -953,7 +954,8 @@
      "zoom": "in",
      "value": "low"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Cái bẫy đầu tiên tên là lạm phát lối sống, lifestyle inflation.",
@@ -1539,7 +1541,8 @@
      "zoom": "none",
      "value": "high"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Cái bẫy thứ hai khó thấy hơn: nghĩ rằng vài triệu mỗi tháng thì chẳng thay đổi được gì.",
@@ -2415,7 +2418,8 @@
      "zoom": "none",
      "value": "low"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Nhưng không phải ai cũng dư sẵn 5 triệu mỗi tháng để đầu tư.",
@@ -3277,7 +3281,8 @@
      "at": "không cần nghỉ việc",
      "value": "low"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Muốn có vốn làm đòn bẩy, trước hết phải giữ được tiền.",
@@ -4184,7 +4189,8 @@
      "zoom": "none",
      "value": "low"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Quay lại ngày Hoàng và Nam cùng bị cắt giảm nhân sự. Lúc đó cả hai đều kiếm 40 triệu một tháng.",
