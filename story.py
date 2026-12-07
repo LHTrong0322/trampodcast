@@ -484,8 +484,10 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_v
             for c in cast["characters"].values():
                 c["voice"] = voice
     # câu có "speaker" (vd "fomo") đọc bằng giọng của nhân vật đó trong cast.json, mặc định là Smart Penguin
-    spoken = {"lines": [{"speaker": ln.get("speaker", "penguin"), "text": ln["text"]} for ln in plan["lines"]]}
-    wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir)
+    spoken = {"lines": [{"speaker": ln.get("speaker", "penguin"), "text": ln["text"], "pause": ln.get("pause")}
+                        for ln in plan["lines"]]}
+    # Trọng 07/12: nghỉ như người thật (dấu câu, hết chương); gap = GAP của story để giọng và hình không lệch dần
+    wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir, gap=GAP, natural=True)
     props = _finish(build_props(plan, durs, heard, audio=D._public(wav, f"story/{workdir.name}-voice.wav"), size=size), workdir)
     D._remotion(props, out)
     starts, t = [], 0.0   # giây bắt đầu từng câu (video dài cần để ghi mốc chương)

@@ -4,7 +4,8 @@ Cách chạy (workflow dialogue-render.yml, đẩy file render-requests/dung.jso
   1. Nháp:  {"script": "scripts/x.json", "visual": "long", "draft": true, "note": "..."}
      Đọc bằng giọng free VieNeu (không tốn lượt Gemini), đạo diễn + chấm khung như thường,
      gửi Telegram, rồi lưu khung hình vào drafts/<tên kịch bản>/ trên main.
-  2. Trọng xem bản nháp, chê chỗ nào thì sửa kịch bản rồi chạy nháp lại.
+  2. Trọng xem bản nháp, chê chỗ nào thì sửa kịch bản rồi chạy nháp lại (không sửa lời thì dùng lại khung cũ,
+     thêm "fresh": true để đạo diễn lại).
   3. Duyệt: bỏ "draft" (hoặc "draft": false). Bản chính đọc giọng Gemini trên ĐÚNG khung hình
      của bản nháp, không đạo diễn lại. Muốn đạo diễn lại từ đầu thì thêm "fresh": true.
 

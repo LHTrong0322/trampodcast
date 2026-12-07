@@ -113,6 +113,9 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         story = RV.review(plan, story, WIDE, out_dir / "review-long")
         print(RV.summary(story), flush=True)
         story["marks"] = [[k, n] for k, n in marks]   # lưu mốc chương để bản giọng chính dùng lại
+    for k, _name in marks:   # Trọng 07/12: hết một phần thì nghỉ lâu hơn trước khi sang chương mới
+        if 0 < k <= len(story["lines"]):
+            story["lines"][k - 1]["pause"] = 1.1
     (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     long_path = out_dir / f"smart-penguin-{tag}-16x9.mp4"
     print(f"Dựng video dài khuôn kể chuyện · {len(story['lines'])} câu", flush=True)

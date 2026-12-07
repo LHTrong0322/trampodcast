@@ -101,10 +101,14 @@ Trọng duyệt Buffett lần 6 và dặn: "cứ lặp đi lặp lại vài cả
    `{"script": "scripts/x-approved.json", "visual": "long", "draft": true, "note": "..."}` rồi push.
    Đọc giọng free VieNeu Hải Đăng (không tốn lượt Gemini), đạo diễn + chấm khung như thường, gửi Telegram
    có nhãn "BẢN NHÁP", lưu khung hình vào `drafts/<tên kịch bản>/` trên main (`nhap.py`).
-2. Trọng chê thì sửa kịch bản, chạy nháp lại. Kịch bản sửa lời thì khung nháp cũ tự bỏ.
+2. Trọng chê thì sửa kịch bản, chạy nháp lại. Kịch bản sửa lời thì khung nháp cũ tự bỏ. Chỉ chê hình mà không sửa lời
+   thì thêm `"fresh": true` để đạo diễn lại; không có thì nháp chạy lại dùng khung cũ (vd khi chỉ chỉnh giọng, khoảng nghỉ).
 3. Trọng duyệt: bỏ `"draft"`. Bản chính đọc giọng Ludo trên ĐÚNG khung của bản nháp, không đạo diễn hay chấm lại
    (đỡ cả lượt Claude, Codex). Muốn đạo diễn lại từ đầu: `"fresh": true`.
 
 Trần lượt: mỗi lượt chạy vẽ tối đa `KIT_DRAW_BUDGET` ảnh (mặc định 40, phông tính 2), chạm trần thì báo Telegram.
 Trước khi đọc giọng Gemini, máy đếm số câu phải đọc mới (câu có trong kho không tính); quá khoảng 40 câu/ngày thì báo
 trước trên Telegram là mất mấy ngày. Ví dụ Trọng chê thêm vào `qc/qc_hinh.md`, `qc/qc_script.md`; góc nhìn kênh ở `qc/kho_loi.md`.
+
+Khoảng nghỉ như người thật (Trọng 07/12, `dialogue.natural_pause`): hết câu nghỉ 0,5 giây, câu hỏi 0,7, câu ngắt giữa chừng 0,25,
+hết một chương 1,1. Khoảng nghỉ tính vào độ dài câu nên hình vẫn khớp giọng.

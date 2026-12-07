@@ -122,8 +122,9 @@ jobs:
           import nhap
           plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
           # Trọng 07/12: bản chính dùng lại khung hình bản nháp đã duyệt (drafts/<tên>/), không đạo diễn lại
+          # Nháp chạy lại (vd chỉ sửa giọng, khoảng nghỉ) cũng dùng khung cũ; "fresh": true để đạo diễn lại
           preset = None
-          if os.environ.get("REQ_DRAFT") != "1" and os.environ.get("REQ_FRESH") != "1":
+          if os.environ.get("REQ_FRESH") != "1":
               preset, why = nhap.load(os.environ["IN_SCRIPT"])
               print("Khung bản nháp:", why)
           # "kind": "story" = khuôn kể chuyện kiểu Lóng (story.py)

@@ -471,7 +471,27 @@ def gemini_budget_note(plan: dict, cast: dict) -> int:
     return need
 
 
-def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float], list[list[float]], list]:
+# Trọng 07/12: "giọng đọc cần khoảng nghỉ như người thật". Nghỉ sau câu tuỳ dấu câu (giây, tính cả GAP chung):
+PAUSE_COMMA = 0.25     # câu bị ngắt giữa chừng (dấu phẩy, hai chấm, không dấu): nối liền như đang nói tiếp
+PAUSE_STOP = 0.5       # hết câu (dấu chấm, chấm than)
+PAUSE_ASK = 0.7        # câu hỏi: dừng lâu hơn cho người xem kịp nghĩ
+PAUSE_CHAPTER = 1.1    # hết một phần, sang chương mới (ln["pause"] do story_long gắn)
+
+
+def natural_pause(ln: dict) -> float:
+    """Khoảng nghỉ sau 1 câu như người thật nói: hết ý nghỉ lâu, ý còn dở nghỉ ngắn, câu hỏi nghỉ lâu nhất."""
+    if ln.get("pause"):
+        return float(ln["pause"])
+    t = str(ln.get("text") or "").rstrip().rstrip('"\'”’)»').rstrip()
+    if t.endswith("?"):
+        return PAUSE_ASK
+    if t.endswith((".", "!", "…")):
+        return PAUSE_STOP
+    return PAUSE_COMMA
+
+
+def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
+                natural: bool = False) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại bằng giọng riêng của nhân vật, ghép thành 1 file.
     Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu, mốc chữ thật từng câu hoặc None)."""
     import insight_lab as L
@@ -489,12 +509,15 @@ def speak_lines(plan: dict, cast: dict, outdir: Path) -> tuple[Path, list[float]
             sr = w.getframerate()
             pcm = w.readframes(w.getnframes())
         pcm = trim_breath(pcm, sr)   # bỏ tiếng hít/thở ở đầu, cuối câu (nghe "huỵt" mỗi lần đổi hình)
+        speech = round(len(pcm) / 2 / sr, 3)
+        if natural and i + 1 < len(plan["lines"]):   # nghỉ thêm sau câu (phần ngoài gap chung), tính vào độ dài câu để hình khớp giọng
+            pcm += b"\x00\x00" * int(sr * max(0.0, natural_pause(ln) - gap))
         durs.append(round(len(pcm) / 2 / sr, 3))
         mouths.append(mouth_track(pcm, sr))
-        hw = heard_times(ln["text"], pcm, sr, durs[-1])
+        hw = heard_times(ln["text"], pcm, sr, speech)
         heard.append(hw)
         print(f"   câu {i + 1}: mốc chữ {'theo giọng thật' if hw else 'ước theo độ dài chữ'}", flush=True)
-        pcm_all += pcm + b"\x00\x00" * int(sr * GAP)
+        pcm_all += pcm + b"\x00\x00" * int(sr * gap)
     out = outdir / "voice.wav"
     with wave.open(str(out), "wb") as w:
         w.setnchannels(1)
