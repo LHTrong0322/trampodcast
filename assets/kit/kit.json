@@ -132,6 +132,30 @@
     "course_recording_room": {
       "vi": "Phòng sản xuất khoá học",
       "en": "A modest creator workspace with a softbox, acoustic panels and a background workstation, framed with clear space for foreground props."
+    },
+    "river_slum": {
+      "vi": "xóm nghèo ven sông miền Tây",
+      "en": "a poor riverside hamlet in the Mekong Delta, wooden stilt shacks, a muddy river with small boats, coconut trees, empty ground in the middle, no people, no text, no logos"
+    },
+    "saigon_busy_street": {
+      "vi": "phố Sài Gòn đông đúc",
+      "en": "a busy Saigon street with motorbikes, tall buildings and shop signs without text, empty ground in the middle, no people, no text, no logos"
+    },
+    "factory_gate": {
+      "vi": "cổng nhà máy khu công nghiệp",
+      "en": "the gate of a factory in an industrial park with a guard booth and large factory building, no people, open empty floor in the middle, no text, no logos"
+    },
+    "tiny_rental_room": {
+      "vi": "phòng trọ nhỏ xíu",
+      "en": "a tiny rented room with old walls, a small window and two single beds, no people, open empty floor in the middle, no text, no logos"
+    },
+    "minh_ceo_office": {
+      "vi": "Phòng CEO của Minh",
+      "en": "Modern Vietnamese company CEO office with wooden desk, teal accents and no brand marks."
+    },
+    "corporate_workstations": {
+      "vi": "Khu bàn nhân viên",
+      "en": "Bright open-plan employee desks in the same company as Minh's executive office."
     }
   },
   "props": {
@@ -854,6 +878,133 @@
     "video_production_kit": {
       "vi": "Bộ dụng cụ quay bài giảng",
       "en": "A compact tripod camera and a small clip-on microphone for recording an online lesson, grouped as one isolated cartoon prop."
+    },
+    "thatched_house": {
+      "vi": "căn nhà lá",
+      "en": "a small empty thatched-leaf house with a bamboo door"
+    },
+    "rice_sacks": {
+      "vi": "bao lúa",
+      "en": "a pile of heavy rice sacks"
+    },
+    "coach_bus": {
+      "vi": "xe đò",
+      "en": "an old intercity coach bus seen from the side"
+    },
+    "savings_book": {
+      "vi": "cuốn sổ tiết kiệm",
+      "en": "a small bank savings passbook with a red cover and a coin icon"
+    },
+    "parents_memorial_photo": {
+      "vi": "Ảnh thờ nhỏ của ba má Minh và Phúc đặt trong nhà lá",
+      "en": "Small memorial portrait of Minh and Phuc's parents for the riverside thatched home"
+    },
+    "riverside_night": {
+      "vi": "Phông xóm ven sông miền Tây ban đêm, có đèn bên kia bờ",
+      "en": "Mekong Delta riverside village at night with lights across the river"
+    },
+    "thatched_home_interior": {
+      "vi": "Nội thất nhà lá nghèo với chiếu, chén trống và cửa sổ đón án",
+      "en": "Modest thatched home interior with a sleeping mat, empty bowls, and a window"
+    },
+    "factory_foreman": {
+      "vi": "Quản đốc nhà máy có tạo hình riêng, dễ phân biệt với Minh và",
+      "en": "Factory foreman penguin visually distinct from Minh and Phuc",
+      "person": true
+    },
+    "minh_factory_uniform": {
+      "vi": "Minh xanh ngọc mặc đồng phục công nhân, vẫn nhận ra khuôn mặ",
+      "en": "Mint-green Minh in a factory uniform with his recognizable face",
+      "person": true
+    },
+    "phuc_factory_uniform": {
+      "vi": "Phúc trưởng thành mặc đồng phục công nhân, có tư thế ngồi ôm",
+      "en": "Adult Phuc in a factory uniform with a seated pose holding a cardboard belongings box",
+      "person": true
+    },
+    "minh_phuc_hug": {
+      "vi": "Pose đôi Minh xanh ngọc ôm Phúc trưởng thành, nhìn rõ cả hai",
+      "en": "Paired pose of mint-green Minh hugging adult Phuc with both faces visible",
+      "person": true
+    },
+    "single_bed_rental_room": {
+      "vi": "Phông phòng trọ mới của Phúc có một giường, nhận ra ngay là ",
+      "en": "Phuc's new one-bed rental room, visually distinct from the brothers' shared room"
+    },
+    "small_land_plot": {
+      "vi": "Mảnh đất nhỏ chưa xây, có cọc đánh dấu ranh giới",
+      "en": "Small undeveloped plot of land with visible boundary stakes"
+    },
+    "office_hr_staff": {
+      "vi": "Nhân sự công ty đến tận bàn báo Phúc lên gặp tổng giám đốc",
+      "en": "Office HR staff penguin who approaches Phuc at his desk and directs him to the CEO",
+      "person": true
+    },
+    "minh_ceo_seated": {
+      "vi": "Minh ngồi bàn CEO",
+      "en": "Kind teal Pudgy-style adult penguin Minh visibly seated behind his executive desk, dark navy jacket, eyes and face clearly visible.",
+      "person": true
+    },
+    "phuc_employee_seated": {
+      "vi": "Phúc tại bàn nhân viên",
+      "en": "Adult Vietnamese Pudgy-style penguin Phuc with soft lilac headwear, work shirt and employee badge, seated at a compact work desk, no executive suit.",
+      "person": true
+    },
+    "empty_hands_badge": {
+      "vi": "Biểu tượng hai bàn tay trắng",
+      "en": "Small paired open empty penguin flippers and an empty coin purse in one icon."
+    },
+    "brothers_at_fork": {
+      "vi": "Minh và Phúc trước ngã rẽ",
+      "en": "Paired pose of teal Minh and lilac-hatted Phuc standing together at a decision point, both looking toward diverging paths.",
+      "person": true
+    },
+    "fork_marker": {
+      "vi": "Biển chỉ hai hướng",
+      "en": "Clear Y-shaped directional sign with two arms branching from a single stem, no text."
+    },
+    "brothers_grieving": {
+      "vi": "Hai anh em buồn trước hiên",
+      "en": "Young teal Minh and younger lilac-hatted Phuc grieving together with bowed heads and a small memorial portrait close beside them, kept as a foreground cutout with fully visible faces.",
+      "person": true
+    },
+    "road_accident_vignette": {
+      "vi": "Ô ký ức tai nạn giao thông",
+      "en": "Small muted memory inset of a traffic collision aftermath with two stopped vehicles and a warning triangle, no injury detail."
+    },
+    "empty_rice_bowls": {
+      "vi": "Chén cơm trống",
+      "en": "Empty Vietnamese rice bowls with chopsticks, clearly showing bare interiors."
+    },
+    "minh_waking_hungry": {
+      "vi": "Minh vừa thức dậy ôm bụng",
+      "en": "Young teal Pudgy-style Minh sitting up on a woven mat, sleepy eyes open and flippers holding his hungry stomach.",
+      "person": true
+    },
+    "brothers_on_sleeping_mat": {
+      "vi": "Hai anh em nằm trên chiếu",
+      "en": "Teal young Minh and younger lilac-hatted Phuc lying alongside each other on a woven mat, Phuc turning his head toward Minh to ask a worried question.",
+      "person": true
+    },
+    "minh_carrying_rice": {
+      "vi": "Minh vác bao lúa",
+      "en": "Young teal Minh actively carrying a heavy rice sack across the packed-earth courtyard of a prosperous village household, small village-yard vignette included.",
+      "person": true
+    },
+    "phuc_mopping": {
+      "vi": "Phúc lau sàn",
+      "en": "Young lilac-hatted Phuc actively pushing a mop on the tiled floor of a well-off rural home, broom and floor integrated in the icon.",
+      "person": true
+    },
+    "phuc_running_errand": {
+      "vi": "Phúc chạy việc vặt",
+      "en": "Young lilac-hatted Phuc hurrying across a village yard with a small market parcel for the employer.",
+      "person": true
+    },
+    "minh_exhausted_after_work": {
+      "vi": "Minh kiệt sức sau giờ làm",
+      "en": "Young teal Minh awake and slumped from manual labor, dusty feathers and tired eyes.",
+      "person": true
     }
   },
   "cameos": {
