@@ -1,0 +1,980 @@
+{
+  "title": "Chỉ tiết kiệm có giàu nổi không? câu chuyện của Phúc và Minh.",
+  "video_series": "Tư duy làm giàu",
+  "description": "Câu chuyện hai anh em Minh và Phúc khởi đầu từ con số 0, một người chỉ giữ tiền tiết kiệm, một người giữ quỹ dự phòng và học đầu tư. Học khung và Việt hoá từ The Journey Within.",
+  "theme": "Tư duy làm giàu",
+  "hook": "Cùng từ con số 0, làm cùng một nghề, sao 20 năm sau người em phải đi làm thuê cho anh ruột? Hết video này, bạn sẽ biết một quyết định nhỏ đã tách đôi số phận họ.",
+  "hook_screen": "20 NĂM SAU: EM LÀM THUÊ CHO ANH?",
+  "hook_stat": "20 năm",
+  "hook_label": "Cùng số 0 -> Em làm thuê cho anh",
+  "hook_beats": [
+    {
+      "type": "bignum",
+      "at": "con số 0",
+      "value": "0 -> 20 NĂM",
+      "label": "Cùng khởi đầu, 2 số phận khác hẳn"
+    },
+    {
+      "type": "statement",
+      "at": "tách đôi số phận",
+      "text": "1 quyết định nhỏ về tiền bạc"
+    }
+  ],
+  "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+  "sections": [
+    {
+      "heading": "Rời xóm nghèo miền Tây lên Sài Gòn",
+      "key_stat": "2 anh em",
+      "key_label": "Bắt đầu từ hai bàn tay trắng",
+      "narration": "Ở một xóm nghèo ven sông miền Tây, có hai anh em tên Minh và Phúc. Ba má mất sớm sau một vụ tai nạn giao thông, bỏ lại căn nhà lá trống trải. Không còn ai lo cơm nước, Minh là anh, Phúc là em, cả hai buộc phải lớn lên rất nhanh.\n\nCó những buổi sáng thức dậy bụng đói cồn cào. Đêm nằm nghe tiếng bụng sôi, Phúc khẽ hỏi anh xem ngày mai có gì ăn không. Dù chính mình cũng không chắc, Minh vẫn trấn an em là kiểu gì hai anh em cũng kiếm được cơm ăn. Từ hôm sau, hai đứa xin làm thuê đủ việc cho một nhà khá giả trong xóm, từ khuân lúa, dọn dẹp tới chạy việc vặt, mệt rã rời từ sáng tới tối.\n\nNhưng làm quần quật cả ngày vẫn chỉ đủ đắp đổi qua bữa. Một tối ngồi nhìn ánh đèn bên kia sông, Phúc hỏi anh liệu đời mình có mắc kẹt ở đây mãi không. Minh im lặng một lúc rồi nói thẳng: nếu cứ ở lại đây làm mãi những việc cũ, thì sẽ chẳng có gì thay đổi. Minh quyết định rủ em lên Sài Gòn.\n\nVài ngày sau, hai anh em gói ghém vài bộ quần áo cũ, đứng lặng nhìn căn nhà nơi ba má từng ở lần cuối, rồi ra bến bắt chuyến xe đò lên thành phố. Cả hai đều không ngờ quyết định sáng hôm đó lại dẫn tới hai ngã rẽ hoàn toàn khác nhau.\n\nỞ Sài Gòn, mọi thứ xoay nhanh tới mức choáng ngợp. Sau nhiều giờ đi bộ xin việc và bị từ chối vì chưa có kinh nghiệm, hai anh em được một quản đốc nhà máy ở khu công nghiệp nhận vào làm công nhân. Tháng lương đầu tiên giúp họ thuê được một phòng trọ nhỏ xíu, tường cũ, cửa sổ bé, kê vừa đúng hai chiếc giường. Bước vào căn phòng chật chội ấy, Phúc vẫn mỉm cười vì lần đầu tiên hai anh em có chỗ ở của riêng mình.\n\nNhưng có lương ổn định rồi, tại sao chỉ vài tháng sau, hai anh em lại tiêu sạch không còn một đồng?",
+      "bullets": [
+        "Tuổi thơ mất ba má, làm thuê đủ việc vẫn thiếu ăn",
+        "Quyết định rời quê lên Sài Gòn làm công nhân khu công nghiệp"
+      ],
+      "quote": "Nếu cứ làm mãi những việc cũ, thì sẽ chẳng có gì thay đổi.",
+      "data": {
+        "type": "checklist",
+        "title": "Khởi đầu tại Sài Gòn",
+        "items": [
+          {
+            "label": "Công nhân nhà máy khu công nghiệp",
+            "value": "Bước 1"
+          },
+          {
+            "label": "Phòng trọ nhỏ hai giường",
+            "value": "Bước 2"
+          }
+        ]
+      },
+      "project": {
+        "name": "",
+        "ticker": ""
+      },
+      "visual_queries": [
+        "rural riverside village",
+        "industrial factory worker",
+        "small rented room"
+      ],
+      "source_ids": [
+        0
+      ],
+      "beats": [
+        {
+          "type": "photo",
+          "at": "xóm nghèo ven sông",
+          "query": "rural riverside village sunset"
+        },
+        {
+          "type": "dots",
+          "at": "vụ tai nạn giao thông",
+          "count": 2,
+          "label": "Minh và Phúc mất ba má từ nhỏ"
+        },
+        {
+          "type": "statement",
+          "at": "phải lớn lên rất nhanh",
+          "text": "Không còn điểm tựa, phải tự lo"
+        },
+        {
+          "type": "photo",
+          "at": "nghe tiếng bụng sôi",
+          "query": "empty bowl wooden table"
+        },
+        {
+          "type": "dots",
+          "at": "trấn an em là",
+          "count": 2,
+          "label": "Minh luôn gánh vác phần lo cho em"
+        },
+        {
+          "type": "flow",
+          "at": "làm thuê đủ việc",
+          "steps": [
+            "Khuân lúa",
+            "Dọn dẹp",
+            "Chạy việc vặt"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "mệt rã rời",
+          "query": "tired worker sunset rice field"
+        },
+        {
+          "type": "statement",
+          "at": "đủ đắp đổi qua bữa",
+          "text": "Làm cả ngày vẫn chỉ đủ qua bữa"
+        },
+        {
+          "type": "photo",
+          "at": "ánh đèn bên kia sông",
+          "query": "river night village lights"
+        },
+        {
+          "type": "dots",
+          "at": "mắc kẹt ở đây",
+          "count": 2,
+          "label": "Liệu có mắc kẹt ở quê mãi?"
+        },
+        {
+          "type": "statement",
+          "at": "làm mãi những việc cũ",
+          "text": "Làm mãi việc cũ = Không gì thay đổi"
+        },
+        {
+          "type": "flow",
+          "at": "lên Sài Gòn",
+          "steps": [
+            "Rời xóm nhỏ",
+            "Ra bến xe",
+            "Lên Sài Gòn"
+          ]
+        },
+        {
+          "type": "statement",
+          "at": "nhìn căn nhà nơi",
+          "text": "Chia tay căn nhà cũ lên thành phố"
+        },
+        {
+          "type": "photo",
+          "at": "bắt chuyến xe đò",
+          "query": "intercity bus station vietnam"
+        },
+        {
+          "type": "bignum",
+          "at": "hai ngã rẽ hoàn toàn",
+          "value": "2 NGÃ RẼ",
+          "label": "Quyết định đổi đời bắt đầu từ sáng hôm đó"
+        },
+        {
+          "type": "photo",
+          "at": "xoay nhanh tới mức",
+          "query": "saigon city traffic skyline"
+        },
+        {
+          "type": "dots",
+          "at": "bị từ chối vì",
+          "count": 3,
+          "label": "Đi bộ xin việc nhiều giờ bị từ chối"
+        },
+        {
+          "type": "flow",
+          "at": "quản đốc nhà máy",
+          "steps": [
+            "Xin việc",
+            "Làm công nhân",
+            "Nhận lương đầu"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "phòng trọ nhỏ xíu",
+          "query": "small rented room two beds"
+        },
+        {
+          "type": "bignum",
+          "at": "căn phòng chật chội",
+          "value": "2 GIƯỜNG",
+          "label": "Phòng trọ nhỏ đầu tiên tại Sài Gòn"
+        },
+        {
+          "type": "dots",
+          "at": "chỗ ở của riêng mình",
+          "count": 2,
+          "label": "Lần đầu tiên có chỗ ở riêng tại thành phố"
+        },
+        {
+          "type": "question",
+          "at": "tiêu sạch không còn",
+          "text": "Có lương rồi sao vẫn cháy túi?"
+        }
+      ]
+    },
+    {
+      "heading": "Lương đầu tiên, tiêu sạch rồi chia hai ngả",
+      "key_stat": "0 đồng",
+      "key_label": "Số dư sau vòng xoáy tự thưởng",
+      "narration": "Sài Gòn cho họ thấy một thế giới chưa từng biết tới: quán nhậu đông vui, nhà hàng sáng đèn, quần áo đẹp và những buổi tụ tập cuối tuần. Ban đầu, Minh và Phúc đặt ra một nguyên tắc rất đơn giản: nhận lương là cất ngay một phần để dành rồi mới tiêu. Số tiền tích góp lớn dần, giúp họ tạm quên nỗi sợ đói ngày xưa.\n\nNhưng áp lực làm ca nặng nhọc khiến cả hai dễ tặc lưỡi tự thưởng cho mình. Ban đầu chỉ là một bữa ăn đắt tiền, vài bộ đồ mới, rồi tới những buổi hẹn hò, đi chơi khuya để gây ấn tượng với bạn bè. Tới một tháng mở tài khoản ra xem, gần như toàn bộ số tiền chắt chiu suốt nhiều tháng đã bốc hơi sạch sẽ. Đêm đó, Phúc ngồi thụp xuống mép giường, cả hai anh em gạt tự ái làm lại từ đầu, lần này kỷ luật hơn hẳn.\n\nMột năm sau, họ cầm trên tay cuốn sổ tiết kiệm đầu tiên ở ngân hàng, số tiền mà hồi ở quê cả hai chưa từng dám mơ tới. Thế nhưng đúng lúc vừa có tiền, Minh lại nghĩ tới một bước đi khác. Một tối, Minh hỏi em trai xem liệu họ có nên giữ một phần làm quỹ dự phòng, rồi trích riêng một phần nhỏ đem đi đầu tư dài hạn hay không.\n\nPhúc lắc đầu ngay lập tức vì không muốn đánh mất số tiền hai anh em vừa đổ mồ hôi mới giữ được. Minh giải thích rằng mình không bao giờ đem hết tiền đi mạo hiểm, chỉ dùng phần nhỏ cho thứ bản thân hiểu rõ. Nhưng Phúc vẫn khăng khăng giữ tiền mặt cho tới khi đủ vốn về quê.\n\nTừ tối hôm đó, hai anh em vẫn ăn cơm chung nhưng không còn nhìn đồng tiền giống nhau nữa. Một bên tin con đường an toàn nhất là đi làm, tiết kiệm thật chặt rồi về quê. Bên kia tin rằng ngoài tiết kiệm, cần phải học hỏi và đầu tư cẩn thận để tiền tự sinh sôi. Căng thẳng dồn nén nhiều tuần bùng lên thành trận cãi vã lớn. Sáng hôm sau, Phúc dọn đồ sang thuê một phòng trọ khác. Lần đầu tiên kể từ ngày mất ba má, hai anh em không còn sống chung một mái nhà.\n\nCùng một xuất phát điểm, mười năm sau hai con đường ấy sẽ kéo họ xa nhau tới mức nào?",
+      "bullets": [
+        "Bài học đầu tiên: nhận lương cất tiết kiệm trước, tiêu sau",
+        "Bất đồng tư duy giữa giữ 100% tiền mặt và trích phần nhỏ đầu tư"
+      ],
+      "quote": "Giữ quỹ dự phòng, chỉ dùng phần nhỏ cho thứ mình hiểu rõ.",
+      "data": {
+        "type": "checklist",
+        "title": "Hai ngã rẽ tư duy",
+        "items": [
+          {
+            "label": "Phúc: Đi làm -> Tiết kiệm -> Về quê",
+            "value": "100% tiền mặt"
+          },
+          {
+            "label": "Minh: Quỹ dự phòng -> Học đầu tư",
+            "value": "Tái đầu tư"
+          }
+        ]
+      },
+      "project": {
+        "name": "",
+        "ticker": ""
+      },
+      "visual_queries": [
+        "night street restaurant",
+        "piggy bank saving",
+        "two people arguing"
+      ],
+      "source_ids": [
+        0
+      ],
+      "beats": [
+        {
+          "type": "photo",
+          "at": "thế giới chưa từng",
+          "query": "city night lights restaurant"
+        },
+        {
+          "type": "dots",
+          "at": "tụ tập cuối tuần",
+          "count": 3,
+          "label": "Cám dỗ chi tiêu ở thành phố lớn"
+        },
+        {
+          "type": "flow",
+          "at": "nguyên tắc rất đơn giản",
+          "steps": [
+            "Nhận lương",
+            "Cất để dành",
+            "Phần còn mới tiêu"
+          ]
+        },
+        {
+          "type": "dots",
+          "at": "nỗi sợ đói ngày xưa",
+          "count": 3,
+          "label": "Tiền tích góp lớn dần mỗi tháng"
+        },
+        {
+          "type": "photo",
+          "at": "tặc lưỡi tự thưởng",
+          "query": "shopping bags dining table"
+        },
+        {
+          "type": "dots",
+          "at": "buổi hẹn hò đi chơi",
+          "count": 4,
+          "label": "Chi tiêu để gây ấn tượng tăng dần"
+        },
+        {
+          "type": "statement",
+          "at": "mở tài khoản ra xem",
+          "text": "Gần như toàn bộ tiền đã bay sạch"
+        },
+        {
+          "type": "bignum",
+          "at": "bốc hơi sạch sẽ",
+          "value": "0 ĐỒNG",
+          "label": "Số tiền chắt chiu bay sạch"
+        },
+        {
+          "type": "flow",
+          "at": "làm lại từ đầu",
+          "steps": [
+            "Gạt tự ái",
+            "Siết chi tiêu",
+            "Giữ kỷ luật"
+          ]
+        },
+        {
+          "type": "bignum",
+          "at": "cuốn sổ tiết kiệm",
+          "value": "1 NĂM",
+          "label": "Có cuốn sổ tiết kiệm đầu tiên ở ngân hàng"
+        },
+        {
+          "type": "photo",
+          "at": "chưa từng dám mơ",
+          "query": "happy brothers holding passbook"
+        },
+        {
+          "type": "statement",
+          "at": "bước đi khác",
+          "text": "Minh bắt đầu nghĩ tới đầu tư"
+        },
+        {
+          "type": "flow",
+          "at": "giữ một phần làm",
+          "steps": [
+            "Quỹ dự phòng",
+            "Trích phần nhỏ",
+            "Đầu tư dài hạn"
+          ]
+        },
+        {
+          "type": "versus",
+          "at": "lắc đầu ngay lập tức",
+          "left": {
+            "label": "Phúc muốn",
+            "value": "100% giữ"
+          },
+          "right": {
+            "label": "Minh đề xuất",
+            "value": "1 phần đầu"
+          }
+        },
+        {
+          "type": "dots",
+          "at": "minh giải thích rằng",
+          "count": 2,
+          "label": "Không bao giờ đánh cược hết tiền"
+        },
+        {
+          "type": "statement",
+          "at": "dùng phần nhỏ cho",
+          "text": "Chỉ đầu tư phần nhỏ vào thứ mình hiểu"
+        },
+        {
+          "type": "photo",
+          "at": "đủ vốn về quê",
+          "query": "bank passbook saving"
+        },
+        {
+          "type": "dots",
+          "at": "nhìn đồng tiền giống nhau",
+          "count": 2,
+          "label": "Hai anh em khác biệt về tư duy tiền bạc"
+        },
+        {
+          "type": "flow",
+          "at": "con đường an toàn nhất",
+          "steps": [
+            "Đi làm",
+            "Tiết kiệm chặt",
+            "Về quê"
+          ]
+        },
+        {
+          "type": "flow",
+          "at": "bên kia tin rằng",
+          "steps": [
+            "Tiết kiệm",
+            "Học hỏi",
+            "Tiền tự sinh sôi"
+          ]
+        },
+        {
+          "type": "bignum",
+          "at": "tiền tự sinh sôi",
+          "value": "2 LỐI ĐI",
+          "label": "An toàn tuyệt đối hay học cách sinh lời"
+        },
+        {
+          "type": "photo",
+          "at": "trận cãi vã lớn",
+          "query": "two paths fork road"
+        },
+        {
+          "type": "bignum",
+          "at": "thuê một phòng trọ",
+          "value": "2 PHÒNG",
+          "label": "Lần đầu tiên hai anh em sống tách riêng"
+        },
+        {
+          "type": "statement",
+          "at": "không còn sống chung",
+          "text": "Hai anh em tách ra từ tối hôm đó"
+        },
+        {
+          "type": "question",
+          "at": "mười năm sau hai",
+          "text": "10 năm sau ai đi xa hơn?"
+        }
+      ]
+    },
+    {
+      "heading": "Mười năm hai lối đi và sức mạnh tái đầu tư",
+      "key_stat": "500+",
+      "key_label": "Nhân viên tại công ty Minh gây dựng",
+      "narration": "Ở phòng trọ mới, Phúc giữ kỷ luật thép. Kỳ lương nào cậu cũng trích tiền gửi vào ngân hàng, cắt sạch các khoản chi vô bổ. Nhìn số dư tăng dần mỗi năm, Phúc tự hào vì mình có một tấm đệm an toàn vững chắc. Cậu đã làm đúng ở bước bảo vệ bản thân, nhưng cậu vẫn tin giữ tiền mặt là toàn bộ hành trình.\n\nTrong khi đó, Minh vừa đi làm công nhân, vừa âm thầm học về tài chính. Cậu không nhắm mắt dồn hết tiền vào một kênh nào. Minh học cách phân tích rủi ro, hiểu rằng khoản đầu tư nào cũng có thể mất giá, nên luôn giữ chặt quỹ dự phòng trước khi bỏ ra một số tiền rất nhỏ để thử nghiệm. Tháng đầu tiên trôi qua, chẳng có phép màu nào xảy ra. Rồi từ từ, khoản tiền nhỏ ấy mang về những đồng tiền lời đầu tiên. Không tiêu xài, Minh đem toàn bộ số tiền lời đó gộp vào đầu tư tiếp.\n\nĐể dễ hình dung sự khác biệt sau mười năm, hãy nhìn vào ví dụ minh hoạ này. Giả sử mỗi tháng hai người cùng trích ra 2 triệu đồng. Nếu chỉ cất két hoặc gửi tiết kiệm đều đặn, đường tiền đi lên theo đường thẳng: sau 10 năm gom được 240 triệu đồng gốc, cộng thêm một phần lãi nhỏ nhưng lại bị lạm phát bào mòn sức mua. Còn với người giữ một nửa làm quỹ dự phòng và nửa kia biết cách tái đầu tư sinh lời đều đặn, mấy năm đầu đường tiền đi khá chậm, nhưng càng về sau độ dốc càng tăng vọt nhờ lãi kép.\n\nNhờ thu nhập từ các khoản đầu tư lớn dần, Minh bớt phải tăng ca, có thêm thời gian để học và tìm cơ hội mới. Cậu chuyển dần sang góp vốn làm ăn tạo giá trị thật và mua một mảnh đất nhỏ làm nền. Minh cũng không ít lần chọn sai, có lúc thua lỗ và suýt bỏ cuộc, nhưng nhờ luôn giữ quỹ dự phòng nên cậu trụ vững và sửa sai được.\n\nNhiều năm nữa trôi qua, Minh mở một công ty nhỏ chỉ với 5 nhân viên. Cậu tới sớm nhất, về muộn nhất, lấy doanh thu tái đầu tư mở rộng từng bước. Từ 5 người lên 20 người, lên 100 người, rồi vượt mốc hơn 500 nhân viên với nhiều chi nhánh. Trong khi đó, Phúc vẫn cần mẫn đi làm nhà máy mỗi sáng, có nhiều tiền hơn hồi ở quê rất nhiều, nhưng cuộc sống vẫn phụ thuộc hoàn toàn vào đồng lương tháng.\n\nTưởng như cả hai đều ổn định theo cách riêng, cho tới một buổi sáng biến cố bất ngờ ập tới với Phúc.",
+      "bullets": [
+        "Tiết kiệm tạo tấm đệm an toàn, tái đầu tư giúp tiền tự sinh sôi",
+        "Công ty Minh lớn dần từ 5 lên hơn 500 nhân viên nhờ giữ quỹ dự phòng và sửa sai"
+      ],
+      "quote": "Tiền lời không đem tiêu, gộp hết vào tái đầu tư.",
+      "data": {
+        "type": "chart",
+        "title": "Ví dụ minh hoạ: Tiết kiệm vs Tái đầu tư (10 năm)",
+        "items": [
+          {
+            "label": "Tiết kiệm đều 2 triệu/tháng (đường thẳng)",
+            "value": "240 triệu gốc"
+          },
+          {
+            "label": "Dự phòng + Tái đầu tư (lãi kép cong lên)",
+            "value": "Tăng vọt"
+          }
+        ]
+      },
+      "project": {
+        "name": "",
+        "ticker": ""
+      },
+      "visual_queries": [
+        "compound interest curve chart",
+        "financial books studying",
+        "modern office building"
+      ],
+      "source_ids": [
+        0
+      ],
+      "beats": [
+        {
+          "type": "statement",
+          "at": "giữ kỷ luật thép",
+          "text": "Phúc giữ kỷ luật thép với tiền mặt"
+        },
+        {
+          "type": "dots",
+          "at": "khoản chi vô bổ",
+          "count": 3,
+          "label": "Cắt chi vô bổ, đều đặn gửi ngân hàng"
+        },
+        {
+          "type": "photo",
+          "at": "tấm đệm an toàn",
+          "query": "bank vault safe money"
+        },
+        {
+          "type": "dots",
+          "at": "toàn bộ hành trình",
+          "count": 2,
+          "label": "Phúc nghĩ chỉ cần giữ tiền là đủ"
+        },
+        {
+          "type": "flow",
+          "at": "âm thầm học về",
+          "steps": [
+            "Học rủi ro",
+            "Giữ dự phòng",
+            "Thử vốn nhỏ"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "phân tích rủi ro",
+          "query": "analyzing risk financial notes"
+        },
+        {
+          "type": "statement",
+          "at": "có thể mất giá",
+          "text": "Không dồn hết tiền vào một kênh"
+        },
+        {
+          "type": "bignum",
+          "at": "số tiền rất nhỏ",
+          "value": "VỐN NHỎ",
+          "label": "Thử nghiệm an toàn sau khi có quỹ dự phòng"
+        },
+        {
+          "type": "dots",
+          "at": "chẳng có phép màu",
+          "count": 3,
+          "label": "Tháng đầu chưa có gì đột biến"
+        },
+        {
+          "type": "flow",
+          "at": "tiền lời đầu tiên",
+          "steps": [
+            "Tiền lời đầu",
+            "Không tiêu xài",
+            "Tái đầu tư"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "gộp vào đầu tư",
+          "query": "snowball rolling compound growth"
+        },
+        {
+          "type": "chart",
+          "at": "ví dụ minh hoạ",
+          "label": "Ví dụ minh hoạ: Tiết kiệm vs Tái đầu tư 10 năm"
+        },
+        {
+          "type": "dots",
+          "at": "cất két hoặc gửi",
+          "count": 2,
+          "label": "Tiết kiệm đi theo đường thẳng đều"
+        },
+        {
+          "type": "bignum",
+          "at": "gom được 240 triệu",
+          "value": "240 TRIỆU",
+          "label": "Góp 2 triệu/tháng trong 10 năm (Ví dụ minh hoạ)"
+        },
+        {
+          "type": "statement",
+          "at": "bào mòn sức mua",
+          "text": "Lạm phát âm thầm ăn mòn tiền mặt"
+        },
+        {
+          "type": "trend",
+          "at": "tái đầu tư sinh lời",
+          "label": "Mấy năm đầu chậm, về sau tăng vọt nhờ lãi kép"
+        },
+        {
+          "type": "dots",
+          "at": "độ dốc càng tăng",
+          "count": 4,
+          "label": "Lãi kép bứt tốc mạnh ở các năm sau"
+        },
+        {
+          "type": "photo",
+          "at": "bớt phải tăng ca",
+          "query": "person reading finance notebook"
+        },
+        {
+          "type": "flow",
+          "at": "góp vốn làm ăn",
+          "steps": [
+            "Góp vốn thật",
+            "Mua đất nhỏ",
+            "Tạo tài sản"
+          ]
+        },
+        {
+          "type": "dots",
+          "at": "mảnh đất nhỏ làm nền",
+          "count": 2,
+          "label": "Góp vốn làm ăn và tích sản từng bước"
+        },
+        {
+          "type": "statement",
+          "at": "không ít lần chọn sai",
+          "text": "Sai vẫn trụ vững nhờ quỹ dự phòng"
+        },
+        {
+          "type": "photo",
+          "at": "trụ vững và sửa sai",
+          "query": "shield protecting coins"
+        },
+        {
+          "type": "bignum",
+          "at": "với 5 nhân viên",
+          "value": "5 NGƯỜI",
+          "label": "Minh khởi đầu công ty nhỏ"
+        },
+        {
+          "type": "flow",
+          "at": "lên 20 người",
+          "steps": [
+            "5 nhân viên",
+            "20 người",
+            "100 người",
+            "500+ người"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "cần mẫn đi làm",
+          "query": "factory worker daily routine"
+        },
+        {
+          "type": "versus",
+          "at": "phụ thuộc hoàn toàn",
+          "left": {
+            "label": "Minh xây dựng",
+            "value": "500+ người"
+          },
+          "right": {
+            "label": "Phúc vẫn nhận",
+            "value": "1 nguồn"
+          }
+        },
+        {
+          "type": "question",
+          "at": "biến cố bất ngờ",
+          "text": "Chuyện gì xảy ra khi mất lương?"
+        }
+      ]
+    },
+    {
+      "heading": "Ngày mất việc và cú sốc phòng tổng giám đốc",
+      "key_stat": "1 câu nói",
+      "key_label": "Cắt đứt toàn bộ thu nhập hàng tháng",
+      "narration": "Một buổi sáng bình thường, quản lý gọi Phúc vào phòng riêng thông báo công ty cắt giảm nhân sự. Ôm chiếc hộp các tông đựng đồ cá nhân ngồi bệt xuống trước cổng nhà máy, tay Phúc run lên. Bao nhiêu năm gắn bó, thu nhập bỗng dưng cắt đứt chỉ trong một câu nói. Nhìn lại cuốn sổ tiết kiệm, Phúc bỗng nhận ra một sự thật phũ phàng: tiền tiết kiệm giúp cậu không chết đói vài tháng tới, nhưng toàn bộ tương lai tài chính của cậu vẫn nằm trong tay người chủ thuê mình.\n\nPhúc vội vã rải hồ sơ đi xin việc khắp nơi. Sau nhiều tuần bị từ chối hoặc im lặng không hồi âm, cậu cuối cùng cũng trúng tuyển vào một doanh nghiệp lớn khang trang bậc nhất khu vực. Ngày đầu nhận việc, nhìn toà nhà đồ sộ và hàng trăm nhân viên tấp nập, Phúc thấy nhẹ cả người.\n\nVài tiếng sau, một nhân sự tới bàn gọi Phúc lên gặp tổng giám đốc. Cậu hồi hộp đi dọc hành lang dài, bước qua cánh cửa gỗ lớn, rồi khựng lại chết lặng. Ngồi sau chiếc bàn làm việc là Minh, người anh ruột mà cậu đã xa cách nhiều năm.\n\nPhúc sững sờ hỏi anh đã làm cách nào để gây dựng được cơ ngơi hơn 500 nhân viên như vậy. Minh chỉ mỉm cười, nhắc lại ý tưởng đầu tư mà anh từng nói trong phòng trọ năm nào. Khoảnh khắc đó, bao nhiêu ký ức ùa về khiến Phúc bật khóc nức nở và nhận lỗi vì ngày xưa đã tưởng anh mình muốn phung phí số tiền cực khổ mới kiếm được.\n\nMinh bước tới ôm chặt em trai, không một lời trách móc. Minh nói thẳng mình không giàu lên nhờ một cú đánh cược may mắn nào cả. Tất cả chỉ là một vòng tròn lặp đi lặp lại suốt hai mươi năm: đi làm, tiết kiệm, học hỏi, đầu tư, chấp nhận sai lầm, rồi tái đầu tư.\n\nVậy rốt cuộc, sai lầm lớn nhất của Phúc là tiết kiệm, hay là một điều hoàn toàn khác?",
+      "bullets": [
+        "Mất việc cho thấy tiết kiệm chỉ giúp sống tạm, chưa tạo sự độc lập",
+        "Bí quyết của Minh là vòng tròn lặp lại suốt 20 năm"
+      ],
+      "quote": "Không nhờ cú ăn may nào, chỉ là vòng tròn lặp lại suốt 20 năm.",
+      "data": {
+        "type": "checklist",
+        "title": "Vòng tròn 20 năm của Minh",
+        "items": [
+          {
+            "label": "Đi làm và giữ tiết kiệm",
+            "value": "Nền móng"
+          },
+          {
+            "label": "Học hỏi, đầu tư, sửa sai, tái đầu tư",
+            "value": "Động cơ"
+          }
+        ]
+      },
+      "project": {
+        "name": "",
+        "ticker": ""
+      },
+      "visual_queries": [
+        "cardboard box laid off",
+        "corporate lobby office",
+        "executive office door"
+      ],
+      "source_ids": [
+        0
+      ],
+      "beats": [
+        {
+          "type": "photo",
+          "at": "một buổi sáng bình thường",
+          "query": "factory office manager meeting"
+        },
+        {
+          "type": "dots",
+          "at": "chiếc hộp các tông",
+          "count": 2,
+          "label": "Ôm thùng đồ cá nhân ngồi ngoài cổng"
+        },
+        {
+          "type": "statement",
+          "at": "tay phúc run lên",
+          "text": "Thu nhập mất trắng sau một buổi sáng"
+        },
+        {
+          "type": "bignum",
+          "at": "cắt đứt chỉ trong",
+          "value": "1 CÂU NÓI",
+          "label": "Thu nhập bao năm biến mất ngay lập tức"
+        },
+        {
+          "type": "dots",
+          "at": "giúp cậu không chết",
+          "count": 2,
+          "label": "Tiết kiệm chỉ đủ lo vài tháng trước mắt"
+        },
+        {
+          "type": "statement",
+          "at": "nằm trong tay người",
+          "text": "Tiết kiệm giúp sống tạm, vẫn phụ thuộc lương"
+        },
+        {
+          "type": "flow",
+          "at": "rải hồ sơ đi xin",
+          "steps": [
+            "Nộp hồ sơ",
+            "Bị từ chối",
+            "Chờ đợi"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "im lặng không hồi âm",
+          "query": "rejected resume stack desk"
+        },
+        {
+          "type": "photo",
+          "at": "doanh nghiệp lớn khang",
+          "query": "modern glass office building"
+        },
+        {
+          "type": "dots",
+          "at": "hàng trăm nhân viên",
+          "count": 4,
+          "label": "Công ty mới quy mô lớn bậc nhất khu vực"
+        },
+        {
+          "type": "flow",
+          "at": "gọi phúc lên gặp",
+          "steps": [
+            "Nhân sự gọi",
+            "Hành lang dài",
+            "Phòng giám đốc"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "cánh cửa gỗ lớn",
+          "query": "executive wooden door office"
+        },
+        {
+          "type": "bignum",
+          "at": "người anh ruột mà",
+          "value": "ANH RUỘT",
+          "label": "Sếp tổng giám đốc chính là anh Minh"
+        },
+        {
+          "type": "bignum",
+          "at": "cơ ngơi hơn 500",
+          "value": "500+",
+          "label": "Nhân viên trong cơ ngơi Minh gây dựng"
+        },
+        {
+          "type": "statement",
+          "at": "phòng trọ năm nào",
+          "text": "Ý tưởng đầu tư bị từ chối năm xưa"
+        },
+        {
+          "type": "photo",
+          "at": "bật khóc nức nở",
+          "query": "two brothers reunion hug"
+        },
+        {
+          "type": "dots",
+          "at": "tiền cực khổ mới",
+          "count": 2,
+          "label": "Hiểu lầm nhiều năm được hoá giải"
+        },
+        {
+          "type": "dots",
+          "at": "không một lời trách móc",
+          "count": 2,
+          "label": "Không trách móc, chỉ chia sẻ sự thật"
+        },
+        {
+          "type": "flow",
+          "at": "vòng tròn lặp đi",
+          "steps": [
+            "Đi làm",
+            "Tiết kiệm",
+            "Học & Đầu tư",
+            "Tái đầu tư"
+          ]
+        },
+        {
+          "type": "photo",
+          "at": "chấp nhận sai lầm",
+          "query": "learning from mistakes chart"
+        },
+        {
+          "type": "question",
+          "at": "sai lầm lớn nhất",
+          "text": "Tiết kiệm sai hay dừng lại mới sai?"
+        }
+      ]
+    },
+    {
+      "heading": "Nền móng, 4 nguyên tắc và chuyến về quê giáp Tết",
+      "key_stat": "4 điều",
+      "key_label": "Nguyên tắc tránh mất tiền cho người mới",
+      "narration": "Ngồi xuống cạnh em, Minh nói một câu mà Phúc nhớ suốt đời: tiết kiệm chưa bao giờ là sai lầm, tiết kiệm chính là nền móng đã cứu hai anh em từ thời đói ăn và dạy Phúc tính kỷ luật. Điều Phúc bỏ lỡ không phải là tiền tiết kiệm, mà là cậu đã dừng lại ngay ở vạch xuất phát đó. Chỉ tiết kiệm giúp bạn sống sót qua biến cố, còn kết hợp tiết kiệm với đầu tư mới giúp bạn tự do và gây dựng tương lai.\n\nMinh chỉ ra 4 điều tối kỵ cho người mới trước khi bỏ đồng tiền đầu tiên. Thứ nhất, đừng bao giờ đầu tư số tiền bạn cần để ăn uống, trả tiền trọ vào ngày mai. Thứ hai, đừng dồn hết tài sản vào một chỗ duy nhất, hãy đa dạng hoá, tức là chia tiền ra nhiều giỏ khác nhau để lỡ một giỏ rơi thì vẫn còn chỗ dựa. Thứ ba, đừng tin lời hứa kiếm tiền dễ dàng hay giàu nhanh sau một đêm. Và thứ tư, đừng bao giờ nhầm lẫn giữa đầu tư bài bản với trò cờ bạc đỏ đen.\n\nMinh mời Phúc vào công ty làm việc, không phải vì thương hại, mà vì cậu cần một người có tính kỷ luật thép và kinh nghiệm thực chiến như em mình. Từ ngày đó, Phúc vừa giữ thói quen tiết kiệm, vừa bắt đầu học đầu tư từ con số không. Cậu học về rủi ro, học cách kiên nhẫn khi thị trường lên xuống, và hiểu rằng tiết kiệm là tấm khiên, còn đầu tư là vũ khí đi đường dài.\n\nMột dịp gần Tết nhiều năm sau, hai anh em lái xe về lại xóm nhỏ ven sông miền Tây, đứng trước căn nhà lá cũ năm xưa. Nhìn mái nhà bạc màu, Phúc cười trong nước mắt, tiếc rằng giá như mình nghe lời anh sớm hơn. Minh chỉ mỉm cười vỗ vai em: chưa bao giờ là quá muộn để học, miễn là bắt đầu đúng cách ngay từ hôm nay. Hai anh em cùng khởi đầu từ hai bàn tay trắng, không có tiền tỷ trong túi, thứ duy nhất tách đôi cuộc đời họ chính là những quyết định lặp đi lặp lại mỗi ngày.",
+      "bullets": [
+        "Không đầu tư tiền sinh hoạt ngày mai",
+        "Đa dạng hoá: không dồn hết tài sản vào 1 chỗ",
+        "Không tin lời hứa kiếm tiền dễ, giàu nhanh",
+        "Không nhầm lẫn đầu tư với cờ bạc"
+      ],
+      "quote": "Tiết kiệm giúp sống sót. Tiết kiệm + đầu tư giúp gây dựng.",
+      "data": {
+        "type": "checklist",
+        "title": "4 nguyên tắc sống còn khi đầu tư",
+        "items": [
+          {
+            "label": "Không dùng tiền ăn trọ ngày mai",
+            "value": "Điều 1"
+          },
+          {
+            "label": "Đa dạng hoá, không dồn 1 chỗ",
+            "value": "Điều 2"
+          },
+          {
+            "label": "Tránh lời hứa tiền dễ kiếm",
+            "value": "Điều 3"
+          },
+          {
+            "label": "Không nhầm đầu tư với cờ bạc",
+            "value": "Điều 4"
+          }
+        ]
+      },
+      "project": {
+        "name": "",
+        "ticker": ""
+      },
+      "visual_queries": [
+        "shield and sword finance",
+        "eggs multiple baskets",
+        "tet yellow apricot blossom countryside"
+      ],
+      "source_ids": [
+        0
+      ],
+      "beats": [
+        {
+          "type": "statement",
+          "at": "ngồi xuống cạnh em",
+          "text": "Tiết kiệm là nền móng, không phải sai lầm"
+        },
+        {
+          "type": "dots",
+          "at": "chưa bao giờ là",
+          "count": 2,
+          "label": "Tiết kiệm là bước đệm quan trọng đầu tiên"
+        },
+        {
+          "type": "dots",
+          "at": "cứu hai anh em",
+          "count": 2,
+          "label": "Dạy tính kỷ luật và bảo vệ bản thân"
+        },
+        {
+          "type": "photo",
+          "at": "điều phúc bỏ lỡ",
+          "query": "runner starting line waiting"
+        },
+        {
+          "type": "bignum",
+          "at": "vạch xuất phát đó",
+          "value": "NỀN MÓNG",
+          "label": "Sai lầm là dừng lại ngay vạch xuất phát"
+        },
+        {
+          "type": "versus",
+          "at": "sống sót qua biến cố",
+          "left": {
+            "label": "Chỉ tiết kiệm",
+            "value": "1 bước sống"
+          },
+          "right": {
+            "label": "Thêm đầu tư",
+            "value": "2 bước xây"
+          }
+        },
+        {
+          "type": "flow",
+          "at": "4 điều tối kỵ",
+          "steps": [
+            "Giữ tiền ăn mai",
+            "Đa dạng hoá",
+            "Tránh lãi ảo",
+            "Không cờ bạc"
+          ]
+        },
+        {
+          "type": "dots",
+          "at": "cần để ăn uống",
+          "count": 2,
+          "label": "Không đụng vào tiền sinh hoạt thiết yếu"
+        },
+        {
+          "type": "photo",
+          "at": "hãy đa dạng hoá",
+          "query": "eggs separated baskets diversification"
+        },
+        {
+          "type": "statement",
+          "at": "lỡ một giỏ rơi",
+          "text": "Đa dạng hoá để luôn còn chỗ dựa"
+        },
+        {
+          "type": "dots",
+          "at": "kiếm tiền dễ dàng",
+          "count": 3,
+          "label": "Tránh bẫy hứa hẹn giàu nhanh sau 1 đêm"
+        },
+        {
+          "type": "photo",
+          "at": "trò cờ bạc đỏ đen",
+          "query": "dice gambling risk warning"
+        },
+        {
+          "type": "flow",
+          "at": "mời phúc vào công ty",
+          "steps": [
+            "Kỷ luật thép",
+            "Kinh nghiệm thật",
+            "Bắt đầu học"
+          ]
+        },
+        {
+          "type": "dots",
+          "at": "tính kỷ luật thép",
+          "count": 3,
+          "label": "Kỷ luật và kinh nghiệm là vốn quý của Phúc"
+        },
+        {
+          "type": "photo",
+          "at": "giữ thói quen tiết kiệm",
+          "query": "books and piggy bank desk"
+        },
+        {
+          "type": "flow",
+          "at": "học về rủi ro",
+          "steps": [
+            "Hiểu rủi ro",
+            "Kiên nhẫn",
+            "Đi đường dài"
+          ]
+        },
+        {
+          "type": "statement",
+          "at": "tiết kiệm là tấm khiên",
+          "text": "Tiết kiệm = Tấm khiên · Đầu tư = Vũ khí"
+        },
+        {
+          "type": "photo",
+          "at": "gần Tết nhiều năm",
+          "query": "vietnam countryside wooden house tet"
+        },
+        {
+          "type": "dots",
+          "at": "căn nhà lá cũ",
+          "count": 2,
+          "label": "Trở về nơi hai anh em từng thiếu ăn"
+        },
+        {
+          "type": "dots",
+          "at": "giá như mình nghe lời",
+          "count": 2,
+          "label": "Chưa bao giờ là quá muộn để bắt đầu"
+        },
+        {
+          "type": "statement",
+          "at": "miễn là bắt đầu",
+          "text": "Chưa bao giờ là quá muộn để học"
+        },
+        {
+          "type": "bignum",
+          "at": "không có tiền tỷ",
+          "value": "0 -> TỰ DO",
+          "label": "Không bắt đầu bằng tiền tỷ, bắt đầu từ quyết định"
+        }
+      ]
+    }
+  ],
+  "outro": "Hãy tự hỏi mình một câu ngay lúc này: bạn đang giữ tiền trong két cho yên tâm, hay đã bắt đầu học cách để tiền làm việc cho mình? Khoảng cách giữa vị trí bạn đứng hôm nay và mười năm nữa không nằm ở một cú trúng mánh nào cả, mà nằm ở một quyết định đúng lặp lại đều đặn suốt nhiều năm. Tiết kiệm để xây nền móng vững chắc, học đầu tư để xây tương lai lâu dài. Bạn đang đi con đường của ai: comment số 1 nếu giống Phúc đang ưu tiên giữ tiền mặt, hoặc comment số 2 nếu giống Minh vừa giữ quỹ dự phòng vừa học đầu tư. Nếu câu chuyện này cho bạn một góc nhìn mới, hãy đăng ký Smart Penguin Insights để đồng hành cùng tụi mình ở những video tiếp theo.",
+  "shorts": [
+    1,
+    3
+  ],
+  "short_hooks": {
+    "1": "Có tiền tiết kiệm rồi, có nên đầu tư?",
+    "3": "Tiết kiệm cả đời vẫn sợ 1 ngày mất việc?"
+  },
+  "short_spans": [
+    {
+      "from": "Thế nhưng đúng lúc vừa có tiền, Minh lại nghĩ tới một bước đi khác."
+    },
+    {
+      "from": "Một buổi sáng bình thường, quản lý gọi Phúc vào phòng riêng thông báo công ty cắt giảm nhân sự."
+    }
+  ],
+  "thumb_stat": "500+",
+  "thumb_text": "Em làm thuê cho anh?",
+  "thumb_tag": "TIẾT KIỆM HAY ĐẦU TƯ",
+  "thumb_kicker": "Cùng xuất phát từ số 0",
+  "thumb_points": [],
+  "thumb_vs": [],
+  "thumb_before": null,
+  "thumb_after": null,
+  "thumb_style": ""
+}

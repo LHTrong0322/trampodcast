@@ -9,4 +9,4 @@ Cách dùng khi viết kịch bản (cả clone dịch 100% lẫn học khung):
 
 ## Các dòng lõi
 
-(chưa có dòng nào: Trọng thêm dần, mỗi dòng một ý, kèm ngày)
+- Tiết kiệm chỉ giúp bạn sống sót qua biến cố; chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn. (07/12/2026)
