@@ -1,0 +1,5003 @@
+{
+ "kind": "story",
+ "title": "Vì sao bạn làm việc chăm chỉ mà vẫn không giàu có?",
+ "lines": [
+  {
+   "text": "Hai người bạn cùng 25 tuổi, cùng lương 20 triệu. 10 năm sau, cả hai cùng bị cắt giảm nhân sự.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Hai người bạn",
+       "anim": "right",
+       "idle": "breathe"
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "cùng lương",
+       "anim": "pop",
+       "idle": "bounce"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cùng 25 tuổi",
+       "x": 0.3,
+       "y": 0.15,
+       "at": "cùng 25 tuổi",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Lương 20 triệu",
+       "x": 0.7,
+       "y": 0.15,
+       "at": "20 triệu",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "10",
+       "text": "năm sau",
+       "color": "#E2504C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "low",
+     "at": "10",
+     "_num": true
+    },
+    {
+     "kind": "scene",
+     "set": "layoff_hallway",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "shake"
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "cắt giảm nhân sự",
+       "anim": "right",
+       "idle": "breathe"
+      },
+      {
+       "id": "layoff_box",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.28,
+       "at": "cắt giảm nhân sự",
+       "anim": "drop",
+       "idle": "none"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cùng mất việc",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cắt giảm nhân sự",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high",
+     "at": "cắt giảm nhân sự"
+    }
+   ]
+  },
+  {
+   "text": "Người trông thành đạt hơn, xe đẹp, căn hộ sang, lại là người rơi vào khủng hoảng. Người kia vẫn bình tĩnh.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "sports_car",
+       "x": 0.18,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "xe đẹp",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "luxury_apartment",
+       "x": 0.82,
+       "y": 0.9,
+       "h": 0.36,
+       "at": "căn hộ sang",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nhìn rất sang",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "thành đạt hơn",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hết video, bạn sẽ biết 3 cái bẫy khiến người làm chăm vẫn kẹt tiền, và 4 việc nhỏ để biến lương thành tài sản.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Hết video bạn sẽ biết",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "3 cái bẫy",
+       "icon": "mouse_trap",
+       "big": "3",
+       "text": "Bẫy khiến kẹt tiền",
+       "count": true,
+       "color": "#E2504C"
+      },
+      {
+       "at": "4 việc nhỏ",
+       "icon": "seedling",
+       "big": "4",
+       "text": "Việc nhỏ tạo tài sản",
+       "count": true,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.62,
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Quay lại rồi nè!",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "quay trở lại",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Gọi hai người bạn đó là Hoàng và Nam. Câu chuyện là giả định, nhưng chắc bạn sẽ thấy rất quen.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Kiếm tiền khác với giàu có",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 1/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "office",
+     "at": "người bạn đó",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Nam",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hai người bạn",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "người bạn đó",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "at": "giả định",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": true
+      },
+      {
+       "id": "question",
+       "x": 0.5,
+       "y": 0.55,
+       "h": 0.3,
+       "at": "rất quen",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chuyện có thật?",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "giả định",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tháng lương đầu, Hoàng tự thưởng một chiếc điện thoại mới.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "phone_store",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "phone_up",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "điện thoại mới",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thưởng cho mình",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "tự thưởng",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nam cũng tiêu một ít, nhưng bắt đầu để dành quỹ dự phòng. Ba năm sau, cả hai được tăng lương.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.7,
+       "y": 0.82,
+       "h": 0.3,
+       "at": "quỹ dự phòng",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chắc chắn trước",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "để dành",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "office",
+     "at": "Ba năm sau",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nam/happy",
+       "x": 0.75,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      },
+      {
+       "id": "calendar",
+       "x": 0.5,
+       "y": 0.7,
+       "h": 0.3,
+       "at": "Ba năm sau",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "3 năm sau",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Ba năm sau",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Cả hai lên lương",
+       "x": 0.5,
+       "y": 0.24,
+       "at": "tăng lương",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hoàng mua ô tô trả góp. Nam vẫn đi xe máy cũ, phần lương tăng thêm đem đầu tư dài hạn.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "car_showroom",
+      "things": [
+       {
+        "id": "hoang/proud",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "car",
+        "x": 0.7,
+        "y": 0.88,
+        "h": 0.3,
+        "at": "ô tô",
+        "anim": "right",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Tiêu cho vẻ ngoài",
+      "labelColor": "#E2504C",
+      "labelAt": "ô tô trả góp"
+     },
+     "bottom": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "seedling",
+        "x": 0.68,
+        "y": 0.88,
+        "h": 0.25,
+        "at": "đầu tư dài hạn",
+        "anim": "pop",
+        "idle": "float",
+        "flip": false
+       }
+      ],
+      "label": "Gieo cho tương lai",
+      "labelColor": "#2E9D5B",
+      "labelAt": "đầu tư dài hạn"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Năm năm sau, Hoàng lên căn hộ cao cấp. Nam thì bận rộn xây thêm một nguồn thu nhập ngoài giờ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "luxury_apartment",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "căn hộ cao cấp",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "5 năm sau",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "Năm năm sau",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "office",
+     "at": "Nam thì bận rộn",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.68,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "nguồn thu nhập",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "money_tree",
+       "x": 0.88,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "ngoài giờ",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thêm đường tiền",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "xây thêm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cùng chăm chỉ, cùng cơ hội. Vậy khác biệt ở đâu? Ở hai khái niệm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      },
+      {
+       "id": "question",
+       "x": 0.5,
+       "y": 0.6,
+       "h": 0.3,
+       "at": "khác biệt",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cùng cố gắng",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "Cùng chăm chỉ",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "at": "hai khái niệm",
+     "things": [
+      {
+       "id": "penguin/idea",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thu nhập",
+       "x": 0.25,
+       "y": 0.2,
+       "at": "hai khái niệm",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Net worth",
+       "x": 0.75,
+       "y": 0.2,
+       "at": "hai khái niệm",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "Vậy khác biệt ở đâu",
+    "pose": "think",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Thu nhập là số tiền bạn kiếm được.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.33,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.7,
+       "y": 0.82,
+       "h": 0.32,
+       "at": "số tiền",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thu nhập",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "Thu nhập",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Tiền vào túi",
+       "x": 0.6,
+       "y": 0.24,
+       "at": "kiếm được",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Net worth, hay tài sản ròng, là những gì bạn sở hữu sau khi trừ hết nợ.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Net worth = tài sản trừ nợ",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "tài sản ròng",
+       "icon": "scale",
+       "text": "Net worth",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "sở hữu",
+       "icon": "money_bag",
+       "text": "Tài sản bạn có",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "trừ hết nợ",
+       "icon": "credit_card",
+       "text": "Trừ đi khoản nợ",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Người kiếm 100 triệu mỗi tháng mà tiêu hết, nợ nhiều, chưa chắc vững hơn người kiếm 30 triệu nhưng tích luỹ đều.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "trade_night",
+      "things": [
+       {
+        "id": "hoang/stressed",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "shake",
+        "flip": false
+       },
+       {
+        "id": "wallet_empty",
+        "x": 0.7,
+        "y": 0.88,
+        "h": 0.25,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "100 triệu, nợ",
+      "labelColor": "#E2504C",
+      "labelAt": "100 triệu"
+     },
+     "bottom": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "piggy_bank",
+        "x": 0.7,
+        "y": 0.88,
+        "h": 0.25,
+        "anim": "pop",
+        "idle": "bounce",
+        "flip": false
+       }
+      ],
+      "label": "30 triệu, tích luỹ",
+      "labelColor": "#2E9D5B",
+      "labelAt": "30 triệu"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Và nếu chỉ chăm chỉ là đủ giàu, thì những cô chú nông dân, công nhân xây dựng, shipper đã là những người giàu nhất thế giới.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "farmer",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "construction_worker",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "công nhân xây dựng",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "shipper",
+       "x": 0.8,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "shipper",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giàu nhất thế giới?",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "giàu nhất thế giới",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Thị trường trả tiền theo kỹ năng, nhu cầu và quyền sở hữu, không phải theo độ vất vả.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Thị trường trả tiền cho",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "kỹ năng",
+       "icon": "books",
+       "text": "Kỹ năng hiếm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "nhu cầu",
+       "icon": "crowd_cheer",
+       "text": "Nhiều người cần",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "quyền sở hữu",
+       "icon": "stock_certificate",
+       "text": "Sở hữu tài sản",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "at": "không phải theo",
+     "things": [
+      {
+       "id": "penguin/shrug",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vất vả chưa đủ",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "độ vất vả",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cái bẫy đầu tiên tên là lạm phát lối sống, lifestyle inflation.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Bẫy 1: lạm phát lối sống",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 2/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hamster_wheel",
+       "x": 0.78,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "tên là",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bẫy số 1",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Cái bẫy",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low",
+     "at": "tên là"
+    }
+   ]
+  },
+  {
+   "text": "Lương 10 triệu, bạn nghĩ lên 20 triệu là hết lo.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Lương tăng gấp đôi, hết lo?",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "Lương 10 triệu",
+       "icon": "dollar_stack",
+       "big": "10 triệu",
+       "text": "Lương hiện tại",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "lên 20 triệu",
+       "icon": "money_bag",
+       "big": "20 triệu",
+       "text": "Tưởng là hết lo",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng khi lên 20 triệu, bạn muốn căn hộ đẹp hơn, điện thoại mới hơn, nhà hàng xịn hơn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "20 triệu",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "20 triệu",
+       "x": 0.7,
+       "y": 0.45,
+       "at": "20 triệu",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lên 50 triệu, mong muốn cũng lên theo để xứng với đẳng cấp của mình.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "car_showroom",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "sports_car",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.38,
+       "at": "mong muốn",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "50 triệu",
+       "x": 0.3,
+       "y": 0.15,
+       "at": "Lên 50 triệu",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Xứng đẳng cấp?",
+       "x": 0.7,
+       "y": 0.18,
+       "at": "đẳng cấp",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lương gấp mấy lần mà vẫn thấy thiếu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "fomo/facepalm",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "wallet_empty",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "vẫn thấy thiếu",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vẫn thiếu",
+       "x": 0.7,
+       "y": 0.2,
+       "at": "vẫn thấy thiếu",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đó là rat race, vòng quay chuột: chạy rất nhanh mà vẫn đứng yên một chỗ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "hamster_wheel",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.55,
+       "at": "Đó là",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      },
+      {
+       "id": "hoang/stressed",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.35,
+       "anim": "up",
+       "idle": "shake",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Rat race",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "rat race",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Lương tăng không giúp bạn thoát ra, bạn chỉ đổi sang một vòng quay đắt tiền hơn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hamster_wheel",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "thoát ra",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không thoát được",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "thoát ra",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tệ hơn, xã hội lại vỗ tay cho những nâng cấp đó. Chiếc xe sang thì trăm người thấy.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "crowd_cheer",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "up",
+       "idle": "bounce"
+      },
+      {
+       "id": "luxury_apartment",
+       "x": 0.2,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "nâng cấp đó",
+       "anim": "left",
+       "idle": "none"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Xã hội vỗ tay",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "vỗ tay",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "Tệ hơn",
+    "pose": "shrug",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Tài khoản đầu tư đang lớn thì không ai thấy.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "fomo/ask",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "stock_account_app",
+       "x": 0.65,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "đang lớn",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "seedling",
+       "x": 0.85,
+       "y": 0.88,
+       "h": 0.22,
+       "at": "đang lớn",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không ai thấy",
+       "x": 0.6,
+       "y": 0.15,
+       "at": "không ai thấy",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhìn lại chiếc ô tô 800 triệu trả góp của Hoàng: ngoài tiền góp, còn xăng, bảo hiểm, gửi xe, bảo dưỡng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "car_showroom",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "car",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "chiếc ô tô",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "800 triệu",
+       "x": 0.72,
+       "y": 0.2,
+       "at": "800 triệu",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Món đồ không chỉ tốn tiền lúc mua, mà còn tốn tiền mỗi tháng sau đó.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "phone_store",
+      "things": [
+       {
+        "id": "fomo/happy",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "credit_card",
+        "x": 0.7,
+        "y": 0.75,
+        "h": 0.25,
+        "at": "lúc mua",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Mua một lần",
+      "labelColor": "#2E9D5B",
+      "labelAt": "lúc mua"
+     },
+     "bottom": {
+      "set": "diner_booth",
+      "things": [
+       {
+        "id": "fomo/cry",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "shake",
+        "flip": false
+       },
+       {
+        "id": "calendar",
+        "x": 0.7,
+        "y": 0.75,
+        "h": 0.25,
+        "at": "mỗi tháng",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Trả hoài trả mãi",
+      "labelColor": "#E2504C",
+      "labelAt": "mỗi tháng"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Không phải cứ mua xe, mua nhà là sai.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "sports_car",
+       "x": 0.2,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "mua xe",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "house",
+       "x": 0.82,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "mua nhà",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mua không có tội",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "là sai",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Trước món đồ đắt tiền, hãy hỏi một câu: nó giúp mình sống tốt hơn, kiếm nhiều hơn, hay chỉ giúp mình trông thành công hơn?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "fomo/ask",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "question",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "hãy hỏi",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mua để làm gì?",
+       "x": 0.6,
+       "y": 0.14,
+       "at": "một câu",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cái bẫy thứ hai khó thấy hơn: nghĩ rằng vài triệu mỗi tháng thì chẳng thay đổi được gì.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Bẫy 2: quên sức mạnh của thời gian",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 3/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.45,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "mouse_trap",
+       "x": 0.78,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "bẫy",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nhỏ mà ngấm",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "khó thấy hơn",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low",
+     "at": "hơn: nghĩ"
+    }
+   ]
+  },
+  {
+   "text": "Hoàng tiêu thêm 5 triệu cho đồ không thật cần.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "phone_store",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "phone_up",
+       "x": 0.68,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "đồ không thật cần",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "credit_card",
+       "x": 0.2,
+       "y": 0.88,
+       "h": 0.22,
+       "at": "tiêu thêm",
+       "anim": "left",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "5 triệu",
+       "x": 0.62,
+       "y": 0.18,
+       "at": "5 triệu",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nam đem 5 triệu đó bỏ đều vào một quỹ index fund, quỹ mua cả rổ cổ phiếu lớn như S&P 500 hay VN30.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "index_fund",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.38,
+       "at": "index fund",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "5 triệu",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "5 triệu",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Giả sử index fund cho lợi suất trung bình 10% một năm, gần mức S&P 500 trong nhiều thập kỷ, cộng với lãi kép.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "nam/happy",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "money_tree",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.4,
+       "at": "lợi suất trung bình",
+       "anim": "pop",
+       "idle": "float"
+      },
+      {
+       "id": "logo/SPX",
+       "x": 0.75,
+       "y": 0.7,
+       "h": 0.3,
+       "at": "S&P 500",
+       "anim": "right",
+       "idle": "none"
+      }
+     ],
+     "labels": [
+      {
+       "text": "10% mỗi năm",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "10% một năm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Sau 10 năm, khoảng 1 tỷ. Sau 20 năm, khoảng 3,6 tỷ. Sau 30 năm, khoảng 10,3 tỷ.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Nam sau 10, 20, 30 năm",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "Sau 10 năm",
+       "icon": "seedling",
+       "big": "1 tỷ",
+       "text": "sau 10 năm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "Sau 20 năm",
+       "icon": "money_bag",
+       "big": "3,6 tỷ",
+       "text": "sau 20 năm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "Sau 30 năm",
+       "icon": "money_tree",
+       "big": "10,3 tỷ",
+       "text": "sau 30 năm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Trong khi tiền Nam thật sự bỏ vào chỉ 1,8 tỷ. Hơn 8,5 tỷ còn lại là tiền đẻ ra tiền.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "1,8 tỷ",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vốn: 1,8 tỷ",
+       "x": 0.65,
+       "y": 0.16,
+       "at": "1,8 tỷ",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hình dung thế này: mỗi đồng Nam bỏ vào là một nhân viên nhỏ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "coin_stack",
+       "x": 0.62,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "mỗi đồng",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "research_team",
+       "x": 0.85,
+       "y": 0.92,
+       "h": 0.45,
+       "at": "nhân viên nhỏ",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "1 đồng = 1 người",
+       "x": 0.55,
+       "y": 0.14,
+       "at": "nhân viên nhỏ",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhân viên đó đi làm kiếm thêm tiền, kể cả khi Nam đi ngủ, đi chơi, đi du lịch.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "nam/sleep",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.32,
+       "at": "kiếm thêm tiền",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tiền vẫn đi làm",
+       "x": 0.55,
+       "y": 0.14,
+       "at": "kiếm thêm tiền",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đến năm thứ 10, chỉ riêng 1 tỷ đó, nếu tăng 10%, đã tự kiếm khoảng 100 triệu một năm.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Năm thứ 10: tiền tự đẻ tiền",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "1 tỷ",
+       "icon": "money_bag",
+       "big": "1 tỷ",
+       "text": "vốn tích lũy",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "tăng 10%",
+       "icon": "candles_up",
+       "big": "+10%",
+       "text": "lợi suất một năm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "100 triệu",
+       "icon": "dollar_stack",
+       "big": "100 triệu",
+       "text": "tiền kiếm được mỗi năm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chỉ khi bạn tạo được nguồn thu nhập thụ động như vậy, bạn mới thật sự có tự do.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_tree",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "thu nhập thụ động",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cây tự ra tiền",
+       "x": 0.55,
+       "y": 0.14,
+       "at": "thu nhập thụ động",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tất nhiên, vì lạm phát, 10,3 tỷ của 30 năm sau sẽ không mua được nhiều như 10,3 tỷ hôm nay.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "penguin/shrug",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "shopping_cart",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.38,
+       "at": "lạm phát",
+       "anim": "right",
+       "idle": "shake"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lạm phát ăn mòn",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "lạm phát",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "row",
+     "items": [
+      {
+       "big": "10,3",
+       "text": "tỷ",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "30",
+       "text": "năm sau",
+       "color": "#FFC93C",
+       "at": "30",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "10,3",
+       "text": "tỷ hôm nay",
+       "color": "#FFC93C",
+       "at": "10,3",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "10,3",
+     "_num": true
+    }
+   ],
+   "cameo": {
+    "at": "Tất nhiên",
+    "pose": "shrug",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Nhưng để 1,8 tỷ đó nằm im thì nó còn mỏng đi nhiều hơn.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "hoang/stressed",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "safe",
+        "x": 0.66,
+        "y": 0.9,
+        "h": 0.28,
+        "at": "1,8 tỷ",
+        "anim": "right",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "1,8 tỷ nằm im",
+      "labelColor": "#FFC93C",
+      "labelAt": "1,8 tỷ"
+     },
+     "bottom": {
+      "set": "city_night",
+      "things": [
+       {
+        "id": "nam/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "shopping_cart",
+        "x": 0.66,
+        "y": 0.9,
+        "h": 0.28,
+        "at": "mỏng đi",
+        "anim": "right",
+        "idle": "shake",
+        "flip": false
+       }
+      ],
+      "label": "Mỏng dần",
+      "labelColor": "#E2504C",
+      "labelAt": "mỏng đi"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bài học ở đây: thời gian phóng to những quyết định nhỏ. Vấn đề là não người thích phần thưởng ngay.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "magnifier",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "phóng to",
+       "anim": "right",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nhỏ thành khổng lồ",
+       "x": 0.55,
+       "y": 0.14,
+       "at": "phóng to",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Mua ngay trả sau, trả góp 0%, sale chớp nhoáng, chỉ còn 1 sản phẩm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "phone_store",
+     "things": [
+      {
+       "id": "fomo/phone",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "phone_up",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "Mua ngay",
+       "anim": "pop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mua ngay trả sau",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Mua ngay",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Cái bẫy trả góp",
+     "layout": "single",
+     "source": "",
+     "items": [
+      {
+       "at": "trả góp 0%",
+       "icon": "credit_card",
+       "big": "0%",
+       "text": "Trả góp nhưng nợ vẫn nợ",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high",
+     "at": "trả góp 0%"
+    },
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "fomo/shock",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "shake"
+      },
+      {
+       "id": "megaphone",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "sale chớp nhoáng",
+       "anim": "right",
+       "idle": "bounce"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sale chớp nhoáng",
+       "x": 0.5,
+       "y": 0.13,
+       "at": "sale chớp nhoáng",
+       "color": "#E2504C"
+      },
+      {
+       "text": "Chỉ còn 1!",
+       "x": 0.7,
+       "y": 0.25,
+       "at": "chỉ còn 1",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low",
+     "at": "sale chớp nhoáng"
+    }
+   ],
+   "cameo": {
+    "at": "chỉ còn 1",
+    "pose": "shock",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Với dân đầu tư, đó là cảm giác FOMO khi một mã vừa tăng 50%.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "fomo/shock",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "shake"
+      },
+      {
+       "id": "candles_up",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "tăng 50%",
+       "anim": "pop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vừa tăng +50%",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tăng 50%",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Sợ lỡ tàu",
+       "x": 0.3,
+       "y": 0.24,
+       "at": "FOMO",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "FOMO",
+    "pose": "popcorn",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Một mẹo đơn giản: quy tắc 72 giờ. Muốn mua món đắt mà không cần thiết, chờ 3 ngày.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Quy tắc 72 giờ",
+     "layout": "single",
+     "source": "",
+     "items": [
+      {
+       "at": "72 giờ",
+       "icon": "clock_72h",
+       "big": "72 giờ",
+       "text": "chờ trước khi mua món đắt",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Còn muốn, đủ tiền, hiểu rõ giá trị thì mua.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "phone_store",
+     "things": [
+      {
+       "id": "hoang/proud",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "clipboard_checklist",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "đủ tiền",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đủ 3 ô thì mua",
+       "x": 0.55,
+       "y": 0.14,
+       "at": "thì mua",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hết muốn, bạn vừa tiết kiệm được tiền mà không phải làm thêm giờ nào.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "beach",
+     "things": [
+      {
+       "id": "penguin/thumbs_up",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "tiết kiệm được tiền",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Có tiền miễn phí",
+       "x": 0.55,
+       "y": 0.14,
+       "at": "tiết kiệm được tiền",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng không phải ai cũng dư sẵn 5 triệu mỗi tháng để đầu tư.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Bẫy 3: thu nhập chỉ đến từ giờ làm",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 4/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "fomo/ask",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "wallet_empty",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.32,
+       "at": "5 triệu",
+       "anim": "drop",
+       "idle": "shake",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "5 triệu/tháng",
+       "x": 0.68,
+       "y": 0.2,
+       "at": "5 triệu",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low",
+     "at": "cũng dư"
+    }
+   ]
+  },
+  {
+   "text": "Cái bẫy thứ ba nằm ở cách bạn kiếm tiền.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "mouse_trap",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "bẫy thứ ba",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bẫy số 3",
+       "x": 0.7,
+       "y": 0.18,
+       "at": "bẫy thứ ba",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Thử hỏi: nếu mai bạn nghỉ làm, thu nhập còn chảy về bao lâu?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "beach",
+     "things": [
+      {
+       "id": "fomo/think",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hourglass",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.32,
+       "at": "nghỉ làm",
+       "anim": "drop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "question",
+       "x": 0.55,
+       "y": 0.5,
+       "h": 0.25,
+       "at": "bao lâu",
+       "anim": "up",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tiền còn chảy?",
+       "x": 0.65,
+       "y": 0.15,
+       "at": "thu nhập",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "Thử hỏi",
+    "pose": "think",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Với đa số, đi làm thì có tiền, nghỉ thì hết. Đó là thu nhập chủ động.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "office",
+      "things": [
+       {
+        "id": "fomo/happy",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "bounce",
+        "flip": false
+       },
+       {
+        "id": "money_bag",
+        "x": 0.35,
+        "y": 0.85,
+        "h": 0.25,
+        "at": "có tiền",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Đi làm: có tiền",
+      "labelColor": "#7BE0A0",
+      "labelAt": "đi làm"
+     },
+     "bottom": {
+      "set": "diner_booth",
+      "things": [
+       {
+        "id": "fomo/cry",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "shake",
+        "flip": false
+       },
+       {
+        "id": "wallet_empty",
+        "x": 0.65,
+        "y": 0.85,
+        "h": 0.25,
+        "at": "nghỉ thì hết",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Nghỉ: hết sạch",
+      "labelColor": "#E2504C",
+      "labelAt": "nghỉ thì hết"
+     },
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hamster_wheel",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.38,
+       "at": "Đó là thu nhập chủ động",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chạy mới có tiền",
+       "x": 0.7,
+       "y": 0.18,
+       "at": "thu nhập chủ động",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "at": "Đó là thu nhập chủ động",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Không có gì sai, công việc tốt là nền móng để tích vốn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "penguin/thumbs_up",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.68,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "nền móng",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      },
+      {
+       "id": "coin_stack",
+       "x": 0.85,
+       "y": 0.88,
+       "h": 0.22,
+       "at": "tích vốn",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đi làm = vốn gốc",
+       "x": 0.62,
+       "y": 0.16,
+       "at": "nền móng",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng ai cũng chỉ có 24 giờ, không ai làm ra giờ thứ 25. Lối ra là đòn bẩy.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Ai cũng chỉ có 24 giờ",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "24 giờ",
+       "icon": "clock",
+       "big": "24 giờ",
+       "text": "Mỗi ngày của mọi người",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "giờ thứ 25",
+       "icon": "hourglass",
+       "big": "Giờ 25?",
+       "text": "Không ai làm ra được",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high",
+     "at": "24 giờ"
+    },
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "things": [
+      {
+       "id": "penguin/idea",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "ladder",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.45,
+       "at": "Lối ra là đòn bẩy",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đòn bẩy",
+       "x": 0.7,
+       "y": 0.16,
+       "at": "đòn bẩy",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "at": "Lối ra là đòn bẩy",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Một giáo viên dạy kèm 1 giờ được 300 nghìn. Muốn 3 triệu thì dạy 10 giờ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "tutor_teacher",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "clock",
+       "x": 0.68,
+       "y": 0.6,
+       "h": 0.25,
+       "at": "1 giờ",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.8,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "300 nghìn",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "1 giờ = 300 nghìn",
+       "x": 0.65,
+       "y": 0.15,
+       "at": "1 giờ",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "title": "Dạy kèm: tiền theo giờ",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "Muốn 3 triệu",
+       "icon": "money_bag",
+       "big": "3 triệu",
+       "text": "Mục tiêu một ngày",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "dạy 10 giờ",
+       "icon": "clock",
+       "big": "10 giờ",
+       "text": "Phải đứng lớp liên tục",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high",
+     "at": "Muốn 3 triệu"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng nếu làm khoá học online giá 300 nghìn và bán được cho 1.000 học viên, doanh thu là 300 triệu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "khoá học online",
+       "anim": "pop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Khoá học 300 nghìn",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "300 nghìn",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "title": "Một khoá học, nhiều người mua",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "1.000 học viên",
+       "icon": "crowd_cheer",
+       "big": "1.000",
+       "text": "học viên cùng mua",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high",
+     "at": "1.000 học viên"
+    },
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "penguin/happy",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "bounce"
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.4,
+       "at": "300 triệu",
+       "anim": "pop",
+       "idle": "bounce"
+      }
+     ],
+     "labels": [
+      {
+       "text": "300 triệu",
+       "x": 0.7,
+       "y": 0.15,
+       "at": "300 triệu",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Doanh thu",
+       "x": 0.3,
+       "y": 0.15,
+       "at": "doanh thu",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high",
+     "at": "doanh thu"
+    }
+   ]
+  },
+  {
+   "text": "Vẫn tốn công làm, quảng bá, hỗ trợ, và có thể thất bại.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "hr_room",
+     "things": [
+      {
+       "id": "penguin/sweat",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "megaphone",
+       "x": 0.62,
+       "y": 0.82,
+       "h": 0.28,
+       "at": "quảng bá",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      },
+      {
+       "id": "tombstone",
+       "x": 0.82,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "thất bại",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Việc nặng vẫn còn",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tốn công",
+       "color": "#E2504C"
+      },
+      {
+       "text": "Có thể lỗ",
+       "x": 0.78,
+       "y": 0.22,
+       "at": "thất bại",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng cách tạo giá trị đã đổi: bán kết quả cho nhiều người, không bán từng giờ cho một người.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "city_night",
+      "things": [
+       {
+        "id": "penguin/explain",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "crowd_cheer",
+        "x": 0.35,
+        "y": 0.9,
+        "h": 0.3,
+        "at": "nhiều người",
+        "anim": "up",
+        "idle": "bounce",
+        "flip": false
+       }
+      ],
+      "label": "1 kết quả, nhiều người",
+      "labelColor": "#7BE0A0",
+      "labelAt": "nhiều người"
+     },
+     "bottom": {
+      "set": "phone_store",
+      "things": [
+       {
+        "id": "tutor_teacher",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "clock",
+        "x": 0.7,
+        "y": 0.6,
+        "h": 0.22,
+        "at": "từng giờ",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "1 giờ, 1 người",
+      "labelColor": "#E2504C",
+      "labelAt": "từng giờ"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Phần mềm, sách, video, quy trình kinh doanh đều là đòn bẩy.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Đòn bẩy nhân bản được",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "Phần mềm",
+       "icon": "laptop_chart",
+       "text": "Phần mềm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "sách",
+       "icon": "books",
+       "text": "Sách, video",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "quy trình",
+       "icon": "clipboard_checklist",
+       "text": "Quy trình kinh doanh",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high",
+     "at": "Phần mềm"
+    },
+    {
+     "kind": "scene",
+     "set": "mining_cave",
+     "things": [
+      {
+       "id": "penguin/thumbs_up",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "rocket",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.38,
+       "at": "đều là đòn bẩy",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Làm 1 lần, bán nhiều lần",
+       "x": 0.62,
+       "y": 0.15,
+       "at": "đòn bẩy",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "at": "đều là đòn bẩy",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Có điều, passive income, thu nhập thụ động, không phải tiền miễn phí.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "chip_factory",
+     "things": [
+      {
+       "id": "penguin/warn",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "mouse_trap",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "không phải tiền",
+       "anim": "drop",
+       "idle": "shake",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không phải miễn phí",
+       "x": 0.65,
+       "y": 0.15,
+       "at": "không phải tiền",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhà cho thuê vẫn cần sửa, danh mục vẫn có lúc giảm. Và bạn không cần nghỉ việc để bắt đầu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "fomo/facepalm",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "house",
+       "x": 0.62,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "cần sửa",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "candles_down",
+       "x": 0.85,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "danh mục",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tốn tiền sửa",
+       "x": 0.62,
+       "y": 0.16,
+       "at": "cần sửa",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "seedling",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.32,
+       "at": "để bắt đầu",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vừa làm vừa bắt đầu",
+       "x": 0.65,
+       "y": 0.15,
+       "at": "không cần nghỉ việc",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "at": "không cần nghỉ việc",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Muốn có vốn làm đòn bẩy, trước hết phải giữ được tiền.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Hệ thống thắng ý chí",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 5/5"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "ladder",
+       "x": 0.62,
+       "y": 0.9,
+       "h": 0.38,
+       "at": "đòn bẩy",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.8,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "giữ được tiền",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giữ tiền trước",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "giữ được tiền",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low",
+     "at": "làm đòn bẩy"
+    }
+   ]
+  },
+  {
+   "text": "Hoàng nhận lương, trả hoá đơn, mua sắm, rồi mong cuối tháng còn dư. Thường thì không còn gì.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "credit_card",
+       "x": 0.6,
+       "y": 0.85,
+       "h": 0.25,
+       "at": "mua sắm",
+       "anim": "left",
+       "idle": "bounce",
+       "flip": false
+      },
+      {
+       "id": "wallet",
+       "x": 0.78,
+       "y": 0.88,
+       "h": 0.28,
+       "at": "trả hoá đơn",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mong còn dư",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "mong cuối tháng",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "wallet_empty",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "không còn gì",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hết sạch",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "không còn gì",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low",
+     "at": "Thường thì không còn gì"
+    }
+   ]
+  },
+  {
+   "text": "Nam làm ngược lại: trả cho mình trước.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "beach",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.33,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.68,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "trả cho mình trước",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Trả mình trước",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "trả cho mình trước",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Lương về là lệnh chuyển tự động đẩy một phần sang tài khoản tích luỹ, rồi mới tiêu phần còn lại.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Lương về, tích luỹ trước",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "Lương về",
+       "icon": "money_bag",
+       "text": "Lương về"
+      },
+      {
+       "at": "chuyển tự động",
+       "icon": "phone_up",
+       "text": "Lệnh chuyển tự động"
+      },
+      {
+       "at": "tài khoản tích luỹ",
+       "icon": "piggy_bank",
+       "text": "Vào tài khoản tích luỹ",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lương 20 triệu, để 10% là 2 triệu mỗi tháng, 24 triệu mỗi năm.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "10% lương mỗi tháng",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "Lương 20 triệu",
+       "icon": "money_bag",
+       "big": "20 triệu",
+       "text": "Lương mỗi tháng",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "10% là 2 triệu",
+       "icon": "piggy_bank",
+       "big": "2 triệu",
+       "text": "Để dành mỗi tháng",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "24 triệu",
+       "icon": "calendar",
+       "big": "24 triệu",
+       "text": "Dồn lại sau một năm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chưa đủ 10% thì bắt đầu 5% hay 2%. Còn nếu lương chưa đủ sống, ưu tiên tăng thu nhập trước.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "hr_room",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "seedling",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "bắt đầu 5%",
+       "anim": "pop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "10% chưa đủ",
+       "x": 0.3,
+       "y": 0.15,
+       "at": "Chưa đủ",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Bắt đầu từ 5%, 2%",
+       "x": 0.7,
+       "y": 0.15,
+       "at": "bắt đầu 5%",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "fomo/ask",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "wallet_empty",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "đủ sống",
+       "anim": "drop",
+       "idle": "shake"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lương chưa đủ sống",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "lương chưa",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low",
+     "at": "lương chưa"
+    },
+    {
+     "kind": "board",
+     "title": "Thứ tự ưu tiên",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "ưu tiên",
+       "icon": "ladder",
+       "big": "Bước 1",
+       "text": "Tăng thu nhập",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "nhập trước",
+       "icon": "seedling",
+       "big": "Bước 2",
+       "text": "Rồi mới tiết kiệm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high",
+     "at": "ưu tiên"
+    }
+   ]
+  },
+  {
+   "text": "Hoàng dựa vào ý chí. Nam dựa vào hệ thống.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "office",
+      "things": [
+       {
+        "id": "hoang/stressed",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "shake",
+        "flip": false
+       },
+       {
+        "id": "dice",
+        "x": 0.7,
+        "y": 0.85,
+        "h": 0.2,
+        "at": "ý chí",
+        "anim": "drop",
+        "idle": "bounce",
+        "flip": false
+       }
+      ],
+      "label": "Dựa ý chí",
+      "labelColor": "#E2504C",
+      "labelAt": "Hoàng dựa vào"
+     },
+     "bottom": {
+      "set": "boardroom",
+      "things": [
+       {
+        "id": "nam/calm",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "clipboard_checklist",
+        "x": 0.7,
+        "y": 0.85,
+        "h": 0.22,
+        "at": "hệ thống",
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Dựa hệ thống",
+      "labelColor": "#2E9D5B",
+      "labelAt": "Nam dựa vào"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Ý chí thay đổi theo cảm xúc, hệ thống thì chạy đều cả những ngày bạn chán đời.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "fomo/cry",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "rollercoaster",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "thay đổi theo cảm xúc",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lên xuống thất thường",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "cảm xúc",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "clock",
+       "x": 0.7,
+       "y": 0.55,
+       "h": 0.3,
+       "at": "chạy đều",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ngày nào cũng chạy",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "chạy đều",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low",
+     "at": "hệ thống thì chạy đều"
+    }
+   ],
+   "cameo": {
+    "at": "chán đời",
+    "pose": "sleepy",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Nhưng giữ tiền chưa phải bảo toàn tiền.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "penguin/shrug",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "safe",
+       "x": 0.68,
+       "y": 0.88,
+       "h": 0.36,
+       "at": "chưa phải",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giữ chưa đủ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "bảo toàn tiền",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "100 triệu để im 10 năm, lạm phát 4% một năm, sức mua chỉ còn khoảng 67,6 triệu.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Sau 10 năm, lạm phát 4%",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "100 triệu",
+       "icon": "money_bag",
+       "big": "100 triệu",
+       "text": "Tiền để im",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "lạm phát 4%",
+       "icon": "shopping_cart",
+       "big": "4%",
+       "text": "Giá tăng mỗi năm",
+       "color": "#E2504C"
+      },
+      {
+       "at": "67,6 triệu",
+       "icon": "wallet_empty",
+       "big": "67,6 triệu",
+       "text": "Sức mua còn lại",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Số dư không đổi, nhưng tiền vẫn âm thầm mỏng đi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mining_cave",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.6,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "không đổi",
+       "anim": "pop",
+       "idle": "none"
+      },
+      {
+       "id": "magnifier",
+       "x": 0.82,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "mỏng đi",
+       "anim": "right",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mỏng dần mỗi năm",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "mỏng đi",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "âm thầm",
+    "pose": "peek",
+    "side": "left",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Và đừng để ba năm tiết kiệm 200 triệu bay mất trong ba phút vì một lời hứa lãi cao trên mạng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "phone_store",
+     "things": [
+      {
+       "id": "fomo/phone",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "200 triệu",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "3 năm, 200 triệu",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "200 triệu",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "fomo/shock",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "mouse_trap",
+       "x": 0.62,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "lãi cao",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.82,
+       "y": 0.85,
+       "h": 0.28,
+       "at": "trên mạng",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lãi cao là bẫy",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "lãi cao",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low",
+     "at": "một lời hứa lãi cao"
+    }
+   ]
+  },
+  {
+   "text": "Trước mọi khoản đầu tư, kể cả một dự án đang hot, hãy hỏi 4 câu: nó tạo ra giá trị bằng cách nào, khi nào mình mất tiền, chi phí và rủi ro là gì, và mình để tiền ở đó được bao lâu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "penguin/warn",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "rocket",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "dự án đang hot",
+       "anim": "up",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Dự án đang hot",
+       "x": 0.7,
+       "y": 0.15,
+       "at": "dự án đang hot",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "4 câu hỏi trước khi đầu tư",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "tạo ra giá trị",
+       "icon": "magnifier",
+       "big": "Câu 1",
+       "text": "Tạo giá trị thế nào?",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "mình mất tiền",
+       "icon": "skull",
+       "big": "Câu 2",
+       "text": "Khi nào mình mất tiền?",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high",
+     "at": "hãy hỏi 4 câu"
+    },
+    {
+     "kind": "board",
+     "title": "4 câu hỏi, tiếp theo",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "chi phí và rủi ro",
+       "icon": "warning_sign",
+       "big": "Câu 3",
+       "text": "Chi phí và rủi ro?",
+       "color": "#E2504C"
+      },
+      {
+       "at": "được bao lâu",
+       "icon": "hourglass",
+       "big": "Câu 4",
+       "text": "Giữ tiền bao lâu?",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high",
+     "at": "chi phí và rủi ro"
+    }
+   ]
+  },
+  {
+   "text": "Không giải thích được bằng vài câu đơn giản thì chưa nên xuống tiền.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "question",
+       "x": 0.68,
+       "y": 0.85,
+       "h": 0.38,
+       "at": "chưa nên xuống tiền",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chưa hiểu thì chờ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "chưa nên xuống tiền",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hãy thật sự hiểu rõ thứ bạn đầu tư thì mới giữ lâu được.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "beach",
+     "things": [
+      {
+       "id": "penguin/thumbs_up",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "magnifier",
+       "x": 0.62,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "thứ bạn đầu tư",
+       "anim": "left",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "trophy",
+       "x": 0.8,
+       "y": 0.88,
+       "h": 0.32,
+       "at": "giữ lâu được",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hiểu rõ, giữ lâu",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "giữ lâu được",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Quay lại ngày Hoàng và Nam cùng bị cắt giảm nhân sự. Lúc đó cả hai đều kiếm 40 triệu một tháng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "layoff_hallway",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "shake"
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.6,
+       "at": "Quay lại ngày",
+       "anim": "right",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ngày bị cắt giảm",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cắt giảm nhân sự",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "at": "40 triệu một tháng",
+     "things": [
+      {
+       "id": "hoang/neutral",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "nam/neutral",
+       "x": 0.75,
+       "y": 0.94,
+       "h": 0.6,
+       "at": "40 triệu một tháng",
+       "anim": "right",
+       "idle": "breathe"
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.28,
+       "at": "40 triệu một tháng",
+       "anim": "pop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "40 triệu/tháng",
+       "x": 0.28,
+       "y": 0.14,
+       "at": "40 triệu một tháng",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "40 triệu/tháng",
+       "x": 0.72,
+       "y": 0.14,
+       "at": "40 triệu một tháng",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hoàng tiêu và trả nợ hết 38 triệu, gần như không có dự phòng. Với anh, mất việc là khủng hoảng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "hoang/stressed",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "wallet_empty",
+       "x": 0.68,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "38 triệu",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chi 38 triệu",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "38 triệu",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nam chỉ tiêu 25 triệu. Anh sống bằng quỹ dự phòng, không phải bán khoản đầu tư lúc thị trường xấu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "piggy_bank",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "25 triệu",
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chi 25 triệu",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "25 triệu",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Riêng khoản 5 triệu mỗi tháng sau 10 năm, khoảng 1 tỷ, đã đủ cho hơn 3 năm sống với mức chi đó.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Đều đặn rồi sẽ có đệm",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "5 triệu",
+       "icon": "piggy_bank",
+       "big": "5 triệu",
+       "text": "mỗi tháng",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "1 tỷ",
+       "icon": "money_bag",
+       "big": "1 tỷ",
+       "text": "sau 10 năm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "3 năm",
+       "icon": "hourglass",
+       "big": "3 năm",
+       "text": "sống không cần lương",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Mất việc vẫn đáng lo, nhưng anh có thời gian để chọn việc tiếp theo.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "nam/calm",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hourglass",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "thời gian",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Còn thời gian chọn",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "thời gian",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cùng một biến cố, hai mức tự do khác nhau.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "layoff_hallway",
+      "things": [
+       {
+        "id": "hoang/stressed",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "shake",
+        "flip": false
+       },
+       {
+        "id": "lock",
+        "x": 0.7,
+        "y": 0.88,
+        "h": 0.25,
+        "at": "Cùng một biến cố",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Bị trói tay",
+      "labelColor": "#E2504C",
+      "labelAt": "Cùng một biến cố"
+     },
+     "bottom": {
+      "set": "beach",
+      "things": [
+       {
+        "id": "nam/happy",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "key",
+        "x": 0.7,
+        "y": 0.88,
+        "h": 0.25,
+        "at": "hai mức",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Tự do chọn",
+      "labelColor": "#7BE0A0",
+      "labelAt": "hai mức"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tất nhiên, xuất phát điểm mỗi người không giống nhau, may mắn và hoàn cảnh đều có vai trò.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "penguin/shrug",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "dice",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "may mắn",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "May mắn có phần",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "may mắn",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng trong phạm vi của mình, ai cũng làm được 4 việc nhỏ: ghi lại chi tiêu 30 ngày, học tài chính 15 phút mỗi ngày, cài lệnh tự trả cho mình trước vào quỹ dự phòng và đầu tư dài hạn, và áp quy tắc 72 giờ.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Việc nhỏ ai cũng làm được",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "ghi lại chi tiêu",
+       "icon": "clipboard_checklist",
+       "big": "30 ngày",
+       "text": "Ghi lại chi tiêu",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "học tài chính",
+       "icon": "books",
+       "big": "15 phút",
+       "text": "Học tài chính mỗi ngày",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "cài lệnh tự trả",
+       "icon": "piggy_bank",
+       "big": "Tự trả",
+       "text": "Quỹ dự phòng, đầu tư",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "beach",
+     "at": "áp quy tắc",
+     "things": [
+      {
+       "id": "penguin/thumbs_up",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe"
+      },
+      {
+       "id": "clock_72h",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "72 giờ",
+       "anim": "pop",
+       "idle": "shake"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chờ 72 giờ rồi mua",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "72 giờ",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tiền không phải đích đến, tiền là công cụ mua thời gian và quyền lựa chọn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "beach",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hourglass",
+       "x": 0.62,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "mua thời gian",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "key",
+       "x": 0.8,
+       "y": 0.85,
+       "h": 0.25,
+       "at": "quyền lựa chọn",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tiền mua tự do",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "công cụ",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đây chỉ là kiến thức. Bạn đang giống Hoàng hay Nam hơn?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "question",
+       "x": 0.75,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "kiến thức",
+       "anim": "drop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chỉ là kiến thức",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "kiến thức",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Comment cho mình biết nhé.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.62,
+       "anim": "pop",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Comment nhé",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Comment",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "speaker": "penguin",
+   "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+   "shots": [
+    {
+     "kind": "subscribe",
+     "set": "studio",
+     "zoom": "none",
+     "title": "THẤY HỮU ÍCH?",
+     "likeAt": "like",
+     "subAt": "đăng ký kênh",
+     "note": "Không phải lời khuyên đầu tư",
+     "things": [
+      {
+       "id": "penguin/point_right",
+       "x": 0.26,
+       "y": 0.97,
+       "h": 0.34
+      },
+      {
+       "id": "fomo/happy",
+       "x": 0.74,
+       "y": 0.97,
+       "h": 0.3,
+       "at": "video giá trị"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wish": [],
+ "dropped": [
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 3 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 3 (không có mốc)",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 6: bỏ cú hình 2 (không có mốc)",
+  "câu 7: bỏ cú hình 2 (không có mốc)",
+  "câu 8: bỏ cú hình 2 (không có mốc)",
+  "câu 10: bỏ cú hình 2 (không có mốc)",
+  "câu 13: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 4: bỏ cú hình 2 (không có mốc)",
+  "câu 4: bỏ cú hình 3 (không có mốc)",
+  "câu 6: bỏ cú hình 2 (không có mốc)",
+  "câu 8: bỏ cú hình 2 (không có mốc)",
+  "câu 10: bỏ cú hình 2 (không có mốc)",
+  "câu 11: bỏ cú hình 2 (không có mốc)",
+  "câu 13: bỏ cú hình 2 (không có mốc)",
+  "câu 14: bỏ cú hình 2 (không có mốc)",
+  "câu 14: bỏ cú hình 3 (không có mốc)",
+  "câu 15: bỏ cú hình 2 (không có mốc)",
+  "câu 16: bỏ cú hình 2 (không có mốc)",
+  "câu 18: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 8: bỏ cú hình 2 (không có mốc)",
+  "câu 10: bỏ cú hình 2 (không có mốc)"
+ ],
+ "review": {
+  "pass": 7,
+  "lines": 85,
+  "low_lines": 2,
+  "min": 5.0,
+  "history": [
+   {
+    "round": 0,
+    "avg": 6.99,
+    "low": [
+     {
+      "k": 2,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ một con số và nhân vật đứng chỉ, không đạo cụ."
+     },
+     {
+      "k": 26,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ một con số '20 triệu', số này hiện lại ở khung #27."
+     },
+     {
+      "k": 32,
+      "score": 6.0,
+      "issue": "Câu nhắc chiếc xe sang nhưng khung chỉ có điện thoại, không có xe."
+     },
+     {
+      "k": 42,
+      "score": 5.0,
+      "issue": "Câu nhắc S&P 500 nhưng khung không có logo. Bảng trắng nửa trống, chỉ cây tiền, không nhân vật."
+     },
+     {
+      "k": 50,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ nhân vật chỉ vào '30 năm sau', không đạo cụ."
+     },
+     {
+      "k": 54,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ '0% trả góp', không đạo cụ."
+     },
+     {
+      "k": 56,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ '50% tăng', không đạo cụ."
+     },
+     {
+      "k": 73,
+      "score": 6.0,
+      "issue": "Bảng trắng nửa trống, chỉ một túi tiền và số 300M, không nhân vật."
+     },
+     {
+      "k": 88,
+      "score": 5.0,
+      "issue": "Không có nhãn, không có seedling như máy định, phòng trống, nhân vật bị cắt gần hết. Câu có số 5%, 2% mà khung không hiện."
+     },
+     {
+      "k": 89,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ '10% chưa đủ', không đạo cụ."
+     },
+     {
+      "k": 96,
+      "score": 6.0,
+      "issue": "Nhân vật penguin bị cắt gần hết ở góc trái dưới, bố cục lệch, tiền không có dấu hiệu 'mỏng dần'."
+     },
+     {
+      "k": 100,
+      "score": 6.0,
+      "issue": "Câu nói 4 câu hỏi nhưng bảng chỉ có 3 ý, thiếu ý 'giữ được bao lâu'."
+     },
+     {
+      "k": 104,
+      "score": 5.0,
+      "issue": "Câu có con số 40 triệu một tháng mà khung không hiện số."
+     },
+     {
+      "k": 105,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ '40 triệu một tháng', không đạo cụ."
+     },
+     {
+      "k": 112,
+      "score": 6.0,
+      "issue": "Câu nêu 4 việc nhỏ nhưng bảng chỉ có 3 mục, thiếu 'áp quy tắc 72 giờ'."
+     },
+     {
+      "k": 113,
+      "score": 4.0,
+      "issue": "Khung nhạt: nền trắng, chỉ '72 giờ', số này đã có ở khung #57."
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "redo": 13,
+    "better": 10,
+    "low": [
+     {
+      "k": 1,
+      "score": 5.0,
+      "issue": "Câu có số 25 tuổi, lương 20 triệu, 10 năm nhưng khung không hiện số nào. Thiếu bó tiền và nhãn lương đã định đặt."
+     },
+     {
+      "k": 2,
+      "score": 6.0,
+      "issue": "Hai penguin giống hệt nhau, không thể hiện hai người bạn. Nửa khung trắng trống. Thiếu lương 20 triệu."
+     },
+     {
+      "k": 48,
+      "score": 5.0,
+      "issue": "Câu có số 10,3 tỷ, 30 năm sau nhưng khung chỉ có nhãn 'Lạm phát ăn mòn', không hiện số nào."
+     },
+     {
+      "k": 52,
+      "score": 5.0,
+      "issue": "Câu có 0% và 1 sản phẩm nhưng khung không hiện số. Điện thoại hiện nến, không liên quan. Nhân vật hoảng, hợp hơn với câu sau."
+     },
+     {
+      "k": 70,
+      "score": 5.0,
+      "issue": "Câu có 300 nghìn, 1.000 học viên, 300 triệu nhưng khung chỉ có nhãn 'Khoá học online'. Laptop hiện nến chứng khoán, lạc đề."
+     },
+     {
+      "k": 86,
+      "score": 3.0,
+      "issue": "Khung gần trống: phòng không có seedling, không có nhãn 'Bắt đầu từ 5%, 2%'. Không có số 5%, 2%. Nhân vật khoanh tay không nói ý gì."
+     },
+     {
+      "k": 87,
+      "score": 4.0,
+      "issue": "Khung nhạt: hơn nửa nền trắng trống, chỉ có số 10% Chưa đủ. Thiếu 5% và 2% mà câu nhắc."
+     },
+     {
+      "k": 88,
+      "score": 6.0,
+      "issue": "Nhân vật đang cầm cả xấp tiền, ngược với câu 'lương chưa đủ sống'. Ví rỗng bị nhỏ, nằm lệch."
+     },
+     {
+      "k": 97,
+      "score": 5.0,
+      "issue": "Câu có '4 câu hỏi' nhưng khung không hiện số 4. Lửa bị nhỏ, chỉ nhãn 'Dự án đang hot?'."
+     },
+     {
+      "k": 102,
+      "score": 5.0,
+      "issue": "Câu có 40 triệu một tháng nhưng khung không hiện số. Hoàng cầm tiền, lệch với ý bị cắt giảm."
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "redo": 7,
+    "better": 5,
+    "low": [
+     {
+      "k": 49,
+      "score": 5.0,
+      "issue": "Câu có số 10,3 tỷ và 30 năm mà khung không hiện con số nào."
+     },
+     {
+      "k": 50,
+      "score": 6.0,
+      "issue": "Số ghi '10.3B' không khớp '10,3 tỷ' trong câu. 'B' là cách viết tiếng Anh, người xem Việt khó đọc."
+     },
+     {
+      "k": 104,
+      "score": 5.0,
+      "issue": "Câu có '40 triệu một tháng' mà khung không hiện con số này."
+     }
+    ]
+   }
+  ]
+ },
+ "marks": [
+  [
+   0,
+   "Mở đầu"
+  ],
+  [
+   4,
+   "Kiếm tiền khác với giàu có"
+  ],
+  [
+   15,
+   "Bẫy 1: lạm phát lối sống"
+  ],
+  [
+   28,
+   "Bẫy 2: quên sức mạnh của thời gian"
+  ],
+  [
+   46,
+   "Bẫy 3: thu nhập chỉ đến từ giờ làm"
+  ],
+  [
+   59,
+   "Hệ thống thắng ý chí"
+  ],
+  [
+   74,
+   "Tóm lại"
+  ]
+ ]
+}
