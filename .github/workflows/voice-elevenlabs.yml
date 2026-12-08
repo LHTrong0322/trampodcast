@@ -1,0 +1,55 @@
+name: Thử giọng ElevenLabs (secret VOICE)
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_id:
+        description: "ElevenLabs Voice ID"
+        required: false
+        default: "dav7nvaxqXX8sgyuguxt"
+      model:
+        description: "Model ElevenLabs (vd: eleven_multilingual_v2, eleven_flash_v2_5)"
+        required: false
+        default: "eleven_multilingual_v2"
+      text:
+        description: "Đoạn đọc thử (để trống = đoạn tin mẫu crypto)"
+        required: false
+        default: ""
+      speed:
+        description: "Tốc độ đọc (0.7 - 1.2)"
+        required: false
+        default: "1.0"
+
+jobs:
+  test-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài thư viện
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q requests
+      - name: Test giọng ElevenLabs + gửi Telegram
+        env:
+          VOICE: ${{ secrets.VOICE }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python voice_elevenlabs.py \
+            --voice-id "${{ github.event.inputs.voice_id || 'dav7nvaxqXX8sgyuguxt' }}" \
+            --model "${{ github.event.inputs.model || 'eleven_multilingual_v2' }}" \
+            --text "${{ github.event.inputs.text }}" \
+            --speed "${{ github.event.inputs.speed || '1.0' }}"
+      - name: Lưu file audio artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: elevenlabs-voice-sample
+          path: samples/
+          if-no-files-found: ignore
+          retention-days: 7
