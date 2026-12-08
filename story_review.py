@@ -55,6 +55,7 @@ CHẤM từng khung 1 đến 10:
   + Câu giải thích khái niệm, cách làm, con số mà chỉ có nhân vật đứng làm dáng, không chữ nào nói ý của câu: tối đa 5.
   + Hình còn kể ý của câu TRƯỚC, chưa sang ý câu đang đọc: tối đa 5.
   + Câu tóm tắt ("Tóm lại...") mà không có bảng liệt kê đủ các ý: tối đa 4.
+  + Lặp lại 1 ảnh (phông, đạo cụ hay tư thế) quá 3 lần trong cả video: tối đa 5, phải đổi sang ảnh/phông khác khớp kịch bản.
   Chấm như người xem lần đầu: tắt tiếng mà vẫn hiểu câu đang nói gì thì mới từ 8 điểm.
 - GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
   "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý
@@ -219,6 +220,21 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
         v = str(f.get("value") or "").lower()
         if v in ("high", "low", "none"):   # ghi mức giá trị vào cú hình: lúc dựng máy giữ lâu, lướt nhanh hoặc bỏ theo đó
             story["lines"][x["line"]]["shots"][x["shot"]]["value"] = v
+    # Trọng 08/12: chống lặp ảnh trong video (1 ảnh phông/đạo cụ/tư thế lặp lại tối đa 3 lần)
+    seen: dict[str, int] = {}
+    for x in items:
+        sh = story["lines"][x["line"]]["shots"][x["shot"]]
+        ids = ([sh["set"]] if sh.get("set") else []) + [t["id"] for t in sh.get("things") or [] if isinstance(t, dict) and t.get("id")]
+        over = []
+        for aid in ids:
+            seen[aid] = seen.get(aid, 0) + 1
+            if seen[aid] > 3:
+                over.append(aid)
+        if over:
+            x["score"] = min(x["score"], 5.0)
+            msg = f"Ảnh {', '.join(over)} lặp quá 3 lần trong video"
+            x["issue"] = (x["issue"] + "; " + msg).strip("; ")
+            x["fix"] = (x["fix"] + "; đổi sang ảnh/phông khác khớp kịch bản").strip("; ")
     return items, [n for n in res.get("need") or [] if isinstance(n, dict)]
 
 
