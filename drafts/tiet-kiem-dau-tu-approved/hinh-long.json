@@ -36,6 +36,13 @@
        "y": 0.16,
        "at": "con số 0",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.5,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -133,6 +140,20 @@
        "y": 0.15,
        "at": "anh ruột",
        "color": "#E2504C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.7,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -522,6 +543,13 @@
        "y": 0.15,
        "at": "lớn lên rất",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.45,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -563,6 +591,13 @@
        "y": 0.15,
        "at": "bụng đói",
        "color": "#E2504C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.45,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -713,6 +748,13 @@
        "y": 0.14,
        "at": "đủ việc",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.4,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -750,6 +792,13 @@
        "y": 0.14,
        "at": "dọn dẹp",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.4,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -777,6 +826,13 @@
        "y": 0.14,
        "at": "chạy việc vặt",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.5,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -814,6 +870,13 @@
        "y": 0.14,
        "at": "sáng tới tối",
        "color": "#E2504C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.5,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -855,6 +918,13 @@
        "y": 0.14,
        "at": "đắp đổi",
        "color": "#E2504C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.4,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1178,6 +1248,20 @@
        "y": 0.14,
        "at": "từ chối",
        "color": "#E2504C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.7,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1215,6 +1299,13 @@
        "y": 0.14,
        "at": "nhận vào",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.62,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1266,6 +1357,20 @@
        "y": 0.14,
        "at": "Tháng lương",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.22,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.8,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1344,6 +1449,13 @@
        "y": 0.14,
        "at": "chỗ ở",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.5,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -1395,6 +1507,20 @@
        "y": 0.14,
        "at": "cầm tháng lương",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.2,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.82,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1520,7 +1646,7 @@
      "set": "corporate_workstations",
      "things": [
       {
-       "id": "fomo/cry",
+       "id": "phuc_trembling_hands",
        "x": 0.3,
        "y": 0.94,
        "h": 0.55,
@@ -1546,6 +1672,13 @@
        "y": 0.2,
        "at": "0 đồng",
        "color": "#E2504C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1708,6 +1841,20 @@
        "y": 0.16,
        "at": "tích góp được một",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.22,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.78,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -1749,6 +1896,20 @@
        "y": 0.15,
        "at": "thế giới cám dỗ",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.72,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1760,7 +1921,7 @@
      "at": "quán nhậu đông vui",
      "things": [
       {
-       "id": "fomo/happy",
+       "id": "brothers_after_shift_spending",
        "x": 0.3,
        "y": 0.94,
        "h": 0.58,
@@ -1854,6 +2015,13 @@
        "y": 0.15,
        "at": "ca nặng nhọc",
        "color": "#E2504C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.5,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -1891,6 +2059,13 @@
        "y": 0.15,
        "at": "tự thưởng",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.35,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -1916,7 +2091,7 @@
        "flip": false
       },
       {
-       "id": "fomo/happy",
+       "id": "brothers_after_shift_spending",
        "x": 0.22,
        "y": 0.94,
        "h": 0.55,
@@ -2016,6 +2191,20 @@
        "y": 0.15,
        "at": "gây ấn tượng",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.72,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2067,6 +2256,13 @@
        "y": 0.15,
        "at": "bốc hơi sạch sẽ",
        "color": "#E2504C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.35,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -2155,7 +2351,7 @@
      "set": "boarding_house_corridor",
      "things": [
       {
-       "id": "fomo/neutral",
+       "id": "phuc_factory_uniform",
        "x": 0.3,
        "y": 0.94,
        "h": 0.58,
@@ -2191,6 +2387,13 @@
        "y": 0.15,
        "at": "thu nhập còn thấp",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2206,7 +2409,7 @@
      "set": "car_showroom",
      "things": [
       {
-       "id": "fomo/happy",
+       "id": "phuc_factory_uniform",
        "x": 0.3,
        "y": 0.94,
        "h": 0.58,
@@ -2242,6 +2445,13 @@
        "y": 0.15,
        "at": "thu nhập tăng lên",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2393,6 +2603,13 @@
        "y": 0.15,
        "at": "ngồi thụp",
        "color": "#E2504C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.4,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2424,6 +2641,13 @@
        "y": 0.15,
        "at": "làm lại từ đầu",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.5,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -2461,6 +2685,13 @@
        "y": 0.15,
        "at": "kỷ luật hơn hẳn",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2522,6 +2753,20 @@
        "y": 0.14,
        "at": "Một năm sau",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.2,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.8,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2563,6 +2808,13 @@
        "y": 0.15,
        "at": "bước đi khác",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.35,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2693,6 +2945,13 @@
        "y": 0.15,
        "at": "không bao giờ",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2791,6 +3050,13 @@
        "y": 0.15,
        "at": "100% tiền mặt",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -2889,6 +3155,13 @@
        "y": 0.15,
        "at": "dọn đồ",
        "color": "#E2504C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.35,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -3089,6 +3362,13 @@
        "y": 0.18,
        "at": "giữ kỷ luật thép",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.31,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -3178,6 +3458,13 @@
        "y": 0.18,
        "at": "toàn bộ hành trình",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -3315,6 +3602,13 @@
        "y": 0.23,
        "at": "số tiền rất nhỏ",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -3363,6 +3657,13 @@
        "y": 0.23,
        "at": "chẳng có phép màu",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.31,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -3414,6 +3715,13 @@
        "y": 0.18,
        "at": "đầu tiên.",
        "color": "#7BE0A0"
+      },
+      {
+       "text": "Minh",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -4050,6 +4358,13 @@
        "y": 0.18,
        "at": "thời gian học",
        "color": "#7BE0A0"
+      },
+      {
+       "text": "Minh",
+       "x": 0.3,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -4097,6 +4412,13 @@
        "y": 0.18,
        "at": "mảnh đất nhỏ",
        "color": "#7BE0A0"
+      },
+      {
+       "text": "Minh",
+       "x": 0.29,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -4186,6 +4508,13 @@
        "y": 0.18,
        "at": "5 nhân viên,",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -4271,6 +4600,13 @@
        "y": 0.18,
        "at": "phụ thuộc hoàn toàn",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.31,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -4389,6 +4725,13 @@
        "y": 0.18,
        "at": "cắt giảm nhân sự",
        "color": "#E2504C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.72,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -4421,7 +4764,16 @@
       }
      ],
      "zoom": "in",
-     "value": "high"
+     "value": "high",
+     "labels": [
+      {
+       "text": "Phúc",
+       "x": 0.47,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
+      }
+     ]
     }
    ]
   },
@@ -4502,7 +4854,16 @@
       }
      ],
      "zoom": "in",
-     "value": "high"
+     "value": "high",
+     "labels": [
+      {
+       "text": "Phúc",
+       "x": 0.29,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
+      }
+     ]
     },
     {
      "kind": "board",
@@ -4562,6 +4923,13 @@
        "y": 0.18,
        "at": "vội vã",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.32,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -4627,7 +4995,16 @@
       }
      ],
      "zoom": "out",
-     "value": "high"
+     "value": "high",
+     "labels": [
+      {
+       "text": "Phúc",
+       "x": 0.29,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
+      }
+     ]
     }
    ]
   },
@@ -4676,6 +5053,13 @@
        "y": 0.2,
        "at": "nhẹ cả người",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.29,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "out",
@@ -4728,6 +5112,13 @@
        "y": 0.23,
        "at": "tổng giám đốc",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -4818,6 +5209,13 @@
        "y": 0.18,
        "at": "là Minh",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.25,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -4863,6 +5261,20 @@
        "y": 0.24,
        "at": "hơn 500",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.25,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
+      },
+      {
+       "text": "Minh",
+       "x": 0.5,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -4939,7 +5351,16 @@
       }
      ],
      "zoom": "in",
-     "value": "low"
+     "value": "low",
+     "labels": [
+      {
+       "text": "Phúc",
+       "x": 0.48,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
+      }
+     ]
     },
     {
      "kind": "split",
@@ -5017,7 +5438,23 @@
       }
      ],
      "zoom": "in",
-     "value": "high"
+     "value": "high",
+     "labels": [
+      {
+       "text": "Minh",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.73,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
+      }
+     ]
     }
    ]
   },
@@ -5205,6 +5642,13 @@
        "y": 0.2,
        "at": "rồi tái đầu tư",
        "color": "#2E9D5B"
+      },
+      {
+       "text": "Minh",
+       "x": 0.27,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -5366,6 +5810,13 @@
        "y": 0.21,
        "at": "vạch xuất phát đó.",
        "color": "#E2504C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.34,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -5673,6 +6124,13 @@
        "y": 0.26,
        "at": "đồng tiền đầu tiên.",
        "color": "#FFC93C"
+      },
+      {
+       "text": "Minh",
+       "x": 0.34,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -5806,7 +6264,7 @@
      "set": "trade_night",
      "things": [
       {
-       "id": "fomo/phone",
+       "id": "phuc_sitting_on_bed_with_phone",
        "x": 0.31,
        "y": 0.94,
        "h": 0.6,
@@ -5846,6 +6304,13 @@
        "y": 0.23,
        "at": "một đêm.",
        "color": "#E2504C"
+      },
+      {
+       "text": "Phúc",
+       "x": 0.31,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -5928,6 +6393,20 @@
        "y": 0.2,
        "at": "kỷ luật thép",
        "color": "#7BE0A0"
+      },
+      {
+       "text": "Minh",
+       "x": 0.28,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
+      },
+      {
+       "text": "Phúc",
+       "x": 0.72,
+       "y": 0.24,
+       "color": "#FFC93C",
+       "size": 32
       }
      ],
      "zoom": "none",
@@ -6093,6 +6572,13 @@
        "y": 0.19,
        "at": "ngay từ hôm nay.",
        "color": "#7BE0A0"
+      },
+      {
+       "text": "Minh",
+       "x": 0.48,
+       "y": 0.24,
+       "color": "#4CC9F0",
+       "size": 32
       }
      ],
      "zoom": "in",
@@ -6127,7 +6613,7 @@
        "at": "lặp đi lặp lại",
        "icon": "two_path_chart_overview",
        "big": "",
-       "text": "Thói quen làm nên khác biệt"
+       "text": "Tư duy đầu tư tạo khác biệt"
       }
      ],
      "value": "high"
@@ -6474,7 +6960,7 @@
        "h": 0.34
       },
       {
-       "id": "fomo/happy",
+       "id": "penguin/celebrate",
        "x": 0.74,
        "y": 0.97,
        "h": 0.3,
@@ -7105,7 +7591,7 @@
      {
       "k": 139,
       "score": 5.0,
-      "issue": "Số 3–6 tháng đúng nhưng biểu tượng lịch đã lặp quá ba lần. «Quỹ dự phòng chi thiết yếu» đọc vấp và không nói rõ 3–6 tháng của khoản nào."
+      "issue": "Số 3-6 tháng đúng nhưng biểu tượng lịch đã lặp quá ba lần. «Quỹ dự phòng chi thiết yếu» đọc vấp và không nói rõ 3-6 tháng của khoản nào."
      },
      {
       "k": 140,

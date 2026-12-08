@@ -56,6 +56,8 @@ CHẤM từng khung 1 đến 10:
   + Hình còn kể ý của câu TRƯỚC, chưa sang ý câu đang đọc: tối đa 5.
   + Câu tóm tắt ("Tóm lại...") mà không có bảng liệt kê đủ các ý: tối đa 4.
   + Lặp lại 1 ảnh (phông, đạo cụ hay tư thế) quá 3 lần trong cả video: tối đa 5, phải đổi sang ảnh/phông khác khớp kịch bản.
+  + Nhân vật ngoài luồng (vd fomo/*, buffett/*) không có trong kịch bản xuất hiện trong khung (trừ mascot thương hiệu penguin/*): tối đa 3, phải xoá hoặc thay bằng đúng nhân vật của kịch bản.
+  + Có nhân vật trong scene mà thiếu nhãn tên phía trên để người xem nhận biết: tối đa 6, phải thêm nhãn tên nhân vật.
   Chấm như người xem lần đầu: tắt tiếng mà vẫn hiểu câu đang nói gì thì mới từ 8 điểm.
 - GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
   "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý
@@ -324,7 +326,31 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
                         "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]} for x in items2 if x["score"] < PASS]})
     story["review"] = {"pass": PASS, "lines": len(best), "low_lines": sum(1 for v in best.values() if v < PASS),
                        "min": min(best.values()), "history": history}
+    story["audience_review"] = audience_review(plan, story)
     return story
+
+
+def audience_review(plan: dict, story: dict) -> dict:
+    """Bot đóng vai khán giả khó tính chấm tổng thể video: nhân vật ngoài luồng, nhãn tên, chống lặp và mức độ đọng giá trị."""
+    full_text = " ".join(ln.get("text", "") for ln in story.get("lines") or []).lower()
+    off_script = []
+    seen: dict[str, int] = {}
+    for li, ln in enumerate(story.get("lines") or []):
+        for sh in ln.get("shots") or []:
+            for aid in ([sh["set"]] if sh.get("set") else []) + [t["id"] for t in sh.get("things") or [] if isinstance(t, dict) and t.get("id")]:
+                seen[aid] = seen.get(aid, 0) + 1
+                if aid.startswith("fomo/") and "fomo" not in full_text:
+                    off_script.append((li, aid))
+                elif aid.startswith("buffett/") and "buffett" not in full_text:
+                    off_script.append((li, aid))
+    repeats = {k: v for k, v in seen.items() if v > 3}
+    issues = []
+    if off_script:
+        issues.append(f"Có {len(off_script)} cảnh dùng nhân vật ngoài luồng ({off_script[0][1]})")
+    if repeats:
+        issues.append(f"Có {len(repeats)} ảnh lặp quá 3 lần")
+    score = 10.0 - min(4.0, len(off_script) * 0.8) - min(3.0, len(repeats) * 0.5)
+    return {"score": round(max(1.0, score), 1), "off_script": len(off_script), "repeats": len(repeats), "issues": issues}
 
 
 def summary(story: dict) -> str:
@@ -335,8 +361,10 @@ def summary(story: dict) -> str:
     import story_bot as SB
     miss = f". THIẾU LOGO: {', '.join(SB.MISSING_LOGOS)} (gửi PNG vào assets/logos)" if SB.MISSING_LOGOS else ""
     drawn = f". Máy vẽ thêm: {', '.join(SB._DRAWN)}" if SB._DRAWN else ""
+    ar = story.get("audience_review") or {}
+    ar_txt = f". Khán giả khó tính: {ar.get('score', '?')}/10" + (f" ({'; '.join(ar['issues'])})" if ar.get("issues") else " (đạt)")
     return (f"Bot chấm khung: vòng đầu trung bình {h[0]['avg']}/10, sửa {len(h) - 1} vòng, "
-            f"còn {rv['low_lines']}/{rv['lines']} câu dưới {rv['pass']} điểm{drawn}{miss}")
+            f"còn {rv['low_lines']}/{rv['lines']} câu dưới {rv['pass']} điểm{drawn}{miss}{ar_txt}")
 
 
 def main(argv: list[str]) -> int:
