@@ -168,6 +168,122 @@
     "thatched_house_inside": {
       "vi": "bên trong nhà lá nghèo",
       "en": "the empty interior of a poor thatched-roof house in rural Mekong Delta Vietnam, bare woven mat floor, small window with soft light, no people, open empty floor in the center, no text, no logos"
+    },
+    "bus_station": {
+      "vi": "bến xe đò",
+      "en": "an empty rural bus station with a waiting bench, a ticket booth and a coach parking bay, no people, empty floor in the middle, no text, no logos"
+    },
+    "payday_desk": {
+      "vi": "quầy phát lương nhà máy",
+      "en": "an empty factory payroll office with a counter window, a wooden desk and a filing cabinet, no people, empty floor in the middle, no text, no logos"
+    },
+    "wealthy_house_yard": {
+      "vi": "sân nhà khá giả miền Tây",
+      "en": "the spacious front yard of a well-off Mekong Delta house with a tiled roof, tiled courtyard and a water jar, no people, open floor in the middle, no text, no logos"
+    },
+    "boarding_house_corridor": {
+      "vi": "hành lang nhà trọ",
+      "en": "a narrow Vietnamese boarding house corridor with several small doors, a hanging laundry line and a dim bulb, no people, open floor in the middle, no text, no logos"
+    },
+    "beer_eatery": {
+      "vi": "quán nhậu vỉa hè Sài Gòn",
+      "en": "an empty lively Vietnamese street beer eatery at night with plastic tables and stools, string lights, no people, open floor in the middle, no text, no logos"
+    },
+    "workers_finance_study_room": {
+      "vi": "Phòng tự học tài chính sau ca",
+      "en": "An evening financial literacy classroom inside a modest industrial workers' community center, with a few desks and closed binders around the perimeter, no people, a clear empty central floor, no text, no logos."
+    },
+    "minh_rental_study": {
+      "vi": "Góc theo dõi đầu tư của Minh",
+      "en": "A modest Vietnamese factory worker's rented room with a narrow financial study desk under a side window, a small lamp and shelves along the side walls, no people, a clear empty central floor, no text, no logos."
+    },
+    "investment_simulation_room": {
+      "vi": "Phòng trình bày mô phỏng đầu tư",
+      "en": "A compact investment education presentation room with a low chart easel alcove on the right and muted blue acoustic panels, no people, a clear empty central floor, no text, no logos."
+    },
+    "small_business_workshop": {
+      "vi": "Xưởng của cơ sở kinh doanh nhỏ",
+      "en": "A modest small-business workshop with packing benches, shelves of plain cartons, and tools along the back wall, no people, a clear empty central floor, no text, no logos."
+    },
+    "factory_shift_corridor": {
+      "vi": "Hành lang vào ca nhà máy",
+      "en": "A Vietnamese factory's early-morning shift corridor just inside the production wing, with metal lockers at the sides and cool dawn light through a glazed door, no people, a clear empty central floor, no text, no logos."
+    },
+    "investment_classroom": {
+      "vi": "Phòng học đầu tư thực hành",
+      "en": "A small investment workshop classroom with wall-mounted blank plotting grids and desks pushed to the sides, empty of people, clear center floor, no writing or logos."
+    },
+    "savings_archive": {
+      "vi": "Phòng lưu sổ tiết kiệm",
+      "en": "A credit union savings archive with neat steel shelves of unmarked passbook boxes along both side walls, empty of people, clear center floor, no writing or logos."
+    },
+    "grocery_checkout_early": {
+      "vi": "Quầy tính tiền tạp hóa đầu kỳ",
+      "en": "A neighborhood grocery checkout with warm lighting, a muted teal till on the far left and produce shelves in the distance, empty of people, clear center floor, no writing or logos."
+    },
+    "grocery_checkout_later": {
+      "vi": "Quầy tự thanh toán tạp hóa cuối kỳ",
+      "en": "A neighborhood grocery self-checkout with cool lighting, compact scanner kiosks and refrigerated shelves along the outer walls, empty of people, clear center floor, no writing or logos."
+    },
+    "financial_chart_gallery": {
+      "vi": "Phòng trưng bày biểu đồ tài chính",
+      "en": "A financial education exhibit room with recessed dark teal display walls and soft track lighting, empty of people, clear center floor, no writing or logos."
+    },
+    "factory_break_room": {
+      "vi": "Phòng nghỉ công nhân",
+      "en": "A factory employee break room with lockers and a bench along the outer walls and frosted windows under cool fluorescent lighting, empty of people, clear center floor, no writing or logos."
+    },
+    "land_survey_site": {
+      "vi": "Khu khảo sát nền đất",
+      "en": "A modest investment land survey site on the edge of a Vietnamese industrial town, with distant low buildings and a roadside ditch, empty of people, clear level center ground, no writing or logos."
+    },
+    "small_company_office": {
+      "vi": "Văn phòng công ty mới mở",
+      "en": "A modest startup office in a small rented commercial unit with simple desks pushed to the walls and a compact meeting nook, empty of people, clear center floor, no writing or logos."
+    },
+    "factory_shift_entrance": {
+      "vi": "Lối chấm công ca sáng",
+      "en": "A covered indoor entrance for the morning shift at an industrial factory, with a badge turnstile at the side and dawn light spilling through an open doorway, empty of people, clear center floor, no writing or logos."
+    },
+    "factory_personnel_office": {
+      "vi": "Phòng riêng của quản lý nhà máy",
+      "en": "A small private personnel office inside a manufacturing plant at morning shift, with a metal filing cabinet and frosted side window, no people, a clear empty central floor, no text, no logos."
+    },
+    "tuyendung_service_center": {
+      "vi": "Sảnh trung tâm giới thiệu việc làm",
+      "en": "A local Vietnamese employment service center with a row of recruitment counters and blank clipboards along the outer walls, no people, a clear empty central floor, no text, no logos."
+    },
+    "khang_corporate_plaza": {
+      "vi": "Quảng trường trước trụ sở Khang",
+      "en": "A broad pedestrian plaza leading to a large regional company's modern headquarters, with landscaped side planters and a granite forecourt, no people, a clear empty central floor, no text, no logos."
+    },
+    "khang_company_lobby": {
+      "vi": "Sảnh đón nhân viên công ty Khang",
+      "en": "A tall corporate headquarters lobby with glass entrance doors and badge turnstiles at the sides, no people, a clear empty central floor, no text, no logos."
+    },
+    "executive_floor_corridor": {
+      "vi": "Hành lang tầng tổng giám đốc",
+      "en": "A long quiet executive-floor corridor in a corporate headquarters with wood wall panels and recessed ceiling lights receding in perspective, no people, a clear empty central floor, no text, no logos."
+    },
+    "ceo_office_entry": {
+      "vi": "Tiền sảnh phòng tổng giám đốc",
+      "en": "A compact vestibule immediately outside a corporate CEO office with stone side walls and an unobstructed central doorway opening, no people, a clear empty central floor, no text, no logos."
+    },
+    "portfolio_review_room": {
+      "vi": "Phòng rà soát danh mục đầu tư",
+      "en": "A small portfolio review room with wall-mounted asset allocation graphics made only of colored shapes, shallow cabinets against the walls, and a clear central floor, no people, text or logos."
+    },
+    "mekong_tet_road": {
+      "vi": "Đường về xóm ven sông dịp Tết",
+      "en": "A quiet Mekong Delta levee road leading toward a riverside hamlet, with yellow apricot blossoms at the edge of the frame, a glimpse of brown river water and open road across the center, no people, text or logos."
+    },
+    "old_thatch_porch": {
+      "vi": "Hiên căn nhà lá cũ",
+      "en": "An empty porch of a weathered thatched Mekong Delta house, with faded palm fronds overhead, worn bamboo posts at the edges, a glimpse of river beyond, and a clear central floor, no people, text or logos."
+    },
+    "phuc_cash_corner": {
+      "vi": "Góc cất tiền mặt của Phúc",
+      "en": "A modest secure cash storage alcove in a Vietnamese home, with pale plaster walls, a shallow empty side shelf and warm sunlight from a high window, empty of people, with clear open floor in the center, no text, no logos"
     }
   },
   "props": {
@@ -1016,6 +1132,431 @@
     "minh_exhausted_after_work": {
       "vi": "Minh kiệt sức sau giờ làm",
       "en": "Young teal Minh awake and slumped from manual labor, dusty feathers and tired eyes.",
+      "person": true
+    },
+    "phuc_room_resolute": {
+      "vi": "Phúc giữ kỷ luật chi tiêu",
+      "en": "Adult Phuc, the same Pudgy-style penguin from the factory-worker assets with matching face and colors, in modest off-duty clothes, standing resolutely.",
+      "person": true
+    },
+    "crossed_out_impulse_receipts": {
+      "vi": "Hóa đơn mua sắm tùy hứng bị gạch",
+      "en": "A cluster of optional impulse-purchase receipts with tiny shopping icons and a bold red strike, no readable text or amounts."
+    },
+    "cash_road_dead_end": {
+      "vi": "Lộ trình chỉ giữ tiền mặt",
+      "en": "A savings passbook and a cash nest egg at a clearly marked dead end of a short road, using symbols only."
+    },
+    "minh_studying_finance": {
+      "vi": "Minh tự học tài chính",
+      "en": "Teal adult Minh, matching the existing Pudgy-style factory-worker character, still in work uniform, standing and studying an open book with a simple portfolio chart.",
+      "person": true
+    },
+    "small_investment_ticket": {
+      "vi": "Phiếu thử đầu tư vốn nhỏ",
+      "en": "A compact long-term investment order slip beside a single ordinary coin, with small chart markings and no legible amount, leverage indicators, text, or logo."
+    },
+    "minh_waiting_returns": {
+      "vi": "Minh kiên nhẫn chờ lợi nhuận",
+      "en": "Teal adult Minh, matching the existing Pudgy-style character, standing in plain home clothes with a patient, neutral expression while checking his investment.",
+      "person": true
+    },
+    "flat_return_chart": {
+      "vi": "Đồ thị lợi nhuận gần như đi ngang",
+      "en": "A small investment display with a nearly horizontal return line, no axis numbers, text, or logo."
+    },
+    "minh_noticing_profit": {
+      "vi": "Minh nhận ra khoản lời đầu",
+      "en": "Teal adult Minh, matching the existing Pudgy-style character, standing with a restrained pleased smile as he notices a small investment return.",
+      "person": true
+    },
+    "small_profit_statement": {
+      "vi": "Phiếu báo khoản lời đầu tư",
+      "en": "A simple investment statement with a green gain indicator and a few coins, no readable figures, text, or logo."
+    },
+    "reinvestment_loop": {
+      "vi": "Vòng lặp lãi nhập vốn",
+      "en": "A clear circular arrow routing a small stack of profit coins back into a larger pile of invested capital, with no text or numerals."
+    },
+    "ten_year_chart_covered": {
+      "vi": "Bảng biểu đồ đang phủ",
+      "en": "A wide rectangular investment chart easel covered with an opaque pale sheet, designed to be fully covered by a revealed chart overlay, no markings or text."
+    },
+    "savings_vs_reinvestment_chart": {
+      "vi": "Biểu đồ Phúc và Minh",
+      "en": "A wide opaque chart panel with unlabeled numerical axes and no ticks or printed numbers. Show a gray straight contribution-principal baseline tagged Phúc and a green gently convex path tagged Minh, th"
+    },
+    "equal_monthly_deposits": {
+      "vi": "Hai phần tiền góp tháng bằng nhau",
+      "en": "Two identical Vietnamese dong cash bundles side by side, paired with a small calendar symbol for recurring deposits, no readable denominations or figures."
+    },
+    "phuc_linear_chart": {
+      "vi": "Đồ thị tiền gốc gửi đều của Phúc",
+      "en": "A chart card with a straight steady upward gray line starting at the origin, marked with small evenly spaced dots, no printed figures."
+    },
+    "equal_cash_bundle": {
+      "vi": "Cùng một xấp tiền mặt",
+      "en": "A small bundle of Vietnamese dong cash with no readable denominations, to be duplicated at the same size in both halves of a comparison."
+    },
+    "chart_year_one_closeup": {
+      "vi": "Cận biểu đồ ở năm đầu",
+      "en": "A chart crop showing the gray straight path and the green compounding path almost overlapping near the origin, no labels or figures."
+    },
+    "chart_year_five_closeup": {
+      "vi": "Cận biểu đồ ở năm thứ năm",
+      "en": "A middle chart crop showing the green compounding path modestly above the gray straight path, no labels or figures."
+    },
+    "chart_curve_slope_overlay": {
+      "vi": "Mũi tên nhấn độ dốc cuối kỳ",
+      "en": "A transparent overlay with a small upward green arrow tracing the right-hand upward slope of a compounding chart, no background, text, or numerals."
+    },
+    "chart_year_ten_gap": {
+      "vi": "Khoảng cách hai đường cuối kỳ",
+      "en": "The right edge of a chart showing a green compounding curve above a gray straight line, with a clear vertical bracket between their final points, no labels or figures."
+    },
+    "minh_reviewing_partnership": {
+      "vi": "Minh xem hồ sơ góp vốn",
+      "en": "Teal adult Minh, matching the existing Pudgy-style character, standing in clean work clothes with a partnership folder in his flippers, focused and composed.",
+      "person": true
+    },
+    "minh_reviewing_loss": {
+      "vi": "Minh xem lại khoản lỗ",
+      "en": "Teal adult Minh, matching the existing Pudgy-style character, standing and checking a losing investment with a concerned but composed expression.",
+      "person": true
+    },
+    "small_company_team": {
+      "vi": "Nhóm năm nhân viên ban đầu",
+      "en": "Exactly five Pudgy-style penguin employees grouped close together beside a small startup desk, no text or numerals."
+    },
+    "growing_company_team": {
+      "vi": "Đội ngũ hai mươi nhân viên",
+      "en": "Exactly twenty small Pudgy-style penguin employee silhouettes arranged in four clear rows of five, no text or numerals."
+    },
+    "revenue_reinvestment": {
+      "vi": "Doanh thu quay lại mở rộng công ty",
+      "en": "A clear arrow from sales receipts and coins back into new workstations and equipment inside a small company, no labels or numbers."
+    },
+    "large_company_staff": {
+      "vi": "Đội ngũ công ty quy mô lớn",
+      "en": "An office department illustrated with a compact employee grid and several rows of occupied desks, suggesting a workforce of one hundred without printing a number."
+    },
+    "branch_network": {
+      "vi": "Mạng lưới nhiều chi nhánh",
+      "en": "A central office linked to multiple staffed branch offices, with small employee silhouettes distributed across branches, no text, numbers, or logos."
+    },
+    "phuc_morning_shift": {
+      "vi": "Phúc vào ca sáng",
+      "en": "Adult Phuc, matching the existing Pudgy-style factory-worker character and uniform, standing with a lunch bag on his way into a morning shift, with a calm, unsuspecting expression.",
+      "person": true
+    },
+    "desk_lamp": {
+      "vi": "Đèn bàn học ca tối",
+      "en": "A small desk lamp casting a pool of warm light onto an empty study desk, isolated cartoon asset."
+    },
+    "first_profit_coins": {
+      "vi": "Vài đồng lãi mới về",
+      "en": "A small cluster of newly earned coins lifting above a modest investment ledger, no writing or digits."
+    },
+    "two_path_chart_overview": {
+      "vi": "Biểu đồ tổng quan hai đường tài sản",
+      "en": "A wide schematic chart on unnumbered axes showing cumulative assets for equal contributions, an amber straight line for savings principal and a teal curve that starts close and gradually arcs above it"
+    },
+    "brothers_payday_pair": {
+      "vi": "Minh và Phúc đứng cạnh nhau ngày nhận lương",
+      "en": "The established Pudgy-style brothers, teal Minh on the left and adult Phuc on the right, both in their recognizable factory uniforms and standing at balanced equal scale, distinct faces and colors, em",
+      "person": true
+    },
+    "equal_monthly_envelopes": {
+      "vi": "Hai phong bì góp tiền bằng nhau",
+      "en": "Two equally filled pay envelopes side by side with matching bundles of stylized Vietnamese banknotes peeking out, no legible denominations, clean cartoon asset."
+    },
+    "savings_linear_chart": {
+      "vi": "Đường tiền gốc tăng đều",
+      "en": "A clean plot with one straight amber line increasing at a constant slope, no numbers, no text."
+    },
+    "savings_first_milestone": {
+      "vi": "Mốc đầu trên đường tiết kiệm",
+      "en": "A small unnumbered linear savings chart with its first milestone highlighted in amber beside a modest bundle of Vietnamese banknotes."
+    },
+    "savings_middle_milestone": {
+      "vi": "Mốc giữa trên đường tiết kiệm",
+      "en": "A small unnumbered linear savings chart with a bright amber dot at the midpoint and a muted first dot, no writing."
+    },
+    "savings_last_milestone": {
+      "vi": "Mốc cuối trên đường tiết kiệm",
+      "en": "An unnumbered linear savings chart with the final point strongly highlighted in amber beside a closed savings ledger, no writing."
+    },
+    "money_stack_small_vnd": {
+      "vi": "Xấp tiền Việt cỡ nhỏ",
+      "en": "A small solid bundle of stylized Vietnamese dong banknotes in a cool blue-green palette, with no legible denominations or writing."
+    },
+    "money_stack_medium_vnd": {
+      "vi": "Chồng tiền Việt giữa kỳ",
+      "en": "A medium pile of bundled Vietnamese dong banknotes, simple cartoon styling, no legible denominations or writing."
+    },
+    "money_stack_large_vnd": {
+      "vi": "Chồng tiền Việt cuối kỳ",
+      "en": "A broad tall stack of bundled Vietnamese dong banknotes in an orderly savings pile, no legible denominations or writing."
+    },
+    "two_path_chart_first": {
+      "vi": "Hai đường gần trùng ở mốc đầu",
+      "en": "An early-window crop of the two-path asset chart, with the amber straight savings line and teal reinvestment curve almost overlapping, one shared vertical guide, no labels or digits."
+    },
+    "two_path_chart_middle": {
+      "vi": "Đường Minh nhích lên ở mốc giữa",
+      "en": "A middle-window crop of the same asset chart showing the teal reinvestment curve beginning to pull visibly above the amber linear savings line, no labels or digits."
+    },
+    "two_path_chart_last": {
+      "vi": "Đường Minh dốc hơn vào cuối kỳ",
+      "en": "An unnumbered two-path asset plot showing the steady amber savings line and the teal reinvestment line with visibly steeper slope near the endpoint, no labels or digits."
+    },
+    "two_path_chart_gap": {
+      "vi": "Khoảng cách hai đường ở cuối kỳ",
+      "en": "A close crop of the right edge of the same amber and teal asset plot with a vertical double arrow measuring the gap between the last two endpoints, no labels or digits."
+    },
+    "minh_business_partner": {
+      "vi": "Minh khi góp vốn làm ăn",
+      "en": "The established teal Pudgy-style Minh penguin dressed in a simple rolled-sleeve work shirt, standing and holding a partnership folder, focused and modest.",
+      "person": true
+    },
+    "small_employee_team": {
+      "vi": "Đội ngũ ban đầu gồm năm nhân viên",
+      "en": "Exactly five friendly Pudgy-style employee penguins grouped around compact desks, wearing varied simple office clothes and visibly distinct from teal founder Minh, no text or digits."
+    },
+    "growing_employee_team": {
+      "vi": "Đội ngũ tăng nhân sự",
+      "en": "A small office team growing into several clusters of employee penguins around desks, clear cartoon infographic icon, no labels or digits."
+    },
+    "employee_departments": {
+      "vi": "Công ty có thêm phòng ban",
+      "en": "An isometric cutaway of a larger office floor with multiple staffed departments and distinct desk clusters, no writing or digits."
+    },
+    "company_branch_network": {
+      "vi": "Mạng lưới chi nhánh công ty Minh",
+      "en": "A cartoon icon of a headquarters connected to several staffed branch offices using thin map lines, no writing, digits or logos."
+    },
+    "phuc_factory_commuter": {
+      "vi": "Phúc đến ca sáng",
+      "en": "The established adult Pudgy-style Phuc penguin in his recognizable factory uniform, arriving for the morning shift with employee badge and lunch carrier, neutral expectant face.",
+      "person": true
+    },
+    "staff_reduction_notice": {
+      "vi": "Thông báo cắt giảm nhân sự",
+      "en": "An official-looking employee layoff notice on cream paper, with an employee badge pictogram crossed by a bold red line and understated document rules, no legible writing."
+    },
+    "phuc_holding_layoff_box": {
+      "vi": "Phúc ngồi bệt ôm thùng đồ",
+      "en": "Adult Phuc, matching his established Pudgy-style penguin design and factory uniform, sitting on the pavement and tightly hugging a cardboard box with personal items showing above its rim.",
+      "person": true
+    },
+    "phuc_trembling_hands": {
+      "vi": "Cận tay Phúc run trên mép thùng",
+      "en": "An isolated close-up vignette of adult Phuc's penguin flippers trembling against the edge of a cardboard personal belongings box, with subtle drawn motion marks."
+    },
+    "employer_controlled_paycheck": {
+      "vi": "Phiếu lương trong tay chủ thuê",
+      "en": "A factory manager's uniformed penguin flipper holding a paycheck just beyond the reach of a worker's open flipper, isolated as a clear infographic icon."
+    },
+    "phuc_job_hunting": {
+      "vi": "Phúc vội đi nộp hồ sơ",
+      "en": "Adult Phuc matching his established Pudgy-style penguin design, wearing a simple interview shirt and striding urgently with a brown job application folder tucked under his flipper.",
+      "person": true
+    },
+    "job_application_stack": {
+      "vi": "Chồng hồ sơ xin việc",
+      "en": "Several brown job application envelopes and CV sheets fanned in different directions, with portrait boxes and no legible text."
+    },
+    "job_rejection_inbox": {
+      "vi": "Hộp thư xin việc bị từ chối hoặc bỏ ngỏ",
+      "en": "A simple email inbox with one application envelope marked by a red cross and another muted envelope left unopened, no lettering."
+    },
+    "job_offer_letter": {
+      "vi": "Thư báo trúng tuyển",
+      "en": "An open employment offer envelope with a cream letter, an employee badge pictogram and a prominent green acceptance check, no legible writing."
+    },
+    "khang_headquarters": {
+      "vi": "Tòa nhà trụ sở công ty Khang",
+      "en": "An isolated view of the fictional Khang company's imposing glass-and-stone regional headquarters, matching the building beyond the corporate plaza, no signage or logos."
+    },
+    "phuc_new_hire": {
+      "vi": "Phúc ngày đầu đi làm ở công ty mới",
+      "en": "Adult Phuc in his established Pudgy-style penguin design, wearing a simple office shirt and new employee badge, looking up at the building with a small relieved smile and lowered shoulders.",
+      "person": true
+    },
+    "phuc_approaching_ceo": {
+      "vi": "Phúc hồi hộp đi gặp tổng giám đốc",
+      "en": "Adult office-worker Phuc, matching his established Pudgy-style penguin design, walking cautiously with tense shoulders and an anxious upward glance, in a three-quarter view.",
+      "person": true
+    },
+    "ceo_wood_door": {
+      "vi": "Cánh cửa gỗ lớn phòng tổng giám đốc",
+      "en": "A tall, heavy dark walnut executive-office door on its own frame, slightly ajar, with a brushed metal handle, no sign or lettering."
+    },
+    "phuc_frozen_in_doorway": {
+      "vi": "Phúc đứng sững ở cửa",
+      "en": "Adult office-worker Phuc in his established Pudgy-style penguin design, frozen mid-step with one flipper still raised, eyes wide, staring straight ahead.",
+      "person": true
+    },
+    "executive_desk": {
+      "vi": "Bàn làm việc của tổng giám đốc",
+      "en": "A broad walnut CEO desk matching Minh's office, with a blotter and closed folder, drawn as an isolated furniture prop, no lettering."
+    },
+    "phuc_questioning_minh": {
+      "vi": "Phúc sững sờ hỏi anh Minh",
+      "en": "Adult Phuc in his established Pudgy-style penguin design and office clothes, looking toward his brother with wide eyes and one flipper open in an astonished questioning gesture, no speech bubble.",
+      "person": true
+    },
+    "minh_smiling_ceo": {
+      "vi": "Minh mỉm cười với em trai",
+      "en": "Adult teal Minh in his established Pudgy-style penguin design and understated executive clothes, with a restrained warm smile and relaxed shoulders, looking toward his brother.",
+      "person": true
+    },
+    "phuc_crying_apology": {
+      "vi": "Phúc cúi đầu bật khóc",
+      "en": "Adult Phuc in his established Pudgy-style penguin design and office shirt, head bowed, shoulders trembling, tears falling and flippers drawn close in remorse, no speech bubble.",
+      "person": true
+    },
+    "phuc_guarding_paycheck": {
+      "vi": "Phúc giữ chặt tiền công trong ký ức",
+      "en": "Younger adult Phuc matching his established Pudgy-style penguin design in factory work clothes, sitting protectively with his flippers clasped around his pay envelope, wary and tired.",
+      "person": true
+    },
+    "minh_walking_to_phuc": {
+      "vi": "Minh bước tới ôm em",
+      "en": "Adult teal Minh matching his established Pudgy-style penguin design in executive clothes, taking a gentle step toward his brother with flippers opening for an embrace.",
+      "person": true
+    },
+    "crossed_out_dice": {
+      "vi": "Xúc xắc bị gạch đỏ",
+      "en": "Two recognizable gambling dice under a clear red diagonal cancellation mark, isolated as a simple infographic icon."
+    },
+    "brothers_seated_together": {
+      "vi": "Minh ngồi xuống cạnh Phúc",
+      "en": "Composite pose of the established Pudgy-style Minh and Phuc sitting close together at the same height, teal Minh in his executive suit leaning toward attentive Phuc, transparent background."
+    },
+    "medical_bill": {
+      "vi": "Hóa đơn viện phí",
+      "en": "A simple hospital invoice with a medical cross and a few abstract billing lines, friendly Pudgy-style illustration, no legible writing, transparent background."
+    },
+    "minh_teaching_phuc": {
+      "vi": "Minh chỉ bài cho Phúc",
+      "en": "Composite of the established Pudgy-style teal Minh pointing toward a checklist space to the right while his brother Phuc follows attentively, transparent background."
+    },
+    "four_tab_checklist": {
+      "vi": "Bảng bốn điều cần tránh",
+      "en": "A checklist with exactly four colored tabs, one each with a grocery bag, separate baskets, a warning sign over a money promise, and crossed-out dice, no lettering or numerals, transparent background."
+    },
+    "rent_envelope": {
+      "vi": "Phong bì dành tiền trọ",
+      "en": "An envelope holding Vietnamese banknotes with a small room key on top, legible as money set aside for rent, transparent background."
+    },
+    "single_asset_basket": {
+      "vi": "Một giỏ chứa toàn bộ vốn",
+      "en": "One woven basket holding every stack of investment tokens, simple clean Pudgy-style illustration with a strong silhouette, transparent background."
+    },
+    "diversified_asset_baskets": {
+      "vi": "Các giỏ vốn được chia riêng",
+      "en": "Several separate woven baskets visibly containing different types of assets, including stock certificates, gold bars and cash, transparent background."
+    },
+    "tipped_asset_basket": {
+      "vi": "Giỏ vốn bị đổ",
+      "en": "One tipped woven investment basket with a few tokens spilling onto the floor, clear silhouette, transparent background."
+    },
+    "get_rich_ad_phone": {
+      "vi": "Điện thoại hiện quảng cáo làm giàu nhanh",
+      "en": "A smartphone displaying a flashy get-rich-quick advert with a stack of cash, sparkles and a steep upward arrow, no lettering or numerals, transparent background."
+    },
+    "phuc_studying_investing": {
+      "vi": "Phúc học đầu tư từ đầu",
+      "en": "The established adult Phuc in friendly Pudgy penguin style, studying a beginner investment book and taking notes, transparent background."
+    },
+    "festive_mekong_car": {
+      "vi": "Xe chở Minh và Phúc về quê dịp Tết",
+      "en": "A modest car in three-quarter side view with the established Pudgy penguin brothers Minh and Phuc clearly visible through the side windows, a small yellow apricot blossom branch in the rear, transpare"
+    },
+    "brothers_at_old_home": {
+      "vi": "Minh và Phúc đứng nhìn căn nhà cũ",
+      "en": "The established Pudgy penguin brothers Minh and Phuc standing together in three-quarter rear view, facing right toward their childhood home, transparent background."
+    },
+    "phuc_smiling_through_tears": {
+      "vi": "Phúc cười trong nước mắt",
+      "en": "The established adult Phuc in friendly Pudgy penguin style with a small bittersweet smile, wet eyes and a tear running down one cheek, full-body pose, transparent background."
+    },
+    "minh_patting_phuc": {
+      "vi": "Minh mỉm cười vỗ vai Phúc",
+      "en": "The established teal Minh smiling gently and resting a flipper on adult Phuc's shoulder, both in familiar Pudgy penguin style, full-body two-character pose, transparent background."
+    },
+    "minh_phuc_child_named_pair": {
+      "vi": "Minh và Phúc thời nhỏ đứng cạnh nhau, có đặc điểm nhận diện ",
+      "en": "Childhood Minh and Phuc standing together, with distinct identifying features that carry through later life stages.",
+      "person": true
+    },
+    "hungry_brothers_on_mat_at_night": {
+      "vi": "Hai anh em trên chiếu ban đêm, Phúc ôm bụng quay sang hỏi, M",
+      "en": "Two hungry brothers on a sleeping mat at night, with Phuc holding his stomach and turning to Minh, who leans in to reassure him.",
+      "person": true
+    },
+    "brothers_cooking_meager_meal": {
+      "vi": "Minh nhóm bếp, Phúc đặt hai bát xuống chiếu cạnh nồi cơm gần",
+      "en": "Minh lighting a simple stove while Phuc sets down two bowls beside a nearly empty rice pot.",
+      "person": true
+    },
+    "brothers_dusk_river_conversation": {
+      "vi": "Hai anh em ngồi cạnh nhau trên bến sông tối, có góc sau lưng",
+      "en": "The brothers sitting on a dark river landing, with a rear view toward lights on the opposite bank and a close view of Minh answering Phuc.",
+      "person": true
+    },
+    "brothers_packing_and_boarding_coach": {
+      "vi": "Minh và Phúc gấp quần áo cũ vào túi, ngoái nhìn nhà lá rồi b",
+      "en": "Minh and Phuc packing worn clothes into a bag, looking back at their thatched home, and boarding a coach to Saigon.",
+      "person": true
+    },
+    "brothers_factory_hiring_interaction": {
+      "vi": "Minh và Phúc cùng cầm hồ sơ xin việc, với biến thể quản đốc ",
+      "en": "Minh and Phuc holding job applications, with a variant showing a foreman handing worker badges to both brothers.",
+      "person": true
+    },
+    "phuc_entering_shared_rental": {
+      "vi": "Phúc trưởng thành mặc đồng phục mở cửa vào phòng trọ hai giư",
+      "en": "Adult Phuc in his work uniform opening the door to a two-bed rental room and smiling at Minh.",
+      "person": true
+    },
+    "brothers_after_shift_spending": {
+      "vi": "Hai anh em trưởng thành tan ca, với các tư thế ngồi ăn cùng ",
+      "en": "The adult brothers after a shift, with poses for eating with coworkers, buying new clothes, and socializing with a group of friends.",
+      "person": true
+    },
+    "near_empty_bank_app": {
+      "vi": "Màn hình ứng dụng ngân hàng hiện số dư gần cạn và các mục ch",
+      "en": "A bank app screen showing a nearly depleted balance and Vietnamese transaction labels for meals and clothing."
+    },
+    "phuc_sitting_on_bed_with_phone": {
+      "vi": "Phúc ngồi sụp trên mép giường ban đêm, cầm điện thoại xem tà",
+      "en": "Phuc slumped on the edge of his bed at night, holding his phone and checking his bank balance.",
+      "person": true
+    },
+    "brothers_budgeting_and_disagreeing": {
+      "vi": "Minh và Phúc trưởng thành ngồi cùng bàn trọ rà sổ chi, với b",
+      "en": "Adult Minh and Phuc reviewing expenses at their rental-room table, with a variant where Phuc shakes his head and holds his envelope while Minh points out a small investment allocation.",
+      "person": true
+    },
+    "phuc_moving_to_single_bed_room": {
+      "vi": "Phúc kéo vali qua cửa phòng trọ mới một giường. Giữ nhận diệ",
+      "en": "Phuc pulling a suitcase into his new single-bed rental room, retaining his appearance and clothing from the argument scene.",
+      "person": true
+    },
+    "two_path_labeled_chart": {
+      "vi": "Biểu đồ mô phỏng hai đường có tên Minh và Phúc, cùng điểm xu",
+      "en": "A labeled Minh and Phuc simulation chart with a shared starting point, time and balance axes, year 1, 5, and 10 milestones, space for assumptions, and a clear distinction between principal and balance"
+    },
+    "minh_shaking_hands_on_land": {
+      "vi": "Minh trưởng thành bắt tay một đối tác trên mảnh đất có cọc r",
+      "en": "Adult Minh shaking hands with a business partner on a full-scale plot marked by boundary stakes.",
+      "person": true
+    },
+    "factory_layoff_manager_meeting": {
+      "vi": "Quản lý ngồi đối diện Phúc tại bàn nhân sự và trực tiếp trao",
+      "en": "A factory manager seated opposite Phuc at an HR desk and handing him a layoff notice.",
       "person": true
     }
   },
