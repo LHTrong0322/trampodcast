@@ -96,10 +96,12 @@ jobs:
           if [ -n "$CODEX_AUTH_JSON" ]; then npm i -g --silent @openai/codex || echo "Không cài được Codex, bỏ qua"; fi   # vẽ món mới cho bộ đồ nghề
           if [ "$REQ_DRAFT" = "1" ] || echo "$REQ_VOICE" | grep -q "^vieneu_clone:"; then pip install -q vieneu yt-dlp; fi   # giọng free hoặc clone từ YouTube
 
-      - name: Tách mẫu giọng sạch từ YouTube (nếu có clone_url)
+      - name: Tách mẫu giọng sạch từ YouTube (nếu có clone_url và chưa có file mẫu)
         if: env.REQ_CLONE_URL != ''
         run: |
-          python voice_clone.py --url "$REQ_CLONE_URL" --out assets/voices/long_30s.wav --ref assets/voices/long_ref.wav
+          if [ ! -f assets/voices/long_ref.wav ]; then
+            python voice_clone.py --url "$REQ_CLONE_URL" --out assets/voices/long_30s.wav --ref assets/voices/long_ref.wav
+          fi
 
       - name: Cài Remotion (bộ dựng video)
         working-directory: remotion

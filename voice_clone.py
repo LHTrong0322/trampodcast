@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -11,6 +13,14 @@ import numpy as np
 
 SR = 24000
 _vieneu = None
+
+
+def _ffmpeg_bin() -> str:
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
 
 
 def _run(cmd: list[str]) -> None:
@@ -70,23 +80,24 @@ def extract_from_youtube(url: str, out_30s: Path, out_ref: Path, win_sec: int = 
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw.%(ext)s"
         full_wav = Path(tmp) / "full.wav"
-        _run(["yt-dlp", "-x", "--audio-format", "wav", "--no-playlist", "-o", str(raw), url])
+        _run([sys.executable, "-m", "yt_dlp", "-x", "--audio-format", "wav", "--no-playlist", "--ffmpeg-location", _ffmpeg_bin(), "-o", str(raw), url])
         got = next(Path(tmp).glob("raw.*"))
+        ff = _ffmpeg_bin()
         # Chuẩn hoá về 24kHz mono và lọc dải tần giọng nói (80Hz - 7500Hz) để giảm ồn nền
         _run([
-            "ffmpeg", "-y", "-loglevel", "error", "-i", str(got),
+            ff, "-y", "-loglevel", "error", "-i", str(got),
             "-af", "highpass=f=80,lowpass=f=7500",
             "-ac", "1", "-ar", str(SR), str(full_wav),
         ])
         s30, _ = _pick_clean_window(full_wav, win_sec, hint_sec=hint)
         _run([
-            "ffmpeg", "-y", "-loglevel", "error",
+            ff, "-y", "-loglevel", "error",
             "-ss", f"{s30:.2f}", "-t", str(win_sec), "-i", str(full_wav),
             "-ac", "1", "-ar", str(SR), str(out_30s),
         ])
         s8, _ = _pick_clean_window(out_30s, ref_sec, hint_sec=None)
         _run([
-            "ffmpeg", "-y", "-loglevel", "error",
+            ff, "-y", "-loglevel", "error",
             "-ss", f"{s8:.2f}", "-t", str(ref_sec), "-i", str(out_30s),
             "-ac", "1", "-ar", str(SR), str(out_ref),
         ])
@@ -110,7 +121,7 @@ def speak_clone(ref_wav: str, text: str) -> bytes:
     a = np.asarray(audio, dtype=np.float32).reshape(-1)
     raw = (np.clip(a, -1, 1) * 32767).astype("<i2").tobytes()
     p = subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "48000", "-ac", "1",
+        [_ffmpeg_bin(), "-y", "-loglevel", "error", "-f", "s16le", "-ar", "48000", "-ac", "1",
          "-i", "pipe:0", "-f", "s16le", "-ar", str(SR), "-ac", "1", "pipe:1"],
         input=raw, capture_output=True, check=True,
     )
