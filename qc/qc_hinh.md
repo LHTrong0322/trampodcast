@@ -23,3 +23,5 @@ Mỗi dòng: câu đang đọc, hình bot đã làm, vì sao sai, nên làm gì.
 - Câu nhắc S&P 500 nhưng khung không có logo S&P 500. Sai: thiếu logo thật. Phải có logo. (04/12)
 - Khung bảng trắng chỉ một con số, không nhân vật, không đạo cụ. Sai: khung nhạt. Thay bằng cảnh có nhân vật cùng logo thật. (05/12, Buffett lần 6)
 - Hình và chữ không liên quan nhau ở bản Buffett khuôn đối thoại ("quá tệ"). Tắt tiếng mà không hiểu câu đang nói gì thì không đạt. (03/12)
+- Cảnh dựng phải khớp đúng kịch bản, bối cảnh và nhân vật (không lấy phông phố ngân hàng hay sảnh sang cho cảnh xóm quê, nhà trọ; không lấy tạo hình FOMO làm CEO Minh). Phải gắn nhãn tên rõ ràng để người xem nhận biết nhân vật nào tên gì. (08/12)
+- Đoạn phân tích tài chính, tiền lương, đầu tư phải dựng chart hoặc kẻ bảng rõ ràng (kiểu giáo viên đứng bảng giảng bài), hiện text cần thiết để người xem đọng lại kiến thức. (08/12)

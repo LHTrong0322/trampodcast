@@ -18,3 +18,4 @@ một kịch bản mà bot đã cho đạt (từ 8 điểm), để lần sau bot
 Mỗi dòng: đoạn bot cho đạt, vì sao Trọng chê, nên viết thế nào.
 
 - Kịch bản Nvidia bản 2 bỏ câu "gần 6 nghìn tỷ đô tháng 10/2026" vì chỉ nhìn vốn hoá hiện tại. Sai: chưa kéo giá thật. Kéo dữ liệu mới thấy đỉnh ~5,8 nghìn tỷ và cú sập 42%, đó mới là góc thời sự. (05/12)
+- Kịch bản kể chuyện tài chính không được trôi tuột như mì ăn liền: những chỗ nói về lương, tiết kiệm, đầu tư phải có bảng/chart phân tích và đoạn nghỉ ngắn để người xem suy ngẫm, đọng lại trên 20% giá trị sau khi xem xong. (08/12)
