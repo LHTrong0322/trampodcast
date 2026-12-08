@@ -1050,7 +1050,7 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
         cache.mkdir(parents=True, exist_ok=True)
         for i, t in enumerate(parts):
             txt = VA.speakable(t)
-            hit = cache / f"{_tts_key('vc', Path(name).name, 'v1', txt)}.wav"
+            hit = cache / f"{_tts_key('vc', Path(name).name, 'v2', txt)}.wav"
             if hit.exists():
                 shutil.copy(hit, outdir / f"{i:02d}.wav")
                 continue

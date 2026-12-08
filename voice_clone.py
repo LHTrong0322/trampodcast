@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import re
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ import numpy as np
 
 SR = 24000
 _vieneu = None
+_ref_texts: dict[str, str] = {}
 
 
 def _ffmpeg_bin() -> str:
@@ -105,24 +107,64 @@ def extract_from_youtube(url: str, out_30s: Path, out_ref: Path, win_sec: int = 
     return out_30s, out_ref
 
 
+def _transcribe_ref(ref_wav: Path) -> str:
+    """Đọc lại chính xác lời nói trong file mẫu (ref_text) để VieNeu khoá đúng chất giọng và nhịp KOL."""
+    txt_f = ref_wav.with_suffix(".txt")
+    if txt_f.exists():
+        return txt_f.read_text(encoding="utf-8").strip()
+    if str(ref_wav) in _ref_texts:
+        return _ref_texts[str(ref_wav)]
+    try:
+        from faster_whisper import WhisperModel
+        model = WhisperModel("small", device="cpu", compute_type="int8")
+        segs, _ = model.transcribe(str(ref_wav), language="vi")
+        txt = " ".join(s.text.strip() for s in segs).strip()
+        if txt:
+            txt_f.write_text(txt, encoding="utf-8")
+        _ref_texts[str(ref_wav)] = txt
+        print(f"   (ref_text mẫu {ref_wav.name}: {txt[:80]})", flush=True)
+        return txt
+    except Exception as ex:
+        print(f"   (không đọc được ref_text: {ex})", flush=True)
+        _ref_texts[str(ref_wav)] = ""
+        return ""
+
+
 def speak_clone(ref_wav: str, text: str) -> bytes:
-    """Đọc 1 câu tiếng Việt bằng VieNeu-TTS clone từ file ref_wav (trả PCM 24kHz 16-bit mono)."""
+    """Đọc 1 câu tiếng Việt bằng VieNeu-TTS clone từ file ref_wav (trả PCM 24kHz 16-bit mono, vibe KOL nét)."""
     global _vieneu
     if _vieneu is None:
         from vieneu import Vieneu
 
-        print("   (tải mô hình VieNeu-TTS để clone giọng…)", flush=True)
+        print("   (tải mô hình VieNeu-TTS để clone giọng KOL…)", flush=True)
         _vieneu = Vieneu()
-    ref = str(Path(ref_wav))
-    try:
-        audio = _vieneu.infer(text, ref_audio=ref, denoise=True)
-    except TypeError:
-        audio = _vieneu.infer(text, ref_audio=ref)
+    ref_p = Path(ref_wav)
+    # Làm nét mẫu giọng lần đầu nếu chưa có bản mastered
+    master_ref = ref_p.with_name(ref_p.stem + "_kol.wav")
+    if not master_ref.exists():
+        _run([
+            _ffmpeg_bin(), "-y", "-loglevel", "error", "-i", str(ref_p),
+            "-af", "highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=5:release=50,loudnorm=I=-16:TP=-1.5:LRA=9",
+            "-ac", "1", "-ar", str(SR), str(master_ref),
+        ])
+    ref = str(master_ref)
+    ref_txt = _transcribe_ref(master_ref)
+    sig = inspect.signature(_vieneu.infer)
+    kw: dict = {}
+    if "ref_audio" in sig.parameters:
+        kw["ref_audio"] = ref
+    if "denoise" in sig.parameters:
+        kw["denoise"] = True
+    if ref_txt and "ref_text" in sig.parameters:
+        kw["ref_text"] = ref_txt
+    audio = _vieneu.infer(text, **kw) if kw else _vieneu.infer(text, ref_audio=ref)
     a = np.asarray(audio, dtype=np.float32).reshape(-1)
     raw = (np.clip(a, -1, 1) * 32767).astype("<i2").tobytes()
     p = subprocess.run(
         [_ffmpeg_bin(), "-y", "-loglevel", "error", "-f", "s16le", "-ar", "48000", "-ac", "1",
-         "-i", "pipe:0", "-f", "s16le", "-ar", str(SR), "-ac", "1", "pipe:1"],
+         "-i", "pipe:0",
+         "-af", "highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-18dB:ratio=2.5:attack=5:release=50",
+         "-f", "s16le", "-ar", str(SR), "-ac", "1", "pipe:1"],
         input=raw, capture_output=True, check=True,
     )
     return p.stdout
