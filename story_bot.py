@@ -508,12 +508,15 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                                     lines="\n".join(f"{k}. {t}" for k, t in enumerate(lines, 1))) + logo_note(lines) + people_note(lines) \
         + (f"\n\nDẶN RIÊNG:\n{extra}" if extra else "")
     err_note = ""
-    for attempt in range(2):
+    for attempt in range(5):
         res = ask(prompt + err_note)
         got = res.get("lines") or []
         if len(got) != len(lines):
-            err_note = f"\n\nLẦN TRƯỚC SAI: trả {len(got)} câu, phải đúng {len(lines)} câu."
-            continue
+            if attempt < 4 or not got:
+                err_note = f"\n\nLẦN TRƯỚC SAI: trả {len(got)} câu, phải đúng {len(lines)} câu."
+                continue
+            # Nếu thử 5 lần vẫn lệch 1-2 câu, cân bằng lại để không làm gãy cả lượt dựng
+            got = (got + [got[-1]] * len(lines))[:len(lines)]
         want = [x for x in res.get("new") or [] if isinstance(x, dict)]
         if want:
             draw_wanted(want, wide=wide)
@@ -521,7 +524,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                  "lines": [{"text": t, "shots": g.get("shots") or [], **({"cameo": g["cameo"]} if g.get("cameo") else {})}
                            for t, g in zip(lines, got)]}
         err, miss = S.check(story, S.load_kit(), D.load_cast())
-        if (err or miss) and attempt == 0:
+        if (err or miss) and attempt < 4:
             err_note = "\n\nLẦN TRƯỚC SAI, sửa lại:\n" + "\n".join(f"- {e}" for e in err[:12]) + \
                        "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])
             continue

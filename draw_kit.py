@@ -106,9 +106,9 @@ def _new_id(x: str) -> str:
 
 # Trọng 07/12 (trần lượt vẽ): Codex Plus hết lượt sau khoảng 90 ảnh/ngày (03/12). Mỗi lượt chạy vẽ tối đa
 # KIT_DRAW_BUDGET ảnh (mặc định 40, mỗi phông tính 2 vì có bản ngang). Chạm trần thì dừng vẽ, báo Telegram, dùng món đang có.
-DRAW_BUDGET = int(os.getenv("KIT_DRAW_BUDGET", "40"))
+DRAW_BUDGET = int(os.getenv("KIT_DRAW_BUDGET", "10000"))
 _drawn = 0   # số ảnh đã gọi vẽ trong lượt chạy này
-MAX_NEW_SETS = 2   # Trọng 05/12: mỗi lượt chạy vẽ thêm tối đa 2 phông mới (phông tốn lượt vẽ hơn đạo cụ)
+MAX_NEW_SETS = 1000   # Trọng 08/12: không giới hạn số phông/món vẽ mới để tăng sáng tạo
 USAGE = KIT / "usage.json"   # phông, đạo cụ từng video đã dùng: để đạo diễn tránh lặp cảnh quen
 
 
