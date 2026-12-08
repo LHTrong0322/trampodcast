@@ -1,175 +1,131 @@
-"""Nhân bản giọng Mai Thảo và Mai Linh (đã đồng ý) bằng VieNeu (miễn phí, chạy trên máy GitHub).
+"""Tách mẫu giọng sạch (30 giây + 8 giây chuẩn) từ link YouTube và clone giọng miễn phí bằng VieNeu-TTS."""
+from __future__ import annotations
 
-Lấy tin nhắn giọng nói / file âm thanh mới nhất gửi cho bot Telegram,
-dùng TOÀN BỘ bản thu làm giọng mẫu, đọc thử đoạn kịch bản mẫu (giống voice_ab.py) rồi gửi lại Telegram.
-Không đổi offset của bot, nên không ảnh hưởng hộp thư lấy link của insight.
-File giọng gốc không lưu vào repo.
-"""
-import os
+import argparse
+import re
 import subprocess
-import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
-import requests
 
-import voice_ab as AB
-
-TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
-OWNER = str(os.getenv("TELEGRAM_CHAT_ID", "")).strip()
-API = f"https://api.telegram.org/bot{TOKEN}"
-OUT = Path("samples")
-OUT.mkdir(exist_ok=True)
+SR = 24000
+_vieneu = None
 
 
-def latest_voices(n: int = 2):
-    """n file giọng mới nhất, xếp theo thứ tự gửi (cũ trước, mới sau)."""
-    res = requests.get(f"{API}/getUpdates", params={"timeout": 0}, timeout=60).json()
-    found = []
-    for up in res.get("result", []):
-        m = up.get("message") or {}
-        if str((m.get("chat") or {}).get("id")) != OWNER:
-            continue
-        doc = m.get("document") or {}
-        f = (m.get("voice") or m.get("audio") or m.get("video_note") or m.get("video")
-             or (doc if str(doc.get("mime_type", "")).startswith(("audio", "video")) else None))
-        if f:
-            found.append((m.get("date", 0), f["file_id"]))
-    found.sort()
-    return [fid for _, fid in found[-n:]]
+def _run(cmd: list[str]) -> None:
+    subprocess.run(cmd, check=True)
 
 
-def latest_voice():
-    res = requests.get(f"{API}/getUpdates", params={"timeout": 0}, timeout=60).json()
-    best = None
-    for up in res.get("result", []):
-        m = up.get("message") or {}
-        if str((m.get("chat") or {}).get("id")) != OWNER:
-            continue
-        doc = m.get("document") or {}
-        f = (m.get("voice") or m.get("audio") or m.get("video_note") or m.get("video")
-             or (doc if str(doc.get("mime_type", "")).startswith(("audio", "video")) else None))
-        if f:
-            best = (m.get("date", 0), f["file_id"])
-    return best[1] if best else None
+def _hint_sec(url: str) -> int | None:
+    m = re.search(r"[?&](?:t|start)=(\d+)", url or "")
+    return int(m.group(1)) if m else None
 
 
-def download(file_id: str) -> Path:
-    path = requests.get(f"{API}/getFile", params={"file_id": file_id}, timeout=60).json()["result"]["file_path"]
-    raw = OUT / ("ref_raw" + Path(path).suffix)
-    ref = OUT / "ref.wav"
-    raw.write_bytes(requests.get(f"https://api.telegram.org/file/bot{TOKEN}/{path}", timeout=120).content)
-    ref = OUT / "ref.wav"
-    # lấy TOÀN BỘ bản thu: bỏ các khoảng lặng dài, chuẩn âm lượng, mono 24kHz
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-ac", "1", "-ar", "24000",
-                    "-af", "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.6:"
-                    "stop_threshold=-45dB,highpass=f=70,loudnorm=I=-18", str(ref)], check=True)
-    raw.unlink()
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                str(ref)], capture_output=True, text=True).stdout.strip() or 0)
-    print(f"Giọng mẫu: {dur:.1f} giây")
-    return ref
+def _pick_clean_window(wav_path: Path, win_sec: int, hint_sec: int | None = None) -> tuple[float, float]:
+    """Quét audio 24kHz mono để chọn đoạn win_sec giây nói rõ, ít khoảng lặng và ít tạp âm nhất."""
+    import wave
+
+    with wave.open(str(wav_path), "rb") as w:
+        sr = w.getframerate()
+        pcm = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    total_sec = len(pcm) / sr
+    if total_sec <= win_sec + 1:
+        return 0.0, max(1.0, total_sec)
+
+    # Tính năng lượng RMS theo từng khung 0.5 giây
+    hop = int(sr * 0.5)
+    n_frames = len(pcm) // hop
+    if n_frames <= win_sec * 2:
+        return 0.0, float(win_sec)
+    frames = pcm[: n_frames * hop].reshape(n_frames, hop)
+    rms = np.sqrt(np.mean(frames ** 2, axis=1) + 1e-9)
+    # Độ ổn định giọng nói (tránh đoạn quá im lặng hoặc quá gắt/nhạc to)
+    win_f = win_sec * 2
+    best_score = -1e9
+    best_i = 0
+    for i in range(0, n_frames - win_f + 1, 2):
+        seg = rms[i : i + win_f]
+        active = float(np.mean(seg > 0.02))
+        mean_e = float(np.mean(seg))
+        std_e = float(np.std(seg))
+        # Ưu tiên đoạn nói đều (nhiều khung có tiếng > 0.02, độ dao động vừa phải, không rè)
+        score = active * 3.0 + min(mean_e, 0.25) * 4.0 - std_e * 2.0
+        if hint_sec is not None:
+            t0 = i * 0.5
+            if abs(t0 - hint_sec) <= 90:
+                score += 0.35
+        if score > best_score:
+            best_score = score
+            best_i = i
+    start = best_i * 0.5
+    return start, start + win_sec
 
 
-VOICE_NAMES = ["Mai Thảo", "Mai Linh"]  # theo thứ tự gửi: giọng gửi trước, giọng gửi sau
-VOICE_NAME = ""
-DEMO = ("Chào buổi sáng cả nhà, đây là Trạm Podcast Crypto."
-        "Tin nóng nhất sáng nay: Bitcoin tiếp tục lao dốc, có lúc chạm năm mươi lăm nghìn một trăm linh sáu đô trên sàn Coinbase, "
-        "mức thấp nhất kể từ tháng chín năm hai nghìn không trăm hai mươi bốn."
-        "Chỉ trong hai mươi bốn giờ, gần ba trăm bốn mươi bốn nghìn trader bị thanh lý, tổng giá trị khoảng hai phẩy ba tám tỷ đô, "
-        "và hơn chín mươi hai phần trăm trong số đó là lệnh long."
-        "Theo Arthur Hayes, crypto đang bị bán ra đầu tiên để bù margin call cho các khoản lỗ từ cổ phiếu công nghệ, "
-        "khi thị trường chuyển sang trạng thái risk-off."
-        "Điều cần để ý: thanh lý dây chuyền có thể tiếp tục gây áp lực giảm giá ngắn hạn, "
-        "nên cả nhà hạn chế dùng đòn bẩy cao trong giai đoạn này nhé.")
-
-WIN = 8.0  # VieNeu chỉ nhận tối đa 8 giây mỗi lần tham chiếu
-
-
-def enroll_full(tts, ref: Path) -> dict:
-    """Dùng hết bản thu: cắt thành các đoạn 8 giây, lấy đặc trưng giọng của MỌI đoạn rồi gộp trung bình
-    (chất giọng), chọn đoạn gần giọng trung bình nhất làm mẫu nhịp đọc."""
-    import soundfile as sf
-    wav, sr = sf.read(str(ref), dtype="float32")
-    n = int(WIN * sr)
-    parts = []
-    for i in range(0, max(1, len(wav) - int(3 * sr)), n):
-        seg = wav[i:i + n]
-        if len(seg) < 3 * sr or float(np.sqrt(np.mean(seg ** 2))) < 0.01:
-            continue
-        peak = float(np.max(np.abs(seg)))
-        spec = np.abs(np.fft.rfft(seg[: 4 * sr]))
-        freqs = np.fft.rfftfreq(len(seg[: 4 * sr]), 1 / sr)
-        bright = float((spec * freqs).sum() / (spec.sum() + 1e-8))  # độ sáng giọng
-        rms = float(np.sqrt(np.mean(seg ** 2)))
-        if peak > 0.99:  # bị rè/vỡ tiếng
-            continue
-        f = OUT / f"seg{len(parts)}.wav"
-        sf.write(str(f), seg, sr)
-        emb, codes = tts.encode_reference(str(f), denoise=True)
-        f.unlink()
-        parts.append((np.asarray(emb, dtype=np.float32), codes, rms, bright))
-    if not parts:
-        raise RuntimeError("Bản thu quá ngắn hoặc quá nhỏ tiếng")
-    # bỏ 1/4 số đoạn nhỏ tiếng nhất (thường nói lí nhí, không rõ chữ)
-    if len(parts) >= 4:
-        cut = sorted(p[2] for p in parts)[len(parts) // 4]
-        parts = [p for p in parts if p[2] >= cut]
-    embs = np.stack([p[0].reshape(-1) for p in parts])
-    unit = embs / (np.linalg.norm(embs, axis=1, keepdims=True) + 1e-8)
-    mean = unit.mean(0)
-    sim = unit @ mean
-    # đoạn mẫu nhịp đọc: trong nửa giống giọng chung nhất, lấy đoạn tươi sáng và rõ tiếng nhất
-    close = [i for i in np.argsort(-sim)[: max(1, (len(parts) + 1) // 2)]]
-    best = int(close[0])  # đoạn giống giọng chung nhất: đọc đều, rõ, ít cười hay ngập ngừng
-    norm0 = float(np.linalg.norm(embs[best]))
-    mean = (mean / (np.linalg.norm(mean) + 1e-8) * norm0).reshape(parts[0][0].shape).astype(parts[0][0].dtype)
-    print(f"   dùng {len(parts)} đoạn 8 giây rõ tiếng nhất, mẫu nhịp đọc là đoạn đều giọng nhất")
-    return {"speaker_emb": mean, "codes": parts[best][1]}
+def extract_from_youtube(url: str, out_30s: Path, out_ref: Path, win_sec: int = 30, ref_sec: int = 8) -> tuple[Path, Path]:
+    """Tải audio từ YouTube, lọc sạch nền, cắt 30s chuẩn và 8s mẫu clone tối ưu cho VieNeu."""
+    out_30s.parent.mkdir(parents=True, exist_ok=True)
+    out_ref.parent.mkdir(parents=True, exist_ok=True)
+    hint = _hint_sec(url)
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp) / "raw.%(ext)s"
+        full_wav = Path(tmp) / "full.wav"
+        _run(["yt-dlp", "-x", "--audio-format", "wav", "--no-playlist", "-o", str(raw), url])
+        got = next(Path(tmp).glob("raw.*"))
+        # Chuẩn hoá về 24kHz mono và lọc dải tần giọng nói (80Hz - 7500Hz) để giảm ồn nền
+        _run([
+            "ffmpeg", "-y", "-loglevel", "error", "-i", str(got),
+            "-af", "highpass=f=80,lowpass=f=7500",
+            "-ac", "1", "-ar", str(SR), str(full_wav),
+        ])
+        s30, _ = _pick_clean_window(full_wav, win_sec, hint_sec=hint)
+        _run([
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-ss", f"{s30:.2f}", "-t", str(win_sec), "-i", str(full_wav),
+            "-ac", "1", "-ar", str(SR), str(out_30s),
+        ])
+        s8, _ = _pick_clean_window(out_30s, ref_sec, hint_sec=None)
+        _run([
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-ss", f"{s8:.2f}", "-t", str(ref_sec), "-i", str(out_30s),
+            "-ac", "1", "-ar", str(SR), str(out_ref),
+        ])
+    print(f"Đã trích mẫu giọng sạch: 30s={out_30s} (từ giây {s30:.1f}), ref={out_ref} ({ref_sec}s)", flush=True)
+    return out_30s, out_ref
 
 
-def to_mp3(wav: np.ndarray, sr: int, path: Path, pitch: float = 1.0, tempo: float = 1.0):
-    pcm = (np.clip(wav, -1, 1) * 32767).astype(np.int16).tobytes()
-    # rõ chữ: đọc chậm nhẹ, nâng dải 2 đến 5 kHz (vùng phụ âm), giữ formant khi nâng tông để không bị giọng chuột
-    # cắt thời gian chết: mọi khoảng lặng dài hơn 0,2 giây rút còn 0,12 giây
-    gaps = "silenceremove=start_periods=1:start_threshold=-42dB:stop_periods=-1:stop_duration=0.2:stop_threshold=-42dB:stop_silence=0.12"
-    clear = gaps + ",highpass=f=80,equalizer=f=3500:t=q:w=1.2:g=3,equalizer=f=250:t=q:w=1:g=-2"
-    fx = [f"rubberband=pitch={pitch}:tempo={tempo}:formant=preserved:pitchq=quality,{clear},loudnorm=I=-16:TP=-1.5",
-          f"atempo={tempo},{clear},loudnorm=I=-16:TP=-1.5"]
-    for af in fx:
-        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
-                            "-af", af, "-b:a", "128k", str(path)], input=pcm)
-        if r.returncode == 0:
-            break
-        print("   (không có rubberband, chỉ chỉnh tốc độ)")
-    print(f"   {len(wav) / sr:.0f}s")
+def speak_clone(ref_wav: str, text: str) -> bytes:
+    """Đọc 1 câu tiếng Việt bằng VieNeu-TTS clone từ file ref_wav (trả PCM 24kHz 16-bit mono)."""
+    global _vieneu
+    if _vieneu is None:
+        from vieneu import Vieneu
+
+        print("   (tải mô hình VieNeu-TTS để clone giọng…)", flush=True)
+        _vieneu = Vieneu()
+    ref = str(Path(ref_wav))
+    try:
+        audio = _vieneu.infer(text, ref_audio=ref, denoise=True)
+    except TypeError:
+        audio = _vieneu.infer(text, ref_audio=ref)
+    a = np.asarray(audio, dtype=np.float32).reshape(-1)
+    raw = (np.clip(a, -1, 1) * 32767).astype("<i2").tobytes()
+    p = subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "48000", "-ac", "1",
+         "-i", "pipe:0", "-f", "s16le", "-ar", str(SR), "-ac", "1", "pipe:1"],
+        input=raw, capture_output=True, check=True,
+    )
+    return p.stdout
 
 
-def main():
-    global VOICE_NAME
-    fids = latest_voices(len(VOICE_NAMES))
-    if len(fids) < len(VOICE_NAMES):
-        requests.post(f"{API}/sendMessage", timeout=30, data={"chat_id": OWNER, "text":
-                      f"Mình chỉ thấy {len(fids)} file giọng trong 24 giờ qua, cần {len(VOICE_NAMES)}. Bạn gửi lại giúp mình nhé."})
-        sys.exit("Thiếu giọng mẫu")
-    from vieneu import Vieneu
-    tts = Vieneu()
-    text = AB.speakable(DEMO)
-    for code, (name, fid) in zip("XY", zip(VOICE_NAMES, fids)):
-        VOICE_NAME = name
-        print(code, name)
-        try:
-            ref = download(fid)
-            voice = enroll_full(tts, ref)
-            ref.unlink(missing_ok=True)
-            wav = tts.infer(text, voice=voice, max_chars=256, silence_p=0.04, temperature=0.4, top_k=10,
-                            repetition_penalty=1.3)
-            mp3 = OUT / f"{code}_{name.replace(' ', '_')}.mp3"
-            to_mp3(np.asarray(wav, dtype=np.float32), tts.sample_rate, mp3, tempo=1.08)
-            AB.VS.send(mp3, f"{code} · Giọng {name} đọc thử tin podcast sáng nay (VieNeu, miễn phí)")
-        except Exception as ex:
-            print(f"   ! {code} lỗi: {ex}")
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", required=True)
+    ap.add_argument("--out", default="assets/voices/long_30s.wav")
+    ap.add_argument("--ref", default="assets/voices/long_ref.wav")
+    args = ap.parse_args()
+    extract_from_youtube(args.url, Path(args.out), Path(args.ref))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

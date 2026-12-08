@@ -1044,6 +1044,20 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
         for i, t in enumerate(parts):
             V.pcm_to_wav(V.tts_once(None, cfg, VA.speakable(t)), outdir / f"{i:02d}.wav")
         return True
+    if prov == "vieneu_clone":
+        import voice_ab as VA, voice_clone as VC
+        cache = Path(os.getenv("TTS_CACHE", "public/insight/tts-cache"))
+        cache.mkdir(parents=True, exist_ok=True)
+        for i, t in enumerate(parts):
+            txt = VA.speakable(t)
+            hit = cache / f"{_tts_key('vc', Path(name).name, 'v1', txt)}.wav"
+            if hit.exists():
+                shutil.copy(hit, outdir / f"{i:02d}.wav")
+                continue
+            pcm = VC.speak_clone(name, txt)
+            V.pcm_to_wav(pcm, outdir / f"{i:02d}.wav")
+            shutil.copy(outdir / f"{i:02d}.wav", hit)
+        return True
     if prov == "elevenlabs":
         el_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
         if not el_key:

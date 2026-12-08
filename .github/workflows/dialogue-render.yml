@@ -71,7 +71,7 @@ jobs:
           python - <<'EOF'
           import json, os
           from pathlib import Path
-          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": ""}
+          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": "", "clone_url": ""}
           if not req["script"]:
               req.update(json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8")))
           assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
@@ -82,7 +82,7 @@ jobs:
               import nhap
               req["voice"] = nhap.DRAFT_VOICE
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              for k in ("script", "note", "voice", "visual", "draft", "fresh"):
+              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url"):
                   v = str(req.get(k) or "").replace("\n", " ")
                   f.write(f"REQ_{k.upper()}={v}\n")
           print("Dựng:", req)
@@ -94,7 +94,12 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm i -g --silent @anthropic-ai/claude-code   # đạo diễn hình kiểu Lóng chọn cảnh cho kịch bản khuôn cũ
           if [ -n "$CODEX_AUTH_JSON" ]; then npm i -g --silent @openai/codex || echo "Không cài được Codex, bỏ qua"; fi   # vẽ món mới cho bộ đồ nghề
-          if [ "$REQ_DRAFT" = "1" ]; then pip install -q vieneu; fi   # giọng free cho bản nháp
+          if [ "$REQ_DRAFT" = "1" ] || echo "$REQ_VOICE" | grep -q "^vieneu_clone:"; then pip install -q vieneu yt-dlp; fi   # giọng free hoặc clone từ YouTube
+
+      - name: Tách mẫu giọng sạch từ YouTube (nếu có clone_url)
+        if: env.REQ_CLONE_URL != ''
+        run: |
+          python voice_clone.py --url "$REQ_CLONE_URL" --out assets/voices/long_30s.wav --ref assets/voices/long_ref.wav
 
       - name: Cài Remotion (bộ dựng video)
         working-directory: remotion
