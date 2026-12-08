@@ -462,6 +462,13 @@ def _tg_send_video(api: str, chat: str, path: Path, caption: str) -> bool:
     return r.ok
 
 
+def _gh_run_url() -> str:
+    srv = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    repo = os.environ.get("GITHUB_REPOSITORY", "LHTrong0322/trampodcast")
+    rid = os.environ.get("GITHUB_RUN_ID", "")
+    return f"{srv}/{repo}/actions/runs/{rid}" if rid else f"{srv}/{repo}/actions"
+
+
 def tg_video(path: Path, caption: str):
     api, chat = _tg()
     if not api:
@@ -471,28 +478,13 @@ def tg_video(path: Path, caption: str):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf", "scale=-2:720", "-c:v", "libx264",
                         "-crf", "27", "-preset", "veryfast", "-c:a", "aac", "-b:a", "128k", str(small)], check=True)
         path, caption = small, caption + "\n(bản xem trước 720p · bản gốc 1080p ở GitHub)"
-        if path.stat().st_size > 48_000_000:
-            small480 = path.with_name(path.stem + "-480p.mp4")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf", "scale=-2:480", "-c:v", "libx264",
-                            "-crf", "32", "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k", str(small480)], check=True)
-            path = small480
-    if path.stat().st_size <= 48_000_000:
-        if not _tg_send_video(api, chat, path, caption):
-            tg_text(f"⚠️ Không gửi được video {path.name} qua Telegram.\n{caption}")
+    if path.stat().st_size > 48_000_000:
+        mb = round(path.stat().st_size / 1024 / 1024, 1)
+        tg_text(f"📦 Video {path.name} nặng {mb} MB (vượt giới hạn 50 MB của Telegram).\n"
+                f"Xem và tải trực tiếp trên GitHub (mục Artifacts):\n{_gh_run_url()}\n\n{caption}")
         return
-    # Nếu video quá dài (> 48MB dù đã nén 480p), chia từng đoạn nhỏ dưới 45MB để gửi đủ
-    dur = float(subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        text=True).strip() or "600")
-    n_parts = max(2, int(path.stat().st_size // 40_000_000) + 1)
-    seg_sec = max(30, int(dur / n_parts) + 1)
-    pat = str(path.with_name(path.stem + "-part%02d.mp4"))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-c", "copy",
-                    "-f", "segment", "-segment_time", str(seg_sec), "-reset_timestamps", "1", pat], check=True)
-    parts = sorted(path.parent.glob(path.stem + "-part*.mp4"))
-    for i, part in enumerate(parts, 1):
-        if not _tg_send_video(api, chat, part, f"{caption}\n(phần {i}/{len(parts)})"):
-            tg_text(f"⚠️ Lỗi gửi phần {i}/{len(parts)} của {path.name}.")
+    if not _tg_send_video(api, chat, path, caption):
+        tg_text(f"⚠️ Telegram lỗi khi gửi {path.name}. Xem và tải trực tiếp trên GitHub:\n{_gh_run_url()}\n\n{caption}")
 
 
 def _photo_jpg(path: Path) -> Path:
