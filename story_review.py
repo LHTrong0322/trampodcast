@@ -26,7 +26,7 @@ import dialogue as D
 import story as S
 
 PASS = 8
-ROUNDS = 3
+ROUNDS = 5
 PER_SHEET = 6
 
 PROMPT = """Bạn là BIÊN TẬP VIÊN HÌNH CỰC KỲ KHÓ TÍNH của kênh YouTube "Smart Penguin Insights" (crypto, tài chính, tiếng Việt).
