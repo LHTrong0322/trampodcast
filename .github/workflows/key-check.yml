@@ -25,4 +25,8 @@ jobs:
           GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
           GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+          GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+          GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+          GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+          GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
         run: python key_check.py "${{ github.event.inputs.only }}"

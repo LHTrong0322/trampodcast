@@ -4,8 +4,9 @@ import os
 import requests
 
 import sys
+only = [x.strip() for x in sys.argv[1].split(",") if x.strip()] if len(sys.argv) >= 2 else []
 NAMES = [n for n in (["INSIGHT_GEMINI_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEY2"] + [f"GEMINI_API_KEY{i}" for i in range(3, 10)])
-         if len(sys.argv) < 2 or n in sys.argv[1].split(",")]
+         if not only or n in only]
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
 
 
@@ -14,7 +15,12 @@ def probe(key: str, model: str, tts: bool) -> str:
     if tts:
         body["generationConfig"] = {"responseModalities": ["AUDIO"],
                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Ludo"}}}}
-    r = requests.post(URL.format(m=model), params={"key": key}, json=body, timeout=120)
+    try:
+        r = requests.post(URL.format(m=model), params={"key": key}, json=body, timeout=30)
+    except requests.Timeout:
+        return "TIMEOUT (30s)"
+    except requests.RequestException as e:
+        return f"LỖI MẠNG: {str(e)[:100]}"
     if r.status_code == 200:
         return "CÒN LƯỢT"
     msg = r.json().get("error", {}).get("message", "")[:120] if r.headers.get("content-type", "").startswith("application/json") else r.text[:120]
@@ -31,7 +37,7 @@ for n in NAMES:
     dup = k in seen
     seen.add(k)
     if dup:
-        print(f"{n}: trùng với một key khác")
+        print(f"{n}: trùng với một key khác", flush=True)
         continue
     print(f"{n}: giọng đọc (gemini-3.8-flash-tts) = {probe(k, 'gemini-3.8-flash-tts', True)} | "
-          f"viết chữ (gemini-3.8-flash) = {probe(k, 'gemini-3.8-flash', False)}")
+          f"viết chữ (gemini-3.8-flash) = {probe(k, 'gemini-3.8-flash', False)}", flush=True)
