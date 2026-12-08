@@ -26,4 +26,4 @@ Mỗi dòng: câu đang đọc, hình bot đã làm, vì sao sai, nên làm gì.
 - Cảnh dựng phải khớp đúng kịch bản, bối cảnh và nhân vật (không lấy phông phố ngân hàng hay sảnh sang cho cảnh xóm quê, nhà trọ; không lấy tạo hình FOMO làm CEO Minh). Phải gắn nhãn tên rõ ràng để người xem nhận biết nhân vật nào tên gì. (08/12)
 - Đoạn phân tích tài chính, tiền lương, đầu tư phải dựng chart hoặc kẻ bảng rõ ràng (kiểu giáo viên đứng bảng giảng bài), hiện text cần thiết để người xem đọng lại kiến thức. (08/12)
 - Chống lặp ảnh: 1 ảnh (phông, đạo cụ hay tư thế nhân vật) lặp lại tối đa 3 lần trong cả video; hình phải liên quan sát kịch bản và liên tục. (08/12)
-- Nhân vật ngoài luồng: Cấm cho nhân vật không liên quan kịch bản (như fomo/*) xuất hiện (trừ mascot thương hiệu penguin/*). Phải gắn nhãn tên phía trên nhân vật. (08/12)
+- Nhân vật ngoài luồng: Cấm cho nhân vật không liên quan kịch bản (như fomo/*) xuất hiện (trừ mascot thương hiệu penguin/* và cụ Buffett buffett/* khi nói về tư duy đầu tư). Phải gắn nhãn tên phía trên nhân vật. (08/12)

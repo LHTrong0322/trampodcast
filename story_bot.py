@@ -142,7 +142,7 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
          layout: single (1 ô to), row (2 ô so sánh), list (3 ô), steps (các bước có mũi tên, cho phép tính, quy trình).
   split: chia trên dưới, 2 cảnh đối lập (người sợ / người tham, trước / sau, retail / cá voi), mỗi nửa 1 nhãn.
 - 2 cú hình liền nhau KHÔNG dùng cùng phông, cả video dùng ít nhất 3 phông khác nhau. Không lặp lại 1 ảnh (phông, đạo cụ hay tư thế nhân vật) quá 3 lần trong cả video. Hình phải liên quan sát kịch bản và liên tục theo mạch chuyện.
-- NHÂN VẬT LIÊN QUAN & NHÃN TÊN (Trọng 08/12): CHỈ dùng nhân vật có trong kịch bản và mascot thương hiệu (penguin/*). CẤM TUYỆT ĐỐI cho nhân vật ngoài luồng (như fomo/*, buffett/*) xuất hiện nếu kịch bản không nhắc tới. Khi có nhân vật trong scene, BẮT BUỘC gắn nhãn tên ngắn phía trên nhân vật (vd "Minh", "Phúc") để người xem nhận biết.
+- NHÂN VẬT LIÊN QUAN & NHÃN TÊN (Trọng 08/12): CHỈ dùng nhân vật có trong kịch bản, mascot thương hiệu (penguin/*), và cụ Buffett (buffett/*) khi nói về tư duy đầu tư. CẤM TUYỆT ĐỐI cho nhân vật ngoài luồng (như fomo/*) xuất hiện nếu kịch bản không nhắc tới. Khi có nhân vật trong scene, BẮT BUỘC gắn nhãn tên ngắn phía trên nhân vật (vd "Minh", "Phúc") để người xem nhận biết.
 - ĐA DẠNG CẢNH (Trọng 05/12: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán"):
   phông ghi [VỪA DÙNG...] (2 video gần nhất đã dùng) thì hạn chế, tối đa 1 cú hình, không cấm hẳn;
   phông dùng cách đây từ 3 video trở lên hoặc lâu chưa dùng thì dùng lại thoải mái.
