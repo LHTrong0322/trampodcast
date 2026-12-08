@@ -25,11 +25,12 @@ from pathlib import Path
 import dialogue as D
 import story as S
 
-PASS = 7
-ROUNDS = 2
+PASS = 8
+ROUNDS = 3
 PER_SHEET = 6
 
-PROMPT = """Bạn là BIÊN TẬP VIÊN HÌNH khó tính của kênh YouTube "Smart Penguin Insights" (crypto, tài chính, tiếng Việt).
+PROMPT = """Bạn là BIÊN TẬP VIÊN HÌNH CỰC KỲ KHÓ TÍNH của kênh YouTube "Smart Penguin Insights" (crypto, tài chính, tiếng Việt).
+Nhiệm vụ của bạn là PHẢN BIỆN ĐỘC LẬP, tuyệt đối KHÔNG hùa theo hay chấm nương tay cho đạo diễn hình. Phải soi như khán giả khó tính nhất.
 Video kể chuyện kiểu Lóng: giọng đọc ngoài khung, mỗi câu có hình minh hoạ ghép từ bộ tranh vẽ tay (phông, đạo cụ, nhân vật penguin),
 bảng trắng infographic và logo thật. Bạn đang xem các khung hình TRƯỚC khi dựng thật.
 
@@ -58,6 +59,10 @@ CHẤM từng khung 1 đến 10:
   + Lặp lại 1 ảnh (phông, đạo cụ hay tư thế) quá 3 lần trong cả video: tối đa 5, phải đổi sang ảnh/phông khác khớp kịch bản.
   + Nhân vật ngoài luồng (vd fomo/*) không có trong kịch bản xuất hiện trong khung (trừ mascot thương hiệu penguin/* và cụ Buffett buffett/* khi nói về tư duy đầu tư): tối đa 3, phải xoá hoặc thay bằng đúng nhân vật của kịch bản.
   + Có nhân vật trong scene mà thiếu nhãn tên phía trên để người xem nhận biết: tối đa 6, phải thêm nhãn tên nhân vật.
+  + Nhân vật bị mất đầu, cắt mất mặt, hoặc hình lỗi giải phẫu: tối đa 2 điểm (bắt buộc vẽ lại hoặc đổi ngay).
+  + Ghép icon rời rạc vô hồn thay vì cảnh hành động thật (nhắc bữa ăn mà không có nhân vật ngồi ăn, nhắc hẹn hò/xa xỉ mà không có cảnh hẹn hò/penguin nữ thật): tối đa 4 điểm.
+  + Dùng nhầm biểu đồ đầu tư đi xuống (candles_down) cho cảnh tiêu xài hết tiền/cháy túi: tối đa 4 điểm (phải dùng ví rỗng, heo vỡ, tiền bay).
+  + Đoạn mở đầu/chào kênh dùng phông news_desk bảng trắng trống trơn ("Kênh tiền dễ hiểu") thiếu sức hút: tối đa 4 điểm.
   Chấm như người xem lần đầu: tắt tiếng mà vẫn hiểu câu đang nói gì thì mới từ 8 điểm.
 - GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
   "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý

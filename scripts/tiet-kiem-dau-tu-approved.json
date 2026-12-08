@@ -226,7 +226,7 @@
       ]
     },
     {
-      "heading": "Bẫy tăng chi theo lương và ngày chia ngả",
+      "heading": "Bẫy lạm phát lối sống và ngày chia ngả",
       "key_stat": "0 đồng",
       "key_label": "Số dư khi rơi vào bẫy tăng chi theo lương",
       "narration": "Ban đầu, công thức cất tiền trước giúp Minh và Phúc tích góp được một khoản nhỏ. Nhưng Sài Gòn cũng mở ra một thế giới cám dỗ chưa từng thấy: quán nhậu đông vui, nhà hàng sáng đèn, quần áo đẹp và những buổi tụ tập cuối tuần.\n\nÁp lực làm ca nặng nhọc khiến cả hai dễ tặc lưỡi tự thưởng cho mình. Ban đầu chỉ là một bữa ăn ngon, vài bộ đồ mới, rồi tới những buổi hẹn hò, đi chơi khuya để gây ấn tượng với bạn bè. Tới một tháng mở tài khoản ra xem, gần như toàn bộ số tiền chắt chiu suốt nhiều tháng đã bốc hơi sạch sẽ.\n\nTrên tài chính cá nhân, đây gọi là bẫy tăng chi theo lương. Hãy nhìn vào bảng 3 cột này.\n\nKhi thu nhập còn thấp, bạn chi tiêu ít. Khi thu nhập tăng lên, thay vì giữ mức sống cũ để tăng phần dư, bạn lại nâng cấp bữa ăn, nâng cấp đồ dùng và các cuộc vui. Kết quả là thu nhập tăng, chi tiêu phình theo tương ứng, và số dư cuối cùng vẫn quay về con số 0.\n\nĐêm phát hiện tài khoản trống rỗng, Phúc ngồi thụp xuống mép giường. Cả hai anh em gạt tự ái làm lại từ đầu, lần này kỷ luật hơn hẳn. Một năm sau, họ cầm trên tay cuốn sổ tiết kiệm đầu tiên ở ngân hàng. Thế nhưng đúng lúc vừa có tiền, Minh lại nghĩ tới một bước đi khác: giữ một phần làm quỹ dự phòng, rồi trích riêng một phần nhỏ đem đi đầu tư dài hạn.\n\nPhúc lắc đầu ngay lập tức vì không muốn đánh mất số tiền hai anh em vừa đổ mồ hôi mới giữ được. Minh giải thích rằng mình không bao giờ đem hết tiền đi mạo hiểm, chỉ dùng phần nhỏ cho thứ bản thân hiểu rõ. Nhưng Phúc vẫn khăng khăng giữ 100% tiền mặt để đủ vốn về quê.\n\nBất đồng lớn dần thành trận cãi vã căng thẳng. Sáng hôm sau, Phúc dọn đồ sang thuê một phòng trọ khác. Lần đầu tiên kể từ ngày mất ba má, hai anh em không còn sống chung một mái nhà.\n\nCùng một xuất phát điểm, mười năm sau hai con đường ấy sẽ kéo họ xa nhau tới mức nào?",
@@ -237,7 +237,7 @@
       "quote": "Thu nhập tăng, chi tiêu phình theo, số dư cuối cùng vẫn quay về 0.",
       "data": {
         "type": "checklist",
-        "title": "Bảng 2: Bẫy tăng chi theo lương",
+        "title": "Bảng 2: Bẫy lạm phát lối sống",
         "items": [
           {
             "label": "Cột 1: Thu nhập tăng lên",

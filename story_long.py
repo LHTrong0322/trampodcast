@@ -82,12 +82,9 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
         story = SB.direct(plan, text=_say(b["text"]), ask=ask, wide=True, hints=b["hints"], title=b["chapter"],
                           cta=b is bl[-1], extra=b["extra"])   # khối cuối kết bằng màn like + đăng ký kênh
         if b["section"] is not None and story["lines"]:
-            first = story["lines"][0]
-            first["shots"] = [chapter_board(b["section"], len(secs), b["chapter"])] + first["shots"]
-            if len(first["shots"]) > 1 and not first["shots"][1].get("at"):   # cú hình cũ thành cú thứ 2: phải có "at"
-                ws = first["text"].split()
-                k = min(max(2, len(ws) // 3), max(0, len(ws) - 2))
-                first["shots"][1]["at"] = " ".join(ws[k:k + 2])
+            # Trọng 09/12: bảng mở chương phải hiện đủ lâu (~2.5-3s) để người xem kịp đọc, không lướt qua dưới 1s
+            ch_line = {"text": f"{b['chapter']}.", "pause": 1.4, "shots": [chapter_board(b["section"], len(secs), b["chapter"])]}
+            story["lines"].insert(0, ch_line)
         marks.append((len(lines), b["chapter"]))
         lines += story["lines"]
         wish += story.get("wish") or []

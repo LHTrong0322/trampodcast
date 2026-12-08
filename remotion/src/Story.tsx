@@ -65,10 +65,10 @@ const ThingView: React.FC<{th: Thing; W: number; H: number}> = ({th, W, H}) => {
   const g = t - t0;
   const idle = th.idle ?? 'breathe';
   let sy = 1, r = th.rot ?? 0, by = 0;
-  if (idle === 'breathe') sy = 1 + 0.012 * Math.sin(g * 3.1);
-  if (idle === 'bounce') by = -Math.abs(Math.sin(g * 7)) * 22;
-  if (idle === 'shake') r += Math.sin(g * 40) * 2.2;
-  if (idle === 'float') by = Math.sin(g * 2.4) * 14;
+  if (idle === 'breathe') sy = 1 + 0.01 * Math.sin(g * 2.6);
+  if (idle === 'bounce') sy = 1 + 0.012 * Math.sin(g * 2.4);   // Trọng 09/12: bỏ nhảy tưng tưng gây chóng mặt
+  if (idle === 'shake') r += Math.sin(g * 10) * 0.5;
+  if (idle === 'float') by = Math.sin(g * 1.8) * 5;
   const h = th.h * H;
   return (
     <div style={{position: 'absolute', left: th.x * W, top: th.y * H, height: h, zIndex: th.z ?? 1, opacity: o,
