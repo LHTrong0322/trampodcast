@@ -104,7 +104,8 @@
      "zoom": "none",
      "value": "low"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Ở một xóm nghèo ven sông miền Tây, có hai anh em tên Minh và Phúc.",
@@ -917,7 +918,8 @@
      ],
      "value": "high"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Sài Gòn cho họ thấy một thế giới chưa từng biết tới: quán nhậu đông vui, nhà hàng sáng đèn, quần áo đẹp và những buổi tụ tập cuối tuần.",
@@ -1975,7 +1977,8 @@
      },
      "value": "high"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Ở phòng trọ mới, Phúc giữ kỷ luật thép.",
@@ -3056,7 +3059,8 @@
     "pose": "shock",
     "side": "left",
     "dur": 2.4
-   }
+   },
+   "pause": 1.1
   },
   {
    "text": "Một buổi sáng bình thường, quản lý gọi Phúc vào phòng riêng thông báo công ty cắt giảm nhân sự.",
@@ -3827,7 +3831,8 @@
      "zoom": "none",
      "value": "high"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Ngồi xuống cạnh em, Minh nói một câu mà Phúc nhớ suốt đời: tiết kiệm chưa bao giờ là sai lầm, tiết kiệm chính là nền móng đã cứu hai anh em từ thời đói ăn và dạy Phúc tính kỷ luật.",
@@ -4468,7 +4473,8 @@
      ],
      "value": "high"
     }
-   ]
+   ],
+   "pause": 1.1
   },
   {
    "text": "Hãy tự hỏi mình một câu ngay lúc này: bạn đang giữ tiền trong két cho yên tâm, hay đã bắt đầu học cách để tiền làm việc cho mình?",
