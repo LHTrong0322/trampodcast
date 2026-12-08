@@ -1819,5 +1819,47 @@
    "seedling",
    "wallet"
   ]
+ },
+ {
+  "key": "9a6d896c2fee",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-08T09:00Z",
+  "title": "Rời quê và công thức nhận lương đầu tiên",
+  "sets": [
+   "advisor_office",
+   "factory_gate",
+   "home",
+   "river_slum",
+   "saigon_busy_street",
+   "thatched_house_inside",
+   "tiny_rental_room"
+  ],
+  "props": [
+   "bed",
+   "brothers_at_fork",
+   "brothers_grieving",
+   "brothers_on_sleeping_mat",
+   "clipboard_checklist",
+   "coach_bus",
+   "empty_rice_bowls",
+   "factory_foreman",
+   "fork_marker",
+   "hamster_wheel",
+   "house",
+   "minh_exhausted_after_work",
+   "minh_factory_uniform",
+   "minh_phuc_hug",
+   "minh_waking_hungry",
+   "parents_memorial_photo",
+   "paycheck",
+   "phuc_factory_uniform",
+   "question",
+   "road_accident_vignette",
+   "thatched_house",
+   "travel_suitcase",
+   "wallet_empty"
+  ]
  }
 ]

@@ -156,6 +156,18 @@
     "corporate_workstations": {
       "vi": "Khu bàn nhân viên",
       "en": "Bright open-plan employee desks in the same company as Minh's executive office."
+    },
+    "rural_credit_office": {
+      "vi": "quỹ tín dụng nông thôn",
+      "en": "a small rural credit cooperative office with a wooden counter, a tiny safe, a ceiling fan and an empty floor in the middle, no people, no text, no logos"
+    },
+    "hut_interior": {
+      "vi": "bên trong căn nhà lá nghèo",
+      "en": "inside a poor thatched hut in the Mekong delta, bamboo walls, bare earthen floor, a dim oil lamp, empty floor in the center, no people, no text, no logo"
+    },
+    "thatched_house_inside": {
+      "vi": "bên trong nhà lá nghèo",
+      "en": "the empty interior of a poor thatched-roof house in rural Mekong Delta Vietnam, bare woven mat floor, small window with soft light, no people, open empty floor in the center, no text, no logos"
     }
   },
   "props": {
