@@ -1,0 +1,397 @@
+{
+  "title": "Cuộc đời của huyền thoại Warren Buffett và sự thật ít người biết",
+  "video_series": "Tư duy làm giàu",
+  "description": "Cuộc đời 96 năm của huyền thoại đầu tư Warren Buffett: từ cậu bé bán lẻ từng chai Coca năm 6 tuổi, mối hận 12,5 xu tốn 200 tỷ đô, cỗ máy float bảo hiểm, tới 3 sự thật ít người biết đằng sau câu chuyện ngồi yên và bữa sáng 3 đô. Dịch và mở rộng từ Atlas Napkin, cập nhật số liệu thư cổ đông Berkshire Hathaway 2025 và thông cáo 18/09/2026.",
+  "theme": "Tư duy làm giàu",
+  "source_post": {
+    "author": "Atlas Napkin",
+    "handle": "AtlasNapkin",
+    "url": "https://www.youtube.com/watch?v=FBtgFXzMW7U",
+    "title": "Warren Buffett: The Full Life Story of the World's Most Frugal Billionaire",
+    "text": "Dịch 100% tinh túy video Atlas Napkin và mở rộng thêm phần phản biện độc quyền của Smart Penguin Insights. Số liệu cập nhật tới 12/2026: mất ngày 01/12/2026 thọ 96 tuổi, Howard nhận ghế chủ tịch 18/09/2026 (74 ngày trước khi mất), 1.000 đô vào Berkshire 1965 đến cuối 2025 thành khoảng 61 triệu đô so với khoảng 461 nghìn đô của S&P 500, năm 2025 Berkshire tăng khoảng 10,9% so với S&P 500 khoảng 17,9%, tiền mặt khi Greg Abel tiếp quản khoảng 370 tỷ đô."
+  },
+  "hook_screen": "150 TỶ ĐÔ · BỮA SÁNG 3 ĐÔ",
+  "hook_stat": "$150 TỶ",
+  "hook_label": "chưa bao giờ ăn sáng quá 3,17 đô",
+  "hook": "Warren Buffett qua đời ở tuổi chín mươi sáu, để lại khoảng một trăm năm mươi tỷ đô, nhưng chưa bao giờ trả quá ba đô mười bảy xu cho bữa sáng. Thực đơn sáng của cụ còn phụ thuộc vào thị trường chứng khoán. Sáng nào thị trường xanh: bánh mì kẹp thịt xông khói, trứng và phô mai, giá ba đô mười bảy. Sáng nào thị trường đỏ: hai miếng xúc xích, giá hai đô sáu mốt. Tài sản khoảng một trăm năm mươi tỷ đô, và hôm nay thị trường giảm, nên ăn xúc xích. Suốt gần bảy thập kỷ, cụ vẫn sống trong căn nhà mua năm 1958 với giá ba mươi mốt nghìn năm trăm đô. Cụ không phát minh ra điện thoại, không viết một dòng code nào, không đào mỏ dầu. Cụ chỉ mua từng mảnh công ty của người khác, rồi phần lớn thời gian là ngồi yên. Nhưng khoan đã. Nếu bạn nghĩ cụ giàu vì ăn sáng ba đô, hay vì cứ mua cổ phiếu rồi nhắm mắt ngồi yên, bạn đang nghe phiên bản dễ chịu nhất, và cũng dễ khiến bạn mất tiền oan nhất. Làm sao cậu bé đưa báo nhút nhát ở Nebraska biến một trăm đô tiền túi thành một trăm năm mươi tỷ, và đâu là ba sự thật mà chín mươi phần trăm video về cụ không bao giờ kể?",
+  "hook_beats": [
+    {
+      "at": "một trăm năm mươi tỷ đô",
+      "type": "bignum",
+      "value": "~$150 TỶ",
+      "label": "96 tuổi · Bữa sáng không quá $3,17",
+      "tone": "neutral"
+    },
+    {
+      "at": "thị trường xanh",
+      "type": "compare",
+      "left": "Xanh: $3,17 (thịt, trứng, phô mai)",
+      "right": "Đỏ: $2,61 (2 miếng xúc xích)"
+    },
+    {
+      "at": "căn nhà mua năm 1958",
+      "type": "bignum",
+      "value": "$31.500",
+      "label": "Căn nhà Omaha mua năm 1958, ở tới cuối đời",
+      "tone": "neutral"
+    },
+    {
+      "at": "không phát minh",
+      "type": "statement",
+      "text": "Không phát minh · Không viết code · Chỉ mua và ngồi yên"
+    },
+    {
+      "at": "khoan đã",
+      "type": "statement",
+      "text": "Sự thật: Bữa sáng $3 không tạo ra $150 tỷ"
+    },
+    {
+      "at": "biến một trăm đô",
+      "type": "bignum",
+      "value": "$100 -> $150 TỶ",
+      "label": "Hành trình 96 năm + 3 sự thật ít người biết",
+      "tone": "up"
+    }
+  ],
+  "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Hôm nay mình kể trọn cuộc đời huyền thoại Warren Buffett: từ cậu bé bán Coca năm xu, mối hận tốn hai trăm tỷ đô, cỗ máy in tiền mang tên float, cho tới ba sự thật ít người biết ở cuối video.",
+  "agenda_label": "5 CHƯƠNG CUỘC ĐỜI + 3 SỰ THẬT ÍT NGƯỜI BIẾT",
+  "visual_queries": [],
+  "sections": [
+    {
+      "heading": "Cậu bé bán Coca và bài học tốn 160 đô",
+      "key_stat": "$38 -> $200",
+      "key_label": "bán non ở $40, hụt $160 mỗi cổ",
+      "bullets": [
+        "1930 Omaha: 6 tuổi bán lẻ Coca lời 5 xu mỗi lốc",
+        "11 tuổi mua Cities Service $38, bán non $40, lên gần $200",
+        "14 tuổi khai thuế khấu trừ xe đạp và đồng hồ, 15 tuổi có trang trại"
+      ],
+      "quote": "Bài học đầu tiên năm 11 tuổi: ngồi yên.",
+      "narration": "Warren Buffett chào đời tháng tám năm 1930 ở Omaha, ngay giữa cuộc Đại khủng hoảng. Khi bạn bè cùng tuổi còn đang tập đánh vần, sáu tuổi, cậu đã có mô hình kinh doanh đầu tiên: mua lốc sáu chai Coca-Cola ở tiệm tạp hoá của ông nội, rồi đi gõ từng nhà bán lẻ từng chai, lời đúng năm xu mỗi lốc.\n\nNăm mười một tuổi, cậu mua cổ phiếu đầu tiên trong đời: ba cổ phiếu công ty Cities Service, giá ba mươi tám đô mỗi cổ. Vừa mua xong, giá rớt thẳng xuống hai mươi bảy. Cậu hoảng. Cố gồng chờ nó hồi lên bốn mươi đô là bán tháo ngay. Rồi cậu đứng nhìn nó leo một mạch lên gần hai trăm đô. Lời được hai đô một cổ, nhưng hụt mất một trăm sáu mươi đô.\n\nBài học đầu tiên của cậu bé mười một tuổi gói gọn trong hai chữ: ngồi yên. Hãy nhớ kỹ hai chữ này, vì lát nữa chính nó sẽ cứu cụ, và cũng chính nó sẽ khiến cụ mất hàng trăm tỷ đô.\n\nBố cậu đắc cử vào Quốc hội, cả nhà chuyển tới Washington. Mười ba tuổi, Warren nhận một tuyến đưa báo, rồi gom luôn nhiều tuyến, kiếm khoảng một trăm bảy mươi lăm đô mỗi tháng, ngang lương người lớn thời đó. Năm mười bốn tuổi, cậu nộp tờ khai thuế đầu tiên và mạnh dạn khấu trừ ba mươi lăm đô cho chiếc xe đạp cùng cái đồng hồ, vì đó là chi phí kinh doanh để giao báo đúng giờ. Chưa dừng lại, cậu rủ bạn đặt máy chơi pinball trong các tiệm hớt tóc, rồi bán lại cả mảng đó thu về một nghìn hai trăm đô. Năm mười lăm tuổi, cậu đã làm chủ một trang trại rộng bốn mươi mẫu Anh.",
+      "beats": [
+        {
+          "at": "sáu tuổi",
+          "type": "statement",
+          "text": "6 tuổi: mua lốc Coca tiệm ông nội, bán lẻ lời 5 xu"
+        },
+        {
+          "at": "ba mươi tám đô",
+          "type": "bignum",
+          "value": "$38 -> $27 -> $40",
+          "label": "Bán non xong cổ phiếu leo lên gần $200",
+          "tone": "down"
+        },
+        {
+          "at": "hai chữ: ngồi yên",
+          "type": "statement",
+          "text": "Bài học năm 11 tuổi: NGỒI YÊN"
+        },
+        {
+          "at": "một trăm bảy mươi lăm đô",
+          "type": "bignum",
+          "value": "$175/tháng",
+          "label": "13 tuổi đưa báo, 14 tuổi khấu trừ thuế xe đạp và đồng hồ",
+          "tone": "up"
+        },
+        {
+          "at": "bốn mươi mẫu Anh",
+          "type": "bignum",
+          "value": "40 mẫu Anh",
+          "label": "15 tuổi sở hữu trang trại từ tiền pinball $1.200",
+          "tone": "up"
+        }
+      ],
+      "visual_queries": [],
+      "source_ids": [0]
+    },
+    {
+      "heading": "Tấm bằng 100 đô, cánh cửa GEICO và mẩu xì gà",
+      "key_stat": "29,5%/năm",
+      "key_label": "lãi quỹ suốt 13 năm, gần gấp 4 thị trường",
+      "bullets": [
+        "Công thức thầy Graham: Giá khác Giá trị, mua khi lệch xa rồi chờ",
+        "Tấm bằng duy nhất trên tường: khoá ăn nói Dale Carnegie $100",
+        "Quỹ $105.000 + $100 của Warren -> $104 triệu, đóng quỹ năm 1969"
+      ],
+      "quote": "Giá là thứ thị trường nói. Giá trị là thứ nó thật sự đáng.",
+      "narration": "Tưởng đâu mọi thứ suôn sẻ, thì Trường Kinh doanh Harvard từ chối thẳng thừng. Cú trượt đó hoá ra lại là bước ngoặt lớn nhất đời cậu. Warren nộp vào Columbia, chỉ vì ở đó có giáo sư Benjamin Graham, cha đẻ của trường phái đầu tư giá trị.\n\nTriết lý của Graham rất đơn giản: giá là thứ thị trường hô lên, còn giá trị là thứ công ty thật sự đáng. Khi hai thứ đó lệch nhau thật xa, hãy mua và chờ.\n\nLúc đó, Graham là chủ tịch một công ty bảo hiểm tên GEICO. Một ngày thứ bảy năm 1951, Warren bắt tàu tới trụ sở GEICO ở Washington. Cửa khoá. Người bình thường sẽ quay về. Cậu thì gõ cửa cho tới khi bác bảo vệ ra mở, rồi hỏi có ai ở đây hiểu công ty này vận hành ra sao không. Bác chỉ lên tầng sáu. Một lãnh đạo GEICO tên Lorimer Davidson ngồi nói chuyện với cậu sinh viên lạ mặt suốt bốn tiếng đồng hồ: GEICO bán bảo hiểm rẻ hơn đối thủ vì cắt bỏ đại lý, bán thẳng cho người lái xe. Warren về nhà và dồn phần lớn tiền tiết kiệm vào GEICO.\n\nNhưng cậu có một điểm yếu chí mạng: sợ nói trước đám đông tới mức khiếp đảm. Warren chi một trăm đô học khoá giao tiếp Dale Carnegie. Suốt cả cuộc đời tỷ phú sau này, đó là tấm bằng duy nhất cụ treo trên tường văn phòng. Không phải bằng Columbia, không phải bằng Nebraska, mà là khoá học ăn nói một trăm đô.\n\nVà nó phát huy tác dụng ngay lập tức. Warren đang theo đuổi một cô gái tên Susan Thompson, người ban đầu chẳng thèm để ý tới cậu. Có chút tự tin mới, cậu kiên trì bắt chuyện, và năm 1952 cô gật đầu lấy cậu. Họ có ba người con: Susie, Howard và Peter.\n\nWarren làm cho thầy Graham ở New York hai năm, tới khi Graham nghỉ hưu năm 1956. Hai mươi lăm tuổi, cậu quay về Omaha lập quỹ riêng. Gia đình và bạn bè góp một trăm lẻ năm nghìn đô. Phần của Warren là đúng một trăm đô. Cậu điều hành cả quỹ ngay trong phòng ngủ. Hai năm sau, cậu mua căn nhà bình thường giá ba mươi mốt nghìn năm trăm đô, và ở lì trong đó tới cuối đời.\n\nChiến thuật thời kỳ này của cậu gọi là mẩu xì gà: tìm một công ty tệ hại nhưng cổ phiếu rẻ tới mức chết còn đáng giá hơn sống, giống mẩu xì gà ướt nhẹp dưới đường vẫn còn đúng một hơi rít miễn phí. Rít xong hơi đó, vứt đi, tìm mẩu khác.\n\nNó hiệu quả đến đáng sợ. Suốt mười ba năm, quỹ lãi trung bình khoảng hai mươi chín phẩy năm phần trăm mỗi năm, gần gấp bốn lần thị trường, phình lên một trăm lẻ bốn triệu đô. Nhưng năm 1969, khi thị trường lên cơn sốt và mọi cổ phiếu đều đắt điên rồ, Warren làm điều không một quản lý quỹ nào dám làm: tự đóng cửa toàn bộ quỹ, trả tiền về cho nhà đầu tư.",
+      "beats": [
+        {
+          "at": "giá là thứ thị trường",
+          "type": "statement",
+          "text": "Benjamin Graham: GIÁ khác GIÁ TRỊ -> mua khi lệch xa"
+        },
+        {
+          "at": "bác bảo vệ ra mở",
+          "type": "statement",
+          "text": "1951 GEICO: cửa khoá, gõ cửa lên tầng 6 nghe 4 tiếng"
+        },
+        {
+          "at": "tấm bằng duy nhất",
+          "type": "bignum",
+          "value": "$100",
+          "label": "Khoá ăn nói Dale Carnegie: tấm bằng duy nhất trên tường",
+          "tone": "up"
+        },
+        {
+          "at": "góp một trăm lẻ năm nghìn",
+          "type": "bignum",
+          "value": "$105.000 + $100",
+          "label": "Quỹ lập trong phòng ngủ năm 1956",
+          "tone": "neutral"
+        },
+        {
+          "at": "mẩu xì gà",
+          "type": "statement",
+          "text": "Cigar butt: mua công ty rẻ bèo để rít hơi miễn phí cuối cùng"
+        },
+        {
+          "at": "hai mươi chín phẩy năm",
+          "type": "bignum",
+          "value": "29,5%/năm",
+          "label": "13 năm tăng lên $104 triệu · 1969 đóng quỹ vì quá đắt",
+          "tone": "up"
+        }
+      ],
+      "visual_queries": [],
+      "source_ids": [0]
+    },
+    {
+      "heading": "Mối hận 12,5 xu tốn 200 tỷ đô và cỗ máy Float",
+      "key_stat": "$200 TỶ",
+      "key_label": "cái giá ước tính của mối hận 12,5 xu mỗi cổ",
+      "bullets": [
+        "1964: bị bớt $11,50 xuống $11,375 -> thâu tóm Berkshire, lỗ mãi",
+        "Charlie Munger đổi tư duy: công ty tuyệt vời ở giá hợp lý",
+        "Float bảo hiểm: thu phí trước, trả sau, ở giữa đem đầu tư miễn phí"
+      ],
+      "quote": "Mua một công ty tuyệt vời ở giá hợp lý tốt hơn mua công ty bình thường ở giá tuyệt vời.",
+      "narration": "Đóng quỹ rồi, nhưng cụ vẫn giữ lại một mẩu xì gà không chịu tắt. Tên nó là Berkshire Hathaway, một nhà máy dệt đang hấp hối ở Massachusetts.\n\nWarren bắt đầu mua nó từ năm 1962 ở giá khoảng bảy đô rưỡi một cổ. Năm 1964, ông chủ nhà máy Seabury Stanton đề nghị mua lại số cổ phiếu đó với giá mười một đô rưỡi. Warren gật đầu. Nhưng khi thư chào mua chính thức gửi tới, con số bị bớt xuống còn mười một đô ba mươi bảy xu rưỡi, thiếu đúng mười hai xu rưỡi mỗi cổ.\n\nWarren tức điên. Không bán nữa, cụ gom sạch cổ phiếu, năm 1965 thâu tóm cả công ty rồi sa thải Stanton cho hả giận. Nghe thì oai, nhưng chính cụ sau này gọi đó là quyết định ngu ngốc nhất đời, và tự ước tính mối hận mười hai xu rưỡi đó tốn khoảng hai trăm tỷ đô. Vì thay vì để tiền làm việc chỗ khác, cụ lại ôm khư khư một nhà máy dệt cứ mở cửa là lỗ. Mua cả công ty chỉ để thắng một cuộc cãi nhau.\n\nĐúng lúc đó, một luật sư gốc Omaha sống ở Los Angeles bước vào đời cụ: Charlie Munger. Charlie ghét cay ghét đắng trò nhặt mẩu xì gà. Năm 1972, ông thuyết phục Warren chi hai mươi lăm triệu đô mua hãng kẹo See's Candies, đắt gấp ba lần giá trị sổ sách. Lý do của Charlie rất đơn giản: mỗi mùa Giáng sinh, người ta sẵn sàng trả thêm tiền cho hộp kẹo ngon, mãi mãi.\n\nHọ đã đúng. Từ đó, triết lý của Warren thay đổi hoàn toàn: mua một công ty tuyệt vời ở giá hợp lý tốt hơn nhiều so với mua một công ty bình thường ở giá rẻ bèo.\n\nMột năm sau, năm 1973, cụ mua khoảng mười phần trăm tờ The Washington Post, chính tờ báo cụ từng đạp xe đi giao hồi nhỏ. Bà chủ báo Katharine Graham hoảng hốt, tưởng tay tài phiệt nào ở Omaha định cướp công ty mình. Warren bay tới Washington, cam kết cụ không thâu tóm, chỉ muốn làm cổ đông nhàm chán nhất bà từng gặp. Bà mời cụ vào hội đồng quản trị, và cụ trở thành cố vấn thân cận nhất đời bà. Khoản đầu tư mười triệu đô ấy qua nhiều thập kỷ nở thành hơn một tỷ đô.\n\nNhưng bí mật thật sự biến Berkshire thành quái vật lại nằm ở một thương vụ trước đó: năm 1967, Berkshire mua công ty bảo hiểm National Indemnity với giá tám phẩy sáu triệu đô. Hãy nhìn cơ chế của nó. Bước một: khách hàng đóng phí bảo hiểm ngay hôm nay. Bước hai: phần lớn yêu cầu bồi thường chỉ xảy ra nhiều năm sau. Bước ba: ở khoảng giữa, Warren được cầm toàn bộ đống tiền đó đem đi đầu tư. Trong tài chính, nó gọi là float. Nói dễ hiểu, giống như cả thế giới gom tiền tiết kiệm đưa cho cụ đi đầu tư miễn phí. Không phải trả lãi ngân hàng, không sợ bị đòi nợ bất ngờ. Đó chính là động cơ phản lực của Berkshire.",
+      "beats": [
+        {
+          "at": "thiếu đúng mười hai xu rưỡi",
+          "type": "bignum",
+          "value": "$11,50 -> $11,375",
+          "label": "Chênh 12,5 xu -> mua cả công ty để đuổi sếp",
+          "tone": "down"
+        },
+        {
+          "at": "tốn khoảng hai trăm tỷ đô",
+          "type": "bignum",
+          "value": "~$200 TỶ",
+          "label": "Cái giá ước tính của mối hận nhà máy dệt",
+          "tone": "down"
+        },
+        {
+          "at": "See's Candies",
+          "type": "statement",
+          "text": "Charlie Munger: công ty tuyệt vời ở giá hợp lý (See's $25M)"
+        },
+        {
+          "at": "hơn một tỷ đô",
+          "type": "bignum",
+          "value": "$10M -> >$1 TỶ",
+          "label": "The Washington Post (1973): tờ báo cụ từng đi giao",
+          "tone": "up"
+        },
+        {
+          "at": "gọi là float",
+          "type": "checklist",
+          "title": "Động cơ FLOAT bảo hiểm",
+          "items": [
+            "Bước 1: Khách đóng phí hôm nay",
+            "Bước 2: Bồi thường nhiều năm sau",
+            "Bước 3: Ở giữa đem đi đầu tư miễn phí"
+          ]
+        }
+      ],
+      "visual_queries": [],
+      "source_ids": [0]
+    },
+    {
+      "heading": "Coca-Cola, cú ngã Dexter và Nhà tiên tri xứ Omaha",
+      "key_stat": "TẬP TRUNG",
+      "key_label": "từ duy nhất cả Buffett và Bill Gates cùng viết ra",
+      "bullets": [
+        "1988: bỏ hơn $1 tỷ mua Coca-Cola, uống ~5 lon mỗi ngày",
+        "1993 Dexter: trả $433 triệu cổ phiếu Berkshire, thương vụ tệ nhất",
+        "1999 bị chê lạc hậu, 2000 bong bóng dot-com vỡ, Berkshire đứng vững"
+      ],
+      "quote": "Làm công ty mất tiền, tôi thông cảm. Làm mất uy tín, tôi không nương tay.",
+      "narration": "Năm 1988, vòng tròn cuộc đời khép lại một cách đầy thú vị: cậu bé từng bán lẻ từng chai Coca-Cola năm sáu tuổi giờ bỏ hơn một tỷ đô mua cổ phiếu Coca-Cola. Ngoài đời cụ cũng là khách ruột: uống khoảng năm lon mỗi ngày, cụ đùa rằng một phần tư lượng calo mình nạp vào đến từ Coca-Cola.\n\nNhưng đừng tưởng cụ chạm vào đâu cũng hoá vàng. Năm 1993, cụ mua hãng giày Dexter ở bang Maine và trả bằng bốn trăm ba mươi ba triệu đô cổ phiếu Berkshire. Chỉ vài năm sau, giày nhập khẩu giá rẻ xoá sổ Dexter. Cay đắng hơn, đống cổ phiếu Berkshire cụ đem trả cho người bán lại tiếp tục tăng phi mã thành hàng tỷ đô. Warren không giấu dốt, cụ gọi đó là thương vụ tệ nhất đời mình và tự bêu tên mình suốt nhiều năm trong thư gửi cổ đông.\n\nNăm 1996, cụ quay lại toà nhà mà bác bảo vệ từng mở cửa cho cụ bốn mươi lăm năm trước: Berkshire mua nốt phần còn lại của GEICO với giá khoảng hai phẩy ba tỷ đô.\n\nTới thập niên 1990, Phố Wall gọi cụ là Nhà tiên tri xứ Omaha. Năm 1991, ngân hàng Salomon Brothers mà Berkshire đầu tư bị bắt quả tang gian lận trái phiếu chính phủ. Warren buộc phải nhảy vào ghế chủ tịch để cứu vãn, và để lại câu nói kinh điển trước Quốc hội: làm công ty mất tiền, tôi sẽ thông cảm, làm công ty mất một chút uy tín, tôi sẽ không nương tay.\n\nCũng mùa hè năm đó, một tỷ phú phần mềm trẻ bị mẹ ép đi gặp cụ: Bill Gates. Gates ban đầu không muốn đi, định ngồi xã giao vài tiếng rồi chuồn. Kết quả, hai người nói chuyện suốt cả ngày. Khi bố của Gates hỏi cả hai điều gì quan trọng nhất làm nên thành công, hai con người ở hai thế giới khác nhau cùng viết xuống đúng một chữ: Tập trung.\n\nCuối năm 1999, cơn sốt cổ phiếu internet làm ai cũng giàu nhanh, trừ cụ. Cụ nhất quyết không mua những công ty mình không hiểu. Một tạp chí tài chính lớn đưa thẳng mặt cụ lên bìa với dòng tít đầy mỉa mai: Có chuyện gì vậy, Warren? Vài tháng sau, năm 2000, bong bóng dot-com nổ tung. Cổ phiếu internet bốc hơi sạch. Còn Berkshire thì đứng vững.",
+      "beats": [
+        {
+          "at": "hơn một tỷ đô",
+          "type": "bignum",
+          "value": ">$1 TỶ",
+          "label": "Coca-Cola 1988 · Cụ uống ~5 lon mỗi ngày",
+          "tone": "up"
+        },
+        {
+          "at": "hãng giày Dexter",
+          "type": "bignum",
+          "value": "$433 TRIỆU",
+          "label": "Dexter 1993: trả bằng cổ phiếu Berkshire -> thương vụ tệ nhất",
+          "tone": "down"
+        },
+        {
+          "at": "hai phẩy ba tỷ đô",
+          "type": "bignum",
+          "value": "~$2,3 TỶ",
+          "label": "GEICO 1996: 45 năm sau lần gõ cửa thứ bảy",
+          "tone": "up"
+        },
+        {
+          "at": "mất một chút uy tín",
+          "type": "statement",
+          "text": "Salomon 1991: Mất tiền thì thông cảm. Mất uy tín thì không nương tay."
+        },
+        {
+          "at": "đúng một chữ: Tập trung",
+          "type": "bignum",
+          "value": "TẬP TRUNG",
+          "label": "Buffett + Bill Gates cùng viết một chữ duy nhất",
+          "tone": "up"
+        },
+        {
+          "at": "Có chuyện gì vậy, Warren",
+          "type": "statement",
+          "text": "1999 bị chê lạc hậu -> 2000 bong bóng dot-com vỡ"
+        }
+      ],
+      "visual_queries": [],
+      "source_ids": [0]
+    },
+    {
+      "heading": "Cho đi, khủng hoảng 2008 và lời chào cuối",
+      "key_stat": "$1.000 -> $61M",
+      "key_label": "Berkshire 1965 đến 2025 vs S&P 500 ~$461 nghìn",
+      "bullets": [
+        "2006 tặng $31 tỷ quỹ Gates, 2010 cam kết cho >99% tài sản",
+        "2008 rót $5 tỷ Goldman Sachs, 2009 mua BNSF $26 tỷ, 2016 mua Apple",
+        "99% tài sản đến sau tuổi 50 · 01/12/2026 qua đời ở tuổi 96"
+      ],
+      "quote": "Hãy sợ hãi khi người khác tham lam, và tham lam khi người khác sợ hãi.",
+      "narration": "Warren từng định để lại toàn bộ tài sản cho vợ là Susie, để bà làm từ thiện sau khi cụ mất. Nhưng năm 2004, bà ra đi trước vì đột quỵ ở tuổi bảy mươi hai. Hai năm sau, đúng sinh nhật bảy mươi sáu tuổi, cụ kết hôn với bà Astrid Menks, người đã gắn bó chăm sóc cụ nhiều thập kỷ, trong một buổi lễ nhỏ tại nhà con gái.\n\nCũng mùa hè năm 2006, cụ tuyên bố sẽ cho đi phần lớn tài sản ngay khi còn sống, mở màn bằng ba mươi mốt tỷ đô cho quỹ của Bill Gates, món quà lớn nhất lịch sử thời điểm đó. Bốn năm sau, cụ cam kết cho đi hơn chín mươi chín phần trăm tài sản.\n\nRồi cơn bão tài chính 2008 ập tới. Khi cả Phố Wall tháo chạy, Warren rót năm tỷ đô vào Goldman Sachs, và viết trên tờ New York Times câu nói mà sau này ai đầu tư cũng thuộc lòng: hãy sợ hãi khi người khác tham lam, và tham lam khi người khác sợ hãi. Năm đó, Forbes xếp cụ là người giàu nhất thế giới.\n\nNăm 2009, cụ mua nốt hãng đường sắt BNSF với khoảng hai mươi sáu tỷ đô, thương vụ lớn nhất đời cụ. Lúc ấy, Berkshire trông như một đế chế kỳ lạ: kem Dairy Queen, pin Duracell, đồ lót Fruit of the Loom, bảo hiểm GEICO, đường sắt, và tiệm kẹo. Cụ hay đùa rằng mình thích mua những doanh nghiệp mà kẻ ngốc cũng điều hành được, bởi sớm muộn gì cũng có ngày một kẻ ngốc lên làm sếp.\n\nVà người từng né công nghệ suốt thập niên chín mươi cuối cùng lại đặt cược lớn nhất đời vào một hãng công nghệ: từ năm 2016, Berkshire gom mạnh cổ phiếu Apple tới khi nó trở thành khoản nắm giữ lớn nhất danh mục. Hài hước là suốt nhiều năm sau đó, cụ vẫn dùng điện thoại nắp gập, đơn giản vì cái cũ vẫn còn chạy.\n\nMỗi năm, cụ đấu giá một bữa trưa với mình để làm từ thiện, lần cuối năm 2022 chốt giá mười chín triệu đô. Mỗi mùa xuân, bốn mươi nghìn người đổ về Omaha nghe Warren và Charlie trả lời câu hỏi hàng giờ liền, vừa ăn kẹo vừa uống Coca trên sân khấu.\n\nRồi thời gian cũng tới lượt nó lên tiếng. Tháng mười một năm 2023, người bạn tri kỷ Charlie Munger qua đời ở tuổi chín mươi chín. Tháng năm năm 2025, ở tuổi chín mươi tư, Warren bất ngờ thông báo ngay tại đại hội cổ đông rằng cụ sẽ rời ghế điều hành vào cuối năm. Chỉ hai người con biết trước, ngay cả người kế nhiệm Greg Abel cũng bị bất ngờ. Tháng mười một năm đó, trong lá thư cuối, cụ nói mình sẽ lặng lẽ lui về.\n\nTháng một năm 2026, Greg Abel tiếp quản, cùng khoảng ba trăm bảy mươi tỷ đô tiền mặt nằm chờ sẵn trong ngân hàng, đúng phong cách Warren: kiên nhẫn chờ lần hoảng loạn tiếp theo. Ngày mười tám tháng chín năm 2026, cụ trao ghế chủ tịch cho con trai Howard. Bảy mươi tư ngày sau, ngày một tháng mười hai, Warren Buffett qua đời. Howard chia sẻ rằng gia đình đã mất đi một người mà sự dẫn dắt, sự hài hước và sự vững vàng đã định hình cuộc đời họ.\n\nVậy rốt cuộc, hai chữ ngồi yên từ năm mười một tuổi đáng giá bao nhiêu? Một nghìn đô bỏ vào Berkshire năm 1965, tới cuối năm 2025 biến thành khoảng sáu mươi mốt triệu đô. Cùng một nghìn đô đó bỏ vào cả thị trường chứng khoán Mỹ, chỉ thành khoảng bốn trăm sáu mươi mốt nghìn đô. Hơn chín mươi chín phần trăm tài sản của Warren Buffett đến sau sinh nhật năm mươi tuổi. Và hơn chín mươi chín phần trăm số đó đã được hứa cho đi, riêng tới mùa hè năm 2025 cụ đã trao đi hơn sáu mươi tỷ đô. Cụ chỉ giữ lại căn nhà cũ ở Omaha, chiếc xe, và cốc tiền lẻ cho bữa sáng ba đô.",
+      "beats": [
+        {
+          "at": "ba mươi mốt tỷ đô",
+          "type": "bignum",
+          "value": "$31 TỶ -> >99%",
+          "label": "2006 tặng quỹ Gates · 2010 cam kết cho đi hơn 99%",
+          "tone": "up"
+        },
+        {
+          "at": "Goldman Sachs",
+          "type": "bignum",
+          "value": "$5 TỶ · $26 TỶ",
+          "label": "2008 Goldman Sachs · 2009 đường sắt BNSF",
+          "tone": "up"
+        },
+        {
+          "at": "cổ phiếu Apple",
+          "type": "statement",
+          "text": "2016 gom Apple thành vị thế lớn nhất · vẫn dùng máy nắp gập"
+        },
+        {
+          "at": "ba trăm bảy mươi tỷ đô",
+          "type": "bignum",
+          "value": "~$370 TỶ TIỀN MẶT",
+          "label": "1/2026 Greg Abel tiếp quản · 18/9 Howard chủ tịch · 1/12/2026",
+          "tone": "neutral"
+        },
+        {
+          "at": "sáu mươi mốt triệu đô",
+          "type": "compare",
+          "left": "$1.000 Berkshire: ~$61 TRIỆU",
+          "right": "$1.000 S&P 500: ~$461 NGHÌN"
+        },
+        {
+          "at": "sau sinh nhật năm mươi tuổi",
+          "type": "bignum",
+          "value": "99% SAU TUỔI 50",
+          "label": "Đã cho đi hơn $60 tỷ · giữ lại căn nhà và cốc tiền lẻ",
+          "tone": "up"
+        }
+      ],
+      "visual_queries": [],
+      "source_ids": [0]
+    },
+    {
+      "heading": "3 sự thật ít người biết đằng sau huyền thoại",
+      "key_stat": "90% S&P 500",
+      "key_label": "chính cụ dặn trong di chúc để lại cho vợ",
+      "bullets": [
+        "Bữa sáng $3 không tạo $150 tỷ, và cụ cũng cắt lỗ chốt lời rất mạnh",
+        "Luật chơi khác: float ~0% lãi + deal Goldman cổ tức 10% + quyền mua",
+        "Chính cụ khuyên người thường mua S&P 500, đừng cố làm Buffett"
+      ],
+      "quote": "Ngồi yên trên con tàu tốt là lãi kép. Ngồi yên trên con tàu thủng đáy là tự sát.",
+      "narration": "Câu chuyện truyền cảm hứng tới đây là hết. Nhưng nếu tắt video lúc này và chỉ mang về hai câu ăn sáng tiết kiệm với mua rồi ngồi yên, bạn rất dễ học sai, thậm chí mất tiền oan. Đây là ba sự thật mà phần lớn video về cụ Buffett không nói rõ.\n\nThứ nhất: bữa sáng ba đô không tạo ra một trăm năm mươi tỷ, và cụ cũng không hề chỉ ngồi yên. Sống tiết kiệm giúp cụ không tiêu hoang, nhưng thứ biến một trăm đô thành một trăm năm mươi tỷ là sở hữu cỗ máy tạo dòng tiền, không phải nhịn ăn sáng. Còn chuyện ngồi yên? Cụ chỉ ngồi yên với doanh nghiệp đang tốt, chứ không ôm chết mọi thứ mình lỡ mua. Cụ cắt sạch cổ phiếu hàng không năm 2020, và năm 2024 mạnh tay bán khoảng hai phần ba số Apple. Ngược lại, chính những lần cố chấp không chịu bán, như ôm nhà máy dệt Berkshire vì cái tôi, đã khiến cụ trả giá khoảng hai trăm tỷ đô. Nên nhớ: ngồi yên trên con tàu tốt là lãi kép, còn ngồi yên trên con tàu thủng đáy là tự sát.\n\nThứ hai: luật chơi của cụ khác hoàn toàn luật chơi của bạn. Người ta hay khen cụ không dùng đòn bẩy. Sự thật là cụ có loại đòn bẩy xịn nhất hành tinh: float bảo hiểm, tức hàng trăm tỷ đô tiền người khác đưa cho đầu tư với chi phí gần như bằng không, và không bao giờ bị gọi ký quỹ. Năm 2008, cụ cũng không lên sàn mua cổ phiếu Goldman Sachs như nhà đầu tư nhỏ lẻ. Cụ được đàm phán điều khoản riêng: cổ phiếu ưu đãi trả cổ tức cố định mười phần trăm mỗi năm, kèm quyền mua thêm cổ phiếu thường với giá hời. Nhà đầu tư cá nhân không có float, không có deal riêng. Bắt chước câu tham lam khi người khác sợ hãi bằng tiền đi vay hoặc tiền sinh hoạt, thì chín phần mười sẽ thành bắt dao rơi.\n\nThứ ba: vũ khí thật sự mà bạn bắt chước được, nằm ở chính lời thú nhận của cụ. Trong di chúc, cụ dặn đem chín mươi phần trăm tiền để lại cho vợ bỏ vào quỹ chỉ số S&P năm trăm phí thấp, tức là chính cụ khuyên phần lớn mọi người đừng cố làm Warren Buffett. Ngay cả Berkshire những năm gần đây cũng không còn bỏ xa thị trường như xưa: riêng năm 2025, Berkshire tăng khoảng mười một phần trăm, trong khi S&P năm trăm tăng gần mười tám. Túi tiền càng khổng lồ, lợi thế càng thu hẹp, và cụ là người đầu tiên thừa nhận điều đó.\n\nCòn với anh em crypto: đúng, cụ từng gọi Bitcoin là thuốc chuột. Bạn hoàn toàn không cần đồng ý với cụ về tài sản nào tốt. Nhưng nguyên tắc gốc của cụ vẫn sống mãi ở mọi thị trường: đừng xuống tiền vào thứ mình không hiểu, đầu tư vào kỹ năng kiếm tiền của bản thân trước giống tấm bằng một trăm đô của cụ, và nhớ rằng chín mươi chín phần trăm tài sản của cụ đến sau tuổi năm mươi. Trong cuộc chơi tiền bạc, thắng lớn không quan trọng bằng đừng để bị loại khỏi sân quá sớm.",
+      "beats": [
+        {
+          "at": "không hề chỉ ngồi yên",
+          "type": "checklist",
+          "title": "Sự thật 1: Cụ cũng bán rất mạnh",
+          "items": [
+            "Cắt sạch cổ phiếu hàng không 2020",
+            "Bán ~2/3 số Apple năm 2024",
+            "Ôm lỗ nhà máy dệt tốn ~$200 tỷ"
+          ]
+        },
+        {
+          "at": "luật chơi của cụ khác",
+          "type": "checklist",
+          "title": "Sự thật 2: Luật chơi bất cân xứng",
+          "items": [
+            "Float bảo hiểm: đòn bẩy lãi ~0%, không margin call",
+            "Goldman 2008: cổ phiếu ưu đãi 10% + quyền mua",
+            "Retail bắt chước dễ thành bắt dao rơi"
+          ]
+        },
+        {
+          "at": "chín mươi phần trăm",
+          "type": "compare",
+          "left": "2025 Berkshire: ~+10,9%",
+          "right": "2025 S&P 500: ~+17,9%"
+        },
+        {
+          "at": "anh em crypto",
+          "type": "checklist",
+          "title": "3 thứ người thường copy được 100%",
+          "items": [
+            "Đầu tư kỹ năng trước (tấm bằng $100)",
+            "Chỉ xuống tiền vào thứ mình hiểu",
+            "Sống sót đủ lâu để lãi kép làm việc"
+          ]
+        }
+      ],
+      "visual_queries": [],
+      "source_ids": [0]
+    }
+  ],
+  "outro": "Tóm lại, Warren Buffett để lại ba thứ còn đáng giá hơn cả một trăm năm mươi tỷ đô: đủ tỉnh táo để chỉ mua thứ mình hiểu, đủ kiên nhẫn để thời gian làm việc, và đủ khiêm tốn để biết giới hạn của chính mình. Đây không phải lời khuyên đầu tư, mọi người hãy luôn tự nghiên cứu kỹ trước khi xuống tiền. Nếu chỉ được giữ lại đúng một thói quen của cụ Buffett cho riêng mình, bạn sẽ chọn gì? Bình luận bên dưới cho mình biết nhé.",
+  "outro_points": [
+    "Đủ tỉnh táo: chỉ mua thứ mình hiểu",
+    "Đủ kiên nhẫn: để thời gian làm việc",
+    "Đủ khiêm tốn: biết giới hạn của mình"
+  ],
+  "outro_cta": "BẠN CHỌN THÓI QUEN NÀO CỦA CỤ BUFFETT?",
+  "shorts": [2, 5],
+  "short_hooks": {
+    "2": "Cụ Buffett mất 200 tỷ đô vì 12 xu rưỡi?",
+    "5": "Vì sao cụ Buffett khuyên vợ đừng làm như cụ?"
+  },
+  "short_cta": "",
+  "pinned_comment": "Nếu chỉ được giữ 1 thói quen của cụ Buffett: (1) Đầu tư vào kỹ năng như tấm bằng 100 đô, (2) Kiên nhẫn ngồi yên với tài sản tốt, hay (3) Sống tối giản? Bạn chọn số mấy? Bình luận bên dưới nhé.",
+  "thumb_stat": "$150 TỶ",
+  "thumb_text": "BỮA SÁNG 3 ĐÔ",
+  "thumb_tag": "SỰ THẬT BUFFETT",
+  "thumb_kicker": "Cuộc đời 96 năm",
+  "thumb_points": [],
+  "thumb_vs": [],
+  "thumb_before": null,
+  "thumb_after": null,
+  "thumb_warn": false,
+  "thumb_style": ""
+}
