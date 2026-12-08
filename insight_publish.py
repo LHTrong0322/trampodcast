@@ -475,16 +475,18 @@ def tg_video(path: Path, caption: str):
         return
     if path.stat().st_size > 48_000_000:
         small = path.with_name(path.stem + "-preview.mp4")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf", "scale=-2:720", "-c:v", "libx264",
-                        "-crf", "27", "-preset", "veryfast", "-c:a", "aac", "-b:a", "128k", str(small)], check=True)
-        path, caption = small, caption + "\n(bản xem trước 720p · bản gốc 1080p ở GitHub)"
-    if path.stat().st_size > 48_000_000:
+        dur = float(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+            text=True).strip() or "600")
+        v_kbps = max(160, int(336_000 / max(dur, 1.0)) - 64)   # nhắm tổng dung lượng <= ~42MB để phát thẳng trên Telegram
+        scale = "scale=-2:720" if v_kbps >= 650 else "scale=-2:480"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf", scale, "-c:v", "libx264",
+                        "-b:v", f"{v_kbps}k", "-maxrate", f"{int(v_kbps * 1.2)}k", "-bufsize", f"{v_kbps * 2}k",
+                        "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k", str(small)], check=True)
+        path, caption = small, caption + "\n(bản xem trước phát thẳng Telegram · bản gốc 1080p ở GitHub)"
+    if path.stat().st_size > 48_000_000 or not _tg_send_video(api, chat, path, caption):
         mb = round(path.stat().st_size / 1024 / 1024, 1)
-        tg_text(f"📦 Video {path.name} nặng {mb} MB (vượt giới hạn 50 MB của Telegram).\n"
-                f"Xem và tải trực tiếp trên GitHub (mục Artifacts):\n{_gh_run_url()}\n\n{caption}")
-        return
-    if not _tg_send_video(api, chat, path, caption):
-        tg_text(f"⚠️ Telegram lỗi khi gửi {path.name}. Xem và tải trực tiếp trên GitHub:\n{_gh_run_url()}\n\n{caption}")
+        tg_text(f"⚠️ Không gửi được video {path.name} ({mb} MB) qua Telegram. Xem trên GitHub:\n{_gh_run_url()}\n\n{caption}")
 
 
 def _photo_jpg(path: Path) -> Path:
