@@ -1044,6 +1044,31 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
         for i, t in enumerate(parts):
             V.pcm_to_wav(V.tts_once(None, cfg, VA.speakable(t)), outdir / f"{i:02d}.wav")
         return True
+    if prov == "elevenlabs":
+        el_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+        if not el_key:
+            raise RuntimeError("Thiếu ELEVENLABS_API_KEY trong GitHub Secrets")
+        import requests, voice_ab as VA
+        cache = Path(os.getenv("TTS_CACHE", "public/insight/tts-cache"))
+        cache.mkdir(parents=True, exist_ok=True)
+        for i, t in enumerate(parts):
+            txt = VA.speakable(t)
+            hit = cache / f"{_tts_key('el', name, 'v2', txt)}.wav"
+            if hit.exists():
+                shutil.copy(hit, outdir / f"{i:02d}.wav")
+                continue
+            r = requests.post(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{name}?output_format=pcm_24000",
+                headers={"xi-api-key": el_key, "Content-Type": "application/json"},
+                json={"text": txt, "model_id": "eleven_multilingual_v2",
+                      "voice_settings": {"stability": 0.60, "similarity_boost": 0.80, "style": 0.08}},
+                timeout=120,
+            )
+            if not r.ok:
+                raise RuntimeError(f"ElevenLabs lỗi {r.status_code}: {r.text[:250]}")
+            V.pcm_to_wav(r.content, outdir / f"{i:02d}.wav")
+            shutil.copy(outdir / f"{i:02d}.wav", hit)
+        return True
     key = os.getenv("INSIGHT_GEMINI_API_KEY", "")
     if not key and os.getenv("ALLOW_MAIN_KEY") != "1":
         log(f"   ⚠️ Chưa có INSIGHT_GEMINI_API_KEY → bỏ qua giọng Gemini {name} để giữ lượt cho podcast")

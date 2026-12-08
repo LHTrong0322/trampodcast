@@ -50,6 +50,7 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # đạo diễn hình (story_bot) khi kịch bản là khuôn cũ
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}   # vẽ món mới cho bộ đồ nghề (draw_kit.draw_new)
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 

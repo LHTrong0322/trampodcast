@@ -480,7 +480,7 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_v
     cast = json.loads(json.dumps(cast))
     if voice:
         cast["characters"]["penguin"]["voice"] = voice
-        if voice.startswith("vieneu:"):   # Trọng 07/12: bản nháp giọng free thì MỌI nhân vật đọc giọng free, không tốn lượt Gemini
+        if voice.startswith(("vieneu:", "elevenlabs:")):   # nháp giọng free hoặc 1 giọng ElevenLabs thì MỌI nhân vật dùng chung giọng đó
             for c in cast["characters"].values():
                 c["voice"] = voice
     # câu có "speaker" (vd "fomo") đọc bằng giọng của nhân vật đó trong cast.json, mặc định là Smart Penguin
