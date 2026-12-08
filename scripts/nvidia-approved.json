@@ -1,45 +1,48 @@
 {
  "title": "Toàn bộ lịch sử của đế chế NVIDIA trong 12 phút",
  "video_series": "Từ số 0 đến nghìn tỷ",
- "description": "Toàn bộ lịch sử Nvidia: từ 40 nghìn đô ở quán Denny's, còn 30 ngày là phá sản, cú cược CUDA bị Phố Wall ghét, AlexNet, ChatGPT, tới đỉnh gần 5,8 nghìn tỷ đô (6/10/2026) và cú sập 42% tháng 11/2026 khi Jensen Huang từ chức rồi trở lại. 5 cú sập của cổ phiếu NVDA và 4 bài học cho nhà đầu tư. Số liệu tới phiên 4/12/2026. Nội dung giáo dục, không phải lời khuyên đầu tư.",
+ "description": "Toàn bộ lịch sử Nvidia: từ 40 nghìn đô ở quán Denny's, còn 30 ngày là phá sản, cú cược CUDA bị Phố Wall ghét, AlexNet, ChatGPT, tới đỉnh gần 5,8 nghìn tỷ đô (6/10/2026) và cú sập 45% tháng 11-12/2026 khi Jensen Huang từ chức rồi trở lại. 5 cú sập của cổ phiếu NVDA và 4 bài học cho nhà đầu tư. Số liệu tới phiên 8/12/2026. Nội dung giáo dục, không phải lời khuyên đầu tư.",
  "theme": "Từ số 0 đến nghìn tỷ",
  "own_source": true,
  "source_post": {
   "author": "Smart Penguin Insights",
   "handle": "Trong0322",
   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
-  "title": "Nvidia history; Q3 FY2027 results; Nov 2026 CEO events",
-  "text": "Founded 1993 at Denny's San Jose, ~$40K. NV1 1995 failed; Sega $5M; Jensen: 30 days from going out of business. RIVA 128 1997 ~1M units in 4 months. IPO 1/1999 at $12, splits total 480x. GeForce 256 'first GPU'. 3dfx assets 2000, Xbox. Drawdowns: 2002 ~-90%, 2008 ~-80%, Q4 2018 ~-56%, 2022 ~-66%. CUDA 2006. AlexNet 2012 on 2 GTX 580, top-5 error ~15% vs ~26%. DGX-1 to OpenAI 2016. SEC $5.5M fine 2022 (crypto disclosure). The Merge 9/2022. Arm $40B deal collapsed 2022. ChatGPT 11/2022. $1T 5/2023, $5T 10/2025. Peak close $239.24 on 6/10/2026 (~$5.8T). Q3 FY2027 (17/11/2026): revenue $115.8B, data center $107.6B, Q4 guide $130B with no China data center compute. 12/11/2026 Huang resigned, Kress interim CEO, independent committee; 20/11 Reuters: SEC probing accounting, stock -14%; 23/11 board reinstated Huang, +31% in a day. Close 4/12/2026 $138.81, ~$3.35T, -42% from peak."
+  "title": "Nvidia history; Q3 FY2027 results; Nov-Dec 2026 CEO events",
+  "text": "Founded 1993 at Denny's San Jose, ~$40K. NV1 1995 failed; Sega $5M; Jensen: 30 days from going out of business. RIVA 128 1997 ~1M units in 4 months. IPO 1/1999 at $12, splits total 480x. GeForce 256 'first GPU'. 3dfx assets 2000, Xbox. Drawdowns: 2002 ~-90%, 2008 ~-80%, Q4 2018 ~-56%, 2022 ~-66%. CUDA 2006. AlexNet 2012 on 2 GTX 580, top-5 error ~15% vs ~26%. DGX-1 to OpenAI 2016. SEC $5.5M fine 2022 (crypto disclosure). The Merge 9/2022. Arm $40B deal collapsed 2022. ChatGPT 11/2022. $1T 5/2023, $5T 10/2025. Peak close $239.24 on 6/10/2026 (~$5.78T). Q3 FY2027 (17/11/2026): revenue $115.8B, data center $107.6B, Q4 guide $130B with no China data center compute. 12/11/2026 Huang resigned, Kress interim CEO, independent committee; 20/11 Reuters: SEC probing accounting, stock -14%; 23/11 board reinstated Huang, +31% in a day. Close 8/12/2026 ~$130.87, ~$3.16T, -45% from peak."
  },
- "hook_screen": "$1.000 THÀNH $5,5 TRIỆU, NHƯNG...",
- "hook_stat": "$5,5 triệu",
- "hook_label": "$1.000 mua NVDA lúc IPO 1999, giá 4/12/2026",
- "hook": "Nếu bạn bỏ 1.000 đô mua cổ phiếu Nvidia năm 1999, giờ số cổ phiếu đó đáng hơn 5,5 triệu đô. Nhưng nó từng sập 90%, rồi 80%, và ngay lúc này đang mất 42%. Đây là hành trình từ một công ty card game suýt phá sản, thành đế chế nghìn tỷ đô dẫn đầu công xưởng AI của thế giới.",
+ "hook_screen": "$1.000 → $9,6 TRIỆU → MẤT $4,3 TRIỆU",
+ "hook_stat": "$9,6 triệu",
+ "hook_label": "$1.000 mua NVDA lúc IPO 1999, rồi mất $4,3 triệu trong 2 tháng",
+ "hook": "1.000 đô mua cổ phiếu Nvidia năm 1999 từng vọt lên gần 9,6 triệu đô, rồi bay mất hơn 4,3 triệu chỉ trong 2 tháng qua. Trên đường thành đế chế 5,8 nghìn tỷ đô, nó từng sập 90%, sập 80%, và có lúc chỉ còn đúng 30 ngày là phá sản.",
  "hook_beats": [
   {
-   "at": "1.000 đô mua cổ phiếu Nvidia",
+   "at": "9,6 triệu đô",
    "type": "bignum",
-   "value": "$1.000 → $5,5 triệu",
-   "label": "mua lúc IPO 1/1999, đã tính chia tách, giá 4/12/2026",
+   "value": "$1.000 → $9,6 triệu",
+   "label": "mua lúc IPO 1/1999, đỉnh 6/10/2026",
    "tone": "up"
+  },
+  {
+   "at": "bay mất hơn 4,3 triệu",
+   "type": "bignum",
+   "value": "-$4,3 triệu",
+   "label": "bốc hơi trong 2 tháng (giá 8/12/2026: ~$130,87)",
+   "tone": "down"
   },
   {
    "at": "từng sập 90%",
    "type": "flow",
-   "label": "Những cú sập",
+   "label": "Những lần suýt chết",
    "steps": [
-    "-90%",
-    "-80%",
-    "Lúc này: -42%"
+    "1995: còn 30 ngày phá sản",
+    "2002: -90%",
+    "2008: -80%",
+    "12/2026: -45%"
    ]
-  },
-  {
-   "at": "công ty card game suýt phá sản",
-   "type": "scene",
-   "text": "Jensen penguin áo da cầm card đồ hoạ, logo NVDA, phía sau là toà nhà AI khổng lồ"
   }
  ],
- "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Hôm nay mình kể câu chuyện Nvidia theo 3 chặng: suýt chết, cú cược bị Phố Wall ghét, và cơn sốt AI. Rồi tới cú sập thứ 5, đang diễn ra ngay tháng này. Cuối video là 4 bài học cho chính túi tiền của bạn, và câu hỏi khó nhất: nếu cầm từ 1999, bạn có thật sự giữ nổi không?",
+ "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Hôm nay bạn sẽ thấy cách Nvidia thoát chết, đánh cược thứ bị Phố Wall ghét nhất để thống trị AI, rồi đối mặt cú sập thứ 5 ngay lúc này. Cuối video là câu hỏi khó nhất: cầm từ 1999, bạn có giữ nổi không?",
  "agenda_label": "CÂU CHUYỆN NVIDIA",
  "visual_queries": [],
  "sections": [
@@ -53,42 +56,37 @@
     "1993: lập công ty ở quán Denny's",
     "NV = next version, invidia = ghen tị"
    ],
-   "narration": "Jensen Huang sinh ở Đài Loan năm 1963. Khoảng 9 tuổi, ông cùng anh trai được gửi sang Mỹ, vào một trường nội trú ở vùng quê Kentucky, và việc được giao mỗi ngày là lau nhà vệ sinh. Tuổi teen, ông đi rửa bát ở một quán Denny's. Lớn lên, ông học kỹ sư điện, làm cho hãng chip LSI Logic và AMD. Năm 1993, cũng tại một quán Denny's, ở San Jose, Jensen ngồi bàn với 2 kỹ sư Chris Malachowsky và Curtis Priem. Ý tưởng của họ: game và đồ hoạ 3D đang tới, mà con chip máy tính thường xử lý không kịp. Phải có một con chip chuyên vẽ hình. Vốn ban đầu khoảng 40 nghìn đô. Với ngành chip, số tiền đó gần như bằng không. Tên công ty cũng có chuyện: các file lúc đầu đặt là NV, viết tắt next version. Họ tìm 1 từ chứa 2 chữ đó và chọn Nvidia, gần với invidia, tiếng Latin nghĩa là ghen tị. Người Mỹ nói ghen tị là xanh mặt, nên logo Nvidia màu xanh lá.",
+   "narration": "Tháng 4 năm 1993, tại một quán ăn bình dân Denny's ở San Jose, 3 kỹ sư đặt đúng 40 nghìn đô lên bàn để mở hãng chip đồ hoạ 3D. Với ngành bán dẫn, 40 nghìn đô gần như bằng không, còn chưa đủ mua một góc máy móc của đối thủ. Người cầm trịch là Jensen Huang, cậu bé sinh ở Đài Loan năm 1963. 9 tuổi ông sang Mỹ, vào trường nội trú ở vùng quê Kentucky và ngày nào cũng phải lau nhà vệ sinh, lớn lên lại đi rửa bát chính trong quán Denny's. Giờ ông ngồi cùng Chris Malachowsky và Curtis Priem, đặt cược rằng game 3D sắp bùng nổ và chip máy tính thường sẽ không vẽ nổi. Tên công ty cũng thú vị: file nháp lúc đầu đặt là NV, viết tắt next version. Họ chọn Nvidia, gần với invidia, tiếng Latin nghĩa là ghen tị. Người Mỹ nói ghen tị là xanh mặt, nên logo Nvidia màu xanh lá. Nhưng chưa đầy 2 năm sau, họ nhận ra mình vừa đâm đầu vào ngõ cụt.",
    "beats": [
     {
-     "at": "Jensen Huang sinh ở Đài Loan",
-     "type": "scene",
-     "text": "Jensen penguin lúc nhỏ (nhân vật mới, Pudgy, áo khoác da khi lớn), nhãn 1963 Đài Loan"
-    },
-    {
-     "at": "lau nhà vệ sinh",
-     "type": "scene",
-     "text": "Jensen penguin nhỏ cầm cây lau nhà ở trường nội trú vùng quê Kentucky"
-    },
-    {
-     "at": "rửa bát ở một quán Denny's",
-     "type": "scene",
-     "text": "Jensen penguin tuổi teen rửa bát trong bếp quán ăn, logo Denny's"
-    },
-    {
-     "at": "Năm 1993, cũng tại một quán Denny's",
+     "at": "quán ăn bình dân Denny's",
      "type": "scene",
      "text": "PHÔNG MỚI quán ăn kiểu Mỹ ghế đỏ: 3 penguin nhà sáng lập ngồi bàn (Jensen áo da, Chris Malachowsky, Curtis Priem), logo Denny's, nhãn 1993 San Jose"
     },
     {
-     "at": "Phải có một con chip chuyên vẽ hình",
-     "type": "scene",
-     "text": "đạo cụ card đồ hoạ / con chip đồ hoạ bật ra giữa bàn"
-    },
-    {
-     "at": "Vốn ban đầu khoảng 40 nghìn đô",
+     "at": "40 nghìn đô gần như bằng không",
      "type": "bignum",
      "value": "$40.000",
      "label": "vốn ban đầu, 1993",
      "tone": "up"
     },
     {
-     "at": "các file lúc đầu đặt là NV",
+     "at": "lau nhà vệ sinh",
+     "type": "scene",
+     "text": "Jensen penguin nhỏ cầm cây lau nhà ở trường nội trú vùng quê Kentucky, nhãn 1963 Đài Loan → Kentucky"
+    },
+    {
+     "at": "rửa bát chính trong quán Denny's",
+     "type": "scene",
+     "text": "Jensen penguin tuổi teen rửa bát trong bếp quán ăn, logo Denny's"
+    },
+    {
+     "at": "chip máy tính thường sẽ không vẽ nổi",
+     "type": "scene",
+     "text": "đạo cụ card đồ hoạ / con chip đồ hoạ bật ra giữa bàn"
+    },
+    {
+     "at": "file nháp lúc đầu đặt là NV",
      "type": "flow",
      "label": "Tên công ty",
      "steps": [
@@ -653,14 +651,14 @@
   {
    "heading": "11 ngày không có Jensen",
    "edu": true,
-   "key_stat": "-42%",
-   "key_label": "từ đỉnh 6/10/2026 tới 4/12/2026",
+   "key_stat": "-45%",
+   "key_label": "từ đỉnh 6/10/2026 tới 8/12/2026",
    "bullets": [
     "12/11 Jensen từ chức",
     "23/11 trở lại: +31% trong 1 ngày",
-    "4/12: $138,81, -42% từ đỉnh"
+    "8/12: ~$130,87, -45% từ đỉnh"
    ],
-   "narration": "Rồi tới tháng 11 năm 2026. Doanh thu kỷ lục, nhưng cổ phiếu lại lao dốc. Đầu tháng, cổ phiếu công nghệ bị bán mạnh vì lo AI bị siết quản lý và lãi suất có thể tăng trở lại. Ngày 12 tháng 11, Jensen Huang từ chức CEO, giữa bê bối đời tư. Truyền thông Mỹ đưa tin một trong các mối quan hệ đó dính tới nghi vấn tình báo Trung Quốc. Giám đốc tài chính Colette Kress làm CEO tạm thời, hội đồng quản trị lập uỷ ban độc lập để điều tra. Ngày 20 tháng 11, sau tin Reuters nói SEC đang xem xét sổ sách kế toán của Nvidia, cổ phiếu mất 14% trong 1 ngày. Chỉ trong 7 phiên kể từ trước ngày Jensen rời đi, cổ phiếu mất khoảng 28%. Ngày 23 tháng 11, hội đồng quản trị nhất trí đưa Jensen trở lại, sau khi tham khảo ý kiến chính phủ Mỹ. Cổ phiếu tăng hơn 30% trong 1 ngày, phiên tốt nhất kể từ năm 2003. Nhưng cú hồi không giữ được. Phiên 4 tháng 12, giá đóng cửa còn 138,81 đô, vốn hoá khoảng 3,35 nghìn tỷ, mất khoảng 42% từ đỉnh tháng 10. Cú sập thứ 5. Vậy thì sao? Cùng một công ty, cùng doanh thu gấp đôi, mà mất hơn 2 nghìn tỷ đô chỉ trong 2 tháng. Thị trường không chỉ định giá con chip, mà định giá cả niềm tin vào người cầm lái.",
+   "narration": "Rồi tới tháng 11 năm 2026. Doanh thu kỷ lục, nhưng cổ phiếu lại lao dốc. Đầu tháng, cổ phiếu công nghệ bị bán mạnh vì lo AI bị siết quản lý và lãi suất có thể tăng trở lại. Ngày 12 tháng 11, Jensen Huang từ chức CEO, giữa bê bối đời tư. Truyền thông Mỹ đưa tin một trong các mối quan hệ đó dính tới nghi vấn tình báo Trung Quốc. Giám đốc tài chính Colette Kress làm CEO tạm thời, hội đồng quản trị lập uỷ ban độc lập để điều tra. Ngày 20 tháng 11, sau tin Reuters nói SEC đang xem xét sổ sách kế toán của Nvidia, cổ phiếu mất 14% trong 1 ngày. Chỉ trong 7 phiên kể từ trước ngày Jensen rời đi, cổ phiếu mất khoảng 28%. Ngày 23 tháng 11, hội đồng quản trị nhất trí đưa Jensen trở lại, sau khi tham khảo ý kiến chính phủ Mỹ. Cổ phiếu tăng hơn 30% trong 1 ngày, phiên tốt nhất kể từ năm 2003. Nhưng cú hồi không giữ được. Tới phiên 8 tháng 12, giá còn khoảng 130,87 đô, vốn hoá khoảng 3,16 nghìn tỷ, mất khoảng 45% từ đỉnh tháng 10. Cú sập thứ 5. Vậy thì sao? Cùng một công ty, cùng doanh thu gấp đôi, mà mất hơn 2,6 nghìn tỷ đô chỉ trong 2 tháng. Thị trường không chỉ định giá con chip, mà định giá cả niềm tin vào người cầm lái.",
    "beats": [
     {
      "at": "Jensen Huang từ chức CEO",
@@ -704,16 +702,16 @@
      "tone": "up"
     },
     {
-     "at": "giá đóng cửa còn 138,81 đô",
+     "at": "giá còn khoảng 130,87 đô",
      "type": "bignum",
-     "value": "-42%",
-     "label": "$239,24 (6/10) → $138,81 (4/12/2026)",
+     "value": "-45%",
+     "label": "$239,24 (6/10) → ~$130,87 (8/12/2026)",
      "tone": "down"
     },
     {
-     "at": "mất hơn 2 nghìn tỷ đô chỉ trong 2 tháng",
+     "at": "mất hơn 2,6 nghìn tỷ đô chỉ trong 2 tháng",
      "type": "statement",
-     "text": "~$2,4 nghìn tỷ vốn hoá bốc hơi trong 2 tháng"
+     "text": "~$2,6 nghìn tỷ vốn hoá bốc hơi trong 2 tháng"
     },
     {
      "at": "niềm tin vào người cầm lái",
@@ -833,14 +831,14 @@
   {
    "heading": "Nếu cầm từ 1999, bạn có giữ nổi không?",
    "edu": true,
-   "key_stat": "$5,55 triệu",
-   "key_label": "$1.000 lúc IPO, giá 4/12/2026",
+   "key_stat": "$5,23 triệu",
+   "key_label": "$1.000 lúc IPO, giá 8/12/2026",
    "bullets": [
     "$1.000 = 40.000 cổ phiếu sau chia tách",
-    "Đỉnh: ~$9,6 triệu, giờ ~$5,55 triệu",
+    "Đỉnh: ~$9,6 triệu, giờ ~$5,23 triệu",
     "Giữ khi còn con hào: Nvidia vs 3dfx"
    ],
-   "narration": "Quay lại câu hỏi đầu video. Giá lên sàn 12 đô. Sau 6 lần chia tách cổ phiếu, 1 cổ phiếu năm 1999 giờ thành 480 cổ phiếu. 1.000 đô khi đó mua được khoảng 40 nghìn cổ phiếu tính theo hôm nay. Ở đỉnh tháng 10 năm nay, số đó đáng gần 9,6 triệu đô. Phiên 4 tháng 12, còn khoảng 5,5 triệu. Mất 4 triệu đô trong 2 tháng, bạn có bán không? Hãy xếp 5 cú sập cạnh nhau: 2002 mất 90%, 2008 mất hơn 80%, 2018 mất hơn 50%, 2022 mất khoảng 66%, và 2026, tới giờ mất 42%. Lần nào cũng có lý do nghe rất hợp lý để bán. Và đây là điều phim tài liệu ít nói: cổ đông 3dfx cũng từng giữ qua cú sập, và họ mất gần hết. Giữ qua cú sập chỉ đáng khi công ty vẫn còn lợi thế mà đối thủ không sao chép được. Với Nvidia năm 2008, đó là CUDA. Với 3dfx năm 2000, không có gì cả. Vậy thì sao? Bạn không thể biết trước ai là Nvidia, ai là 3dfx. Nên câu hỏi đúng không phải là cổ phiếu nào tăng 5.000 lần, mà là khi nó giảm 80%, bạn có lý do gì để tin nó sẽ hồi.",
+   "narration": "Quay lại câu hỏi đầu video. Giá lên sàn 12 đô. Sau 6 lần chia tách cổ phiếu, 1 cổ phiếu năm 1999 giờ thành 480 cổ phiếu. 1.000 đô khi đó mua được khoảng 40 nghìn cổ phiếu tính theo hôm nay. Ở đỉnh tháng 10 năm nay, số đó đáng gần 9,6 triệu đô. Tới phiên 8 tháng 12, còn khoảng 5,2 triệu. Mất hơn 4,3 triệu đô trong 2 tháng, bạn có bán không? Hãy xếp 5 cú sập cạnh nhau: 2002 mất 90%, 2008 mất hơn 80%, 2018 mất hơn 50%, 2022 mất khoảng 66%, và 2026, tới giờ mất 45%. Lần nào cũng có lý do nghe rất hợp lý để bán. Và đây là điều phim tài liệu ít nói: cổ đông 3dfx cũng từng giữ qua cú sập, và họ mất gần hết. Giữ qua cú sập chỉ đáng khi công ty vẫn còn lợi thế mà đối thủ không sao chép được. Với Nvidia năm 2008, đó là CUDA. Với 3dfx năm 2000, không có gì cả. Vậy thì sao? Bạn không thể biết trước ai là Nvidia, ai là 3dfx. Nên câu hỏi đúng không phải là cổ phiếu nào tăng 5.000 lần, mà là khi nó giảm 80%, bạn có lý do gì để tin nó sẽ hồi.",
    "beats": [
     {
      "at": "Giá lên sàn 12 đô",
@@ -859,10 +857,10 @@
      "tone": "up"
     },
     {
-     "at": "còn khoảng 5,5 triệu",
+     "at": "còn khoảng 5,2 triệu",
      "type": "bignum",
-     "value": "~$5,55 triệu",
-     "label": "giá đóng cửa 4/12/2026",
+     "value": "~$5,23 triệu",
+     "label": "giá 8/12/2026 (~$130,87)",
      "tone": "down"
     },
     {
@@ -879,7 +877,7 @@
       "2008: -80%",
       "2018: -56%",
       "2022: -66%",
-      "2026: -42%"
+      "2026: -45%"
      ]
     },
     {
@@ -967,14 +965,14 @@
    ]
   }
  ],
- "outro": "Tóm lại, Nvidia không gặp may một lần. Nó sống đủ lâu để may mắn tìm tới: suýt phá sản, bị Phố Wall chê đốt tiền vào CUDA, rồi đúng lúc AI bùng nổ, nó đã đứng sẵn ở đó. Giờ nó đang ở giữa cú sập thứ 5. Lần này có hồi như 4 lần trước hay không, chưa ai biết. Công ty mang tên sự ghen tị, cuối cùng khiến cả thế giới ghen tị. Đây là nội dung giáo dục, không phải lời khuyên đầu tư. Bình luận cho mình biết: nếu cầm Nvidia từ 1999, bạn sẽ bán ở cú sập nào?",
+ "outro": "Tóm lại, Nvidia không gặp may một lần. Nó sống đủ lâu để may mắn tìm tới: suýt phá sản, bị Phố Wall chê đốt tiền vào CUDA, rồi đúng lúc AI bùng nổ, nó đã đứng sẵn ở đó. Giờ nó đang ở giữa cú sập thứ 5. Lần này có hồi như 4 lần trước hay không, chưa ai biết. Công ty mang tên sự ghen tị, cuối cùng khiến cả thế giới ghen tị. Bình luận cho mình biết: nếu cầm Nvidia từ 1999, bạn sẽ bán ở cú sập nào?",
  "outro_points": [
   "Sống đủ lâu",
   "Con hào CUDA",
   "Đứng sẵn khi AI tới"
  ],
  "outro_cta": "BẠN SẼ BÁN Ở CÚ SẬP NÀO? BÌNH LUẬN NHÉ",
- "pinned_comment": "Nếu cầm Nvidia từ 1999, bạn sẽ bán ở cú sập nào: 2002 (-90%), 2008 (-80%), 2018 (-56%), 2022 (-66%), hay cú đang diễn ra 2026 (-42%)?",
+ "pinned_comment": "Nếu cầm Nvidia từ 1999, bạn sẽ bán ở cú sập nào: 2002 (-90%), 2008 (-80%), 2018 (-56%), 2022 (-66%), hay cú đang diễn ra 2026 (-45%)?",
  "shorts": [
   1,
   7,
@@ -982,18 +980,18 @@
  ],
  "short_hooks": {
   "1": "Còn 30 ngày là phá sản",
-  "7": "Mất $4 triệu trong 2 tháng",
+  "7": "Mất $4,3 triệu trong 2 tháng",
   "6": "Đáy tháng 10, ChatGPT tháng 11"
  },
  "short_cta": "Bạn sẽ bán ở cú sập nào? Bình luận nhé!",
  "thumb_text": "suýt phá sản 30 ngày",
- "thumb_stat": "$5.000 TỶ",
+ "thumb_stat": "$5.800 TỶ",
  "thumb_points": [],
  "thumb_warn": false,
  "thumb_tag": "TỪ SỐ 0 ĐẾN NGHÌN TỶ",
  "thumb_kicker": "Toàn bộ lịch sử Nvidia",
  "thumb_before": "$40.000",
- "thumb_after": "$5.000 TỶ",
+ "thumb_after": "$5.800 TỶ",
  "thumb_subject": "Jensen penguin áo da + logo NVDA",
- "data_as_of": "2026-12-04 close (kéo 2026-12-05)"
+ "data_as_of": "2026-12-08 (~$130.87, ~$3.16T, kéo 2026-12-09)"
 }
