@@ -209,6 +209,75 @@ def check_video(path: str, script_json: str | None = None) -> list[str]:
     return probs
 
 
+def find_leading_glitches(path: str) -> list[tuple[float, float]]:
+    """Tìm các đoạn lỗi đầu câu (khoảng lặng >= 0.45s -> tiếng vấp/ực ngắn <= 0.85s -> im bặt số 0 >= 0.30s)."""
+    import numpy as np
+    a = _pcm16k(path)
+    step = 800  # 50ms ở 16kHz
+    rms = [float(np.sqrt((a[i:i + step] ** 2).mean())) for i in range(0, len(a) - step, step)]
+    cuts = []
+    i = 0
+    while i < len(rms):
+        if rms[i] < 0.0005:
+            j = i
+            while j < len(rms) and rms[j] < 0.0005:
+                j += 1
+            if (j - i) * 0.05 >= 0.30 and i > 0 and j < len(rms):
+                k = i - 1
+                while k >= 0 and rms[k] >= 0.008:
+                    k -= 1
+                burst_dur = (i - 1 - k) * 0.05
+                peak = max(rms[k + 1:i]) if k + 1 < i else 0.0
+                # Kiểm tra trước burst có khoảng lặng >= 0.45s (tức burst bị cô lập, không phải từ cuối câu)
+                q = k
+                while q >= 0 and rms[q] < 0.018:
+                    q -= 1
+                pre_quiet = (k - q) * 0.05
+                if 0 < burst_dur <= 0.85 and peak >= 0.02 and pre_quiet >= 0.45 and max(rms[j:min(len(rms), j + 20)]) >= 0.03:
+                    cuts.append((round(max(0.0, (k + 1) * 0.05 - 0.10), 2), round(j * 0.05 - 0.05, 2)))
+            i = j
+        else:
+            i += 1
+    return cuts
+
+
+def clean_video_glitches(video_path: str) -> list[tuple[float, float]]:
+    """Tự động cắt các đoạn vấp/ực đầu câu khỏi file .mp4 hoàn chỉnh bằng ffmpeg trước khi gửi Telegram."""
+    import subprocess
+    from pathlib import Path
+    cuts = find_leading_glitches(video_path)
+    if not cuts:
+        return []
+    src = Path(video_path)
+    tmp_dir = src.parent / f"_clean_{src.stem}"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    segs = []
+    cur = 0.0
+    for a, b in cuts:
+        if a > cur + 0.1:
+            segs.append((cur, a))
+        cur = b
+    segs.append((cur, None))
+    lst = []
+    for idx, (s, e) in enumerate(segs):
+        p = tmp_dir / f"seg{idx}.mp4"
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", str(s)]
+        if e is not None:
+            cmd += ["-to", str(e)]
+        cmd += ["-i", str(src), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(p)]
+        subprocess.run(cmd, check=True)
+        lst.append(f"file '{p.resolve()}'")
+    cf = tmp_dir / "concat.txt"
+    cf.write_text("\n".join(lst) + "\n", encoding="utf-8")
+    out_tmp = tmp_dir / "cleaned.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(cf), "-c", "copy", str(out_tmp)], check=True)
+    out_tmp.replace(src)
+    for f in tmp_dir.iterdir():
+        f.unlink(missing_ok=True)
+    tmp_dir.rmdir()
+    return cuts
+
+
 if __name__ == "__main__":
     probs = check_video(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
     print("\nCHỖ LẶP:" if probs else "\nKhông thấy chỗ lặp.")

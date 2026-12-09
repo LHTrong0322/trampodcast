@@ -1,0 +1,197 @@
+"""Tự động dựng bộ 3 ảnh bìa Viral chuẩn Full HD 1920x1080 (tắt nén màu 4:4:4, < 2 MB).
+
+Gọi từ story_long.py sau khi dựng xong video dài:
+  paths = viral_thumbs.make_3_thumbs(plan, out_dir, tag, story=story, video_path=long_path)
+"""
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+W, H = 1920, 1080
+S = 1.5
+
+
+def _font(size: int) -> ImageFont.FreeTypeFont:
+    for p in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    ):
+        if Path(p).exists():
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+
+def _scrim(im: Image.Image, top_h: int = 315, bot_h: int = 142) -> Image.Image:
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for y in range(top_h):
+        od.line([(0, y), (W, y)], fill=(8, 12, 24, int(225 * (1 - y / top_h))))
+    for y in range(H - bot_h, H):
+        od.line([(0, y), (W, y)], fill=(8, 12, 24, int(190 * ((y - (H - bot_h)) / bot_h))))
+    return Image.alpha_composite(im, ov)
+
+
+def _pick_sets_and_chars(story: dict | None) -> tuple[list[Path], list[Path]]:
+    sets_dir = Path("assets/kit/sets_wide")
+    props_dir = Path("assets/kit/props")
+    sets, chars = [], []
+    for sh in (story or {}).get("lines") or []:
+        s = sh.get("set")
+        if s:
+            p = sets_dir / f"{s}.jpg"
+            if p.exists() and p not in sets:
+                sets.append(p)
+        for th in sh.get("things") or []:
+            tid = str(th.get("id", ""))
+            if "/" not in tid:
+                p = props_dir / f"{tid}.png"
+                if p.exists() and p not in chars:
+                    chars.append(p)
+    if len(sets) < 2 and sets_dir.exists():
+        for p in sorted(sets_dir.glob("*.jpg")):
+            if p not in sets:
+                sets.append(p)
+            if len(sets) >= 2:
+                break
+    if len(chars) < 2:
+        for fallback in (Path("assets/mascot/cool.png"), Path("assets/mascot/shock.png")):
+            if fallback.exists() and fallback not in chars:
+                chars.append(fallback)
+    return sets, chars
+
+
+def _extract_frame(video_path: Path | None, out_jpg: Path) -> Path | None:
+    if not video_path or not video_path.exists():
+        return None
+    try:
+        dur = float(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(video_path)],
+            text=True,
+        ).strip() or "300")
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-ss", str(round(dur * 0.52, 1)),
+             "-i", str(video_path), "-vframes", "1", str(out_jpg)],
+            check=True,
+        )
+        return out_jpg if out_jpg.exists() else None
+    except Exception:
+        return None
+
+
+def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None,
+                  video_path: Path | None = None) -> list[Path]:
+    """Tạo 3 mẫu thumbnail 1920x1080 4:4:4 (2 mẫu split-screen đối lập + 1 mẫu cảnh chính có nhân vật)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sets, chars = _pick_sets_and_chars(story)
+    if not sets:
+        return []
+    bg_l = sets[0]
+    bg_r = sets[-1] if len(sets) > 1 else sets[0]
+    ch_l = chars[0] if chars else None
+    ch_r = chars[1] if len(chars) > 1 else ch_l
+
+    title = str(plan.get("thumb_text") or plan.get("title") or "BÀI HỌC TÀI CHÍNH").upper()[:36]
+    kicker = str(plan.get("thumb_kicker") or "Cùng xuất phát từ 0 -> 2 số phận khác biệt")[:52]
+    stat = str(plan.get("thumb_stat") or "10 NĂM SAU").upper()[:18]
+    tag_txt = str(plan.get("thumb_tag") or plan.get("video_series") or "SMART PENGUIN").upper()[:24]
+
+    f_huge = _font(int(64 * S))
+    f_sub = _font(int(33 * S))
+    f_pill = _font(int(26 * S))
+    f_brand = _font(int(22 * S))
+
+    results: list[Path] = []
+
+    def save_jpg(im: Image.Image, name: str):
+        p = out_dir / name
+        im.convert("RGB").save(p, quality=97, subsampling=0, optimize=True)
+        results.append(p)
+
+    # 1. Split-screen đối lập + VS
+    l_im = ImageEnhance.Brightness(ImageEnhance.Color(
+        Image.open(bg_l).convert("RGBA").resize((W, H), Image.Resampling.LANCZOS)
+    ).enhance(0.68)).enhance(0.78)
+    r_im = ImageEnhance.Brightness(ImageEnhance.Color(
+        Image.open(bg_r).convert("RGBA").resize((W, H), Image.Resampling.LANCZOS)
+    ).enhance(1.15)).enhance(1.05)
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(int(665 * S), 0), (W, 0), (W, H), (int(615 * S), H)], fill=255)
+    im1 = _scrim(Image.composite(r_im, l_im, mask))
+    if ch_l:
+        c1 = Image.open(ch_l).convert("RGBA")
+        c1.thumbnail((int(430 * S), int(430 * S)), Image.Resampling.LANCZOS)
+        im1.paste(c1, (int(95 * S), int(245 * S)), c1)
+    if ch_r:
+        c2 = Image.open(ch_r).convert("RGBA")
+        c2.thumbnail((int(450 * S), int(450 * S)), Image.Resampling.LANCZOS)
+        im1.paste(c2, (int(765 * S), int(225 * S)), c2)
+    div = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(div).line([(int(665 * S), int(165 * S)), (int(615 * S), H)], fill=(250, 204, 21, 180), width=int(16 * S))
+    im1 = Image.alpha_composite(im1, div.filter(ImageFilter.GaussianBlur(int(8 * S))))
+    d1 = ImageDraw.Draw(im1)
+    d1.line([(int(665 * S), int(165 * S)), (int(615 * S), H)], fill=(255, 255, 255, 255), width=int(6 * S))
+    d1.ellipse([(int(598 * S), int(410 * S)), (int(682 * S), int(494 * S))], fill=(239, 68, 68, 255), outline=(255, 255, 255, 255), width=int(5 * S))
+    d1.text((int(619 * S), int(435 * S)), "VS", font=f_pill, fill=(255, 255, 255, 255))
+    b1 = d1.textbbox((0, 0), title, font=f_huge)
+    d1.text(((W - (b1[2] - b1[0])) // 2, int(22 * S)), title, font=f_huge, fill=(250, 204, 21, 255), stroke_width=8, stroke_fill=(8, 12, 24, 255))
+    b1s = d1.textbbox((0, 0), kicker, font=f_sub)
+    d1.text(((W - (b1s[2] - b1s[0])) // 2, int(102 * S)), kicker, font=f_sub, fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(8, 12, 24, 255))
+    d1.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
+    d1.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
+    save_jpg(im1, f"{tag}-thumb-1.jpg")
+
+    # 2. Twist + mũi tên tăng trưởng + nhãn stat
+    im2 = _scrim(Image.composite(r_im, l_im, mask))
+    if ch_l:
+        c1 = Image.open(ch_l).convert("RGBA")
+        c1.thumbnail((int(440 * S), int(440 * S)), Image.Resampling.LANCZOS)
+        im2.paste(c1, (int(85 * S), int(240 * S)), c1)
+    arrow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ad = ImageDraw.Draw(arrow)
+    ad.line([(int(720 * S), int(560 * S)), (int(880 * S), int(440 * S)), (int(960 * S), int(470 * S)), (int(1165 * S), int(240 * S))],
+            fill=(34, 197, 94, 235), width=int(20 * S), joint="curve")
+    ad.polygon([(int(1180 * S), int(222 * S)), (int(1120 * S), int(242 * S)), (int(1166 * S), int(290 * S))], fill=(34, 197, 94, 245))
+    im2 = Image.alpha_composite(im2, arrow)
+    if ch_r:
+        c2 = Image.open(ch_r).convert("RGBA")
+        c2.thumbnail((int(420 * S), int(420 * S)), Image.Resampling.LANCZOS)
+        im2.paste(c2, (int(775 * S), int(255 * S)), c2)
+    d2 = ImageDraw.Draw(im2)
+    d2.line([(int(665 * S), int(165 * S)), (int(615 * S), H)], fill=(255, 255, 255, 255), width=int(5 * S))
+    d2.rounded_rectangle([(int(920 * S), int(195 * S)), (int(1245 * S), int(247 * S))], radius=int(12 * S),
+                         fill=(250, 204, 21, 250), outline=(15, 23, 42, 255), width=4)
+    d2.text((int(940 * S), int(206 * S)), stat, font=f_pill, fill=(15, 23, 42, 255))
+    b2 = d2.textbbox((0, 0), title, font=f_huge)
+    d2.text(((W - (b2[2] - b2[0])) // 2, int(20 * S)), title, font=f_huge, fill=(255, 255, 255, 255), stroke_width=8, stroke_fill=(8, 12, 24, 255))
+    d2.text(((W - (b1s[2] - b1s[0])) // 2, int(102 * S)), kicker, font=f_sub, fill=(250, 204, 21, 255), stroke_width=5, stroke_fill=(8, 12, 24, 255))
+    d2.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
+    d2.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
+    save_jpg(im2, f"{tag}-thumb-2.jpg")
+
+    # 3. Khung trích giữa video + 2 nhân vật đứng hai bên
+    mid_jpg = _extract_frame(video_path, out_dir / f"_{tag}_mid.jpg")
+    bg3 = Image.open(mid_jpg or bg_r).convert("RGBA").resize((W, H), Image.Resampling.LANCZOS)
+    im3 = _scrim(bg3)
+    if ch_l:
+        c1 = Image.open(ch_l).convert("RGBA")
+        c1.thumbnail((int(320 * S), int(320 * S)), Image.Resampling.LANCZOS)
+        im3.paste(c1, (int(95 * S), int(315 * S)), c1)
+    if ch_r:
+        c2 = Image.open(ch_r).convert("RGBA")
+        c2.thumbnail((int(340 * S), int(340 * S)), Image.Resampling.LANCZOS)
+        im3.paste(c2, (int(915 * S), int(295 * S)), c2)
+    d3 = ImageDraw.Draw(im3)
+    d3.rounded_rectangle([(int(36 * S), int(20 * S)), (int(380 * S), int(62 * S))], radius=int(10 * S), fill=(250, 204, 21, 255))
+    d3.text((int(52 * S), int(27 * S)), tag_txt, font=f_brand, fill=(15, 23, 42, 255))
+    d3.text((int(38 * S), int(72 * S)), title, font=f_huge, fill=(255, 255, 255, 255), stroke_width=6, stroke_fill=(10, 14, 28, 255))
+    d3.text((int(38 * S), int(146 * S)), kicker, font=f_sub, fill=(250, 204, 21, 255), stroke_width=4, stroke_fill=(10, 14, 28, 255))
+    d3.text((int(36 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 230))
+    d3.text((int(1110 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 230))
+    save_jpg(im3, f"{tag}-thumb-3.jpg")
+    if mid_jpg and mid_jpg.exists():
+        mid_jpg.unlink(missing_ok=True)
+    return results

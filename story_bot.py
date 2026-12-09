@@ -148,7 +148,7 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   2. KHÔNG dùng chart chứng khoán đi xuống (candles_down) cho cảnh tiêu xài hết tiền hay cháy túi (tiền tiêu hết -> dùng ví rỗng, heo đất vỡ, tiền bay). KHÔNG dùng phông trừu tượng/biểu đồ xanh (như waves, market_bg) cho cảnh đời thực (phòng trọ, nhà ở, quán ăn, đường phố) mà phải dùng đúng phông bối cảnh thật.
   3. ĐOẠN MỞ ĐẦU & LỜI CHÀO: CẤM dùng phông news_desk bảng trắng trống ("Kênh tiền dễ hiểu") trông rất phèn! Phải dựng mở đầu thật cuốn hút, kịch tính, có chiều sâu để giữ chân người xem.
   4. KHÔNG dùng hiệu ứng idle "bounce" hay "shake" gây chóng mặt; dùng "breathe" hoặc "none". KHÔNG đặt "rot" nghiêng cho nhãn chữ (luôn để thẳng 0 độ cho sạch, dễ đọc).
-  5. TỰ ĐẶT CÂU HỎI PHẢN BIỆN trước khi trả JSON: "Cảnh này người xem nhìn vào có thấy cuốn hút và hiểu ngay không, hay đang bị rời rạc, phèn và hời hợt?" Nếu chưa đạt -> tự sửa lại ngay, KHÔNG làm qua loa.
+  5. KIỂM SOÁT NGHIÊM NGẶT ĐỘ KHỚP KỊCH BẢN & TỰ PHẢN BIỆN: CẤM TUYỆT ĐỐI dựng cảnh không liên quan gì tới câu đang đọc (sai nhân vật, sai địa điểm, sai tình huống). Trước khi trả JSON, tự hỏi: "Cảnh này người xem tắt tiếng nhìn vào có thấy cuốn hút, ĐÚNG ĐỊA ĐIỂM/NHÂN VẬT/HÀNH ĐỘNG của câu đang đọc không, hay đang bị rời rạc, phèn và hời hợt?" Nếu chưa đạt -> tự sửa lại ngay, KHÔNG làm qua loa.
 - ĐA DẠNG CẢNH (Trọng 05/12: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán"):
   phông ghi [VỪA DÙNG...] (2 video gần nhất đã dùng) thì hạn chế, tối đa 1 cú hình, không cấm hẳn;
   phông dùng cách đây từ 3 video trở lên hoặc lâu chưa dùng thì dùng lại thoải mái.

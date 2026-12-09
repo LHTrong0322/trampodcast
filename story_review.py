@@ -63,6 +63,8 @@ CHẤM từng khung 1 đến 10:
   + Ghép icon rời rạc vô hồn thay vì cảnh hành động thật (nhắc bữa ăn mà không có nhân vật ngồi ăn, nhắc hẹn hò/xa xỉ mà không có cảnh hẹn hò/penguin nữ thật): tối đa 4 điểm.
   + Dùng nhầm biểu đồ đầu tư đi xuống (candles_down) cho cảnh tiêu xài hết tiền/cháy túi: tối đa 4 điểm (phải dùng ví rỗng, heo vỡ, tiền bay).
   + Đoạn mở đầu/chào kênh dùng phông news_desk bảng trắng trống trơn ("Kênh tiền dễ hiểu") thiếu sức hút: tối đa 4 điểm.
+  + Cảnh đời thực (phòng trọ, nhà ở, quán ăn, đường phố, nhà máy) mà dùng phông biểu đồ xanh/trừu tượng (waves, market_bg...): tối đa 4 điểm (phải đổi sang phông bối cảnh đời thực).
+  + Cảnh dựng và câu đang đọc CHẢ LIÊN QUAN GÌ VỚI NHAU (sai nhân vật, sai địa điểm, sai tình huống so với kịch bản): tối đa 3 điểm, ép bot đạo diễn sửa lại đúng bối cảnh và hành động.
   Chấm như người xem lần đầu: tắt tiếng mà vẫn hiểu câu đang nói gì thì mới từ 8 điểm.
 - GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
   "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý

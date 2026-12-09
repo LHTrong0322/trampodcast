@@ -125,6 +125,20 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
                 "voice": voice or "story", "plan": plan, "data": data, "scenes": [], "story": story}
     print(f"Dựng video dài khuôn kể chuyện · {len(story['lines'])} câu", flush=True)
     r = S.render(story, long_path, voice=voice, workdir=Path("story_long_voice"), size=WIDE)
+    try:
+        import tts_qa
+        glitches = tts_qa.clean_video_glitches(str(long_path))
+        if glitches:
+            print(f"Đã tự động cắt {len(glitches)} đoạn vấp/ực âm thanh: {glitches}", flush=True)
+    except Exception as ex:
+        print(f"Bỏ qua bước tự cắt âm thanh: {ex}", flush=True)
+    try:
+        import viral_thumbs
+        thumbs = viral_thumbs.make_3_thumbs(plan, out_dir, tag, story=story, video_path=long_path)
+        if thumbs:
+            print(f"Đã dựng {len(thumbs)} mẫu thumbnail viral 1080p: {[t.name for t in thumbs]}", flush=True)
+    except Exception as ex:
+        print(f"Bỏ qua bước dựng bộ 3 thumbnail viral: {ex}", flush=True)
     chapters = [(round(r["starts"][k], 2) if k < len(r["starts"]) else 0.0, name) for k, name in marks]
     if chapters:
         chapters[0] = (0.0, chapters[0][1])
