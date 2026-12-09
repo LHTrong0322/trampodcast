@@ -1,0 +1,5684 @@
+{
+ "kind": "story",
+ "title": "Cuộc đời của huyền thoại Warren Buffett và sự thật ít người biết",
+ "lines": [
+  {
+   "text": "Warren Buffett qua đời ở tuổi chín mươi sáu, để lại khoảng một trăm năm mươi tỷ đô, nhưng chưa bao giờ trả quá ba chấm mười bảy đô cho bữa sáng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$150B",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "một trăm năm mươi tỷ đô",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thực đơn sáng của cụ còn phụ thuộc vào thị trường chứng khoán.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_diner_window",
+     "things": [
+      {
+       "id": "buffett_checking_market_menu",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "at": "Thực đơn sáng",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/SPX",
+       "x": 0.2,
+       "y": 0.4,
+       "h": 0.2,
+       "anim": "up",
+       "idle": "shake",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Menu theo S&P 500",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "phụ thuộc",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Sáng nào thị trường xanh: bánh mì kẹp thịt xông khói, trứng và phô mai, giá ba chấm mười bảy đô.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "trading_floor",
+      "things": [
+       {
+        "id": "candles_up",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "XANH: $3.17",
+      "labelColor": "#2E9D5B",
+      "labelAt": "thị trường xanh"
+     },
+     "bottom": {
+      "set": "omaha_breakfast_pickup",
+      "things": [
+       {
+        "id": "bacon_egg_cheese_sandwich",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.4,
+        "anim": "drop",
+        "idle": "float",
+        "flip": false
+       }
+      ],
+      "label": "Đầy đủ",
+      "labelColor": "#FFC93C",
+      "labelAt": "thịt xông khói"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Sáng nào thị trường đỏ: hai miếng xúc xích, giá hai chấm sáu mốt đô.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "trade_night",
+      "things": [
+       {
+        "id": "candles_down",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "shake",
+        "flip": false
+       }
+      ],
+      "label": "ĐỎ: $2.61",
+      "labelColor": "#E2504C",
+      "labelAt": "thị trường đỏ"
+     },
+     "bottom": {
+      "set": "diner_griddle_counter",
+      "things": [
+       {
+        "id": "two_sausage_patties",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.35,
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Tiết kiệm",
+      "labelColor": "#FFC93C",
+      "labelAt": "xúc xích"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tài sản khoảng một trăm năm mươi tỷ đô, và hôm nay thị trường giảm, nên ăn xúc xích.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "buffett_eating_sausage",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$150B",
+       "x": 0.3,
+       "y": 0.2,
+       "at": "tài sản khoảng",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Market Down",
+       "x": 0.7,
+       "y": 0.2,
+       "at": "thị trường giảm",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Suốt gần bảy thập kỷ, cụ vẫn sống trong căn nhà mua năm 1958 với giá ba mươi mốt nghìn năm trăm đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_buffett_residential_block",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "house",
+       "x": 0.2,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "năm 1958",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$31.5K",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "ba mươi mốt nghìn năm trăm đô",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1958",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "1958",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Cụ không phát minh ra điện thoại, không viết một dòng code nào, không đào mỏ dầu.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "BUFFETT KHÔNG LÀM GÌ?",
+     "layout": "list",
+     "source": "Berkshire Hathaway",
+     "items": [
+      {
+       "at": "điện thoại",
+       "icon": "crossed_out_telephone_blueprint",
+       "big": "KHÔNG",
+       "text": "Phát minh",
+       "count": false,
+       "color": "#E2504C"
+      },
+      {
+       "at": "dòng code",
+       "icon": "crossed_out_code_line",
+       "big": "KHÔNG",
+       "text": "Viết Code",
+       "count": false,
+       "color": "#E2504C"
+      },
+      {
+       "at": "mỏ dầu",
+       "icon": "crossed_out_oil_rig",
+       "big": "KHÔNG",
+       "text": "Đào dầu",
+       "count": false,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cụ chỉ mua từng mảnh công ty của người khác, rồi phần lớn thời gian là ngồi yên. Nhưng khoan đã.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett_holding_shares",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Buy & Hold",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "ngồi yên",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "Nhưng khoan đã",
+    "pose": "shock",
+    "side": "right",
+    "dur": 2.2
+   }
+  },
+  {
+   "text": "Nếu bạn nghĩ cụ giàu vì ăn sáng ba đô, hay vì cứ mua cổ phiếu rồi nhắm mắt ngồi yên, bạn đang nghe phiên bản dễ chịu nhất, và cũng dễ khiến bạn mất tiền oan nhất.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "omaha_diner_window",
+      "things": [
+       {
+        "id": "burger_breakfast",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "float",
+        "flip": false
+       }
+      ],
+      "label": "Bữa sáng $3",
+      "labelColor": "#FFC93C",
+      "labelAt": "ăn sáng ba đô"
+     },
+     "bottom": {
+      "set": "trade_night",
+      "things": [
+       {
+        "id": "penguin_blindfolded_with_shares",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.6,
+        "anim": "pop",
+        "idle": "shake",
+        "flip": false
+       }
+      ],
+      "label": "Dễ mất tiền",
+      "labelColor": "#E2504C",
+      "labelAt": "mất tiền oan"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Làm sao cậu bé đưa báo nhút nhát ở Nebraska biến một trăm đô tiền túi thành một trăm năm mươi tỷ, và đâu là ba sự thật mà chín mươi phần trăm video về cụ không bao giờ kể?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "nebraska_newspaper_route",
+     "things": [
+      {
+       "id": "buffett_boy_delivering_paper",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$100 -> $150B",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "biến một trăm đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "out",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_documentary_archive",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Smart Penguin Insights",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Smart Penguin Insights",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hôm nay mình kể trọn cuộc đời huyền thoại Warren Buffett: từ cậu bé bán Coca năm xu, mối hận tốn hai trăm tỷ đô, cỗ máy in tiền mang tên float, cho tới ba sự thật ít người biết ở cuối video.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "CUỘC ĐỜI HUYỀN THOẠI",
+     "layout": "steps",
+     "source": "Biography of Buffett",
+     "items": [
+      {
+       "at": "bán Coca năm xu",
+       "icon": "buffett_boy_selling_coca",
+       "big": "5¢",
+       "text": "Bán Coca",
+       "count": false,
+       "color": "#FFC93C"
+      },
+      {
+       "at": "hai trăm tỷ đô",
+       "icon": "bankrupt_company_cross",
+       "big": "$200B",
+       "text": "Mối hận sai lầm",
+       "count": true,
+       "color": "#E2504C"
+      },
+      {
+       "at": "mang tên float",
+       "icon": "insurance_float_machine",
+       "big": "FLOAT",
+       "text": "Cỗ máy in tiền",
+       "count": false,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Cậu bé bán Coca và bài học tốn 160 đô.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cậu bé bán Coca và bài học tốn $160",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 1/6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Warren Buffett chào đời tháng tám năm 1930 ở Omaha, ngay giữa cuộc Đại khủng hoảng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_depression_maternity_room",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      },
+      {
+       "id": "hospital_bassinet",
+       "x": 0.25,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "năm 1930"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Omaha, 1930",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tháng tám",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high",
+     "zoom": "none"
+    }
+   ]
+  },
+  {
+   "text": "Khi bạn bè cùng tuổi còn đang tập đánh vần, sáu tuổi, cậu đã có mô hình kinh doanh đầu tiên: mua lốc sáu chai Coca-Cola ở tiệm tạp hoá của ông nội, rồi đi gõ từng nhà bán lẻ từng chai, lời đúng năm xu mỗi lốc.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "buffett_family_grocery",
+     "things": [
+      {
+       "id": "ernest_buffett_grocer",
+       "x": 0.75,
+       "y": 0.94,
+       "h": 0.55
+      },
+      {
+       "id": "buffett_boy_buying_coca",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "mô hình kinh doanh",
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "6 tuổi",
+       "x": 0.35,
+       "y": 0.2,
+       "at": "sáu tuổi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "lời đúng",
+    "pose": "thumbs_up",
+    "side": "right",
+    "dur": 2.5
+   }
+  },
+  {
+   "text": "Năm mười một tuổi, cậu mua cổ phiếu đầu tiên trong đời: ba cổ phiếu công ty Cities Service, giá ba mươi tám đô mỗi cổ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_broker_quote_gallery",
+     "things": [
+      {
+       "id": "buffett_boy_buying_shares",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "11 tuổi",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "mười một tuổi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Vừa mua xong, giá rớt thẳng xuống hai mươi bảy. Cậu hoảng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_market_ticker_room",
+     "things": [
+      {
+       "id": "buffett_boy_startled_by_quote",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "shake",
+       "idle": "none"
+      },
+      {
+       "id": "cities_service_quote_strip",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "hai mươi bảy"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$27",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "hai mươi bảy",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cố gồng chờ nó hồi lên bốn mươi đô là bán tháo ngay.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_broker_order_window",
+     "things": [
+      {
+       "id": "buffett_boy_selling_shares",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bán tháo $40",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "bán tháo ngay",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Rồi cậu đứng nhìn nó leo một mạch lên gần hai trăm đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_broker_quote_room",
+     "things": [
+      {
+       "id": "buffett_boy_watching_rally",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "idle": "none"
+      },
+      {
+       "id": "cities_service_rally_board",
+       "x": 0.25,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "leo một mạch"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$200",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "hai trăm đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lời được hai đô một cổ, nhưng hụt mất một trăm sáu mươi đô.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "bank_hall",
+      "things": [
+       {
+        "id": "cities_service_realized_gain",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       }
+      ],
+      "label": "Lời $2",
+      "labelColor": "#2E9D5B",
+      "labelAt": "hai đô"
+     },
+     "bottom": {
+      "set": "omaha_broker_exit",
+      "things": [
+       {
+        "id": "cities_service_missed_gain",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       }
+      ],
+      "label": "Hụt $160",
+      "labelColor": "#E2504C",
+      "labelAt": "trăm sáu mươi"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bài học đầu tiên của cậu bé mười một tuổi gói gọn trong hai chữ: ngồi yên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_broker_waiting_bench",
+     "things": [
+      {
+       "id": "buffett_boy_seated_with_shares",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "NGỒI YÊN",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "ngồi yên",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hãy nhớ kỹ hai chữ này, vì lát nữa chính nó sẽ cứu cụ, và cũng chính nó sẽ khiến cụ mất hàng trăm tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/warn",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "up"
+      },
+      {
+       "id": "hourglass",
+       "x": 0.25,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "chính nó"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hàng trăm tỷ đô",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "trăm tỷ đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Bố cậu đắc cử vào Quốc hội, cả nhà chuyển tới Washington.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "washington_capitol_arrival",
+     "things": [
+      {
+       "id": "howard_buffett_with_election_result",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left"
+      },
+      {
+       "id": "buffett_boy_with_travel_bag",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "cả nhà chuyển",
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Washington D.C.",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tới Washington",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Mười ba tuổi, Warren nhận một tuyến đưa báo, rồi gom luôn nhiều tuyến, kiếm khoảng một trăm bảy mươi lăm đô mỗi tháng, ngang lương người lớn thời đó.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "washington_newspaper_route",
+     "things": [
+      {
+       "id": "buffett_boy_timing_paper_delivery",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "13 tuổi",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Mười ba tuổi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Năm mười bốn tuổi, cậu nộp tờ khai thuế đầu tiên và mạnh dạn khấu trừ ba mươi lăm đô cho chiếc xe đạp cùng cái đồng hồ, vì đó là chi phí kinh doanh để giao báo đúng giờ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "washington_home_tax_desk",
+     "things": [
+      {
+       "id": "buffett_teen_filing_tax_return",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tờ khai đầu tiên",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tờ khai thuế",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "mạnh dạn",
+    "pose": "cool",
+    "side": "left",
+    "dur": 2.2
+   }
+  },
+  {
+   "text": "Chưa dừng lại, cậu rủ bạn đặt máy chơi pinball trong các tiệm hớt tóc, rồi bán lại cả mảng đó thu về một nghìn hai trăm đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "washington_period_barbershop",
+     "things": [
+      {
+       "id": "buffett_friend_installing_pinball",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "up"
+      },
+      {
+       "id": "vintage_pinball_cabinet",
+       "x": 0.75,
+       "y": 0.9,
+       "h": 0.45,
+       "at": "tiệm hớt tóc"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Máy Pinball",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "chơi pinball",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Năm mười lăm tuổi, cậu đã làm chủ một trang trại rộng bốn mươi mẫu Anh.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "nebraska_farm_boundary",
+     "things": [
+      {
+       "id": "buffett_teen_at_farm_gate",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "15 tuổi",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "mười lăm tuổi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "làm chủ",
+    "pose": "salute",
+    "side": "right",
+    "dur": 2.5
+   },
+   "pause": 1.1
+  },
+  {
+   "text": "Tấm bằng 100 đô, cánh cửa GEICO và mẩu xì gà.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Tấm bằng $100, cánh cửa GEICO và mẩu xì gà",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 2/6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tưởng đâu mọi thứ suôn sẻ, thì Trường Kinh doanh Harvard từ chối thẳng thừng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bị Harvard từ chối",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Harvard từ chối",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cú trượt đó hoá ra lại là bước ngoặt lớn nhất đời cậu.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Nghịch lý thành công",
+     "layout": "steps",
+     "source": "Warren Buffett Life",
+     "items": [
+      {
+       "at": "Cú trượt",
+       "icon": "warning_sign",
+       "big": "THẤT BẠI",
+       "text": "Trượt Harvard",
+       "color": "#E2504C"
+      },
+      {
+       "at": "bước ngoặt",
+       "icon": "lightbulb",
+       "big": "CƠ HỘI",
+       "text": "Gặp người thầy lớn",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren nộp vào Columbia, chỉ vì ở đó có giáo sư Benjamin Graham, cha đẻ của trường phái đầu tư giá trị.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "columbia_value_lecture_room",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Graham",
+       "x": 0.28,
+       "y": 0.35,
+       "at": "Benjamin Graham",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Buffett",
+       "x": 0.72,
+       "y": 0.35,
+       "at": "Warren nộp",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Triết lý của Graham rất đơn giản: giá là thứ thị trường hô lên, còn giá trị là thứ công ty thật sự đáng.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Triết lý Graham",
+     "layout": "row",
+     "source": "The Intelligent Investor",
+     "items": [
+      {
+       "at": "giá",
+       "icon": "megaphone",
+       "big": "GIÁ",
+       "text": "Thị trường hô",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "giá trị",
+       "icon": "magnifier",
+       "big": "GIÁ TRỊ",
+       "text": "Đáng giá thật",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "giá trị",
+    "pose": "thumbs_up",
+    "side": "right",
+    "dur": 2.5
+   }
+  },
+  {
+   "text": "Khi hai thứ đó lệch nhau thật xa, hãy mua và chờ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "hourglass",
+       "x": 0.8,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "chờ",
+       "anim": "drop",
+       "idle": "none"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Kiên nhẫn",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "chờ",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lúc đó, Graham là chủ tịch một công ty bảo hiểm tên GEICO.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "geico_security_lobby",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bảo hiểm GEICO",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "GEICO",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Một ngày thứ bảy năm 1951, Warren bắt tàu tới trụ sở GEICO ở Washington. Cửa khoá.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "washington_union_station_arrivals",
+      "things": [
+       {
+        "id": "buffett/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       }
+      ],
+      "label": "Đến Washington",
+      "labelAt": "Washington"
+     },
+     "bottom": {
+      "set": "studio",
+      "things": [
+       {
+        "id": "lock",
+        "x": 0.5,
+        "y": 0.5,
+        "h": 0.3
+       }
+      ],
+      "label": "Trụ sở đóng cửa",
+      "labelAt": "khoá"
+     },
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1951",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "1951",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Người bình thường sẽ quay về.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "geico_sidewalk_corner",
+     "things": [
+      {
+       "id": "crowd_panic",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.5,
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bỏ cuộc",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "quay về",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cậu thì gõ cửa cho tới khi bác bảo vệ ra mở, rồi hỏi có ai ở đây hiểu công ty này vận hành ra sao không.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "geico_security_lobby",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.28,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không bỏ cuộc",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "gõ cửa",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bác chỉ lên tầng sáu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "geico_elevator_call_lobby",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tầng 6",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "tầng sáu",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Một lãnh đạo GEICO tên Lorimer Davidson ngồi nói chuyện với cậu sinh viên lạ mặt suốt bốn tiếng đồng hồ: GEICO bán bảo hiểm rẻ hơn đối thủ vì cắt bỏ đại lý, bán thẳng cho người lái xe.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/read",
+       "x": 0.72,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Học về GEICO",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "ngồi nói chuyện",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren về nhà và dồn phần lớn tiền tiết kiệm vào GEICO.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Thương vụ đầu tiên",
+     "layout": "single",
+     "source": "GEICO History",
+     "items": [
+      {
+       "at": "dồn phần lớn",
+       "icon": "money_bag",
+       "big": "TẤT TAY",
+       "text": "Mọi vốn vào GEICO",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng cậu có một điểm yếu chí mạng: sợ nói trước đám đông tới mức khiếp đảm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "shake"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nỗi sợ đám đông",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "khiếp đảm",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren chi một trăm đô học khoá giao tiếp Dale Carnegie.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "tutoring_room",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "một trăm đô",
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$100",
+       "x": 0.2,
+       "y": 0.45,
+       "at": "một trăm đô",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "Khóa Dale Carnegie",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "học khoá",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Suốt cả cuộc đời tỷ phú sau này, đó là tấm bằng duy nhất cụ treo trên tường văn phòng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tấm bằng duy nhất",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "treo trên tường",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Không phải bằng Columbia, không phải bằng Nebraska, mà là khoá học ăn nói một trăm đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Bằng cấp quan trọng nhất",
+     "layout": "list",
+     "items": [
+      {
+       "at": "Columbia",
+       "icon": "failed_company_card",
+       "big": "Columbia",
+       "text": "Bỏ qua",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "Nebraska",
+       "icon": "failed_company_card",
+       "big": "Nebraska",
+       "text": "Bỏ qua",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "trăm đô",
+       "icon": "trophy",
+       "big": "$100",
+       "text": "Giao tiếp quan trọng",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Và nó phát huy tác dụng ngay lập tức.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thành công!",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "lập tức",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Warren đang theo đuổi một cô gái tên Susan Thompson, người ban đầu chẳng thèm để ý tới cậu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "park",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.72,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Susan",
+       "x": 0.28,
+       "y": 0.35,
+       "at": "Susan Thompson",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Warren",
+       "x": 0.72,
+       "y": 0.35,
+       "at": "cậu",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Có chút tự tin mới, cậu kiên trì bắt chuyện, và năm 1952 cô gật đầu lấy cậu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.72,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Năm 1952",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "1952",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Họ có ba người con: Susie, Howard và Peter.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Gia đình Buffett",
+     "layout": "list",
+     "items": [
+      {
+       "at": "Susie",
+       "icon": "newbie/neutral",
+       "big": "Susie",
+       "text": "Con gái cả",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "Howard",
+       "icon": "nam/neutral",
+       "big": "Howard",
+       "text": "Con trai thứ",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "Peter",
+       "icon": "nam/happy",
+       "big": "Peter",
+       "text": "Con út",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Warren làm cho thầy Graham ở New York hai năm, tới khi Graham nghỉ hưu năm 1956.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.72,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nghỉ hưu 1956",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "1956",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hai mươi lăm tuổi, cậu quay về Omaha lập quỹ riêng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_front_porch",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Về quê Omaha",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "lập quỹ",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Gia đình và bạn bè góp một trăm lẻ năm nghìn đô. Phần của Warren là đúng một trăm đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Vốn khởi nghiệp",
+     "layout": "row",
+     "source": "Buffett Partnership",
+     "items": [
+      {
+       "at": "lẻ năm nghìn",
+       "icon": "money_bag",
+       "big": "$105K",
+       "text": "Từ người thân",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "một trăm đô",
+       "big": "$100",
+       "text": "Vốn của Warren",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cậu điều hành cả quỹ ngay trong phòng ngủ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.8,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "điều hành",
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Văn phòng tại gia",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "điều hành",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hai năm sau, cậu mua căn nhà bình thường giá ba mươi mốt nghìn năm trăm đô, và ở lì trong đó tới cuối đời.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_buffett_residential_block",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.2,
+       "y": 0.95,
+       "h": 0.6,
+       "at": "ở lì",
+       "anim": "left"
+      },
+      {
+       "id": "house",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$31.5K",
+       "x": 0.7,
+       "y": 0.4,
+       "at": "năm trăm đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chiến thuật thời kỳ này của cậu gọi là mẩu xì gà: tìm một công ty tệ hại nhưng cổ phiếu rẻ tới mức chết còn đáng giá hơn sống, giống mẩu xì gà ướt nhẹp dưới đường vẫn còn đúng một hơi rít miễn phí.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "street",
+      "things": [
+       {
+        "id": "buffett/explain",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.52,
+        "anim": "pop",
+        "idle": "breathe"
+       }
+      ],
+      "label": "Mẩu xì gà ướt",
+      "labelAt": "xì gà"
+     },
+     "bottom": {
+      "set": "factory_gate",
+      "things": [
+       {
+        "id": "bankrupt_company_cross",
+        "x": 0.5,
+        "y": 0.6,
+        "h": 0.4
+       }
+      ],
+      "label": "Cổ phiếu rẻ bèo",
+      "labelAt": "tệ hại"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Rít xong hơi đó, vứt đi, tìm mẩu khác. Nó hiệu quả đến đáng sợ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "magnifier",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "tìm",
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lặp lại chiến thuật",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "hiệu quả",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Suốt mười ba năm, quỹ lãi trung bình khoảng hai mươi chín phẩy năm phần trăm mỗi năm, gần gấp bốn lần thị trường, phình lên một trăm lẻ bốn triệu đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Hiệu suất kỷ lục",
+     "layout": "row",
+     "source": "Partnership Letters",
+     "items": [
+      {
+       "at": "năm phần trăm",
+       "icon": "rocket",
+       "big": "29.5%",
+       "text": "Lãi mỗi năm",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "triệu đô",
+       "icon": "money_bag",
+       "big": "$104M",
+       "text": "Tổng tài sản",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "bốn lần",
+    "pose": "celebrate",
+    "side": "left",
+    "dur": 2.5
+   }
+  },
+  {
+   "text": "Nhưng năm 1969, khi thị trường lên cơn sốt và mọi cổ phiếu đều đắt điên rồ, Warren làm điều không một quản lý quỹ nào dám làm: tự đóng cửa toàn bộ quỹ, trả tiền về cho nhà đầu tư.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.5,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "handshake",
+       "x": 0.8,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "trả tiền",
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Rời cuộc chơi 1969",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "1969",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Mối hận 12,5 xu tốn 200 tỷ đô và cỗ máy Float.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Mối hận 12,5 xu tốn $200B và cỗ máy Float",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 3/6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Đóng quỹ rồi, nhưng cụ vẫn giữ lại một mẩu xì gà không chịu tắt.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mẩu xì gà cuối",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "giữ lại"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tên nó là Berkshire Hathaway, một nhà máy dệt đang hấp hối ở Massachusetts.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "failed_company_card",
+       "x": 0.5,
+       "y": 0.6,
+       "h": 0.4,
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nhà máy dệt",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "nhà máy dệt"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren bắt đầu mua nó từ năm 1962 ở giá khoảng bảy đô rưỡi một cổ.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Thương vụ đầu tiên (1962)",
+     "layout": "single",
+     "source": "Berkshire Annual Report",
+     "items": [
+      {
+       "at": "bảy đô rưỡi",
+       "icon": "stock_certificate",
+       "big": "$7.5",
+       "text": "Giá mỗi cổ phiếu",
+       "count": true,
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Năm 1964, ông chủ nhà máy Seabury Stanton đề nghị mua lại số cổ phiếu đó với giá mười một đô rưỡi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "dollar_stack",
+       "x": 0.75,
+       "y": 0.8,
+       "h": 0.25,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$11.5",
+       "x": 0.75,
+       "y": 0.5,
+       "at": "giá mười một"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren gật đầu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "ĐỒNG Ý BÁN",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "gật đầu"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng khi thư chào mua chính thức gửi tới, con số bị bớt xuống còn mười một chấm ba bảy năm đô, thiếu đúng mười hai chấm năm xu mỗi cổ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$11.375",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "ba bảy năm đô",
+       "color": "#E2504C"
+      },
+      {
+       "text": "-12.5 Cents",
+       "x": 0.7,
+       "y": 0.4,
+       "at": "mười hai chấm năm xu",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren tức điên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "BỊ LỪA!",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tức điên"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Không bán nữa, cụ gom sạch cổ phiếu, năm 1965 thâu tóm cả công ty rồi sa thải Stanton cho hả giận.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "boardroom",
+      "things": [
+       {
+        "id": "buffett/explain",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.52,
+        "anim": "pop",
+        "idle": "breathe"
+       }
+      ],
+      "label": "GOM CỔ PHIẾU",
+      "labelAt": "gom sạch"
+     },
+     "bottom": {
+      "set": "hr_room",
+      "things": [
+       {
+        "id": "layoff_box",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.35,
+        "anim": "pop"
+       }
+      ],
+      "label": "ĐUỔI VIỆC!",
+      "labelAt": "sa thải"
+     },
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1965",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "1965",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Nghe thì oai, nhưng chính cụ sau này gọi đó là quyết định ngu ngốc nhất đời, và tự ước tính mối hận mười hai xu rưỡi đó tốn khoảng hai trăm tỷ đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cái giá của sự trả thù",
+     "layout": "row",
+     "source": "Warren Buffett",
+     "items": [
+      {
+       "at": "mười hai xu rưỡi",
+       "icon": "coin_fee_small",
+       "big": "12.5c",
+       "text": "Mối hận nhỏ",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "hai trăm tỷ đô",
+       "icon": "money_bag",
+       "big": "$200B",
+       "text": "Thiệt hại ước tính",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Vì thay vì để tiền làm việc chỗ khác, cụ lại ôm khư khư một nhà máy dệt cứ mở cửa là lỗ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "piggy_broken",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.3,
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "NHÀ MÁY THUA LỖ",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "mở cửa là lỗ"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Mua cả công ty chỉ để thắng một cuộc cãi nhau.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "CÃI NHAU",
+       "x": 0.5,
+       "y": 0.3,
+       "at": "cuộc cãi nhau"
+      }
+     ],
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "thắng một",
+    "pose": "facepalm",
+    "side": "right",
+    "dur": 2.5
+   }
+  },
+  {
+   "text": "Đúng lúc đó, một luật sư gốc Omaha sống ở Los Angeles bước vào đời cụ: Charlie Munger.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "CHARLIE MUNGER",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Charlie Munger"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Charlie ghét cay ghét đắng trò nhặt mẩu xì gà.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "KHÔNG NHẶT XÌ GÀ",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "mẩu xì gà"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Năm 1972, ông thuyết phục Warren chi hai mươi lăm triệu đô mua hãng kẹo See's Candies, đắt gấp ba lần giá trị sổ sách.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Thương vụ See's Candies (1972)",
+     "layout": "row",
+     "source": "Berkshire Hathaway",
+     "items": [
+      {
+       "at": "hai mươi lăm triệu đô",
+       "big": "$25M",
+       "text": "Giá mua",
+       "count": true,
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      },
+      {
+       "at": "ba lần",
+       "icon": "books",
+       "big": "3x",
+       "text": "So với sổ sách",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lý do của Charlie rất đơn giản: mỗi mùa Giáng sinh, người ta sẵn sàng trả thêm tiền cho hộp kẹo ngon, mãi mãi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mall_atrium",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "THƯƠNG HIỆU",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "người ta sẵn sàng"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Họ đã đúng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "CHÍNH XÁC!",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "đã đúng"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Từ đó, triết lý của Warren thay đổi hoàn toàn: mua một công ty tuyệt vời ở giá hợp lý tốt hơn nhiều so với mua một công ty bình thường ở giá rẻ bèo.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "office",
+      "things": [
+       {
+        "id": "trophy",
+        "x": 0.5,
+        "y": 0.75,
+        "h": 0.3,
+        "anim": "pop"
+       }
+      ],
+      "label": "CÔNG TY TỐT",
+      "labelAt": "tuyệt vời"
+     },
+     "bottom": {
+      "set": "studio",
+      "things": [
+       {
+        "id": "buffett/explain",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.52,
+        "anim": "pop",
+        "idle": "breathe"
+       }
+      ],
+      "label": "CÔNG TY RẺ",
+      "labelAt": "giá rẻ bèo"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Một năm sau, năm 1973, cụ mua khoảng mười phần trăm tờ The Washington Post, chính tờ báo cụ từng đạp xe đi giao hồi nhỏ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "washington_newspaper_route",
+     "things": [
+      {
+       "id": "buffett_boy_delivering_paper",
+       "x": 0.4,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "10% CỔ PHẦN",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "mười phần trăm"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1973",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "1973",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Bà chủ báo Katharine Graham hoảng hốt, tưởng tay tài phiệt nào ở Omaha định cướp công ty mình.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "SỢ BỊ THÂU TÓM",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tưởng tay tài phiệt"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Warren bay tới Washington, cam kết cụ không thâu tóm, chỉ muốn làm cổ đông nhàm chán nhất bà từng gặp.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "LỜI HỨA",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "cam kết"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Bà mời cụ vào hội đồng quản trị, và cụ trở thành cố vấn thân cận nhất đời bà.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "handshake",
+       "x": 0.5,
+       "y": 0.6,
+       "h": 0.3,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "CỐ VẤN THÂN CẬN",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cố vấn thân cận"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Khoản đầu tư mười triệu đô ấy qua nhiều thập kỷ nở thành hơn một tỷ đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Lợi nhuận Washington Post",
+     "layout": "row",
+     "source": "Berkshire 10-K",
+     "items": [
+      {
+       "at": "mười triệu đô",
+       "icon": "money_bag",
+       "big": "$10M",
+       "text": "Vốn ban đầu",
+       "count": true,
+       "color": "#FFC93C"
+      },
+      {
+       "at": "hơn một tỷ đô",
+       "icon": "money_tree",
+       "big": ">$1B",
+       "text": "Giá trị sau này",
+       "count": true,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng bí mật thật sự biến Berkshire thành quái vật lại nằm ở một thương vụ trước đó: năm 1967, Berkshire mua công ty bảo hiểm National Indemnity với giá tám phẩy sáu triệu đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bank_hall",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$8.6M",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "tám phẩy sáu triệu"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1967",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "1967",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Hãy nhìn cơ chế của nó. Bước một: khách hàng đóng phí bảo hiểm ngay hôm nay.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cỗ máy tiền mặt (Float)",
+     "layout": "steps",
+     "source": "Berkshire Annual Report",
+     "items": [
+      {
+       "at": "đóng phí bảo hiểm",
+       "icon": "credit_card",
+       "big": "B1",
+       "text": "Thu phí hôm nay",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bước hai: phần lớn yêu cầu bồi thường chỉ xảy ra nhiều năm sau.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cỗ máy tiền mặt (Float)",
+     "layout": "steps",
+     "source": "Berkshire Annual Report",
+     "items": [
+      {
+       "icon": "credit_card",
+       "big": "B1",
+       "text": "Thu phí hôm nay",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "nhiều năm sau",
+       "icon": "calendar",
+       "big": "B2",
+       "text": "Bồi thường sau này",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bước ba: ở khoảng giữa, Warren được cầm toàn bộ đống tiền đó đem đi đầu tư.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cỗ máy tiền mặt (Float)",
+     "layout": "steps",
+     "source": "Berkshire Annual Report",
+     "items": [
+      {
+       "icon": "credit_card",
+       "big": "B1",
+       "text": "Thu phí hôm nay",
+       "color": "#2E9D5B"
+      },
+      {
+       "icon": "calendar",
+       "big": "B2",
+       "text": "Bồi thường sau này",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "đem đi đầu tư",
+       "big": "B3",
+       "text": "Đầu tư miễn phí",
+       "color": "#2E9D5B",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Trong tài chính, nó gọi là float.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "FLOAT",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "float"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nói dễ hiểu, giống như cả thế giới gom tiền tiết kiệm đưa cho cụ đi đầu tư miễn phí.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "street",
+     "things": [
+      {
+       "id": "globe",
+       "x": 0.3,
+       "y": 0.7,
+       "h": 0.3,
+       "anim": "pop"
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "đưa cho cụ",
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "ĐẦU TƯ MIỄN PHÍ",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "đầu tư miễn phí"
+      }
+     ],
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "đưa cho cụ",
+    "pose": "thumbs_up",
+    "side": "right",
+    "dur": 2.5
+   }
+  },
+  {
+   "text": "Không phải trả lãi ngân hàng, không sợ bị đòi nợ bất ngờ. Đó chính là động cơ phản lực của Berkshire.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "logo/BRK",
+       "x": 0.4,
+       "y": 0.6,
+       "h": 0.3,
+       "anim": "pop"
+      },
+      {
+       "id": "rocket",
+       "x": 0.7,
+       "y": 0.7,
+       "h": 0.4,
+       "at": "động cơ phản lực",
+       "anim": "up",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "SỨC MẠNH LÃI KÉP",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "động cơ phản lực"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Coca-Cola, cú ngã Dexter và Nhà tiên tri xứ Omaha.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Coca-Cola, cú ngã Dexter và Nhà tiên tri xứ Omaha",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 4/6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Năm 1988, vòng tròn cuộc đời khép lại một cách đầy thú vị: cậu bé từng bán lẻ từng chai Coca-Cola năm sáu tuổi giờ bỏ hơn một tỷ đô mua cổ phiếu Coca-Cola.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "omaha_grocery_counter",
+      "things": [
+       {
+        "id": "buffett_boy_selling_coca",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop"
+       }
+      ],
+      "label": "Bán lẻ từng chai",
+      "labelColor": "#FFC93C",
+      "labelAt": "bán lẻ"
+     },
+     "bottom": {
+      "set": "wood_room",
+      "things": [
+       {
+        "id": "buffett/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop"
+       }
+      ],
+      "label": "Đầu tư $1B+",
+      "labelColor": "#2E9D5B",
+      "labelAt": "mua cổ phiếu"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Ngoài đời cụ cũng là khách ruột: uống khoảng năm lon mỗi ngày, cụ đùa rằng một phần tư lượng calo mình nạp vào đến từ Coca-Cola.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.3,
+       "y": 0.92,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "soda_can",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "năm lon",
+       "anim": "drop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "5 lon mỗi ngày",
+       "x": 0.7,
+       "y": 0.2,
+       "at": "năm lon",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "đùa rằng",
+    "pose": "popcorn",
+    "side": "right",
+    "dur": 2.5
+   }
+  },
+  {
+   "text": "Nhưng đừng tưởng cụ chạm vào đâu cũng hoá vàng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "penguin/warn",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.6,
+       "anim": "left"
+      },
+      {
+       "id": "gold_bars",
+       "x": 0.8,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "hoá vàng",
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không phải luôn thắng",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "đừng tưởng",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Năm 1993, cụ mua hãng giày Dexter ở bang Maine và trả bằng bốn trăm ba mươi ba triệu đô cổ phiếu Berkshire.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Thương vụ Dexter Shoes 1993",
+     "layout": "row",
+     "source": "Letter to Shareholders",
+     "items": [
+      {
+       "big": "1993",
+       "text": "Mua hãng giày Dexter",
+       "count": true,
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      },
+      {
+       "at": "ba mươi ba",
+       "icon": "logo/BRK",
+       "big": "$433M",
+       "text": "Trả bằng CP Berkshire",
+       "count": false,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chỉ vài năm sau, giày nhập khẩu giá rẻ xoá sổ Dexter.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "bankrupt_company_cross",
+       "x": 0.5,
+       "y": 0.5,
+       "h": 0.4,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Phá sản",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "xoá sổ",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cay đắng hơn, đống cổ phiếu Berkshire cụ đem trả cho người bán lại tiếp tục tăng phi mã thành hàng tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "trading_floor",
+     "things": [
+      {
+       "id": "logo/BRK",
+       "x": 0.2,
+       "y": 0.5,
+       "h": 0.3,
+       "anim": "pop"
+      },
+      {
+       "id": "rocket",
+       "x": 0.8,
+       "y": 0.7,
+       "h": 0.4,
+       "at": "tăng phi mã",
+       "anim": "up",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tăng phi mã",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "tăng phi mã",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren không giấu dốt, cụ gọi đó là thương vụ tệ nhất đời mình và tự bêu tên mình suốt nhiều năm trong thư gửi cổ đông.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "newspaper",
+       "x": 0.2,
+       "y": 0.85,
+       "h": 0.3,
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thương vụ tệ nhất",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "tệ nhất",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Năm 1996, cụ quay lại toà nhà mà bác bảo vệ từng mở cửa cho cụ bốn mươi lăm năm trước: Berkshire mua nốt phần còn lại của GEICO với giá khoảng hai phẩy ba tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "geico_security_lobby",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sở hữu 100%",
+       "x": 0.7,
+       "y": 0.15,
+       "at": "mua nốt",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tới thập niên 1990, Phố Wall gọi cụ là Nhà tiên tri xứ Omaha.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nhà tiên tri Omaha",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Phố Wall",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1990",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "1990",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Năm 1991, ngân hàng Salomon Brothers mà Berkshire đầu tư bị bắt quả tang gian lận trái phiếu chính phủ.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Bê bối Salomon Brothers",
+     "layout": "steps",
+     "source": "SEC 1991",
+     "items": [
+      {
+       "big": "1991",
+       "text": "Đầu tư vào Salomon",
+       "count": true,
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      },
+      {
+       "at": "gian lận",
+       "icon": "warning_sign",
+       "big": "FRAUD",
+       "text": "Gian lận trái phiếu",
+       "count": false,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Warren buộc phải nhảy vào ghế chủ tịch để cứu vãn, và để lại câu nói kinh điển trước Quốc hội: làm công ty mất tiền, tôi sẽ thông cảm, làm công ty mất một chút uy tín, tôi sẽ không nương tay.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "up"
+      },
+      {
+       "id": "megaphone",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "câu nói",
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mất uy tín: Không nương tay",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "uy tín",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cũng mùa hè năm đó, một tỷ phú phần mềm trẻ bị mẹ ép đi gặp cụ: Bill Gates.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cuộc gặp lịch sử",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "mùa hè",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Gates ban đầu không muốn đi, định ngồi xã giao vài tiếng rồi chuồn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "clock",
+       "x": 0.8,
+       "y": 0.8,
+       "h": 0.3,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Định ngồi vài tiếng",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "xã giao",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Kết quả, hai người nói chuyện suốt cả ngày.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "handshake",
+       "x": 0.5,
+       "y": 0.5,
+       "h": 0.4,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Suốt cả ngày",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "cả ngày",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Khi bố của Gates hỏi cả hai điều gì quan trọng nhất làm nên thành công, hai con người ở hai thế giới khác nhau cùng viết xuống đúng một chữ: Tập trung.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Bí mật của thành công",
+     "layout": "single",
+     "source": "Bill Gates Senior",
+     "items": [
+      {
+       "at": "Tập trung",
+       "icon": "lightbulb",
+       "big": "FOCUS",
+       "text": "Tập trung là số 1",
+       "count": false,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cuối năm 1999, cơn sốt cổ phiếu internet làm ai cũng giàu nhanh, trừ cụ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "bubble",
+       "x": 0.5,
+       "y": 0.5,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "float"
+      },
+      {
+       "id": "rocket",
+       "x": 0.2,
+       "y": 0.7,
+       "h": 0.3,
+       "at": "giàu nhanh",
+       "anim": "up"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Internet Craze 1999",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "cổ phiếu internet",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cụ nhất quyết không mua những công ty mình không hiểu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/read",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "books",
+       "x": 0.2,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "không hiểu",
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chỉ mua thứ mình hiểu",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "không mua",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Một tạp chí tài chính lớn đưa thẳng mặt cụ lên bìa với dòng tít đầy mỉa mai: Có chuyện gì vậy, Warren?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bị mỉa mai lạc hậu",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "mỉa mai",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Vài tháng sau, năm 2000, bong bóng dot-com nổ tung. Cổ phiếu internet bốc hơi sạch. Còn Berkshire thì đứng vững.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "trade_night",
+      "things": [
+       {
+        "id": "bomb",
+        "x": 0.5,
+        "y": 0.5,
+        "h": 0.4,
+        "anim": "pop"
+       }
+      ],
+      "label": "Dot-com Crash",
+      "labelColor": "#E2504C",
+      "labelAt": "nổ tung"
+     },
+     "bottom": {
+      "set": "studio",
+      "things": [
+       {
+        "id": "logo/BRK",
+        "x": 0.5,
+        "y": 0.35,
+        "h": 0.3,
+        "anim": "pop"
+       },
+       {
+        "id": "shield",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.3,
+        "at": "đứng vững",
+        "anim": "drop"
+       }
+      ],
+      "label": "Vẫn đứng vững",
+      "labelColor": "#2E9D5B",
+      "labelAt": "đứng vững"
+     }
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "2000",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "2000",
+     "_num": true
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Cho đi, khủng hoảng 2008 và lời chào cuối.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Cho đi, khủng hoảng 2008 và lời chào cuối",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 5/6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Warren từng định để lại toàn bộ tài sản cho vợ là Susie, để bà làm từ thiện sau khi cụ mất.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      },
+      {
+       "id": "buffett_wife",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.52,
+       "at": "vợ là Susie",
+       "anim": "right",
+       "idle": "none"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Susie",
+       "x": 0.72,
+       "y": 0.35,
+       "at": "vợ là Susie",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng năm 2004, bà ra đi trước vì đột quỵ ở tuổi bảy mươi hai.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_depression_block",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "1932-2004",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "năm 2004",
+       "color": "#E2504C"
+      },
+      {
+       "text": "72 tuổi",
+       "x": 0.5,
+       "y": 0.35,
+       "at": "bảy mươi hai",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hai năm sau, đúng sinh nhật bảy mươi sáu tuổi, cụ kết hôn với bà Astrid Menks, người đã gắn bó chăm sóc cụ nhiều thập kỷ, trong một buổi lễ nhỏ tại nhà con gái.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_front_porch",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Astrid",
+       "x": 0.72,
+       "y": 0.35,
+       "at": "Astrid Menks",
+       "color": "#7BE0A0"
+      },
+      {
+       "text": "76 tuổi",
+       "x": 0.28,
+       "y": 0.35,
+       "at": "bảy mươi sáu",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cũng mùa hè năm 2006, cụ tuyên bố sẽ cho đi phần lớn tài sản ngay khi còn sống, mở màn bằng ba mươi mốt tỷ đô cho quỹ của Bill Gates, món quà lớn nhất lịch sử thời điểm đó.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Tuyên bố lịch sử 2006",
+     "layout": "single",
+     "source": "Bill & Melinda Gates Foundation",
+     "items": [
+      {
+       "at": "ba mươi mốt",
+       "icon": "money_bag",
+       "big": "$31B",
+       "text": "Tặng quỹ Bill Gates",
+       "count": true,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bốn năm sau, cụ cam kết cho đi hơn chín mươi chín phần trăm tài sản.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      },
+      {
+       "id": "gift_box",
+       "x": 0.2,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "cho đi",
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": ">99% tài sản",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "chín mươi chín",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Rồi cơn bão tài chính 2008 ập tới.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "bear",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "shake"
+      },
+      {
+       "id": "candles_down",
+       "x": 0.8,
+       "y": 0.7,
+       "h": 0.4,
+       "at": "2008",
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "CRASH 2008",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "2008",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Khi cả Phố Wall tháo chạy, Warren rót năm tỷ đô vào Goldman Sachs, và viết trên tờ New York Times câu nói mà sau này ai đầu tư cũng thuộc lòng: hãy sợ hãi khi người khác tham lam, và tham lam khi người khác sợ hãi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "trading_floor",
+     "things": [
+      {
+       "id": "logo/GS",
+       "x": 0.3,
+       "y": 0.7,
+       "h": 0.3,
+       "anim": "pop"
+      },
+      {
+       "id": "buffett/explain",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Goldman Sachs",
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Rót $5B",
+       "x": 0.3,
+       "y": 0.2,
+       "at": "năm tỷ đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Năm đó, Forbes xếp cụ là người giàu nhất thế giới.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      },
+      {
+       "id": "trophy",
+       "x": 0.2,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "giàu nhất",
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "#1 FORBES",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Forbes",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Năm 2009, cụ mua nốt hãng đường sắt BNSF với khoảng hai mươi sáu tỷ đô, thương vụ lớn nhất đời cụ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "street",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mua BNSF $26B",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "hai mươi sáu",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lúc ấy, Berkshire trông như một đế chế kỳ lạ: kem Dairy Queen, pin Duracell, đồ lót Fruit of the Loom, bảo hiểm GEICO, đường sắt, và tiệm kẹo.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Hệ sinh thái Berkshire",
+     "layout": "list",
+     "source": "Berkshire Hathaway",
+     "items": [
+      {
+       "at": "Dairy Queen",
+       "icon": "burger_breakfast",
+       "big": "F&B",
+       "text": "Dairy Queen",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "Duracell",
+       "icon": "ai_chip",
+       "big": "Pin",
+       "text": "Duracell",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "GEICO",
+       "icon": "shield",
+       "big": "Bảo hiểm",
+       "text": "GEICO",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cụ hay đùa rằng mình thích mua những doanh nghiệp mà kẻ ngốc cũng điều hành được, bởi sớm muộn gì cũng có ngày một kẻ ngốc lên làm sếp.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "SẾP LÀ KẺ NGỐC?",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "kẻ ngốc",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Và người từng né công nghệ suốt thập niên chín mươi cuối cùng lại đặt cược lớn nhất đời vào một hãng công nghệ: từ năm 2016, Berkshire gom mạnh cổ phiếu Apple tới khi nó trở thành khoản nắm giữ lớn nhất danh mục.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "logo/AAPL",
+       "x": 0.2,
+       "y": 0.7,
+       "h": 0.35,
+       "anim": "pop"
+      },
+      {
+       "id": "stock_holding_card",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "nắm giữ",
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Big Bet 2016",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "2016",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hài hước là suốt nhiều năm sau đó, cụ vẫn dùng điện thoại nắp gập, đơn giản vì cái cũ vẫn còn chạy.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_breakfast_pickup",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "HÀI HƯỚC!",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Hài hước",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Mỗi năm, cụ đấu giá một bữa trưa với mình để làm từ thiện, lần cuối năm 2022 chốt giá mười chín triệu đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Đấu giá bữa trưa từ thiện",
+     "layout": "single",
+     "source": "GLIDE",
+     "items": [
+      {
+       "at": "mười chín",
+       "icon": "fancy_restaurant",
+       "big": "$19M",
+       "text": "Kỷ lục năm 2022",
+       "count": true,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Mỗi mùa xuân, bốn mươi nghìn người đổ về Omaha nghe Warren và Charlie trả lời câu hỏi hàng giờ liền, vừa ăn kẹo vừa uống Coca trên sân khấu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      },
+      {
+       "id": "soda_can",
+       "x": 0.75,
+       "y": 0.9,
+       "h": 0.2,
+       "at": "Coca",
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "40.000 NGƯỜI",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "bốn mươi",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Rồi thời gian cũng tới lượt nó lên tiếng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "hourglass",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.45,
+       "anim": "pop",
+       "idle": "float"
+      }
+     ],
+     "labels": [
+      {
+       "text": "THỜI GIAN",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "thời gian",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "none"
+    }
+   ]
+  },
+  {
+   "text": "Tháng mười một năm 2023, người bạn tri kỷ Charlie Munger qua đời ở tuổi chín mươi chín.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "VĨ BIỆT CHARLIE",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Charlie Munger",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "2023",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "2023",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Tháng năm năm 2025, ở tuổi chín mươi tư, Warren bất ngờ thông báo ngay tại đại hội cổ đông rằng cụ sẽ rời ghế điều hành vào cuối năm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "TỪ BIỆT 2025",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "thông báo",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chỉ hai người con biết trước, ngay cả người kế nhiệm Greg Abel cũng bị bất ngờ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "GREG BẤT NGỜ!",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "bất ngờ",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tháng mười một năm đó, trong lá thư cuối, cụ nói mình sẽ lặng lẽ lui về.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "newspaper",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.4,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "LỜI CUỐI",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "lui về",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tháng một năm 2026, Greg Abel tiếp quản, cùng khoảng ba trăm bảy mươi tỷ đô tiền mặt nằm chờ sẵn trong ngân hàng, đúng phong cách Warren: kiên nhẫn chờ lần hoảng loạn tiếp theo.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Chuyển giao quyền lực",
+     "layout": "row",
+     "source": "Berkshire 2026",
+     "items": [
+      {
+       "at": "Greg Abel",
+       "big": "CEO",
+       "text": "Greg Abel",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      },
+      {
+       "at": "ba trăm bảy",
+       "icon": "dollar_stack",
+       "big": "$370B",
+       "text": "Tiền mặt",
+       "count": true,
+       "color": "#2E9D5B"
+      },
+      {
+       "big": "2026",
+       "text": "",
+       "color": "#FFC93C",
+       "at": "2026",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Ngày mười tám tháng chín năm 2026, cụ trao ghế chủ tịch cho con trai Howard.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "TÂN CHỦ TỊCH",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "chủ tịch",
+       "color": "#7BE0A0"
+      }
+     ],
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "2026",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "2026",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Bảy mươi tư ngày sau, ngày một tháng mười hai, Warren Buffett qua đời.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_buffett_residential_block",
+     "things": [
+      {
+       "id": "tombstone",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.4,
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "WARREN BUFFETT",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "Warren",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "1930-2026",
+       "x": 0.5,
+       "y": 0.35,
+       "at": "Warren",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Howard chia sẻ rằng gia đình đã mất đi một người mà sự dẫn dắt, sự hài hước và sự vững vàng đã định hình cuộc đời họ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "home",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "SỰ VỮNG VÀNG",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "vững vàng",
+       "color": "#7BE0A0"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Vậy rốt cuộc, hai chữ ngồi yên từ năm mười một tuổi đáng giá bao nhiêu?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "ĐÁNG GIÁ BAO NHIÊU?",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "đáng giá",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Một nghìn đô bỏ vào Berkshire năm 1965, tới cuối năm 2025 biến thành khoảng sáu mươi mốt triệu đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Hiệu quả Berkshire (1965-2025)",
+     "layout": "row",
+     "source": "Berkshire Annual Letter",
+     "items": [
+      {
+       "at": "Một nghìn",
+       "icon": "dollar_stack",
+       "big": "$1K",
+       "text": "Vốn ban đầu",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "sáu mươi mốt",
+       "icon": "money_tree",
+       "big": "$61M",
+       "text": "Kết quả",
+       "count": true,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cùng một nghìn đô đó bỏ vào cả thị trường chứng khoán Mỹ, chỉ thành khoảng bốn trăm sáu mươi mốt nghìn đô.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "So với S&P 500",
+     "layout": "row",
+     "source": "Standard & Poor's",
+     "items": [
+      {
+       "at": "Một nghìn",
+       "icon": "logo/SPX",
+       "big": "$1K",
+       "text": "S&P 500 Index",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "bốn trăm",
+       "icon": "dollar_stack",
+       "big": "$461K",
+       "text": "Kết quả",
+       "count": true,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Hơn chín mươi chín phần trăm tài sản của Warren Buffett đến sau sinh nhật năm mươi tuổi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/neutral",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "99% SAU TUỔI 50",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "năm mươi",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high",
+     "zoom": "none"
+    }
+   ]
+  },
+  {
+   "text": "Và hơn chín mươi chín phần trăm số đó đã được hứa cho đi, riêng tới mùa hè năm 2025 cụ đã trao đi hơn sáu mươi tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bank_hall",
+     "things": [
+      {
+       "id": "gift_box",
+       "x": 0.3,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "cho đi",
+       "anim": "drop"
+      },
+      {
+       "id": "buffett/wave",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "TRAO >$60B",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "sáu mươi",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "2025",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high",
+     "at": "2025",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Cụ chỉ giữ lại căn nhà cũ ở Omaha, chiếc xe, và cốc tiền lẻ cho bữa sáng ba đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_buffett_residential_block",
+     "things": [
+      {
+       "id": "house",
+       "x": 0.3,
+       "y": 0.9,
+       "h": 0.3,
+       "anim": "pop"
+      },
+      {
+       "id": "burger_breakfast",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "bữa sáng",
+       "anim": "drop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "BỮA SÁNG $3",
+       "x": 0.7,
+       "y": 0.2,
+       "at": "ba đô",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "3 sự thật ít người biết đằng sau huyền thoại.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "3 sự thật ít người biết đằng sau huyền thoại",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 6/6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Câu chuyện truyền cảm hứng tới đây là hết.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_front_porch",
+     "things": [
+      {
+       "id": "buffett/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tạm biệt cụ",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "hết.",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng nếu tắt video lúc này và chỉ mang về hai câu ăn sáng tiết kiệm với mua rồi ngồi yên, bạn rất dễ học sai, thậm chí mất tiền oan.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "omaha_breakfast_pickup",
+      "things": [
+       {
+        "id": "burger_breakfast",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.3,
+        "anim": "drop"
+       }
+      ],
+      "label": "Tiết kiệm",
+      "labelColor": "#7BE0A0",
+      "labelAt": "ăn sáng"
+     },
+     "bottom": {
+      "set": "office",
+      "things": [
+       {
+        "id": "buffett/neutral",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop"
+       }
+      ],
+      "label": "Mua & giữ",
+      "labelColor": "#FFC93C",
+      "labelAt": "ngồi yên"
+     },
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "mất tiền oan",
+    "pose": "warn",
+    "side": "right",
+    "dur": 2.2
+   }
+  },
+  {
+   "text": "Đây là ba sự thật mà phần lớn video về cụ Buffett không nói rõ.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "3 SỰ THẬT VỀ BUFFETT",
+     "layout": "list",
+     "source": "Berkshire Hathaway Reports",
+     "items": [
+      {
+       "at": "ba sự thật",
+       "icon": "buffett/explain",
+       "big": "01",
+       "text": "Không chỉ ngồi yên",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "không nói rõ",
+       "icon": "insurance_float_machine",
+       "big": "02",
+       "text": "Luật chơi khác biệt",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "video",
+       "icon": "logo/SPX",
+       "big": "03",
+       "text": "Lời khuyên thực tế",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thứ nhất: bữa sáng ba đô không tạo ra một trăm năm mươi tỷ, và cụ cũng không hề chỉ ngồi yên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_diner_window",
+     "things": [
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "$3",
+       "x": 0.3,
+       "y": 0.25,
+       "at": "ba đô",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "$150B",
+       "x": 0.7,
+       "y": 0.25,
+       "at": "mươi tỷ",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Sống tiết kiệm giúp cụ không tiêu hoang, nhưng thứ biến một trăm đô thành một trăm năm mươi tỷ là sở hữu cỗ máy tạo dòng tiền, không phải nhịn ăn sáng.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "omaha_grocery_counter",
+      "things": [
+       {
+        "id": "wallet",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.35,
+        "anim": "up"
+       }
+      ],
+      "label": "Không hoang phí",
+      "labelColor": "#7BE0A0",
+      "labelAt": "tiết kiệm"
+     },
+     "bottom": {
+      "set": "factory_payroll_workshop",
+      "things": [
+       {
+        "id": "money_printer",
+        "x": 0.5,
+        "y": 0.85,
+        "h": 0.4,
+        "anim": "pop"
+       }
+      ],
+      "label": "Cỗ máy tiền",
+      "labelColor": "#2E9D5B",
+      "labelAt": "dòng tiền"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Còn chuyện ngồi yên? Cụ chỉ ngồi yên với doanh nghiệp đang tốt, chứ không ôm chết mọi thứ mình lỡ mua.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "buffett/read",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop"
+      },
+      {
+       "id": "logo/AAPL",
+       "x": 0.8,
+       "y": 0.4,
+       "h": 0.2,
+       "at": "đang tốt",
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nội tại tốt",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "đang tốt",
+       "color": "#7BE0A0"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cụ cắt sạch cổ phiếu hàng không năm 2020, và năm 2024 mạnh tay bán khoảng hai phần ba số Apple.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "CÁC ĐỢT CHỐT LỜI/CẮT LỖ",
+     "layout": "row",
+     "source": "SEC Filings",
+     "items": [
+      {
+       "at": "hàng không",
+       "big": "100%",
+       "text": "Bán sạch Air (2020)",
+       "color": "#E2504C",
+       "icon": "penguin/point"
+      },
+      {
+       "at": "Apple",
+       "icon": "logo/AAPL",
+       "big": "2/3",
+       "text": "Bán Apple (2024)",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Ngược lại, chính những lần cố chấp không chịu bán, như ôm nhà máy dệt Berkshire vì cái tôi, đã khiến cụ trả giá khoảng hai trăm tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "factory_gate",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "-$200B",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "trăm tỷ đô",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nên nhớ: ngồi yên trên con tàu tốt là lãi kép, còn ngồi yên trên con tàu thủng đáy là tự sát.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "beach",
+      "things": [
+       {
+        "id": "snowball",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.35,
+        "anim": "right"
+       }
+      ],
+      "label": "Tàu tốt",
+      "labelColor": "#7BE0A0",
+      "labelAt": "lãi kép"
+     },
+     "bottom": {
+      "set": "trade_night",
+      "things": [
+       {
+        "id": "skull",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.3,
+        "anim": "drop"
+       }
+      ],
+      "label": "Tàu thủng",
+      "labelColor": "#E2504C",
+      "labelAt": "tự sát"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thứ hai: luật chơi của cụ khác hoàn toàn luật chơi của bạn. Người ta hay khen cụ không dùng đòn bẩy.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left"
+      },
+      {
+       "id": "penguin/neutral",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.6,
+       "at": "của bạn",
+       "anim": "right"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sân chơi riêng",
+       "x": 0.5,
+       "y": 0.25,
+       "at": "hoàn toàn",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Sự thật là cụ có loại đòn bẩy xịn nhất hành tinh: float bảo hiểm, tức hàng trăm tỷ đô tiền người khác đưa cho đầu tư với chi phí gần như bằng không, và không bao giờ bị gọi ký quỹ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bank_hall",
+     "things": [
+      {
+       "id": "insurance_float_machine",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.5,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Float: ~0% lãi",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "bằng không",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Năm 2008, cụ cũng không lên sàn mua cổ phiếu Goldman Sachs như nhà đầu tư nhỏ lẻ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "logo/GS",
+       "x": 0.7,
+       "y": 0.4,
+       "h": 0.2,
+       "anim": "pop"
+      },
+      {
+       "id": "buffett/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "at": "cổ phiếu",
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Deal riêng",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "không lên sàn",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cụ được đàm phán điều khoản riêng: cổ phiếu ưu đãi trả cổ tức cố định mười phần trăm mỗi năm, kèm quyền mua thêm cổ phiếu thường với giá hời.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "ƯU ĐÃI KHỦNG (GOLDMAN 2008)",
+     "layout": "row",
+     "source": "Deal terms",
+     "items": [
+      {
+       "at": "mười phần trăm",
+       "icon": "coin_stack",
+       "big": "10%",
+       "text": "Cổ tức cố định",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "quyền mua",
+       "icon": "stock_certificate",
+       "big": "$115",
+       "text": "Quyền mua giá rẻ",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhà đầu tư cá nhân không có float, không có deal riêng.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "luxury_lobby",
+      "things": [
+       {
+        "id": "buffett/explain",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.52,
+        "anim": "pop",
+        "idle": "breathe"
+       }
+      ],
+      "label": "Buffett",
+      "labelColor": "#7BE0A0",
+      "labelAt": "deal riêng"
+     },
+     "bottom": {
+      "set": "tiny_rental_room",
+      "things": [
+       {
+        "id": "phone_down",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.4,
+        "anim": "shake"
+       }
+      ],
+      "label": "Retail",
+      "labelColor": "#FFC93C",
+      "labelAt": "cá nhân"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bắt chước câu tham lam khi người khác sợ hãi bằng tiền đi vay hoặc tiền sinh hoạt, thì chín phần mười sẽ thành bắt dao rơi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "trade_night",
+     "things": [
+      {
+       "id": "degen/rekt",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "BẮT DAO RƠI",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "dao rơi",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thứ ba: vũ khí thật sự mà bạn bắt chước được, nằm ở chính lời thú nhận của cụ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "LỜI THÚ NHẬN",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "thú nhận",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Trong di chúc, cụ dặn đem chín mươi phần trăm tiền để lại cho vợ bỏ vào quỹ chỉ số S&P năm trăm phí thấp, tức là chính cụ khuyên phần lớn mọi người đừng cố làm Warren Buffett.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "luxury_lobby",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left"
+      },
+      {
+       "id": "buffett_wife",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "right"
+      },
+      {
+       "id": "logo/SPX",
+       "x": 0.5,
+       "y": 0.4,
+       "h": 0.2,
+       "at": "S&P năm trăm",
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "MUA S&P 500",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "chín mươi phần trăm",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high",
+     "zoom": "none"
+    }
+   ]
+  },
+  {
+   "text": "Ngay cả Berkshire những năm gần đây cũng không còn bỏ xa thị trường như xưa: riêng năm 2025, Berkshire tăng khoảng mười một phần trăm, trong khi S&P năm trăm tăng gần mười tám.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "HIỆU SUẤT NĂM 2025",
+     "layout": "row",
+     "source": "Market Data",
+     "items": [
+      {
+       "at": "Berkshire",
+       "icon": "logo/BRK",
+       "big": "+11%",
+       "text": "Berkshire Hath.",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "mười tám",
+       "icon": "logo/SPX",
+       "big": "+18%",
+       "text": "S&P 500",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Túi tiền càng khổng lồ, lợi thế càng thu hẹp, và cụ là người đầu tiên thừa nhận điều đó.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "money_stack_large_vnd",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.5,
+       "at": "khổng lồ",
+       "anim": "up"
+      },
+      {
+       "id": "buffett/neutral",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lợi thế hẹp dần",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "thu hẹp",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Còn với anh em crypto: đúng, cụ từng gọi Bitcoin là thuốc chuột.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mining_cave",
+     "things": [
+      {
+       "id": "buffett/laugh",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "left"
+      },
+      {
+       "id": "logo/BTC",
+       "x": 0.5,
+       "y": 0.3,
+       "h": 0.2,
+       "at": "thuốc chuột",
+       "anim": "pop"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Rat Poison",
+       "x": 0.7,
+       "y": 0.25,
+       "at": "thuốc chuột",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bạn hoàn toàn không cần đồng ý với cụ về tài sản nào tốt.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "fed_hall",
+      "things": [
+       {
+        "id": "logo/SPX",
+        "x": 0.5,
+        "y": 0.5,
+        "h": 0.3,
+        "anim": "pop"
+       }
+      ],
+      "label": "Traditional",
+      "labelColor": "#7BE0A0",
+      "labelAt": "tài sản"
+     },
+     "bottom": {
+      "set": "exchange_office",
+      "things": [
+       {
+        "id": "logo/BTC",
+        "x": 0.5,
+        "y": 0.5,
+        "h": 0.3,
+        "anim": "pop"
+       }
+      ],
+      "label": "Crypto",
+      "labelColor": "#FFC93C",
+      "labelAt": "nào tốt"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng nguyên tắc gốc của cụ vẫn sống mãi ở mọi thị trường: đừng xuống tiền vào thứ mình không hiểu, đầu tư vào kỹ năng kiếm tiền của bản thân trước giống tấm bằng một trăm đô của cụ, và nhớ rằng chín mươi chín phần trăm tài sản của cụ đến sau tuổi năm mươi.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "NGUYÊN TẮC CỐT LÕI",
+     "layout": "steps",
+     "source": "Buffett's Letters",
+     "items": [
+      {
+       "at": "không hiểu",
+       "icon": "magnifier",
+       "big": "HIỂU",
+       "text": "Chỉ mua thứ mình hiểu",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "kỹ năng",
+       "big": "$100",
+       "text": "Đầu tư bản thân trước",
+       "color": "#2E9D5B",
+       "icon": "penguin/point"
+      },
+      {
+       "at": "năm mươi",
+       "icon": "hourglass",
+       "big": "99%",
+       "text": "Kiên nhẫn sau tuổi 50",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Trong cuộc chơi tiền bạc, thắng lớn không quan trọng bằng đừng để bị loại khỏi sân quá sớm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "beach",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "SỐNG SÓT ĐỂ THẮNG",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "loại khỏi sân",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Tóm lại, Warren Buffett để lại ba thứ còn đáng giá hơn cả một trăm năm mươi tỷ đô: đủ tỉnh táo để chỉ mua thứ mình hiểu, đủ kiên nhẫn để thời gian làm việc, và đủ khiêm tốn để biết giới hạn của chính mình.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "wood_room",
+     "things": [
+      {
+       "id": "buffett/explain",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.75,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "một trăm",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "> $150B",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "một trăm",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "title": "3 DI SẢN CỦA BUFFETT",
+     "layout": "list",
+     "source": "Smart Penguin Insights",
+     "at": "ba thứ",
+     "items": [
+      {
+       "at": "tỉnh táo",
+       "icon": "magnifier",
+       "big": "HIỂU",
+       "text": "Chỉ mua thứ mình hiểu",
+       "count": false,
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "kiên nhẫn",
+       "icon": "hourglass",
+       "big": "THỜI GIAN",
+       "text": "Kiên nhẫn với lãi kép",
+       "count": false,
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "khiêm tốn",
+       "icon": "shield",
+       "big": "GIỚI HẠN",
+       "text": "Biết rõ năng lực mình",
+       "count": false,
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nếu chỉ được giữ lại đúng một thói quen của cụ Buffett cho riêng mình, bạn sẽ chọn gì?",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "omaha_diner_window",
+      "things": [
+       {
+        "id": "buffett/read",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "left",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "KỶ LUẬT",
+      "labelColor": "#7BE0A0",
+      "labelAt": "giữ lại"
+     },
+     "bottom": {
+      "set": "office",
+      "things": [
+       {
+        "id": "penguin/think",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "right",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "TƯ DUY",
+      "labelColor": "#FFC93C",
+      "labelAt": "chọn gì"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bình luận bên dưới cho mình biết nhé.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "megaphone",
+       "x": 0.25,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "biết nhé",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "CHIA SẺ Ý KIẾN",
+       "x": 0.5,
+       "y": 0.25,
+       "at": "Bình luận",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "speaker": "penguin",
+   "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+   "shots": [
+    {
+     "kind": "subscribe",
+     "set": "studio",
+     "zoom": "none",
+     "title": "THẤY HỮU ÍCH?",
+     "likeAt": "like",
+     "subAt": "đăng ký kênh",
+     "note": "Không phải lời khuyên đầu tư",
+     "things": [
+      {
+       "id": "penguin/point_right",
+       "x": 0.26,
+       "y": 0.97,
+       "h": 0.34
+      },
+      {
+       "id": "penguin/thumbs_up",
+       "x": 0.74,
+       "y": 0.97,
+       "h": 0.32,
+       "at": "video giá trị"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wish": [],
+ "dropped": [
+  "câu 1: phông memorial_hall_buffett",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 10: bỏ cú hình 2 (không có mốc)",
+  "câu 12: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 3 (không có mốc)",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 11: bỏ cú hình 2 (không có mốc)",
+  "câu 12: bỏ cú hình 2 (không có mốc)",
+  "câu 13: bỏ cú hình 2 (không có mốc)",
+  "câu 14: bỏ cú hình 2 (không có mốc)",
+  "câu 1: phông harvard_gates",
+  "câu 1: món buffett/sad",
+  "câu 1: cảnh trống -> gắn buffett/explain",
+  "câu 3: món ben_graham",
+  "câu 6: món logo/GEICO",
+  "câu 6: cảnh trống -> gắn buffett/explain",
+  "câu 7: phông geico_front_steps",
+  "câu 9: món geico_security_guard",
+  "câu 11: phông geico_office_1950s",
+  "câu 11: món lorimer_davidson",
+  "câu 15: món dale_carnegie_cert",
+  "câu 15: cảnh trống -> gắn buffett/explain",
+  "câu 18: món susan_thompson",
+  "câu 19: phông wedding_hall",
+  "câu 19: món susan_thompson",
+  "câu 21: món ben_graham",
+  "câu 23: icon coin",
+  "câu 24: phông omaha_bedroom",
+  "câu 25: cụm \"mười mốt nghìn\" không có trong câu",
+  "câu 26: món cigar_butt",
+  "câu 26: cảnh trống -> gắn buffett/explain",
+  "câu 1: món cigar_stub",
+  "câu 2: phông textile_factory",
+  "câu 4: phông textile_factory",
+  "câu 4: món seabury_stanton",
+  "câu 5: phông textile_factory",
+  "câu 6: món letter_offer",
+  "câu 6: cảnh trống -> gắn buffett/explain",
+  "câu 7: món buffett_angry",
+  "câu 7: cảnh trống -> gắn buffett/explain",
+  "câu 8: món buffett/point_right",
+  "câu 8: cảnh trống -> gắn buffett/explain",
+  "câu 10: phông textile_factory",
+  "câu 10: món buffett/sad",
+  "câu 11: món buffett_angry",
+  "câu 11: món seabury_stanton",
+  "câu 11: cảnh trống -> gắn buffett/explain",
+  "câu 12: món charlie_munger",
+  "câu 12: cảnh trống -> gắn buffett/explain",
+  "câu 13: món charlie_munger",
+  "câu 13: món cigar_stub",
+  "câu 13: cảnh trống -> gắn buffett/explain",
+  "câu 14: icon sees_candies_box",
+  "câu 15: món sees_candies_box",
+  "câu 15: cảnh trống -> gắn buffett/explain",
+  "câu 16: món charlie_munger",
+  "câu 17: phông textile_factory",
+  "câu 17: món cigar_stub",
+  "câu 17: cảnh trống -> gắn buffett/explain",
+  "câu 18: món washington_post_paper",
+  "câu 19: phông washington_post_office",
+  "câu 19: món katharine_graham",
+  "câu 19: cảnh trống -> gắn buffett/explain",
+  "câu 20: món katharine_graham",
+  "câu 23: món national_indemnity_logo",
+  "câu 23: cảnh trống -> gắn buffett/explain",
+  "câu 25: cụm \"đóng phí bảo hiểm\" không có trong câu",
+  "câu 26: cụm \"đóng phí bảo hiểm\" không có trong câu",
+  "câu 26: cụm \"nhiều năm sau\" không có trong câu",
+  "câu 26: icon chart_up",
+  "câu 1: món logo/KO",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 4: cụm \"mười ba\" không có trong câu",
+  "câu 4: icon dexter_shoe",
+  "câu 5: món dexter_shoe",
+  "câu 7: món buffett/sad_new",
+  "câu 8: món logo/GEICO",
+  "câu 8: bỏ cú hình 2 (không có mốc)",
+  "câu 10: cụm \"một chín chín một\" không có trong câu",
+  "câu 10: icon logo/salomon",
+  "câu 11: bỏ cú hình 2 (không có mốc)",
+  "câu 12: phông garden_party_new",
+  "câu 12: món bill_gates_young",
+  "câu 13: phông garden_party_new",
+  "câu 13: món bill_gates_young",
+  "câu 14: phông garden_party_new",
+  "câu 15: bỏ cú hình 2 (không có mốc)",
+  "câu 18: món magazine_warren_mockery",
+  "câu 18: cảnh trống -> gắn buffett/explain",
+  "câu 19: phông bank_building",
+  "câu 19: bỏ cú hình 2 (không có mốc)",
+  "câu 2: món buffett/sad",
+  "câu 2: cảnh trống -> gắn buffett/explain",
+  "câu 3: món astrid_menks",
+  "câu 7: bỏ cú hình 2 (không có mốc)",
+  "câu 9: món bnsf_train",
+  "câu 9: cảnh trống -> gắn buffett/explain",
+  "câu 13: món flip_phone",
+  "câu 15: phông omaha_stadium",
+  "câu 15: món charlie_munger",
+  "câu 17: món buffett/sad",
+  "câu 17: món memorial_photo_charlie",
+  "câu 17: cảnh trống -> gắn buffett/explain",
+  "câu 18: phông omaha_stadium",
+  "câu 19: món greg_abel",
+  "câu 19: cảnh trống -> gắn buffett/explain",
+  "câu 21: icon greg_abel",
+  "câu 22: món howard_buffett",
+  "câu 22: cảnh trống -> gắn buffett/explain",
+  "câu 24: món howard_buffett",
+  "câu 24: cảnh trống -> gắn buffett/explain",
+  "câu 30: bỏ cú hình 2 (không có mốc)",
+  "câu 4: món buffett/eating_sausage",
+  "câu 4: bỏ cú hình 2 (không có mốc)",
+  "câu 7: icon airline_stock_card",
+  "câu 8: món berkshire_textile_mill",
+  "câu 8: món buffett/sad",
+  "câu 8: cảnh trống -> gắn buffett/explain",
+  "câu 14: món goldman_deal_paper",
+  "câu 14: cảnh trống -> gắn buffett/explain",
+  "câu 15: món falling_knife",
+  "câu 22: icon invest_in_self_cert"
+ ],
+ "review": {
+  "error": "không có mô hình chấm ảnh: Claude: Claude không trả JSON: You've hit your weekly limit · resets 4pm (UTC)\n; GPT: Reading additional input from stdin...\nOpenAI Codex v0.175.0\n--------\nworkdir: /tmp/codex-look-dl3stm26\nmodel: gpt-6.2-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning ef"
+ },
+ "marks": [
+  [
+   0,
+   "Mở đầu"
+  ],
+  [
+   12,
+   "Cậu bé bán Coca và bài học tốn 160 đô"
+  ],
+  [
+   27,
+   "Tấm bằng 100 đô, cánh cửa GEICO và mẩu xì gà"
+  ],
+  [
+   57,
+   "Mối hận 12,5 xu tốn 200 tỷ đô và cỗ máy Float"
+  ],
+  [
+   87,
+   "Coca-Cola, cú ngã Dexter và Nhà tiên tri xứ Omaha"
+  ],
+  [
+   107,
+   "Cho đi, khủng hoảng 2008 và lời chào cuối"
+  ],
+  [
+   138,
+   "3 sự thật ít người biết đằng sau huyền thoại"
+  ],
+  [
+   162,
+   "Tóm lại"
+  ]
+ ]
+}
