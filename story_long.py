@@ -51,7 +51,9 @@ def blocks(plan: dict) -> list[dict]:
         out.append({"chapter": "Mở đầu", "text": opening, "section": None,
                     "hints": "\n".join(f"- \"{b.get('at', '')}\": {json.dumps(b, ensure_ascii=False)[:300]}"
                                        for b in plan.get("hook_beats") or []) or "(không có)",
-                    "extra": "Đây là đoạn MỞ ĐẦU video dài: câu 1 là cú móc, hình phải bật ngay con số hoặc tình huống gây tò mò. "
+                    "extra": "Đây là đoạn MỞ ĐẦU video dài (quan trọng nhất để giữ chân người xem): câu 1 là cú móc, hình phải bật ngay con số hoặc tình huống gây tò mò. "
+                             "CẤM dùng phông ghi [VỪA DÙNG...], CẤM dùng studio xanh trống, trade_night hay news_desk cũ; hãy dựng bối cảnh mới, sống động, khớp 100% kịch bản "
+                             "(thiếu phông hoặc đạo cụ riêng như bàn ăn sáng, căn nhà 1958 thì khai báo vẽ mới trong new). Mọi scene BẮT BUỘC có nhân vật hoặc đạo cụ trong things. "
                              "Câu giới thiệu các phần thì dùng board layout list, mỗi phần 1 ô."})
     for i, s in enumerate(secs):
         out.append({"chapter": s["heading"], "text": s["narration"], "section": i, "hints": section_hints(s),

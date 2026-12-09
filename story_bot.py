@@ -146,9 +146,9 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
 - CẢNH SỐNG ĐỘNG NHƯ THẬT & TỰ PHẢN BIỆN (Trọng 09/12):
   1. KHÔNG ghép các icon rời rạc vô hồn! Cảnh nào nói về hoạt động thật thì nhân vật PHẢI làm hành động đó như thật (nói bữa ăn -> nhân vật ngồi bàn ăn cùng thức ăn; nói hẹn hò -> nhân vật đi hẹn hò với penguin nữ hoặc nhà hàng xa xỉ thật; nói mất việc -> nhân vật ĐẦY ĐỦ ĐẦU TAY CHÂN ôm thùng đồ trước cổng). Nếu bộ đồ nghề chưa có cảnh/tư thế sống động đó thì khai báo vẽ mới trong "new" (ghi rõ "full-body penguin character WITH HEAD").
   2. KHÔNG dùng chart chứng khoán đi xuống (candles_down) cho cảnh tiêu xài hết tiền hay cháy túi (tiền tiêu hết -> dùng ví rỗng, heo đất vỡ, tiền bay). KHÔNG dùng phông trừu tượng/biểu đồ xanh (như waves, market_bg) cho cảnh đời thực (phòng trọ, nhà ở, quán ăn, đường phố) mà phải dùng đúng phông bối cảnh thật.
-  3. ĐOẠN MỞ ĐẦU & LỜI CHÀO: CẤM dùng phông news_desk bảng trắng trống ("Kênh tiền dễ hiểu") trông rất phèn! Phải dựng mở đầu thật cuốn hút, kịch tính, có chiều sâu để giữ chân người xem.
+  3. ĐOẠN MỞ ĐẦU & LỜI CHÀO: CẤM dùng phông news_desk bảng trắng trống ("Kênh tiền dễ hiểu"), CẤM dùng phông studio xanh trống, CẤM dùng phông cũ ghi [VỪA DÙNG...] trong đoạn Mở đầu! Phải dựng mở đầu bằng bối cảnh mới, thật cuốn hút, kịch tính, khớp sát câu chuyện để giữ chân người xem.
   4. KHÔNG dùng hiệu ứng idle "bounce" hay "shake" gây chóng mặt; dùng "breathe" hoặc "none". KHÔNG đặt "rot" nghiêng cho nhãn chữ (luôn để thẳng 0 độ cho sạch, dễ đọc).
-  5. KIỂM SOÁT NGHIÊM NGẶT ĐỘ KHỚP KỊCH BẢN & TỰ PHẢN BIỆN: CẤM TUYỆT ĐỐI dựng cảnh không liên quan gì tới câu đang đọc (sai nhân vật, sai địa điểm, sai tình huống). Trước khi trả JSON, tự hỏi: "Cảnh này người xem tắt tiếng nhìn vào có thấy cuốn hút, ĐÚNG ĐỊA ĐIỂM/NHÂN VẬT/HÀNH ĐỘNG của câu đang đọc không, hay đang bị rời rạc, phèn và hời hợt?" Nếu chưa đạt -> tự sửa lại ngay, KHÔNG làm qua loa.
+  5. KIỂM SOÁT NGHIÊM NGẶT ĐỘ KHỚP KỊCH BẢN & CẤM CẢNH TRỐNG: MỌI cú scene và cả 2 nửa của split BẮT BUỘC có ít nhất 1 nhân vật hoặc đạo cụ hợp lệ trong "things" (đúng ID có trong BỘ ĐỒ NGHỀ hoặc khai báo vẽ mới trong "new"). CẤM bịa ID không tồn tại rồi để máy xoá thành cảnh trống trơn! CẤM TUYỆT ĐỐI dựng cảnh không liên quan tới câu đang đọc (sai nhân vật, sai địa điểm, sai tình huống). Trước khi trả JSON, tự hỏi: "Cảnh này người xem tắt tiếng nhìn vào có thấy cuốn hút, ĐÚNG ĐỊA ĐIỂM/NHÂN VẬT/HÀNH ĐỘNG của câu đang đọc không?" Nếu chưa đạt -> tự sửa lại ngay, KHÔNG làm qua loa.
 - ĐA DẠNG CẢNH (Trọng 05/12: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán"):
   phông ghi [VỪA DÙNG...] (2 video gần nhất đã dùng) thì hạn chế, tối đa 1 cú hình, không cấm hẳn;
   phông dùng cách đây từ 3 video trở lên hoặc lâu chưa dùng thì dùng lại thoải mái.
@@ -165,11 +165,11 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
 - Câu cuối (kêu gọi bình luận, theo dõi): cảnh có Smart Penguin vẫy tay hoặc chỉ tay, hoặc board câu hỏi.
 - LUẬT CHỌN KIỂU HÌNH (Trọng 04/12, lần 4b bị chê nhiều cảnh làm dáng không nói gì):
   câu giải thích khái niệm, cách làm, có con số -> board (hoặc scene có nhãn chữ nói đúng ý câu, nhãn số).
-  scene nhân vật biểu cảm chỉ cho câu kể chuyện, tình huống, cảm xúc; biểu cảm phải đúng nghĩa câu (không cho FOMO khóc ở câu trung tính).
+  scene nhân vật biểu cảm chỉ cho câu kể chuyện, tình huống, cảm xúc; biểu cảm phải đúng nghĩa câu (không cho nhân vật khóc hay hoảng ở câu trung tính).
   split: CẢ 2 nửa phải có nhân vật hoặc đạo cụ ngay từ đầu, không nửa nào chỉ có phông trống.
   Câu tóm tắt ("Tóm lại", "3 điều") -> board layout list liệt kê đủ các ý, mỗi ý 1 ô bật đúng lúc đọc tới.
-- Nhân vật: Smart Penguin là người dẫn và giải thích. FOMO đóng vai nhà đầu tư nhỏ lẻ (hoảng, tham, ngơ ngác), chỉ xuất hiện trên hình, KHÔNG nói: cả video 1 giọng kể Smart Penguin.
-  Người thật chỉ dùng khi lời đọc nói về đúng người đó (buffett = Warren Buffett).
+- Nhân vật: Smart Penguin (penguin/*) là người dẫn và giải thích, cả video 1 giọng kể Smart Penguin.
+  Người thật chỉ dùng khi lời đọc nói về đúng người đó (buffett = Warren Buffett). Không dùng nhân vật ngoài luồng không có trong kịch bản.
 - LUẬT SỐ 1 (Trọng 04/12): hình phải minh hoạ ĐÚNG thứ câu đang nói. Nói tới ai thì hình có người đó, nói tới vật gì thì có vật đó,
   nói tới công ty, chỉ số, coin (S&P 500, Apple, Bitcoin, VN30...) thì có LOGO THẬT của nó (logo/<MÃ>, vd S&P 500 là logo/SPX).
   KHÔNG dùng món "na ná" lạc nghĩa (vd nói vợ cụ Buffett mà vẽ trái tim, nói Apple mà vẽ tấm bằng khen).
@@ -251,6 +251,10 @@ def _clean(story: dict) -> tuple[dict, list[str]]:
                 ok_at(th, "out")
                 keep.append(th)
             sc["things"] = keep
+            if not sc["things"]:
+                fb = "buffett/explain" if ("buffett" in low or "buffett" in str(story.get("title", "")).lower()) and S.asset(kit, cast, "buffett/explain")[0] else "penguin/explain"
+                sc["things"] = [{"id": fb, "x": 0.5, "y": 0.92, "h": 0.52, "anim": "pop", "idle": "breathe"}]
+                dropped.append(f"câu {i}: cảnh trống -> gắn {fb}")
             for lb in sc.get("labels") or []:
                 ok_at(lb)
             ok_at(sc, "labelAt")
@@ -531,6 +535,14 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                  "lines": [{"text": t, "shots": g.get("shots") or [], **({"cameo": g["cameo"]} if g.get("cameo") else {})}
                            for t, g in zip(lines, got)]}
         err, miss = S.check(story, S.load_kit(), D.load_cast())
+        for idx_ln, ln_obj in enumerate(story["lines"], 1):
+            for sh_obj in ln_obj.get("shots") or []:
+                if sh_obj.get("kind", "scene") == "scene" and not sh_obj.get("things"):
+                    err.append(f"câu {idx_ln}: scene trống trơn (things rỗng), bắt buộc phải có nhân vật hoặc đạo cụ hợp lệ")
+                elif sh_obj.get("kind") == "split":
+                    for half_k in ("top", "bottom"):
+                        if not (sh_obj.get(half_k) or {}).get("things"):
+                            err.append(f"câu {idx_ln}: nửa {half_k} của split trống trơn (things rỗng)")
         if (err or miss) and attempt < 4:
             err_note = "\n\nLẦN TRƯỚC SAI, sửa lại:\n" + "\n".join(f"- {e}" for e in err[:12]) + \
                        "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])

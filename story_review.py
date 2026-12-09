@@ -173,8 +173,46 @@ def _sheets(items: list[dict], work: Path, wide: bool) -> list[Path]:
     return out
 
 
+def _gemini_look(prompt: str, files: list[Path]) -> dict:
+    """Dự phòng chấm ảnh bằng Gemini Vision khi Claude và Codex đều hết lượt/lỗi."""
+    import base64
+    import urllib.request
+    keys = []
+    for k in ("GEMINI_API_KEY", "INSIGHT_GEMINI_API_KEY", *(f"GEMINI_API_KEY{i}" for i in range(2, 10))):
+        v = os.getenv(k, "").strip()
+        if v and v not in keys:
+            keys.append(v)
+    for raw in os.getenv("GEMINI_API_KEYS", "").replace("\n", ",").split(","):
+        v = raw.strip()
+        if v and v not in keys:
+            keys.append(v)
+    if not keys:
+        raise RuntimeError("không có GEMINI_API_KEY")
+    parts = [{"text": prompt + "\n\nCác tờ duyệt đã đính kèm theo đúng thứ tự trên. Chỉ trả về JSON hợp lệ."}]
+    for f in files:
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(f.read_bytes()).decode("ascii")}})
+    body = json.dumps({"contents": [{"parts": parts}],
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode("utf-8")
+    last_err = ""
+    for key in keys:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            txt = "".join(p.get("text", "") for c in data.get("candidates") or []
+                          for p in (c.get("content") or {}).get("parts") or [])
+            m = re.search(r"\{.*\}", txt, re.S)
+            if m:
+                return json.loads(m.group(0))
+            last_err = f"không trả JSON: {txt[:120]}"
+        except Exception as ex:
+            last_err = str(ex)[:150]
+    raise RuntimeError(f"Gemini Vision: {last_err}")
+
+
 def _look(prompt: str, files: list[Path]) -> dict:
-    """Mô hình có mắt chấm ảnh: Claude (GitHub, như preflight), lùi về GPT qua Codex (Mac). Trả JSON."""
+    """Mô hình có mắt chấm ảnh: Claude -> Codex GPT -> Gemini Vision. Trả JSON."""
     errs = []
     if os.getenv("STORY_ASK") != "gpt" and shutil.which("claude"):
         try:
@@ -185,16 +223,20 @@ def _look(prompt: str, files: list[Path]) -> dict:
     if shutil.which("codex"):
         work = Path(tempfile.mkdtemp(prefix="codex-look-"))
         last = work / "last.txt"
-        args = ["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "-C", str(work), "-o", str(last)]
+        args = ["codex", "exec", "--skip-git-repo-check", "-c", 'approval_policy="never"', "-s", "read-only", "-C", str(work), "-o", str(last)]
         for f in files:
             args += ["-i", str(f)]
-        r = subprocess.run(args + ["--", prompt + "\n\nCác tờ duyệt đã đính kèm theo đúng thứ tự trên. Chỉ in ra JSON hợp lệ."],
+        r = subprocess.run(args + ["--", prompt + "\n\nCác tờ duyệt đã đính kèm sẵn bằng cờ -i, KHÔNG gọi tool đọc file. Chỉ in ra JSON hợp lệ."],
                            capture_output=True, text=True, timeout=1200, stdin=subprocess.DEVNULL)
         txt = last.read_text(encoding="utf-8") if last.exists() else r.stdout
         m = re.search(r"\{.*\}", txt or "", re.S)
         if m:
             return json.loads(m.group(0))
         errs.append(f"GPT: {(txt or r.stderr)[:200]}")
+    try:
+        return _gemini_look(prompt, files)
+    except Exception as ex:
+        errs.append(str(ex)[:200])
     raise RuntimeError("không có mô hình chấm ảnh: " + "; ".join(errs))
 
 
@@ -229,10 +271,24 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
         v = str(f.get("value") or "").lower()
         if v in ("high", "low", "none"):   # ghi mức giá trị vào cú hình: lúc dựng máy giữ lâu, lướt nhanh hoặc bỏ theo đó
             story["lines"][x["line"]]["shots"][x["shot"]]["value"] = v
-    # Trọng 08/12: chống lặp ảnh trong video (1 ảnh phông/đạo cụ/tư thế lặp lại tối đa 3 lần)
+    # Trọng 08/12 + 09/12: kiểm cứng cảnh trống, đoạn mở đầu cũ/trống và chống lặp ảnh quá 3 lần
     seen: dict[str, int] = {}
     for x in items:
         sh = story["lines"][x["line"]]["shots"][x["shot"]]
+        if sh.get("kind", "scene") == "scene" and not sh.get("things"):
+            x["score"] = min(x["score"], 2.0)
+            x["issue"] = (x["issue"] + "; Cảnh trống trơn không có nhân vật hay đạo cụ nào").strip("; ")
+            x["fix"] = (x["fix"] + "; bổ sung nhân vật và đạo cụ khớp câu đang đọc").strip("; ")
+        elif sh.get("kind") == "split":
+            for hk in ("top", "bottom"):
+                if not (sh.get(hk) or {}).get("things"):
+                    x["score"] = min(x["score"], 2.0)
+                    x["issue"] = (x["issue"] + f"; Nửa {hk} của cảnh chia đôi bị trống trơn").strip("; ")
+                    x["fix"] = (x["fix"] + "; thêm nhân vật/đạo cụ cho cả 2 nửa").strip("; ")
+        if x["line"] < 12 and sh.get("kind", "scene") == "scene" and sh.get("set") in ("studio", "trade_night", "news_desk"):
+            x["score"] = min(x["score"], 4.0)
+            x["issue"] = (x["issue"] + f"; Đoạn mở đầu dùng phông cũ/trống ({sh.get('set')}) kém cuốn hút").strip("; ")
+            x["fix"] = (x["fix"] + "; đổi sang phông mới sống động đúng bối cảnh câu chuyện").strip("; ")
         ids = ([sh["set"]] if sh.get("set") else []) + [t["id"] for t in sh.get("things") or [] if isinstance(t, dict) and t.get("id")]
         over = []
         for aid in ids:

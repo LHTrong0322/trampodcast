@@ -7,26 +7,6 @@
    "voice": "gemini:Ludo@kol",
    "role": "MC của kênh: điềm tĩnh, hơi cà khịa, giải thích, đọc số, câu chốt"
   },
-  "fomo": {
-   "name": "FOMO",
-   "tag": "",
-   "dir": "assets/cast/fomo",
-   "voice": "gemini:Ludo@kol",
-   "role": "Nhà đầu tư nhỏ lẻ nghiện bảng giá: hỏi ngây ngô, hoảng, chịu phần bị đùa",
-   "desc": "a young anxious crypto trader penguin with a grey beanie, a red and white sweat headband, an oversized grey hoodie, big round eyes with dark eye bags",
-   "poses": {
-    "neutral": "standing, looking at the viewer, slightly nervous smile",
-    "phone": "staring at a smartphone that shows a red falling candle chart, sweating",
-    "panic": "screaming in panic with both wings on his head, smartphone flying",
-    "shock": "jaw dropped, eyes wide, frozen in shock",
-    "cry": "crying a stream of tears, holding the smartphone to his chest",
-    "happy": "jumping with joy, both wings up, smartphone showing a green rising chart",
-    "think": "confused, scratching his head with one wing, a question mark above",
-    "facepalm": "facepalm with one wing over his face, embarrassed",
-    "rekt": "lying flat on his back, fainted, eyes as X marks, smartphone beside him",
-    "ask": "raising one wing eagerly like asking a question, curious hopeful face"
-   }
-  },
   "buffett": {
    "name": "Cụ Buffett",
    "dir": "assets/cast/buffett",

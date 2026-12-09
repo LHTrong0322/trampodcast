@@ -29,3 +29,5 @@ Mỗi dòng: câu đang đọc, hình bot đã làm, vì sao sai, nên làm gì.
 - Nhân vật ngoài luồng: Cấm cho nhân vật không liên quan kịch bản (như fomo/*) xuất hiện (trừ mascot thương hiệu penguin/* và cụ Buffett buffett/* khi nói về tư duy đầu tư). Chỉ hiện nhãn tên gọn sạch ở gần sát đầu nhân vật khi có từ 2 người đứng cạnh nhau để dễ phân biệt. (08/12)
 - Chữ thẳng: Tuyệt đối không dựng chữ nghiêng cho nhãn chữ hay bảng tên, luôn để thẳng 0 độ cho sạch và dễ đọc. (09/12)
 - Khớp phông đời thực: Cảnh đời thực (phòng trọ, nhà cửa, đường phố, bàn ăn) tuyệt đối không dùng phông biểu đồ xanh trừu tượng; chỉ dùng phông biểu đồ/bảng cho cảnh phân tích số liệu. (09/12)
+- Cấm cảnh trống trơn: Không bao giờ để khung hình chỉ có nền xanh studio và một dòng nhãn lơ lửng (như "Phi vụ đầu đời") mà không có nhân vật hay đạo cụ minh hoạ. (09/12)
+- Mở đầu phải tươi mới: Đoạn mở đầu không dùng lại phông cũ hay cảnh quen thuộc của các video trước (như phòng trade tối), phải dựng cảnh mới sát kịch bản để giữ chân người xem. (09/12)
