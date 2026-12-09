@@ -2373,5 +2373,47 @@
    "books",
    "hourglass"
   ]
+ },
+ {
+  "key": "effd5a54abc6",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T12:31Z",
+  "title": "Mở đầu",
+  "sets": [
+   "advisor_office",
+   "buffett_documentary_photo_wall",
+   "diner_booth",
+   "diner_griddle_counter",
+   "diner_kitchen",
+   "financial_chart_gallery",
+   "financial_documentary_archive",
+   "investment_classroom",
+   "nebraska_newspaper_route",
+   "omaha_breakfast_pickup",
+   "omaha_buffett_residential_block",
+   "omaha_diner_window",
+   "portfolio_review_room"
+  ],
+  "props": [
+   "bacon_egg_cheese_sandwich",
+   "breakfast_market_panel",
+   "buffett_at_breakfast",
+   "buffett_boy_delivering_paper",
+   "buffett_checking_market_menu",
+   "buffett_collecting_breakfast",
+   "buffett_documentary_album",
+   "buffett_eating_sausage",
+   "buffett_holding_shares",
+   "buffett_life_contact_sheet",
+   "buffett_omaha_house",
+   "candles_down",
+   "money_bag",
+   "penguin_blindfolded_with_shares",
+   "penguin_warns_over_loss",
+   "phone_down",
+   "two_sausage_patties"
+  ]
  }
 ]

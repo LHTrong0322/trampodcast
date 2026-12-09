@@ -364,6 +364,170 @@
     "private_vault_aisle": {
       "vi": "Lối đi trong kho két cá nhân",
       "en": "Interior aisle of a private safe deposit vault, with receding rows of steel locker doors and a warm shaft of light through the round vault entrance. Empty of people, clear open floor at the center for a foreground safe, no text, no visible numbers, and no logos. Wide cinematic 16:9 composition with "
+    },
+    "omaha_diner_window": {
+      "vi": "Góc cửa sổ quán ăn Omaha",
+      "en": "An unoccupied Omaha roadside breakfast diner window alcove at dawn, close street view through rain-streaked glass, warm tungsten light, side booths, open central floor, no people, no text, no logos."
+    },
+    "omaha_breakfast_pickup": {
+      "vi": "Quầy lấy bữa sáng",
+      "en": "An unoccupied Omaha fast-food breakfast pickup alcove with a low counter pushed to one side, stainless steel pass-through and dawn light, open central floor, no people, no text, no logos."
+    },
+    "diner_griddle_counter": {
+      "vi": "Quầy cạnh bếp áp chảo",
+      "en": "An unoccupied American breakfast diner griddle service counter viewed from the guest side, with chrome trim and warm light spilling from the flat-top kitchen, open central floor, no people, no text, no logos."
+    },
+    "omaha_buffett_residential_block": {
+      "vi": "Khu phố nhà Buffett ở Omaha",
+      "en": "An empty quiet residential block in Omaha, Nebraska, with mature trees, suburban sidewalks and an open central lawn and driveway suitable for compositing a separate house asset, no people, no text, no logos."
+    },
+    "nebraska_newspaper_route": {
+      "vi": "Tuyến giao báo tái hiện ở Nebraska",
+      "en": "An empty period Nebraska residential street at first light, wooden front porches, a delivery step to one side and clear central sidewalk for compositing, no people, no text, no logos."
+    },
+    "financial_documentary_archive": {
+      "vi": "Kho tư liệu phim tài chính",
+      "en": "An unoccupied financial documentary archive with archival drawers and a glowing film review table along the sides, open central floor, no people, no text, no logos."
+    },
+    "buffett_documentary_photo_wall": {
+      "vi": "Phòng biên tập phim Buffett",
+      "en": "An unoccupied biographical documentary editing room with an empty magnetic photo wall and a side desk under a practical lamp, open central floor, no people, no text, no logos."
+    },
+    "omaha_depression_maternity_room": {
+      "vi": "Phòng hộ sinh Omaha thời Đại khủng hoảng",
+      "en": "A modest early 1930s Omaha maternity room with a rain-streaked sash window overlooking brick buildings, a radiator and a white hospital curtain at the margins. No people, no text, no logos, clear central floor."
+    },
+    "buffett_family_grocery": {
+      "vi": "Tiệm tạp hóa của ông nội Buffett",
+      "en": "A 1930s Omaha neighborhood grocery with wooden shelving, glass bottle crates and a low checkout counter offset to the right. No people, no text, no logos, clear central floor."
+    },
+    "omaha_front_porch": {
+      "vi": "Hiên nhà ở Omaha",
+      "en": "Front porch of a modest 1930s Omaha wood-frame house with a paneled front door, a door knocker and sunlit sidewalk beyond the steps. No people, no text, no logos, clear central floor."
+    },
+    "omaha_broker_quote_room": {
+      "vi": "Phòng đọc giá ở công ty môi giới Omaha",
+      "en": "An early 1940s Omaha brokerage quote room with a period ticker machine on a side console and dark wood trim. No people, no text, no logos, clear central floor."
+    },
+    "omaha_broker_bench": {
+      "vi": "Ghế chờ bên ngoài quầy môi giới",
+      "en": "A narrow Omaha brokerage waiting vestibule in the early 1940s with a wooden bench near a frosted interior window and a glimpse of the brokerage doors. No people, no text, no logos, clear central floor."
+    },
+    "nebraska_broker_reading_alcove": {
+      "vi": "Góc đọc giấy tờ của công ty môi giới",
+      "en": "A quiet early 1940s Nebraska brokerage document-reading alcove with frosted glass, a low side table and warm sunlight on the wooden floor. No people, no text, no logos, clear central floor."
+    },
+    "washington_union_station_arrivals": {
+      "vi": "Sảnh ga đến Washington",
+      "en": "The arrival concourse at Washington Union Station in the early 1940s, with monumental coffered arches, brass railings at the edges and an open view toward the exit. No people, no text, no logos, clear central floor."
+    },
+    "washington_newspaper_route": {
+      "vi": "Tuyến giao báo tại Washington",
+      "en": "An early 1940s Washington DC apartment street at dawn, with terraced brick facades, recurring doorsteps and newspaper delivery access along the pavement. No people, no text, no logos, clear central foreground pavement."
+    },
+    "washington_apartment_delivery_stop": {
+      "vi": "Điểm giao báo tại chung cư Washington",
+      "en": "Entrance vestibule of an early 1940s Washington DC apartment building, with patterned floor tiles, brass mail slots at one side and street light from the entrance. No people, no text, no logos, clear central floor."
+    },
+    "washington_vintage_barbershop": {
+      "vi": "Tiệm hớt tóc đặt máy pinball",
+      "en": "A mid-1940s Washington DC barbershop with wall mirrors, striped towels and a period barber chair off to one side. No people, no text, no logos, clear central floor for a pinball cabinet."
+    },
+    "nebraska_farm_gate": {
+      "vi": "Cổng trang trại ở Nebraska",
+      "en": "Entrance to a mid-century Nebraska farm at sunrise, with low fencing, cultivated rows fading toward the horizon, and an outbuilding off to the side. No people, no text, no logos, clear central foreground."
+    },
+    "omaha_depression_block": {
+      "vi": "Phố Omaha thời Đại khủng hoảng",
+      "en": "A cinematic street-level view of a 1930 Omaha brick commercial block at dawn, with shuttered storefronts, muted cold light and an open central sidewalk. No people, text or logos."
+    },
+    "omaha_grocery_counter": {
+      "vi": "Tiệm tạp hóa Omaha thập niên 1930",
+      "en": "A 1930s Omaha neighborhood grocery interior with wood shelving, paper-wrapped goods and a side counter set back from the clear central floor. No people, text or logos."
+    },
+    "omaha_coca_delivery_porch": {
+      "vi": "Hiên nhà dân Omaha",
+      "en": "A modest 1930s Omaha clapboard home with a front porch, bright light beside the door and clear central porch floor. No people, text or logos."
+    },
+    "omaha_broker_quote_gallery": {
+      "vi": "Gian theo dõi giá của môi giới Omaha",
+      "en": "An early 1940s Omaha brokerage quotation gallery with a large blank wooden quote board in the rear and open center floor. No people, text or logos."
+    },
+    "omaha_broker_order_window": {
+      "vi": "Quầy nhận lệnh môi giới Omaha",
+      "en": "An early 1940s Omaha broker order window with frosted glass, a recessed brass transaction slot and unobstructed central floor. No people, text or logos."
+    },
+    "omaha_broker_exit": {
+      "vi": "Lối ra phòng môi giới Omaha",
+      "en": "An early 1940s brokerage vestibule in Omaha, with a glass door and a view back into the warm quote room, clear center floor. No people, text or logos."
+    },
+    "omaha_market_ticker_room": {
+      "vi": "Phòng máy điện báo giá Omaha",
+      "en": "A 1940s Omaha financial ticker room with brass ticker machinery set back to the sides and clear center floor for a chart. No people, text or logos."
+    },
+    "omaha_broker_waiting_bench": {
+      "vi": "Góc ghế chờ phòng môi giới Omaha",
+      "en": "A quiet early 1940s Omaha brokerage waiting alcove with a frosted window, period wall moulding and open central floor for a seat cutout. No people, text or logos."
+    },
+    "washington_capitol_arrival": {
+      "vi": "Điểm đến gần Điện Capitol",
+      "en": "An early 1940s Washington DC arrival curb, viewed toward the recognizable United States Capitol dome, with period street lamps, bright arrival light and a clear center foreground. No people, text or logos."
+    },
+    "washington_home_tax_desk": {
+      "vi": "Góc bàn khai thuế ở Washington",
+      "en": "A modest 1940s Washington DC home study with morning window light, a paper cabinet off to one side and a clear central floor for a seated figure and desk cutout. No people, text or logos."
+    },
+    "washington_paper_pickup_alley": {
+      "vi": "Hẻm nhận báo trước giờ giao",
+      "en": "A 1940s Washington DC newspaper pickup alley at dawn, with brick loading steps to the side and open center pavement for a bicycle. No people, text or logos."
+    },
+    "washington_period_barbershop": {
+      "vi": "Tiệm hớt tóc thời máy pinball",
+      "en": "A narrow mid-1940s Washington-area barbershop with red leather barber chairs, mirrors, a street window and a clear central floor for a pinball delivery. No people, text or logos."
+    },
+    "pinball_business_sale_office": {
+      "vi": "Phòng chốt thương vụ pinball",
+      "en": "A mid-1940s storefront back office with a desk set back, a small window onto the shop and open center floor for a sales document insert. No people, text or logos."
+    },
+    "nebraska_farm_boundary": {
+      "vi": "Cổng trang trại Nebraska",
+      "en": "A 1940s Nebraska farm entrance at golden hour with wood fence rails, a clear center foreground of packed earth and fields extending to the horizon. No people, text or logos."
+    },
+    "omaha_admissions_mail_room": {
+      "vi": "Góc mở thư tuyển sinh ở Omaha",
+      "en": "A modest Omaha vestibule circa 1950 with an early morning sunbeam, wall mail slot, dark oak trim, open center floor, no people, no text, no logos."
+    },
+    "omaha_academic_planning_desk": {
+      "vi": "Góc chuẩn bị hồ sơ khác",
+      "en": "A small 1950 Omaha study with a writing desk at one edge, a shaded task lamp and open center floor, no people, no text, no logos."
+    },
+    "columbia_admissions_corridor": {
+      "vi": "Hành lang tuyển sinh Columbia",
+      "en": "A midcentury Columbia University admissions corridor with Gothic stone windows and a wooden submission counter to the side, open center floor, no people, no text, no logos."
+    },
+    "columbia_value_lecture_room": {
+      "vi": "Giảng đường đầu tư Columbia",
+      "en": "A midcentury university lecture room with tall sash windows, an empty chalkboard and clear teaching floor in the center, no people, no text, no logos."
+    },
+    "geico_washington_front_steps": {
+      "vi": "Bậc thềm ngoài trụ sở GEICO",
+      "en": "The stone entrance steps of an early 1950s Washington insurance office on a quiet Saturday, closed bronze-framed doors and an open central landing, no people, no text, no logos."
+    },
+    "geico_sidewalk_corner": {
+      "vi": "Góc vỉa hè cạnh trụ sở GEICO",
+      "en": "A quiet early 1950s Washington sidewalk just around the corner from a stone insurance office, with a clear central pavement, no people, no text, no logos."
+    },
+    "geico_streetcar_stop": {
+      "vi": "Điểm đón xe điện gần trụ sở",
+      "en": "An early 1950s Washington streetcar stop near the insurance district, with rails behind a clear central boarding area, no people, no vehicles, no text, no logos."
+    },
+    "geico_security_lobby": {
+      "vi": "Sảnh bảo vệ GEICO",
+      "en": "A quiet 1950s Washington insurance building security lobby with a brass desk at the edge, sunlight through a bronze door and clear center floor, no people, no text, no logos."
+    },
+    "geico_elevator_call_lobby": {
+      "vi": "Sảnh gọi thang máy GEICO",
+      "en": "A ground-floor 1950s insurance office elevator lobby with brass elevator doors, a side call button and clear terrazzo floor at center, no people, no text, no logos."
     }
   },
   "props": {
@@ -2072,6 +2236,359 @@
       "vi": "Bạn hẹn của Phúc ngồi đối diện tại bàn ăn tối, có tương tác ",
       "en": "Phuc's dinner date seated across the table, looking toward and interacting with him.",
       "person": true
+    },
+    "buffett_at_breakfast": {
+      "vi": "Buffett ăn sáng ở quán bình dân",
+      "en": "A seated full-body penguin character WITH HEAD, both flippers and feet visible, recognizable elderly Warren Buffett as a friendly Pudgy-style penguin with glasses and suit, leaning forward over a mode",
+      "person": true
+    },
+    "buffett_collecting_breakfast": {
+      "vi": "Buffett nhận phần ăn sáng",
+      "en": "A full-body penguin character WITH HEAD, visible flippers and feet, friendly elderly Pudgy-style Warren Buffett wearing glasses and a suit, collecting one small paper-wrapped breakfast sandwich from a",
+      "person": true
+    },
+    "buffett_checking_market_menu": {
+      "vi": "Buffett xem chứng khoán trước khi chọn món",
+      "en": "A seated full-body penguin character WITH HEAD, feet and flippers visible, recognizable elderly Warren Buffett in friendly Pudgy style, glasses and suit, seated at a diner table, comparing a small bre",
+      "person": true
+    },
+    "breakfast_market_panel": {
+      "vi": "Cận màn hình xem thị trường",
+      "en": "Close-up phone display for a stock-market check before breakfast, with a compact exchange ticker strip and green and red direction markers, no written figures or brand logos."
+    },
+    "bacon_egg_cheese_sandwich": {
+      "vi": "Bánh mì kẹp thịt xông khói, trứng và phô mai",
+      "en": "An American breakfast biscuit sandwich on deli paper, cut open so crisp bacon strips, folded egg and melted cheese are clearly distinguishable."
+    },
+    "two_sausage_patties": {
+      "vi": "Hai miếng xúc xích ăn sáng",
+      "en": "Exactly two separate round American breakfast sausage patties, browned on the flat top and served in an open plain paper tray. No bread, egg or cheese."
+    },
+    "buffett_eating_sausage": {
+      "vi": "Buffett ngồi ăn xúc xích",
+      "en": "A seated full-body penguin character WITH HEAD, flippers and feet visible, friendly Pudgy-style elderly Warren Buffett with glasses and suit, already eating at a diner table, holding a fork near a bre",
+      "person": true
+    },
+    "buffett_omaha_house": {
+      "vi": "Căn nhà Buffett mua ở Omaha",
+      "en": "Reference-based illustration of Warren Buffett's longtime Omaha family home purchased in 1958. Match the real house's street-facing architecture from a reference image, cut out as a property asset, wi"
+    },
+    "crossed_out_telephone_blueprint": {
+      "vi": "Bản vẽ phát minh điện thoại bị gạch",
+      "en": "A recognizable early telephone invention blueprint with a clean red diagonal strike, no text."
+    },
+    "crossed_out_code_line": {
+      "vi": "Dòng mã bị gạch",
+      "en": "A code editor showing one distinct short syntax-colored line marked with a crisp red diagonal strike, no line number."
+    },
+    "crossed_out_oil_rig": {
+      "vi": "Giàn khoan dầu bị gạch",
+      "en": "Recognizable oil drilling derrick with drill assembly and a clean red diagonal strike, no text."
+    },
+    "buffett_holding_shares": {
+      "vi": "Buffett ngồi giữ cổ phần",
+      "en": "A seated full-body penguin character WITH HEAD, visible feet and flippers, friendly elderly Warren Buffett in Pudgy style, glasses and suit, calmly sitting in an armchair with an actual stock certific",
+      "person": true
+    },
+    "penguin_blindfolded_with_shares": {
+      "vi": "Smart Penguin nhắm mắt giữ cổ phiếu",
+      "en": "A seated full-body penguin character WITH HEAD, visible flippers and feet, branded Smart Penguin in lab coat with his eyes covered, clutching stock certificates without examining them, calm oblivious ",
+      "person": true
+    },
+    "penguin_warns_over_loss": {
+      "vi": "Smart Penguin chỉ vào khoản lỗ",
+      "en": "A full-body penguin character WITH HEAD, visible flippers and feet, branded Smart Penguin with sunglasses and lab coat pointing directly at a stock brokerage statement with a clear red loss indicator ",
+      "person": true
+    },
+    "buffett_boy_delivering_paper": {
+      "vi": "Buffett thời nhỏ đưa báo",
+      "en": "A youthful full-body penguin character WITH HEAD, visible flippers and feet, a shy young Warren Buffett rendered as a friendly Pudgy-style penguin. He is bent slightly forward placing a rolled newspap",
+      "person": true
+    },
+    "hidden_buffett_files": {
+      "vi": "Hồ sơ Buffett chưa mở",
+      "en": "A small stack of closed documentary folders tied with cotton ribbon, with an elderly Warren Buffett penguin portrait clipped to the top, no printed numbers or text."
+    },
+    "buffett_documentary_album": {
+      "vi": "Album tư liệu về Buffett",
+      "en": "An open archival documentary album with recognizable friendly penguin portraits of elderly Warren Buffett, a newspaper clipping silhouette and a financial document, no legible text or figures."
+    },
+    "buffett_life_contact_sheet": {
+      "vi": "Dải ảnh cuộc đời Buffett",
+      "en": "A documentary contact sheet showing the same recognizable Pudgy-style Warren Buffett at different ages, from a young paper carrier to an elderly investor with glasses. No captions or printed numbers."
+    },
+    "buffett_boy_selling_coca": {
+      "vi": "Buffett thời nhỏ bán Coca",
+      "en": "A youthful full-body penguin character WITH HEAD, visible flippers and feet, friendly young Warren Buffett in Pudgy style, leaning over a wooden drinks crate and extending one vintage contour Coca-Col",
+      "person": true
+    },
+    "buffett_costly_deal_ledger": {
+      "vi": "Sổ thương vụ đắt giá",
+      "en": "A business acquisition ledger with a signed deal page, a red cost indicator and a tied bundle of dollar notes beside it, without a printed amount or corporate logo."
+    },
+    "insurance_float_machine": {
+      "vi": "Cỗ máy float bảo hiểm",
+      "en": "A compact illustrated insurance cash-flow machine: insurance policy papers and premium coins enter one side, a visible transparent reservoir holds the cash, and a timed outlet releases claim payments."
+    },
+    "hospital_bassinet": {
+      "vi": "Nôi sơ sinh thời 1930",
+      "en": "Period hospital bassinet with a softly folded pale swaddling blanket, isolated transparent cutout. No writing."
+    },
+    "depression_newspapers": {
+      "vi": "Báo thời Đại khủng hoảng",
+      "en": "A fan of authentic-looking 1930-era newspaper pages with small archival-style photographs of a breadline and shuttered storefronts; tiny illegible typesetting, no readable headline."
+    },
+    "buffett_boy_buying_coca": {
+      "vi": "Warren nhỏ mua lốc Coca",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, friendly Pudgy style, with the same face and palette as the existing young Warren Buffett asset. At age six, hands payment across a grocery c",
+      "person": true
+    },
+    "coca_six_bottle_carrier": {
+      "vi": "Lốc sáu chai Coca-Cola",
+      "en": "A period Coca-Cola carrier holding exactly six glass contour bottles in two rows, with the authentic Coca-Cola script visible on its face. Isolated transparent cutout without added numbers."
+    },
+    "ernest_buffett_grocer": {
+      "vi": "Ông nội Warren ở quầy tạp hóa",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, friendly Pudgy likeness of elderly Omaha grocer Ernest Buffett, with a pale apron over a shirt and front-facing eyes. Leaning toward a child ",
+      "person": true
+    },
+    "buffett_boy_knocking_with_coca": {
+      "vi": "Warren xách Coca đi gõ cửa",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, matching the six-year-old Warren Buffett grocery pose. In profile, one flipper raised and contacting a period front door knocker edge, the ot",
+      "person": true
+    },
+    "nickel_coin": {
+      "vi": "Đồng năm xu Mỹ",
+      "en": "A worn United States Buffalo nickel appropriate for the mid-1930s, buffalo reverse visible, angled so the design reads clearly, with no added caption or number."
+    },
+    "buffett_boy_placing_order": {
+      "vi": "Warren nhỏ đặt lệnh mua cổ phiếu",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, friendly Pudgy young Warren Buffett at age eleven, extending a signed period paper order slip across a low brokerage counter. Keep the face a",
+      "person": true
+    },
+    "cities_service_share_bundle": {
+      "vi": "Ba chứng chỉ Cities Service",
+      "en": "Exactly three offset period Cities Service Company share certificates, using the authentic historical engraved company masthead as the visual identity. No modern successor logo, no added price or quan"
+    },
+    "cities_service_buy_ticket": {
+      "vi": "Phiếu mua cổ phiếu Cities Service",
+      "en": "A period brokerage buy ticket clipped to a Cities Service share certificate with its authentic historical engraved masthead. Use a distinct purchase stamp and leave numeric fields blank for animated o"
+    },
+    "cities_service_quote_tape": {
+      "vi": "Băng báo giá Cities Service",
+      "en": "An ivory paper quote tape curling out of a period ticker spool, with the recognizable historical Cities Service masthead on the quote card behind it and a large blank price zone. No visible price digi"
+    },
+    "buffett_boy_alarm_at_ticker": {
+      "vi": "Warren nhỏ hốt hoảng khi nhìn băng giá",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, matching eleven-year-old Warren Buffett in the purchase scene. He recoils slightly and grips the end of a paper ticker strip after seeing the",
+      "person": true
+    },
+    "cities_service_sell_ticket": {
+      "vi": "Phiếu bán cổ phiếu Cities Service",
+      "en": "An early 1940s executed brokerage sell slip with a distinctly visible sell stamp on top of a certificate bearing the authentic historical Cities Service masthead. Leave the numeric fields blank."
+    },
+    "buffett_boy_watching_rally": {
+      "vi": "Warren nhìn giá tăng sau khi đã bán",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, the same eleven-year-old Warren Buffett, standing still with his executed paper sale slip lowered in one flipper, looking up toward the risin",
+      "person": true
+    },
+    "cities_service_rally_board": {
+      "vi": "Bảng giá Cities Service bật tăng",
+      "en": "A period wooden brokerage quotation panel with the authentic historical Cities Service masthead and a bold green rising price trace without axes or digits. Leave space above the end of the trace for a"
+    },
+    "buffett_boy_sitting_with_shares": {
+      "vi": "Warren tập kiên nhẫn giữ cổ phiếu",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, the same eleven-year-old Warren Buffett, seated on a wooden brokerage chair with feet on the floor, holding a share certificate flat on his l",
+      "person": true
+    },
+    "howard_buffett_with_luggage": {
+      "vi": "Howard Buffett mang hành lý tới Washington",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, a friendly Pudgy-style likeness of Howard Buffett in a period dark suit and fedora, carrying a hard-sided family suitcase as he walks through",
+      "person": true
+    },
+    "buffett_boy_arriving_with_case": {
+      "vi": "Warren kéo hành lý theo bố",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, the same young Warren Buffett a little older, walking with a small period suitcase and looking toward the station exit.",
+      "person": true
+    },
+    "congress_election_newspaper": {
+      "vi": "Báo đưa tin Howard Buffett đắc cử",
+      "en": "A mid-century newspaper front page with a small US Capitol illustration and an election ballot motif, alongside a short documentary-style headline reading 'Howard Buffett elected'. No numerical result"
+    },
+    "us_capitol": {
+      "vi": "Điện Capitol ở Washington",
+      "en": "A recognizable period view of the United States Capitol, with its central white dome and wings. Self-contained archival illustration without text."
+    },
+    "washington_delivery_routes_map": {
+      "vi": "Bản đồ nhiều tuyến giao báo tại Washington",
+      "en": "A folded street map with visibly distinct apartment delivery loops in Washington DC, small newspaper destination symbols and no street names, numbers, or modern navigation UI."
+    },
+    "buffett_boy_filing_tax": {
+      "vi": "Warren làm tờ khai thuế đầu tiên",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, friendly Pudgy teen Warren Buffett, sitting at a low desk and signing a period tax return with a pen, shoes and head clearly visible. No read",
+      "person": true
+    },
+    "tax_deduction_entry": {
+      "vi": "Dòng khấu trừ trên tờ khai thuế",
+      "en": "Close-up of a period United States individual tax return and a pencil underlining an expense deduction line; numbers left blank for an animated overlay."
+    },
+    "paper_route_bicycle": {
+      "vi": "Xe đạp chở báo",
+      "en": "A mid-1940s newspaper delivery bicycle shown in profile with a canvas newspaper bag secured to its rack and folded papers peeking out. No writing, isolated cutout."
+    },
+    "buffett_boy_timing_paper_delivery": {
+      "vi": "Warren dừng xe giao báo và xem giờ",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, the same teenage Warren Buffett in a delivery cap, one foot down beside a period bicycle with a newspaper bag, glancing at his wristwatch whi",
+      "person": true
+    },
+    "delivery_wristwatch": {
+      "vi": "Đồng hồ đeo tay đi giao báo",
+      "en": "A close-up cutout of a modest 1940s wristwatch on a leather strap with simple tick marks instead of numerals. Clear face and hands."
+    },
+    "buffett_youth_guiding_pinball": {
+      "vi": "Warren kê một đầu máy pinball",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, the same teen Warren Buffett bending at the knees and supporting the left side of a period pinball cabinet, with his right flipper positioned",
+      "person": true
+    },
+    "pinball_business_friend": {
+      "vi": "Bạn Warren phụ kê máy pinball",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, a friendly Pudgy teenage business partner with a rust-colored sweater and contrasting plumage from Warren. He bends at the knees and supports",
+      "person": true
+    },
+    "vintage_pinball_cabinet": {
+      "vi": "Máy pinball đặt trong tiệm hớt tóc",
+      "en": "A mid-1940s electromechanical pinball cabinet, three-quarter view with wooden legs, angled glass playfield, silver ball and decorated backglass, isolated with no readable text or scores."
+    },
+    "pinball_business_sale_receipt": {
+      "vi": "Biên nhận bán mảng pinball",
+      "en": "A period bill of sale with a pen signature, a small ink silhouette of a pinball cabinet and cash clipped to its edge. Leave the amount area blank."
+    },
+    "buffett_teen_opening_farm_gate": {
+      "vi": "Warren tuổi thiếu niên mở cổng trang trại",
+      "en": "Full-body penguin character WITH HEAD, flippers, and feet, the same Warren Buffett at age fifteen, swinging a low farm gate inward with one flipper and carrying a folded deed in the other. The full ac",
+      "person": true
+    },
+    "farm_deed_plot_map": {
+      "vi": "Giấy sở hữu và sơ đồ thửa đất trang trại",
+      "en": "A period land deed beside an unfolded survey map, showing one plainly outlined cultivated farm parcel and tiny barn marks. Leave all acreage and numeric fields blank."
+    },
+    "omaha_birth_bassinet": {
+      "vi": "Nôi em bé thời 1930",
+      "en": "An occupied antique wicker bassinet with a small swaddled newborn penguin, eyes closed, period-appropriate blanket, isolated cutout."
+    },
+    "shuttered_shopfront_insert": {
+      "vi": "Cửa tiệm đóng ván",
+      "en": "A close-up of a boarded brick shop window with a padlocked door, arranged as a narrow foreground cutout, no lettering."
+    },
+    "coca_glass_bottle": {
+      "vi": "Một chai Coca-Cola thủy tinh",
+      "en": "One vintage Coca-Cola contour glass bottle with authentic Coca-Cola script, isolated and clearly legible at small size."
+    },
+    "coca_bottle_profit_nickel": {
+      "vi": "Chai Coca-Cola và đồng nickel tiền lời",
+      "en": "One authentic vintage Coca-Cola contour bottle with a single distinctly silver American nickel leaning against it, compact infographic cutout."
+    },
+    "buffett_boy_buying_shares": {
+      "vi": "Buffett nhỏ tuổi nhận cổ phiếu",
+      "en": "Full-body penguin character WITH HEAD, eleven-year-old Warren Buffett in the same friendly Pudgy-style family design, reaching forward to collect stock certificates at a broker's window.",
+      "person": true
+    },
+    "cities_service_share_triplet": {
+      "vi": "Ba chứng chỉ cổ phiếu Cities Service",
+      "en": "Exactly three fanned period Cities Service stock certificates, with the historical Cities Service emblem copied faithfully from an archival reference on the front certificate."
+    },
+    "cities_service_emblem": {
+      "vi": "Logo lịch sử Cities Service",
+      "en": "The authentic period Cities Service corporate emblem from an archival reference, isolated in high contrast. Preserve the historical lettering and geometry."
+    },
+    "cities_service_quote_strip": {
+      "vi": "Dải báo giá Cities Service",
+      "en": "A period paper share quote strip with the authentic historical Cities Service emblem and a clear blank price area for an overlay, isolated cutout."
+    },
+    "buffett_boy_startled_by_quote": {
+      "vi": "Buffett nhỏ tuổi hoảng khi giá rớt",
+      "en": "Full-body penguin character WITH HEAD, matching the eleven-year-old Buffett design, recoiling slightly with raised brows and clutching his stock certificates while looking right at the falling quote.",
+      "person": true
+    },
+    "buffett_boy_selling_shares": {
+      "vi": "Buffett nhỏ tuổi chực nộp lệnh bán",
+      "en": "Full-body penguin character WITH HEAD, matching the eleven-year-old Buffett design, leaning forward with one flipper extended toward a broker's transaction slot, already holding a paper sell order, ex",
+      "person": true
+    },
+    "cities_service_rebound_ticket": {
+      "vi": "Phiếu giá hồi Cities Service",
+      "en": "A cream period brokerage quotation ticket with the authentic archival Cities Service emblem and a small upward price trace, leaving the price field blank."
+    },
+    "broker_sale_stamp": {
+      "vi": "Con dấu đóng lên phiếu bán",
+      "en": "A wooden broker stamp pressing onto the corner of a paper sell order and leaving a vivid vermilion check mark, compact transparent cutout."
+    },
+    "cities_service_realized_gain": {
+      "vi": "Lệnh bán Cities Service và tiền lời",
+      "en": "A small stack of coins resting on a completed period Cities Service stock sale receipt with the authentic historical company emblem, compact infographic cutout."
+    },
+    "cities_service_missed_gain": {
+      "vi": "Phần giá tăng sau khi bán Cities Service",
+      "en": "One period Cities Service quote strip bearing the authentic historical company emblem, with a sell mark low on a rising line and the unearned stretch above it highlighted as a distinct segment. No pri"
+    },
+    "buffett_boy_seated_with_shares": {
+      "vi": "Buffett nhỏ tuổi ngồi yên giữ cổ phiếu",
+      "en": "Full-body penguin character WITH HEAD, matching eleven-year-old Warren Buffett, sitting still on a period wooden bench with both feet on the floor, holding stock certificates calmly on his lap, compos",
+      "person": true
+    },
+    "howard_buffett_with_election_result": {
+      "vi": "Howard Buffett cầm tin đắc cử",
+      "en": "Full-body penguin character WITH HEAD, friendly Pudgy-style historical likeness of adult Howard Buffett in a dark 1940s suit, standing proud and holding an unfolded election-results newspaper with a m",
+      "person": true
+    },
+    "buffett_boy_with_travel_bag": {
+      "vi": "Warren Buffett nhỏ tuổi chuyển nhà",
+      "en": "Full-body penguin character WITH HEAD, matching the eleven-year-old Warren Buffett design, stepping up from the curb with a small soft travel bag, turning toward his father.",
+      "person": true
+    },
+    "newspaper_route_bundle": {
+      "vi": "Các bó báo chia theo tuyến",
+      "en": "Three neatly tied bundles of rolled period newspapers, set behind a small Washington street-map route card with distinct traced paths. No readable lettering."
+    },
+    "buffett_teen_filing_tax_return": {
+      "vi": "Buffett 14 tuổi tự điền tờ khai thuế",
+      "en": "Full-body penguin character WITH HEAD, fourteen-year-old Warren Buffett in the same friendly Pudgy-style design, seated with feet visible, reaching over a small desk and writing on his paper income ta",
+      "person": true
+    },
+    "newspaper_delivery_deduction_form": {
+      "vi": "Tờ khai có dòng khấu trừ chi phí",
+      "en": "An early 1940s US individual income tax form with small generic form lines, a highlighted expense deduction entry and clear space next to it for an amount overlay."
+    },
+    "buffett_teen_loading_bike": {
+      "vi": "Buffett buộc báo lên xe đạp",
+      "en": "Full-body penguin character WITH HEAD, matching fourteen-year-old Warren Buffett, leaning over a period delivery bicycle and tying a bundle of newspapers to its rear rack, both feet and working flippe",
+      "person": true
+    },
+    "delivery_wristwatch_closeup": {
+      "vi": "Đồng hồ đeo tay dùng khi giao báo",
+      "en": "Close-up cutout of a practical 1940s analog delivery wristwatch with leather strap and unnumbered tick marks, hands clearly visible."
+    },
+    "buffett_friend_installing_pinball": {
+      "vi": "Buffett và bạn đưa máy pinball vào tiệm",
+      "en": "Two full-body penguin characters WITH HEADS in a vertically staggered compact composition for a split-screen crop: teen Warren Buffett in front braces the lower edge of a cabinet, and his teenage pinb",
+      "person": true
+    },
+    "barbershop_pinball_machine": {
+      "vi": "Máy pinball đặt ở tiệm hớt tóc",
+      "en": "Authentic-looking mid-1940s coin-operated pinball cabinet with a sloping glass playfield, launch plunger, wooden legs and ball channels, viewed from three quarters. No branding."
+    },
+    "pinball_route_sale_contract": {
+      "vi": "Hợp đồng sang nhượng mảng pinball",
+      "en": "A period business sale agreement on a clipboard, with a clearly drawn pinball cabinet and a row of small barbershop storefront illustrations on its inventory sheet, no readable text or price."
+    },
+    "buffett_teen_at_farm_gate": {
+      "vi": "Buffett 15 tuổi mở cổng trang trại",
+      "en": "Full-body penguin character WITH HEAD, matching teenage Warren Buffett in friendly Pudgy style, opening a wooden farm gate with one flipper and holding a folded land deed with the other, surveying his",
+      "person": true
+    },
+    "working_farm_acreage_view": {
+      "vi": "Cánh đồng và nhà kho của trang trại",
+      "en": "A wide illustrative acreage insert with continuous cultivated field rows, a small working barn, and a simple fence tracing the edge of the parcel, no labels or acreage figures."
     }
   },
   "cameos": {
