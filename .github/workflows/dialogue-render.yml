@@ -33,7 +33,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 180   # bản nháp giọng free (VieNeu) đọc trên CPU, chậm hơn Gemini
+    timeout-minutes: 330   # bản nháp giọng free (VieNeu) + vẽ thêm cảnh mới + 5 vòng chấm hình trên CPU
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
