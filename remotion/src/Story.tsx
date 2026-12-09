@@ -85,7 +85,7 @@ const LabelView: React.FC<{lb: Label; W: number; H: number}> = ({lb, W, H}) => {
   if (!on) return null;
   return (
     <div style={{position: 'absolute', left: lb.x * W, top: lb.y * H, zIndex: 5, opacity: o,
-      transform: `translate(-50%, -50%) rotate(${lb.rot ?? -2}deg) scale(${0.5 + 0.5 * k})`,
+      transform: `translate(-50%, -50%) rotate(${lb.rot ?? 0}deg) scale(${0.5 + 0.5 * k})`,
       fontFamily: FONT, fontWeight: 900, fontSize: lb.size ?? 64, lineHeight: 1.05, color: INK, whiteSpace: 'pre',
       background: lb.color ?? GOLD, padding: '12px 26px', borderRadius: 20, border: `5px solid ${INK}`,
       boxShadow: `0 8px 0 ${INK}`, textAlign: 'center'}}>{lb.text}</div>
@@ -195,7 +195,7 @@ const HalfLabel: React.FC<{s: HalfSpec; top: boolean}> = ({s, top}) => {
   if (!on || !s.label) return null;
   return (
     <div style={{position: 'absolute', left: 50, top: WIDE ? 60 : top ? 190 : 40, fontFamily: FONT, fontWeight: 900, fontSize: 58, color: INK, opacity: o,
-      transform: `scale(${0.5 + 0.5 * k}) rotate(-2deg)`, transformOrigin: '0% 50%',
+      transform: `scale(${0.5 + 0.5 * k}) rotate(0deg)`, transformOrigin: '0% 50%',
       background: s.labelColor ?? GOLD, padding: '8px 24px', borderRadius: 16, border: `5px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`}}>{s.label}</div>
   );
 };

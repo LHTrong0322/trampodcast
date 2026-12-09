@@ -147,7 +147,7 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   1. KHÔNG ghép các icon rời rạc vô hồn! Cảnh nào nói về hoạt động thật thì nhân vật PHẢI làm hành động đó như thật (nói bữa ăn -> nhân vật ngồi bàn ăn cùng thức ăn; nói hẹn hò -> nhân vật đi hẹn hò với penguin nữ hoặc nhà hàng xa xỉ thật; nói mất việc -> nhân vật ĐẦY ĐỦ ĐẦU TAY CHÂN ôm thùng đồ trước cổng). Nếu bộ đồ nghề chưa có cảnh/tư thế sống động đó thì khai báo vẽ mới trong "new" (ghi rõ "full-body penguin character WITH HEAD").
   2. KHÔNG dùng chart chứng khoán đi xuống (candles_down) cho cảnh tiêu xài hết tiền hay cháy túi (tiền tiêu hết -> dùng ví rỗng, heo đất vỡ, tiền bay).
   3. ĐOẠN MỞ ĐẦU & LỜI CHÀO: CẤM dùng phông news_desk bảng trắng trống ("Kênh tiền dễ hiểu") trông rất phèn! Phải dựng mở đầu thật cuốn hút, kịch tính, có chiều sâu để giữ chân người xem.
-  4. KHÔNG dùng hiệu ứng idle "bounce" hay "shake" gây chóng mặt; dùng "breathe" hoặc "none".
+  4. KHÔNG dùng hiệu ứng idle "bounce" hay "shake" gây chóng mặt; dùng "breathe" hoặc "none". KHÔNG đặt "rot" nghiêng cho nhãn chữ (luôn để thẳng 0 độ cho sạch, dễ đọc).
   5. TỰ ĐẶT CÂU HỎI PHẢN BIỆN trước khi trả JSON: "Cảnh này người xem nhìn vào có thấy cuốn hút và hiểu ngay không, hay đang bị rời rạc, phèn và hời hợt?" Nếu chưa đạt -> tự sửa lại ngay, KHÔNG làm qua loa.
 - ĐA DẠNG CẢNH (Trọng 05/12: "cứ lặp đi lặp lại vài cảnh quen thuộc cho nhiều video thì user sẽ chán"):
   phông ghi [VỪA DÙNG...] (2 video gần nhất đã dùng) thì hạn chế, tối đa 1 cú hình, không cấm hẳn;
