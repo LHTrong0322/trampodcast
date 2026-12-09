@@ -268,7 +268,8 @@ def ask_json(prompt: str) -> dict:
         except Exception as ex:
             log(f"   ! GPT lần {_try + 1} lỗi: {str(ex)[:200]}")
         if _try == 0:
-            time.sleep(15)
+            import time as _time
+            _time.sleep(15)
     cfg = V.load_cfg()
     keys = []
     for k in ("INSIGHT_GEMINI_API_KEY", "GEMINI_API_KEY", *(f"GEMINI_API_KEY{i}" for i in range(2, 10))):

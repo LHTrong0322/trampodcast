@@ -117,9 +117,14 @@ def codex_text(prompt: str, timeout: int = 600) -> str:
         return ""
     work = Path(tempfile.mkdtemp(prefix="codex-txt-"))
     last = work / "last.txt"
-    subprocess.run(["codex", "exec", "--skip-git-repo-check", "-c", 'approval_policy="never"', "-s", "read-only", "-C", str(work), "-o", str(last), "--", prompt],
-                   capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
-    return last.read_text(encoding="utf-8") if last.exists() else ""
+    r = subprocess.run(["codex", "exec", "--skip-git-repo-check", "-c", 'approval_policy="never"', "-s", "read-only", "-C", str(work), "-o", str(last), "--", prompt],
+                       capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    txt = last.read_text(encoding="utf-8") if last.exists() else ""
+    if not txt.strip():
+        txt = r.stdout or ""
+    if not txt.strip() and r.stderr:
+        _log(f"   ! codex_text stderr: {r.stderr[:250]}")
+    return txt
 
 
 # ---------------- Vercel AI Gateway ----------------
