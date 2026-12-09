@@ -2125,5 +2125,253 @@
    "weekend_table_setting",
    "work_worn_gloves"
   ]
+ },
+ {
+  "key": "6bf8082491c3",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T08:42Z",
+  "title": "Mở đầu",
+  "sets": [
+   "boardroom",
+   "diner_booth",
+   "studio",
+   "trade_night",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "burger_breakfast",
+   "candles_down",
+   "candles_up"
+  ]
+ },
+ {
+  "key": "7e156c37dc54",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T08:45Z",
+  "title": "Cậu bé bán Coca và bài học tốn 160 đô",
+  "sets": [
+   "city_night",
+   "exchange_office",
+   "street",
+   "studio",
+   "trade_night",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "candles_down",
+   "dollar_stack",
+   "money_bag",
+   "rocket"
+  ]
+ },
+ {
+  "key": "6965bfffa222",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T08:49Z",
+  "title": "Tấm bằng 100 đô, cánh cửa GEICO và mẩu xì gà",
+  "sets": [
+   "boardroom",
+   "city_night",
+   "executive_floor_corridor",
+   "fed_hall",
+   "home",
+   "lab_university",
+   "luxury_lobby",
+   "mall_atrium",
+   "office",
+   "park",
+   "street",
+   "studio",
+   "tiny_rental_room",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "candles_up",
+   "dollar_stack",
+   "gold_bars",
+   "heart",
+   "hourglass",
+   "house",
+   "laptop_chart",
+   "lightbulb",
+   "lock",
+   "megaphone",
+   "money_bag",
+   "price_tag_headphones",
+   "rocket",
+   "warning_sign"
+  ]
+ },
+ {
+  "key": "47dfe41bc407",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T08:52Z",
+  "title": "Mối hận 12,5 xu tốn 200 tỷ đô và cỗ máy Float",
+  "sets": [
+   "bank_hall",
+   "boardroom",
+   "city_night",
+   "fed_hall",
+   "layoff_hallway",
+   "luxury_lobby",
+   "mall_atrium",
+   "office",
+   "street",
+   "studio",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "candles_down",
+   "failed_company_card",
+   "fire",
+   "globe",
+   "handshake",
+   "layoff_box",
+   "megaphone",
+   "money_bag",
+   "rocket",
+   "scale",
+   "shield",
+   "shipper",
+   "trophy",
+   "warning_sign"
+  ]
+ },
+ {
+  "key": "3ef98f1a67ce",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T08:55Z",
+  "title": "Coca-Cola, cú ngã Dexter và Nhà tiên tri xứ Omaha",
+  "sets": [
+   "city_night",
+   "diner_booth",
+   "factory_gate",
+   "fed_hall",
+   "investment_simulation_room",
+   "news_desk",
+   "office",
+   "park",
+   "studio",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "bubble",
+   "clock",
+   "crystal_ball",
+   "failed_company_card",
+   "gold_bars",
+   "megaphone",
+   "money_bag",
+   "soda_can"
+  ]
+ },
+ {
+  "key": "1e20a7aed015",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T08:59Z",
+  "title": "Cho đi, khủng hoảng 2008 và lời chào cuối",
+  "sets": [
+   "beach",
+   "boardroom",
+   "city_night",
+   "diner_booth",
+   "exchange_office",
+   "fed_hall",
+   "home",
+   "news_desk",
+   "office",
+   "park",
+   "phone_store",
+   "street",
+   "studio",
+   "trade_night",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "bear",
+   "bomb",
+   "burger_breakfast",
+   "gift_box",
+   "heart",
+   "hourglass",
+   "megaphone",
+   "money_bag",
+   "money_tree",
+   "soda_can",
+   "tombstone"
+  ]
+ },
+ {
+  "key": "5c1e33514ec3",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T09:02Z",
+  "title": "3 sự thật ít người biết đằng sau huyền thoại",
+  "sets": [
+   "beach",
+   "city_night",
+   "diner_booth",
+   "exchange_office",
+   "fed_hall",
+   "luxury_lobby",
+   "mining_cave",
+   "news_desk",
+   "office",
+   "park",
+   "studio",
+   "trade_night",
+   "trading_floor",
+   "wood_room"
+  ],
+  "props": [
+   "buffett_wife",
+   "burger_breakfast",
+   "candles_down",
+   "failed_company_card",
+   "lever",
+   "money_bag",
+   "money_printer",
+   "poison_bottle",
+   "rocket",
+   "skull",
+   "wallet_empty"
+  ]
+ },
+ {
+  "key": "1dc0be8a8ffb",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T09:03Z",
+  "title": "Tóm lại",
+  "sets": [
+   "advisor_office",
+   "office",
+   "studio",
+   "wood_room"
+  ],
+  "props": [
+   "books",
+   "hourglass"
+  ]
  }
 ]
