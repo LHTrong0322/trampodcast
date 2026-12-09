@@ -596,6 +596,42 @@
     "nvidia_rescue_test_bay": {
       "vi": "Khoang thử card đồ họa sau giờ làm",
       "en": "A late-night graphics hardware reliability lab with side benches, unlit test monitors, and one hard amber spotlight over a clear open central floor, cinematic shadows, no people, no text, no logos."
+    },
+    "ipo_brokerage_counter_1999": {
+      "vi": "Quầy môi giới cổ phiếu cuối thập niên 1990",
+      "en": "Wide cinematic view of a late-1990s stock brokerage branch, with wooden order counters and period CRT quote terminals along the edges, deep window light and a clear open central floor, no people, no text, no numbers, no logos."
+    },
+    "semiconductor_documentary_screening_room": {
+      "vi": "Phòng chiếu tư liệu cổ phiếu ngành chip",
+      "en": "A small private screening and exhibit room for a documentary about semiconductor investing, with a projector beam, softly lit archival circuit board cases along the walls, warm aisle lights and an open central floor, no people, no text, no logos."
+    },
+    "san_jose_dennys_corner_booth": {
+      "vi": "Góc bàn Denny's ở San Jose",
+      "en": "An empty inexpensive early 1990s American diner in San Jose at dusk, corner with deep red vinyl booths, chrome trim, warm pendant lights and street reflections in plate glass, wide cinematic angle, clear central floor, no people, text or logos."
+    },
+    "dennys_table_insert": {
+      "vi": "Góc cận bàn góp vốn",
+      "en": "Empty early 1990s San Jose diner booth seen from just above tabletop height, red vinyl booth backs and amber window reflections at the edges, clear central area and open floor for a separately composited table and seated figures, no people, text or logos."
+    },
+    "taiwan_family_room_1960s": {
+      "vi": "Phòng gia đình ở Đài Loan thập niên 1960",
+      "en": "An empty modest Taiwanese family room in the early 1960s, diffuse daylight through wooden shutters, simple terrazzo floor, sparse period furnishings pushed to the edges, clear central floor for a bassinet, no people, text or logos."
+    },
+    "taiwan_departure_terminal": {
+      "vi": "Nhà ga khởi hành ở Đài Loan",
+      "en": "Empty early 1970s Taiwanese airport departure concourse with period windows, parked passenger aircraft visible outside, a few seats along the edges and a clear central floor, no people, text or logos."
+    },
+    "kentucky_boarding_restroom": {
+      "vi": "Nhà vệ sinh trường nội trú Kentucky",
+      "en": "Empty modest rural Kentucky boarding school restroom from the early 1970s, worn ceramic tiles, old sinks and stalls along the edges, unobstructed central tile floor for a child scrubbing pose, no people, text or logos."
+    },
+    "dennys_booth_side_angle": {
+      "vi": "Góc ngang bàn trao đổi ở Denny's",
+      "en": "Empty early 1990s San Jose diner seen along red booth backs from the aisle, warm pendant lighting, background details pushed to the edges and clear central floor for seated founders, no people, text or logos."
+    },
+    "dennys_booth_reverse_angle": {
+      "vi": "Góc đối diện bàn trao đổi ở Denny's",
+      "en": "Empty reverse view from a San Jose diner booth toward an early 1990s pie counter, with chrome edging and red vinyl at the edges, clear central floor and compositing space for a seated engineer, no people, text or logos."
     }
   },
   "props": {
@@ -2921,6 +2957,38 @@
     "verified_source_financial_notice": {
       "vi": "Khung hồ sơ tài chính phẳng có vùng đọc rõ cho tổ chức phát ",
       "en": "Flat financial notice layout with readable fields for issuer, date, filing identifier, and a one-line summary."
+    },
+    "ipo_ticket_over_price_cliff": {
+      "vi": "Phiếu mua cổ phiếu trước vách giá",
+      "en": "A single integrated transparent-background foreground illustration in a friendly finance cartoon style. An oversized late-1990s paper stock purchase ticket is clipped to the base of a dramatically ris"
+    },
+    "shutdown_deadline_calendar": {
+      "vi": "Lịch đếm ngược tới hạn đóng cửa",
+      "en": "A transparent-background infographic icon of a tear-off business calendar clipped to a red shutdown notice with a shuttered storefront pictogram. Use a large circled square to signal the deadline and "
+    },
+    "ipo_purchase_certificate": {
+      "vi": "Chứng chỉ gắn với lệnh mua IPO Nvidia",
+      "en": "A transparent-background cartoon prop showing a worn late-1990s stock certificate clipped to its original purchase order, with an embossed seal and a clearly framed empty date area for a separate over"
+    },
+    "founders_pooling_seed_cash": {
+      "vi": "Ba nhà sáng lập góp tiền trên bàn",
+      "en": "Three full-body penguin characters WITH HEAD, flippers and feet seated at a cheap diner table, recognizable young Jensen Huang in a black leather jacket, Chris Malachowsky and Curtis Priem matching th",
+      "person": true
+    },
+    "jensen_newborn_in_bassinet": {
+      "vi": "Jensen sơ sinh trong nôi",
+      "en": "A full-body penguin character WITH HEAD, tiny visible flippers and feet, depicting newborn Jensen Huang gently swaddled in an open period-appropriate woven bassinet. Friendly Pudgy-style historical re",
+      "person": true
+    },
+    "jensen_arriving_with_luggage": {
+      "vi": "Jensen đến trường nội trú",
+      "en": "A full-body penguin character WITH HEAD, flippers and feet, matching the existing young Jensen Huang design, walking toward a rural Kentucky boarding school carrying a small worn suitcase, dressed in ",
+      "person": true
+    },
+    "jensen_teen_washing_dishes": {
+      "vi": "Jensen tuổi teen rửa bát",
+      "en": "A full-body penguin character WITH HEAD, flippers and feet, matching the existing teenage Jensen Huang design, apron over work clothes, standing and actively scrubbing a plate under running water at a",
+      "person": true
     }
   },
   "cameos": {
