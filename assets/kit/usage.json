@@ -2415,5 +2415,67 @@
    "phone_down",
    "two_sausage_patties"
   ]
+ },
+ {
+  "key": "9585146685a6",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T16:20Z",
+  "title": "Mở đầu",
+  "sets": [
+   "city_night",
+   "exchange_office",
+   "studio"
+  ],
+  "props": [
+   "castle_moat_nvda",
+   "laptop_chart",
+   "megaphone",
+   "question",
+   "stock_certificate"
+  ]
+ },
+ {
+  "key": "e305ceb9d625",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-09T16:24Z",
+  "title": "3 kỹ sư, 1 quán ăn, 40 nghìn đô",
+  "sets": [
+   "ai_datacenter",
+   "boarding_school",
+   "boardroom",
+   "chip_factory",
+   "city_night",
+   "diner_booth",
+   "diner_kitchen",
+   "lab_university",
+   "mall_atrium",
+   "office",
+   "street"
+  ],
+  "props": [
+   "ai_chip",
+   "chris_malachowsky",
+   "code_editor_screen",
+   "curtis_priem",
+   "dishes_pile",
+   "dollar_stack",
+   "faulty_laptop_gpu",
+   "game_controller",
+   "geforce_box",
+   "jensen_kid",
+   "jensen_teen",
+   "jensen_young",
+   "mop",
+   "restroom_cleaning_kit",
+   "rocket",
+   "semiconductor_fab",
+   "taiwan_map",
+   "wallet_empty",
+   "warning_sign"
+  ]
  }
 ]
