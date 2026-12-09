@@ -178,7 +178,7 @@ def cta_line(plan: dict | None = None) -> dict:
                        "likeAt": "like", "subAt": "đăng ký kênh",
                        "note": "Không phải lời khuyên đầu tư",
                        "things": [{"id": "penguin/point_right", "x": 0.26, "y": 0.97, "h": 0.34},
-                                  {"id": "fomo/happy", "x": 0.74, "y": 0.97, "h": 0.3, "at": "video giá trị"}]}]}
+                                  {"id": "penguin/thumbs_up", "x": 0.74, "y": 0.97, "h": 0.32, "at": "video giá trị"}]}]}
 
 
 def convert(plan: dict) -> dict:

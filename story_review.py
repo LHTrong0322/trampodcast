@@ -174,7 +174,7 @@ def _sheets(items: list[dict], work: Path, wide: bool) -> list[Path]:
 
 
 def _gemini_look(prompt: str, files: list[Path]) -> dict:
-    """Dự phòng chấm ảnh bằng Gemini Vision khi Claude và Codex đều hết lượt/lỗi."""
+    """Dự phòng chấm ảnh bằng Gemini Vision (chia lô 3 tờ duyệt mỗi lần để không quá tải payload)."""
     import base64
     import urllib.request
     keys = []
@@ -188,27 +188,40 @@ def _gemini_look(prompt: str, files: list[Path]) -> dict:
             keys.append(v)
     if not keys:
         raise RuntimeError("không có GEMINI_API_KEY")
-    parts = [{"text": prompt + "\n\nCác tờ duyệt đã đính kèm theo đúng thứ tự trên. Chỉ trả về JSON hợp lệ."}]
-    for f in files:
-        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(f.read_bytes()).decode("ascii")}})
-    body = json.dumps({"contents": [{"parts": parts}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode("utf-8")
-    last_err = ""
-    for key in keys:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=180) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            txt = "".join(p.get("text", "") for c in data.get("candidates") or []
-                          for p in (c.get("content") or {}).get("parts") or [])
-            m = re.search(r"\{.*\}", txt, re.S)
-            if m:
-                return json.loads(m.group(0))
-            last_err = f"không trả JSON: {txt[:120]}"
-        except Exception as ex:
-            last_err = str(ex)[:150]
-    raise RuntimeError(f"Gemini Vision: {last_err}")
+    all_frames, all_need = [], []
+    key_idx = 0
+    for start in range(0, len(files), 3):
+        batch = files[start:start + 3]
+        parts = [{"text": prompt + "\n\nLƯU Ý: Chỉ chấm và trả về JSON cho các khung #k có mặt trong các ảnh đính kèm lượt này. Chỉ trả về JSON hợp lệ."}]
+        for f in batch:
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(f.read_bytes()).decode("ascii")}})
+        body = json.dumps({"contents": [{"parts": parts}],
+                           "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode("utf-8")
+        ok = False
+        last_err = ""
+        for step in range(len(keys)):
+            key = keys[(key_idx + step) % len(keys)]
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                txt = "".join(p.get("text", "") for c in data.get("candidates") or []
+                              for p in (c.get("content") or {}).get("parts") or [])
+                m = re.search(r"\{.*\}", txt, re.S)
+                if m:
+                    got = json.loads(m.group(0))
+                    all_frames.extend(got.get("frames") or [])
+                    all_need.extend(got.get("need") or [])
+                    key_idx = (key_idx + step) % len(keys)
+                    ok = True
+                    break
+                last_err = f"không trả JSON: {txt[:120]}"
+            except Exception as ex:
+                last_err = str(ex)[:150]
+        if not ok:
+            raise RuntimeError(f"Gemini Vision (lô {start // 3 + 1}): {last_err}")
+    return {"frames": all_frames, "need": all_need}
 
 
 def _look(prompt: str, files: list[Path]) -> dict:
