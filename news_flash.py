@@ -257,14 +257,18 @@ def ask_json(prompt: str) -> dict:
             return SR.run_claude(prompt)
         except Exception as ex:
             log(f"   ! Claude viết kịch bản lỗi, chuyển sang GPT (gói Plus): {str(ex)[:200]}")
-    try:   # Trọng 03/12: dự phòng là GPT Plus (Codex) rồi mới tới Gemini
-        import ai_image as AI
-        m = re.search(r"\{.*\}", AI.codex_text(prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác."), re.S)
-        if m:
-            return json.loads(m.group(0))
-        log("   ! GPT không trả JSON, chuyển sang Gemini")
-    except Exception as ex:
-        log(f"   ! GPT viết kịch bản lỗi, chuyển sang Gemini: {str(ex)[:200]}")
+    for _try in range(2):
+        try:   # Trọng 03/12: dự phòng là GPT Plus (Codex) rồi mới tới Gemini
+            import ai_image as AI
+            raw = AI.codex_text(prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.")
+            m = re.search(r"\{.*\}", raw, re.S)
+            if m:
+                return json.loads(m.group(0))
+            log(f"   ! GPT lần {_try + 1} không trả JSON (độ dài {len(raw)})")
+        except Exception as ex:
+            log(f"   ! GPT lần {_try + 1} lỗi: {str(ex)[:200]}")
+        if _try == 0:
+            time.sleep(15)
     cfg = V.load_cfg()
     keys = []
     for k in ("INSIGHT_GEMINI_API_KEY", "GEMINI_API_KEY", *(f"GEMINI_API_KEY{i}" for i in range(2, 10))):

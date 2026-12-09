@@ -82,12 +82,21 @@ def split_lines(text: str, max_words: int = MAX_LINE_WORDS) -> list[str]:
     return out
 
 
-def kit_catalog() -> str:
+def kit_catalog(context: str = "") -> str:
     kit, cast = S.load_kit(), D.load_cast()
     import mascot as MS
     import draw_kit as DK
     # Trọng 05/12: video cạnh nhau thì hạn chế trùng phông, cách xa thì dùng lại được (không cấm hẳn)
     seen = DK.last_seen()
+    ctx_low = context.lower()
+    ctx_words = {w for w in re.findall(r"[a-zA-Z0-9À-ỹ]{2,}", ctx_low)} if ctx_low else set()
+
+    def _rel(k: str, v: dict) -> int:
+        if not ctx_words:
+            return 0
+        blob = f"{k.replace('_', ' ')} {v.get('vi', '')} {v.get('en', '')}".lower()
+        words = set(re.findall(r"[a-zA-Z0-9À-ỹ]{2,}", blob))
+        return len(ctx_words & words)
 
     def tag(k: str) -> str:
         ago = seen.get(k)
@@ -96,15 +105,32 @@ def kit_catalog() -> str:
         if ago <= 2:
             return f"  [VỪA DÙNG ở {'video ngay trước' if ago == 1 else '2 video trước'}: hạn chế]"
         return f"  [dùng cách đây {ago} video, dùng lại được]"
-    sets = "\n".join(f"  {k}: {v.get('vi', '')}" + tag(k) for k, v in kit["sets"].items() if S.set_file(kit, k))
-    props = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items()
-                      if not k.startswith("_") and not v.get("hide") and (S.KIT / "props" / f"{k}.png").exists())
+
+    valid_sets = [(k, v) for k, v in kit["sets"].items() if S.set_file(kit, k)]
+    if ctx_words and len(valid_sets) > 45:
+        valid_sets.sort(key=lambda kv: (_rel(kv[0], kv[1]) * 3 + (1 if not seen.get(kv[0]) else 0)), reverse=True)
+        valid_sets = valid_sets[:45]
+    sets = "\n".join(f"  {k}: {v.get('vi', '')}" + tag(k) for k, v in valid_sets)
+
+    all_props = [(k, v) for k, v in kit["props"].items()
+                 if not k.startswith("_") and not v.get("hide") and not v.get("person") and (S.KIT / "props" / f"{k}.png").exists()]
+    if ctx_words and len(all_props) > 85:
+        core = all_props[:25]
+        rest = sorted(all_props[25:], key=lambda kv: _rel(kv[0], kv[1]), reverse=True)[:60]
+        all_props = core + rest
+    props = ", ".join(f"{k} ({v['vi']})" for k, v in all_props)
+
     ppl = [f"  penguin (Smart Penguin, MC của kênh, kính râm, áo blouse): {', '.join(sorted(MS.poses()))}"]
     for cid, c in cast["characters"].items():
         if cid != "penguin" and c.get("poses"):
-            ppl.append(f"  {cid} ({c.get('desc', '')[:90]}): {', '.join(c['poses'])}")
+            if not ctx_words or cid in ctx_low or c.get("name", "").lower() in ctx_low:
+                ppl.append(f"  {cid} ({c.get('desc', '')[:90]}): {', '.join(c['poses'])}")
     logos = ", ".join(sorted(f"logo/{f.stem}" for f in (ROOT / "assets" / "logos").glob("*.png")))
-    people = ", ".join(f"{k} ({v['vi']})" for k, v in kit["props"].items() if v.get("person") and (S.KIT / "props" / f"{k}.png").exists())
+    all_people = [(k, v) for k, v in kit["props"].items() if v.get("person") and (S.KIT / "props" / f"{k}.png").exists()]
+    if ctx_words and len(all_people) > 25:
+        all_people.sort(key=lambda kv: _rel(kv[0], kv[1]), reverse=True)
+        all_people = all_people[:25]
+    people = ", ".join(f"{k} ({v['vi']})" for k, v in all_people)
     return (f"PHÔNG (set):\n{sets}\n\nĐẠO CỤ (id): {props}\n\nNHÂN VẬT (id/tư thế):\n" + "\n".join(ppl)
             + (f"\n  nhân vật vẽ thêm (dùng như đạo cụ, id): {people}" if people else "")
             + f"\n\nLOGO THẬT (id, làm icon bảng hoặc món trong cảnh): {logos}\n"
@@ -511,7 +537,8 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
         text if text is not None else short_text(plan, cta=False, n=n), STORY_LINE_WORDS))) if t]
     shr = plan.get("short_hooks") or {}
     i_sec = (plan.get("shorts") or [0])[n] if plan.get("shorts") else 0
-    prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(), hints=hints if hints is not None else hints_of(plan),
+    ctx_text = " ".join([str(title or ""), str(plan.get("title") or ""), *lines])
+    prompt = DIRECTOR_PROMPT.format(kit=kit_catalog(ctx_text), hints=hints if hints is not None else hints_of(plan),
                                     frame_name="video dài ngang 16:9" if wide else "short dọc 9:16",
                                     frame_rules=FRAME_WIDE if wide else FRAME_PORTRAIT,
                                     title=title or plan.get("short_title") or shr.get(str(i_sec)) or shr.get(i_sec) or plan.get("title", ""),
