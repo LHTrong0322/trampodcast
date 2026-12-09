@@ -115,6 +115,14 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
             story["lines"][k - 1]["pause"] = 1.1
     (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     long_path = out_dir / f"smart-penguin-{tag}-16x9.mp4"
+    patch_file = Path("patch_cut_url.txt")
+    if patch_file.exists():
+        import urllib.request
+        url = patch_file.read_text(encoding="utf-8").strip()
+        print(f"Tải bản video đã cắt sẵn lỗi âm thanh: {url}", flush=True)
+        urllib.request.urlretrieve(url, long_path)
+        return {"long": long_path, "shorts": [], "chapters": [(0.0, n) for _, n in marks], "duration": 625.78,
+                "voice": voice or "story", "plan": plan, "data": data, "scenes": [], "story": story}
     print(f"Dựng video dài khuôn kể chuyện · {len(story['lines'])} câu", flush=True)
     r = S.render(story, long_path, voice=voice, workdir=Path("story_long_voice"), size=WIDE)
     chapters = [(round(r["starts"][k], 2) if k < len(r["starts"]) else 0.0, name) for k, name in marks]

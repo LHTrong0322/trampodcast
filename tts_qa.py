@@ -57,14 +57,62 @@ def repeats(heard: list[str], script: list[str], n: int = 4) -> list[str]:
     return [g for g, c in h.items() if c > s.get(g, 0) and c >= 2 and all(w in vocab for w in g.split())]
 
 
+def stutters(heard: list[str], script: list[str]) -> list[str]:
+    """Bắt lỗi đọc vấp / lặp liền kề 1 đến 3 từ (vd 'áp lực áp lực') mà kịch bản không có."""
+    out = []
+    for k in (1, 2, 3):
+        if len(heard) < 2 * k:
+            continue
+        script_adj = {" ".join(script[j:j + 2 * k]) for j in range(max(0, len(script) - 2 * k + 1))}
+        for i in range(len(heard) - 2 * k + 1):
+            a = heard[i:i + k]
+            if a == heard[i + k:i + 2 * k]:
+                phrase = " ".join(a)
+                if f"{phrase} {phrase}" not in script_adj and phrase not in out:
+                    out.append(phrase)
+    return out
+
+
+def leading_glitch(path: str) -> str | None:
+    """Bắt lỗi 09/12: tiếng 'ực' hoặc chữ thừa ngắn (<= 0.8s) ở đầu clip rồi im bặt (>= 0.3s số 0) trước khi vào câu thật."""
+    import numpy as np
+    a = _pcm16k(path)
+    step = 800  # 50ms ở 16kHz
+    rms = [float(np.sqrt((a[i:i + step] ** 2).mean())) for i in range(0, min(len(a), 16000 * 3) - step, step)]
+    i = 0
+    while i < len(rms):
+        if rms[i] < 0.0005:
+            j = i
+            while j < len(rms) and rms[j] < 0.0005:
+                j += 1
+            if (j - i) * 0.05 >= 0.30 and i > 0 and j < len(rms):
+                k = i - 1
+                while k >= 0 and rms[k] >= 0.008:
+                    k -= 1
+                burst_dur = (i - 1 - k) * 0.05
+                peak = max(rms[k + 1:i]) if k + 1 < i else 0.0
+                if 0 < burst_dur <= 0.85 and peak >= 0.02 and max(rms[j:]) >= 0.03:
+                    return f"tiếng vấp/ực đầu câu ở {i * 0.05:.2f}s"
+            i = j
+        else:
+            i += 1
+    return None
+
+
 def check(path: str, text: str) -> tuple[bool, str]:
+    glitch = leading_glitch(path)
+    if glitch:
+        return False, glitch
     heard_t = " ".join(t for _, _, t in transcribe(path))
     heard, script = words(heard_t), words(text)
     if not script:
         return True, "trống"
+    stut = stutters(heard, script)
     rep = repeats(heard, script)
     ratio = len(heard) / len(script)
     sim = difflib.SequenceMatcher(None, heard, script, autojunk=False).ratio()
+    if stut:
+        return False, f"đọc vấp lặp chữ: {', '.join(stut[:3])}"
     if len(rep) >= 2:
         return False, f"đọc lặp: {', '.join(rep[:3])}"
     if ratio > 1.25:

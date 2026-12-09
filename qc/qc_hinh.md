@@ -28,3 +28,4 @@ Mỗi dòng: câu đang đọc, hình bot đã làm, vì sao sai, nên làm gì.
 - Chống lặp ảnh: 1 ảnh (phông, đạo cụ hay tư thế nhân vật) lặp lại tối đa 3 lần trong cả video; hình phải liên quan sát kịch bản và liên tục. (08/12)
 - Nhân vật ngoài luồng: Cấm cho nhân vật không liên quan kịch bản (như fomo/*) xuất hiện (trừ mascot thương hiệu penguin/* và cụ Buffett buffett/* khi nói về tư duy đầu tư). Chỉ hiện nhãn tên gọn sạch ở gần sát đầu nhân vật khi có từ 2 người đứng cạnh nhau để dễ phân biệt. (08/12)
 - Chữ thẳng: Tuyệt đối không dựng chữ nghiêng cho nhãn chữ hay bảng tên, luôn để thẳng 0 độ cho sạch và dễ đọc. (09/12)
+- Khớp phông đời thực: Cảnh đời thực (phòng trọ, nhà cửa, đường phố, bàn ăn) tuyệt đối không dùng phông biểu đồ xanh trừu tượng; chỉ dùng phông biểu đồ/bảng cho cảnh phân tích số liệu. (09/12)
