@@ -117,8 +117,8 @@ def codex_text(prompt: str, timeout: int = 600) -> str:
         return ""
     work = Path(tempfile.mkdtemp(prefix="codex-txt-"))
     last = work / "last.txt"
-    subprocess.run(["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "-C", str(work), "-o", str(last), "--", prompt],
-                   capture_output=True, text=True, timeout=timeout)
+    subprocess.run(["codex", "exec", "--skip-git-repo-check", "-c", 'approval_policy="never"', "-s", "read-only", "-C", str(work), "-o", str(last), "--", prompt],
+                   capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
     return last.read_text(encoding="utf-8") if last.exists() else ""
 
 

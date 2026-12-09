@@ -266,8 +266,24 @@ def ask_json(prompt: str) -> dict:
     except Exception as ex:
         log(f"   ! GPT viết kịch bản lỗi, chuyển sang Gemini: {str(ex)[:200]}")
     cfg = V.load_cfg()
-    gem = P.Gemini(os.getenv("INSIGHT_GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY", ""))
-    return V.llm_json(gem, cfg, "Bạn là biên kịch video ngắn crypto tiếng Việt. Chỉ trả JSON.", prompt)
+    keys = []
+    for k in ("INSIGHT_GEMINI_API_KEY", "GEMINI_API_KEY", *(f"GEMINI_API_KEY{i}" for i in range(2, 10))):
+        v = os.getenv(k, "").strip()
+        if v and v not in keys:
+            keys.append(v)
+    for raw in os.getenv("GEMINI_API_KEYS", "").replace("\n", ",").split(","):
+        v = raw.strip()
+        if v and v not in keys:
+            keys.append(v)
+    last_ex = None
+    for key in keys or [""]:
+        try:
+            gem = P.Gemini(key)
+            return V.llm_json(gem, cfg, "Bạn là biên kịch video ngắn crypto tiếng Việt. Chỉ trả JSON.", prompt)
+        except Exception as ex:
+            last_ex = ex
+            log(f"   ! Gemini key lỗi, thử key dự phòng tiếp theo: {str(ex)[:150]}")
+    raise last_ex or RuntimeError("Không có GEMINI_API_KEY hợp lệ")
 
 
 def write_script(post: dict, did: str, notes: list[str] | None = None) -> dict:
