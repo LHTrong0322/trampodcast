@@ -21,11 +21,11 @@ Dưới đây là toàn bộ phụ đề kèm mốc giây [start -> end] của m
 
 {transcript}
 
-Hãy chọn ra tối đa 3 đến 4 đoạn highlight ĐÁNG XEM NHẤT để cắt ghép trực tiếp thành Short 35 đến 58 giây.
+Hãy chọn ra tối đa 3 đến 4 đoạn highlight ĐÁNG XEM NHẤT để cắt ghép trực tiếp thành Short (có thể dài 45 đến 120 giây, KHÔNG cắt cụt ý chỉ để ép dưới 60 giây).
 LUẬT BẮT BUỘC:
 1. 3 giây đầu PHẢI là câu hook mạnh (nỗi đau tiền bạc, nghịch lý, con số cụ thể, hoặc câu hỏi đánh thẳng vào người đi làm).
-2. Cấm cắt ghép nhảy cóc kiểu chỉ lấy plot twist mà thiếu nguyên nhân/giải thích khiến người xem ngơ ngác ("không hiểu gì cả").
-3. Mỗi Short phải trọn vẹn 1 bài học hoặc 1 công thức tài chính áp dụng được ngay.
+2. Cấm cắt ghép nhảy cóc hoặc ngắt ngang khi bài học chưa trọn vẹn. Mỗi Short phải trọn vẹn 1 bài học hoặc 1 công thức áp dụng được ngay.
+3. VÒNG LẶP 0 GIÂY (Loop): câu kết ở cuối Short phải nối mượt tự nhiên với câu mở ở giây 0 (vd câu hỏi dẫn hoặc vế đầu câu nối thẳng sang vế sau ở 0s) để tăng lượt xem lặp lại.
 4. Trả về JSON danh sách các Short, kèm điểm tự chấm của bot khán giả khó tính (chỉ giữ Short đạt >= 8.0 ở MỌI tiêu chí):
 {{
   "shorts": [
@@ -55,7 +55,7 @@ def filter_approved(candidates: list[dict]) -> list[dict]:
             continue
         cuts = item.get("cuts") or []
         dur = sum(max(0.0, float(b) - float(a)) for a, b in cuts)
-        if 25.0 <= dur <= 60.0:
+        if 30.0 <= dur <= 150.0:
             item["duration"] = round(dur, 1)
             kept.append(item)
     return kept
