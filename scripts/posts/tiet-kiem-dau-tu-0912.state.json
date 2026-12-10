@@ -1,8 +1,12 @@
 {
  "yt_id": "vwI_QK1AZck",
  "thumb_ok": true,
- "comments_done": [],
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
  "fb_id": "2227291031470744",
  "fb_caption_clean": true,
- "tiktok_vidiq_post": "76940784-53d2-4b4d-adfe-0f614f02bb35"
+ "tiktok_vidiq_post": "76940784-53d2-4b4d-adfe-0f614f02bb35",
+ "asr_removed": true
 }
