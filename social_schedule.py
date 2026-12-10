@@ -87,6 +87,39 @@ def tiktok_handoff(plan: dict, rel: dict, st: dict) -> str | None:
     return f"TikTok: đã gửi video + caption qua Telegram, Trọng đăng {thu} {vn:%d/%m} {vn:%H:%M}"
 
 
+def fb_long_upload(page: str, tok: str, path: Path, fb: dict) -> str:
+    """Đăng video dài lên Trang, hẹn giờ công khai. 10/12: video 302 MB gửi 1 lần bị Facebook trả lỗi rỗng,
+    nên tải theo từng mẩu (resumable: start, transfer, finish) như hướng dẫn của Facebook cho file lớn."""
+    url = f"https://graph-video.facebook.com/{FB}/{page}/videos"
+    size = path.stat().st_size
+    r = requests.post(url, data={"access_token": tok, "upload_phase": "start", "file_size": str(size)}, timeout=120)
+    if not r.ok:
+        raise RuntimeError(f"Facebook video dài (bắt đầu) lỗi {r.status_code}: {r.text[:300]}")
+    j = r.json()
+    sid, vid = j["upload_session_id"], j.get("video_id", "")
+    start, end = int(j["start_offset"]), int(j["end_offset"])
+    with open(path, "rb") as f:
+        while start < end:
+            f.seek(start)
+            chunk = f.read(end - start)
+            for k in range(3):
+                t = requests.post(url, data={"access_token": tok, "upload_phase": "transfer", "upload_session_id": sid,
+                                             "start_offset": str(start)},
+                                  files={"video_file_chunk": ("chunk.mp4", chunk, "application/octet-stream")}, timeout=600)
+                if t.ok:
+                    break
+                if k == 2:
+                    raise RuntimeError(f"Facebook video dài (tải mẩu {start}) lỗi {t.status_code}: {t.text[:300]}")
+                time.sleep(5 * (k + 1))
+            start, end = int(t.json()["start_offset"]), int(t.json()["end_offset"])
+    r = requests.post(url, data={"access_token": tok, "upload_phase": "finish", "upload_session_id": sid,
+                                 "title": fb.get("title", "")[:250], "description": SU.strip_links(fb["caption"])[:5000],
+                                 "published": "false", "scheduled_publish_time": str(fb["publish_unix"])}, timeout=300)
+    if not r.ok or not r.json().get("success", True):
+        raise RuntimeError(f"Facebook video dài (hoàn tất) lỗi {r.status_code}: {r.text[:300]}")
+    return vid
+
+
 def short_comment(plan: dict, posts: Path = Path("scripts/posts")) -> dict | None:
     """Trọng 23/11: short đăng lên YouTube LUÔN phải có bình luận. Kế hoạch không ghi thì máy tự tạo:
     câu hỏi kéo thảo luận + link Telegram (26/11: không gắn link YouTube, bị ẩn), đăng 5 phút sau giờ công khai."""
@@ -219,14 +252,7 @@ def post(plan_path: Path):
     fb = plan.get("facebook")
     if fb and not st.get("fb_id") and fb.get("item") == "long":   # video dài 16:9: video thường của Trang, hẹn giờ công khai
         page, tok = os.environ["FB_PAGE_ID"].strip(), os.environ["FB_PAGE_TOKEN"].strip()
-        with open(rel["long"], "rb") as f:
-            r = requests.post(f"https://graph-video.facebook.com/{FB}/{page}/videos", data={
-                "access_token": tok, "title": fb.get("title", "")[:250], "description": SU.strip_links(fb["caption"])[:5000],
-                "published": "false", "scheduled_publish_time": str(fb["publish_unix"])},
-                files={"source": ("video.mp4", f, "video/mp4")}, timeout=900)
-        if not r.ok:
-            raise RuntimeError(f"Facebook video dài đặt lịch lỗi: {r.text[:300]}")
-        st["fb_id"] = r.json().get("id", "")
+        st["fb_id"] = fb_long_upload(page, tok, Path(rel["long"]), fb)
         st["fb_caption_clean"] = True
         save()
         th = Path(fb["thumb"]) if fb.get("thumb") else rel.get("thumb")
