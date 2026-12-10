@@ -1,5 +1,8 @@
 {
- "comments_done": [],
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
  "replaced_yt": [
   "mGefTmE6SVo"
  ],
@@ -9,5 +12,6 @@
  "yt_id": "H61d_r4Y3jw",
  "thumb_ok": true,
  "fb_id": "1869477227431578",
- "fb_caption_clean": true
+ "fb_caption_clean": true,
+ "asr_removed": true
 }
