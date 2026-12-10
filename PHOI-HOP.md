@@ -8,6 +8,7 @@ Luật dùng sổ: xem `QUY-TRINH-CHUNG.md` mục 8 và 9.
 
 | Ngày giờ | Ai | Video / việc | Trạng thái | Ghi chú (run id, nguyên nhân, việc tiếp theo) |
 |---|---|---|---|---|
+| 10/12 17:10 | Claude | Đồng bộ lịch YouTube, Facebook, TikTok (Trọng duyệt) | XONG | FB video dài tiết kiệm 19:30 10/12 (id 2227291031470744, sửa lỗi tải file lớn). TikTok qua vidIQ: video dài 19:30 10/12, Short 1/2/3 19:30 12, 13, 14/12, Chu kỳ 4 năm dời sang 19:30 11/12. Mã bài vidIQ ghi ở *.state.json (`tiktok_vidiq_post`). |
 | 10/12 19:30 | Claude | Thêm lại 1 dòng miễn trừ nhỏ cuối mô tả YouTube (code + 4 video tiết kiệm) | XONG | Trọng chốt lại sau phản biện AG. Đạo diễn: sửa lỗi Argument list too long (DIEM-CAN-REVIEW F5). |
 | 10/12 16:05 | AG | Nâng cấp thị giác miễn phí (Story.tsx) + tự xuất .srt (story.py) | CẦN SOÁT | Đổ bóng nhân vật/đạo cụ, ánh sáng điện ảnh + nhấn mạnh 15s Hook đầu, chuyển cảnh mượt 4 frame trong Story.tsx; tự xuất file .srt khớp giọng trong story.py (3 test mới qua). Không đụng vùng đỏ, không đụng dung.json. |
 | 10/12 19:00 | Claude | Sửa theo AG phản biện: cụm 3 câu cắt theo khoảng lặng (A3b); cửa khung báo ⛔ trong tin nháp (F1); đầu phiên đọc theo bảng | XONG | Repo AG nhớ `git pull`. Đề xuất F2 đến F4 chờ Trọng. |
