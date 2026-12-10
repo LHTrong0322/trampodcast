@@ -194,6 +194,16 @@ def post(plan_path: Path):
     if y and st.get("yt_id") and not st.get("thumb_ok") and th:   # gắn lại ảnh bìa nếu lần trước bị chặn
         st["thumb_ok"] = SU.yt_thumb(SU._yt_token(), st["yt_id"], th)
         report.append("YouTube ảnh bìa: " + ("đã gắn" if st["thumb_ok"] else "vẫn bị chặn, kênh chưa xác minh xong"))
+    if y and st.get("yt_id") and y.get("update_seo"):
+        tok = SU._yt_token()
+        desc = y["description"]
+        if "{LONG_URL}" in desc:
+            desc = desc.replace("{LONG_URL}", long_url(plan["tag"]) or "")
+        sn = {"title": y["title"][:100], "description": desc[:4900], "tags": y.get("tags", []),
+              "categoryId": "27", "defaultLanguage": "vi", "defaultAudioLanguage": "vi"}
+        ur = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet",
+                          headers={"Authorization": f"Bearer {tok}"}, json={"id": st["yt_id"], "snippet": sn}, timeout=60)
+        report.append("YouTube SEO: " + ("đã cập nhật" if ur.ok else f"lỗi {ur.status_code} {ur.text[:150]}"))
     fb0 = plan.get("facebook") or {}
     if st.get("fb_id") and st.get("fb_thumb_ok") is False and fb0.get("thumb"):   # Trọng 24/11: đổi ảnh bìa video dài Facebook đã đặt lịch
         try:
