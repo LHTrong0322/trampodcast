@@ -1,0 +1,115 @@
+name: Dựng thử nghiệm Hybrid Brand (Ludo KOL)
+
+# Workflow tách biệt hoàn toàn với podcast 5:00 sáng và dialogue-render.
+# Thu âm giọng Gemini Ludo@kol từ Secrets, dựng video 16:9 bằng Remotion (không sub cứng),
+# gửi video / link tải về Telegram và lưu kèm file .srt vào Artifacts. KHÔNG tự đăng mạng xã hội.
+on:
+  push:
+    branches: [main]
+    paths: ["hybrid-test/run.json"]
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "ghi chú gửi kèm Telegram"
+        required: false
+        default: "10 Mô Hình Kinh Doanh Tự Động (Smart Penguin Brand - Ludo KOL)"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hybrid-brand-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+      GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+      GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+      GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+      GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+      GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+      GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+      GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cài thư viện và ffmpeg
+        run: |
+          pip install -q requests pyyaml
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
+      - name: Cài Remotion (dùng chung bộ thư viện của repo)
+        working-directory: remotion
+        run: npm ci --silent
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: hybrid-test/cache/tts_pro
+          key: hybrid-ludo-tts-${{ github.run_id }}
+          restore-keys: hybrid-ludo-tts-
+
+      - name: Thu giọng Gemini Ludo@kol và xuất file .srt
+        run: |
+          mkdir -p hybrid-test/out
+          set -o pipefail
+          python -u hybrid-test/swap_pro_voice.py --voice Ludo 2>&1 | tee hybrid-test/out/render.log
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: hybrid-test/cache/tts_pro
+          key: hybrid-ludo-tts-${{ github.run_id }}
+
+      - name: Dựng video dài 16:9 bằng Remotion (không sub cứng)
+        run: |
+          ln -sfn "$(pwd)/remotion/node_modules" hybrid-test/node_modules
+          cd hybrid-test
+          ./node_modules/.bin/remotion render src/index.ts HybridLong out/10-mo-hinh-smart-penguin-ludo.mp4 --props=storyboard_brand_pro.json --concurrency=4 --crf=23
+
+      - name: Gửi video và link tải về Telegram
+        env:
+          IN_NOTE: ${{ github.event.inputs.note }}
+        run: |
+          python - <<'EOF'
+          import json, os
+          from pathlib import Path
+          import insight_publish as PB
+          note = os.environ.get("IN_NOTE", "").strip()
+          if not note and Path("hybrid-test/run.json").exists():
+              note = json.loads(Path("hybrid-test/run.json").read_text(encoding="utf-8")).get("note", "")
+          cap = f"🎬 Bản Final giọng Gemini Ludo@kol (không sub cứng)\n{note}".strip()
+          PB.tg_video(Path("hybrid-test/out/10-mo-hinh-smart-penguin-ludo.mp4"), cap)
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-smart-penguin-ludo
+          path: |
+            hybrid-test/out/10-mo-hinh-smart-penguin-ludo.mp4
+            hybrid-test/out/10-mo-hinh-smart-penguin-ludo.srt
+            hybrid-test/storyboard_brand_pro.json
+          retention-days: 14
+
+      - name: Báo lỗi vào Telegram nếu thất bại
+        if: failure()
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Dựng Hybrid Brand (Ludo KOL) bị lỗi. Xem log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

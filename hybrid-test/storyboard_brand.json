@@ -1,0 +1,573 @@
+{
+  "title": "10 Mô Hình Kinh Doanh Tự Động (Smart Penguin Brand - Giọng Hải Đăng)",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "audio": "audio/full_haidang.mp3",
+  "duration": 890.06,
+  "shots": [
+    {
+      "id": "intro_1",
+      "kind": "clip",
+      "chapter": "Mở đầu",
+      "image": "assets/brand_long/intro1.jpg",
+      "zoom": "in",
+      "text": "Hãy thử tưởng tượng cảnh này. Sáng mở mắt ra, còn chưa kịp đánh răng hay pha ly cà phê sữa đá, bạn cầm điện thoại lên. và thấy hàng loạt thông báo \"Ting ting\" tiền đã chảy vào tài khoản từ một hệ thống bạn dựng lên từ nhiều tuần trước.",
+      "start": 0.0,
+      "dur": 12.49,
+      "subtitle": "Hãy thử tưởng tượng cảnh này. Sáng mở mắt ra, còn chưa kịp đánh răng hay pha ly cà phê sữa đá, bạn cầm điện thoại lên. và thấy hàng loạt thông báo \"Ting ting\" tiền đã chảy vào tài khoản từ một hệ thống bạn dựng lên từ nhiều tuần trước."
+    },
+    {
+      "id": "intro_2",
+      "kind": "clip",
+      "chapter": "Mở đầu",
+      "image": "assets/brand_long/intro2.jpg",
+      "zoom": "out",
+      "text": "Không có tin nhắn giục deadline từ sếp. Không có tiếng chuông báo thức ép bạn phải lao ra đường kẹt xe lúc 7 giờ sáng. Tiền đơn giản là. tự chảy về trong lúc bạn đang ngủ. Đó chính xác là cảm giác mà video này muốn nói tới. Hôm nay, mình sẽ bóc tách cho bạn 10 mô hình kinh doanh cực kỳ thực tế , không cần phải là chuyên gia công nghệ hay bỏ ra hàng tỷ đồng , nhưng đang giúp rất nhiều người bình thường tạo ra dòng tiền tự động từ vài chục đến cả trăm triệu mỗi tháng.",
+      "start": 12.49,
+      "dur": 24.67,
+      "subtitle": "Không có tin nhắn giục deadline từ sếp. Không có tiếng chuông báo thức ép bạn phải lao ra đường kẹt xe lúc 7 giờ sáng. Tiền đơn giản là. tự chảy về trong lúc bạn đang ngủ. Đó chính xác là cảm giác mà video này muốn nói tới. Hôm nay, mình sẽ bóc tách cho bạn 10 mô hình kinh doanh cực kỳ thực tế , không cần phải là chuyên gia công nghệ hay bỏ ra hàng tỷ đồng , nhưng đang giúp rất nhiều người bình thường tạo ra dòng tiền tự động từ vài chục đến cả trăm triệu mỗi tháng."
+    },
+    {
+      "id": "intro_board",
+      "kind": "board",
+      "chapter": "Mở đầu",
+      "title": "10 Mô Hình Dòng Tiền Tự Động",
+      "accent": "#2F7DE1",
+      "items": [
+        {
+          "badge": "#1 đến #8",
+          "title": "8 Cỗ Máy Tạo Dòng Tiền Thực Tế",
+          "sub": "Tự động hóa, cho thuê tài sản và đòn bẩy số"
+        },
+        {
+          "badge": "Đòn Tâm Lý",
+          "title": "1 Bí Mật 90% Người Bỏ Qua",
+          "sub": "Biến mô hình nghe nhàm chán thành máy kiếm tiền"
+        },
+        {
+          "badge": "Bí mật #9",
+          "title": "Cú Bẻ Lái Công Nghệ Mới",
+          "sub": "Chưa từng học lập trình vẫn bán được sản phẩm số",
+          "highlight": true
+        },
+        {
+          "badge": "Bí mật #10",
+          "title": "Mô Hình Chốt Hạ Bất Ngờ",
+          "sub": "Số vốn bỏ ra nhỏ hơn bạn nghĩ rất nhiều",
+          "highlight": true
+        }
+      ],
+      "text": "Nhưng khoan đã. Mình sẽ không chỉ liệt kê cho vui. Trong video này, mình sẽ chỉ ra một đòn tâm lý mà 90% người bình thường đều bỏ qua , thứ biến những mô hình nghe có vẻ \"nhàm chán\" thành cỗ máy kiếm tiền cực kỳ đáng gờm. Nên hãy xem hết video này, đặc biệt là mô hình số 9 , cú bẻ lái giúp người chưa từng học lập trình vẫn bán được website và phần mềm, và mô hình số 10 ở cuối sẽ khiến bạn cực kỳ bất ngờ vì số vốn bỏ ra nhỏ hơn bạn nghĩ rất nhiều. Đừng tua nhảy cóc nhé, vì chỉ khi bạn ghép cả 10 mảnh ghép này lại, bạn mới nhìn ra được công thức chung đứng đằng sau chúng. Trước khi vào số 1, nhớ bấm Like và Đăng ký kênh để lưu lại video này kẻo trôi mất nhé. Bắt đầu với mô hình đầu tiên!",
+      "start": 37.16,
+      "dur": 37.67,
+      "subtitle": "Nhưng khoan đã. Mình sẽ không chỉ liệt kê cho vui. Trong video này, mình sẽ chỉ ra một đòn tâm lý mà 90% người bình thường đều bỏ qua , thứ biến những mô hình nghe có vẻ \"nhàm chán\" thành cỗ máy kiếm tiền cực kỳ đáng gờm. Nên hãy xem hết video này, đặc biệt là mô hình số 9 , cú bẻ lái giúp người chưa từng học lập trình vẫn bán được website và phần mềm, và mô hình số 10 ở cuối sẽ khiến bạn cực kỳ bất ngờ vì số vốn bỏ ra nhỏ hơn bạn nghĩ rất nhiều. Đừng tua nhảy cóc nhé, vì chỉ khi bạn ghép cả 10 mảnh ghép này lại, bạn mới nhìn ra được công thức chung đứng đằng sau chúng. Trước khi vào số 1, nhớ bấm Like và Đăng ký kênh để lưu lại video này kẻo trôi mất nhé. Bắt đầu với mô hình đầu tiên!"
+    },
+    {
+      "id": "m01_scene",
+      "kind": "clip",
+      "chapter": "Số 1 / 10",
+      "image": "assets/brand_long/s01.jpg",
+      "zoom": "in",
+      "text": "Số 1: Máy pha cà phê hạt tự động. Cứ 7 giờ sáng bước ra đường là thấy ai cũng cầm một ly cà phê trên tay , nói dân mình là \"đạo cà phê\" cũng chẳng sai chút nào. Nhưng sự thật thú vị là: bạn không nhất thiết phải bỏ ra 300 đến 500 triệu thuê mặt bằng, decor quán đẹp, rồi đau đầu quản lý nhân viên mới bước chân vào ngành cà phê được. Hiện nay, các dòng máy pha cà phê hạt tự động cho phép phục vụ một ly cà phê pha máy chuẩn vị mà gần như không cần bóng dáng con người. Việc của bạn là tìm một vị trí có lưu lượng người qua lại đều đặn mỗi ngày: sảnh chung cư đông dân, tòa nhà văn phòng, bệnh viện, trường đại học, hay các khu công nghiệp lớn. Khách hàng bước tới, bấm chọn món trên màn hình, quét mã QR code thanh toán, đợi chưa đầy một phút là có ngay ly cà phê nóng hổi hoặc cà phê đá mang đi , không phải xếp hàng, không tốn phí ship, cũng chẳng cần chờ barista pha chế. Cỗ máy lo toàn bộ khâu bán hàng và pha chế. Việc duy nhất của bạn là định kỳ 1 đến 2 ngày qua nạp thêm hạt, sữa, ly giấy và vệ sinh máy.",
+      "start": 74.83,
+      "dur": 53.53,
+      "subtitle": "Số 1: Máy pha cà phê hạt tự động. Cứ 7 giờ sáng bước ra đường là thấy ai cũng cầm một ly cà phê trên tay , nói dân mình là \"đạo cà phê\" cũng chẳng sai chút nào. Nhưng sự thật thú vị là: bạn không nhất thiết phải bỏ ra 300 đến 500 triệu thuê mặt bằng, decor quán đẹp, rồi đau đầu quản lý nhân viên mới bước chân vào ngành cà phê được. Hiện nay, các dòng máy pha cà phê hạt tự động cho phép phục vụ một ly cà phê pha máy chuẩn vị mà gần như không cần bóng dáng con người. Việc của bạn là tìm một vị trí có lưu lượng người qua lại đều đặn mỗi ngày: sảnh chung cư đông dân, tòa nhà văn phòng, bệnh viện, trường đại học, hay các khu công nghiệp lớn. Khách hàng bước tới, bấm chọn món trên màn hình, quét mã QR code thanh toán, đợi chưa đầy một phút là có ngay ly cà phê nóng hổi hoặc cà phê đá mang đi , không phải xếp hàng, không tốn phí ship, cũng chẳng cần chờ barista pha chế. Cỗ máy lo toàn bộ khâu bán hàng và pha chế. Việc duy nhất của bạn là định kỳ 1 đến 2 ngày qua nạp thêm hạt, sữa, ly giấy và vệ sinh máy."
+    },
+    {
+      "id": "m01_board",
+      "kind": "board",
+      "chapter": "Số 1 / 10",
+      "title": "Bài Học Tâm Lý #1: Tiện Lợi & Tốc Độ",
+      "accent": "#D97706",
+      "items": [
+        {
+          "badge": "Vị trí vàng",
+          "title": "Sảnh Chung Cư, Văn Phòng, Bệnh Viện",
+          "sub": "Nơi có lưu lượng người qua lại đều đặn 7h sáng"
+        },
+        {
+          "badge": "Vận hành",
+          "title": "Quét QR, Pha Trong 45 Giây",
+          "sub": "Không nhân viên, 1 đến 2 ngày nạp hạt 1 lần"
+        },
+        {
+          "badge": "Đòn tâm lý",
+          "title": "Khách Trả Tiền Cho Tốc Độ",
+          "sub": "Sắp trễ giờ làm thì sự tiện lợi quan trọng hơn tất cả",
+          "highlight": true
+        },
+        {
+          "badge": "Đòn bẩy",
+          "title": "Cỗ Máy Chạy 24/7",
+          "sub": "Đóng gói sự tiện lợi để tự bán ngay cả khi bạn ở nhà",
+          "highlight": true
+        }
+      ],
+      "text": "Và đây chính là bài học tâm lý đầu tiên: Khách hàng không phải lúc nào cũng trả tiền cho sản phẩm ngon nhất. Lúc 7 giờ 30 sáng sắp trễ giờ làm, họ trả tiền cho sự tiện lợi và tốc độ. Khi bạn đóng gói được sự tiện lợi đó vào một cỗ máy chạy 24/7 ngay cả khi bạn đang ở nhà, bài toán lợi nhuận bắt đầu trở nên cực kỳ hấp dẫn.",
+      "start": 128.36,
+      "dur": 18.81,
+      "subtitle": "Và đây chính là bài học tâm lý đầu tiên: Khách hàng không phải lúc nào cũng trả tiền cho sản phẩm ngon nhất. Lúc 7 giờ 30 sáng sắp trễ giờ làm, họ trả tiền cho sự tiện lợi và tốc độ. Khi bạn đóng gói được sự tiện lợi đó vào một cỗ máy chạy 24/7 ngay cả khi bạn đang ở nhà, bài toán lợi nhuận bắt đầu trở nên cực kỳ hấp dẫn."
+    },
+    {
+      "id": "m02_scene",
+      "kind": "clip",
+      "chapter": "Số 2 / 10",
+      "image": "assets/brand_long/s02.jpg",
+      "zoom": "out",
+      "text": "Số 2: Bán Bản đồ du lịch tương tác và Cẩm nang insights địa phương. Nghe cái tên bán bản đồ có vẻ chán ngắt và chẳng liên quan gì đến kiếm tiền, đúng không? Nhưng khoan, hãy nghĩ tới cảm giác của hàng triệu người mỗi khi chuẩn bị đi du lịch Đà Lạt, Phú Quốc, Hội An hay Sa Pa. Ai cũng sợ nhất cảnh mất cả tuần lướt mạng tìm chỗ ở, rồi tới nơi thì dính homestay ảnh một đằng phòng một nẻo, ăn trúng quán chặt chém, hay tốn tiền vào mấy điểm check-in nhạt nhẽo. Thứ họ thực sự khao khát là một tấm bản đồ đã lọc sẵn toàn bộ homestay và resort đẹp, quán ăn ngon đúng gu dân bản địa, quán cà phê view xịn và những địa điểm vui chơi thực sự đáng tiền, kèm lịch trình đi lại hợp lý, chỉ cần mở điện thoại lên là đi thẳng tới nơi. Bạn chỉ cần tổng hợp bộ insights thật chất lượng và thiết kế thành một bản đồ tương tác đẹp mắt một lần duy nhất, sau đó gắn lên trang bán hàng tự động thanh toán bằng mã QR code. Khách đi du lịch thấy hay, bấm mua và chuyển khoản lúc 11 giờ đêm hay 6 giờ sáng, hệ thống tự động gửi link bản đồ ngay lập tức. Bạn không cần kho hàng, không cần tư vấn từng người, thậm chí còn có thể gắn thêm link đặt phòng homestay hay resort đẹp để nhận hoa hồng. Tiền cứ thế tự động chảy về tài khoản ngay cả trong lúc bạn đang ngủ.",
+      "start": 147.17,
+      "dur": 64.37,
+      "subtitle": "Số 2: Bán Bản đồ du lịch tương tác và Cẩm nang insights địa phương. Nghe cái tên bán bản đồ có vẻ chán ngắt và chẳng liên quan gì đến kiếm tiền, đúng không? Nhưng khoan, hãy nghĩ tới cảm giác của hàng triệu người mỗi khi chuẩn bị đi du lịch Đà Lạt, Phú Quốc, Hội An hay Sa Pa. Ai cũng sợ nhất cảnh mất cả tuần lướt mạng tìm chỗ ở, rồi tới nơi thì dính homestay ảnh một đằng phòng một nẻo, ăn trúng quán chặt chém, hay tốn tiền vào mấy điểm check-in nhạt nhẽo. Thứ họ thực sự khao khát là một tấm bản đồ đã lọc sẵn toàn bộ homestay và resort đẹp, quán ăn ngon đúng gu dân bản địa, quán cà phê view xịn và những địa điểm vui chơi thực sự đáng tiền, kèm lịch trình đi lại hợp lý, chỉ cần mở điện thoại lên là đi thẳng tới nơi. Bạn chỉ cần tổng hợp bộ insights thật chất lượng và thiết kế thành một bản đồ tương tác đẹp mắt một lần duy nhất, sau đó gắn lên trang bán hàng tự động thanh toán bằng mã QR code. Khách đi du lịch thấy hay, bấm mua và chuyển khoản lúc 11 giờ đêm hay 6 giờ sáng, hệ thống tự động gửi link bản đồ ngay lập tức. Bạn không cần kho hàng, không cần tư vấn từng người, thậm chí còn có thể gắn thêm link đặt phòng homestay hay resort đẹp để nhận hoa hồng. Tiền cứ thế tự động chảy về tài khoản ngay cả trong lúc bạn đang ngủ."
+    },
+    {
+      "id": "m02_board",
+      "kind": "board",
+      "chapter": "Số 2 / 10",
+      "title": "Bài Học Tâm Lý #2: Bán Sự Rõ Ràng",
+      "accent": "#059669",
+      "items": [
+        {
+          "badge": "Insights du lịch",
+          "title": "Homestay, Resort Đẹp & Quán Ăn Ngon",
+          "sub": "Ghim sẵn điểm vui chơi đáng tiền, view xịn, né bẫy chặt chém"
+        },
+        {
+          "badge": "Tự động 24/7",
+          "title": "Làm 1 Lần, Hệ Thống Tự Giao Link",
+          "sub": "Khách quét QR lúc nửa đêm hay sáng sớm đều nhận bản đồ ngay"
+        },
+        {
+          "badge": "Đòn tâm lý",
+          "title": "Khách Mua Sự Rõ Ràng & Yên Tâm",
+          "sub": "Biết chính xác ở đâu đẹp, ăn gì ngon mà không tốn công thử sai",
+          "highlight": true
+        },
+        {
+          "badge": "Tiền về khi ngủ",
+          "title": "Bán Bản Đồ + Hoa Hồng Đặt Phòng",
+          "sub": "Không kho hàng, không tư vấn tay, tiền tự chảy về lúc bạn ngủ",
+          "highlight": true
+        }
+      ],
+      "text": "Đòn tâm lý ở đây là gì? Khách hàng không mua bản đồ vì họ đam mê địa lý. Họ mua sự rõ ràng và cảm giác yên tâm. Họ sẵn sàng trả vài chục đến vài trăm nghìn để biết chính xác nên ở đâu đẹp, ăn gì ngon, chơi chỗ nào đáng tiền mà không phải tốn thời gian thử sai. Và đó là lý do một sản phẩm số làm một lần lại biến thành cỗ máy kiếm tiền tự động cực kỳ bền bỉ.",
+      "start": 211.54,
+      "dur": 20.11,
+      "subtitle": "Đòn tâm lý ở đây là gì? Khách hàng không mua bản đồ vì họ đam mê địa lý. Họ mua sự rõ ràng và cảm giác yên tâm. Họ sẵn sàng trả vài chục đến vài trăm nghìn để biết chính xác nên ở đâu đẹp, ăn gì ngon, chơi chỗ nào đáng tiền mà không phải tốn thời gian thử sai. Và đó là lý do một sản phẩm số làm một lần lại biến thành cỗ máy kiếm tiền tự động cực kỳ bền bỉ."
+    },
+    {
+      "id": "m03_scene",
+      "kind": "clip",
+      "chapter": "Số 3 / 10",
+      "image": "assets/brand_long/s03.jpg",
+      "zoom": "in",
+      "text": "Số 3: Máy bán kem tươi và kẹo bông gòn robot tự động. Nghe có vẻ hơi giống phim viễn tưởng, nhưng cứ cuối tuần ra các trung tâm thương mại lớn, phố đi bộ hay khu vui chơi trẻ em, bạn sẽ thấy những cỗ máy này luôn có người đứng vây quanh. Hãy tưởng tượng một gia đình dẫn con đi chơi, hoặc một nhóm bạn Gen Z đi dạo. Họ bước tới trước một cỗ máy sáng rực, tự bấm chọn vị kem, chọn loại sốt, chọn topping, hoặc chọn hình dáng cây kẹo bông gòn, quét mã QR code. rồi đứng nhìn cánh tay robot bên trong tự động biểu diễn và làm ra thành phẩm ngay trước mắt. Thay vì phải thuê cả một cửa hàng lớn, trả lương cho 3 đến 4 nhân viên đứng ca, bạn thu gọn toàn bộ trải nghiệm đó vào chưa đầy 2 mét vuông sàn.",
+      "start": 231.65,
+      "dur": 36.39,
+      "subtitle": "Số 3: Máy bán kem tươi và kẹo bông gòn robot tự động. Nghe có vẻ hơi giống phim viễn tưởng, nhưng cứ cuối tuần ra các trung tâm thương mại lớn, phố đi bộ hay khu vui chơi trẻ em, bạn sẽ thấy những cỗ máy này luôn có người đứng vây quanh. Hãy tưởng tượng một gia đình dẫn con đi chơi, hoặc một nhóm bạn Gen Z đi dạo. Họ bước tới trước một cỗ máy sáng rực, tự bấm chọn vị kem, chọn loại sốt, chọn topping, hoặc chọn hình dáng cây kẹo bông gòn, quét mã QR code. rồi đứng nhìn cánh tay robot bên trong tự động biểu diễn và làm ra thành phẩm ngay trước mắt. Thay vì phải thuê cả một cửa hàng lớn, trả lương cho 3 đến 4 nhân viên đứng ca, bạn thu gọn toàn bộ trải nghiệm đó vào chưa đầy 2 mét vuông sàn."
+    },
+    {
+      "id": "m03_board",
+      "kind": "board",
+      "chapter": "Số 3 / 10",
+      "title": "Bài Học Tâm Lý #3: Bán Trải Nghiệm",
+      "accent": "#DB2777",
+      "items": [
+        {
+          "badge": "Điểm đặt",
+          "title": "TTTM, Phố Đi Bộ, Khu Vui Chơi",
+          "sub": "Nơi gia đình và Gen Z sẵn sàng chi cho niềm vui"
+        },
+        {
+          "badge": "Tối ưu",
+          "title": "Gói Gọn Dưới 2 Mét Vuông",
+          "sub": "Không cần mặt bằng lớn hay 3 đến 4 nhân viên đứng ca"
+        },
+        {
+          "badge": "Đòn tâm lý",
+          "title": "Tự Chọn + Xem Robot Biểu Diễn",
+          "sub": "Tạo cảm giác món đồ được làm riêng cho mình",
+          "highlight": true
+        },
+        {
+          "badge": "Giá trị",
+          "title": "Trả Cao Hơn Cho Giải Trí",
+          "sub": "Phụ huynh mua cho con vui, giới trẻ mua quay clip",
+          "highlight": true
+        }
+      ],
+      "text": "Và đây là điểm ăn tiền về tâm lý: Khả năng tự chọn và được xem quá trình tạo ra sản phẩm khiến khách hàng cảm thấy món đồ đó được làm riêng cho họ. Bạn không chỉ bán một cây kem 25 đến 30 nghìn. Bạn đang bán một trải nghiệm giải trí , thứ mà phụ huynh sẵn sàng rút ví cho con vui, còn giới trẻ thì sẵn sàng mua để quay một chiếc clip đăng TikTok. Và sự thật là: người ta luôn sẵn sàng trả giá cao hơn nhiều cho trải nghiệm so với một sản phẩm bình thường.",
+      "start": 268.04,
+      "dur": 24.51,
+      "subtitle": "Và đây là điểm ăn tiền về tâm lý: Khả năng tự chọn và được xem quá trình tạo ra sản phẩm khiến khách hàng cảm thấy món đồ đó được làm riêng cho họ. Bạn không chỉ bán một cây kem 25 đến 30 nghìn. Bạn đang bán một trải nghiệm giải trí , thứ mà phụ huynh sẵn sàng rút ví cho con vui, còn giới trẻ thì sẵn sàng mua để quay một chiếc clip đăng TikTok. Và sự thật là: người ta luôn sẵn sàng trả giá cao hơn nhiều cho trải nghiệm so với một sản phẩm bình thường."
+    },
+    {
+      "id": "m04_scene",
+      "kind": "clip",
+      "chapter": "Số 4 / 10",
+      "image": "assets/brand_long/s04.jpg",
+      "zoom": "out",
+      "text": "Số 4: Cho thuê Thiết bị, Dụng cụ và Đồ chơi chuyên dụng. Bây giờ mình chuyển sang một mô hình cực kỳ dễ bắt đầu từ chính những thứ người xung quanh đang thèm dùng mỗi cuối tuần , nhưng chẳng ai muốn bỏ cả đống tiền ra mua. Hãy nhìn vào hai nhóm nhu cầu cực mạnh hiện nay. Nhóm đầu tiên là đồ du lịch và trải nghiệm: Cuối tuần muốn lên Đà Lạt, Tà Xùa hay ra biển cắm trại? Cần trọn bộ lều trại camping, bàn ghế xếp, đèn, bếp nướng. Muốn đi du lịch quay vlog, chụp ảnh xịn? Cần máy ảnh, ống kính, gimbal, flycam trị giá vài chục triệu. Hay muốn làm một chuyến chạy đèo Tây Bắc thật \"cháy\"? Cần một chiếc moto phượt ngon lành. Thử hỏi có mấy ai bỏ ra cả trăm triệu mua đủ bộ đồ chơi đó về. rồi một năm chỉ đi được 2 đến 3 chuyến? Nhóm thứ hai là máy móc gia dụng và thi công: Nhà muốn giặt bộ ghế sofa, xịt rửa mảng rong rêu ngoài sân bằng máy rửa xe cao áp, khoan tường lắp kệ bằng máy khoan chuyên dụng, hay đội thợ nhỏ cần máy hút bụi công nghiệp, máy cắt cho vài ngày làm công trình rồi thôi. Mua mới thì vừa tốn 5 đến 15 triệu, vừa chật nhà. Đó là lý do mô hình cho thuê thiết bị chuyên dụng âm thầm hái ra tiền cực tốt. Bạn chọn một ngách mình hiểu nhất , đồ camping, máy ảnh flycam, xe moto phượt, hay dụng cụ dọn nhà sửa chữa , đầu tư mua đồ một lần, sau đó cho thuê quay vòng theo ngày hoặc theo chuyến từ vài trăm nghìn đến cả triệu đồng. Khách đặt lịch online, thanh toán tiền thuê và đặt cọc qua mã QR code, giao nhận gọn gàng. Chỉ vài chục lượt thuê là món đồ tự thu hồi vốn, còn tài sản vẫn ở đó tiếp tục đẻ ra dòng tiền hết cuối tuần này sang mùa du lịch khác.",
+      "start": 292.55,
+      "dur": 80.8,
+      "subtitle": "Số 4: Cho thuê Thiết bị, Dụng cụ và Đồ chơi chuyên dụng. Bây giờ mình chuyển sang một mô hình cực kỳ dễ bắt đầu từ chính những thứ người xung quanh đang thèm dùng mỗi cuối tuần , nhưng chẳng ai muốn bỏ cả đống tiền ra mua. Hãy nhìn vào hai nhóm nhu cầu cực mạnh hiện nay. Nhóm đầu tiên là đồ du lịch và trải nghiệm: Cuối tuần muốn lên Đà Lạt, Tà Xùa hay ra biển cắm trại? Cần trọn bộ lều trại camping, bàn ghế xếp, đèn, bếp nướng. Muốn đi du lịch quay vlog, chụp ảnh xịn? Cần máy ảnh, ống kính, gimbal, flycam trị giá vài chục triệu. Hay muốn làm một chuyến chạy đèo Tây Bắc thật \"cháy\"? Cần một chiếc moto phượt ngon lành. Thử hỏi có mấy ai bỏ ra cả trăm triệu mua đủ bộ đồ chơi đó về. rồi một năm chỉ đi được 2 đến 3 chuyến? Nhóm thứ hai là máy móc gia dụng và thi công: Nhà muốn giặt bộ ghế sofa, xịt rửa mảng rong rêu ngoài sân bằng máy rửa xe cao áp, khoan tường lắp kệ bằng máy khoan chuyên dụng, hay đội thợ nhỏ cần máy hút bụi công nghiệp, máy cắt cho vài ngày làm công trình rồi thôi. Mua mới thì vừa tốn 5 đến 15 triệu, vừa chật nhà. Đó là lý do mô hình cho thuê thiết bị chuyên dụng âm thầm hái ra tiền cực tốt. Bạn chọn một ngách mình hiểu nhất , đồ camping, máy ảnh flycam, xe moto phượt, hay dụng cụ dọn nhà sửa chữa , đầu tư mua đồ một lần, sau đó cho thuê quay vòng theo ngày hoặc theo chuyến từ vài trăm nghìn đến cả triệu đồng. Khách đặt lịch online, thanh toán tiền thuê và đặt cọc qua mã QR code, giao nhận gọn gàng. Chỉ vài chục lượt thuê là món đồ tự thu hồi vốn, còn tài sản vẫn ở đó tiếp tục đẻ ra dòng tiền hết cuối tuần này sang mùa du lịch khác."
+    },
+    {
+      "id": "m04_board",
+      "kind": "board",
+      "chapter": "Số 4 / 10",
+      "title": "Quy Luật Vàng #4: Quyền Sử Dụng",
+      "accent": "#0284C7",
+      "items": [
+        {
+          "badge": "Nhóm 1",
+          "title": "Đồ Du Lịch & Trải Nghiệm",
+          "sub": "Lều camping, flycam, máy ảnh, moto phượt cuối tuần"
+        },
+        {
+          "badge": "Nhóm 2",
+          "title": "Máy Móc Gia Dụng & Thi Công",
+          "sub": "Máy giặt sofa, máy rửa xe cao áp, máy khoan chuyên dụng"
+        },
+        {
+          "badge": "Quy luật vàng",
+          "title": "Quyền Sử Dụng > Quyền Sở Hữu",
+          "sub": "Dùng đồ xịn đúng lúc cần rồi trả lại, không tốn chỗ cất",
+          "highlight": true
+        },
+        {
+          "badge": "Dòng tiền",
+          "title": "Đầu Tư 1 Lần, Thu Tiền Lặp Lại",
+          "sub": "Vài chục lượt thuê là hoàn vốn, tài sản vẫn sinh lời",
+          "highlight": true
+        }
+      ],
+      "text": "Đây chính là quy luật vàng của ngành cho thuê: Người hiện đại ngày càng sẵn sàng trả tiền cho quyền sử dụng hơn là quyền sở hữu. Họ không muốn ôm một đống đồ đắt tiền vừa tốn chỗ cất, vừa mất giá, vừa tốn công bảo dưỡng , họ chỉ muốn dùng đồ xịn đúng lúc cần, rồi trả lại nhẹ tênh. Và người đứng ra cho họ thuê chính là người thu tiền lặp đi lặp lại.",
+      "start": 373.35,
+      "dur": 17.87,
+      "subtitle": "Đây chính là quy luật vàng của ngành cho thuê: Người hiện đại ngày càng sẵn sàng trả tiền cho quyền sử dụng hơn là quyền sở hữu. Họ không muốn ôm một đống đồ đắt tiền vừa tốn chỗ cất, vừa mất giá, vừa tốn công bảo dưỡng , họ chỉ muốn dùng đồ xịn đúng lúc cần, rồi trả lại nhẹ tênh. Và người đứng ra cho họ thuê chính là người thu tiền lặp đi lặp lại."
+    },
+    {
+      "id": "m05_scene",
+      "kind": "clip",
+      "chapter": "Số 5 / 10",
+      "image": "assets/brand_long/s05.jpg",
+      "zoom": "in",
+      "text": "Số 5: Kinh doanh Print-on-Demand , In theo yêu cầu. Rất nhiều anh em muốn bán áo thun, ốp lưng hay đồ lưu niệm nhưng lại sợ cảnh bỏ cả trăm triệu ôm 500 cái áo về rồi. bán không được, nằm đắp chiếu nhìn đống hàng tồn. Với mô hình Print-on-Demand, hay gọi tắt là POD, bạn bỏ qua hoàn toàn rủi ro đó. Bạn chỉ cần tập trung vào phần thiết kế , tự làm hoặc thuê thiết kế , rồi đăng mẫu lên các nền tảng bán hàng, từ thị trường quốc tế như Mỹ, châu Âu qua Etsy, Amazon, TikTok Shop, cho đến kết nối thẳng với các xưởng in POD trong nước để bán cho tệp khách hàng ngách. Chiếc áo chỉ thực sự được mang đi in sau khi khách hàng đã bấm mua và trả tiền. Lúc đó, đơn hàng tự động đẩy về xưởng. Xưởng lo từ A đến Z: in ấn, đóng gói, giao hàng đến tận tay người mua. Bạn chỉ việc hưởng phần chênh lệch giữa giá bán và chi phí gốc. Điều này có nghĩa là gì? Tài sản lớn nhất của bạn không phải là nhà xưởng hay hàng tồn kho, mà là chính những file thiết kế. Một mẫu thiết kế bắt trúng tâm lý một ngách khách hàng có thể nằm đó trên mạng suốt nhiều tháng, thậm chí nhiều năm, và đều đặn mang về đơn hàng mà bạn chưa từng chạm tay vào chiếc áo nào.",
+      "start": 391.22,
+      "dur": 60.43,
+      "subtitle": "Số 5: Kinh doanh Print-on-Demand , In theo yêu cầu. Rất nhiều anh em muốn bán áo thun, ốp lưng hay đồ lưu niệm nhưng lại sợ cảnh bỏ cả trăm triệu ôm 500 cái áo về rồi. bán không được, nằm đắp chiếu nhìn đống hàng tồn. Với mô hình Print-on-Demand, hay gọi tắt là POD, bạn bỏ qua hoàn toàn rủi ro đó. Bạn chỉ cần tập trung vào phần thiết kế , tự làm hoặc thuê thiết kế , rồi đăng mẫu lên các nền tảng bán hàng, từ thị trường quốc tế như Mỹ, châu Âu qua Etsy, Amazon, TikTok Shop, cho đến kết nối thẳng với các xưởng in POD trong nước để bán cho tệp khách hàng ngách. Chiếc áo chỉ thực sự được mang đi in sau khi khách hàng đã bấm mua và trả tiền. Lúc đó, đơn hàng tự động đẩy về xưởng. Xưởng lo từ A đến Z: in ấn, đóng gói, giao hàng đến tận tay người mua. Bạn chỉ việc hưởng phần chênh lệch giữa giá bán và chi phí gốc. Điều này có nghĩa là gì? Tài sản lớn nhất của bạn không phải là nhà xưởng hay hàng tồn kho, mà là chính những file thiết kế. Một mẫu thiết kế bắt trúng tâm lý một ngách khách hàng có thể nằm đó trên mạng suốt nhiều tháng, thậm chí nhiều năm, và đều đặn mang về đơn hàng mà bạn chưa từng chạm tay vào chiếc áo nào."
+    },
+    {
+      "id": "m05_board",
+      "kind": "board",
+      "chapter": "Số 5 / 10",
+      "title": "Đòn Bẩy Số #5: Print-on-Demand",
+      "accent": "#7C3AED",
+      "items": [
+        {
+          "badge": "Rủi ro 0đ",
+          "title": "Không Ôm Hàng Tồn Kho",
+          "sub": "Chỉ mang đi in sau khi khách đã bấm mua và trả tiền"
+        },
+        {
+          "badge": "Tự động",
+          "title": "Xưởng Lo Từ A Đến Z",
+          "sub": "In ấn, đóng gói, giao hàng đến tận tay người mua"
+        },
+        {
+          "badge": "Tài sản thật",
+          "title": "Chính Là File Thiết Kế",
+          "sub": "1 mẫu trúng gu ngách có thể ra đơn nhiều tháng, nhiều năm",
+          "highlight": true
+        },
+        {
+          "badge": "Tư duy",
+          "title": "Xây Thư Viện Tài Sản Số",
+          "sub": "Tự đi kiếm tiền sau khi bạn đã làm xong phần thiết kế",
+          "highlight": true
+        }
+      ],
+      "text": "Đó gọi là đòn bẩy số. Bạn không xây một xưởng may , bạn đang xây một thư viện tài sản tự đi kiếm tiền sau khi bạn đã làm xong việc.",
+      "start": 451.65,
+      "dur": 7.03,
+      "subtitle": "Đó gọi là đòn bẩy số. Bạn không xây một xưởng may , bạn đang xây một thư viện tài sản tự đi kiếm tiền sau khi bạn đã làm xong việc."
+    },
+    {
+      "id": "m06_scene",
+      "kind": "clip",
+      "chapter": "Số 6 / 10",
+      "image": "assets/brand_long/s06.jpg",
+      "zoom": "out",
+      "text": "Số 6: Kho lưu trữ mini tự quản , Self-Storage. Nghe thì có vẻ lạ, nhưng cứ nhìn quanh mấy khu chung cư nội đô là bạn thấy ngay vấn đề: nhà ngày càng đắt và chật, trong khi đồ đạc thì cứ mua thêm mỗi năm. Nhưng tệp khách hàng chịu chi nhất cho mô hình này thậm chí còn không phải các gia đình dọn nhà , mà là hàng trăm nghìn chủ shop bán hàng online. Rất nhiều người bán Shopee, TikTok Shop muốn có chỗ cất hàng gọn gàng, sạch sẽ, nhưng thuê nguyên một mặt bằng hay nhà nguyên căn thì quá tốn kém. Đó là lúc kho lưu trữ mini tự quản lên ngôi: bạn thuê một mặt bằng rộng ở tầng hầm, hẻm lớn hoặc khu vực giá mềm, chia thành hàng chục ô kho nhỏ từ 2 đến 10 mét vuông, gắn camera, hệ thống khóa điện tử và cho thuê theo tháng. Khách cần cất đồ hay lấy hàng thì tự quét mã QR code hoặc bấm mã PIN ra vào 24/7. Không cần nhân viên trông coi từng giờ, không cần bán sản phẩm gì cả , bạn chỉ thu tiền thuê đều đặn mỗi tháng.",
+      "start": 458.68,
+      "dur": 50.87,
+      "subtitle": "Số 6: Kho lưu trữ mini tự quản , Self-Storage. Nghe thì có vẻ lạ, nhưng cứ nhìn quanh mấy khu chung cư nội đô là bạn thấy ngay vấn đề: nhà ngày càng đắt và chật, trong khi đồ đạc thì cứ mua thêm mỗi năm. Nhưng tệp khách hàng chịu chi nhất cho mô hình này thậm chí còn không phải các gia đình dọn nhà , mà là hàng trăm nghìn chủ shop bán hàng online. Rất nhiều người bán Shopee, TikTok Shop muốn có chỗ cất hàng gọn gàng, sạch sẽ, nhưng thuê nguyên một mặt bằng hay nhà nguyên căn thì quá tốn kém. Đó là lúc kho lưu trữ mini tự quản lên ngôi: bạn thuê một mặt bằng rộng ở tầng hầm, hẻm lớn hoặc khu vực giá mềm, chia thành hàng chục ô kho nhỏ từ 2 đến 10 mét vuông, gắn camera, hệ thống khóa điện tử và cho thuê theo tháng. Khách cần cất đồ hay lấy hàng thì tự quét mã QR code hoặc bấm mã PIN ra vào 24/7. Không cần nhân viên trông coi từng giờ, không cần bán sản phẩm gì cả , bạn chỉ thu tiền thuê đều đặn mỗi tháng."
+    },
+    {
+      "id": "m06_board",
+      "kind": "board",
+      "chapter": "Số 6 / 10",
+      "title": "Hạ Tầng Thầm Lặng #6: Kho Mini Tự Quản",
+      "accent": "#EA580C",
+      "items": [
+        {
+          "badge": "Tệp chịu chi",
+          "title": "Chủ Shop Online & Cư Dân Nội Đô",
+          "sub": "Cần chỗ cất hàng gọn sạch mà không phải thuê nhà nguyên căn"
+        },
+        {
+          "badge": "Vận hành",
+          "title": "Khóa Điện Tử QR / PIN 24/7",
+          "sub": "Chia ô 2 đến 10 m2, gắn camera, không cần người trông"
+        },
+        {
+          "badge": "Đòn tâm lý",
+          "title": "Giải Pháp Cho Sự Chật Chội",
+          "sub": "Giúp chủ shop nhỏ vận hành nhẹ đầu hơn mỗi ngày",
+          "highlight": true
+        },
+        {
+          "badge": "Bền vững",
+          "title": "Khách Rất Ngại Chuyển Kho",
+          "sub": "Dòng tiền thuê lặp lại đều đặn tháng này qua tháng khác",
+          "highlight": true
+        }
+      ],
+      "text": "Đòn tâm lý ở đây cực kỳ rõ ràng: Bạn không bán mấy mét vuông tường gạch. Bạn bán giải pháp cho sự chật chội , và trở thành \"hạ tầng thầm lặng\" giúp mấy chủ shop nhỏ vận hành nhẹ đầu hơn. Một khi khách đã dọn cả đống đồ vào kho của bạn rồi, họ cực kỳ ngại chuyển đi chỗ khác , đồng nghĩa dòng tiền thuê cứ thế lặp lại tháng này qua tháng khác.",
+      "start": 509.55,
+      "dur": 17.77,
+      "subtitle": "Đòn tâm lý ở đây cực kỳ rõ ràng: Bạn không bán mấy mét vuông tường gạch. Bạn bán giải pháp cho sự chật chội , và trở thành \"hạ tầng thầm lặng\" giúp mấy chủ shop nhỏ vận hành nhẹ đầu hơn. Một khi khách đã dọn cả đống đồ vào kho của bạn rồi, họ cực kỳ ngại chuyển đi chỗ khác , đồng nghĩa dòng tiền thuê cứ thế lặp lại tháng này qua tháng khác."
+    },
+    {
+      "id": "m07_scene",
+      "kind": "clip",
+      "chapter": "Số 7 / 10",
+      "image": "assets/brand_long/s07.jpg",
+      "zoom": "in",
+      "text": "Số 7: Bán bộ Template quản lý và tài liệu số. Nếu những mô hình máy móc hay kho bãi vừa rồi cần vốn đầu tư ban đầu, thì mô hình số 7 này gần như không tốn đồng vốn nào để bắt đầu. Thay vì bán hàng vật lý, bạn tạo ra một sản phẩm số duy nhất, rồi bán đi bán lại hàng nghìn lần. Cứ lướt mấy hội nhóm bán hàng hay văn phòng là thấy ngay nhu cầu cực kỳ lớn: mấy ông chủ shop Shopee, TikTok Shop đau đầu tính giá vốn, phí sàn, lãi lỗ bằng file Excel; mấy bạn sinh viên, dân đi làm cần bảng Notion quản lý chi tiêu và lịch học; freelancer cần bộ hợp đồng, báo giá, hồ sơ năng lực; hay chủ tiệm nhỏ cần bộ template Canva đăng bài mỗi ngày. Bạn chỉ cần thiết kế thật chỉn chu một lần trên Google Sheets, Notion hoặc Canva, sau đó đưa lên website cá nhân, các nền tảng bán sản phẩm số, hoặc gắn hệ thống thanh toán bằng mã QR code tự động gửi link tải qua email hay Zalo ngay khi khách chuyển khoản. Không kho bãi. Không lo tồn kho. Không phải đóng gói hay chạy theo shipper.",
+      "start": 527.32,
+      "dur": 53.2,
+      "subtitle": "Số 7: Bán bộ Template quản lý và tài liệu số. Nếu những mô hình máy móc hay kho bãi vừa rồi cần vốn đầu tư ban đầu, thì mô hình số 7 này gần như không tốn đồng vốn nào để bắt đầu. Thay vì bán hàng vật lý, bạn tạo ra một sản phẩm số duy nhất, rồi bán đi bán lại hàng nghìn lần. Cứ lướt mấy hội nhóm bán hàng hay văn phòng là thấy ngay nhu cầu cực kỳ lớn: mấy ông chủ shop Shopee, TikTok Shop đau đầu tính giá vốn, phí sàn, lãi lỗ bằng file Excel; mấy bạn sinh viên, dân đi làm cần bảng Notion quản lý chi tiêu và lịch học; freelancer cần bộ hợp đồng, báo giá, hồ sơ năng lực; hay chủ tiệm nhỏ cần bộ template Canva đăng bài mỗi ngày. Bạn chỉ cần thiết kế thật chỉn chu một lần trên Google Sheets, Notion hoặc Canva, sau đó đưa lên website cá nhân, các nền tảng bán sản phẩm số, hoặc gắn hệ thống thanh toán bằng mã QR code tự động gửi link tải qua email hay Zalo ngay khi khách chuyển khoản. Không kho bãi. Không lo tồn kho. Không phải đóng gói hay chạy theo shipper."
+    },
+    {
+      "id": "m07_board",
+      "kind": "board",
+      "chapter": "Số 7 / 10",
+      "title": "Vốn Gần 0đ #7: Template & Tài Liệu Số",
+      "accent": "#16A34A",
+      "items": [
+        {
+          "badge": "Nhu cầu lớn",
+          "title": "Excel Lãi Lỗ, Notion, Canva",
+          "sub": "Shopee, sinh viên, freelancer, chủ tiệm nhỏ đều cần"
+        },
+        {
+          "badge": "Phân phối",
+          "title": "Quét QR Tự Động Gửi Link Tải",
+          "sub": "Không kho bãi, không đóng gói, không chạy theo shipper"
+        },
+        {
+          "badge": "Đòn bẩy",
+          "title": "Tạo 1 Lần, Bán Hàng Nghìn Lần",
+          "sub": "Internet tự động giao hàng thay bạn suốt 24/7",
+          "highlight": true
+        },
+        {
+          "badge": "Tư duy mới",
+          "title": "Tách Thu Nhập Khỏi Thời Gian",
+          "sub": "Khác hoàn toàn với việc cày cuốc đổi giờ lấy lương",
+          "highlight": true
+        }
+      ],
+      "text": "Quan trọng hơn cả: bạn không phải làm lại sản phẩm mỗi khi có khách mới mua. Bạn tạo ra tài sản một lần, và internet sẽ tự động phân phối nó thay bạn. Đây là một tư duy hoàn toàn khác so với việc cày cuốc bán thời gian đổi lấy tiền lương.",
+      "start": 580.52,
+      "dur": 12.41,
+      "subtitle": "Quan trọng hơn cả: bạn không phải làm lại sản phẩm mỗi khi có khách mới mua. Bạn tạo ra tài sản một lần, và internet sẽ tự động phân phối nó thay bạn. Đây là một tư duy hoàn toàn khác so với việc cày cuốc bán thời gian đổi lấy tiền lương."
+    },
+    {
+      "id": "m08_scene",
+      "kind": "clip",
+      "chapter": "Số 8 / 10",
+      "image": "assets/brand_long/s08.jpg",
+      "zoom": "out",
+      "text": "Số 8: Máy giặt sấy 24/7 và máy vệ sinh giày, mũ bảo hiểm tự động. Cứ tới mùa mưa Sài Gòn hay mùa nồm ẩm ngoài Bắc là ai cũng hiểu cái cảnh: quần áo giặt xong phơi 3 ngày vẫn bốc mùi ẩm mốc. Chưa kể ngày nào ra đường cũng đội chiếc mũ bảo hiểm đầy mồ hôi bụi bẩn cả năm trời nhưng chẳng mấy ai tự tháo ra giặt; hay những đôi sneaker tiền triệu mà ném vào máy giặt thường thì sợ hỏng phom. Đó là đất sống tuyệt vời cho các mô hình tiệm giặt sấy tự động 24/7, kết hợp cùng máy vệ sinh giày và khử khuẩn mũ bảo hiểm tự động đặt ở chân chung cư, khu trọ sinh viên, phòng gym hay bãi gửi xe. Khách mang đồ tới, bỏ vào máy, quét mã QR code thanh toán, ngồi lướt điện thoại 15 đến 45 phút rồi mang đồ sạch thơm về. Không cần nhân viên ghi phiếu, không sợ thất lạc đồ. Việc của bạn là bảo dưỡng máy, châm nước giặt dung dịch và giữ không gian luôn sạch sẽ.",
+      "start": 592.93,
+      "dur": 46.79,
+      "subtitle": "Số 8: Máy giặt sấy 24/7 và máy vệ sinh giày, mũ bảo hiểm tự động. Cứ tới mùa mưa Sài Gòn hay mùa nồm ẩm ngoài Bắc là ai cũng hiểu cái cảnh: quần áo giặt xong phơi 3 ngày vẫn bốc mùi ẩm mốc. Chưa kể ngày nào ra đường cũng đội chiếc mũ bảo hiểm đầy mồ hôi bụi bẩn cả năm trời nhưng chẳng mấy ai tự tháo ra giặt; hay những đôi sneaker tiền triệu mà ném vào máy giặt thường thì sợ hỏng phom. Đó là đất sống tuyệt vời cho các mô hình tiệm giặt sấy tự động 24/7, kết hợp cùng máy vệ sinh giày và khử khuẩn mũ bảo hiểm tự động đặt ở chân chung cư, khu trọ sinh viên, phòng gym hay bãi gửi xe. Khách mang đồ tới, bỏ vào máy, quét mã QR code thanh toán, ngồi lướt điện thoại 15 đến 45 phút rồi mang đồ sạch thơm về. Không cần nhân viên ghi phiếu, không sợ thất lạc đồ. Việc của bạn là bảo dưỡng máy, châm nước giặt dung dịch và giữ không gian luôn sạch sẽ."
+    },
+    {
+      "id": "m08_board",
+      "kind": "board",
+      "chapter": "Số 8 / 10",
+      "title": "Quy Luật Chung #8: Làm Thay Việc Lười",
+      "accent": "#2563EB",
+      "items": [
+        {
+          "badge": "Nỗi đau",
+          "title": "Mùa Mưa Ẩm, Mũ Bẩn, Sneaker Đắt",
+          "sub": "Phơi 3 ngày không khô, ngại giặt tay, sợ hỏng phom giày"
+        },
+        {
+          "badge": "Mô hình",
+          "title": "Giặt Sấy 24/7 + Vệ Sinh Giày, Mũ",
+          "sub": "Đặt ở chân chung cư, khu trọ, phòng gym, thanh toán QR"
+        },
+        {
+          "badge": "Đòn tâm lý",
+          "title": "Bán Việc Người Ta Lười Tự Làm",
+          "sub": "Tiết kiệm thời gian mà vẫn bảo vệ được món đồ họ quý",
+          "highlight": true
+        },
+        {
+          "badge": "Vận hành",
+          "title": "Tự Phục Vụ 15 Đến 45 Phút",
+          "sub": "Không nhân viên ghi phiếu, không lo thất lạc đồ",
+          "highlight": true
+        }
+      ],
+      "text": "Một lần nữa, sản phẩm ở đây không phải là cái máy. Sản phẩm là giúp khách tiết kiệm thời gian nhưng vẫn bảo vệ được món đồ họ quý. Và bạn có nhận ra quy luật chung không? Những mô hình tự động kiếm tiền bền nhất thường không bán thứ người ta \"sống chết phải có\" , chúng bán những việc mà người ta cực kỳ lười tự làm.",
+      "start": 639.72,
+      "dur": 15.93,
+      "subtitle": "Một lần nữa, sản phẩm ở đây không phải là cái máy. Sản phẩm là giúp khách tiết kiệm thời gian nhưng vẫn bảo vệ được món đồ họ quý. Và bạn có nhận ra quy luật chung không? Những mô hình tự động kiếm tiền bền nhất thường không bán thứ người ta \"sống chết phải có\" , chúng bán những việc mà người ta cực kỳ lười tự làm."
+    },
+    {
+      "id": "m09_scene",
+      "kind": "clip",
+      "chapter": "Số 9 / 10",
+      "image": "assets/brand_long/s09.jpg",
+      "zoom": "in",
+      "text": "Số 9: Vibe Coding , Tạo và bán website thiết kế sẵn, phần mềm và tool nhỏ theo ngách. Chắc bạn đang thắc mắc: \"Ủa, đầu video nói không cần phải là chuyên gia lập trình, sao số 9 lại là bán website với phần mềm?\" Vì luật chơi bây giờ đã thay đổi hoàn toàn rồi. Với làn sóng Vibe Coding , tức là bạn dùng các công cụ AI lập trình, chỉ cần mô tả ý tưởng, bố cục và tính năng bạn muốn bằng ngôn ngữ bình thường, AI sẽ tự viết code, dựng giao diện và hoàn thiện sản phẩm cho bạn chỉ trong vài giờ thay vì vài tháng. Bạn không cần phải đi xây một mạng xã hội mới để cạnh tranh với các ông lớn. Hãy nhìn xuống những nỗi đau cực kỳ đời thường xung quanh mình: Một tiệm spa, nha khoa hay tiệm nail cần một website đặt lịch hẹn gọn gàng. Một chủ homestay cần trang giới thiệu phòng có nút đặt nhanh. Một chủ shop bán hàng cần một tool nhỏ tự động tính giá vốn, tạo báo giá PDF, hay tự lọc đơn hàng. Một phòng gym nhỏ cần phần mềm nhắc hội viên sắp hết hạn gói tập. Với Vibe Coding, bạn tạo ra bộ website mẫu thiết kế sẵn, các landing page chuyên ngành, hoặc các phần mềm nhỏ giải quyết đúng một vấn đề , rồi bán trọn gói cho hàng trăm khách hàng cùng ngành, hoặc thu phí duy trì hằng tháng chỉ từ 199 nghìn đến 500 nghìn. Làm một lần, sửa tên và logo trong 15 phút là bàn giao được cho khách mới. Không kho bãi, không tồn kho, biên lợi nhuận gần như tuyệt đối.",
+      "start": 655.65,
+      "dur": 71.0,
+      "subtitle": "Số 9: Vibe Coding , Tạo và bán website thiết kế sẵn, phần mềm và tool nhỏ theo ngách. Chắc bạn đang thắc mắc: \"Ủa, đầu video nói không cần phải là chuyên gia lập trình, sao số 9 lại là bán website với phần mềm?\" Vì luật chơi bây giờ đã thay đổi hoàn toàn rồi. Với làn sóng Vibe Coding , tức là bạn dùng các công cụ AI lập trình, chỉ cần mô tả ý tưởng, bố cục và tính năng bạn muốn bằng ngôn ngữ bình thường, AI sẽ tự viết code, dựng giao diện và hoàn thiện sản phẩm cho bạn chỉ trong vài giờ thay vì vài tháng. Bạn không cần phải đi xây một mạng xã hội mới để cạnh tranh với các ông lớn. Hãy nhìn xuống những nỗi đau cực kỳ đời thường xung quanh mình: Một tiệm spa, nha khoa hay tiệm nail cần một website đặt lịch hẹn gọn gàng. Một chủ homestay cần trang giới thiệu phòng có nút đặt nhanh. Một chủ shop bán hàng cần một tool nhỏ tự động tính giá vốn, tạo báo giá PDF, hay tự lọc đơn hàng. Một phòng gym nhỏ cần phần mềm nhắc hội viên sắp hết hạn gói tập. Với Vibe Coding, bạn tạo ra bộ website mẫu thiết kế sẵn, các landing page chuyên ngành, hoặc các phần mềm nhỏ giải quyết đúng một vấn đề , rồi bán trọn gói cho hàng trăm khách hàng cùng ngành, hoặc thu phí duy trì hằng tháng chỉ từ 199 nghìn đến 500 nghìn. Làm một lần, sửa tên và logo trong 15 phút là bàn giao được cho khách mới. Không kho bãi, không tồn kho, biên lợi nhuận gần như tuyệt đối."
+    },
+    {
+      "id": "m09_board",
+      "kind": "board",
+      "chapter": "Số 9 / 10",
+      "title": "Đòn Bẩy AI #9: Vibe Coding Theo Ngách",
+      "accent": "#6D28D9",
+      "items": [
+        {
+          "badge": "Luật chơi mới",
+          "title": "Mô Tả Bằng Lời, AI Tự Viết Code",
+          "sub": "Dựng web và tool nhỏ trong vài giờ thay vì vài tháng"
+        },
+        {
+          "badge": "Nỗi đau thật",
+          "title": "Spa, Homestay, Shop Nhỏ, Phòng Gym",
+          "sub": "Cần web đặt lịch, tool tính giá vốn, báo giá PDF, nhắc hẹn"
+        },
+        {
+          "badge": "Đòn tâm lý",
+          "title": "Khách Chỉ Quan Tâm Kết Quả",
+          "sub": "Tiết kiệm 30 phút mỗi ngày hoặc bán thêm đơn là chốt ngay",
+          "highlight": true
+        },
+        {
+          "badge": "Biên lãi cao",
+          "title": "Làm 1 Lần, Sửa Logo 15 Phút",
+          "sub": "Bán trọn gói hoặc thu phí duy trì 199k đến 500k mỗi tháng",
+          "highlight": true
+        }
+      ],
+      "text": "Và đây là đòn tâm lý đắt giá nhất: Các chủ tiệm, chủ doanh nghiệp nhỏ không hề quan tâm bạn viết code giỏi cỡ nào hay công nghệ đằng sau phức tạp ra sao. Họ chỉ quan tâm một thứ duy nhất: công cụ của bạn có giúp họ tiết kiệm được 30 phút mỗi ngày hay bán thêm được đơn hàng không? Nếu câu trả lời là có, họ sẵn sàng chuyển khoản ngay lập tức , và trả tiền cho bạn hết tháng này qua tháng khác.",
+      "start": 726.65,
+      "dur": 20.51,
+      "subtitle": "Và đây là đòn tâm lý đắt giá nhất: Các chủ tiệm, chủ doanh nghiệp nhỏ không hề quan tâm bạn viết code giỏi cỡ nào hay công nghệ đằng sau phức tạp ra sao. Họ chỉ quan tâm một thứ duy nhất: công cụ của bạn có giúp họ tiết kiệm được 30 phút mỗi ngày hay bán thêm được đơn hàng không? Nếu câu trả lời là có, họ sẵn sàng chuyển khoản ngay lập tức , và trả tiền cho bạn hết tháng này qua tháng khác."
+    },
+    {
+      "id": "m10_scene",
+      "kind": "clip",
+      "chapter": "Số 10 / 10",
+      "image": "assets/brand_long/s10.jpg",
+      "zoom": "out",
+      "text": "Số 10: Cho thuê Combo Rạp chiếu phim mini di động. Và đây là mô hình cuối cùng mình cực kỳ muốn bạn xem. Nhiều người nghe chữ \"rạp chiếu phim\" là nghĩ ngay đến chuyện phải có tiền tỷ. Nhưng không , hãy nghĩ đến một combo rạp phim mini bỏ gọn trong cốp xe. Một bộ đầy đủ gồm: máy chiếu mini độ nét cao, màn chiếu xếp gọn, loa Bluetooth âm thanh tốt, thêm vài dây đèn decor ấm áp và thảm hoặc ghế lười. Tổng vốn đầu tư chỉ loanh quanh 10 đến 20 triệu đồng cho một bộ xịn. Ai sẽ thuê nó? Các cặp đôi muốn tổ chức sinh nhật, kỷ niệm hay cầu hôn lãng mạn ngay tại phòng trọ, chung cư hoặc sân thượng. Nhóm bạn trẻ đi cắm trại glamping cuối tuần muốn xem phim ngoài trời. Hay các gia đình muốn tổ chức tiệc nhỏ cho con tại nhà. Bạn mua thiết bị một lần, cho thuê lặp đi lặp lại với giá từ 300 đến 600 nghìn một ngày, thậm chí cao hơn nếu kèm gói decor. Chỉ cần vài chục lượt thuê là thu hồi vốn, còn thiết bị vẫn còn nguyên để tiếp tục kiếm tiền cho bạn hết cuối tuần này sang cuối tuần khác.",
+      "start": 747.16,
+      "dur": 52.17,
+      "subtitle": "Số 10: Cho thuê Combo Rạp chiếu phim mini di động. Và đây là mô hình cuối cùng mình cực kỳ muốn bạn xem. Nhiều người nghe chữ \"rạp chiếu phim\" là nghĩ ngay đến chuyện phải có tiền tỷ. Nhưng không , hãy nghĩ đến một combo rạp phim mini bỏ gọn trong cốp xe. Một bộ đầy đủ gồm: máy chiếu mini độ nét cao, màn chiếu xếp gọn, loa Bluetooth âm thanh tốt, thêm vài dây đèn decor ấm áp và thảm hoặc ghế lười. Tổng vốn đầu tư chỉ loanh quanh 10 đến 20 triệu đồng cho một bộ xịn. Ai sẽ thuê nó? Các cặp đôi muốn tổ chức sinh nhật, kỷ niệm hay cầu hôn lãng mạn ngay tại phòng trọ, chung cư hoặc sân thượng. Nhóm bạn trẻ đi cắm trại glamping cuối tuần muốn xem phim ngoài trời. Hay các gia đình muốn tổ chức tiệc nhỏ cho con tại nhà. Bạn mua thiết bị một lần, cho thuê lặp đi lặp lại với giá từ 300 đến 600 nghìn một ngày, thậm chí cao hơn nếu kèm gói decor. Chỉ cần vài chục lượt thuê là thu hồi vốn, còn thiết bị vẫn còn nguyên để tiếp tục kiếm tiền cho bạn hết cuối tuần này sang cuối tuần khác."
+    },
+    {
+      "id": "m10_board",
+      "kind": "board",
+      "chapter": "Số 10 / 10",
+      "title": "Tâm Lý Chốt Hạ #10: Sở Hữu Trong 1 Đêm",
+      "accent": "#E11D48",
+      "items": [
+        {
+          "badge": "Vốn nhỏ",
+          "title": "Combo Gọn Trong Cốp Xe (10-20tr)",
+          "sub": "Máy chiếu mini, màn xếp, loa Bluetooth, đèn dây ấm áp"
+        },
+        {
+          "badge": "Khách thuê",
+          "title": "Cặp Đôi, Glamping, Tiệc Tại Nhà",
+          "sub": "Sinh nhật, kỷ niệm, cầu hôn trên rooftop hoặc phòng trọ"
+        },
+        {
+          "badge": "Đòn tâm lý",
+          "title": "Thuê Trải Nghiệm Cho 1 Đêm Đặc Biệt",
+          "sub": "Không ai mua 20 triệu dùng 2 lần, nhưng sẵn sàng thuê 400k",
+          "highlight": true
+        },
+        {
+          "badge": "Hoàn vốn nhanh",
+          "title": "300k Đến 600k Mỗi Ngày Thuê",
+          "sub": "Vài chục lượt thuê là hòa vốn, tiếp tục đẻ tiền cuối tuần",
+          "highlight": true
+        }
+      ],
+      "text": "Và đây là tâm lý mua hàng cực kỳ đắt giá để chốt lại danh sách: Không ai muốn bỏ ra 15 đến 20 triệu để sở hữu một rạp phim mini rồi cả năm lôi ra dùng đúng 2 lần. Nhưng họ cực kỳ sẵn sàng bỏ ra vài trăm nghìn để có cảm giác sở hữu một rạp phim riêng cho một buổi tối đặc biệt. Khi bạn hiểu được ranh giới giữa \"muốn sở hữu\" và \"muốn trải nghiệm trong một đêm\", bạn sẽ nhìn thấy cơ hội kinh doanh ở khắp mọi nơi.",
+      "start": 799.33,
+      "dur": 21.95,
+      "subtitle": "Và đây là tâm lý mua hàng cực kỳ đắt giá để chốt lại danh sách: Không ai muốn bỏ ra 15 đến 20 triệu để sở hữu một rạp phim mini rồi cả năm lôi ra dùng đúng 2 lần. Nhưng họ cực kỳ sẵn sàng bỏ ra vài trăm nghìn để có cảm giác sở hữu một rạp phim riêng cho một buổi tối đặc biệt. Khi bạn hiểu được ranh giới giữa \"muốn sở hữu\" và \"muốn trải nghiệm trong một đêm\", bạn sẽ nhìn thấy cơ hội kinh doanh ở khắp mọi nơi."
+    },
+    {
+      "id": "outro_board",
+      "kind": "board",
+      "chapter": "Tổng kết",
+      "title": "Bộ Lọc Ý Tưởng Trong 30 Giây",
+      "accent": "#F59E0B",
+      "items": [
+        {
+          "badge": "Công thức",
+          "title": "Làm 1 Lần -> Hệ Thống Lặp Lại",
+          "sub": "Đừng để chính bản thân bạn trở thành nút thắt cổ chai"
+        },
+        {
+          "badge": "Câu hỏi vàng",
+          "title": "Trả Tiền 1 Lần Hay Lặp Lại?",
+          "sub": "Chỉ riêng câu hỏi này giúp bạn né 90% bẫy cày cuốc mệt mỏi",
+          "highlight": true
+        },
+        {
+          "badge": "Bình luận",
+          "title": "Bạn Chọn Mô Hình Số Mấy?",
+          "sub": "Comment con số phù hợp nhất với bạn ở bên dưới nhé!",
+          "highlight": true
+        },
+        {
+          "badge": "Hẹn gặp lại",
+          "title": "Like & Đăng Ký Kênh",
+          "sub": "Video sau: Biến ý tưởng nhỏ thành hệ thống tự vận hành"
+        }
+      ],
+      "text": "Đó là trọn bộ 10 mô hình kinh doanh dựa trên tự động hóa, tài sản số, đòn bẩy AI và cho thuê tài sản. Có mô hình cần vài chục triệu tiền vốn ban đầu, có mô hình gần như chỉ cần một chiếc laptop và tư duy giải quyết vấn đề là bắt đầu được. Nhưng nếu bạn để ý kỹ, sợi chỉ đỏ xuyên suốt cả 10 mô hình này chỉ có một: Xây dựng hoặc đầu tư một lần, để hệ thống gánh phần việc lặp đi lặp lại, và đừng để chính bản thân bạn trở thành nút thắt cổ chai. Trước khi kết thúc, mình tặng bạn một câu hỏi giúp bạn lọc bất kỳ ý tưởng kinh doanh nào chỉ trong 30 giây. Lần tới khi nghe ai đó kể về một mô hình \"kiếm tiền ngon lắm\", đừng vội hỏi nó lãi bao nhiêu , hãy hỏi: \"Khách hàng sẽ trả tiền cho mình MỘT LẦN, hay trả tiền LẶP LẠI nhiều lần?\" Chỉ riêng câu hỏi đó thôi đã giúp bạn né được 90% những cái bẫy cày cuốc mệt mỏi rồi.",
+      "start": 821.28,
+      "dur": 43.07,
+      "subtitle": "Đó là trọn bộ 10 mô hình kinh doanh dựa trên tự động hóa, tài sản số, đòn bẩy AI và cho thuê tài sản. Có mô hình cần vài chục triệu tiền vốn ban đầu, có mô hình gần như chỉ cần một chiếc laptop và tư duy giải quyết vấn đề là bắt đầu được. Nhưng nếu bạn để ý kỹ, sợi chỉ đỏ xuyên suốt cả 10 mô hình này chỉ có một: Xây dựng hoặc đầu tư một lần, để hệ thống gánh phần việc lặp đi lặp lại, và đừng để chính bản thân bạn trở thành nút thắt cổ chai. Trước khi kết thúc, mình tặng bạn một câu hỏi giúp bạn lọc bất kỳ ý tưởng kinh doanh nào chỉ trong 30 giây. Lần tới khi nghe ai đó kể về một mô hình \"kiếm tiền ngon lắm\", đừng vội hỏi nó lãi bao nhiêu , hãy hỏi: \"Khách hàng sẽ trả tiền cho mình MỘT LẦN, hay trả tiền LẶP LẠI nhiều lần?\" Chỉ riêng câu hỏi đó thôi đã giúp bạn né được 90% những cái bẫy cày cuốc mệt mỏi rồi."
+    },
+    {
+      "id": "outro_scene",
+      "kind": "clip",
+      "chapter": "Tổng kết",
+      "image": "assets/brand_long/outro.jpg",
+      "zoom": "in",
+      "text": "Bây giờ mình rất tò mò: Trong 10 mô hình vừa rồi, bạn thấy mô hình số mấy phù hợp với mình nhất để bắt đầu? Hãy comment con số đó xuống bên dưới nhé, mình sẽ đọc hết để xem mô hình nào được anh em quan tâm nhiều nhất. Nếu video này mang lại cho bạn một góc nhìn mới, đừng quên bấm Like, Đăng ký kênh và bật chuông thông báo , vì ở video tiếp theo, mình sẽ đi sâu hơn một bước nữa: cách biến một ý tưởng nhỏ thành một hệ thống thực sự vận hành được khi bạn bước ra khỏi nó. Hẹn gặp lại bạn ở video tiếp theo!",
+      "start": 864.35,
+      "dur": 25.71,
+      "subtitle": "Bây giờ mình rất tò mò: Trong 10 mô hình vừa rồi, bạn thấy mô hình số mấy phù hợp với mình nhất để bắt đầu? Hãy comment con số đó xuống bên dưới nhé, mình sẽ đọc hết để xem mô hình nào được anh em quan tâm nhiều nhất. Nếu video này mang lại cho bạn một góc nhìn mới, đừng quên bấm Like, Đăng ký kênh và bật chuông thông báo , vì ở video tiếp theo, mình sẽ đi sâu hơn một bước nữa: cách biến một ý tưởng nhỏ thành một hệ thống thực sự vận hành được khi bạn bước ra khỏi nó. Hẹn gặp lại bạn ở video tiếp theo!"
+    }
+  ]
+}
