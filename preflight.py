@@ -100,10 +100,10 @@ def _claude(prompt: str, n_files: int) -> dict:
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
     if tok:
         env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
-    r = subprocess.run(["claude", "-p", prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.",
-                        "--allowedTools", "Read", "--max-turns", str(n_files + 6),
+    r = subprocess.run(["claude", "-p", "--allowedTools", "Read", "--max-turns", str(n_files + 6),
                         "--model", os.getenv("PREFLIGHT_MODEL", "sonnet"), "--output-format", "text"],
-                       env=env, capture_output=True, text=True, timeout=1200)
+                       env=env, capture_output=True, text=True, timeout=1200,
+                       input=prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.")   # qua stdin (10/12)
     m = re.search(r"\{.*\}", r.stdout, re.S)
     if not m:
         raise RuntimeError(f"Claude không trả JSON: {(r.stdout or r.stderr)[:300]}")
@@ -358,9 +358,10 @@ def _claude_text(prompt: str) -> dict:
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
     if tok:
         env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
-    r = subprocess.run(["claude", "-p", prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.", "--max-turns", "3",
+    r = subprocess.run(["claude", "-p", "--max-turns", "3",
                         "--model", os.getenv("PREFLIGHT_MODEL", "sonnet"), "--output-format", "text"],
-                       env=env, capture_output=True, text=True, timeout=900)
+                       env=env, capture_output=True, text=True, timeout=900,
+                       input=prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.")   # qua stdin (10/12)
     m = re.search(r"\{.*\}", r.stdout, re.S)
     if not m:
         raise RuntimeError(f"Claude không trả JSON: {(r.stdout or r.stderr)[:300]}")

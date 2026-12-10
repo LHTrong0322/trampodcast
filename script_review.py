@@ -167,11 +167,13 @@ def run_claude(prompt: str, tools: str = "", turns: int = 6, timeout: int = 900)
     if tok:
         env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
     model = os.getenv("SCRIPT_REVIEW_MODEL", "sonnet")
-    cmd = ["claude", "-p", prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.",
-           "--max-turns", str(turns), "--model", model, "--output-format", "text"]
+    # 10/12: lời nhắn gửi qua stdin, không qua tham số. Lời đạo diễn dài (danh mục đồ nghề) từng vượt giới hạn dòng lệnh
+    # ("Argument list too long"), Claude bị bỏ qua và đạo diễn rơi xuống GPT.
+    cmd = ["claude", "-p", "--max-turns", str(turns), "--model", model, "--output-format", "text"]
     if tools:
         cmd += ["--allowedTools", tools]
-    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
+                       input=prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.")
     j = first_json(r.stdout)
     if j is None:
         raise RuntimeError(f"Claude không trả JSON: {(r.stdout or r.stderr)[:300]}")
