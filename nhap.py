@@ -25,9 +25,25 @@ def folder(script: str | Path) -> Path:
     return ROOT / Path(script).stem
 
 
-def fingerprint(script: str | Path) -> str:
-    """Dấu của kịch bản: sửa lời thì dấu đổi, khung nháp cũ không dùng được nữa."""
+# Trường KHÔNG ảnh hưởng hình và giọng: sửa sau bản nháp vẫn giữ khung nháp (10/12)
+NON_VISUAL_KEYS = {"seo_tags", "seo_description", "seo_takeaways", "hashtags", "highlight", "pinned_comment", "description"}
+
+
+def _legacy_fingerprint(script: str | Path) -> str:
     return hashlib.sha1(Path(script).read_bytes()).hexdigest()[:16]
+
+
+def fingerprint(script: str | Path) -> str:
+    """Dấu của kịch bản: sửa lời hoặc trường ảnh hưởng hình thì dấu đổi, khung nháp cũ không dùng được nữa.
+    10/12: bỏ qua các trường SEO (thêm thẻ, mô tả sau bản nháp không bắt đạo diễn lại)."""
+    try:
+        d = json.loads(Path(script).read_text(encoding="utf-8"))
+    except Exception:
+        return _legacy_fingerprint(script)
+    if not isinstance(d, dict):
+        return _legacy_fingerprint(script)
+    core = {k: v for k, v in d.items() if k not in NON_VISUAL_KEYS}
+    return "v2" + hashlib.sha1(json.dumps(core, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:14]
 
 
 def save(script: str | Path, out_dir: Path, visual: str = "") -> Path | None:
@@ -39,8 +55,13 @@ def save(script: str | Path, out_dir: Path, visual: str = "") -> Path | None:
         return None
     d = folder(script)
     d.mkdir(parents=True, exist_ok=True)
+    # 10/12: chỉ thay khung CÙNG loại. Trước đây chạy nháp short (sau nháp video dài) xoá luôn hinh-long.json,
+    # bản chính video dài phải đạo diễn lại, lệch bản Trọng đã duyệt.
+    kinds = {("short" if f.name.startswith("hinh-short") else f.name) for f in files}
     for old in d.glob("*.json"):
-        old.unlink()
+        k = "short" if old.name.startswith("hinh-short") else old.name
+        if k in kinds or old.name == "meta.json":
+            old.unlink()
     for f in files:
         (d / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     (d / "meta.json").write_text(json.dumps({"script": str(script), "fingerprint": fingerprint(script),
@@ -56,7 +77,7 @@ def load(script: str | Path) -> tuple[dict | None, str]:
     if not meta_f.exists():
         return None, "chưa có bản nháp"
     meta = json.loads(meta_f.read_text(encoding="utf-8"))
-    if meta.get("fingerprint") != fingerprint(script):
+    if meta.get("fingerprint") not in (fingerprint(script), _legacy_fingerprint(script)):   # nhận cả dấu kiểu cũ trước 10/12
         return None, "kịch bản đã sửa sau bản nháp, khung nháp cũ bỏ, đạo diễn lại"
     preset: dict = {}
     if (d / "hinh-long.json").exists():

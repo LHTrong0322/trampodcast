@@ -1,75 +1,178 @@
-"""Bot đóng vai khán giả khó tính để chọn và chấm điểm các đoạn highlight cắt thành Short.
+"""Bot đóng vai khán giả khó tính để chọn highlight cắt thành Short (AG viết 10/12, Claude nối vào máy dựng 10/12).
 
-Không cắt ghép lung tung theo cảm tính: mỗi đoạn đề xuất phải qua cửa kiểm duyệt
-của bot đóng vai người xem lần đầu trên YouTube Shorts / TikTok (PASS >= 8.0 ở cả 4 tiêu chí):
-  - hook_3s:  3 giây đầu có đánh trúng nỗi đau hoặc gây tò mò ngay không?
-  - de_hieu:  người chưa từng xem video dài có hiểu trọn vẹn đầu đuôi không?
+Chọn theo CÂU của kịch bản đã duyệt (không theo giây): Short khuôn kể chuyện đọc giọng lại và đạo diễn hình lại
+cho khung dọc, nên chỉ cần biết ghép những câu nào. Lời đọc giữ ĐÚNG từng chữ đã duyệt, bot không được viết chữ mới.
+
+Mỗi Short đề xuất phải qua cửa của bot đóng vai người xem lần đầu (PASS từ 8 điểm ở cả 4 tiêu chí):
+  - hook_3s:  câu đầu có đánh trúng nỗi đau hoặc gây tò mò ngay không?
+  - de_hieu:  người chưa xem video dài có hiểu trọn vẹn đầu đuôi không?
   - gia_tri:  xem xong có đọng lại kiến thức / công thức áp dụng được ngay không?
-  - giu_chan: nhịp nối giữa các đoạn có liền mạch, không nhảy cóc khó hiểu không?
+  - giu_chan: nhịp nối giữa các câu có liền mạch, không nhảy cóc khó hiểu không?
+và dài 30 đến 150 giây (ước theo số chữ, khoảng 2,7 chữ mỗi giây).
+
+Bật trong kịch bản: "highlight": true (hoặc "shorts": "auto"), rồi chạy nháp "visual": "shorts".
+Chạy thử trên máy (in đề xuất, không sửa file):  python3 highlight_bot.py scripts/<ten>-approved.json
 """
 from __future__ import annotations
 
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 PASS_SCORE = 8.0
+MIN_SEC, MAX_SEC = 30.0, 150.0
+MAX_SHORTS = 3
+WORDS_PER_SEC = 2.7
 
 SELECT_PROMPT = """Bạn là Đạo diễn Short + Khán giả khó tính hay lướt YouTube Shorts / TikTok.
-Dưới đây là toàn bộ phụ đề kèm mốc giây [start -> end] của một video dài:
+Dưới đây là toàn bộ lời đọc ĐÃ DUYỆT của một video dài, đánh số từng câu (kèm tên phần):
 
-{transcript}
+{sentences}
 
-Hãy chọn ra tối đa 3 đến 4 đoạn highlight ĐÁNG XEM NHẤT để cắt ghép trực tiếp thành Short (có thể dài 45 đến 120 giây, KHÔNG cắt cụt ý chỉ để ép dưới 60 giây).
+Hãy chọn tối đa {max_shorts} Short ĐÁNG XEM NHẤT. Mỗi Short là 1 hoặc vài khoảng câu liền nhau [từ câu số, tới câu số],
+ghép theo thứ tự tăng dần, tổng dài khoảng {min_sec:.0f} đến {max_sec:.0f} giây (mỗi câu khoảng 3 đến 6 giây).
+KHÔNG được viết chữ mới: chỉ chọn số câu.
 LUẬT BẮT BUỘC:
-1. 3 giây đầu PHẢI là câu hook mạnh (nỗi đau tiền bạc, nghịch lý, con số cụ thể, hoặc câu hỏi đánh thẳng vào người đi làm).
-2. Cấm cắt ghép nhảy cóc hoặc ngắt ngang khi bài học chưa trọn vẹn. Mỗi Short phải trọn vẹn 1 bài học hoặc 1 công thức áp dụng được ngay.
-3. VÒNG LẶP 0 GIÂY (Loop): câu kết ở cuối Short phải nối mượt tự nhiên với câu mở ở giây 0 (vd câu hỏi dẫn hoặc vế đầu câu nối thẳng sang vế sau ở 0s) để tăng lượt xem lặp lại.
-4. Trả về JSON danh sách các Short, kèm điểm tự chấm của bot khán giả khó tính (chỉ giữ Short đạt >= 8.0 ở MỌI tiêu chí):
+1. Câu ĐẦU TIÊN của Short là hook mạnh (nỗi đau tiền bạc, nghịch lý, con số cụ thể, câu hỏi đánh thẳng vào người xem).
+   Cấm mở bằng lời chào, tên tác giả, câu dẫn kiểu "phần tiếp theo".
+2. Trọn vẹn 1 bài học hoặc 1 công thức áp dụng được ngay. Không nhảy cóc làm người xem ngơ ngác, không ngắt khi ý chưa xong.
+3. VÒNG LẶP: câu cuối nên nối được tự nhiên về câu mở để người xem xem lặp.
+4. Các Short không trùng câu với nhau.
+Trả JSON:
 {{
   "shorts": [
     {{
       "slug": "ten-ngan-khong-dau",
-      "tag": "NHÃN ĐỎ NGẮN",
-      "headline": "TIÊU ĐỀ HOOK LỚN TRÊN KHUNG",
-      "cuts": [[start1, end1], [start2, end2]],
+      "headline": "TIÊU ĐỀ HOOK TRÊN KHUNG (tối đa 8 từ)",
+      "ranges": [[12, 18], [21, 23]],
       "scores": {{"hook_3s": 9, "de_hieu": 9, "gia_tri": 9, "giu_chan": 8.5}},
-      "ly_do_giu_chan": "Giải thích vì sao người xem lần đầu sẽ xem hết và thấy có giá trị"
+      "ly_do_giu_chan": "Vì sao người xem lần đầu sẽ xem hết và thấy có giá trị"
     }}
   ]
 }}"""
 
+_SENT = re.compile(r"(?<=[.!?…])\s+")
+
+
+def sentences(plan: dict) -> list[dict]:
+    """Các câu đọc của kịch bản, đánh số từ 1: câu hook rồi lời đọc từng phần (bỏ lời chào intro và outro)."""
+    out: list[dict] = []
+    hook = str(plan.get("hook") or "").strip()
+    for s in _SENT.split(hook) if hook else []:
+        if s.strip():
+            out.append({"id": len(out) + 1, "section": 0, "heading": "Mở đầu", "text": s.strip()})
+    for i, sec in enumerate(plan.get("sections") or []):
+        if not isinstance(sec, dict):
+            continue
+        for s in _SENT.split(str(sec.get("narration") or "").strip()):
+            if s.strip():
+                out.append({"id": len(out) + 1, "section": i, "heading": str(sec.get("heading") or ""), "text": s.strip()})
+    return out
+
+
+def est_seconds(text: str) -> float:
+    return len(re.findall(r"\w+", text)) / WORDS_PER_SEC
+
 
 def _min_score(scores: dict) -> float:
-    vals = [float(scores.get(k, 0)) for k in ("hook_3s", "de_hieu", "gia_tri", "giu_chan")]
+    vals = [float(scores.get(k, 0) or 0) for k in ("hook_3s", "de_hieu", "gia_tri", "giu_chan")]
     return min(vals) if vals else 0.0
 
 
-def filter_approved(candidates: list[dict]) -> list[dict]:
-    """Chỉ giữ các Short qua cửa >= 8.0 ở tất cả 4 tiêu chí khán giả."""
-    kept = []
-    for item in candidates:
-        sc = item.get("scores") or {}
-        if _min_score(sc) < PASS_SCORE:
+def assemble(sents: list[dict], item: dict) -> dict | None:
+    """Đề xuất của bot -> Short thật (lời đọc ghép từ câu đã duyệt). Sai số câu, chồng lấn, ngoài độ dài thì bỏ."""
+    by_id = {s["id"]: s for s in sents}
+    picked: list[dict] = []
+    last = 0
+    for r in item.get("ranges") or []:
+        try:
+            a, b = int(r[0]), int(r[1])
+        except (TypeError, ValueError, IndexError):
+            return None
+        if a > b or a <= last or a not in by_id or b not in by_id:
+            return None
+        picked += [by_id[k] for k in range(a, b + 1)]
+        last = b
+    if not picked:
+        return None
+    text = " ".join(s["text"] for s in picked)
+    dur = round(sum(est_seconds(s["text"]) for s in picked), 1)
+    if not MIN_SEC <= dur <= MAX_SEC:
+        return None
+    return {"text": text, "section": picked[0]["section"], "ids": [s["id"] for s in picked], "duration": dur,
+            "title": str(item.get("headline") or picked[0]["heading"]).strip(), "slug": item.get("slug", ""),
+            "scores": item.get("scores") or {}, "why": item.get("ly_do_giu_chan", "")}
+
+
+def filter_approved(sents: list[dict], candidates: list[dict]) -> list[dict]:
+    """Chỉ giữ Short qua cửa từ 8 điểm ở cả 4 tiêu chí, đúng độ dài, không trùng câu với Short đã giữ."""
+    kept, used = [], set()
+    ranked = sorted((c for c in candidates if isinstance(c, dict)), key=lambda c: -_min_score(c.get("scores") or {}))
+    for item in ranked:
+        if _min_score(item.get("scores") or {}) < PASS_SCORE:
             continue
-        cuts = item.get("cuts") or []
-        dur = sum(max(0.0, float(b) - float(a)) for a, b in cuts)
-        if 30.0 <= dur <= 150.0:
-            item["duration"] = round(dur, 1)
-            kept.append(item)
+        sh = assemble(sents, item)
+        if not sh or used & set(sh["ids"]):
+            continue
+        used |= set(sh["ids"])
+        kept.append(sh)
+        if len(kept) >= MAX_SHORTS:
+            break
     return kept
 
 
-def pick_highlights(transcript_lines: list[str]) -> list[dict]:
-    """Gọi Gemini đóng vai khán giả khó tính để chọn các đoạn highlight đạt chuẩn."""
+def _gemini_ask(prompt: str) -> dict:
     key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("Thiếu GEMINI_API_KEY để chạy highlight_bot")
-    # 10/12 (DIEM-CAN-REVIEW C7): dùng chung bộ Gemini của dự án: key gửi qua header (không lộ trong link/log),
-    # tự xoay 10 key khi hết lượt, model lấy theo cấu hình chung thay vì viết cứng.
+    # Dùng chung bộ Gemini của dự án: key gửi qua header, tự xoay 10 key, model theo cấu hình chung.
     import podcast as P
     import video as V
-    prompt = SELECT_PROMPT.format(transcript="\n".join(transcript_lines))
-    data = V.llm_json(P.Gemini(key), V.load_cfg(), "Bạn là khán giả YouTube khó tính. Chỉ trả JSON.", prompt)
-    return filter_approved(data.get("shorts") or [])
+    return V.llm_json(P.Gemini(key), V.load_cfg(), "Bạn là khán giả YouTube khó tính. Chỉ trả JSON.", prompt)
+
+
+def pick(plan: dict, ask=None, tries: int = 2) -> list[dict]:
+    """Chọn các Short đạt chuẩn. ask(prompt) -> dict (mặc định Gemini). Thử lại 1 lần nếu không Short nào qua cửa."""
+    sents = sentences(plan)
+    if not sents:
+        return []
+    listing = "\n".join(f"{s['id']}. [{s['heading'][:40]}] {s['text']}" for s in sents)
+    prompt = SELECT_PROMPT.format(sentences=listing, max_shorts=MAX_SHORTS, min_sec=MIN_SEC, max_sec=MAX_SEC)
+    ask = ask or _gemini_ask
+    note = ""
+    for _ in range(tries):
+        kept = filter_approved(sents, (ask(prompt + note) or {}).get("shorts") or [])
+        if kept:
+            return kept
+        note = ("\n\nLẦN TRƯỚC KHÔNG SHORT NÀO ĐẠT: số câu phải có thật, tăng dần, không chồng nhau, "
+                f"tổng {MIN_SEC:.0f} đến {MAX_SEC:.0f} giây, và chỉ trả Short tự chấm từ 8 điểm ở cả 4 tiêu chí.")
+    return []
+
+
+def wants_auto(plan: dict) -> bool:
+    return bool(plan.get("highlight")) or plan.get("shorts") == "auto"
+
+
+def apply(plan: dict, shorts: list[dict]) -> dict:
+    """Ghi các Short đã chọn vào kế hoạch theo khuôn máy dựng sẵn có: short_scripts (lời ghép), shorts (phần chứa câu mở),
+    short_titles (tiêu đề trên khung, từng Short riêng)."""
+    plan["short_scripts"] = [s["text"] for s in shorts]
+    plan["shorts"] = [s["section"] for s in shorts]
+    plan["short_titles"] = [s["title"] for s in shorts]
+    return plan
+
+
+def main(argv: list[str]) -> int:
+    if not argv:
+        print(__doc__)
+        return 1
+    plan = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    shorts = pick(plan)
+    print(json.dumps(shorts, ensure_ascii=False, indent=1))
+    return 0 if shorts else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -159,21 +159,39 @@ def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None
     Trọng 05/12: dựng riêng short (không dựng video dài) để thay short cũ đã lên lịch."""
     import story_review as RV
     out_dir.mkdir(parents=True, exist_ok=True)
+    import highlight_bot as HB
+    if HB.wants_auto(plan):
+        # 10/12: "highlight": true = bot khán giả khó tính chọn câu ghép Short từ lời đã duyệt.
+        # Đã có khung nháp thì dùng đúng các Short của bản nháp (bản chính khớp 100% bản Trọng đã xem), không chọn lại.
+        if presets:
+            keys = sorted(presets, key=lambda k: int(k) if str(k).isdigit() else 99)
+            plan["shorts"] = [int((presets[k].get("_short") or {}).get("section", 0)) for k in keys]
+            plan["short_titles"] = [str((presets[k].get("_short") or {}).get("title", "")) for k in keys]
+        else:
+            picked = HB.pick(plan, ask=ask)
+            if not picked:
+                raise RuntimeError("highlight_bot: không Short nào đạt từ 8 điểm ở cả 4 tiêu chí, không dựng")
+            HB.apply(plan, picked)
+            for k, x in enumerate(picked, 1):
+                print(f"Highlight Short {k}: câu {x['ids'][0]} đến {x['ids'][-1]}, khoảng {x['duration']} giây, "
+                      f"điểm {x['scores']}: {x['title']}", flush=True)
     shr = plan.get("short_hooks") or {}
+    titles = plan.get("short_titles") or []
     out = []
     for n, i in enumerate(plan.get("shorts") or []):
         try:
+            title = str((titles[n] if n < len(titles) else "") or shr.get(str(i)) or shr.get(i) or plan["sections"][i]["heading"])
             st = (presets or {}).get(str(n + 1))   # khung hình bản nháp đã duyệt (nhap.py)
             if st:
                 print(f"Short {n + 1}: dùng khung hình bản nháp đã duyệt", flush=True)
             else:
-                st = SB.direct(plan, n=n, ask=ask)
+                st = SB.direct(plan, n=n, ask=ask, title=title if n < len(titles) else None)
                 st = RV.review(plan, st, TALL, out_dir / f"review-short{n + 1}")
                 print(f"Short {n + 1}: " + RV.summary(st), flush=True)
+            st["_short"] = {"section": i, "title": title}   # để bản chính dựng lại đúng Short này
             (out_dir / f"hinh-short{n + 1}.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
             sp = out_dir / f"smart-penguin-{tag}-short{n + 1}-9x16.mp4"
             S.render(st, sp, voice=voice, workdir=Path(f"story_short{n + 1}_voice"), size=TALL)
-            title = str(shr.get(str(i)) or shr.get(i) or plan["sections"][i]["heading"])
             out.append({"path": sp, "section": i, "title": S.money(title)})
         except Exception as ex:   # 1 short lỗi không làm mất các phần khác
             print(f"   ! short {n + 1} lỗi: {str(ex)[:300]}", flush=True)
