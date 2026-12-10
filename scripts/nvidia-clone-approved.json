@@ -1,0 +1,166 @@
+{
+ "title": "Nvidia: từ 40 nghìn đô ở quán Denny's đến gần 6 nghìn tỷ đô",
+ "video_series": "Từ số 0 đến nghìn tỷ",
+ "theme": "Từ số 0 đến nghìn tỷ",
+ "description": "Câu chuyện Nvidia: 3 kỹ sư, 40 nghìn đô ở quán Denny's, còn 30 ngày là phá sản, ván cược CUDA bị Phố Wall ghét, AlexNet, ChatGPT và hành trình lên gần 6 nghìn tỷ đô. Dịch từ CEO Zoned, số liệu cập nhật tới phiên 9/12/2026.",
+ "own_source": false,
+ "source_post": {
+  "author": "CEO Zoned",
+  "handle": "CEO Zoned",
+  "url": "",
+  "title": "The story of Nvidia (kịch bản tiếng Anh Trọng gửi 05/12/2026)",
+  "text": "Clone dịch 100%. Cập nhật: đỉnh đóng cửa $239,24 ngày 6/10/2026 (~$5,78T); vốn hoá 10/12/2026 ~$3,207T, đóng cửa 9/12 $132,82; Jensen từ chức 11/11, quay lại 23/11 (8-K). ~$1T doanh số Blackwell + Rubin qua 2027 (GTC 3/2026)."
+ },
+ "hook_screen": "QUÁN ĂN 1993 → GẦN $6.000 TỶ",
+ "hook_stat": "$40.000",
+ "hook_label": "vốn mở Nvidia ở quán Denny's 1993",
+ "hook": "Năm 1993, 3 người đàn ông ngồi trong một quán Denny's và quyết định mở công ty. 30 năm sau, công ty đó đáng giá hơn cả thị trường chứng khoán của phần lớn các quốc gia. Không phải hãng điện thoại, không phải chuỗi bánh mì kẹp, mà là một hãng làm card đồ hoạ. Đúng rồi, chính cái món mà đứa em họ bạn dùng để chơi Fortnite ở 240 khung hình mỗi giây. Vậy làm sao một hãng chip chơi game lại thành cỗ máy đứng sau ChatGPT, xe tự lái, và gần như cả cơn sốt AI? Phần điên rồ nhất là: công ty này suýt chết hơn một lần. Có lần nó chỉ còn đúng khoảng 1 tháng là phá sản. Xem tới cuối nhé, vì câu chuyện Nvidia là câu chuyện về một người đàn ông đặt một ván cược liều lĩnh đến điên rồ, trong khi gần như ai cũng bảo ông toang rồi.",
+ "hook_beats": [
+  {
+   "at": "quán Denny's",
+   "type": "statement",
+   "text": "HÌNH: 3 penguin kỹ sư ngồi ghế đỏ quán Denny's, năm 1993"
+  },
+  {
+   "at": "thị trường chứng khoán",
+   "type": "statement",
+   "text": "HÌNH: logo/NVDA to hơn cả cụm toà nhà sàn chứng khoán các nước"
+  },
+  {
+   "at": "card đồ hoạ",
+   "type": "statement",
+   "text": "HÌNH: card đồ hoạ, penguin em họ chơi game"
+  },
+  {
+   "at": "ChatGPT",
+   "type": "logos",
+   "items": [
+    "OpenAI"
+   ],
+   "text": "ChatGPT, xe tự lái, AI"
+  },
+  {
+   "at": "1 tháng",
+   "type": "bignum",
+   "value": "1 tháng",
+   "label": "từng sắp phá sản"
+  }
+ ],
+ "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Bắt đầu thôi.",
+ "agenda_label": "CÂU CHUYỆN NVIDIA",
+ "sections": [
+  {
+   "heading": "Cậu bé cọ nhà vệ sinh và cái tên mang nghĩa ghen tị",
+   "narration": "Nhân vật chính của chúng ta là Jensen Huang. Ông sinh ở Đài Loan năm 1963. Khoảng 9 tuổi, bố mẹ gửi ông và anh trai sang Mỹ để được học hành tử tế hơn. Bạn sẽ nghĩ ông được tới một nơi tốt đẹp. Không hề. Ông vào một trường nội trú ở vùng quê Kentucky, khắc nghiệt hơn ông tưởng rất nhiều. Và việc của ông ở đó là cọ nhà vệ sinh mỗi ngày. Một tỷ phú tương lai, 9 tuổi ngồi cọ bồn cầu. Nói thật, nghe đúng chất truyện khởi nghiệp. Ông vượt qua, đi tiếp, rồi học kỹ sư điện ở Đại học Oregon State. Sau đó ông làm cho hãng chip LSI Logic, rồi AMD. Đâu đó trên đường đi, ông gặp 2 kỹ sư làm ở Sun Microsystems: Chris Malachowsky và Curtis Priem. Hai người này bị ám ảnh bởi một ý tưởng. Máy tính hiển thị hình ảnh quá nhàm chán. Game, đồ hoạ 3D, video, tất cả đang tới, mà bộ xử lý thường thì theo không kịp. Thế là năm 1993, cả 3 hẹn nhau ở một quán Denny's tại San Jose. Chi tiết vui: hồi tuổi teen, chính Jensen từng làm rửa bát ở Denny's. Từ cậu rửa bát thành người điều hành một trong những công ty giá trị nhất Trái Đất. Đúng là lột xác. Họ mở công ty với khoảng 40 nghìn đô. Hết. Với một hãng chip, chuyện đó giống như lấy tiền ăn trưa đi làm chương trình vũ trụ. Họ cần một cái tên. Mọi file của họ đều đặt là NV, viết tắt của next version, phiên bản tiếp theo. Rồi họ tìm một từ chứa 2 chữ cái đó, và chọn Nvidia, gần với invidia, tiếng Latin nghĩa là ghen tị. Đúng vậy, tên công ty nghĩa đen là sự ghen tị. Mục tiêu là khiến mọi người khác phải xanh mặt vì ghen. Và nói thật, nó đã thành công. Giữ ý đó lại nhé.",
+   "bullets": [
+    "1963, Đài Loan",
+    "9 tuổi, Kentucky: cọ nhà vệ sinh",
+    "LSI Logic, AMD",
+    "Sun Microsystems: Chris Malachowsky, Curtis Priem",
+    "1993, Denny's, San Jose",
+    "rửa bát ở Denny's",
+    "vốn ~$40.000",
+    "NV = next version → Nvidia = ghen tị",
+    "HÌNH GỢI Ý: Jensen penguin nhỏ cầm bàn chải cọ bồn cầu ở trường nội trú; Jensen rửa bát trong bếp Denny's; 3 penguin kỹ sư ngồi ghế đỏ quán Denny's đặt xấp $40K lên bàn; tên lửa làm bằng hộp cơm trưa; file \"NV\" biến thành logo Nvidia xanh lá, penguin xanh mặt."
+   ],
+   "quote": ""
+  },
+  {
+   "heading": "Con chip thảm hoạ và 30 ngày trước khi phá sản",
+   "narration": "Năm 1995, Nvidia ra sản phẩm thật sự đầu tiên, NV1, và nó là một thảm hoạ. Lý do đây. Mọi công ty khác dựng đồ hoạ bằng hình tam giác. Tam giác đang trở thành chuẩn chung. Nvidia lại quyết định dùng mặt cong, vì họ nghĩ như vậy thông minh hơn. Nó thông minh hơn thật. Nhưng nó cũng không tương thích với bất cứ thứ gì. Rồi Microsoft tung chuẩn đồ hoạ DirectX, xây trên nền, bạn đoán đúng rồi đấy, hình tam giác. Vậy là NV1 thành một con chip thiên tài nói thứ ngôn ngữ không ai nói. Doanh số lao dốc. Rồi mọi chuyện còn tệ hơn. Nvidia có hợp đồng với Sega, hãng game, làm chip cho máy chơi game đời tiếp theo, nhưng các kỹ sư nhận ra hướng đi đó sai. Jensen phải bay sang Sega và nói đại ý: này, thứ chúng tôi hứa với các anh sẽ không chạy được đâu. Ở một thế giới bình thường, Sega sẽ nói: gặp nhau ở toà. Đằng này, sếp của Sega tin Jensen đến mức Sega vẫn rót 5 triệu đô vào Nvidia. Theo lời chính Jensen, 5 triệu đô đó đã giữ công ty sống, vì lúc ấy Nvidia chỉ còn khoảng 30 ngày là sập tiệm. Họ cho nghỉ việc phần lớn nhân viên. Công ty còn khoảng 35 người. Vậy câu hỏi là, làm sao gượng dậy từ đó? Đơn giản. Thừa nhận mình sai, và làm đúng thứ mọi người thật sự muốn. Năm 1997, Nvidia ra RIVA 128. Lần này: tam giác, tương thích hoàn toàn với DirectX, và nhanh. Hơn 1 triệu chiếc bay khỏi kệ chỉ trong vài tháng. Jensen từng nói công ty sống sót được là vì sẵn sàng giết thật nhanh ý tưởng tồi của chính mình. Bài học rút ra: cứng đầu thì ngầu, nhưng cứng đầu với một sản phẩm đang thất bại thì chỉ là sĩ diện.",
+   "bullets": [
+    "1995: NV1, thảm hoạ",
+    "NV1: mặt cong vs cả ngành + DirectX: tam giác",
+    "Sega vẫn rót $5 triệu",
+    "còn ~30 ngày là phá sản",
+    "còn ~35 người",
+    "1997: RIVA 128, hơn 1 triệu chiếc",
+    "HÌNH GỢI Ý: split mặt cong / tam giác + logo Microsoft; Jensen penguin cúi đầu trước penguin Sega (logo Sega); búa toà án bị gạt đi, túi tiền $5M; đồng hồ cát \"30 ngày\"; văn phòng trống còn 35 bàn; hộp RIVA 128 bay khỏi kệ."
+   ],
+   "quote": ""
+  },
+  {
+   "heading": "Đặt tên cho cả một ngành",
+   "narration": "Rồi đà tăng bắt đầu. Nvidia lên sàn tháng 1 năm 1999, giá 12 đô một cổ phiếu. Cuối năm đó là sản phẩm thay đổi tất cả, GeForce 256. Nvidia quảng cáo nó là GPU đầu tiên trên thế giới, tức bộ xử lý đồ hoạ. Về kỹ thuật, nó có phải con chip làm đồ hoạ đầu tiên không? Không hẳn. Nhưng Nvidia nghĩ ra cái tên, in lên vỏ hộp, và gần như sở hữu luôn chữ đó. Đó không chỉ là kỹ thuật, đó là thiên tài marketing. Buồn cười nhất là ngày nay ai cũng nói GPU. Tất cả mọi người. Nvidia gần như đặt tên cho cả một ngành. Không tưởng. Nhưng tất nhiên là có cạnh tranh. Ông lớn thời đó là 3dfx. Dòng card Voodoo của họ là món mà game thủ nào cũng thèm. Chiến lược của Nvidia rất đơn giản: tung chip mới theo vòng 6 tháng tàn bạo. Nhanh hơn, nhanh hơn, nhanh hơn nữa. 3dfx theo không kịp. Họ vấp, ra vài quyết định tồi, và tới năm 2000 thì 3dfx coi như xong. Nvidia mua lại một phần lớn tài sản của họ. Một đối thủ khác, ATI, trụ thêm nhiều năm. Rồi năm 2006 AMD mua ATI. Thế là thế giới GPU thành cuộc chơi gần như 2 người: Nvidia đấu AMD, và đến giờ vẫn vậy. Cũng năm 2000, Nvidia giành một hợp đồng lớn, làm chip đồ hoạ cho chiếc Xbox đầu tiên của Microsoft. Vậy là game thủ khắp nơi bỗng chạy công nghệ Nvidia mà không hề biết.",
+   "bullets": [
+    "1/1999: IPO $12",
+    "GeForce 256: \"GPU đầu tiên thế giới\"",
+    "3dfx (Voodoo): bị mua lại 2000",
+    "vòng 6 tháng 1 chip mới",
+    "2006: AMD mua ATI",
+    "Nvidia vs AMD",
+    "2000: chip cho Xbox",
+    "HÌNH GỢI Ý: Jensen penguin rung chuông sàn Nasdaq; hộp GeForce 256 in chữ GPU to; đồng hồ đếm 6 tháng, chip mới xếp chồng; logo 3dfx rơi khỏi khung; logo AMD ôm logo ATI; võ đài Nvidia vs AMD; máy Xbox đầu tiên (logo Xbox) có chip Nvidia bên trong."
+   ],
+   "quote": ""
+  },
+  {
+   "heading": "Ván cược CUDA mà Phố Wall ghét",
+   "narration": "Giờ mới tới đoạn thật sự hay, vì mọi thứ từ nãy tới giờ chỉ là khởi động. Tới giữa những năm 2000, Nvidia là một hãng game thành công. Doanh thu tốt, sản phẩm tốt, nhà đầu tư vui vẻ. Nhưng Jensen đang nhìn chằm chằm vào một thứ lạ. Một con GPU có hàng nghìn lõi nhỏ, cùng lúc làm rất nhiều phép tính đơn giản. Thứ đó hoàn hảo cho đồ hoạ, nhưng cũng hoàn hảo cho khoa học, y học, tài chính, mô phỏng thời tiết, bất cứ thứ gì cần cả núi phép tính. Vấn đề là chẳng ai dùng GPU cho việc đó một cách dễ dàng. Bạn phải lừa nó, nguỵ trang phép toán của mình thành hình vẽ. Cực kỳ khổ sở. Thế là Nvidia làm ra một công cụ tên CUDA, ra mắt khoảng năm 2007. Nó cho lập trình viên bình thường viết code cho GPU theo cách bình thường. Bỗng chốc, con chip chơi game thành một siêu máy tính đa năng. Nghe tuyệt đúng không? Phố Wall ghét nó. Vì sao? Vì CUDA tốn cả gia tài. Nvidia nhét phần cứng bổ sung vào từng con chip, kể cả card game giá rẻ, chỉ để phần mềm chạy được ở mọi nơi. Chi phí đội lên, tiền lãi mỏng đi. Nhà đầu tư kiểu: sao các anh đốt hàng tỷ đô vào một dự án sở thích? Rồi khủng hoảng tài chính 2008 ập tới, và cổ phiếu mất phần lớn giá trị. Giới phân tích bảo Nvidia đang phí tiền. Người chỉ trích bảo công ty bị xao nhãng. Còn Jensen thì tăng cược suốt nhiều năm, dù gần như không ai nói được CUDA thực ra để làm gì. Đó là đoạn khiến bạn phải dừng lại: khoan, sao lại có người cứ đổ tiền vào một thứ cả chục năm không ra tiền? Vì ông thấy một thứ không ai thấy. Ông đang đào một con hào. Thử nghĩ xem. Mọi lập trình viên học CUDA, mọi trường đại học dạy CUDA, mọi phòng thí nghiệm viết phần mềm trên CUDA, tất cả đều bị khoá chặt vào Nvidia. Kể cả khi đối thủ làm ra chip nhanh hơn, bạn vẫn phải viết lại mọi thứ. Nvidia không chỉ bán chip, nó bán cả một hệ sinh thái. Và hệ sinh thái đó gần như là lý do Nvidia đến giờ vẫn không ai chạm tới được. Tua nhanh tới năm 2012. Có một cuộc thi hằng năm tên ImageNet, nơi các nhà nghiên cứu cố làm phần mềm nhận ra thứ gì có trong một tấm ảnh. Con mèo, chiếc xe, con chó, gì cũng được. Nhiều năm liền, tiến bộ rất chậm. Rồi một đội từ Đại học Toronto xuất hiện: Alex Krizhevsky, Ilya Sutskever, và giáo sư của họ là Geoffrey Hinton. Họ làm ra một mạng nơ ron tên AlexNet. Và đây là chi tiết quan trọng với câu chuyện của chúng ta: họ huấn luyện nó trên 2 card đồ hoạ chơi game của Nvidia. Một bộ máy cỡ phòng ngủ. AlexNet không chỉ thắng. Nó nghiền nát cuộc thi, bỏ xa đội về nhì. Và cả giới AI đồng loạt: khoan, vừa có chuyện gì vậy? Chuyện là mạng nơ ron cần một lượng phép tính song song khủng khiếp, và GPU được làm ra đúng cho việc đó. Game thủ đã vô tình bỏ tiền ra nuôi chính phần cứng mà AI cần. Jensen nhận ra ngay. Nvidia xoay trục mạnh. Bỗng nhiên công ty không còn chỉ là chuyện game. Deep learning thành nhân vật chính. Năm 2016, Jensen tự tay mang siêu máy tính AI đầu tiên của Nvidia, DGX-1, tới giao cho một startup mới toanh tên OpenAI. Elon Musk có mặt ở đó. Đúng, chính là OpenAI đó. Nhớ chi tiết này nhé. Nhưng không phải mọi thứ đều suôn sẻ. Nói thật đi. Khoảng 2017 và 2018, dân đào coin vét sạch GPU, vì đào coin cần đúng kiểu phép tính đó. Game thủ không mua nổi card. Giá loạn hết cả lên. Nvidia kiếm bộn tiền, rồi crypto sập, và Nvidia ôm cả đống hàng tồn kho không bán được. Cổ phiếu bị đánh tơi tả. Năm 2018, Nvidia ra card RTX với ray tracing thời gian thực, giúp ánh sáng trong game trông như thật. Người ta chê nó đắt quá. Người ta cũng bảo nó là tương lai. Cả hai đều đúng phần nào. Rồi năm 2020, Nvidia tuyên bố mua Arm, công ty thiết kế chip nằm sau gần như mọi chiếc smartphone, với giá 40 tỷ đô. Các nhà quản lý khắp thế giới nói: không đời nào. Thương vụ đổ bể năm 2022. Vậy là tới năm 2022, Nvidia to, giàu, thành công, nhưng vẫn chủ yếu được biết tới là hãng game.",
+   "bullets": [
+    "GPU: hàng nghìn lõi nhỏ",
+    "~2007: CUDA",
+    "Phố Wall: \"đốt tiền vào dự án sở thích\"",
+    "2008: cổ phiếu mất phần lớn giá trị",
+    "con hào: lập trình viên, trường học, phòng lab",
+    "2012: AlexNet, 2 card game Nvidia",
+    "2016: DGX-1 giao cho OpenAI",
+    "2017 đến 2018: cơn sốt đào coin rồi tồn kho",
+    "2018: RTX",
+    "2020: mua Arm $40 tỷ, đổ bể 2022",
+    "HÌNH GỢI Ý: con chip mở ra hàng nghìn lõi nhỏ; penguin nhà khoa học, bác sĩ, dự báo thời tiết quanh GPU; Jensen cắm nhãn CUDA vào từng card game; penguin Phố Wall lắc đầu; biểu đồ đỏ 2008; lâu đài Nvidia có hào nước, lập trình viên ở trong; phòng ngủ có 2 card game, 3 penguin nghiên cứu Toronto (1 đội mũ giáo sư), ảnh mèo/xe/chó; Jensen ôm hộp DGX-1 giao cho OpenAI (logo OpenAI), penguin Elon đứng cạnh; hầm đào coin rồi kho card chất đống (logo ETH); logo Arm bị dấu \"không\" của nhà quản lý."
+   ],
+   "quote": ""
+  },
+  {
+   "heading": "ChatGPT và cả hành tinh xếp hàng trước một cửa hàng",
+   "narration": "Rồi ChatGPT xuất hiện. Tháng 11 năm 2022, OpenAI tung ChatGPT. Chỉ vài ngày, cả thế giới bàn tán. Chỉ 2 tháng, 100 triệu người dùng. Và đây là điều về chatbot AI: chúng chạy trên GPU. Hàng nghìn, hàng nghìn con. Không chỉ để huấn luyện mô hình, mà mỗi lần có người gõ một câu hỏi. Ai làm ra gần như toàn bộ số GPU đó? Nói cùng mình nào: Nvidia. Chip trung tâm dữ liệu của họ, nhất là H100, thành món công nghệ được săn lùng nhất hành tinh. Các ông lớn công nghệ phải năn nỉ để mua. Startup đem chip đi thế chấp vay tiền. Cả các quốc gia cũng muốn có. Giống như cả hành tinh đang xếp hàng trước đúng một cửa hàng. Tháng 5 năm 2023, Nvidia công bố kết quả kinh doanh làm mọi người choáng váng, cổ phiếu tăng khoảng 24% trong một ngày. Cuối tháng đó, công ty chạm 1 nghìn tỷ đô. Đầu năm 2024, 2 nghìn tỷ. Giữa năm 2024, 3 nghìn tỷ. Có lúc còn to hơn cả Microsoft và Apple. Và tháng 10 năm 2025, Nvidia thành công ty đầu tiên trong lịch sử chạm 5 nghìn tỷ đô. 5 nghìn tỷ. Nhớ không, 40 nghìn đô trên cái bàn ở Denny's. Và chưa hết. Tính tới tháng 10 năm 2026, vốn hoá Nvidia lơ lửng gần 6 nghìn tỷ đô, và Nvidia nói họ kỳ vọng khoảng 1 nghìn tỷ đô doanh số từ các dòng chip mới nhất trong 2026 và 2027. Còn Jensen, vẫn chiếc áo khoác da đó, được đối xử như ngôi sao nhạc rock. Ra sự kiện là bị vây kín. Fan xin chữ ký. Một CEO hãng chip đấy. Điên thật. Đây là phần không ai ngờ tới. Game giờ còn chẳng phải mảng kinh doanh chính nữa. Mảng trung tâm dữ liệu, mảng AI, giờ chiếm phần lớn doanh thu của Nvidia. Game thủ dựng nên công ty, còn AI biến nó thành người khổng lồ. Và Nvidia thậm chí không tự sản xuất chip. Họ chỉ thiết kế, còn một công ty ở Đài Loan tên TSMC sản xuất. Vậy là công ty giá trị nhất hành tinh phụ thuộc vào vài nhà máy trên một hòn đảo. Đó là rủi ro lớn, và là một phần lý do chính trị chip đang rối như canh hẹ, khi luật xuất khẩu và giới hạn những gì được bán sang Trung Quốc thành một trong những cơn đau đầu lớn nhất của Nvidia. Chưa kể còn đối thủ, AMD, và cả khách hàng của chính Nvidia như Google và Amazon cũng đang tự làm chip AI. Không ai muốn phụ thuộc mãi vào một công ty. Và chỉ 2 tháng sau mốc gần 6 nghìn tỷ đó, sau khi Jensen bị điều tra, từ chức rồi được mời quay lại, vốn hoá Nvidia phiên 9 tháng 12 chỉ còn khoảng 3,2 nghìn tỷ đô.",
+   "bullets": [
+    "11/2022: ChatGPT",
+    "2 tháng: 100 triệu người dùng",
+    "H100: món hot nhất hành tinh",
+    "5/2023: +24% trong 1 ngày, $1T",
+    "đầu 2024: $2T",
+    "giữa 2024: $3T",
+    "10/2025: $5T, đầu tiên trong lịch sử",
+    "10/2026: gần $6T",
+    "~$1T doanh số chip 2026 đến 2027",
+    "trung tâm dữ liệu = phần lớn doanh thu",
+    "TSMC, Đài Loan",
+    "Trung Quốc: luật xuất khẩu",
+    "AMD, Google, Amazon tự làm chip",
+    "9/12/2026: ~$3,2T",
+    "HÌNH GỢI Ý: màn hình ChatGPT (logo OpenAI), đồng hồ 2 tháng, đám đông 100 triệu; cả hành tinh xếp hàng trước 1 cửa hàng Nvidia bán H100; startup đem chip đi thế chấp ở ngân hàng; thang máy vượt các tầng $1T, $2T, $3T, $5T; logo Microsoft, Apple bị vượt; Jensen áo khoác da ký tặng giữa đám fan; biểu đồ tròn data center chiếm phần lớn; hòn đảo có nhà máy TSMC (logo TSMC); hàng rào xuất khẩu sang Trung Quốc; logo AMD, Google, Amazon cầm chip riêng; ghế CEO trống rồi Jensen quay lại, thanh vốn hoá tụt từ ~$5,8T xuống ~$3,2T."
+   ],
+   "quote": ""
+  }
+ ],
+ "outro": "Vậy câu hỏi lớn là: Nvidia có giữ được ngôi vương không? Nhìn lại cả dòng thời gian. Nvidia khởi đầu bằng một sản phẩm thất bại. Nó suýt phá sản. Nó bị Phố Wall ghét vì đặt cược vào thứ phần mềm không ai hiểu. Nó bị chê là hãng game suốt nhiều năm. Và lần nào thứ cứu nó cũng là cùng một nước đi: Jensen đặt cược lớn từ sớm, rồi cứng đầu với tầm nhìn nhưng linh hoạt với chi tiết. Giết con chip tồi, giữ công ty, bỏ cả chục năm vào CUDA, đào con hào, nhìn ra AI trước mọi người, rồi nắm cả thị trường. Nên câu chuyện thật không phải là một hãng chip gặp may. Mà là một đội sống sót đủ lâu để may mắn tìm tới họ. Với nhà đầu tư cũng vậy: cổ phiếu Nvidia từng sập hơn một nửa nhiều lần, và phần thưởng chỉ đến với người hiểu vì sao mình cầm, đủ để sống sót qua những cú sập đó. Đó là câu chuyện Nvidia, công ty mang tên sự ghen tị, cuối cùng khiến cả thế giới phải ghen tị một chút. Bình luận cho mình biết: bạn muốn xem công ty nào đi từ số 0 lên nghìn tỷ tiếp theo? Hẹn gặp bạn ở video sau.",
+ "outro_points": [
+  ""
+ ],
+ "outro_cta": "CÔNG TY NÀO TIẾP THEO? BÌNH LUẬN NHÉ",
+ "pinned_comment": "Bạn muốn xem công ty nào đi từ số 0 lên nghìn tỷ tiếp theo: Apple, Tesla, Microsoft, hay Bitcoin?",
+ "highlight": true,
+ "shorts": [
+  1,
+  3
+ ],
+ "short_hooks": {
+  "1": "Nvidia từng chỉ còn 30 ngày là phá sản.",
+  "3": "2 card chơi game đã khai sinh cả cơn sốt AI."
+ },
+ "short_cta": "Công ty nào tiếp theo? Bình luận nhé!",
+ "thumb_stat": "$5.800 TỶ",
+ "thumb_text": "Từ quán ăn đến đế chế AI",
+ "thumb_tag": "TỪ SỐ 0 ĐẾN NGHÌN TỶ",
+ "thumb_kicker": "Nvidia",
+ "thumb_points": [],
+ "thumb_vs": [],
+ "thumb_before": "$40.000",
+ "thumb_after": "$5.800 TỶ",
+ "thumb_warn": false,
+ "thumb_subject": "Jensen penguin áo khoác da ngồi ghế đỏ quán Denny's + logo NVDA",
+ "label_style": "clean",
+ "data_as_of": "2026-12-09 close $132.82, mcap $3.207T, kéo 2026-12-10"
+}
