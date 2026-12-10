@@ -5431,7 +5431,826 @@
  ],
  "label_style": "clean",
  "review": {
-  "error": "không có mô hình chấm ảnh: Claude: Claude không trả JSON: You've hit your 5-hour limit · resets 12:50pm (UTC)\n; GPT: Reading additional input from stdin...\nOpenAI Codex v0.175.0\n--------\nworkdir: /tmp/codex-look-ng4gxh9q\nmodel: gpt-6.2-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasonin"
+  "pass": 8,
+  "pass_open": 9,
+  "lines": 148,
+  "low_lines": 143,
+  "open_low": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "min": 2.0,
+  "history": [
+   {
+    "round": 0,
+    "avg": 5.13,
+    "low": [
+     {
+      "k": 1,
+      "score": 3.0,
+      "issue": "Quán Denny's trống, không có 3 kỹ sư dù câu và nhãn nói '3 kỹ sư'. Cảnh tĩnh, không xung đột, không số to."
+     },
+     {
+      "k": 2,
+      "score": 4.0,
+      "issue": "Nửa quán ăn vẫn không có người. Nửa NVDA chỉ có logo và sàn giao dịch, không thể hiện 'đáng giá hơn thị trường các nước'."
+     },
+     {
+      "k": 3,
+      "score": 4.0,
+      "issue": "Cá voi, heo đất, biểu đồ tròn là đồ lạc đề. Không có so sánh với các nước nào. Logo NVDA đè lên biểu đồ tròn."
+     },
+     {
+      "k": 4,
+      "score": 5.0,
+      "issue": "Cảnh cửa hàng điện thoại chỉ phủ định, không có hình hãng card đồ hoạ, không có chuỗi bánh mì kẹp. Nhân vật chỉ làm dáng.; Khán giả muốn lướt qua: Cảnh cửa hàng điện thoại để nói 'không phải hãng điện thoại' là hình phủ định, dễ gây nhầm, chưa đưa ra đáp án"
+     },
+     {
+      "k": 5,
+      "score": 3.0,
+      "issue": "Nền xanh gần trống, chỉ một card nhỏ lơ lửng, không có Fortnite hay 240. Khung nhạt.; Đoạn mở đầu dùng phông cũ/trống (studio) kém cuốn hút"
+     },
+     {
+      "k": 6,
+      "score": 4.0,
+      "issue": "Bảng trắng nhạt, card một mình, không có Fortnite hay người chơi. Lặp ý với khung 5."
+     },
+     {
+      "k": 7,
+      "score": 5.0,
+      "issue": "Phông nhà máy xu vàng không liên quan chip game. Xbox bé, logo NVDA đè lên máy."
+     },
+     {
+      "k": 8,
+      "score": 6.0,
+      "issue": "Có logo OpenAI và H100 nhưng thiếu NVDA, chưa kể xe tự lái. Không có nhân vật, cảnh tĩnh."
+     },
+     {
+      "k": 9,
+      "score": 3.0,
+      "issue": "Phông phố đêm tái dùng nhiều lần, chỉ có logo NVDA một mình, không nhân vật, không đạo cụ AI. Logo đè lan can."
+     },
+     {
+      "k": 10,
+      "score": 5.0,
+      "issue": "Penguin tím cầm cổ phiếu và dấu X nhỏ, kịch tính yếu, không có số hay chữ đắt."
+     },
+     {
+      "k": 11,
+      "score": 6.0,
+      "issue": "Ý đúng (ví rỗng, đổ mồ hôi) nhưng chưa có số '1 tháng' to, không có lịch đếm ngược."
+     },
+     {
+      "k": 12,
+      "score": 4.0,
+      "issue": "Mascot chỉ tay với logo NVDA, không có Jensen. Thiếu 'một người đàn ông' và ván cược.; Ảnh logo/NVDA lặp quá 3 lần trong video; Khán giả muốn lướt qua: Câu rất dài, hứa hẹn chung chung, hình bảng/logo tĩnh và cảnh chia đôi chữ nhiều, giống lời giới thiệu sách"
+     },
+     {
+      "k": 13,
+      "score": 5.0,
+      "issue": "Câu có 'một người đàn ông' mà không có Jensen, 'ông' là mascot. Phông lab khá nhạt."
+     },
+     {
+      "k": 14,
+      "score": 4.0,
+      "issue": "Mở đầu cảnh Denny's thứ 4 lần, penguin vẫy chào, không có 3 người sáng lập. Lặp phông.; Khán giả muốn lướt qua: Lời chào kênh ngay sau hook làm chậm nhịp, người xem dễ lướt"
+     },
+     {
+      "k": 16,
+      "score": 4.0,
+      "issue": "Câu nói tới Jensen Huang và năm 1963 nhưng hình là mascot ở sân bay, không có nhân vật Jensen, không có số 1963."
+     },
+     {
+      "k": 17,
+      "score": 7.0,
+      "issue": "Bản đồ Đài Loan và 1963 khớp nhưng thiếu Jensen và bản đồ nhỏ, lệch."
+     },
+     {
+      "k": 18,
+      "score": 6.0,
+      "issue": "Hai penguin không có nhãn tên Jensen, anh trai. Hành lý bé."
+     },
+     {
+      "k": 19,
+      "score": 6.0,
+      "issue": "Cửa nhỏ không rõ là trường nội trú, thiếu nhãn tên Jensen."
+     },
+     {
+      "k": 20,
+      "score": 4.0,
+      "issue": "Bảng trắng nhạt, chỉ có cánh cửa và chữ. Hơn nửa khung trắng.; Khán giả muốn lướt qua: Chỉ có bảng trắng với 1 hình trường, khô như sách giáo khoa"
+     },
+     {
+      "k": 22,
+      "score": 5.0,
+      "issue": "Nửa phải chỉ có phố đêm trống, không có money_bag như kế hoạch. Nửa trái trùng khung 21."
+     },
+     {
+      "k": 23,
+      "score": 6.0,
+      "issue": "Phòng lab không có người, thiếu logo trường, bảng trắng trống."
+     },
+     {
+      "k": 24,
+      "score": 5.0,
+      "issue": "Phòng máy trống, phông tái dùng khung 7 và 35, không có Jensen, không logo LSI."
+     },
+     {
+      "k": 25,
+      "score": 6.0,
+      "issue": "Logo AMD đè lên ghế, văn phòng trống không người."
+     },
+     {
+      "k": 26,
+      "score": 3.0,
+      "issue": "Nền xanh gần trống. Có 3 nhãn Jensen, Chris, Curtis nhưng chỉ có 2 nhân vật, Jensen thiếu nhân vật, nhãn lệch.; Khán giả muốn lướt qua: Nhãn tên 3 người trên cảnh studio, không có xung đột hay chuyển động, khá khô"
+     },
+     {
+      "k": 27,
+      "score": 6.0,
+      "issue": "Hai nhân vật không có nhãn tên, nhãn 'Hình ảnh nhàm chán' không nói ý bị ám ảnh."
+     },
+     {
+      "k": 28,
+      "score": 5.0,
+      "issue": "Bảng đúng ý 3 mục nhưng hơn nửa bảng trống, không có nhân vật.; Khán giả muốn lướt qua: Bảng trắng dày chữ với 3 vật, không đúng với ý 'Video, Game' (laptop_chart cho Video, sega chip cho Game là lạc)"
+     },
+     {
+      "k": 29,
+      "score": 7.0,
+      "issue": "Chip lõi lớn ít và penguin đổ mồ hôi đúng ý nhưng không có chữ giải thích."
+     },
+     {
+      "k": 30,
+      "score": 6.0,
+      "issue": "Cảnh đúng (3 người, Denny's, 1993) nhưng thiếu nhãn tên Jensen, Chris, Curtis. Số 1993 nhỏ."
+     },
+     {
+      "k": 31,
+      "score": 6.0,
+      "issue": "Gần lặp khung 30 (cùng bàn, cùng người), thiếu nhãn tên."
+     },
+     {
+      "k": 33,
+      "score": 4.0,
+      "issue": "Bảng trắng, hơn nửa khung trống, icon rất nhỏ. Khung nhạt."
+     },
+     {
+      "k": 34,
+      "score": 6.0,
+      "issue": "Cảnh ổn nhưng 3 người không có nhãn tên, nhãn 'Hết' lơ lửng, $40K nhỏ."
+     },
+     {
+      "k": 35,
+      "score": 5.0,
+      "issue": "Câu so sánh tiền ăn trưa với chương trình vũ trụ nhưng hình là nhà máy chip, không có tiền ăn trưa hay tên lửa."
+     },
+     {
+      "k": 37,
+      "score": 6.0,
+      "issue": "Penguin cầm kính lúp nhưng không có chữ NV hay từ nào được tìm."
+     },
+     {
+      "k": 38,
+      "score": 5.0,
+      "issue": "Logo NVDA đứng một mình trên phông phố đêm, không có nhân vật; 'invidia = ghen tị' chỉ ở nhãn.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 39,
+      "score": 6.0,
+      "issue": "Penguin chỉ tay vào văn phòng trống, không có logo NVDA, lặp ý khung 38."
+     },
+     {
+      "k": 40,
+      "score": 3.0,
+      "issue": "Logo Intel bé bị ghế che, penguin bé bị cắt ở góc, ý 'khiến người khác xanh mặt vì ghen' không thấy.; Khán giả muốn lướt qua: Logo INTC không liên quan đến Nvidia 'xanh mặt vì ghen', gây hiểu nhầm đối thủ"
+     },
+     {
+      "k": 41,
+      "score": 5.0,
+      "issue": "Câu chuyển 'Giữ ý đó lại nhé', mascot vẫy chung chung.; Khán giả muốn lướt qua: Cảnh khang_glass_entry_atrium với penguin/wave là hình tiền sảnh vô nghĩa, không liên quan 'Giữ ý đó lại'"
+     },
+     {
+      "k": 43,
+      "score": 5.0,
+      "issue": "Nền xanh studio, penguin buồn và card NV1 nhỏ. Không có chữ 'thảm hoạ'.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 44,
+      "score": 4.0,
+      "issue": "Bảng trắng không có hình tam giác nào, chỉ có mascot và chữ 'Chuẩn'. Ý 'tam giác' không thấy."
+     },
+     {
+      "k": 45,
+      "score": 4.0,
+      "issue": "Phông xanh trống, penguin lơ lửng. Không có hình mặt cong.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 46,
+      "score": 5.0,
+      "issue": "Laptop lỗi và penguin facepalm khá khớp, thiếu chữ 'không tương thích'.; Khán giả muốn lướt qua: Câu ngắn nhưng hình faulty_laptop_gpu không nói được 'không tương thích', không nhãn"
+     },
+     {
+      "k": 47,
+      "score": 6.0,
+      "issue": "Logo MSFT đè lên cửa sổ, nhãn DirectX nhỏ, không có hình tam giác, không có nhân vật."
+     },
+     {
+      "k": 48,
+      "score": 6.0,
+      "issue": "Điện thoại giảm làm doanh số hơi lạc, nửa phải tối."
+     },
+     {
+      "k": 49,
+      "score": 5.0,
+      "issue": "Khán giả muốn lướt qua: Câu chuyển cảnh 4 chữ, hình penguin/rekt đứng yên không thêm thông tin"
+     },
+     {
+      "k": 50,
+      "score": 3.0,
+      "issue": "Nền xanh trống, chỉ một máy Sega nhỏ, không có logo Sega, không có nhân vật. Khung nhạt.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 51,
+      "score": 5.0,
+      "issue": "Jensen bị cắt mất nửa người, đại diện Sega không nhãn tên, không logo Sega.; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 52,
+      "score": 3.0,
+      "issue": "Chỉ có một tờ giấy trên nền xanh, nhạt, không nhân vật.; Ảnh studio lặp quá 3 lần trong video; Khán giả muốn lướt qua: regulatory_case_document khô, người xem không thấy 'toà án' hay cảm xúc"
+     },
+     {
+      "k": 53,
+      "score": 3.0,
+      "issue": "Túi tiền đơn lẻ trên nền xanh, không logo Sega, không NVDA, nhạt. Số $5M nhỏ.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 54,
+      "score": 5.0,
+      "issue": "Số 30 ngày rõ nhưng bảng trắng còn trống.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 55,
+      "score": 7.0,
+      "issue": "Hai nửa khớp nhưng số 35 không rõ trên hình (nhóm đông hơn)."
+     },
+     {
+      "k": 56,
+      "score": 5.0,
+      "issue": "Penguin suy nghĩ chung chung phòng trống, không nói ý 'gượng dậy'.; Khán giả muốn lướt qua: Câu hỏi bắc cầu, hình penguin/think trong phòng học tài chính lạc đề so với 'gượng dậy'"
+     },
+     {
+      "k": 57,
+      "score": 5.0,
+      "issue": "Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 58,
+      "score": 7.0,
+      "issue": "Bảng ổn nhưng icon mascot lặp, nửa dưới trống."
+     },
+     {
+      "k": 59,
+      "score": 5.0,
+      "issue": "Nền xanh studio, penguin giang tay, không có card bay khỏi kệ.; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 60,
+      "score": 6.0,
+      "issue": "Lửa lạc đề, phông gallery lặp, penguin khoanh tay."
+     },
+     {
+      "k": 61,
+      "score": 5.0,
+      "issue": "Penguin thứ hai bị cắt ở góc, công viên không liên quan.; Khán giả muốn lướt qua: Bài học nói suông, cảnh park với penguin/salute không minh hoạ 'cứng đầu và sĩ diện'"
+     },
+     {
+      "k": 63,
+      "score": 5.0,
+      "issue": "Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 64,
+      "score": 4.0,
+      "issue": "Penguin trong phòng trống, không có GeForce 256 nào dù câu nhắc tên sản phẩm."
+     },
+     {
+      "k": 65,
+      "score": 5.0,
+      "issue": "Bảng đúng nhưng thiếu nhân vật.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 66,
+      "score": 5.0,
+      "issue": "Hai card nhỏ, không có chữ 'Không hẳn'.; Khán giả muốn lướt qua: Hình riva_128_card và nv1 không thể hiện 'GPU đầu tiên không hẳn', dày chữ kỹ thuật"
+     },
+     {
+      "k": 67,
+      "score": 3.0,
+      "issue": "Phòng thử đồ cửa hàng quần áo không liên quan; nhãn 'Tên riêng: GPU' lơ lửng.; Câu nhắc NVDA mà hình không có logo thật; Khán giả muốn lướt qua: Cảnh boutique_fitting_floor (cửa hàng thời trang) lạc đề hoàn toàn khi nói về tên GPU in trên vỏ hộp"
+     },
+     {
+      "k": 68,
+      "score": 7.0,
+      "issue": "Ổn, nhưng icon điện thoại tiền không rõ nghĩa 'marketing'."
+     },
+     {
+      "k": 69,
+      "score": 6.0,
+      "issue": "Gấu 'đối thủ' chung chung, không logo 3dfx."
+     },
+     {
+      "k": 70,
+      "score": 5.0,
+      "issue": "Câu nhắc 3dfx và Voodoo nhưng không có logo hay card Voodoo, phông phòng lặp.; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 71,
+      "score": 5.0,
+      "issue": "Nửa dưới bảng trống, chip lặp.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 72,
+      "score": 5.0,
+      "issue": "Thiếu logo 3dfx, nhãn đỏ, ý 'đuổi sức' mơ hồ.; Khán giả muốn lướt qua: nebraska_broker_reading_alcove (phòng môi giới) không liên quan đua chip"
+     },
+     {
+      "k": 73,
+      "score": 5.0,
+      "issue": "Cửa đóng dấu X, không có logo 3dfx, không số 2000, không nhân vật."
+     },
+     {
+      "k": 74,
+      "score": 2.0,
+      "issue": "Khung nhạt, chỉ số 2000 lặp, bảng trắng trống.; Khán giả muốn lướt qua: omaha_broker_exit là cảnh môi giới, không phải 3dfx phá sản, gây rối"
+     },
+     {
+      "k": 75,
+      "score": 5.0,
+      "issue": "Cầm tiền chung chung, thiếu logo 3dfx và ATI, nhãn lơ lửng.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 76,
+      "score": 5.0,
+      "issue": "ATI không có logo, chỉ có mascot thay thế, 2006 nhạt, nhiều chỗ trống."
+     },
+     {
+      "k": 77,
+      "score": 5.0,
+      "issue": "Logo NVDA đè lên màn hình, ổn nhưng không nhân vật.; Khán giả muốn lướt qua: Hai ô trading_floor giống nhau chỉ khác logo, hình lặp, trading_floor không liên quan GPU"
+     },
+     {
+      "k": 78,
+      "score": 3.0,
+      "issue": "Nền xanh gần trống, chỉ có logo MSFT nhỏ, thiếu Xbox, NVDA, nhạt, '2000' hiển thị riêng ở khung sau.; Ảnh studio, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 79,
+      "score": 2.0,
+      "issue": "Khung nhạt lặp số 2000."
+     },
+     {
+      "k": 80,
+      "score": 5.0,
+      "issue": "Logo NVDA bị cắt ở góc, penguin khoanh tay, boardwalk không liên quan game thủ.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 82,
+      "score": 5.0,
+      "issue": "Câu chuyển tiếp, penguin ăn mừng không ý nghĩa, phòng triển lãm lặp.; Khán giả muốn lướt qua: Câu chuyển đoạn, cảnh phòng chiếu phim tài liệu không minh hoạ gì"
+     },
+     {
+      "k": 83,
+      "score": 5.0,
+      "issue": "Bảng nhạt, logo NVDA một mình.; Khán giả muốn lướt qua: Bảng trắng chữ ít thông tin, 'Thành công rực rỡ' khô"
+     },
+     {
+      "k": 84,
+      "score": 5.0,
+      "issue": "Penguin đứng với cảnh cửa sổ, 'Thứ lạ' trừu tượng, thiếu Jensen.; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 85,
+      "score": 7.0,
+      "issue": "Bảng ổn, thiếu nhân vật."
+     },
+     {
+      "k": 86,
+      "score": 6.0,
+      "issue": "Icon mascot dùng cho 'Y học' và 'Thời tiết' không nghĩa."
+     },
+     {
+      "k": 87,
+      "score": 5.0,
+      "issue": "Penguin nhún vai ổn, nhãn rõ.; Khán giả muốn lướt qua: cuda_developer_workbench chưa tới lúc CUDA ra mắt, hình đi trước lời"
+     },
+     {
+      "k": 88,
+      "score": 5.0,
+      "issue": "Hơi rối, không rõ 'nguỵ trang phép toán thành hình vẽ'.; Ảnh penguin/sweat lặp quá 3 lần trong video"
+     },
+     {
+      "k": 89,
+      "score": 7.0,
+      "issue": "Bảng ổn, nhạt chút."
+     },
+     {
+      "k": 90,
+      "score": 7.0,
+      "issue": "Penguin ý tưởng nhưng code nhỏ."
+     },
+     {
+      "k": 91,
+      "score": 5.0,
+      "issue": "Nửa phải chỉ có bảng trắng trống và tên lửa, Xbox nửa trái, phông tái dùng."
+     },
+     {
+      "k": 92,
+      "score": 6.0,
+      "issue": "Túi tiền đơn lẻ, không nhân vật hay CUDA."
+     },
+     {
+      "k": 93,
+      "score": 5.0,
+      "issue": "Logo NVDA đè bàn, không thấy phần cứng bổ sung.; Ảnh nvidia_rescue_test_bay, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 94,
+      "score": 7.0,
+      "issue": "Ổn."
+     },
+     {
+      "k": 95,
+      "score": 3.0,
+      "issue": "Ngọn lửa che mặt gấu, trông như mất đầu, lỗi giải phẫu.; Khán giả muốn lướt qua: Cảnh boardroom với bear và fire nhãn '> $1B ĐỐT?' khó hiểu, bear lạc nghĩa (nhà đầu tư giận)"
+     },
+     {
+      "k": 96,
+      "score": 7.0,
+      "issue": "Biểu đồ giảm OK, thiếu logo NVDA."
+     },
+     {
+      "k": 97,
+      "score": 5.0,
+      "issue": "Logo NVDA đè hộp, sa thải nhưng câu nói về chỉ trích.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 98,
+      "score": 3.0,
+      "issue": "Phòng trống, chỉ cọc xu, không có Jensen.; Khán giả muốn lướt qua: investment_classroom với coin_stack không thể hiện 'Jensen tăng cược'"
+     },
+     {
+      "k": 99,
+      "score": 7.0,
+      "issue": "Ổn."
+     },
+     {
+      "k": 100,
+      "score": 5.0,
+      "issue": "Không có hình con hào, chỉ có penguin trước biểu đồ.; Ảnh equity_valuation_workbench, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 101,
+      "score": 5.0,
+      "issue": "Icon mascot cho Uni và Labs không nghĩa.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 102,
+      "score": 6.0,
+      "issue": "Logo AMD đè lên tủ kính."
+     },
+     {
+      "k": 103,
+      "score": 5.0,
+      "issue": "Ổn.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 104,
+      "score": 5.0,
+      "issue": "Logo NVDA bị che, biểu đồ chung chung.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 105,
+      "score": 5.0,
+      "issue": "Bảng trắng nhạt, tên lửa một mình."
+     },
+     {
+      "k": 106,
+      "score": 5.0,
+      "issue": "Ổn.; Khán giả muốn lướt qua: Cảnh phòng chiếu phim tài liệu không phải cuộc thi ImageNet"
+     },
+     {
+      "k": 107,
+      "score": 6.0,
+      "issue": "Ảnh ImageNet lặp."
+     },
+     {
+      "k": 108,
+      "score": 3.0,
+      "issue": "Nền xanh, không có Alex, Ilya, Hinton.; Ảnh studio, penguin/explain lặp quá 3 lần trong video; Khán giả muốn lướt qua: 3 nhân vật Toronto nhưng chỉ có penguin/explain, không có người thật"
+     },
+     {
+      "k": 109,
+      "score": 6.0,
+      "issue": "Sơ đồ nhỏ, ít dễ hiểu."
+     },
+     {
+      "k": 110,
+      "score": 7.0,
+      "issue": "Ổn."
+     },
+     {
+      "k": 111,
+      "score": 3.0,
+      "issue": "Tên lửa đơn lẻ trên nền xanh, nhạt.; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 112,
+      "score": 5.0,
+      "issue": "Ổn.; Khán giả muốn lướt qua: penguin/shock trong office chung chung, không thể hiện giới AI sốc"
+     },
+     {
+      "k": 113,
+      "score": 6.0,
+      "issue": "Nửa trái bảng trắng nhỏ."
+     },
+     {
+      "k": 114,
+      "score": 4.0,
+      "issue": "Túi tiền một mình, không liên quan game thủ, Jensen.; Khán giả muốn lướt qua: Cảnh legacy_graphics_investor_desk (bàn nhà đầu tư cũ) cùng money_bag không minh hoạ 'game thủ nuôi phần cứng AI'"
+     },
+     {
+      "k": 115,
+      "score": 4.0,
+      "issue": "Logo NVDA nhỏ, không có nhân vật.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 116,
+      "score": 3.0,
+      "issue": "Nền xanh, logo OpenAI nhỏ, không có Jensen, DGX-1.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 117,
+      "score": 3.0,
+      "issue": "Không có Elon Musk, OpenAI.; Ảnh studio, penguin/explain lặp quá 3 lần trong video; Khán giả muốn lướt qua: Nhắc Elon Musk nhưng hình chỉ penguin/explain, không có Musk, thiếu minh hoạ"
+     },
+     {
+      "k": 118,
+      "score": 5.0,
+      "issue": "Phông gallery lặp, câu chuyển.; Khán giả muốn lướt qua: Câu chuyển, hình penguin/warn trong financial_chart_gallery không thêm thông tin"
+     },
+     {
+      "k": 119,
+      "score": 5.0,
+      "issue": "Logo BTC bị cắt, không thấy card GeForce, phông phố lặp.; Ảnh city_night lặp quá 3 lần trong video"
+     },
+     {
+      "k": 120,
+      "score": 2.0,
+      "issue": "Khung nhạt, chỉ số 2018."
+     },
+     {
+      "k": 121,
+      "score": 4.0,
+      "issue": "Nền xanh, penguin buồn nhưng không có card, giá.; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 122,
+      "score": 6.0,
+      "issue": "Nửa phải nền xanh, logo, không tồn kho."
+     },
+     {
+      "k": 123,
+      "score": 5.0,
+      "issue": "Không có logo NVDA."
+     },
+     {
+      "k": 124,
+      "score": 7.0,
+      "issue": "Ổn."
+     },
+     {
+      "k": 125,
+      "score": 5.0,
+      "issue": "Trăng mặt cười lạ nghĩa, bảng trống."
+     },
+     {
+      "k": 126,
+      "score": 6.0,
+      "issue": "Thiếu logo Arm."
+     },
+     {
+      "k": 127,
+      "score": 3.0,
+      "issue": "Nền xanh, không có hình bị chặn.; Ảnh studio, penguin/explain lặp quá 3 lần trong video; Khán giả muốn lướt qua: Penguin/explain đứng yên cho sự kiện thương vụ bị chặn"
+     },
+     {
+      "k": 128,
+      "score": 4.0,
+      "issue": "Vẫy tay, không ý.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 129,
+      "score": 2.0,
+      "issue": "Khung nhạt."
+     },
+     {
+      "k": 131,
+      "score": 7.0,
+      "issue": "Phông lặp."
+     },
+     {
+      "k": 132,
+      "score": 7.0,
+      "issue": "Ổn."
+     },
+     {
+      "k": 133,
+      "score": 4.0,
+      "issue": "Nền xanh, H100 nhỏ, không thấy hàng nghìn.; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 134,
+      "score": 5.0,
+      "issue": "Logo NVDA che cửa sổ.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 135,
+      "score": 5.0,
+      "issue": "Ổn.; Ảnh nvidia_h100_sxm lặp quá 3 lần trong video"
+     },
+     {
+      "k": 136,
+      "score": 5.0,
+      "issue": "Không có logo Big Tech."
+     },
+     {
+      "k": 137,
+      "score": 4.0,
+      "issue": "Penguin to bị cắt, nền xanh.; Ảnh studio, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 138,
+      "score": 5.0,
+      "issue": "Ổn.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 140,
+      "score": 5.0,
+      "issue": "Logo NVDA đè nhãn.; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 141,
+      "score": 3.0,
+      "issue": "Nền xanh, thiếu số $5T.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 142,
+      "score": 2.0,
+      "issue": "Khung nhạt."
+     },
+     {
+      "k": 143,
+      "score": 7.0,
+      "issue": "Denny's lặp."
+     },
+     {
+      "k": 144,
+      "score": 7.0,
+      "issue": "Ổn."
+     },
+     {
+      "k": 145,
+      "score": 4.0,
+      "issue": "Nền xanh, không có Jensen áo da.; Ảnh studio, penguin/explain lặp quá 3 lần trong video; Khán giả muốn lướt qua: Nói Jensen áo khoác da, ngôi sao nhạc rock nhưng hình chỉ penguin/explain, không có Jensen"
+     },
+     {
+      "k": 146,
+      "score": 5.0,
+      "issue": "Không có đám đông fan.; Ảnh penguin/explain lặp quá 3 lần trong video; Khán giả muốn lướt qua: mall_atrium với penguin/explain, không có fan vây quanh"
+     },
+     {
+      "k": 147,
+      "score": 5.0,
+      "issue": "Máy Sega lạc.; Ảnh nvidia_rescue_test_bay lặp quá 3 lần trong video"
+     },
+     {
+      "k": 148,
+      "score": 5.0,
+      "issue": "Ổn.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 149,
+      "score": 4.0,
+      "issue": "Nhân vật ngoài luồng (đồng phục nhà máy), không phải game thủ.; Khán giả muốn lướt qua: Hình phuc_factory_uniform (công nhân nhà máy) lạc đề với 'game thủ dựng nên công ty'"
+     },
+     {
+      "k": 150,
+      "score": 5.0,
+      "issue": "Boardroom lặp.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 151,
+      "score": 7.0,
+      "issue": "Logo đè."
+     },
+     {
+      "k": 152,
+      "score": 5.0,
+      "issue": "Không rõ Đài Loan.; Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 153,
+      "score": 5.0,
+      "issue": "Không có Trung Quốc.; Câu nhắc NVDA mà hình không có logo thật; Khán giả muốn lướt qua: Câu rất dài, quá nhiều ý (luật xuất khẩu, Trung Quốc, đau đầu), một hình hải quan không đủ, dễ chán"
+     },
+     {
+      "k": 154,
+      "score": 5.0,
+      "issue": "Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 155,
+      "score": 4.0,
+      "issue": "Penguin cắt.; Ảnh boardroom lặp quá 3 lần trong video"
+     },
+     {
+      "k": 156,
+      "score": 3.0,
+      "issue": "Thiếu 3,2 nghìn tỷ, Jensen.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio, penguin/sad lặp quá 3 lần trong video; Khán giả muốn lướt qua: Thông tin gây sốc (điều tra, từ chức) nhưng hình chỉ penguin/sad, nhãn mâu thuẫn với phần kết tích cực, khó hiểu"
+     },
+     {
+      "k": 157,
+      "score": 5.0,
+      "issue": "Nhạt."
+     },
+     {
+      "k": 158,
+      "score": 4.0,
+      "issue": "Nền xanh.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio, penguin/cool lặp quá 3 lần trong video"
+     },
+     {
+      "k": 159,
+      "score": 5.0,
+      "issue": "Ổn.; Câu nhắc NVDA mà hình không có logo thật"
+     },
+     {
+      "k": 160,
+      "score": 5.0,
+      "issue": "Nhà đầu tư nước ngoài lạc.; Ảnh studio, penguin/shrug lặp quá 3 lần trong video; Khán giả muốn lướt qua: foreign_investor lạc đề, không phải Phố Wall ghét CUDA"
+     },
+     {
+      "k": 161,
+      "score": 3.0,
+      "issue": "Penguin cắt, phòng trống.; Ảnh penguin/neutral lặp quá 3 lần trong video"
+     },
+     {
+      "k": 162,
+      "score": 7.0,
+      "issue": "Ổn."
+     },
+     {
+      "k": 164,
+      "score": 4.0,
+      "issue": "Penguin cắt, logo bị che.; Ảnh penguin/neutral, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 165,
+      "score": 5.0,
+      "issue": "Penguin cắt."
+     },
+     {
+      "k": 166,
+      "score": 5.0,
+      "issue": "Nền xanh.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio lặp quá 3 lần trong video; Khán giả muốn lướt qua: Câu rất dài, penguin/shock với phone_down không minh hoạ cổ phiếu sập 50%"
+     },
+     {
+      "k": 167,
+      "score": 4.0,
+      "issue": "Không có logo.; Câu nhắc NVDA mà hình không có logo thật; Ảnh studio, penguin/cool lặp quá 3 lần trong video"
+     },
+     {
+      "k": 168,
+      "score": 6.0,
+      "issue": "Nhạt."
+     },
+     {
+      "k": 169,
+      "score": 7.0,
+      "issue": "Ổn."
+     }
+    ]
+   }
+  ],
+  "gate": "CHƯA ĐẠT"
  },
  "marks": [
   [
@@ -5462,5 +6281,19 @@
    141,
    "Tóm lại"
   ]
- ]
+ ],
+ "audience_review": {
+  "off_script": 0,
+  "repeats": 14,
+  "issues": [
+   "Có 14 ảnh lặp quá 3 lần",
+   "Muốn lướt qua ở câu 3, 5, 8, 11, 14, 19, 21, 27, 30, 31, 36, 39",
+   "hook 3 giây chỉ 7/10"
+  ],
+  "hook_3s": 7.0,
+  "giu_15s": 8.0,
+  "lien_quan": 6.0,
+  "nhip": 5.0,
+  "score": 5.0
+ }
 }
