@@ -374,8 +374,8 @@ class Gemini:
             # kiểm tra audio có độ dài hợp lý (≥ ~40% thời lượng ước tính)
             expected_sec = len(text) / 16
             got_sec = len(pcm) / (SAMPLE_RATE * 2)
-            if got_sec < max(1.0, expected_sec * 0.4):
-                raise RuntimeError(f"audio quá ngắn ({got_sec:.0f}s / ước tính {expected_sec:.0f}s)")
+            if got_sec < max(0.35, expected_sec * 0.4):
+                raise RuntimeError(f"audio quá ngắn ({got_sec:.2f}s / ước tính {expected_sec:.2f}s)")
             return pcm
         return self._try_models(models, call)
 
