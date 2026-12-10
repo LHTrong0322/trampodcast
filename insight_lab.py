@@ -1163,7 +1163,7 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
             log(f"   ! đoạn {i} lỗi ({why}), đọc lại lần {attempt + 2}")
             time.sleep(10)
         else:
-            raise RuntimeError(f"đoạn {i} đọc lỗi 4 lần ({why}), dừng dựng để không gửi video lỗi")
+            raise RuntimeError(f"đoạn {i} đọc lỗi 4 lần ({why}), câu: \"{txt[:120]}\". Dừng dựng để không gửi video lỗi; sửa chữ câu này hoặc báo Claude/AG")
         # làm đẹp giọng kiểu studio, giữ nguyên tốc độ
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", VM.CHAIN.format(tempo=1.0),
                         "-ar", str(P.SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", str(outdir / f"{i:02d}.wav")],

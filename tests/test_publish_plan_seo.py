@@ -1,0 +1,34 @@
+"""publish_plan: mô tả và thẻ theo TỪNG video, thẻ 3 lớp, không có câu miễn trừ trong mô tả (Trọng 10/12)."""
+import publish_plan as PP
+
+NVIDIA = {
+    "title": "Nvidia lãi khủng nhưng insider đang bán?",
+    "hook": "Nvidia vừa báo revenue kỷ lục.",
+    "description": "Nguồn: báo cáo quý của Nvidia.",
+    "sections": [{"heading": "Revenue tăng nhờ AI"}, {"heading": "Insider bán bao nhiêu"}],
+    "seo_tags": ["nvidia", "cổ phiếu nvidia", "lãi suất kép"],
+    "hashtags": ["nvidia", "#cophieu"],
+}
+
+
+def test_own_tags_first_then_green():
+    tags = PP.build_tags(NVIDIA)
+    assert tags[:3] == ["nvidia", "cổ phiếu nvidia", "lãi suất kép"]   # thẻ riêng đúng chủ đề được giữ, kể cả tag yếu
+    assert "làm giàu" in tags
+    assert len(tags) <= PP.MAX_TAGS and sum(len(t) + 1 for t in tags) <= PP.TAG_CHARS
+
+
+def test_weak_tags_never_added_as_generic():
+    tags = PP.build_tags({})
+    assert not any(t.lower() in PP.WEAK_TAGS for t in tags)
+
+
+def test_description_is_per_video_and_has_no_disclaimer():
+    d = PP.build_description(NVIDIA, ["00:00 Mở đầu", "01:10 Revenue tăng nhờ AI"])
+    assert "Nvidia vừa báo revenue kỷ lục." in d
+    assert "- Insider bán bao nhiêu" in d
+    assert "01:10 Revenue tăng nhờ AI" in d
+    assert "#nvidia #cophieu" in d
+    assert "lời khuyên đầu tư" not in d.lower()
+    assert "quỹ dự phòng" not in d   # không còn nội dung video tiết kiệm viết cứng
+    assert chr(8212) not in d and chr(8211) not in d

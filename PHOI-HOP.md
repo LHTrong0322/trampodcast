@@ -7,6 +7,8 @@ Luật dùng sổ: xem `QUY-TRINH-CHUNG.md` mục 8 và 9.
 
 | Ngày giờ | Ai | Video / việc | Trạng thái | Ghi chú (run id, nguyên nhân, việc tiếp theo) |
 |---|---|---|---|---|
+| 10/12 17:00 | Claude | Warren Buffett: chạy lại NHÁP giọng free trên khung đã sửa (A2) | ĐANG LÀM | Trọng xem nháp, nhắn "duyệt nháp" thì chạy bản chính sau 15:00 ngày còn lượt (đã sửa lỗi câu ngắn A1). |
+| 10/12 16:45 | Claude | Triển khai DIEM-CAN-REVIEW: A1, A3, B1, B2, B5, C7, D2 | XONG | tts_qa câu ngắn, gộp 3 câu đọc lẻ khi lệch, SEO theo từng video + thẻ 3 lớp, label_style, bỏ câu miễn trừ trong mô tả, highlight_bot dùng Gemini chung. 10 test mới đều qua. AG: `git pull` rồi đọc lại QUY-TRINH-CHUNG.md mục 4, 5. |
 | 10/12 15:30 | Claude | Đồng bộ quy trình 2 AI | XONG | Tạo QUY-TRINH-CHUNG.md (nguồn luật duy nhất), sổ này, DIEM-CAN-REVIEW.md. Trọng chốt: nhãn chữ linh hoạt theo nội dung, Short dài theo khung AG, không đọc câu "không phải lời khuyên đầu tư". |
 | 10/12 14:21 | AG | Warren Buffett, bản chính Gemini Ludo | LỖI | Run 48494974228 (lần lỗi thứ 3 trong ngày, sau 48478411446 và 48483952347). Câu đầu (đoạn 0) Gemini đọc thừa 133% đến 167%, tts_qa chặn đúng. Key 4 lỗi 403, key 5 và 6 hết lượt. KHÔNG chạy lại y nguyên: xem DIEM-CAN-REVIEW.md mục A1, A2. |
 | 10/12 14:16 | AG | tiet-kiem-dau-tu-0912: SEO + 13 tag xanh | CẦN SOÁT | Video dài + 3 Short đã tải lên và hẹn giờ (Short 19:30 ngày 12, 13, 14/12). Cách xếp thẻ đang chờ Trọng chốt: DIEM-CAN-REVIEW.md mục B1. |

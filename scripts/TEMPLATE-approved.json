@@ -13,17 +13,43 @@
       "key_stat": "",
       "key_label": "",
       "narration": "Lời đọc ĐÃ DUYỆT của phần này, giữ nguyên từng chữ",
-      "bullets": ["ý chính 1 trên hình", "ý chính 2"],
+      "bullets": [
+        "ý chính 1 trên hình",
+        "ý chính 2"
+      ],
       "quote": "câu trích ngắn (có thể trống)",
-      "data": {"type": "checklist", "items": [{"label": "Low Float High FDV", "value": ""}], "title": "Tiêu đề hình"},
-      "project": {"name": "", "ticker": ""},
-      "visual_queries": ["trader laptop charts", "business meeting finance"],
-      "source_ids": [0]
+      "data": {
+        "type": "checklist",
+        "items": [
+          {
+            "label": "Low Float High FDV",
+            "value": ""
+          }
+        ],
+        "title": "Tiêu đề hình"
+      },
+      "project": {
+        "name": "",
+        "ticker": ""
+      },
+      "visual_queries": [
+        "trader laptop charts",
+        "business meeting finance"
+      ],
+      "source_ids": [
+        0
+      ]
     }
   ],
   "outro": "Tổng kết + không phải lời khuyên đầu tư + mời đăng ký",
-  "shorts": [0, 1],
-  "short_hooks": {"0": "câu hook short 1", "1": "câu hook short 2"},
+  "shorts": [
+    0,
+    1
+  ],
+  "short_hooks": {
+    "0": "câu hook short 1",
+    "1": "câu hook short 2"
+  },
   "thumb_stat": "-$6T",
   "thumb_text": "Cú rũ hay sụp đổ?",
   "thumb_tag": "CÙNG ĐỎ",
@@ -32,5 +58,19 @@
   "thumb_vs": [],
   "thumb_before": null,
   "thumb_after": null,
-  "thumb_style": ""
+  "thumb_style": "",
+  "label_style": "clean (nghiêm túc, số liệu) hoặc sticker (đời thường, vui): kiểu nhãn chữ trên hình, Trọng 10/12",
+  "seo_tags": [
+    "3 đến 5 thẻ RIÊNG đúng chủ đề video, đứng đầu (vd nvidia, cổ phiếu nvidia)"
+  ],
+  "seo_description": "Đoạn mở mô tả YouTube viết riêng cho video này, có từ khoá chính (không ghi câu miễn trừ đầu tư)",
+  "seo_takeaways": [
+    "Ý 1 người xem học được",
+    "Ý 2"
+  ],
+  "hashtags": [
+    "#tukhoa1",
+    "#tukhoa2",
+    "#tukhoa3"
+  ]
 }

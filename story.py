@@ -417,7 +417,10 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
             c["small"] = True
     return {"comp": "Story", "fps": FPS, "width": size[0], "height": size[1], "duration": total, "audio": audio,
             "shots": out_shots, "cameos": cameos, "logos": logos, "_pops": sorted(pops), "_cuts": [s["start"] for s in out_shots[1:]],
-            "brand": {"name": "Smart Penguin Insights"}}
+            "brand": {"name": "Smart Penguin Insights"},
+            # Trọng 10/12: kiểu nhãn chữ linh hoạt theo nội dung. "clean" nền tối chữ sạch (nghiêm túc, số liệu),
+            # "sticker" vàng viền đen kiểu Lóng (đời thường, vui). Từng nhãn có thể tự đặt "style" riêng.
+            "labelStyle": plan.get("label_style") or "clean"}
 
 
 def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr: int = 24000) -> Path:

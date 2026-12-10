@@ -99,22 +99,35 @@ def leading_glitch(path: str) -> str | None:
     return None
 
 
-def check(path: str, text: str) -> tuple[bool, str]:
-    glitch = leading_glitch(path)
-    if glitch:
-        return False, glitch
-    heard_t = " ".join(t for _, _, t in transcribe(path))
+SHORT_WORDS = 5   # câu từ 5 chữ trở xuống: so theo mặt chữ, không đếm số từ
+
+
+def judge(heard_t: str, text: str) -> tuple[bool, str]:
+    """So bản nghe lại (chữ) với kịch bản. Tách riêng khỏi check() để test được không cần file âm thanh."""
     heard, script = words(heard_t), words(text)
     if not script:
         return True, "trống"
     stut = stutters(heard, script)
     rep = repeats(heard, script)
-    ratio = len(heard) / len(script)
-    sim = difflib.SequenceMatcher(None, heard, script, autojunk=False).ratio()
     if stut:
         return False, f"đọc vấp lặp chữ: {', '.join(stut[:3])}"
     if len(rep) >= 2:
         return False, f"đọc lặp: {', '.join(rep[:3])}"
+    if len(script) <= SHORT_WORDS:
+        # log 10/12 (Buffett "Warren gật đầu."): Whisper tách tên tiếng Anh thành nhiều chữ ("oa ren"), câu 3 chữ
+        # thành 4 chữ là "đọc thừa 133%", đọc lại 4 lần đốt key vẫn lỗi. Câu ngắn so theo mặt chữ liền nhau.
+        h, s = "".join(heard), "".join(script)
+        sim_c = difflib.SequenceMatcher(None, h, s, autojunk=False).ratio()
+        ratio_c = len(h) / len(s)
+        if ratio_c > 1.6:
+            return False, f"đọc thừa {ratio_c:.0%} so với kịch bản (câu ngắn)"
+        if ratio_c < 0.6:
+            return False, f"đọc thiếu, chỉ {ratio_c:.0%} kịch bản (câu ngắn)"
+        if sim_c < 0.6:
+            return False, f"khác kịch bản nhiều (giống {sim_c:.0%}, câu ngắn)"
+        return True, f"ổn (câu ngắn, giống {sim_c:.0%})"
+    ratio = len(heard) / len(script)
+    sim = difflib.SequenceMatcher(None, heard, script, autojunk=False).ratio()
     if ratio > 1.25:
         return False, f"đọc thừa {ratio:.0%} so với kịch bản"
     if ratio < 0.75:
@@ -122,6 +135,13 @@ def check(path: str, text: str) -> tuple[bool, str]:
     if sim < 0.55:
         return False, f"khác kịch bản nhiều (giống {sim:.0%})"
     return True, f"ổn (giống {sim:.0%}, độ dài {ratio:.0%})"
+
+
+def check(path: str, text: str) -> tuple[bool, str]:
+    glitch = leading_glitch(path)
+    if glitch:
+        return False, glitch
+    return judge(" ".join(t for _, _, t in transcribe(path)), text)
 
 
 def double_cut(path: str) -> float | None:

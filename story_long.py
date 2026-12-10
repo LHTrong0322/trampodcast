@@ -91,7 +91,8 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
         lines += story["lines"]
         wish += story.get("wish") or []
         dropped += story.get("dropped") or []
-    return {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped}, marks
+    return {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped,
+            "label_style": plan.get("label_style") or "clean"}, marks
 
 
 def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None) -> dict:

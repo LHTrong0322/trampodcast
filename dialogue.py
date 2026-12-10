@@ -556,25 +556,28 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
     gemini_budget_note(plan, cast)
     lines = plan["lines"]
     batches = _plan_batches(lines, cast, L)
+    def _one(voice, i, ln):
+        nonlocal pcm_all, sr
+        d = outdir / f"{i:02d}"
+        if not L.speak(cfg, voice, [ln["text"]], d):
+            raise RuntimeError(f"không đọc được giọng {voice} cho câu {i + 1}")
+        with wave.open(str(d / "00.wav")) as w:
+            sr = w.getframerate()
+            pcm = w.readframes(w.getnframes())
+        pcm = trim_breath(pcm, sr)   # bỏ tiếng hít/thở ở đầu, cuối câu (nghe "huỵt" mỗi lần đổi hình)
+        speech = round(len(pcm) / 2 / sr, 3)
+        if natural and i + 1 < len(lines):   # nghỉ thêm sau câu (phần ngoài gap chung), tính vào độ dài câu để hình khớp giọng
+            pcm += b"\x00\x00" * int(sr * max(0.0, natural_pause(ln) - gap))
+        durs.append(round(len(pcm) / 2 / sr, 3))
+        mouths.append(mouth_track(pcm, sr))
+        hw = heard_times(ln["text"], pcm, sr, speech)
+        heard.append(hw)
+        print(f"   câu {i + 1}: mốc chữ {'theo giọng thật' if hw else 'ước theo độ dài chữ'}", flush=True)
+        pcm_all += pcm + b"\x00\x00" * int(sr * gap)
+
     for voice, group in batches:
         if len(group) == 1:
-            i, ln = group[0]
-            d = outdir / f"{i:02d}"
-            if not L.speak(cfg, voice, [ln["text"]], d):
-                raise RuntimeError(f"không đọc được giọng {voice} cho câu {i + 1}")
-            with wave.open(str(d / "00.wav")) as w:
-                sr = w.getframerate()
-                pcm = w.readframes(w.getnframes())
-            pcm = trim_breath(pcm, sr)   # bỏ tiếng hít/thở ở đầu, cuối câu (nghe "huỵt" mỗi lần đổi hình)
-            speech = round(len(pcm) / 2 / sr, 3)
-            if natural and i + 1 < len(lines):   # nghỉ thêm sau câu (phần ngoài gap chung), tính vào độ dài câu để hình khớp giọng
-                pcm += b"\x00\x00" * int(sr * max(0.0, natural_pause(ln) - gap))
-            durs.append(round(len(pcm) / 2 / sr, 3))
-            mouths.append(mouth_track(pcm, sr))
-            hw = heard_times(ln["text"], pcm, sr, speech)
-            heard.append(hw)
-            print(f"   câu {i + 1}: mốc chữ {'theo giọng thật' if hw else 'ước theo độ dài chữ'}", flush=True)
-            pcm_all += pcm + b"\x00\x00" * int(sr * gap)
+            _one(voice, *group[0])
             continue
 
         # Cụm nhiều câu (2-3 câu cùng giọng Gemini): gọi TTS 1 lần, dùng Whisper cắt mốc từng câu
@@ -589,22 +592,20 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
         total_sec = len(pcm_batch) / 2 / sr
         hw_all = heard_times(joined, pcm_batch, sr, total_sec)
         wcs = [len(words_of(ln["text"])) for _, ln in group]
+        if not (hw_all and len(hw_all) == sum(wcs)):
+            # 10/12 (DIEM-CAN-REVIEW A3): nghe lại không khớp số chữ thì KHÔNG cắt mò theo tỉ lệ ký tự (dễ cắt ngang chữ,
+            # hình lệch giọng). Đọc lẻ từng câu của cụm này: tốn thêm vài lượt nhưng chắc khớp.
+            print(f"   cụm câu {group[0][0] + 1}-{group[-1][0] + 1}: mốc chữ không khớp, đọc lẻ từng câu", flush=True)
+            for i, ln in group:
+                _one(voice, i, ln)
+            continue
         cuts = [0.0]
-        if hw_all and len(hw_all) == sum(wcs):
-            off = 0
-            for wc in wcs[:-1]:
-                off += wc
-                prev_e = float(hw_all[off - 1]["e"])
-                next_s = float(hw_all[off]["s"])
-                t_cut = max(cuts[-1] + 0.05, min(total_sec - 0.05, (prev_e + next_s) / 2.0))
-                cuts.append(t_cut)
-        else:
-            lens = [max(1, len(str(ln["text"]).strip())) for _, ln in group]
-            tot_c = sum(lens)
-            acc = 0
-            for c_len in lens[:-1]:
-                acc += c_len
-                cuts.append(total_sec * acc / tot_c)
+        off = 0
+        for wc in wcs[:-1]:
+            off += wc
+            prev_e = float(hw_all[off - 1]["e"])
+            next_s = float(hw_all[off]["s"])
+            cuts.append(max(cuts[-1] + 0.05, min(total_sec - 0.05, (prev_e + next_s) / 2.0)))
         cuts.append(total_sec)
 
         off = 0

@@ -207,12 +207,10 @@ def check_publish(res: dict, seo: dict, out_dir: Path, thumb: Path | None, extra
                 rep["warnings"].append(f"Ảnh bìa có chữ tiêu cực: {tx}")
         except Exception:
             pass
-    # 3b) an toàn niche crypto (Trọng 26/11): từ mồi scam + câu "không phải lời khuyên đầu tư" trong mô tả
+    # 3b) an toàn niche crypto (Trọng 26/11): từ mồi scam
     for w, t in scam_hits(seo):
         rep["warnings"].append(f"Từ mồi scam ở {w}: \"{t}\" (nên bỏ để tránh bộ lọc YouTube)")
-    desc = json.dumps(seo, ensure_ascii=False)
-    if seo and not DISCLAIMER.search(desc):
-        rep["warnings"].append("Gói SEO chưa có câu \"không phải lời khuyên đầu tư\"")
+    # Trọng chốt 10/12: mô tả KHÔNG cần câu "không phải lời khuyên đầu tư" (chỉ hiện ở màn like + đăng ký), bỏ nhắc.
     # 4) OCR khung hình: gạch ngang dài trên hình thì KHÔNG tự sửa được → chặn
     if do_ocr and shutil.which("tesseract"):
         work = out_dir / "_ocr"

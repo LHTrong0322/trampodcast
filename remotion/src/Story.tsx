@@ -15,7 +15,8 @@ type Anim = 'pop' | 'left' | 'right' | 'up' | 'drop' | 'none';
 type Idle = 'breathe' | 'bounce' | 'shake' | 'float' | 'none';
 export type Thing = {src: string; x: number; y: number; h: number; t?: number; out?: number; flip?: boolean;
   anim?: Anim; idle?: Idle; rot?: number; z?: number};
-export type Label = {text: string; x: number; y: number; t?: number; color?: string; size?: number; rot?: number};
+export type LabelStyle = 'clean' | 'sticker';
+export type Label = {text: string; x: number; y: number; t?: number; color?: string; size?: number; rot?: number; style?: LabelStyle};
 export type SceneSpec = {set?: string; tint?: string; things?: Thing[]; labels?: Label[]; zoom?: 'in' | 'out' | 'none'; focus?: [number, number]};
 export type Item = {t: number; icon?: string; big?: string; text?: string; count?: boolean; color?: string};
 export type Chip = {text: string; t: number};
@@ -27,7 +28,8 @@ export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split
 export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean; small?: boolean};
 export type Logo = {t: number; dur: number; ticker: string; name: string; slot?: number; src?: string};
 export type StoryProps = {fps: number; width: number; height: number; duration: number; audio?: string; sfx?: string;
-  shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}};
+  shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}; labelStyle?: LabelStyle};
+let LABEL_STYLE: LabelStyle = 'clean';   // Trọng 10/12: linh hoạt theo nội dung video
 
 const INK = '#1C1A2E';
 const PAPER = '#FBF8F1';
@@ -84,6 +86,13 @@ const LabelView: React.FC<{lb: Label; W: number; H: number}> = ({lb, W, H}) => {
   const {k, o, on} = appear(f, fps, lb.t ?? 0);
   if (!on) return null;
   const accent = lb.color ?? GOLD;
+  if ((lb.style ?? LABEL_STYLE) === 'sticker') return (
+    <div style={{position: 'absolute', left: lb.x * W, top: lb.y * H, zIndex: 5, opacity: o,
+      transform: `translate(-50%, -50%) rotate(${lb.rot ?? 0}deg) scale(${0.5 + 0.5 * k})`,
+      fontFamily: FONT, fontWeight: 800, fontSize: lb.size ?? 62, lineHeight: 1.08, color: INK, whiteSpace: 'pre',
+      background: accent, padding: '12px 26px', borderRadius: 20, border: `5px solid ${INK}`,
+      boxShadow: `0 8px 0 ${INK}`, textAlign: 'center'}}>{lb.text}</div>
+  );
   const txtCol = accent.toUpperCase() === '#FFFFFF' ? '#F8FAFC' : accent;
   return (
     <div style={{position: 'absolute', left: lb.x * W, top: lb.y * H, zIndex: 5, opacity: o,
@@ -199,6 +208,11 @@ const HalfLabel: React.FC<{s: HalfSpec; top: boolean}> = ({s, top}) => {
   const {k, o, on} = appear(f, fps, s.labelT ?? 0.2);
   if (!on || !s.label) return null;
   const accent = s.labelColor ?? GOLD;
+  if (LABEL_STYLE === 'sticker') return (
+    <div style={{position: 'absolute', left: 50, top: WIDE ? 60 : top ? 190 : 40, fontFamily: FONT, fontWeight: 800, fontSize: 56, color: INK, opacity: o,
+      transform: `scale(${0.5 + 0.5 * k})`, transformOrigin: '0% 50%',
+      background: accent, padding: '8px 24px', borderRadius: 16, border: `5px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`}}>{s.label}</div>
+  );
   return (
     <div style={{position: 'absolute', left: 48, top: WIDE ? 56 : top ? 190 : 40, fontFamily: FONT, fontWeight: 800, fontSize: 52,
       letterSpacing: '0.015em', color: '#F8FAFC', opacity: o,
@@ -361,6 +375,7 @@ export const Story: React.FC<StoryProps> = (p) => {
   WIDE = W > H;
   SAFE_R = WIDE ? 60 : 130;
   SAFE_B = WIDE ? 110 : 380;
+  LABEL_STYLE = p.labelStyle === 'sticker' ? 'sticker' : 'clean';
   return (
     <AbsoluteFill style={{background: PAPER}}>
       {p.shots.map((s, i) => (

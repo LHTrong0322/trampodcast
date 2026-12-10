@@ -49,8 +49,7 @@ mà không phải giải thích lại gì.
 - Cấm từ mồi scam: x100 chắc chắn, giveaway, gửi coin nhận lại, airdrop miễn phí, lãi đảm bảo.
 - Không hô hào mua bán.
 - Câu "không phải lời khuyên đầu tư": KHÔNG đọc lên. Chỉ hiện chữ trên màn kết like + đăng ký (Trọng chốt lại 10/12).
-  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc. (Riêng mô tả YouTube: `compliance.py` hiện nhắc
-  nên có câu này trong mô tả; giữ hay bỏ đang chờ Trọng chốt, DIEM-CAN-REVIEW.md mục B5.)
+  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc. Mô tả YouTube cũng KHÔNG ghi câu này (Trọng chốt 10/12).
 - Kịch bản viết chữ số (phụ đề hiện `9`), máy đọc tự chuyển số sang chữ (`vi_num.py`).
 - Câu ngắn, ví dụ đời thường, câu hỏi bắc cầu giữa các phần. Mỗi câu mang 1 điều mới, câu lặp/đệm thì bỏ.
 
@@ -94,8 +93,10 @@ món bật ra đúng lúc nói tới. Đạo diễn: `story_bot.py`. Chấm khun
 - Số liệu luôn kèm 1 hình minh hoạ đúng nghĩa. Số trống trơn là tệ.
 - Chỉ vẽ món hợp chủ đề kênh (không xe cộ, thể thao, nấu ăn).
 - Mỗi video có phông/cảnh MỚI hợp nội dung; 2 video đăng liền nhau không lặp phông quen.
-- KIỂU NHÃN CHỮ linh hoạt theo nội dung (Trọng chốt 10/12): nội dung đời thường, vui thì nhãn vàng viền đen kiểu Lóng;
-  nội dung nghiêm túc, số liệu, nhân vật lớn thì nhãn nền tối kiểu "OG". Không ép 1 kiểu cho mọi video.
+- KIỂU NHÃN CHỮ linh hoạt theo nội dung (Trọng chốt 10/12), chọn ở trường `label_style` trong kịch bản, ghi trong nháp cho Trọng thấy:
+  `clean` (mặc định: nền tối, chữ sạch, hợp nội dung nghiêm túc, số liệu, nhân vật lớn) hoặc `sticker` (vàng viền đen kiểu Lóng,
+  hợp nội dung đời thường, vui). Từng nhãn có thể đặt `"style"` riêng để trộn. Font chỉ cần sạch, đẹp, đủ dấu tiếng Việt.
+- "Vibe OG" là chuyện CÂU CHỮ trên hình (ngắn, đắt, có chất), không phải kiểu khung nhãn.
 - Ví dụ Trọng đã chê hình: `qc/qc_hinh.md`.
 
 ## 5. Quy trình từng bước (giống hệt nhau cho mọi AI)
@@ -164,6 +165,9 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 3. Bỏ `"draft"` trong dung.json, đổi note: `"BẢN CHÍNH giọng Ludo: <mô tả>, Trọng duyệt nháp <dd/mm>"`. Commit, push, theo dõi.
 4. Máy tự: gộp tối đa 3 câu / 1 lượt gọi TTS (`TTS_BATCH`), cache câu đã đọc qua các lần chạy, xoay 10 key
    (`_SKIP_KEYS` bỏ key hết lượt), báo trước số lượt cần dùng (trần khoảng 40 lượt/ngày, reset 15:00 giờ VN).
+   Cụm 3 câu mà mốc chữ nghe lại không khớp thì tự đọc lẻ từng câu (không cắt mò). Câu từ 5 chữ trở xuống được kiểm
+   theo mặt chữ, nên tên tiếng Anh bị máy nghe tách chữ ("Warren" thành "oa ren") không còn bị báo lỗi oan.
+   Câu nào đọc lỗi 4 lần thì lỗi in NGUYÊN câu đó: sửa chữ câu đó rồi mới chạy lại.
 5. LUẬT DỪNG: bản chính lỗi 1 lần thì KHÔNG chạy lại y nguyên. Đọc lỗi, tìm nguyên nhân, ghi vào PHOI-HOP.md,
    báo Trọng; chỉ chạy lại khi đã sửa nguyên nhân hoặc sang ngày mới còn lượt. Hết lượt thì báo, không tự đổi giọng.
 
@@ -173,7 +177,9 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   tránh góc dưới phải (YouTube hiện thời lượng ở đó).
 - Gói SEO + lịch: `python publish_plan.py --tag <tag> --script scripts/<file>.json --when "YYYY-MM-DD HH:MM" --thumb ... --hinh out/hinh-long.json`
   Máy tự: cảnh báo lịch trùng trong 2 tiếng, tính Chapters, ghi `scripts/posts/<tag>.json`, bình luận ghim sau giờ công khai 5 phút.
-  Mô tả đạt vidIQ trên 90. Thẻ: xem `DIEM-CAN-REVIEW.md` (đang chờ Trọng chốt cách xếp thẻ).
+  Trước khi chạy, thêm vào kịch bản đã duyệt (chỉ trường SEO, không đụng lời đọc): `seo_tags` (3 đến 5 thẻ RIÊNG đúng chủ đề),
+  `seo_description` (đoạn mở mô tả có từ khoá chính), `seo_takeaways`, `hashtags`. Mô tả viết riêng cho TỪNG video, đạt vidIQ trên 90.
+  Thẻ 3 lớp: thẻ riêng đứng đầu, rồi bộ 13 tag xanh làm lớp chung (tag điểm thấp chỉ bị loại ở lớp chung), tối đa 15 thẻ, 460 ký tự.
 - Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
 - Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).

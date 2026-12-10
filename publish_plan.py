@@ -55,6 +55,62 @@ def build_chapters(hinh_long: Path | None, duration_sec: float | None = None) ->
     return out
 
 
+# Bộ tag "xanh" vidIQ >= 62 điểm cho kênh mới (AG kiểm 10/12). Dùng làm LỚP CHUNG, đứng SAU thẻ riêng của video.
+GREEN_TAGS = [
+    "làm giàu", "đầu tư tài chính", "tài chính cá nhân", "tiết kiệm tiền", "tư duy làm giàu", "tư duy tài chính",
+    "tự do tài chính", "kiến thức tài chính", "bí quyết thành công", "thu nhập thụ động", "tư duy đầu tư",
+    "quỹ dự phòng", "quản lý tài chính cá nhân",
+]
+# Tag điểm thấp (< 60): không dùng làm thẻ chung. Nếu đúng chủ đề video thì vẫn được đặt trong seo_tags của kịch bản.
+WEAK_TAGS = {
+    "smart penguin insights", "làm giàu thông minh", "tiết kiệm hay đầu tư", "đầu tư cho người mới", "lãi suất kép",
+    "cách quản lý tiền bạc", "bài học tài chính", "tái đầu tư",
+}
+TAG_CHARS = 460
+MAX_TAGS = 15
+
+
+def build_tags(plan: dict) -> list[str]:
+    """Thẻ 3 lớp (Trọng + DIEM-CAN-REVIEW B1, 10/12): lớp 1 thẻ riêng đúng chủ đề video (seo_tags trong kịch bản, viết lúc
+    đóng gói SEO), lớp 2 và 3 lấy từ bộ tag xanh. Tag điểm thấp chỉ bị loại ở lớp chung, không loại thẻ riêng."""
+    own = [str(t).strip() for t in (plan.get("seo_tags") or []) if str(t).strip()]
+    seen, out, total = set(), [], 0
+    for tg, layer in [(t, "own") for t in own] + [(t, "green") for t in GREEN_TAGS]:
+        lo = tg.lower()
+        if lo in seen or (layer == "green" and lo in WEAK_TAGS):
+            continue
+        if len(out) >= MAX_TAGS or total + len(tg) + 1 > TAG_CHARS:
+            break
+        seen.add(lo)
+        out.append(tg)
+        total += len(tg) + 1
+    return out
+
+
+def _clean(t: str) -> str:
+    return str(t or "").replace("\u2014", ",").replace("\u2013", ",").strip()
+
+
+def build_description(plan: dict, chapters: list[str]) -> str:
+    """Mô tả YouTube theo TỪNG video (trước 10/12 bị viết cứng nội dung video tiết kiệm cho mọi video).
+    Kịch bản có seo_description / seo_takeaways / hashtags thì dùng; thiếu thì lấy hook, mô tả, tiêu đề các phần.
+    Trọng chốt 10/12: KHÔNG ghi câu "không phải lời khuyên đầu tư" trong mô tả (chỉ hiện ở màn like + đăng ký)."""
+    lead = _clean(plan.get("seo_description")) or " ".join(x for x in (_clean(plan.get("hook")), _clean(plan.get("description"))) if x)
+    takeaways = [_clean(x) for x in (plan.get("seo_takeaways") or []) if _clean(x)] or \
+        [_clean(s.get("heading")) for s in plan.get("sections") or [] if isinstance(s, dict) and _clean(s.get("heading"))]
+    tags = [h if str(h).startswith("#") else "#" + str(h) for h in (plan.get("hashtags") or [])] or \
+        ["#taichinhcanhan", "#kienthuctaichinh", "#smartpenguin"]
+    parts = [lead]
+    if takeaways:
+        parts.append("📌 BẠN SẼ HỌC ĐƯỢC GÌ TRONG VIDEO NÀY?\n" + "\n".join(f"- {x}" for x in takeaways[:6]))
+    if chapters:
+        parts.append("⏱ MỤC LỤC VIDEO:\n" + "\n".join(chapters))
+    parts.append("🔔 ĐĂNG KÝ kênh Smart Penguin Insights để nhận thêm kiến thức đầu tư dễ hiểu mỗi tuần.\n"
+                 "🐧 Smart Penguin Insights · @Trong0322")
+    parts.append(" ".join(tags[:5]))
+    return "\n\n".join(p for p in parts if p)[:4900]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
@@ -74,44 +130,15 @@ def main() -> int:
 
     plan = json.loads(Path(args.script).read_text(encoding="utf-8"))
     chapters = build_chapters(Path(args.hinh)) if args.hinh else []
-    chap_txt = ("\n\n📌 Trong video này:\n" + "\n".join(chapters)) if chapters else ""
-    src = str(plan.get("description") or "").strip()
-    src_txt = f"\n\n{src}" if src else ""
 
     pub_utc = when_vn.astimezone(timezone.utc)
     cmt_utc = pub_utc + timedelta(minutes=5)
-    title = str(plan.get("title", "")).replace("\u2014", "-").replace("\u2013", "-")[:100]
-    hook = str(plan.get("hook", "")).replace("\u2014", "-").replace("\u2013", "-")
+    title = _clean(plan.get("title"))[:100]
     series = str(plan.get("video_series") or "Tư duy làm giàu")
 
-    # Bộ tag đã kiểm chứng điểm vidIQ >= 62 cho kênh mới (tuyệt đối không dùng tag < 60 như tên kênh, "lãi suất kép", "đầu tư cho người mới", "cách quản lý tiền bạc"...)
-    tags = [
-        "làm giàu",
-        "đầu tư tài chính",
-        "tài chính cá nhân",
-        "tiết kiệm tiền",
-        "tư duy làm giàu",
-        "tư duy tài chính",
-        "tự do tài chính",
-        "kiến thức tài chính",
-        "bí quyết thành công",
-        "thu nhập thụ động",
-        "tư duy đầu tư",
-        "quỹ dự phòng",
-        "quản lý tài chính cá nhân",
-    ]
-    banned = {
-        "smart penguin insights", "làm giàu thông minh", "tiết kiệm hay đầu tư",
-        "đầu tư cho người mới", "lãi suất kép", "cách quản lý tiền bạc",
-        "bài học tài chính", "tái đầu tư",
-    }
-    seen, clean_tags, total_len = set(), [], 0
-    for tg in tags:
-        lo = tg.lower().strip()
-        if lo and lo not in seen and lo not in banned and total_len + len(tg) + 1 <= 460:
-            seen.add(lo)
-            clean_tags.append(tg)
-            total_len += len(tg) + 1
+    clean_tags = build_tags(plan)
+    if not plan.get("seo_tags"):
+        print("NHẮC: kịch bản chưa có seo_tags (3 đến 5 thẻ riêng đúng chủ đề), thẻ chỉ còn lớp chung.")
 
     post_obj = {
         "tag": args.tag,
@@ -121,16 +148,7 @@ def main() -> int:
             "publish_at": pub_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "playlist": series,
             "title": title,
-            "description": (
-                f"{hook} Trong video quản lý tài chính cá nhân này, chúng ta cùng phân tích sâu cách kết hợp tiết kiệm tiền, xây dựng quỹ dự phòng và đầu tư tài chính hưởng lãi suất kép để hướng tới tự do tài chính bền vững."
-                f"\n\n📌 BẠN SẼ HỌC ĐƯỢC GÌ TRONG VIDEO NÀY?\n"
-                f"- Cách quản lý tiền bạc thông minh và tránh bẫy chi tiêu khiến người trẻ mãi trắng tay.\n"
-                f"- Tư duy tài chính và chiến lược tái đầu tư tạo thu nhập thụ động dài hạn.{chap_txt}{src_txt}\n\n"
-                "🔔 ĐĂNG KÝ kênh Smart Penguin Insights để nhận thêm kiến thức tài chính cá nhân mỗi tuần.\n"
-                "⚠️ Nội dung chia sẻ kiến thức tài chính cá nhân, không phải lời khuyên đầu tư.\n"
-                "🐧 Smart Penguin Insights · @Trong0322\n\n"
-                "#taichinhcanhan #tudotaichinh #daututaichinh #laikep #kienthuctaichinh"
-            ),
+            "description": build_description(plan, chapters),
             "tags": clean_tags,
             "thumb": args.thumb or f"scripts/posts/thumbs/{args.tag}.jpg",
             "comment_at": cmt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),

@@ -66,16 +66,10 @@ def pick_highlights(transcript_lines: list[str]) -> list[dict]:
     key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("Thiếu GEMINI_API_KEY để chạy highlight_bot")
-    import requests
+    # 10/12 (DIEM-CAN-REVIEW C7): dùng chung bộ Gemini của dự án: key gửi qua header (không lộ trong link/log),
+    # tự xoay 10 key khi hết lượt, model lấy theo cấu hình chung thay vì viết cứng.
+    import podcast as P
+    import video as V
     prompt = SELECT_PROMPT.format(transcript="\n".join(transcript_lines))
-    r = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}",
-        json={"contents": [{"parts": [{"text": prompt}]}],
-              "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}},
-        timeout=90,
-    )
-    r.raise_for_status()
-    txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    txt = re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M).strip()
-    data = json.loads(txt)
+    data = V.llm_json(P.Gemini(key), V.load_cfg(), "Bạn là khán giả YouTube khó tính. Chỉ trả JSON.", prompt)
     return filter_approved(data.get("shorts") or [])
