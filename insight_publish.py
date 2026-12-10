@@ -80,7 +80,8 @@ def seo_pack(gem, cfg, res: dict) -> dict:
             + ("" if own else "📌 Source (ý tưởng gốc, đã diễn giải lại):\n" + src + "\n")
             + "📊 Dữ liệu thị trường: CoinGecko, alternative.me\n"
             + (f"🖼 Ảnh: {credits}\n" if credits else "")
-            + "\n🐧 Smart Penguin Insights · @Trong0322\n\n" + " ".join(seo.get("hashtags", [])))
+            + "\n🐧 Smart Penguin Insights · @Trong0322\n\n" + " ".join(seo.get("hashtags", []))
+            + "\n\nNội dung chia sẻ kiến thức, không phải lời khuyên đầu tư.")   # Trọng chốt lại 10/12: 1 dòng nhỏ cuối mô tả
     seo["yt_description"] = desc[:4900]
     tags, n = [], 0
     for t in seo.get("yt_tags", []):

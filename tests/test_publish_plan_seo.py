@@ -24,12 +24,12 @@ def test_weak_tags_never_added_as_generic():
     assert not any(t.lower() in PP.WEAK_TAGS for t in tags)
 
 
-def test_description_is_per_video_and_has_no_disclaimer():
+def test_description_is_per_video_and_ends_with_small_disclaimer():
     d = PP.build_description(NVIDIA, ["00:00 Mở đầu", "01:10 Revenue tăng nhờ AI"])
     assert "Nvidia vừa báo revenue kỷ lục." in d
     assert "- Insider bán bao nhiêu" in d
     assert "01:10 Revenue tăng nhờ AI" in d
     assert "#nvidia #cophieu" in d
-    assert "lời khuyên đầu tư" not in d.lower()
+    assert d.endswith(PP.DISCLAIMER_LINE) and d.lower().count("lời khuyên đầu tư") == 1   # Trọng chốt lại 10/12: 1 dòng nhỏ cuối
     assert "quỹ dự phòng" not in d   # không còn nội dung video tiết kiệm viết cứng
     assert chr(8212) not in d and chr(8211) not in d
