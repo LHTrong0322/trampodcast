@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {clamp, FONT, useFonts} from './ui';
+import {clamp, DISPLAY_FONT, FONT, useFonts} from './ui';
 
 // Trọng 03/12: khuôn "kể chuyện kiểu Lóng". Lời đọc ở ngoài khung (không bong bóng, không phụ đề),
 // câu nào cũng có hình riêng, và từng món trong hình bật ra ĐÚNG lúc giọng đọc tới chữ đó (mốc chữ đo bằng Whisper).
@@ -83,12 +83,17 @@ const LabelView: React.FC<{lb: Label; W: number; H: number}> = ({lb, W, H}) => {
   const {f, fps} = useT();
   const {k, o, on} = appear(f, fps, lb.t ?? 0);
   if (!on) return null;
+  const accent = lb.color ?? GOLD;
+  const txtCol = accent.toUpperCase() === '#FFFFFF' ? '#F8FAFC' : accent;
   return (
     <div style={{position: 'absolute', left: lb.x * W, top: lb.y * H, zIndex: 5, opacity: o,
-      transform: `translate(-50%, -50%) rotate(${lb.rot ?? 0}deg) scale(${0.5 + 0.5 * k})`,
-      fontFamily: FONT, fontWeight: 900, fontSize: lb.size ?? 64, lineHeight: 1.05, color: INK, whiteSpace: 'pre',
-      background: lb.color ?? GOLD, padding: '12px 26px', borderRadius: 20, border: `5px solid ${INK}`,
-      boxShadow: `0 8px 0 ${INK}`, textAlign: 'center'}}>{lb.text}</div>
+      transform: `translate(-50%, -50%) rotate(0deg) scale(${0.86 + 0.14 * k})`,
+      fontFamily: FONT, fontWeight: 800, fontSize: lb.size ?? 58, lineHeight: 1.12, letterSpacing: '0.015em',
+      color: txtCol, whiteSpace: 'pre',
+      background: 'rgba(17, 19, 32, 0.92)', padding: '14px 30px', borderRadius: 14,
+      border: '1.5px solid rgba(255, 255, 255, 0.16)', borderLeft: `8px solid ${accent}`,
+      boxShadow: '0 14px 36px rgba(8, 10, 22, 0.48)', textShadow: '0 2px 10px rgba(0, 0, 0, 0.35)',
+      textAlign: 'center'}}>{lb.text}</div>
   );
 };
 
@@ -138,8 +143,8 @@ const ItemView: React.FC<{it: Item; size: 'xl' | 'md' | 'sm'; accent: string; di
       opacity: o, transform: `scale(${0.55 + 0.45 * k})`, flex: dir === 'col' ? 1 : undefined}}>
       {it.icon ? <Img src={staticFile(it.icon)} style={{height: ic, width: ic, objectFit: 'contain'}} /> : null}
       <div style={{display: 'flex', flexDirection: 'column', alignItems: dir === 'col' ? 'center' : 'flex-start'}}>
-        {big ? <div style={{fontFamily: FONT, fontWeight: 900, fontSize: fs, color: it.color ?? accent, lineHeight: 1,
-          whiteSpace: 'nowrap', WebkitTextStroke: `3px ${INK}`, textShadow: `0 6px 0 ${INK}`}}>
+        {big ? <div style={{fontFamily: DISPLAY_FONT.barlow, fontWeight: 900, fontSize: fs * 1.08, color: it.color ?? accent, lineHeight: 1,
+          letterSpacing: '-0.01em', whiteSpace: 'nowrap', textShadow: '0 6px 18px rgba(18, 22, 42, 0.18)'}}>
           <Counted value={big} t0={it.t} count={it.count} /></div> : null}
         {it.text ? <div style={{fontFamily: FONT, fontWeight: 800, fontSize: (size === 'xl' ? 60 : 48) * (big ? 1 : 1.4), color: INK, lineHeight: 1.12,
           marginTop: 12, textAlign: dir === 'col' ? 'center' : 'left', maxWidth: dir === 'col' ? 820 : 560}}>{it.text}</div> : null}
@@ -162,8 +167,8 @@ const Board: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
       {s.title ? (
         <div style={{position: 'absolute', top: WIDE ? 70 : 210, left: 60, right: SAFE_R, textAlign: 'center', opacity: Math.min(1, tk * 1.5),
           transform: `translateY(${(1 - tk) * -40}px)`}}>
-          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 82, lineHeight: 1.12, color: INK,
-            backgroundImage: `linear-gradient(transparent 58%, ${GOLD} 58%, ${GOLD} 92%, transparent 92%)`, padding: '0 12px',
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 76, lineHeight: 1.15, letterSpacing: '-0.015em', color: INK,
+            borderBottom: `7px solid ${GOLD}`, padding: '0 10px 6px 10px',
             boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{s.title}</span>
         </div>
       ) : null}
@@ -193,10 +198,14 @@ const HalfLabel: React.FC<{s: HalfSpec; top: boolean}> = ({s, top}) => {
   const {f, fps} = useT();
   const {k, o, on} = appear(f, fps, s.labelT ?? 0.2);
   if (!on || !s.label) return null;
+  const accent = s.labelColor ?? GOLD;
   return (
-    <div style={{position: 'absolute', left: 50, top: WIDE ? 60 : top ? 190 : 40, fontFamily: FONT, fontWeight: 900, fontSize: 58, color: INK, opacity: o,
-      transform: `scale(${0.5 + 0.5 * k}) rotate(0deg)`, transformOrigin: '0% 50%',
-      background: s.labelColor ?? GOLD, padding: '8px 24px', borderRadius: 16, border: `5px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`}}>{s.label}</div>
+    <div style={{position: 'absolute', left: 48, top: WIDE ? 56 : top ? 190 : 40, fontFamily: FONT, fontWeight: 800, fontSize: 52,
+      letterSpacing: '0.015em', color: '#F8FAFC', opacity: o,
+      transform: `scale(${0.86 + 0.14 * k}) rotate(0deg)`, transformOrigin: '0% 50%',
+      background: 'rgba(17, 19, 32, 0.92)', padding: '12px 26px', borderRadius: 12,
+      border: '1.5px solid rgba(255, 255, 255, 0.16)', borderLeft: `8px solid ${accent}`,
+      boxShadow: '0 12px 30px rgba(8, 10, 22, 0.45)'}}>{s.label}</div>
   );
 };
 const Half: React.FC<{s: HalfSpec; W: number; H: number; dur: number; top: boolean}> = ({s, W, H, dur, top}) => (

@@ -7,7 +7,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "factory_shift_entrance",
      "things": [
       {
        "id": "buffett/neutral",
@@ -123,7 +123,7 @@
     {
      "kind": "split",
      "top": {
-      "set": "trade_night",
+      "set": "market_floor_press_gallery",
       "things": [
        {
         "id": "candles_down",
@@ -352,7 +352,7 @@
       "labelAt": "ăn sáng ba đô"
      },
      "bottom": {
-      "set": "trade_night",
+      "set": "equity_valuation_workbench",
       "things": [
        {
         "id": "penguin_blindfolded_with_shares",
@@ -767,7 +767,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "street",
      "things": [
       {
        "id": "penguin/warn",
@@ -988,7 +988,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "small_business_workshop",
      "things": [
       {
        "id": "buffett/explain",
@@ -1118,7 +1118,7 @@
      "set": "financial_chart_gallery",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/board",
        "x": 0.5,
        "y": 0.95,
        "h": 0.6,
@@ -1185,7 +1185,7 @@
       "set": "washington_union_station_arrivals",
       "things": [
        {
-        "id": "buffett/neutral",
+        "id": "penguin/bow",
         "x": 0.5,
         "y": 0.94,
         "h": 0.55
@@ -1195,7 +1195,7 @@
       "labelAt": "Washington"
      },
      "bottom": {
-      "set": "studio",
+      "set": "geico_washington_front_steps",
       "things": [
        {
         "id": "lock",
@@ -1262,7 +1262,7 @@
      "set": "geico_security_lobby",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/calculator",
        "x": 0.28,
        "y": 0.95,
        "h": 0.6,
@@ -1290,7 +1290,7 @@
      "set": "geico_elevator_call_lobby",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/celebrate",
        "x": 0.5,
        "y": 0.95,
        "h": 0.6,
@@ -1315,7 +1315,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "geico_streetcar_stop",
      "things": [
       {
        "id": "buffett/read",
@@ -1367,7 +1367,7 @@
      "set": "fed_hall",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/chart_down",
        "x": 0.5,
        "y": 0.95,
        "h": 0.6,
@@ -1396,7 +1396,7 @@
      "set": "tutoring_room",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/chart_up",
        "x": 0.5,
        "y": 0.95,
        "h": 0.6,
@@ -1530,7 +1530,7 @@
      "set": "park",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/clipboard",
        "x": 0.72,
        "y": 0.95,
        "h": 0.6,
@@ -1562,7 +1562,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "workers_finance_study_room",
      "things": [
       {
        "id": "buffett/laugh",
@@ -1627,7 +1627,7 @@
      "set": "office",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/coin",
        "x": 0.72,
        "y": 0.95,
        "h": 0.6,
@@ -1655,7 +1655,7 @@
      "set": "omaha_front_porch",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/cool",
        "x": 0.5,
        "y": 0.95,
        "h": 0.6,
@@ -1708,10 +1708,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "investment_classroom",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/explain",
        "x": 0.5,
        "y": 0.95,
        "h": 0.6,
@@ -1747,7 +1747,7 @@
      "set": "omaha_buffett_residential_block",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/facepalm",
        "x": 0.2,
        "y": 0.95,
        "h": 0.6,
@@ -1784,7 +1784,7 @@
       "set": "street",
       "things": [
        {
-        "id": "buffett/explain",
+        "id": "penguin/happy",
         "x": 0.5,
         "y": 0.92,
         "h": 0.52,
@@ -1820,7 +1820,7 @@
      "set": "city_night",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/heart",
        "x": 0.5,
        "y": 0.95,
        "h": 0.6,
@@ -1945,7 +1945,7 @@
      "set": "wood_room",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/idea",
        "x": 0.5,
        "y": 0.94,
        "h": 0.55,
@@ -1970,7 +1970,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "chip_factory",
      "things": [
       {
        "id": "failed_company_card",
@@ -2019,7 +2019,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "equity_valuation_workbench",
      "things": [
       {
        "id": "dollar_stack",
@@ -2046,7 +2046,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "investment_simulation_room",
      "things": [
       {
        "id": "buffett/wave",
@@ -2073,10 +2073,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "advisor_office",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/magnifier",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2109,10 +2109,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "home",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/money",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2141,7 +2141,7 @@
       "set": "boardroom",
       "things": [
        {
-        "id": "buffett/explain",
+        "id": "penguin/moon",
         "x": 0.5,
         "y": 0.92,
         "h": 0.52,
@@ -2176,7 +2176,7 @@
        "big": "1965",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/neutral"
       }
      ],
      "value": "high",
@@ -2203,7 +2203,7 @@
       },
       {
        "at": "hai trăm tỷ đô",
-       "icon": "money_bag",
+       "icon": "riva_128_card",
        "big": "$200B",
        "text": "Thiệt hại ước tính",
        "count": true,
@@ -2219,7 +2219,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "night_office",
      "things": [
       {
        "id": "piggy_broken",
@@ -2249,7 +2249,7 @@
      "set": "boardroom",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/peek",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2283,7 +2283,7 @@
      "set": "office",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/point_right",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2308,10 +2308,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "office",
+     "set": "beach",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/popcorn",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2346,7 +2346,7 @@
        "text": "Giá mua",
        "count": true,
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/sad"
       },
       {
        "at": "ba lần",
@@ -2368,7 +2368,7 @@
      "set": "mall_atrium",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/salute",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2393,7 +2393,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "office",
+     "set": "mining_cave",
      "things": [
       {
        "id": "buffett/laugh",
@@ -2421,7 +2421,7 @@
     {
      "kind": "split",
      "top": {
-      "set": "office",
+      "set": "nebraska_broker_reading_alcove",
       "things": [
        {
         "id": "trophy",
@@ -2435,10 +2435,10 @@
       "labelAt": "tuyệt vời"
      },
      "bottom": {
-      "set": "studio",
+      "set": "omaha_broker_quote_room",
       "things": [
        {
-        "id": "buffett/explain",
+        "id": "penguin/shock",
         "x": 0.5,
         "y": 0.92,
         "h": 0.52,
@@ -2486,7 +2486,7 @@
        "big": "1973",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/shrug"
       }
      ],
      "value": "high",
@@ -2500,10 +2500,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "omaha_broker_quote_room",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/sweat",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2531,7 +2531,7 @@
      "set": "boardroom",
      "things": [
       {
-       "id": "buffett/wave",
+       "id": "penguin/think",
        "x": 0.3,
        "y": 0.94,
        "h": 0.55,
@@ -2555,7 +2555,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "boardroom",
+     "set": "advisor_office",
      "things": [
       {
        "id": "handshake",
@@ -2588,7 +2588,7 @@
      "items": [
       {
        "at": "mười triệu đô",
-       "icon": "money_bag",
+       "icon": "small_profit_statement",
        "big": "$10M",
        "text": "Vốn ban đầu",
        "count": true,
@@ -2615,7 +2615,7 @@
      "set": "bank_hall",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/thumbs_up",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -2641,7 +2641,7 @@
        "big": "1967",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/board"
       }
      ],
      "value": "high",
@@ -2724,7 +2724,7 @@
        "big": "B3",
        "text": "Đầu tư miễn phí",
        "color": "#2E9D5B",
-       "icon": "penguin/point"
+       "icon": "penguin/bow"
       }
      ],
      "value": "high"
@@ -2773,7 +2773,7 @@
        "anim": "pop"
       },
       {
-       "id": "money_bag",
+       "id": "savings_allocation_sketch",
        "x": 0.7,
        "y": 0.85,
        "h": 0.35,
@@ -2804,7 +2804,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "news_desk",
+     "set": "small_business_workshop",
      "things": [
       {
        "id": "logo/BRK",
@@ -2875,10 +2875,10 @@
       "labelAt": "bán lẻ"
      },
      "bottom": {
-      "set": "wood_room",
+      "set": "legacy_graphics_investor_desk",
       "things": [
        {
-        "id": "buffett/neutral",
+        "id": "penguin/calculator",
         "x": 0.5,
         "y": 0.94,
         "h": 0.55,
@@ -2900,7 +2900,7 @@
      "set": "diner_booth",
      "things": [
       {
-       "id": "buffett/laugh",
+       "id": "penguin/celebrate",
        "x": 0.3,
        "y": 0.92,
        "h": 0.6,
@@ -2985,7 +2985,7 @@
        "text": "Mua hãng giày Dexter",
        "count": true,
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/chart_down"
       },
       {
        "at": "ba mươi ba",
@@ -3101,7 +3101,7 @@
      "set": "geico_security_lobby",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/chart_up",
        "x": 0.3,
        "y": 0.94,
        "h": 0.6,
@@ -3126,10 +3126,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "news_desk",
+     "set": "graphics_card_archive_bench",
      "things": [
       {
-       "id": "penguin/point",
+       "id": "penguin/clipboard",
        "x": 0.5,
        "y": 0.92,
        "h": 0.6,
@@ -3155,7 +3155,7 @@
        "big": "1990",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/coin"
       }
      ],
      "value": "high",
@@ -3178,7 +3178,7 @@
        "text": "Đầu tư vào Salomon",
        "count": true,
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/cool"
       },
       {
        "at": "gian lận",
@@ -3201,7 +3201,7 @@
      "set": "fed_hall",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/facepalm",
        "x": 0.5,
        "y": 0.94,
        "h": 0.6,
@@ -3234,10 +3234,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "seaside_boardwalk",
      "things": [
       {
-       "id": "buffett/wave",
+       "id": "penguin/happy",
        "x": 0.28,
        "y": 0.94,
        "h": 0.6,
@@ -3262,7 +3262,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "grocery_checkout_early",
      "things": [
       {
        "id": "clock",
@@ -3290,7 +3290,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "layoff_hallway",
      "things": [
       {
        "id": "handshake",
@@ -3351,7 +3351,7 @@
        "idle": "float"
       },
       {
-       "id": "rocket",
+       "id": "get_rich_ad_phone",
        "x": 0.2,
        "y": 0.7,
        "h": 0.3,
@@ -3377,7 +3377,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "small_company_office",
      "things": [
       {
        "id": "buffett/read",
@@ -3413,10 +3413,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "news_desk",
+     "set": "workers_finance_study_room",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/heart",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -3443,7 +3443,7 @@
     {
      "kind": "split",
      "top": {
-      "set": "trade_night",
+      "set": "ipo_brokerage_counter_1999",
       "things": [
        {
         "id": "bomb",
@@ -3458,10 +3458,10 @@
       "labelAt": "nổ tung"
      },
      "bottom": {
-      "set": "studio",
+      "set": "semiconductor_documentary_screening_room",
       "things": [
        {
-        "id": "logo/BRK",
+        "id": "penguin/idea",
         "x": 0.5,
         "y": 0.35,
         "h": 0.3,
@@ -3489,7 +3489,7 @@
        "big": "2000",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/magnifier"
       }
      ],
      "value": "high",
@@ -3522,10 +3522,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "workers_finance_study_room",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/money",
        "x": 0.28,
        "y": 0.94,
        "h": 0.55,
@@ -3563,7 +3563,7 @@
      "set": "omaha_depression_block",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/moon",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -3599,7 +3599,7 @@
      "set": "omaha_front_porch",
      "things": [
       {
-       "id": "buffett/wave",
+       "id": "penguin/neutral",
        "x": 0.28,
        "y": 0.94,
        "h": 0.55,
@@ -3638,7 +3638,7 @@
      "items": [
       {
        "at": "ba mươi mốt",
-       "icon": "money_bag",
+       "icon": "gift_box",
        "big": "$31B",
        "text": "Tặng quỹ Bill Gates",
        "count": true,
@@ -3654,10 +3654,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "office",
+     "set": "course_recording_room",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/peek",
        "x": 0.5,
        "y": 0.94,
        "h": 0.55,
@@ -3738,7 +3738,7 @@
        "anim": "pop"
       },
       {
-       "id": "buffett/explain",
+       "id": "penguin/point_right",
        "x": 0.7,
        "y": 0.94,
        "h": 0.55,
@@ -3764,10 +3764,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "news_desk",
+     "set": "omaha_broker_bench",
      "things": [
       {
-       "id": "buffett/laugh",
+       "id": "penguin/popcorn",
        "x": 0.5,
        "y": 0.94,
        "h": 0.55,
@@ -3801,10 +3801,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "street",
+     "set": "pinball_business_sale_office",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/sad",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -3865,10 +3865,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "boardroom",
+     "set": "earnings_alert_control_room",
      "things": [
       {
-       "id": "buffett/laugh",
+       "id": "penguin/salute",
        "x": 0.5,
        "y": 0.94,
        "h": 0.55,
@@ -3894,7 +3894,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "office",
+     "set": "ipo_brokerage_counter_1999",
      "things": [
       {
        "id": "logo/AAPL",
@@ -3933,7 +3933,7 @@
      "set": "omaha_breakfast_pickup",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/shock",
        "x": 0.5,
        "y": 0.94,
        "h": 0.55,
@@ -3981,10 +3981,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "omaha_coca_delivery_porch",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/shrug",
        "x": 0.25,
        "y": 0.94,
        "h": 0.55,
@@ -4018,7 +4018,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "semiconductor_investor_exhibit",
      "things": [
       {
        "id": "hourglass",
@@ -4047,10 +4047,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "legacy_gpu_support_counter",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/sweat",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -4077,7 +4077,7 @@
        "big": "2023",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/think"
       }
      ],
      "value": "high",
@@ -4091,10 +4091,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "washington_apartment_delivery_stop",
      "things": [
       {
-       "id": "buffett/wave",
+       "id": "penguin/thumbs_up",
        "x": 0.5,
        "y": 0.94,
        "h": 0.55,
@@ -4120,10 +4120,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "boardroom",
+     "set": "washington_paper_pickup_alley",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/wave",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -4149,7 +4149,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "office",
+     "set": "grocery_checkout_later",
      "things": [
       {
        "id": "newspaper",
@@ -4186,7 +4186,7 @@
        "big": "CEO",
        "text": "Greg Abel",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/board"
       },
       {
        "at": "ba trăm bảy",
@@ -4201,7 +4201,7 @@
        "text": "",
        "color": "#FFC93C",
        "at": "2026",
-       "icon": "penguin/point"
+       "icon": "penguin/bow"
       }
      ],
      "value": "high"
@@ -4213,10 +4213,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "boardroom",
+     "set": "dennys_booth_side_angle",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/calculator",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -4243,7 +4243,7 @@
        "big": "2026",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/celebrate"
       }
      ],
      "value": "high",
@@ -4295,7 +4295,7 @@
      "set": "home",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/chart_down",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -4321,7 +4321,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "park",
      "things": [
       {
        "id": "penguin/think",
@@ -4356,7 +4356,7 @@
      "items": [
       {
        "at": "Một nghìn",
-       "icon": "dollar_stack",
+       "icon": "chart_year_ten_gap",
        "big": "$1K",
        "text": "Vốn ban đầu",
        "color": "#FFC93C"
@@ -4392,7 +4392,7 @@
       },
       {
        "at": "bốn trăm",
-       "icon": "dollar_stack",
+       "icon": "stock_split_certificates",
        "big": "$461K",
        "text": "Kết quả",
        "count": true,
@@ -4408,10 +4408,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "buffett_family_grocery",
      "things": [
       {
-       "id": "buffett/neutral",
+       "id": "penguin/chart_up",
        "x": 0.5,
        "y": 0.94,
        "h": 0.55,
@@ -4449,7 +4449,7 @@
        "anim": "drop"
       },
       {
-       "id": "buffett/wave",
+       "id": "penguin/clipboard",
        "x": 0.7,
        "y": 0.94,
        "h": 0.55,
@@ -4475,7 +4475,7 @@
        "big": "2025",
        "text": "",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "icon": "penguin/coin"
       }
      ],
      "value": "high",
@@ -4489,7 +4489,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "omaha_buffett_residential_block",
+     "set": "omaha_breakfast_pickup",
      "things": [
       {
        "id": "house",
@@ -4547,7 +4547,7 @@
      "set": "omaha_front_porch",
      "things": [
       {
-       "id": "buffett/wave",
+       "id": "penguin/cool",
        "x": 0.5,
        "y": 0.94,
        "h": 0.6,
@@ -4575,10 +4575,10 @@
     {
      "kind": "split",
      "top": {
-      "set": "omaha_breakfast_pickup",
+      "set": "savings_archive",
       "things": [
        {
-        "id": "burger_breakfast",
+        "id": "dennys_founders_at_table",
         "x": 0.5,
         "y": 0.8,
         "h": 0.3,
@@ -4590,10 +4590,10 @@
       "labelAt": "ăn sáng"
      },
      "bottom": {
-      "set": "office",
+      "set": "diner_kitchen",
       "things": [
        {
-        "id": "buffett/neutral",
+        "id": "penguin/explain",
         "x": 0.5,
         "y": 0.94,
         "h": 0.55,
@@ -4625,7 +4625,7 @@
      "items": [
       {
        "at": "ba sự thật",
-       "icon": "buffett/explain",
+       "icon": "penguin/facepalm",
        "big": "01",
        "text": "Không chỉ ngồi yên",
        "color": "#FFC93C"
@@ -4657,7 +4657,7 @@
      "set": "omaha_diner_window",
      "things": [
       {
-       "id": "money_bag",
+       "id": "dennys_founders_at_table",
        "x": 0.7,
        "y": 0.85,
        "h": 0.4,
@@ -4705,7 +4705,7 @@
       "labelAt": "tiết kiệm"
      },
      "bottom": {
-      "set": "factory_payroll_workshop",
+      "set": "savings_archive",
       "things": [
        {
         "id": "money_printer",
@@ -4728,7 +4728,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "boardroom",
+     "set": "earnings_alert_control_room",
      "things": [
       {
        "id": "buffett/read",
@@ -4773,7 +4773,7 @@
        "big": "100%",
        "text": "Bán sạch Air (2020)",
        "color": "#E2504C",
-       "icon": "penguin/point"
+       "icon": "penguin/happy"
       },
       {
        "at": "Apple",
@@ -4795,7 +4795,7 @@
      "set": "factory_gate",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/heart",
        "x": 0.5,
        "y": 0.92,
        "h": 0.52,
@@ -4837,7 +4837,7 @@
       "labelAt": "lãi kép"
      },
      "bottom": {
-      "set": "trade_night",
+      "set": "grocery_checkout_later",
       "things": [
        {
         "id": "skull",
@@ -4860,10 +4860,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "fed_hall",
+     "set": "factory_personnel_office",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/idea",
        "x": 0.3,
        "y": 0.94,
        "h": 0.6,
@@ -4896,7 +4896,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "bank_hall",
+     "set": "investment_classroom",
      "things": [
       {
        "id": "insurance_float_machine",
@@ -4924,7 +4924,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "boardroom",
+     "set": "semiconductor_investor_exhibit",
      "things": [
       {
        "id": "logo/GS",
@@ -4934,7 +4934,7 @@
        "anim": "pop"
       },
       {
-       "id": "buffett/explain",
+       "id": "penguin/magnifier",
        "x": 0.3,
        "y": 0.94,
        "h": 0.6,
@@ -4992,7 +4992,7 @@
       "set": "luxury_lobby",
       "things": [
        {
-        "id": "buffett/explain",
+        "id": "penguin/money",
         "x": 0.5,
         "y": 0.92,
         "h": 0.52,
@@ -5005,7 +5005,7 @@
       "labelAt": "deal riêng"
      },
      "bottom": {
-      "set": "tiny_rental_room",
+      "set": "semiconductor_investor_exhibit",
       "things": [
        {
         "id": "phone_down",
@@ -5028,7 +5028,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "trade_night",
+     "set": "ceo_office_entry",
      "things": [
       {
        "id": "degen/rekt",
@@ -5056,10 +5056,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "hr_room",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/moon",
        "x": 0.5,
        "y": 0.94,
        "h": 0.6,
@@ -5087,7 +5087,7 @@
      "set": "luxury_lobby",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/peek",
        "x": 0.28,
        "y": 0.94,
        "h": 0.6,
@@ -5101,7 +5101,7 @@
        "anim": "right"
       },
       {
-       "id": "logo/SPX",
+       "id": "penguin/point_right",
        "x": 0.5,
        "y": 0.4,
        "h": 0.2,
@@ -5134,14 +5134,14 @@
      "items": [
       {
        "at": "Berkshire",
-       "icon": "logo/BRK",
+       "icon": "penguin/popcorn",
        "big": "+11%",
        "text": "Berkshire Hath.",
        "color": "#FFC93C"
       },
       {
        "at": "mười tám",
-       "icon": "logo/SPX",
+       "icon": "penguin/sad",
        "big": "+18%",
        "text": "S&P 500",
        "color": "#2E9D5B"
@@ -5167,7 +5167,7 @@
        "anim": "up"
       },
       {
-       "id": "buffett/neutral",
+       "id": "penguin/salute",
        "x": 0.2,
        "y": 0.94,
        "h": 0.6,
@@ -5195,7 +5195,7 @@
      "set": "mining_cave",
      "things": [
       {
-       "id": "buffett/laugh",
+       "id": "penguin/shock",
        "x": 0.3,
        "y": 0.94,
        "h": 0.6,
@@ -5229,10 +5229,10 @@
     {
      "kind": "split",
      "top": {
-      "set": "fed_hall",
+      "set": "crypto_product_demo_counter",
       "things": [
        {
-        "id": "logo/SPX",
+        "id": "penguin/shrug",
         "x": 0.5,
         "y": 0.5,
         "h": 0.3,
@@ -5283,11 +5283,11 @@
        "big": "$100",
        "text": "Đầu tư bản thân trước",
        "color": "#2E9D5B",
-       "icon": "penguin/point"
+       "icon": "penguin/sweat"
       },
       {
        "at": "năm mươi",
-       "icon": "hourglass",
+       "icon": "sell_case_headlines",
        "big": "99%",
        "text": "Kiên nhẫn sau tuổi 50",
        "color": "#2E9D5B"
@@ -5332,10 +5332,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "wood_room",
+     "set": "omaha_broker_quote_gallery",
      "things": [
       {
-       "id": "buffett/explain",
+       "id": "penguin/thumbs_up",
        "x": 0.5,
        "y": 0.94,
        "h": 0.6,
@@ -5344,7 +5344,7 @@
        "flip": false
       },
       {
-       "id": "money_bag",
+       "id": "buffett_boy_sitting_with_shares",
        "x": 0.75,
        "y": 0.85,
        "h": 0.35,
@@ -5375,7 +5375,7 @@
      "items": [
       {
        "at": "tỉnh táo",
-       "icon": "magnifier",
+       "icon": "buffett_boy_sitting_with_shares",
        "big": "HIỂU",
        "text": "Chỉ mua thứ mình hiểu",
        "count": false,
@@ -5383,7 +5383,7 @@
       },
       {
        "at": "kiên nhẫn",
-       "icon": "hourglass",
+       "icon": "buffett_boy_sitting_with_shares",
        "big": "THỜI GIAN",
        "text": "Kiên nhẫn với lãi kép",
        "count": false,
@@ -5408,10 +5408,10 @@
     {
      "kind": "split",
      "top": {
-      "set": "omaha_diner_window",
+      "set": "factory_personnel_office",
       "things": [
        {
-        "id": "buffett/read",
+        "id": "penguin/warn",
         "x": 0.5,
         "y": 0.94,
         "h": 0.55,
@@ -5425,10 +5425,10 @@
       "labelAt": "giữ lại"
      },
      "bottom": {
-      "set": "office",
+      "set": "buffett_family_grocery",
       "things": [
        {
-        "id": "penguin/think",
+        "id": "buffett",
         "x": 0.5,
         "y": 0.94,
         "h": 0.55,
@@ -5450,10 +5450,10 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "studio",
+     "set": "chip_campus_foundation",
      "things": [
       {
-       "id": "penguin/wave",
+       "id": "electronics_workbench",
        "x": 0.5,
        "y": 0.94,
        "h": 0.6,
@@ -5680,5 +5680,13 @@
    162,
    "Tóm lại"
   ]
- ]
+ ],
+ "audience_review": {
+  "score": 9.0,
+  "off_script": 0,
+  "repeats": 2,
+  "issues": [
+   "Có 2 ảnh lặp quá 3 lần"
+  ]
+ }
 }
