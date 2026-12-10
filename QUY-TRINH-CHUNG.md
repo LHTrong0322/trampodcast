@@ -1,0 +1,233 @@
+# QUY-TRINH-CHUNG.md: luật và quy trình dùng chung cho Claude và Antigravity
+
+Đây là NGUỒN LUẬT DUY NHẤT cho mọi AI làm video kênh Smart Penguin Insights (Claude Code, Antigravity, hoặc AI khác).
+Đồng bộ lần đầu 10/12/2026, gộp từ: ANTIGRAVITY.md (07/12), bộ nhớ của Claude, bàn giao của Antigravity (10/12).
+
+Đọc HẾT file này trước khi làm. Rồi đọc `PHOI-HOP.md` (ai đang làm gì) và `DIEM-CAN-REVIEW.md` (việc chờ Trọng chốt).
+Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
+
+Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
+mà không phải giải thích lại gì.
+
+---
+
+## 1. Chủ dự án và cách nói chuyện
+
+- Chủ dự án: Trọng, không có nền code (vibe coding). Luôn trả lời TIẾNG VIỆT dễ hiểu, giải thích từng bước,
+  thuật ngữ thì giải thích ngắn ngay bên cạnh.
+- Kênh: Smart Penguin Insights (YouTube + Facebook), định vị "Đầu tư dễ hiểu cho người mới", nhắm newbie và Gen Z.
+  Chủ đề: crypto, chứng khoán, tiền bạc, vĩ mô, bài học đầu tư.
+- Podcast hằng ngày Trạm Podcast Crypto lên kênh RIÊNG @trampodcastcrypto qua RSS. Không đăng podcast lên kênh Smart Penguin.
+- Repo: GitHub `LHTrong0322/trampodcast`, nhánh `main`. Dữ liệu (bài học, review) ở nhánh `podcast-data`.
+  Bản trên Mac: `~/Desktop/trampodcast-mascot` (Claude) và `~/.gemini/antigravity/scratch/trampodcast` (Antigravity).
+  Hai bản là 2 bản sao của CÙNG một repo: GitHub là bản gốc, luôn `git pull` trước khi làm (mục 9).
+
+## 2. Luật cứng (vi phạm là Trọng trả bài)
+
+1. TUYỆT ĐỐI không dùng dấu gạch dài (em dash, en dash) ở bất cứ đâu: lời đọc, chữ trên hình, commit, file, caption.
+   Dùng dấu phẩy hoặc dấu hai chấm.
+2. KHÔNG tự đăng gì lên YouTube, Facebook, TikTok, không xoá video, không đổi secret khi Trọng chưa nhắn rõ.
+   Việc gì không hoàn tác được: hỏi Trọng trước.
+3. Không bịa số liệu. Thiếu số thì ghi `[PLACEHOLDER: cần số X]` và hỏi Trọng.
+4. Video có giọng dựng trên GitHub Actions (Mac không có key và ffmpeg của pipeline). Mac chỉ để viết, kiểm, thử nghiệm.
+5. Mỗi kịch bản là riêng biệt: KHÔNG mở kịch bản cũ trong `scripts/` hay `script_extractor/rewritten_scripts/`
+   ra làm mẫu, không dùng lại tên nhân vật của series khác. Được đọc `scripts/TEMPLATE-approved.json` (khuôn định dạng).
+6. VÙNG ĐỎ (pipeline podcast 5:00 sáng và đăng bài): `podcast.py`, `news_flash.py`, `insight*.py`, `social_*.py`,
+   `.github/workflows/`. Sửa vùng đỏ phải: nói Trọng rủi ro + cách quay lại TRƯỚC khi sửa, được Trọng OK,
+   rồi ghi `CẦN SOÁT` vào PHOI-HOP.md để AI kia soát lại.
+7. Code ngoài vùng đỏ: AI nào cũng được sửa khi cần cho video, nhưng sửa nhỏ, đúng chỗ, ghi vào PHOI-HOP.md
+   kèm `CẦN SOÁT`. Không `git add -A` / `git add .`, chỉ add đúng file mình sửa.
+8. Không chờ lệnh chạy lâu. Lệnh nào quá vài chục giây thì chạy nền rồi kiểm lại sau.
+
+## 3. Luật nội dung kịch bản
+
+### Từ ngữ
+- Dùng: "insider" (không "người trong cuộc"), "retail" (không "nhỏ lẻ"), "unlock" (không "mở khoá"),
+  "revenue" hoặc "doanh thu" (không "lợi nhuận").
+- Từ chuyên ngành giữ tiếng Anh: buyback, unlock, revenue, tokenomics, holder, overhang, low float...
+- Viết tắt phổ thông dùng nguyên, không giải thích: FDV, DCA, TVL, VC, ETF, ATH, APY, TGE, DEX, CEX, KOL.
+- Cấm từ mồi scam: x100 chắc chắn, giveaway, gửi coin nhận lại, airdrop miễn phí, lãi đảm bảo.
+- Không hô hào mua bán.
+- Câu "không phải lời khuyên đầu tư": KHÔNG đọc lên. Chỉ hiện chữ trên màn kết like + đăng ký (Trọng chốt lại 10/12).
+  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc.
+- Kịch bản viết chữ số (phụ đề hiện `9`), máy đọc tự chuyển số sang chữ (`vi_num.py`).
+- Câu ngắn, ví dụ đời thường, câu hỏi bắc cầu giữa các phần. Mỗi câu mang 1 điều mới, câu lặp/đệm thì bỏ.
+
+### Số liệu real time
+- Giá, vốn hoá, báo cáo: kéo TRỰC TIẾP lúc viết, ghi ngày kéo cạnh số trong nháp, kéo lại trước khi dựng.
+- Giá cổ phiếu/coin: `curl -A "Mozilla/5.0" "https://query1.finance.yahoo.com/v8/finance/chart/<MÃ>?range=2y&interval=1d"`
+  (coin dùng mã kiểu `BTC-USD`). Vốn hoá: companiesmarketcap.com. Báo cáo công ty: thông cáo + 8-K trên sec.gov.
+
+### Hook và giữ chân
+- SHORT (Trọng chốt 10/12: theo khung của Antigravity):
+  - Dài 30 đến 150 giây (thường 45 đến 120), trọn vẹn 1 bài học hoặc 1 công thức áp dụng được ngay.
+    Không cắt cụt ý chỉ để ép ngắn, không nhảy cóc làm người xem ngơ ngác.
+  - Giây 0: `hook_screen` TỐI ĐA 8 TỪ, có 1 con số hoặc 1 tên lớn hoặc 1 nghịch lý.
+  - Câu nghe đầu tiên đọc ngay giây 0, là highlight đắt nhất. CẤM mở bằng lời chào, logo, tên tác giả, @handle.
+  - VÒNG LẶP 0 GIÂY: câu cuối nối mượt về câu mở để video lặp.
+- VIDEO DÀI (khoảng 4 phút, kiến thức evergreen 6 đến 8 phút):
+  - 15 giây đầu = Hook + LỜI HỨA cụ thể ("Hết video bạn sẽ biết...").
+  - Lời chào SAU lời hứa, đúng 1 câu: "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights".
+  - Bố cục: Hook + lời hứa, Mở đầu, 5 phần, Tóm lại (kèm màn CTA like + đăng ký).
+- Tiêu đề: từ khoá đứng đầu, dưới 70 ký tự, trộn câu khẳng định có số với câu hỏi.
+- Mỗi video thuộc 1 series (Tư duy làm giàu, Crypto cho người mới, Macro 60 giây, Insider đang mua gì, Unlock tuần này...).
+
+### Góc nhìn kênh
+- Góc nhìn riêng chỉ lấy từ `qc/kho_loi.md`. Không dòng nào hợp thì ghi "Lõi đề xuất: ..." để Trọng chốt.
+- Đọc `qc/qc_script.md` (ví dụ Trọng đã chê) trước khi viết.
+
+### Clone kịch bản
+- Làm theo `script_extractor/MASTER_PROMPT_CLONE.md` (lệnh `./se` trong `script_extractor/`).
+- Video tiếng Anh: dịch 100% và VIỆT HOÁ ngay bản đầu (tiền đô sang tiền đồng, nghề Mỹ sang nghề Việt,
+  nhân vật hư cấu tên Việt, bối cảnh Việt). Tên người thật, tên dự án giữ nguyên.
+- Video tiếng Việt: chỉ học khung, viết lời mới, `./se overlap` dưới 10%.
+
+## 4. Luật HÌNH
+
+Khuôn kể chuyện kiểu Lóng (`docs/khuon-ke-chuyen.md`): giọng kể ngoài khung, câu nào cũng có hình riêng,
+món bật ra đúng lúc nói tới. Đạo diễn: `story_bot.py`. Chấm khung: `story_review.py` (chấm TRƯỚC khi đọc giọng).
+
+- Hình phải đúng người, vật, LOGO được nhắc. Món thiếu thì vẽ thêm (`draw_kit.py`), không dùng món na ná.
+- Mọi nhân vật (kể cả người thật như Buffett) vẽ thành penguin kiểu Pudgy NFT: đầu vòm tròn, mặt trắng,
+  mắt chấm xa nhau, má hồng, mỏ cam nhỏ, viền đen dày, mỗi con 1 màu thân + 1 món đặc trưng. Trọng có giấy phép Pudgy.
+- Số liệu luôn kèm 1 hình minh hoạ đúng nghĩa. Số trống trơn là tệ.
+- Chỉ vẽ món hợp chủ đề kênh (không xe cộ, thể thao, nấu ăn).
+- Mỗi video có phông/cảnh MỚI hợp nội dung; 2 video đăng liền nhau không lặp phông quen.
+- KIỂU NHÃN CHỮ linh hoạt theo nội dung (Trọng chốt 10/12): nội dung đời thường, vui thì nhãn vàng viền đen kiểu Lóng;
+  nội dung nghiêm túc, số liệu, nhân vật lớn thì nhãn nền tối kiểu "OG". Không ép 1 kiểu cho mọi video.
+- Ví dụ Trọng đã chê hình: `qc/qc_hinh.md`.
+
+## 5. Quy trình từng bước (giống hệt nhau cho mọi AI)
+
+### Bước 0: Chuẩn bị (mỗi lần bắt đầu)
+```bash
+git pull -q origin main
+git fetch -q origin podcast-data
+git show origin/podcast-data:insight/lessons.md     # bài học từ các video trước, BẮT BUỘC đọc
+```
+Đọc `PHOI-HOP.md`, `DIEM-CAN-REVIEW.md`, `qc/kho_loi.md`, `qc/qc_script.md`, `qc/qc_hinh.md`.
+Ghi 1 dòng nhận việc vào `PHOI-HOP.md`, commit + push ngay (để AI kia thấy).
+
+### Bước 1: Kịch bản nháp, gửi Trọng duyệt
+Lưu `scripts/<ten>-draft.md` (tên không dấu, gạch nối). Gồm: nguồn, dạng (short / dài / cả hai), series,
+ngày kéo số liệu, `Trạng thái: CHỜ "ok kịch bản"`, 2 tiêu đề, hook + lời hứa (`Lời đọc:` + `Chữ trên hình:`),
+các phần, góc nhìn kênh, gợi ý nhân vật + phông mới, câu hỏi bình luận ghim, ảnh bìa (`thumb_stat`, `thumb_text`, `thumb_tag`,
+`thumb_vs` hoặc `thumb_before` + `thumb_after`).
+Gửi nháp cho Trọng rồi DỪNG. Chỉ đi tiếp khi Trọng nhắn "ok kịch bản".
+
+### Bước 2: Ghi kịch bản đã duyệt (JSON) + kiểm
+Ghi `scripts/<ten>-approved.json` theo `scripts/TEMPLATE-approved.json`. Lời đọc giữ ĐÚNG TỪNG CHỮ đã duyệt.
+Short lẻ: `sections` có 1 phần, `shorts: [0]`.
+```bash
+python3 -c "import json; json.load(open('scripts/<ten>-approved.json')); print('JSON hợp lệ')"
+python3 video_lint.py scripts/<ten>-approved.json
+python3 -c "import sys; t=open(sys.argv[1]).read(); print('CÓ gạch dài, sửa!' if (chr(8212) in t or chr(8211) in t) else 'Không có gạch dài')" scripts/<ten>-approved.json
+```
+Sửa lỗi lint; lỗi chạm tới lời đã duyệt thì hỏi Trọng. Kéo lại số liệu; số đổi thì báo Trọng.
+
+### Bước 3: Bản nháp giọng free (VieNeu Hải Đăng, không tốn lượt Gemini)
+Ghi đè `render-requests/dung.json` (1 dòng):
+```json
+{"script": "scripts/<ten>-approved.json", "visual": "long", "draft": true, "note": "NHÁP giọng free: <mô tả>, ngày <dd/mm>"}
+```
+`visual`: `long` (16:9), `shorts` (9:16 cắt từ `shorts`), `story`, hoặc bỏ trống (khuôn đối thoại).
+Dài + short: chạy dài trước, xong mới chạy shorts. Chạy lại cùng kịch bản: đổi chữ trong `note`.
+```bash
+git add scripts/<ten>-draft.md scripts/<ten>-approved.json render-requests/dung.json
+git commit -m "[AG] Nháp giọng free: <tên video>"      # Claude dùng tiền tố [Claude]
+git push origin main
+```
+Workflow `dialogue-render.yml` tự chạy: đọc giọng, bot đạo diễn, bot chấm khung, vẽ món thiếu, dựng, gửi Telegram
+nhãn "BẢN NHÁP", lưu khung vào `drafts/<ten>-approved/`. Mất 30 đến 90 phút.
+
+### Bước 4: Theo dõi (không cần đăng nhập)
+```bash
+curl -s "https://api.github.com/repos/LHTrong0322/trampodcast/actions/workflows/dialogue-render.yml/runs?per_page=1" \
+  | python3 -c "import json,sys; r=json.load(sys.stdin)['workflow_runs'][0]; print(r['id'], r['status'], r['conclusion'], r['html_url'])"
+curl -s "https://api.github.com/repos/LHTrong0322/trampodcast/actions/runs/<run_id>/jobs" \
+  | python3 -c "import json,sys; [print(s['name'], s['status'], s['conclusion']) for j in json.load(sys.stdin)['jobs'] for s in j['steps']]"
+curl -s "https://api.github.com/repos/LHTrong0322/trampodcast/check-runs/<job_id>/annotations" \
+  | python3 -c "import json,sys; [print(a['message']) for a in json.load(sys.stdin)]"
+```
+Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.md với kết quả THẬT (run id, thành công/lỗi, nguyên nhân).
+
+### Bước 5: Trọng xem bản nháp
+- Chê lời: sửa approved.json, chạy nháp lại.
+- Chê hình mà bot đã cho đạt: thêm 1 dòng vào "Ví dụ từ Trọng" trong `qc/qc_hinh.md`. Đạo diễn lại từ đầu: `"fresh": true`.
+- Chê kịch bản đã duyệt: thêm ví dụ vào `qc/qc_script.md`.
+
+### Bước 6: Bản chính giọng Gemini Ludo (CHỈ khi Trọng nhắn "duyệt nháp")
+1. Kiểm key trước: chạy workflow `key-check.yml` (báo Telegram key nào còn lượt TTS + text).
+2. Khung `drafts/<ten>-approved/` phải GIỮ NGUYÊN như bản nháp Trọng đã xem. Muốn sửa khung thì chạy NHÁP lại,
+   Trọng xem lại, rồi mới chạy bản chính.
+3. Bỏ `"draft"` trong dung.json, đổi note: `"BẢN CHÍNH giọng Ludo: <mô tả>, Trọng duyệt nháp <dd/mm>"`. Commit, push, theo dõi.
+4. Máy tự: gộp tối đa 3 câu / 1 lượt gọi TTS (`TTS_BATCH`), cache câu đã đọc qua các lần chạy, xoay 10 key
+   (`_SKIP_KEYS` bỏ key hết lượt), báo trước số lượt cần dùng (trần khoảng 40 lượt/ngày, reset 15:00 giờ VN).
+5. LUẬT DỪNG: bản chính lỗi 1 lần thì KHÔNG chạy lại y nguyên. Đọc lỗi, tìm nguyên nhân, ghi vào PHOI-HOP.md,
+   báo Trọng; chỉ chạy lại khi đã sửa nguyên nhân hoặc sang ngày mới còn lượt. Hết lượt thì báo, không tự đổi giọng.
+
+### Bước 7: Hậu kì (CHỈ sau khi Trọng duyệt bản chính)
+- Short 9:16: `"visual": "shorts"`. Ảnh bìa Short: `short_covers.py` (ghi `PHẦN 1/2/3`).
+- Thumbnail 16:9: `viral_thumbs.py`, `thumb_preview.py`, `rethumb.py`. Chữ to, không dòng phụ rườm rà,
+  tránh góc dưới phải (YouTube hiện thời lượng ở đó).
+- Gói SEO + lịch: `python publish_plan.py --tag <tag> --script scripts/<file>.json --when "YYYY-MM-DD HH:MM" --thumb ... --hinh out/hinh-long.json`
+  Máy tự: cảnh báo lịch trùng trong 2 tiếng, tính Chapters, ghi `scripts/posts/<tag>.json`, bình luận ghim sau giờ công khai 5 phút.
+  Mô tả đạt vidIQ trên 90. Thẻ: xem `DIEM-CAN-REVIEW.md` (đang chờ Trọng chốt cách xếp thẻ).
+- Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
+  Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
+- Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).
+
+## 6. Ghi chú kỹ thuật
+
+- Workflow dựng chỉ tự chạy khi `render-requests/*.json` đổi trên main. Đẩy file khác không kích hoạt gì.
+- Món mới bot vẽ tự lưu về `assets/kit/` (commit của `tram-podcast-bot`): luôn `git pull` trước khi làm.
+- Kiểm chất lượng tự động trong lúc dựng: `word_align.py`, `tts_qa.py` (nghe lại giọng), `spell_fix.py`,
+  `layout_lint.py` + `remotion/lint.mjs` (chữ đè, tràn), `video_lint.py`.
+
+## 7. Thư mục thử nghiệm (lab)
+
+`~/.gemini/antigravity/scratch/trampodcast-hybrid-test`: dựng video dài trên Mac bằng VieNeu + Remotion (nhân vật Penguin #9,
+phụ đề mềm `.srt`, âm lượng chuẩn -16 LUFS). Là PHÒNG THÍ NGHIỆM: không đăng thẳng từ đây, không dùng dịch vụ tốn tiền
+(fal.ai, Veo) khi Trọng chưa OK. Phần nào Trọng xem thấy tốt thì mới đưa vào repo chính, qua soát chéo.
+
+## 8. Phối hợp 2 AI
+
+- `PHOI-HOP.md` là kênh nói chuyện giữa các AI. Nhận việc, xong việc, lỗi, bí: đều ghi 1 dòng ở đó.
+- Một thời điểm chỉ 1 AI được sửa `render-requests/dung.json`. Dòng "ĐANG LÀM" của AI kia còn mở thì không đụng.
+- Commit có tiền tố `[Claude]` hoặc `[AG]` (máy ký tên "Trong" cho cả hai, tiền tố là cách duy nhất biết ai sửa).
+- Push bị từ chối: `git pull --rebase origin main` rồi push lại. KHÔNG BAO GIỜ `--force`.
+- Chấm chéo: kịch bản hoặc code một AI làm, AI kia soát khi rảnh (dòng `CẦN SOÁT`). Thế mạnh thường dùng:
+  Antigravity chạy việc dài, tối ưu hiệu năng; Claude soát kịch bản/code, sửa lỗi sâu, SEO + trình duyệt.
+  Nhưng MỌI bước trong mục 5 thì AI nào cũng làm được, không bước nào phụ thuộc riêng 1 AI.
+- Luật mới Trọng chốt: AI nào nghe được thì sửa NGAY file này + ghi PHOI-HOP.md, commit cùng lúc.
+  Không giữ luật trong bộ nhớ riêng của 1 AI.
+
+## 9. Khi 1 AI hết credit
+
+1. Trọng mở AI còn lại, dán prompt mục 10.
+2. AI đó: `git pull`, đọc file này + `PHOI-HOP.md`, tìm các dòng `ĐANG LÀM` của AI kia.
+3. Kiểm trạng thái thật (git log, run GitHub mới nhất) rồi báo Trọng: việc nào dở, tới bước nào, làm tiếp gì.
+4. Ghi 1 dòng "TIẾP QUẢN từ <AI kia>" vào PHOI-HOP.md rồi làm tiếp. Chờ Trọng xác nhận trước bước tốn lượt hay đăng bài.
+
+## 10. Prompt khởi động (dán vào AI nào cũng được)
+
+```
+Bạn làm video cho kênh Smart Penguin Insights của tôi (Trọng). Repo: LHTrong0322/trampodcast.
+Trước khi làm: git pull, đọc HẾT QUY-TRINH-CHUNG.md, PHOI-HOP.md, DIEM-CAN-REVIEW.md và làm đúng luật trong đó.
+Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
+
+Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
+Dạng: [short | video dài | cả hai]
+```
+Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: ...`, `duyệt nháp` (bản chính Gemini), `kiểm tra dựng`.
+
+## 11. Checklist trước khi báo Trọng "xong"
+
+- [ ] Không có dấu gạch dài trong mọi file đã sửa.
+- [ ] Short: hook_screen tối đa 8 từ; câu đầu không phải lời chào/tên tác giả; có vòng lặp 0 giây; trọn 1 bài học.
+- [ ] Video dài: lời hứa trong 15 giây đầu, lời chào 1 câu sau lời hứa.
+- [ ] Không đọc câu "không phải lời khuyên đầu tư".
+- [ ] Mọi số liệu có nguồn + ngày kéo, đã kéo lại trước khi dựng.
+- [ ] Lời đọc trong JSON khớp từng chữ bản Trọng duyệt; khung bản chính khớp bản nháp Trọng đã xem.
+- [ ] Chỉ commit file của việc này, có tiền tố [Claude]/[AG]; PHOI-HOP.md đã ghi kết quả thật.
+- [ ] Không đăng gì lên mạng xã hội khi chưa có lệnh.
