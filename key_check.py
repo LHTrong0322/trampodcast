@@ -29,15 +29,33 @@ def probe(key: str, model: str, tts: bool) -> str:
     return f"LỖI {r.status_code}: {msg}"
 
 
-seen = set()
+seen = {}
+report = []
 for n in NAMES:
     k = os.getenv(n, "").strip()
     if not k:
+        line = f"{n}: TRỐNG (chưa cài secret)"
+        print(line, flush=True)
+        report.append(line)
         continue
-    dup = k in seen
-    seen.add(k)
-    if dup:
-        print(f"{n}: trùng với một key khác", flush=True)
+    if k in seen:
+        line = f"{n}: TRÙNG với {seen[k]}"
+        print(line, flush=True)
+        report.append(line)
         continue
-    print(f"{n}: giọng đọc (gemini-3.8-flash-tts) = {probe(k, 'gemini-3.8-flash-tts', True)} | "
-          f"viết chữ (gemini-3.8-flash) = {probe(k, 'gemini-3.8-flash', False)}", flush=True)
+    seen[k] = n
+    line = (f"{n}: TTS = {probe(k, 'gemini-3.8-flash-tts', True)} | "
+            f"Text = {probe(k, 'gemini-3.8-flash', False)}")
+    print(line, flush=True)
+    report.append(line)
+
+summary = "\n".join(report)
+enc = summary.replace("%", "%25").replace("\n", "%0A")
+print(f"::notice title=Kết quả kiểm tra key Gemini::{enc}", flush=True)
+tok, chat = os.getenv("TELEGRAM_BOT_TOKEN", "").strip(), os.getenv("TELEGRAM_CHAT_ID", "").strip()
+if tok and chat:
+    try:
+        requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                      data={"chat_id": chat, "text": "🔑 Kiểm tra dàn key Gemini:\n\n" + summary}, timeout=20)
+    except Exception:
+        pass

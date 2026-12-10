@@ -1,6 +1,9 @@
 name: "Kiểm tra key Gemini còn lượt"
 
 on:
+  push:
+    branches: [main]
+    paths: ["key_check.py", ".github/workflows/key-check.yml"]
   workflow_dispatch:
     inputs:
       only:
@@ -29,4 +32,6 @@ jobs:
           GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
           GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
           GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python key_check.py "${{ github.event.inputs.only }}"
