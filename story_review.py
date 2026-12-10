@@ -27,7 +27,10 @@ import story as S
 
 PASS = 8
 ROUNDS = 5
-GATE_LOW = 0.2   # 10/12: hơn 20% câu dưới PASS sau khi sửa = khung CHƯA ĐẠT, báo to trong tin nháp (NVIDIA 10/12: 121/129 câu dưới 8 vẫn báo như thường)
+GATE_LOW = 0.1   # 10/12: hơn 10% câu dưới PASS sau khi sửa = khung CHƯA ĐẠT (Trọng 10/12 chiều: NVIDIA nháp "quá tệ", siết từ 20% xuống 10%)
+PASS_OPEN = 9    # Trọng 10/12: "đoạn mở đầu thiếu hấp dẫn". Câu thuộc đoạn mở đầu (cú móc + lời hứa + lời chào) phải từ 9 điểm
+OPEN_SHORT = 3   # short không có thẻ chương: 3 câu đầu là đoạn mở đầu
+AUD_MIN = 8      # bot khán giả: hook 3 giây và giữ chân 15 giây dưới 8 thì khung CHƯA ĐẠT
 PER_SHEET = 6
 
 PROMPT = """Bạn là BIÊN TẬP VIÊN HÌNH CỰC KỲ KHÓ TÍNH của kênh YouTube "Smart Penguin Insights" (crypto, tài chính, tiếng Việt).
@@ -66,7 +69,13 @@ CHẤM từng khung 1 đến 10:
   + Đoạn mở đầu/chào kênh dùng phông news_desk bảng trắng trống trơn ("Kênh tiền dễ hiểu") thiếu sức hút: tối đa 4 điểm.
   + Cảnh đời thực (phòng trọ, nhà ở, quán ăn, đường phố, nhà máy) mà dùng phông biểu đồ xanh/trừu tượng (waves, market_bg...): tối đa 4 điểm (phải đổi sang phông bối cảnh đời thực).
   + Cảnh dựng và câu đang đọc CHẢ LIÊN QUAN GÌ VỚI NHAU (sai nhân vật, sai địa điểm, sai tình huống so với kịch bản): tối đa 3 điểm, ép bot đạo diễn sửa lại đúng bối cảnh và hành động.
+  + Câu nhắc công ty, chỉ số, coin có logo mà khung không có LOGO THẬT đó: tối đa 5 (máy cũng tự kiểm).
+  + Nhìn khung mà KHÔNG đoán ra được câu đang đọc nói về ai, cái gì, ở đâu (hình chung chung, đúng chủ đề nhưng sai ý câu): tối đa 4.
   Chấm như người xem lần đầu: tắt tiếng mà vẫn hiểu câu đang nói gì thì mới từ 8 điểm.
+- ĐOẠN MỞ ĐẦU (khung ghi [MỞ ĐẦU], Trọng 10/12: "đoạn mở đầu thiếu hấp dẫn"): chuẩn đạt là {pass_open} điểm, chấm gắt gấp đôi.
+  Khung mở đầu phải khiến người lướt qua DỪNG LẠI: có nhân vật đang hành động + đạo cụ đúng nghĩa + con số/nghịch lý to rõ,
+  bối cảnh mới lạ, kịch tính. Bảng trắng, logo đứng một mình, mascot vẫy tay trên phông trống, cảnh tĩnh không có xung đột: tối đa 5.
+  Khung mở đầu mà hình không bật ra đúng chữ đắt nhất của câu (con số, tên lớn): tối đa 6.
 - GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
   "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý
   với thẻ số ngay trước). Máy giữ khung high ít nhất 4 giây, khung low lướt 2,5 giây, khung none bị bỏ.
@@ -79,6 +88,19 @@ Phải đủ {n} khung."""
 
 def log(*a):
     print(*a, flush=True)
+
+
+def open_lines(story: dict) -> set[int]:
+    """Chỉ số các câu thuộc đoạn mở đầu: video dài là mọi câu trước thẻ chương đầu tiên, short là OPEN_SHORT câu đầu."""
+    lines = story.get("lines") or []
+    for li, ln in enumerate(lines):
+        if any(sh.get("_fixed") and sh.get("kind") == "board" for sh in ln.get("shots") or []):
+            return set(range(li))
+    return set(range(min(OPEN_SHORT, len(lines))))
+
+
+def need_of(story: dict, li: int) -> float:
+    return float(PASS_OPEN) if li in open_lines(story) else float(PASS)
 
 
 def _fixed(sh: dict) -> bool:
@@ -261,7 +283,8 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
     if not items:
         return [], []
     sheets = _sheets(items, work, wide)
-    frames = "\n".join(f"#{x['k']}: câu \"{story['lines'][x['line']]['text']}\" | đặt: "
+    opn = open_lines(story)
+    frames = "\n".join(f"#{x['k']}{' [MỞ ĐẦU]' if x['line'] in opn else ''}: câu \"{story['lines'][x['line']]['text']}\" | đặt: "
                        f"{_what(story['lines'][x['line']]['shots'][x['shot']])}" for x in items)
     import story_bot as SB
     import project_logos as PL
@@ -270,7 +293,7 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
     no_logo = (f"- Các tên sau KHÔNG có logo: {', '.join(none)}. Không trừ điểm vì thiếu logo, "
                "miễn tên được ghi rõ bằng chữ.\n") if none else ""
     prompt = PROMPT.format(per=PER_SHEET, no_logo=no_logo, files="\n".join(str(f.resolve()) for f in sheets), frames=frames,
-                           pass_=PASS, n=len(items))
+                           pass_=PASS, pass_open=PASS_OPEN, n=len(items))
     import qc_vidu   # Trọng 07/12: ví dụ khung Trọng đã chê (qc/qc_hinh.md)
     prompt += qc_vidu.block("qc_hinh", "Khung")
     res = _look(prompt, sheets)
@@ -285,6 +308,20 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
         v = str(f.get("value") or "").lower()
         if v in ("high", "low", "none"):   # ghi mức giá trị vào cú hình: lúc dựng máy giữ lâu, lướt nhanh hoặc bỏ theo đó
             story["lines"][x["line"]]["shots"][x["shot"]]["value"] = v
+    # Trọng 10/12 ("cảnh dựng nhiều đoạn chưa liên quan tới nội dung"): câu nhắc công ty/coin có logo mà cả câu không có logo đó
+    capped: set[int] = set()
+    for x in items:
+        li = x["line"]
+        if li in capped:
+            continue
+        ln = story["lines"][li]
+        blob = json.dumps(ln.get("shots") or [], ensure_ascii=False)
+        miss = [t for t, _, _ in PL.mentions(ln.get("text", "")) if t not in none and f"logo/{t}" not in blob]
+        if miss:
+            capped.add(li)
+            x["score"] = min(x["score"], 5.0)
+            x["issue"] = (x["issue"] + f"; Câu nhắc {', '.join(miss)} mà hình không có logo thật").strip("; ")
+            x["fix"] = (x["fix"] + "; thêm " + ", ".join(f"logo/{t}" for t in miss) + " vào đúng lúc đọc tới tên").strip("; ")
     # Trọng 08/12 + 09/12: kiểm cứng cảnh trống, đoạn mở đầu cũ/trống và chống lặp ảnh quá 3 lần
     seen: dict[str, int] = {}
     for x in items:
@@ -331,7 +368,7 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
     for n, li in enumerate(bad, 1):
         ln = story["lines"][li]
         for x in items:
-            if x["line"] == li and x["score"] < PASS:
+            if x["line"] == li and x["score"] < need_of(story, li):
                 notes.append(f"Câu {n}, cú hình cũ \"{_what(ln['shots'][x['shot']])}\" bị chấm {x['score']:.0f}/10: "
                              f"{x['issue']} Nên: {x['fix']}")
     extra = ("BIÊN TẬP VIÊN HÌNH CHẤM CÁC CÂU NÀY CHƯA ĐẠT, làm lại hình cho đúng nghĩa từng câu:\n" + "\n".join(notes)
@@ -367,11 +404,14 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
         return story
     first = sum(x["score"] for x in items) / len(items)
     log(f"   Chấm khung vòng 0: {len(items)} khung, trung bình {first:.1f}, dưới {PASS}: {sum(x['score'] < PASS for x in items)}")
+    aud0 = audience_pass(plan, story)   # Trọng 10/12: bot khán giả soi TRƯỚC vòng sửa, câu bị chê đi vào vòng sửa luôn
+    for x in _apply_audience(story, items, aud0):
+        log(f"   Khán giả chê câu {x}")
     best = {li: _line_score(items, li) for li in {x["line"] for x in items}}
     history = [{"round": 0, "avg": round(first, 2), "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]}
                                                           for x in items if x["score"] < PASS]}]
     for rnd in range(1, ROUNDS + 1):
-        bad = sorted(li for li, sc in best.items() if sc < PASS)
+        bad = sorted(li for li, sc in best.items() if sc < need_of(story, li))
         if not bad:
             break
         try:
@@ -399,21 +439,81 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
         # câu không nhận bản làm lại thì giữ lời chấm của hình cũ (lời chấm bản mới trỏ sai số thứ tự cú hình: lỗi 05/12)
         items = [x for x in items if x["line"] not in took] + [x for x in items2 if x["line"] in took]
         log(f"   Chấm khung vòng {rnd}: làm lại {len(bad)} câu, tốt hơn {better}, "
-            f"còn dưới {PASS}: {sum(1 for v in best.values() if v < PASS)} câu")
+            f"còn dưới chuẩn: {sum(1 for li, v in best.items() if v < need_of(story, li))} câu")
         history.append({"round": rnd, "redo": len(bad), "better": better,
                         "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]} for x in items2 if x["score"] < PASS]})
-    story["review"] = {"pass": PASS, "lines": len(best), "low_lines": sum(1 for v in best.values() if v < PASS),
+    opn = open_lines(story)
+    story["review"] = {"pass": PASS, "pass_open": PASS_OPEN, "lines": len(best),
+                       "low_lines": sum(1 for li, v in best.items() if v < need_of(story, li)),
+                       "open_low": sorted(li + 1 for li, v in best.items() if li in opn and v < PASS_OPEN),
                        "min": min(best.values()), "history": history}
+    story["audience_review"] = audience_review(plan, story)
     ok, why = gate(story)
     story["review"]["gate"] = "ĐẠT" if ok else "CHƯA ĐẠT"
     if not ok:
         log(f"   ⛔ {why}")
-    story["audience_review"] = audience_review(plan, story)
     return story
 
 
+AUD_PROMPT = """Bạn là KHÁN GIẢ YOUTUBE CỰC KỲ KHÓ TÍNH, ngón tay luôn sẵn sàng lướt qua. Bạn KHÔNG nể đạo diễn, KHÔNG chấm nương tay.
+Video "{title}" của kênh Smart Penguin Insights (đầu tư dễ hiểu cho người mới), kể chuyện bằng tranh penguin vẽ tay, giọng đọc ngoài khung.
+Dưới đây là TỪNG CÂU đọc kèm thứ hiện trên màn hình lúc đó. Câu ghi [MỞ ĐẦU] là 15 giây quyết định bạn ở lại hay lướt đi.
+
+{rows}
+
+Chấm 1 đến 10, gắt như người xem thật:
+- hook_3s: câu 1 + hình câu 1 có làm bạn DỪNG LƯỚT không (con số sốc, nghịch lý, xung đột thấy ngay trên hình). Mở bằng bảng chữ, logo đứng một mình, lời chào: tối đa 4.
+- giu_15s: hết đoạn [MỞ ĐẦU] bạn có biết rõ mình sẽ nhận được gì và có muốn xem tiếp không.
+- lien_quan: hình có minh hoạ ĐÚNG câu đang đọc không (đúng người, vật, logo, địa điểm). Mỗi câu hình lạc đề trừ thẳng tay.
+- nhip: có đoạn nào hình lặp, đứng yên, khô như sách giáo khoa làm bạn muốn bỏ đi không.
+Liệt kê MỌI câu làm bạn muốn lướt đi hoặc thấy hình chẳng liên quan ("luot_qua"), ghi số câu n, lý do ngắn, và hình nên thay bằng gì (người, vật, logo/<MÃ>, nhãn chữ).
+Chỉ in JSON: {{"hook_3s": 0, "giu_15s": 0, "lien_quan": 0, "nhip": 0, "luot_qua": [{{"n": 1, "why": "...", "fix": "..."}}], "nhan_xet": "1 câu"}}"""
+
+
+def audience_pass(plan: dict, story: dict) -> dict:
+    """Trọng 10/12: bot khán giả khó tính bằng mô hình (đọc chữ, không xem ảnh): chấm hook 3 giây, giữ chân 15 giây,
+    độ liên quan hình với lời, nhịp; chỉ ra câu muốn lướt đi. Lỗi thì trả {} (không làm hỏng lượt dựng)."""
+    if os.getenv("STORY_AUDIENCE", "1") == "0":
+        return {}
+    opn = open_lines(story)
+    rows = []
+    for li, ln in enumerate(story.get("lines") or []):
+        shots = [sh for sh in ln.get("shots") or [] if not _fixed(sh)]
+        if not shots:
+            continue
+        rows.append(f"{li + 1}.{' [MỞ ĐẦU]' if li in opn else ''} \"{ln.get('text', '')}\" | hình: " + " / ".join(_what(sh) for sh in shots))
+    try:
+        import story_bot as SB
+        res = SB._ask(AUD_PROMPT.format(title=story.get("title") or plan.get("title", ""), rows="\n".join(rows)))
+        return res if isinstance(res, dict) else {}
+    except Exception as ex:
+        log(f"   ! bot khán giả lỗi ({str(ex)[:200]})")
+        return {"error": str(ex)[:200]}
+
+
+def _apply_audience(story: dict, items: list[dict], aud: dict) -> list[int]:
+    """Câu khán giả muốn lướt qua: hạ trần điểm khung để vòng sửa làm lại, kèm lý do và cách sửa của khán giả."""
+    hit = []
+    for f in aud.get("luot_qua") or []:
+        try:
+            li = int(f.get("n")) - 1
+        except (TypeError, ValueError):
+            continue
+        xs = [x for x in items if x["line"] == li]
+        if not xs:
+            continue
+        cap = 6.0 if li in open_lines(story) else 5.0
+        x = min(xs, key=lambda y: y["score"])
+        x["score"] = min(x["score"], cap)
+        x["issue"] = (x["issue"] + f"; Khán giả muốn lướt qua: {f.get('why', '')}").strip("; ")
+        x["fix"] = (x["fix"] + f"; {f.get('fix', '')}").strip("; ")
+        hit.append(li + 1)
+    return hit
+
+
 def audience_review(plan: dict, story: dict) -> dict:
-    """Bot đóng vai khán giả khó tính chấm tổng thể video: nhân vật ngoài luồng, nhãn tên, chống lặp và mức độ đọng giá trị."""
+    """Bot đóng vai khán giả khó tính chấm tổng thể video: nhân vật ngoài luồng, nhãn tên, chống lặp và mức độ đọng giá trị,
+    cộng điểm khán giả bằng mô hình (hook 3 giây, giữ chân 15 giây, liên quan, nhịp) trên khung CUỐI."""
     full_text = " ".join(ln.get("text", "") for ln in story.get("lines") or []).lower()
     off_script = []
     seen: dict[str, int] = {}
@@ -429,8 +529,26 @@ def audience_review(plan: dict, story: dict) -> dict:
         issues.append(f"Có {len(off_script)} cảnh dùng nhân vật ngoài luồng ({off_script[0][1]})")
     if repeats:
         issues.append(f"Có {len(repeats)} ảnh lặp quá 3 lần")
-    score = 10.0 - min(4.0, len(off_script) * 0.8) - min(3.0, len(repeats) * 0.5)
-    return {"score": round(max(1.0, score), 1), "off_script": len(off_script), "repeats": len(repeats), "issues": issues}
+    score = 10.0 - min(4.0, len(off_script) * 0.8) - min(5.0, len(repeats) * 0.5)
+    out = {"off_script": len(off_script), "repeats": len(repeats), "issues": issues}
+    aud = audience_pass(plan, story) if story.get("lines") else {}
+    for k in ("hook_3s", "giu_15s", "lien_quan", "nhip"):
+        try:
+            out[k] = float(aud[k])
+        except (KeyError, TypeError, ValueError):
+            pass
+    if out.get("hook_3s") is not None:
+        score = min(score, out["hook_3s"], out.get("giu_15s", 10), out.get("lien_quan", 10), out.get("nhip", 10))
+        lq = [int(f["n"]) for f in aud.get("luot_qua") or [] if str(f.get("n", "")).isdigit()]
+        if lq:
+            issues.append(f"Muốn lướt qua ở câu {', '.join(map(str, lq[:12]))}")
+        for k, nm in (("hook_3s", "hook 3 giây"), ("giu_15s", "giữ chân 15 giây")):
+            if out.get(k, 10) < AUD_MIN:
+                issues.append(f"{nm} chỉ {out[k]:.0f}/10")
+    elif aud.get("error"):
+        issues.append("bot khán giả không chạy được")
+    out["score"] = round(max(1.0, score), 1)
+    return out
 
 
 def gate(story: dict) -> tuple[bool, str]:
@@ -440,6 +558,13 @@ def gate(story: dict) -> tuple[bool, str]:
         return False, "KHUNG CHƯA ĐƯỢC CHẤM (bot chấm khung không chạy): xem kỹ từng khung trước khi duyệt"
     n, low = rv.get("lines") or 0, rv.get("low_lines") or 0
     errs = [h["error"] for h in rv.get("history") or [] if h.get("error")]
+    if rv.get("open_low"):
+        return False, (f"ĐOẠN MỞ ĐẦU CHƯA ĐẠT: câu {', '.join(map(str, rv['open_low']))} dưới {rv.get('pass_open', PASS_OPEN)} điểm. "
+                       f"Đừng duyệt nháp: chạy nháp lại với \"fresh\": true hoặc sửa khung mở đầu")
+    ar = story.get("audience_review") or {}
+    weak = [nm for k, nm in (("hook_3s", "hook 3 giây"), ("giu_15s", "giữ chân 15 giây")) if ar.get(k, 10) < AUD_MIN]
+    if weak:
+        return False, f"KHÁN GIẢ CHÊ: {', '.join(f'{nm} {ar[k]:.0f}/10' for k, nm in (('hook_3s', 'hook 3 giây'), ('giu_15s', 'giữ chân 15 giây')) if nm in weak)}. Đừng duyệt nháp"
     if n and low / n > GATE_LOW:
         reason = f"; vòng sửa bị lỗi: {errs[0][:100]}" if errs else ""
         return False, (f"KHUNG CHƯA ĐẠT: {low}/{n} câu dưới {rv.get('pass', PASS)} điểm (ngưỡng {int(GATE_LOW * 100)}%){reason}. "

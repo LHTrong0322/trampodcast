@@ -200,8 +200,12 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
 - Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).
 
-CỬA KHUNG (10/12): tin Telegram bản nháp giờ ghi kết quả bot chấm khung. Mở đầu bằng "⛔ KHUNG CHƯA ĐẠT" khi hơn 20% câu
-dưới 8 điểm, hoặc bot chấm không chạy được (vd Claude hết lượt). Thấy ⛔ thì AI KHÔNG được đề nghị Trọng "duyệt nháp":
+CỬA KHUNG (10/12, Trọng siết lại chiều 10/12 sau bản nháp NVIDIA "quá tệ"): tin Telegram bản nháp ghi kết quả bot chấm khung. Mở đầu bằng
+"⛔ KHUNG CHƯA ĐẠT" khi: hơn 10% câu dưới 8 điểm; HOẶC 1 câu bất kỳ của đoạn mở đầu (trước thẻ chương đầu) dưới 9 điểm;
+HOẶC bot khán giả chấm hook 3 giây / giữ chân 15 giây dưới 8; hoặc bot chấm không chạy được (vd Claude hết lượt).
+Bot khán giả (`story_review.audience_pass`) đọc từng câu + hình, chỉ ra câu muốn lướt qua: các câu đó bị hạ điểm và đi vào vòng sửa.
+Máy tự trừ còn 5 điểm khi câu nhắc công ty/coin có logo mà hình không có logo đó. Đạo diễn video dài nhận danh sách món đã dùng
+đủ 3 lần ở các phần trước (cấm dùng tiếp). Bot chấm kịch bản: hook dưới 9 thì không qua. Thấy ⛔ thì AI KHÔNG được đề nghị Trọng "duyệt nháp":
 chạy nháp lại với `"fresh": true` khi Claude còn lượt, hoặc sửa đúng các khung bị chê.
 
 ## 6. Ghi chú kỹ thuật

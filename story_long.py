@@ -54,7 +54,13 @@ def blocks(plan: dict) -> list[dict]:
                     "extra": "Đây là đoạn MỞ ĐẦU video dài (quan trọng nhất để giữ chân người xem): câu 1 là cú móc, hình phải bật ngay con số hoặc tình huống gây tò mò. "
                              "CẤM dùng phông ghi [VỪA DÙNG...], CẤM dùng studio xanh trống, trade_night hay news_desk cũ; hãy dựng bối cảnh mới, sống động, khớp 100% kịch bản "
                              "(thiếu phông hoặc đạo cụ riêng như bàn ăn sáng, căn nhà 1958 thì khai báo vẽ mới trong new). Mọi scene BẮT BUỘC có nhân vật hoặc đạo cụ trong things. "
-                             "Câu giới thiệu các phần thì dùng board layout list, mỗi phần 1 ô."})
+                             "Câu giới thiệu các phần thì dùng board layout list, mỗi phần 1 ô.\n"
+                             "LUẬT MỞ ĐẦU GẮT (Trọng 10/12: \"đoạn mở đầu thiếu hấp dẫn\", bot chấm cần từ 9 điểm mới đạt): "
+                             "(1) câu 1 và câu 2 mỗi câu ÍT NHẤT 2 cú hình, đổi hình mỗi 1,5 đến 3 giây; "
+                             "(2) cú đầu tiên của câu 1 là scene (KHÔNG board, KHÔNG logo đứng một mình): nhân vật chính ĐANG HÀNH ĐỘNG + đạo cụ đúng nghĩa + nhãn số to, bật ngay chữ đầu; "
+                             "(3) mỗi con số, tên lớn (công ty, người) trong đoạn này bật ra ĐÚNG chữ đó, có logo thật hoặc nhân vật thật; "
+                             "(4) có xung đột nhìn thấy được: lên rồi rơi, giàu rồi suýt phá sản, trước và sau (dùng split); "
+                             "(5) câu chào kênh: Smart Penguin trong bối cảnh của câu chuyện (không phông trống, không logo trơ trọi), 1 cú hình là đủ."})
     for i, s in enumerate(secs):
         out.append({"chapter": s["heading"], "text": s["narration"], "section": i, "hints": section_hints(s),
                     "extra": f"Đây là PHẦN {i + 1}/{len(secs)} của video dài: \"{s['heading']}\". Máy đã tự chèn bảng tên chương "
@@ -75,6 +81,31 @@ def chapter_board(i: int, total: int, heading: str) -> dict:
             "items": [{"icon": "penguin/clipboard", "text": f"Phần {i + 1}/{total}"}]}
 
 
+def used_note(lines: list[dict]) -> str:
+    """Trọng 10/12 (DIEM-CAN-REVIEW F4): đạo diễn từng khối không biết khối trước đã dùng gì nên NVIDIA lặp 30 ảnh quá 3 lần.
+    Báo cho khối sau: món đã đủ 3 lần thì CẤM, món đã 2 lần thì hạn chế."""
+    seen: dict[str, int] = {}
+    for ln in lines:
+        for sh in ln.get("shots") or []:
+            if sh.get("_fixed"):
+                continue
+            halves = [sh] + [sh.get(k) or {} for k in ("top", "bottom")]
+            for h in halves:
+                for aid in ([h["set"]] if h.get("set") else []) + [t["id"] for t in h.get("things") or [] if isinstance(t, dict) and t.get("id")]:
+                    seen[aid] = seen.get(aid, 0) + 1
+            for it in sh.get("items") or []:
+                if it.get("icon"):
+                    seen[it["icon"]] = seen.get(it["icon"], 0) + 1
+    ban = sorted(k for k, v in seen.items() if v >= 3)
+    lim = sorted(k for k, v in seen.items() if v == 2)
+    out = ""
+    if ban:
+        out += "\nCÁC KHỐI TRƯỚC ĐÃ DÙNG ĐỦ 3 LẦN, CẤM DÙNG NỮA (bot chấm trừ còn 5 điểm): " + ", ".join(ban)
+    if lim:
+        out += "\nĐã dùng 2 lần, chỉ dùng thêm khi bắt buộc: " + ", ".join(lim)
+    return out
+
+
 def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
     """Kịch bản hình cả video dài + [(chỉ số câu bắt đầu, tên chương)]."""
     lines, marks, wish, dropped = [], [], [], []
@@ -82,7 +113,7 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
     bl = blocks(plan)
     for b in bl:
         story = SB.direct(plan, text=_say(b["text"]), ask=ask, wide=True, hints=b["hints"], title=b["chapter"],
-                          cta=b is bl[-1], extra=b["extra"])   # khối cuối kết bằng màn like + đăng ký kênh
+                          cta=b is bl[-1], extra=b["extra"] + used_note(lines))   # khối cuối kết bằng màn like + đăng ký kênh
         if b["section"] is not None and story["lines"]:
             # Trọng 09/12: bảng mở chương phải hiện đủ lâu (~2.5-3s) để người xem kịp đọc, không lướt qua dưới 1s
             ch_line = {"text": f"{b['chapter']}.", "pause": 1.4, "shots": [chapter_board(b["section"], len(secs), b["chapter"])]}

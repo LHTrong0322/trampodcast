@@ -19,6 +19,7 @@ from pathlib import Path
 
 PASS = 8.0
 VALUE_MIN = 8.0   # Trọng 27/11: dang_xem dưới 8 thì KHÔNG qua, dù điểm tổng cao
+HOOK_MIN = 9.0    # Trọng 10/12: NVIDIA "đoạn mở đầu thiếu hấp dẫn". hook_3s / hook_1s dưới 9 thì KHÔNG qua, dù điểm tổng cao
 
 VALUE_RULE = """LUẬT GIÁ TRỊ (Trọng chốt 27/11, áp dụng cho MỌI câu lời đọc, MỌI thẻ hình, ảnh, chữ trên màn hình, kể cả câu mở và câu kết):
 từng câu, từng hình có xứng với thời gian người xem bỏ ra không? Mỗi câu phải mang lại 1 điều MỚI: thông tin mới, con số mới,
@@ -32,7 +33,10 @@ RUBRIC = """Bạn là biên tập viên kịch bản YouTube crypto tiếng Vi�
 (video 16:9 khoảng 4 phút + 2 video ngắn 9:16, giọng đọc máy vibe KOL crypto, khoảng 210 từ/phút).
 
 Chấm THẲNG TAY từng tiêu chí trên thang 10 (số thập phân được):
-- hook_3s: 3 giây đầu có con số hoặc nghịch lý, nói rõ người xem được gì, không mở bằng tên tác giả hay mục lục
+- hook_3s: 3 giây đầu có con số hoặc nghịch lý, nói rõ người xem được gì, không mở bằng tên tác giả hay mục lục.
+  Trọng 10/12 (NVIDIA bị chê mở đầu thiếu hấp dẫn), chấm GẮT, từ 9 mới qua: câu 1 phải là 1 TÌNH HUỐNG có người, có tiền, có xung đột
+  người xem tự đặt mình vào được (không phải chuỗi số liệt kê). Nhồi từ 3 con số trở lên vào câu đầu: tối đa 6. Hook kể lịch sử khô
+  ("Năm 1993..."), hook giới thiệu chủ đề ("Đây là hành trình..."): tối đa 5. Lời hứa không cụ thể (người xem nhận được ĐIỀU GÌ): tối đa 7.
 - loi_hua: hứa rõ số lượng (vd "4 câu hỏi") ngay đầu và đếm to đúng như hứa
 - giu_chan: cứ 40 đến 60 giây có câu móc hoặc câu hỏi chuyển phần; không có đoạn lý thuyết khô kéo dài
 - gia_tri: mỗi phần có ví dụ thật + "vậy bạn làm gì" dùng được ngay; đúng với tiêu đề
@@ -202,6 +206,11 @@ def review(draft: str, source: str = "", lessons: str = "", fmt: str = "") -> di
     if sc and not rv.get("score"):
         rv["score"] = round(sum(float(v) for v in sc.values()) / len(sc), 1)
     rv["pass"] = float(rv.get("score") or 0) >= PASS
+    try:   # Trọng 10/12: hook chưa tới 9 thì không được chốt
+        if float(sc.get("hook_1s" if short else "hook_3s", 10)) < HOOK_MIN:
+            rv["pass"] = False
+    except (TypeError, ValueError):
+        pass
     try:   # Trọng 27/11: còn câu hoặc thẻ không đáng xem thì không được chốt, phải viết lại
         if float(sc.get("dang_xem", 10)) < VALUE_MIN:
             rv["pass"] = False

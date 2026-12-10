@@ -30,4 +30,5 @@ Mỗi dòng: câu đang đọc, hình bot đã làm, vì sao sai, nên làm gì.
 - Chữ thẳng: Tuyệt đối không dựng chữ nghiêng cho nhãn chữ hay bảng tên, luôn để thẳng 0 độ cho sạch và dễ đọc. (09/12)
 - Khớp phông đời thực: Cảnh đời thực (phòng trọ, nhà cửa, đường phố, bàn ăn) tuyệt đối không dùng phông biểu đồ xanh trừu tượng; chỉ dùng phông biểu đồ/bảng cho cảnh phân tích số liệu. (09/12)
 - Cấm cảnh trống trơn: Không bao giờ để khung hình chỉ có nền xanh studio và một dòng nhãn lơ lửng (như "Phi vụ đầu đời") mà không có nhân vật hay đạo cụ minh hoạ. (09/12)
+- NVIDIA nháp 10/12 ("cảnh dựng nhiều đoạn chưa liên quan tới nội dung", "mở đầu thiếu hấp dẫn"): mở bằng bảng trắng, logo NVDA đứng một mình, mascot vẫy tay; quán Denny's không có 3 kỹ sư; 1 nhãn "Jensen Huang" cho 3 nhân vật; 30 ảnh lặp quá 3 lần. Khung mở đầu phải có nhân vật đang hành động + đạo cụ đúng + số to; mỗi câu có ít nhất 2 trong 3 thứ AI / CÁI GÌ / Ở ĐÂU của câu. (10/12)
 - Mở đầu phải tươi mới: Đoạn mở đầu không dùng lại phông cũ hay cảnh quen thuộc của các video trước (như phòng trade tối), phải dựng cảnh mới sát kịch bản để giữ chân người xem. (09/12)

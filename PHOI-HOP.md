@@ -8,6 +8,7 @@ Luật dùng sổ: xem `QUY-TRINH-CHUNG.md` mục 8 và 9.
 
 | Ngày giờ | Ai | Video / việc | Trạng thái | Ghi chú (run id, nguyên nhân, việc tiếp theo) |
 |---|---|---|---|---|
+| 10/12 17:30 | Claude | NVIDIA v4: đập đi xây lại kịch bản (`scripts/nvidia-v4-draft.md`, `nvidia-v4-approved.json`), NHÁP giọng Hải Đăng xếp hàng SAU Buffett | ĐANG LÀM | Trọng chê nháp NVIDIA "quá tệ". dung.json đã đổi sang nvidia-v4 (draft + fresh); GitHub tự xếp hàng sau run Buffett 48514656287 (concurrency dialogue-render). ĐỪNG đẩy dung.json khác trước khi run NVIDIA bắt đầu, sẽ thay mất hàng chờ. Bot siết: cửa khung 10%, mở đầu từ 9, bot khán giả bằng mô hình, kiểm logo, chống lặp giữa các phần, hook kịch bản từ 9. CẦN SOÁT (AG): story_review.py, story_long.py, story_bot.py, script_review.py |
 | 10/12 17:10 | Claude | Đồng bộ lịch YouTube, Facebook, TikTok (Trọng duyệt) | XONG | FB video dài tiết kiệm 19:30 10/12 (id 2227291031470744, sửa lỗi tải file lớn). TikTok qua vidIQ: video dài 19:30 10/12, Short 1/2/3 19:30 12, 13, 14/12, Chu kỳ 4 năm dời sang 19:30 11/12. Mã bài vidIQ ghi ở *.state.json (`tiktok_vidiq_post`). |
 | 10/12 19:30 | Claude | Thêm lại 1 dòng miễn trừ nhỏ cuối mô tả YouTube (code + 4 video tiết kiệm) | XONG | Trọng chốt lại sau phản biện AG. Đạo diễn: sửa lỗi Argument list too long (DIEM-CAN-REVIEW F5). |
 | 10/12 16:05 | AG | Nâng cấp thị giác miễn phí (Story.tsx) + tự xuất .srt (story.py) | CẦN SOÁT | Đổ bóng nhân vật/đạo cụ, ánh sáng điện ảnh + nhấn mạnh 15s Hook đầu, chuyển cảnh mượt 4 frame trong Story.tsx; tự xuất file .srt khớp giọng trong story.py (3 test mới qua). Không đụng vùng đỏ, không đụng dung.json. |
@@ -23,5 +24,5 @@ Luật dùng sổ: xem `QUY-TRINH-CHUNG.md` mục 8 và 9.
 | 10/12 14:15 | AG | Lab hybrid: 10 mô hình kinh doanh (Penguin #9) | CHỜ TRỌNG | `~/.gemini/antigravity/scratch/trampodcast-hybrid-test/out/10-mo-hinh-haidang-whale.mp4` + `.srt`. Thư mục chưa có git. |
 | 10/12 13:14 | AG | Code: gộp 3 câu/lượt TTS (dialogue.py), xoay key (podcast.py) | XONG | Commit 50efca2, 54a386d, 713eac7. Claude đã đọc diff: giữ, có 2 điểm cần lưới an toàn (DIEM-CAN-REVIEW.md mục A3, A4). |
 | 10/12 12:15 | AG | Warren Buffett: sửa khung nháp + kiểu nhãn Story.tsx | CHỜ TRỌNG | Commit 197ee0b sửa drafts/warren-buffett-approved/hinh-long.json và kiểu nhãn chung. Trọng cần xem lại bản nháp trước khi chạy bản chính (mục A2). |
-| 10/12 12:03 | ? | NVIDIA bản nháp giọng free | CHỜ TRỌNG | Khung đã lưu drafts/nvidia-approved (commit 1998c4f). Chờ Trọng "duyệt nháp". |
+| 10/12 12:03 | ? | NVIDIA bản nháp giọng free | HUỶ | Trọng chê "quá tệ" 10/12, thay bằng NVIDIA v4. |
 | 06/12 | Claude | Short "cha giàu cha nghèo" | CHỜ TRỌNG | Nháp `scripts/cha-giau-cha-ngheo-draft.md` chỉ nằm trên Mac của Claude, chưa commit. Trọng quyết làm tiếp hay bỏ. |

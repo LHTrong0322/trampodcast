@@ -188,6 +188,11 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
 - Smart Penguin thò vào góc (cameo) tối đa 2 lần cả video, đúng lúc có câu đùa, câu bất ngờ hay câu hỏi người xem,
   ưu tiên lúc đang là cảnh (scene), tránh lúc bảng trắng.
 - Câu đầu (2 giây đầu) phải có hình mạnh nhất: con số sốc hoặc nghịch lý của câu mở, hiện ngay giây 0.
+  Trọng 10/12 ("đoạn mở đầu thiếu hấp dẫn"): bot chấm đòi đoạn mở đầu từ 9 điểm, bot khán giả chấm hook 3 giây. Cú đầu của video là scene
+  có nhân vật ĐANG HÀNH ĐỘNG + đạo cụ đúng nghĩa + số to, KHÔNG board, KHÔNG logo đứng một mình, KHÔNG mascot vẫy tay trên phông trống.
+- LIÊN QUAN TUYỆT ĐỐI (Trọng 10/12: "cảnh dựng nhiều đoạn chưa liên quan tới nội dung"): trước khi chọn hình mỗi câu, gạch ra 3 thứ của câu:
+  AI (người, công ty), CÁI GÌ (vật, con số, sự kiện), Ở ĐÂU (địa điểm, thời điểm). Hình phải có ít nhất 2 trong 3 thứ đó, đúng nguyên văn
+  (tên công ty có logo thì phải có logo/<MÃ>). Không có món đúng thì khai báo vẽ mới trong "new", KHÔNG lấy món na ná có sẵn.
 - Câu cuối (kêu gọi bình luận, theo dõi): cảnh có Smart Penguin vẫy tay hoặc chỉ tay, hoặc board câu hỏi.
 - LUẬT CHỌN KIỂU HÌNH (Trọng 04/12, lần 4b bị chê nhiều cảnh làm dáng không nói gì):
   câu giải thích khái niệm, cách làm, có con số -> board (hoặc scene có nhãn chữ nói đúng ý câu, nhãn số).
