@@ -1,0 +1,9279 @@
+{
+ "kind": "story",
+ "title": "Toàn bộ lịch sử của đế chế NVIDIA trong 12 phút",
+ "lines": [
+  {
+   "text": "1.000 đô mua cổ phiếu Nvidia năm 1999 từng vọt lên gần 9,6 triệu đô, rồi bay mất hơn 4,3 triệu chỉ trong 2 tháng qua.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ipo_brokerage_counter_1999",
+     "things": [
+      {
+       "id": "ipo_purchase_certificate",
+       "x": 0.22,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "1.000 đô",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.78,
+       "y": 0.8,
+       "h": 0.28,
+       "at": "Nvidia",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$1K",
+       "x": 0.3,
+       "y": 0.2,
+       "at": "1.000 đô",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "1999",
+       "x": 0.7,
+       "y": 0.2,
+       "at": "năm 1999",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1.000",
+       "text": "đô mua cổ",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "1.000",
+     "_num": true
+    },
+    {
+     "kind": "scene",
+     "at": "vọt lên",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "rocket",
+       "x": 0.25,
+       "y": 0.8,
+       "h": 0.38,
+       "at": "vọt lên",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.75,
+       "y": 0.78,
+       "h": 0.28,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.35,
+       "at": "gần 9,6 triệu đô",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$9.6M",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "9,6 triệu đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "bay mất hơn 4,3 triệu",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "penguin/shock",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "wallet_empty",
+       "x": 0.2,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "bay mất hơn 4,3 triệu",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "calendar",
+       "x": 0.8,
+       "y": 0.82,
+       "h": 0.3,
+       "at": "2 tháng",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "-$4.3M",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "bay mất hơn 4,3 triệu",
+       "color": "#E2504C"
+      },
+      {
+       "text": "2 tháng",
+       "x": 0.8,
+       "y": 0.22,
+       "at": "2 tháng",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Trên đường thành đế chế 5,8 nghìn tỷ đô, nó từng sập 90%, sập 80%, và có lúc chỉ còn đúng 30 ngày là phá sản.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "nvidia_h100_sxm",
+       "x": 0.28,
+       "y": 0.85,
+       "h": 0.38,
+       "at": "đế chế",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.72,
+       "y": 0.8,
+       "h": 0.28,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/cool",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Trên đường",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$5.8T",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "5,8 nghìn tỷ đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "at": "từng sập 90%",
+     "title": "Những lần suýt chết",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "90%",
+       "icon": "candles_down",
+       "big": "90%",
+       "text": "Sập mạnh nhất",
+       "count": true,
+       "color": "#E2504C"
+      },
+      {
+       "at": "80%",
+       "icon": "bear",
+       "big": "80%",
+       "text": "Lại sập thêm lần nữa",
+       "count": true,
+       "color": "#E2504C"
+      },
+      {
+       "at": "30 ngày",
+       "icon": "calendar",
+       "big": "30 ngày",
+       "text": "Suýt phá sản",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_documentary_screening_room",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.8,
+       "y": 0.78,
+       "h": 0.25,
+       "at": "Smart Penguin Insights",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Smart Penguin",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "Smart Penguin Insights",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hôm nay bạn sẽ thấy cách Nvidia thoát chết, đánh cược thứ bị Phố Wall ghét nhất để thống trị AI, rồi đối mặt cú sập thứ 5 ngay lúc này.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Hôm nay bạn sẽ thấy",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "Nvidia thoát chết",
+       "icon": "logo/NVDA",
+       "big": "Thoát chết",
+       "text": "Nvidia sống sót",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "đánh cược",
+       "icon": "gpu_parallel_cores",
+       "big": "Cược AI",
+       "text": "Thứ Phố Wall ghét nhất",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "cú sập thứ 5",
+       "icon": "candles_down",
+       "big": "Thứ 5",
+       "text": "Cú sập ngay lúc này",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cuối video là câu hỏi khó nhất: cầm từ 1999, bạn có giữ nổi không?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "portfolio_review_room",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "ipo_purchase_certificate",
+       "x": 0.22,
+       "y": 0.82,
+       "h": 0.32,
+       "at": "cầm từ 1999",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.8,
+       "y": 0.78,
+       "h": 0.25,
+       "at": "bạn có giữ nổi không",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "1999",
+       "x": 0.25,
+       "y": 0.2,
+       "at": "1999",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Giữ nổi không?",
+       "x": 0.72,
+       "y": 0.2,
+       "at": "bạn có giữ nổi không",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "3 kỹ sư, 1 quán ăn, 40 nghìn đô.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "3 kỹ sư, 1 quán ăn, $40K",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 1/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tháng 4 năm 1993, tại một quán ăn bình dân Denny's ở San Jose, 3 kỹ sư đặt đúng 40 nghìn đô lên bàn để mở hãng chip đồ hoạ 3D.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "san_jose_dennys_corner_booth",
+     "things": [
+      {
+       "id": "dennys_founders_at_table",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tháng 4/1993",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "năm 1993",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "40",
+       "text": "nghìn đô lên",
+       "color": "#2E9D5B",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "40",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Với ngành bán dẫn, 40 nghìn đô gần như bằng không, còn chưa đủ mua một góc máy móc của đối thủ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_investor_exhibit",
+     "things": [
+      {
+       "id": "penguin/shrug",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "semiconductor_fabrication_machine",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "bán dẫn",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$40K, quá nhỏ",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "40 nghìn đô",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Người cầm trịch là Jensen Huang, cậu bé sinh ở Đài Loan năm 1963.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "dennys_booth_reverse_angle",
+     "things": [
+      {
+       "id": "founders_pooling_seed_cash",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Jensen Huang",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Jensen Huang",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1963",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "1963",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "9 tuổi ông sang Mỹ, vào trường nội trú ở vùng quê Kentucky và ngày nào cũng phải lau nhà vệ sinh, lớn lên lại đi rửa bát chính trong quán Denny's.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boarding_school",
+     "things": [
+      {
+       "id": "jensen_arriving_with_luggage",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "kentucky_boarding_school",
+       "x": 0.82,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "trường nội trú",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "9 tuổi",
+       "x": 0.4,
+       "y": 0.15,
+       "at": "9 tuổi",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Giờ ông ngồi cùng Chris Malachowsky và Curtis Priem, đặt cược rằng game 3D sắp bùng nổ và chip máy tính thường sẽ không vẽ nổi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "dennys_table_insert",
+     "things": [
+      {
+       "id": "founders_pooling_seed_cash",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chris và Curtis",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Chris Malachowsky",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tên công ty cũng thú vị: file nháp lúc đầu đặt là NV, viết tắt next version.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "small_company_office",
+     "things": [
+      {
+       "id": "penguin/clipboard",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "stock_holding_card",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "file nháp",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "NV",
+       "x": 0.6,
+       "y": 0.15,
+       "at": "đặt là NV",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Next version",
+       "x": 0.6,
+       "y": 0.24,
+       "at": "next version",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Họ chọn Nvidia, gần với invidia, tiếng Latin nghĩa là ghen tị.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Nvidia và invidia",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "Họ chọn",
+       "icon": "logo/NVDA",
+       "text": "Tên Nvidia",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "invidia",
+       "icon": "penguin/angry",
+       "text": "Latin: ghen tị",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Người Mỹ nói ghen tị là xanh mặt, nên logo Nvidia màu xanh lá.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_diner_window",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ghen tị = xanh mặt",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "xanh mặt",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng chưa đầy 2 năm sau, họ nhận ra mình vừa đâm đầu vào ngõ cụt.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "jensen_absence_calendar",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.4,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chưa tới 2 năm",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "2 năm sau",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Con chip đầu tiên thất bại, còn 30 ngày là phá sản.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Con chip đầu tiên thất bại, còn 30 ngày là phá sản",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 2/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Năm 1995, Nvidia ra mắt sản phẩm đầu tay NV1.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_investor_exhibit",
+     "things": [
+      {
+       "id": "nv1_diamond_edge_3d",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "ra mắt",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.28,
+       "y": 0.55,
+       "h": 0.2,
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.78,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "sản phẩm",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "1995",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "ra mắt",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cả ngành dựng hình 3D bằng tam giác, Nvidia lại chọn mặt cong, vì cho rằng nó đẹp hơn.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "semiconductor_documentary_screening_room",
+      "things": [
+       {
+        "id": "mesh_primitives_comparison",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.45,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Cả ngành: tam giác",
+      "labelColor": "#7BE0A0",
+      "labelAt": "Cả ngành"
+     },
+     "bottom": {
+      "set": "legacy_graphics_investor_desk",
+      "things": [
+       {
+        "id": "triangle_and_curved_patch_pair",
+        "x": 0.5,
+        "y": 0.8,
+        "h": 0.4,
+        "at": "Nvidia lại",
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "logo/NVDA",
+        "x": 0.5,
+        "y": 0.45,
+        "h": 0.18,
+        "anim": "drop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Nvidia: mặt cong",
+      "labelColor": "#FFC93C",
+      "labelAt": "Nvidia lại"
+     },
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "graphics_prototype_repair_bay",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nv1_diamond_edge_3d",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "đẹp hơn",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tự tin là đẹp",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "đẹp hơn",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "at": "vì cho rằng",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Có thể đẹp hơn thật, nhưng không tương thích được với ai.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "legacy_gpu_support_counter",
+     "things": [
+      {
+       "id": "nv1_diamond_edge_3d",
+       "x": 0.3,
+       "y": 0.82,
+       "h": 0.35,
+       "at": "Có thể",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/shrug",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đẹp mà vô dụng",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "không tương thích",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Rồi Microsoft ra chuẩn đồ hoạ DirectX, xây trên tam giác. NV1 thành con chip không ai dùng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "logo/MSFT",
+       "x": 0.28,
+       "y": 0.6,
+       "h": 0.22,
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "mesh_primitives_comparison",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "DirectX",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/point_right",
+       "x": 0.45,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Rồi Microsoft",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "DirectX: luật tam giác",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "DirectX",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "nv1_diamond_edge_3d",
+       "x": 0.3,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "NV1 thành",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "bankrupt_company_cross",
+       "x": 0.3,
+       "y": 0.7,
+       "h": 0.3,
+       "at": "không ai dùng",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/sad",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ế sạch",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "không ai dùng",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "at": "NV1 thành",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tệ hơn, Nvidia đang làm chip cho máy chơi game đời mới của Sega, và nhận ra cách làm đó sai.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "night_office",
+     "things": [
+      {
+       "id": "sega_console_chip_prototype",
+       "x": 0.3,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "máy chơi game",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.5,
+       "y": 0.5,
+       "h": 0.18,
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/sweat",
+       "x": 0.74,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "nhận ra",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sai hướng rồi",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "nhận ra",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Jensen phải sang Nhật nói thẳng: thứ chúng tôi hứa sẽ không chạy được. Đáng lẽ Sega có thể kiện.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "sega_project_representative",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "Jensen",
+       "x": 0.28,
+       "y": 0.3,
+       "at": "Jensen phải",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Sega",
+       "x": 0.72,
+       "y": 0.3,
+       "at": "sang Nhật",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "hr_room",
+     "things": [
+      {
+       "id": "regulatory_case_document",
+       "x": 0.3,
+       "y": 0.8,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "sega_project_representative",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Sega có thể",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "Có quyền kiện",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "có thể kiện",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "at": "Đáng lẽ",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Họ lại vẫn rót 5 triệu đô vào Nvidia.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "advisor_office",
+     "things": [
+      {
+       "id": "money_bag",
+       "x": 0.3,
+       "y": 0.82,
+       "h": 0.35,
+       "at": "5 triệu đô",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.5,
+       "y": 0.55,
+       "h": 0.2,
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "sega_project_representative",
+       "x": 0.75,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Họ lại",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": true
+      }
+     ],
+     "labels": [
+      {
+       "text": "$5M",
+       "x": 0.3,
+       "y": 0.2,
+       "at": "5 triệu đô",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Chính Jensen kể lúc đó Nvidia chỉ còn khoảng 30 ngày là hết tiền.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "khang_company_lobby",
+     "things": [
+      {
+       "id": "wallet_empty",
+       "x": 0.28,
+       "y": 0.82,
+       "h": 0.3,
+       "at": "hết tiền",
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.5,
+       "y": 0.5,
+       "h": 0.18,
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/sweat",
+       "x": 0.74,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Chính Jensen",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "30 ngày",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "30 ngày",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Công ty cắt hơn một nửa nhân sự, còn khoảng 35 người. Vậy thì sao?",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Nvidia cắt giảm sâu",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "cắt hơn",
+       "icon": "staff_reduction_notice",
+       "big": "",
+       "text": "Cắt hơn một nửa",
+       "color": "#E2504C"
+      },
+      {
+       "at": "35 người",
+       "icon": "small_employee_team",
+       "big": "35",
+       "text": "Người còn lại",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "layoff_hallway",
+     "things": [
+      {
+       "id": "layoff_box",
+       "x": 0.28,
+       "y": 0.82,
+       "h": 0.3,
+       "at": "Vậy thì sao",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/think",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Còn đường nào?",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "Vậy thì sao",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "at": "Vậy thì sao",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Thứ cứu Nvidia không phải con chip giỏi, mà là uy tín: nói thật lúc thất bại, nên đối tác vẫn đặt niềm tin.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "chip_factory",
+     "things": [
+      {
+       "id": "ai_chip",
+       "x": 0.28,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "con chip giỏi",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.5,
+       "y": 0.5,
+       "h": 0.18,
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.74,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "Thứ cứu Nvidia",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không phải tài giỏi",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "không phải",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Thứ thật sự cứu Nvidia",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "uy tín",
+       "icon": "verified_source_financial_notice",
+       "big": "",
+       "text": "Nói thật lúc thất bại",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "đối tác vẫn",
+       "icon": "logo/NVDA",
+       "big": "",
+       "text": "Đối tác vẫn tin",
+       "color": "#2E9D5B"
+      }
+     ],
+     "at": "uy tín",
+     "value": "high"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Giết ý tưởng sai, đặt tên cho cả ngành, rồi sập 90%.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Giết ý tưởng sai, đặt tên cho cả ngành, rồi sập 90%",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 3/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Năm 1997, Nvidia làm lại từ đầu với RIVA 128: dùng tam giác, chạy chuẩn DirectX, và nhanh.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "graphics_card_archive_bench",
+     "things": [
+      {
+       "id": "riva_128_card",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "Nvidia làm lại",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.26,
+       "y": 0.6,
+       "h": 0.2,
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.78,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Nvidia làm lại",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "1997",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Nvidia làm lại",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "at": "Nvidia làm lại",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "legacy_gpu_support_counter",
+     "things": [
+      {
+       "id": "mesh_primitives_comparison",
+       "x": 0.5,
+       "y": 0.78,
+       "h": 0.38,
+       "at": "dùng tam giác",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/point",
+       "x": 0.8,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tam giác cho gọn",
+       "x": 0.4,
+       "y": 0.15,
+       "at": "dùng tam giác",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "at": "dùng tam giác",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "graphics_prototype_repair_bay",
+     "things": [
+      {
+       "id": "riva_128_card",
+       "x": 0.4,
+       "y": 0.8,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "rocket",
+       "x": 0.68,
+       "y": 0.75,
+       "h": 0.3,
+       "at": "và nhanh",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nhanh hơn hẳn",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "và nhanh",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "at": "và nhanh",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Khoảng 1 triệu chiếc bán ra trong 4 tháng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Jensen hay nói công ty sống được vì dám giết ý tưởng sai của chính mình thật nhanh.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tháng 1 năm 1999, Nvidia lên sàn, giá 12 đô một cổ phiếu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "row",
+     "items": [
+      {
+       "big": "1999",
+       "text": "",
+       "color": "#2E9D5B",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "12",
+       "text": "đô một cổ",
+       "color": "#2E9D5B",
+       "at": "12",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "1999",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Cuối năm đó ra GeForce 256, quảng cáo là GPU đầu tiên trên thế giới.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nó không hẳn là con chip đồ hoạ đầu tiên, nhưng Nvidia đặt ra chữ GPU, in lên hộp, và giờ cả thế giới gọi theo.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đối thủ lớn nhất lúc đó là 3dfx với dòng card Voodoo.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nvidia ra chip mới đều đặn khoảng 6 tháng một lần, 3dfx theo không kịp, và cuối năm 2000 Nvidia mua lại phần lớn tài sản của họ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "2000",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "2000",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Năm 2000, Nvidia còn giành hợp đồng làm chip đồ hoạ cho chiếc Xbox đầu tiên. Nghe như thắng lớn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng ngay sau đó, bong bóng dotcom vỡ, Nvidia cãi nhau với Microsoft về giá chip Xbox, rồi bị SEC điều tra và phải sửa lại báo cáo tài chính các năm trước.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Từ đỉnh đầu năm 2002 đến đáy cuối năm đó, cổ phiếu Nvidia mất khoảng 90%. Cú sập đầu tiên.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [],
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "row",
+     "items": [
+      {
+       "big": "2002",
+       "text": "",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "90%",
+       "text": "Nvidia mất",
+       "color": "#E2504C",
+       "at": "90%",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "2002",
+     "_num": true
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "CUDA, khoản tiền Phố Wall cho là đốt bỏ.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "CUDA, khoản tiền Phố Wall cho là đốt bỏ",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 4/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Giữa những năm 2000, Nvidia đã hồi lại, thành công ty card game làm ăn tốt.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "graphics_card_archive_bench",
+     "things": [
+      {
+       "id": "geforce_gtx_580",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "những năm 2000",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Năm 2000",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "những năm 2000",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhưng Jensen để ý một điều: GPU có hàng trăm lõi nhỏ, cùng lúc làm rất nhiều phép tính đơn giản.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "ai_chip",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.38,
+       "at": "GPU",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/magnifier",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Rất nhiều lõi nhỏ",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "hàng trăm lõi",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Thứ đó hợp với đồ hoạ, mà cũng hợp với khoa học, y học, tài chính, dự báo thời tiết.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "GPU làm được nhiều hơn game",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "đồ hoạ",
+       "icon": "geforce_gtx_580",
+       "text": "Đồ hoạ game",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "khoa học",
+       "icon": "penguin/magnifier",
+       "text": "Khoa học, y học",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "tài chính",
+       "icon": "dollar_stack",
+       "text": "Tài chính, thời tiết",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Vấn đề là muốn dùng GPU cho việc khác, lập trình viên phải giả phép tính thành hình vẽ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cuda_developer_workbench",
+     "things": [
+      {
+       "id": "penguin/sweat",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "code_editor_screen",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "lập trình viên",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Việc khác ngoài game",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "việc khác",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "top": {
+      "set": "cuda_developer_lab",
+      "things": [
+       {
+        "id": "code_editor_screen",
+        "x": 0.5,
+        "y": 0.85,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Bài toán thật",
+      "labelColor": "#7BE0A0",
+      "labelAt": "giả phép tính"
+     },
+     "bottom": {
+      "set": "office",
+      "things": [
+       {
+        "id": "mesh_primitives_comparison",
+        "x": 0.5,
+        "y": 0.85,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Phải giả thành hình",
+      "labelColor": "#E2504C",
+      "labelAt": "hình vẽ"
+     },
+     "at": "giả phép tính",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cuối năm 2006, Nvidia công bố CUDA: công cụ cho phép viết code chạy trên GPU như viết code bình thường.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cuda_developer_lab",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.3,
+       "y": 0.55,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "cuda_programming_workstation",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "công bố CUDA",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "2006",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "năm 2006",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Phố Wall không thích.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "bear",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "Phố Wall",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/shrug",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chê đốt tiền",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "không thích",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nvidia gắn phần cứng hỗ trợ CUDA vào gần như mọi con chip, kể cả card game giá rẻ, để chỗ nào cũng chạy được.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "small_business_workshop",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.3,
+       "y": 0.55,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "semiconductor_fabrication_machine",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "phần cứng",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chip nào cũng có",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "mọi con chip",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Chi phí ăn vào lợi nhuận, trong khi chưa ai chỉ ra CUDA kiếm tiền ở đâu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "night_office",
+     "things": [
+      {
+       "id": "penguin/sweat",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "lợi nhuận",
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lợi nhuận mỏng đi",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "lợi nhuận",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Rồi khủng hoảng 2008 tới, cộng thêm lô chip laptop lỗi phải bồi thường, cổ phiếu Nvidia mất hơn 80%.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "nvda_financial_crisis_chart",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "khủng hoảng 2008",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/chart_down",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "2008",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "2008",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Cổ phiếu Nvidia 2007 đến 2008",
+     "layout": "single",
+     "source": "",
+     "items": [
+      {
+       "at": "hơn 80%",
+       "icon": "logo/NVDA",
+       "big": "-80%",
+       "text": "Cổ phiếu NVDA bốc hơi",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high",
+     "at": "hơn 80%"
+    }
+   ]
+  },
+  {
+   "text": "Cú sập thứ hai. Jensen vẫn không cắt CUDA. Vì sao?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "small_company_office",
+     "things": [
+      {
+       "id": "nvda_inventory_selloff_chart",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sập lần hai",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "thứ hai",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "code_editor_screen",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vẫn giữ CUDA",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "không cắt",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "at": "vẫn không cắt",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "Vì sao",
+    "pose": "think",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Vì mỗi lập trình viên học CUDA, mỗi trường đại học dạy CUDA, mỗi phòng thí nghiệm viết phần mềm trên CUDA, đều bị gắn chặt vào Nvidia.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "investment_classroom",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "code_editor_screen",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "học CUDA",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.7,
+       "y": 0.4,
+       "h": 0.18,
+       "at": "Nvidia",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Học CUDA",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "học CUDA",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "clipboard_checklist",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "trường đại học",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Trường dạy CUDA",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "đại học dạy",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "at": "trường đại học",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "workers_finance_study_room",
+     "things": [
+      {
+       "id": "protected_design_blueprint",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "gắn chặt",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.3,
+       "y": 0.55,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Khó rời Nvidia",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "vào Nvidia",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "at": "gắn chặt",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đối thủ có ra chip nhanh hơn, bạn vẫn phải viết lại toàn bộ phần mềm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_documentary_screening_room",
+     "things": [
+      {
+       "id": "ai_chip",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "rocket",
+       "x": 0.3,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "chip nhanh hơn",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chip nhanh hơn",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "chip nhanh hơn",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "course_recording_room",
+     "things": [
+      {
+       "id": "penguin/sweat",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "code_editor_screen",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "phần mềm",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Viết lại hết",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "toàn bộ",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "at": "viết lại",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đó là con hào kinh tế, và đến nay vẫn là lý do Nvidia khó bị đánh bật.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Con hào kinh tế",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "kinh tế",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "2012, 2 card game và một cuộc thi đổi cả ngành AI.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "2012, 2 card game và một cuộc thi đổi cả ngành AI",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 5/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Năm 2012, có cuộc thi ImageNet: phần mềm phải nhận ra trong ảnh là con mèo, cái xe hay con chó.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "imagenet_classification_triplet",
+       "x": 0.65,
+       "y": 0.7,
+       "h": 0.4,
+       "at": "cuộc thi ImageNet",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Thi nhận ra ảnh",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "ImageNet",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "investment_classroom",
+     "things": [
+      {
+       "id": "cat",
+       "x": 0.25,
+       "y": 0.8,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "car",
+       "x": 0.5,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "cái xe",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "dog",
+       "x": 0.75,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "con chó",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Máy phải đoán đúng",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "nhận ra",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "at": "nhận ra",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nhiều năm tiến bộ rất chậm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "night_office",
+     "things": [
+      {
+       "id": "penguin/sleepy",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.7,
+       "y": 0.75,
+       "h": 0.3,
+       "at": "tiến bộ",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Gần như đứng yên",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "rất chậm",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Rồi một nhóm ở Đại học Toronto, gồm Alex Krizhevsky, Ilya Sutskever và giáo sư Geoffrey Hinton, mang tới mạng nơ ron tên AlexNet.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Alex",
+       "x": 0.2,
+       "y": 0.36,
+       "at": "Alex Krizhevsky",
+       "color": "#FFC93C",
+       "rot": 0
+      },
+      {
+       "text": "Ilya",
+       "x": 0.5,
+       "y": 0.36,
+       "at": "Ilya Sutskever",
+       "color": "#FFC93C",
+       "rot": 0
+      },
+      {
+       "text": "Giáo sư Hinton",
+       "x": 0.8,
+       "y": 0.36,
+       "at": "Geoffrey Hinton",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "cuda_developer_lab",
+     "things": [
+      {
+       "id": "alexnet_layer_diagram",
+       "x": 0.5,
+       "y": 0.75,
+       "h": 0.4,
+       "at": "mạng nơ ron",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "penguin/idea",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "AlexNet",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tên AlexNet",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "at": "mang tới",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Họ huấn luyện nó trên 2 chiếc card game GeForce GTX 580.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cuda_developer_workbench",
+     "things": [
+      {
+       "id": "geforce_gtx_580",
+       "x": 0.32,
+       "y": 0.8,
+       "h": 0.38,
+       "at": "2 chiếc card",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "geforce_gtx_580",
+       "x": 0.68,
+       "y": 0.8,
+       "h": 0.38,
+       "at": "card game",
+       "anim": "drop",
+       "idle": "none",
+       "flip": true
+      },
+      {
+       "id": "penguin/point",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.5,
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chỉ 2 card game",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "2 chiếc card",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "AlexNet thắng cách biệt: tỷ lệ sai khoảng 15%, đội nhì khoảng 26%.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_investor_exhibit",
+     "things": [
+      {
+       "id": "penguin/celebrate",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "alexnet_layer_diagram",
+       "x": 0.7,
+       "y": 0.75,
+       "h": 0.35,
+       "at": "cách biệt",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bỏ xa đối thủ",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cách biệt",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Tỷ lệ sai ImageNet 2012",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "khoảng 15%",
+       "icon": "alexnet_layer_diagram",
+       "big": "15%",
+       "text": "AlexNet, sai ít hơn",
+       "count": true,
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "khoảng 26%",
+       "icon": "small_company_team",
+       "big": "26%",
+       "text": "Đội nhì, sai nhiều hơn",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "at": "tỷ lệ sai",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lý do: mạng nơ ron cần khối lượng phép tính song song khổng lồ, đúng thứ GPU sinh ra để làm, và nhờ CUDA, các nhà nghiên cứu viết được code cho nó.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "gpu_parallel_cores",
+       "x": 0.5,
+       "y": 0.75,
+       "h": 0.4,
+       "at": "phép tính song song",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.2,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hàng triệu phép tính",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "song song khổng lồ",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "top": {
+      "set": "chip_factory",
+      "things": [
+       {
+        "id": "cpu_few_large_cores_diagram",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.5,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "CPU: vài lõi lớn",
+      "labelColor": "#E2504C",
+      "labelAt": "đúng thứ GPU"
+     },
+     "bottom": {
+      "set": "ai_datacenter",
+      "things": [
+       {
+        "id": "gpu_parallel_cores",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.5,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "GPU: nhiều lõi nhỏ",
+      "labelColor": "#2E9D5B",
+      "labelAt": "sinh ra để làm"
+     },
+     "at": "đúng thứ GPU",
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "cuda_developer_lab",
+     "things": [
+      {
+       "id": "cuda_programming_workstation",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.4,
+       "at": "nhờ CUDA",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "code_editor_screen",
+       "x": 0.5,
+       "y": 0.55,
+       "h": 0.3,
+       "at": "viết được code",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/idea",
+       "x": 0.25,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "CUDA mở cửa cho GPU",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "nhờ CUDA",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "at": "nhờ CUDA",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Game thủ đã vô tình trả tiền cho phần cứng mà AI cần. Jensen xoay cả công ty sang học sâu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "first_rent_room",
+     "things": [
+      {
+       "id": "game_controller",
+       "x": 0.55,
+       "y": 0.8,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.72,
+       "y": 0.8,
+       "h": 0.28,
+       "at": "trả tiền",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "ai_chip",
+       "x": 0.85,
+       "y": 0.8,
+       "h": 0.25,
+       "at": "phần cứng",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tiền game nuôi AI",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "trả tiền",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "nvidia_rescue_test_bay",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.7,
+       "y": 0.65,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "ai_chip",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.22,
+       "at": "học sâu",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cược lớn vào học sâu",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "học sâu",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "at": "Jensen xoay",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "vô tình",
+    "pose": "shock",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Năm 2016, ông tự tay mang siêu máy tính AI đầu tiên DGX-1 tới một startup mới thành lập tên là OpenAI.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "small_company_office",
+     "things": [
+      {
+       "id": "dgx1_box",
+       "x": 0.65,
+       "y": 0.8,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "2016",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "Năm 2016",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "night_office",
+     "things": [
+      {
+       "id": "small_employee_team",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.45,
+       "at": "startup mới",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/OPENAI",
+       "x": 0.7,
+       "y": 0.7,
+       "h": 0.3,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "dgx1_box",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "tên là OpenAI",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Khách hàng đầu tiên",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "tên là OpenAI",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "at": "startup mới",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hãy nhớ cái tên đó.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/OPENAI",
+       "x": 0.7,
+       "y": 0.7,
+       "h": 0.35,
+       "at": "cái tên",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sẽ gặp lại sau",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cái tên",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Khi crypto ăn hết card đồ hoạ.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Khi crypto ăn hết card đồ hoạ",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 6/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Đoạn này dân crypto sẽ thấy quen. Năm 2017, đào Ethereum cần đúng kiểu tính toán của GPU.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mining_cave",
+     "at": "dân crypto",
+     "things": [
+      {
+       "id": "gpu_mining_rig",
+       "x": 0.3,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "dân crypto",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/explain",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Dân đào thấy quen",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "quen",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "at": "Năm 2017",
+     "title": "Đào ETH cần sức GPU",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "Năm 2017",
+       "icon": "geforce_mining_era_card",
+       "big": "2017",
+       "text": "Thời đào ETH bằng card",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "đào Ethereum",
+       "icon": "logo/ETH",
+       "big": "GPU",
+       "text": "Kiểu tính toán hợp card",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thợ đào gom card, game thủ không mua nổi, giá card tăng vọt, doanh thu Nvidia lên đẹp.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "graphics_card_archive_bench",
+     "things": [
+      {
+       "id": "gpu_mining_rig",
+       "x": 0.28,
+       "y": 0.9,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "geforce_mining_era_card",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "gom card",
+       "anim": "right",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Gom sạch kệ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "gom card",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "game thủ",
+     "set": "legacy_gpu_support_counter",
+     "things": [
+      {
+       "id": "retail_gpu_stockout_shelf",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "game thủ",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/sad",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "rocket",
+       "x": 0.5,
+       "y": 0.7,
+       "h": 0.22,
+       "at": "tăng vọt",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giá bay cao",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "tăng vọt",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "doanh thu",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.25,
+       "y": 0.5,
+       "h": 0.2,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "gpu_revenue_ledger",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "doanh thu",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "candles_up",
+       "x": 0.78,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "lên đẹp",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sổ sách rất đẹp",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "lên đẹp",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Rồi 2018 thị trường coin sập, thợ đào ngừng mua, Nvidia ôm một kho hàng tồn.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "portfolio_review_room",
+     "things": [
+      {
+       "id": "btc_coin",
+       "x": 0.25,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "coin sập",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "eth_coin",
+       "x": 0.75,
+       "y": 0.9,
+       "h": 0.25,
+       "at": "coin sập",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/shock",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "candles_down",
+       "x": 0.5,
+       "y": 0.4,
+       "h": 0.25,
+       "at": "thị trường",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Coin đỏ lửa",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "coin sập",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "Nvidia ôm",
+     "set": "semiconductor_investor_exhibit",
+     "things": [
+      {
+       "id": "gpu_inventory_pallet",
+       "x": 0.68,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "kho hàng tồn",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.22,
+       "y": 0.45,
+       "h": 0.2,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/sweat",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Nvidia ôm",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ế hàng chất đống",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "kho hàng tồn",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Từ đỉnh tháng 10 đến cuối năm 2018, cổ phiếu mất hơn 50%. Cú sập thứ ba.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "legacy_graphics_investor_desk",
+     "things": [
+      {
+       "id": "nvda_inventory_selloff_chart",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "Từ đỉnh",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.2,
+       "y": 0.45,
+       "h": 0.2,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đỉnh rồi rơi",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "cuối năm",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "at": "hơn 50%",
+     "title": "Cổ phiếu NVDA cuối 2018",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "hơn 50%",
+       "icon": "nvda_inventory_selloff_chart",
+       "big": "-50%",
+       "text": "Mất hơn nửa giá trị",
+       "count": true,
+       "color": "#E2504C"
+      },
+      {
+       "big": "10",
+       "text": "đến cuối năm",
+       "color": "#E2504C",
+       "at": "10",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "at": "Cú sập",
+     "set": "ipo_brokerage_counter_1999",
+     "things": [
+      {
+       "id": "penguin/rekt",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "bear",
+       "x": 0.2,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "thứ ba",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cú sập thứ 3",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "thứ ba",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Sau đó còn 2 hậu quả.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_documentary_archive",
+     "things": [
+      {
+       "id": "penguin/warn",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "regulatory_case_document",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "2 hậu quả",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "2 hậu quả nữa",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "2 hậu quả",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Năm 2022, Nvidia nộp phạt 5,5 triệu đô cho SEC Mỹ vì không công bố rõ doanh số card game phụ thuộc vào dân đào coin thế nào.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "small_company_office",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.22,
+       "y": 0.5,
+       "h": 0.2,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "regulatory_case_document",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "nộp phạt",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/warn",
+       "x": 0.32,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "Năm 2022",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bị SEC gọi tên",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "nộp phạt",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "at": "5,5 triệu đô",
+     "title": "SEC phạt Nvidia năm 2022",
+     "layout": "single",
+     "source": "SEC",
+     "items": [
+      {
+       "at": "5,5 triệu đô",
+       "icon": "dollar_stack",
+       "big": "$5.5M",
+       "text": "Tiền phạt Nvidia nộp",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "at": "doanh số card game",
+     "set": "cuda_developer_workbench",
+     "things": [
+      {
+       "id": "gpu_revenue_ledger",
+       "x": 0.25,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "doanh số card game",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "gpu_mining_rig",
+       "x": 0.75,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "dân đào coin",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/magnifier",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giấu rủi ro coin",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "phụ thuộc",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Và tháng 9 năm 2022, Ethereum chuyển sang Proof of Stake qua bản The Merge, đào ETH bằng GPU chấm dứt.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "crypto_product_demo_counter",
+     "things": [
+      {
+       "id": "logo/ETH",
+       "x": 0.25,
+       "y": 0.5,
+       "h": 0.2,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "eth_coin",
+       "x": 0.75,
+       "y": 0.9,
+       "h": 0.28,
+       "at": "Ethereum",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "penguin/point",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "tháng 9",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "9/2022 The Merge",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "tháng 9",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "split",
+     "at": "Proof of Stake",
+     "top": {
+      "set": "mining_cave",
+      "things": [
+       {
+        "id": "gpu_mining_rig",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Hết đào bằng GPU",
+      "labelColor": "#E2504C",
+      "labelAt": "đào ETH bằng GPU"
+     },
+     "bottom": {
+      "set": "investment_simulation_room",
+      "things": [
+       {
+        "id": "logo/ETH",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.45,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Chạy bằng PoS",
+      "labelColor": "#2E9D5B",
+      "labelAt": "Proof of Stake"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Vậy thì sao? Doanh thu đến từ một cơn sốt không phải doanh thu bền.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "investment_classroom",
+     "things": [
+      {
+       "id": "bubble",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "fire",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "Doanh thu",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Hỏi cho rõ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Vậy thì sao",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "at": "một cơn sốt",
+     "top": {
+      "set": "graphics_card_archive_bench",
+      "things": [
+       {
+        "id": "fire",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Cơn sốt nhất thời",
+      "labelColor": "#E2504C",
+      "labelAt": "một cơn sốt"
+     },
+     "bottom": {
+      "set": "equity_valuation_workbench",
+      "things": [
+       {
+        "id": "coin_shadow_growth",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Doanh thu bền",
+      "labelColor": "#2E9D5B",
+      "labelAt": "doanh thu bền"
+     },
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "Vậy thì sao",
+    "pose": "think",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Nhà đầu tư nhìn số đẹp mà không hỏi tiền đến từ đâu sẽ là người ôm hàng cuối cùng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_documentary_screening_room",
+     "things": [
+      {
+       "id": "laptop_chart",
+       "x": 0.28,
+       "y": 0.9,
+       "h": 0.33,
+       "at": "nhìn số đẹp",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/magnifier",
+       "x": 0.7,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Số đẹp chưa đủ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "số đẹp",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "người ôm hàng",
+     "set": "private_vault_aisle",
+     "things": [
+      {
+       "id": "penguin_holding_failed_shares",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "gpu_inventory_pallet",
+       "x": 0.18,
+       "y": 0.9,
+       "h": 0.3,
+       "at": "hàng cuối cùng",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Người ôm cuối",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "cuối cùng",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Đáy tháng 10, ChatGPT tháng 11.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Đáy tháng 10, ChatGPT tháng 11",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 7/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Năm 2022 là năm tệ nhất.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "layoff_hallway",
+     "things": [
+      {
+       "id": "penguin/sad",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nvda_tech_selloff_chart",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.32,
+       "at": "tệ nhất",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Năm đen tối của chip",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "2022",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "at": "Năm 2022",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Thương vụ mua Arm giá 40 tỷ đô bị cơ quan quản lý khắp nơi chặn và đổ vỡ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "arm_acquisition_blocked_document",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "Thương vụ mua Arm",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.22,
+       "y": 0.8,
+       "h": 0.2,
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "regulatory_case_document",
+       "x": 0.8,
+       "y": 0.85,
+       "h": 0.32,
+       "at": "cơ quan quản lý",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$40B: đổ vỡ",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "40 tỷ đô",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Lãi suất tăng, cổ phiếu công nghệ bị bán tháo, dân đào coin biến mất.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Ba cú đấm năm 2022",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "Lãi suất tăng",
+       "icon": "bear",
+       "text": "Tiền vay đắt lên",
+       "color": "#E2504C"
+      },
+      {
+       "at": "bán tháo",
+       "icon": "nvda_tech_selloff_chart",
+       "text": "Cổ phiếu công nghệ lao dốc",
+       "color": "#E2504C"
+      },
+      {
+       "at": "dân đào coin",
+       "icon": "geforce_mining_era_card",
+       "text": "Cầu card đồ họa nguội lạnh",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Đến tháng 10 năm 2022, cổ phiếu Nvidia mất khoảng 66% từ đỉnh. Cú sập thứ tư, và cũng là đáy.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "equity_valuation_workbench",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.25,
+       "y": 0.78,
+       "h": 0.22,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "nvda_tech_selloff_chart",
+       "x": 0.55,
+       "y": 0.85,
+       "h": 0.38,
+       "at": "mất khoảng 66%",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/rekt",
+       "x": 0.84,
+       "y": 0.94,
+       "h": 0.5,
+       "at": "từ đỉnh",
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "-66%",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "66%",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "row",
+     "items": [
+      {
+       "big": "10",
+       "text": "năm",
+       "color": "#E2504C",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "2022",
+       "text": "",
+       "color": "#E2504C",
+       "at": "2022",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "10",
+     "_num": true
+    },
+    {
+     "kind": "split",
+     "at": "Cú sập thứ tư",
+     "top": {
+      "set": "investment_simulation_room",
+      "things": [
+       {
+        "id": "nvda_tech_selloff_chart",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.45,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Cú sập thứ 4",
+      "labelColor": "#E2504C",
+      "labelAt": "Cú sập thứ tư"
+     },
+     "bottom": {
+      "set": "portfolio_review_room",
+      "things": [
+       {
+        "id": "penguin/sweat",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Và là đáy",
+      "labelColor": "#FFC93C",
+      "labelAt": "cũng là đáy"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đúng 7 tuần sau, cuối tháng 11, OpenAI ra ChatGPT. Ước tính chỉ khoảng 2 tháng, 100 triệu người dùng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "lab_university",
+     "things": [
+      {
+       "id": "logo/OPENAI",
+       "x": 0.28,
+       "y": 0.78,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "OpenAI ra ChatGPT",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bước ngoặt AI",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "7 tuần sau",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "at": "khoảng 2 tháng",
+     "title": "ChatGPT bùng nổ",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "khoảng 2 tháng",
+       "icon": "logo/OPENAI",
+       "big": "100 triệu",
+       "text": "người dùng sau khoảng 2 tháng",
+       "color": "#2E9D5B"
+      },
+      {
+       "big": "11",
+       "text": "cuối tháng",
+       "color": "#FFC93C",
+       "at": "11",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Mỗi mô hình AI cần hàng chục nghìn GPU để huấn luyện, và mỗi câu hỏi bạn gõ cũng chạy trên GPU.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "ai_chip",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "gpu_parallel_cores",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.38,
+       "at": "huấn luyện",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chục nghìn GPU",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "hàng chục nghìn GPU",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "at": "mỗi câu hỏi",
+     "top": {
+      "set": "cuda_developer_workbench",
+      "things": [
+       {
+        "id": "laptop_chart",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.42,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Bạn gõ câu hỏi",
+      "labelColor": "#FFC93C",
+      "labelAt": "mỗi câu hỏi"
+     },
+     "bottom": {
+      "set": "ai_datacenter",
+      "things": [
+       {
+        "id": "ai_chip",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.42,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "GPU trả lời",
+      "labelColor": "#2E9D5B",
+      "labelAt": "chạy trên GPU"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Ai làm gần hết số GPU đó?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_investor_exhibit",
+     "things": [
+      {
+       "id": "ai_chip",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.4,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "gpu_parallel_cores",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "gần hết",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ai là ông vua GPU?",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Ai làm",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ],
+   "cameo": {
+    "at": "Ai làm",
+    "pose": "think",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Nvidia, cùng với CUDA mà mọi phòng thí nghiệm AI đã quen dùng suốt 10 năm.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cuda_developer_lab",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.28,
+       "y": 0.78,
+       "h": 0.28,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "code_editor_screen",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "CUDA",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "CUDA: lợi thế ẩn",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "CUDA",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "at": "suốt 10 năm",
+     "top": {
+      "set": "cuda_developer_workbench",
+      "things": [
+       {
+        "id": "code_editor_screen",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.42,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Thói quen 10 năm",
+      "labelColor": "#FFC93C",
+      "labelAt": "suốt 10 năm"
+     },
+     "bottom": {
+      "set": "lab_university",
+      "things": [
+       {
+        "id": "penguin/explain",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Khó bỏ",
+      "labelColor": "#2E9D5B",
+      "labelAt": "quen dùng"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Chip trung tâm dữ liệu H100 thành món công nghệ được săn lùng nhất hành tinh: các ông lớn công nghệ xếp hàng, startup đem chip đi thế chấp vay tiền, chính phủ cũng muốn mua.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "nvidia_h100_sxm",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.45,
+       "at": "Chip trung tâm dữ liệu H100",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.2,
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Món hot nhất hành tinh",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "săn lùng",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "ông lớn công nghệ",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "hyperscaler_gpu_purchase_orders",
+       "x": 0.5,
+       "y": 0.85,
+       "h": 0.38,
+       "at": "ông lớn công nghệ",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/MSFT",
+       "x": 0.2,
+       "y": 0.8,
+       "h": 0.18,
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/GOOGL",
+       "x": 0.8,
+       "y": 0.8,
+       "h": 0.18,
+       "at": "xếp hàng",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Xếp hàng chờ chip",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "xếp hàng",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "at": "startup đem chip",
+     "top": {
+      "set": "advisor_office",
+      "things": [
+       {
+        "id": "ai_chip",
+        "x": 0.4,
+        "y": 0.88,
+        "h": 0.38,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       },
+       {
+        "id": "money_bag",
+        "x": 0.65,
+        "y": 0.88,
+        "h": 0.3,
+        "at": "vay tiền",
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Chip đi thế chấp",
+      "labelColor": "#FFC93C",
+      "labelAt": "thế chấp"
+     },
+     "bottom": {
+      "set": "ceo_office_entry",
+      "things": [
+       {
+        "id": "china_datacenter_chip",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Chính phủ cũng muốn",
+      "labelColor": "#2E9D5B",
+      "labelAt": "chính phủ"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Tháng 5 năm 2023, sau báo cáo lợi nhuận, cổ phiếu tăng khoảng 24% trong 1 ngày, cuối tháng đó Nvidia chạm 1 nghìn tỷ đô vốn hoá.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "small_profit_statement",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "Tháng 5 năm 2023",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.72,
+       "y": 0.8,
+       "h": 0.22,
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Báo cáo gây sốc",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "báo cáo lợi nhuận",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "tăng khoảng 24%",
+     "set": "omaha_market_ticker_room",
+     "things": [
+      {
+       "id": "candles_up",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "tăng khoảng 24%",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/celebrate",
+       "x": 0.74,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "+24% trong 1 ngày",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "24%",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "at": "1 nghìn tỷ",
+     "title": "Cột mốc 1 nghìn tỷ",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "1 nghìn tỷ",
+       "icon": "logo/NVDA",
+       "big": "$1T",
+       "text": "vốn hoá Nvidia cuối tháng 5",
+       "color": "#2E9D5B"
+      },
+      {
+       "big": "2023",
+       "text": "",
+       "color": "#FFC93C",
+       "at": "2023",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Đầu 2024: 2 nghìn tỷ. Giữa 2024: 3 nghìn tỷ. Tháng 7 năm 2025: 4 nghìn tỷ.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Vốn hoá Nvidia leo thang",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "2 nghìn tỷ",
+       "icon": "logo/NVDA",
+       "big": "$2T",
+       "text": "Đầu 2024",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "3 nghìn tỷ",
+       "icon": "logo/NVDA",
+       "big": "$3T",
+       "text": "Giữa 2024",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "4 nghìn tỷ",
+       "icon": "logo/NVDA",
+       "big": "$4T",
+       "text": "Tháng 7/2025",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Tháng 10 năm 2025, Nvidia thành công ty đầu tiên trong lịch sử chạm 5 nghìn tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_documentary_screening_room",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.25,
+       "y": 0.78,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/celebrate",
+       "x": 0.55,
+       "y": 0.94,
+       "h": 0.58,
+       "at": "đầu tiên",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "rocket",
+       "x": 0.82,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "5 nghìn tỷ",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$5T: lần đầu lịch sử",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "5 nghìn tỷ",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "2025",
+       "text": "",
+       "color": "#2E9D5B",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "2025",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Và ngày 6 tháng 10 năm 2026, giá đóng cửa lập đỉnh 239 đô, vốn hoá gần 5,8 nghìn tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "investment_classroom",
+     "things": [
+      {
+       "id": "drawdown_2026_calendar",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.38,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "candles_up",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.38,
+       "at": "lập đỉnh",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ngày lập đỉnh",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "6 tháng 10",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "row",
+     "items": [
+      {
+       "big": "10",
+       "text": "năm",
+       "color": "#2E9D5B",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "2026",
+       "text": "",
+       "color": "#2E9D5B",
+       "at": "2026",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "10",
+     "_num": true
+    },
+    {
+     "kind": "board",
+     "at": "239 đô",
+     "title": "Đỉnh của Nvidia",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "239 đô",
+       "icon": "candles_up",
+       "big": "$239",
+       "text": "giá đóng cửa lập đỉnh",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "5,8 nghìn tỷ",
+       "icon": "logo/NVDA",
+       "big": "$5.8T",
+       "text": "vốn hoá gần mức này",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nhớ lại: 40 nghìn đô ở bàn quán Denny's. Game cũng không còn là kinh doanh chính.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "diner_booth",
+     "things": [
+      {
+       "id": "dennys_founders_at_table",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.5,
+       "at": "bàn quán Denny's",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.15,
+       "y": 0.78,
+       "h": 0.18,
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$40K: hạt giống đầu tiên",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "40 nghìn đô",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "at": "Game cũng",
+     "top": {
+      "set": "small_company_office",
+      "things": [
+       {
+        "id": "sega_console_chip_prototype",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.42,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Game thuở đầu",
+      "labelColor": "#FFC93C",
+      "labelAt": "Game cũng"
+     },
+     "bottom": {
+      "set": "office",
+      "things": [
+       {
+        "id": "penguin/shrug",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Giờ chỉ là phụ",
+      "labelColor": "#E2504C",
+      "labelAt": "kinh doanh chính"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Quý gần nhất, công bố ngày 17 tháng 11, Nvidia có 115,8 tỷ đô doanh thu, gấp đôi cùng kỳ, trong đó 107,6 tỷ, tức khoảng 93%, đến từ trung tâm dữ liệu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "night_office",
+     "things": [
+      {
+       "id": "drawdown_2026_calendar",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.36,
+       "at": "Quý gần nhất",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.72,
+       "y": 0.78,
+       "h": 0.25,
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Báo cáo ngày 17/11",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "17 tháng 11",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "115,8 tỷ đô",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "dollar_stack",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.35,
+       "at": "115,8 tỷ đô",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.7,
+       "y": 0.78,
+       "h": 0.25,
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$115.8B, gấp đôi",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "115,8 tỷ đô",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "107,6",
+       "text": "tỷ",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "107,6",
+     "_num": true
+    },
+    {
+     "kind": "split",
+     "at": "khoảng 93%",
+     "top": {
+      "set": "semiconductor_investor_exhibit",
+      "things": [
+       {
+        "id": "ai_chip",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.42,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "93% từ trung tâm dữ liệu",
+      "labelColor": "#2E9D5B",
+      "labelAt": "khoảng 93%"
+     },
+     "bottom": {
+      "set": "nvidia_rescue_test_bay",
+      "things": [
+       {
+        "id": "riva_128_card",
+        "x": 0.5,
+        "y": 0.88,
+        "h": 0.4,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Game: phần nhỏ",
+      "labelColor": "#FFC93C",
+      "labelAt": "trung tâm dữ liệu"
+     },
+     "value": "high"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "11 ngày không có Jensen.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "11 ngày không có Jensen",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 8/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Rồi tới tháng 11 năm 2026. Doanh thu kỷ lục, nhưng cổ phiếu lại lao dốc.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.5,
+       "y": 0.7,
+       "h": 0.3,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/neutral",
+       "x": 0.28,
+       "y": 0.94,
+       "h": 0.55,
+       "at": "tháng 11 năm",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tháng 11/2026",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "tháng 11 năm",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Đầu tháng, cổ phiếu công nghệ bị bán mạnh vì lo AI bị siết quản lý và lãi suất có thể tăng trở lại.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "market_floor_press_gallery",
+     "things": [
+      {
+       "id": "bear",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "phone_down",
+       "x": 0.3,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "Đầu tháng",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bán tháo công nghệ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Đầu tháng",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Ngày 12 tháng 11, Jensen Huang từ chức CEO, giữa bê bối đời tư.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "khang_ceo_window_office",
+     "things": [
+      {
+       "id": "executive_desk",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "12/11",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Ngày 12 tháng",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Truyền thông Mỹ đưa tin một trong các mối quan hệ đó dính tới nghi vấn tình báo Trung Quốc.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "sell_case_headlines",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "Truyền thông Mỹ",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/magnifier",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Báo Mỹ nổ tin",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Truyền thông Mỹ",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Giám đốc tài chính Colette Kress làm CEO tạm thời, hội đồng quản trị lập uỷ ban độc lập để điều tra.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "khang_executive_window_alcove",
+     "things": [
+      {
+       "id": "colette_kress",
+       "x": 0.35,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "executive_desk",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.32,
+       "at": "Colette Kress",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "CEO tạm quyền",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Colette Kress",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Ngày 20 tháng 11, sau tin Reuters nói SEC đang xem xét sổ sách kế toán của Nvidia, cổ phiếu mất 14% trong 1 ngày.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "earnings_alert_control_room",
+     "things": [
+      {
+       "id": "regulatory_case_document",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "Ngày 20 tháng",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.3,
+       "y": 0.75,
+       "h": 0.28,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "SEC soi sổ sách",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "sau tin Reuters",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "row",
+     "items": [
+      {
+       "big": "11",
+       "text": "tháng",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "14%",
+       "text": "trong",
+       "color": "#E2504C",
+       "at": "14%",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "11",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Chỉ trong 7 phiên kể từ trước ngày Jensen rời đi, cổ phiếu mất khoảng 28%.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Một tuần tụt dốc",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "7 phiên",
+       "icon": "jensen_absence_calendar",
+       "big": "7",
+       "text": "Phiên liên tiếp",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "mất khoảng 28%",
+       "icon": "logo/NVDA",
+       "big": "-28%",
+       "text": "Giá cổ phiếu Nvidia",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Ngày 23 tháng 11, hội đồng quản trị nhất trí đưa Jensen trở lại, sau khi tham khảo ý kiến chính phủ Mỹ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "executive_floor_corridor",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.5,
+       "y": 0.92,
+       "h": 0.52,
+       "anim": "pop",
+       "idle": "breathe"
+      }
+     ],
+     "labels": [
+      {
+       "text": "23/11",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Ngày 23 tháng",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cổ phiếu tăng hơn 30% trong 1 ngày, phiên tốt nhất kể từ năm 2003. Nhưng cú hồi không giữ được.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_documentary_screening_room",
+     "things": [
+      {
+       "id": "candles_up",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "tăng hơn 30%",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "rocket",
+       "x": 0.5,
+       "y": 0.7,
+       "h": 0.3,
+       "at": "tăng hơn 30%",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.3,
+       "y": 0.75,
+       "h": 0.28,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "+31%",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "tăng hơn 30%",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "row",
+     "items": [
+      {
+       "big": "30%",
+       "text": "trong",
+       "color": "#2E9D5B",
+       "icon": "penguin/point"
+      },
+      {
+       "big": "2003",
+       "text": "",
+       "color": "#FFC93C",
+       "at": "2003",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "30%",
+     "_num": true
+    }
+   ],
+   "cameo": {
+    "at": "không giữ được",
+    "pose": "shrug",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Tới phiên 8 tháng 12, giá còn khoảng 130,87 đô, vốn hoá khoảng 3,16 nghìn tỷ, mất khoảng 45% từ đỉnh tháng 10.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Phiên 8/12/2026",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "130,87 đô",
+       "icon": "logo/NVDA",
+       "big": "$130.87",
+       "text": "Giá một cổ phiếu",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "3,16 nghìn tỷ",
+       "icon": "money_bag",
+       "big": "$3.16T",
+       "text": "Vốn hoá thị trường",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "45% từ đỉnh",
+       "icon": "candles_down",
+       "big": "-45%",
+       "text": "So với đỉnh tháng 10",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Cú sập thứ 5. Vậy thì sao?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "investment_classroom",
+     "things": [
+      {
+       "id": "penguin/shock",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "candles_down",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "at": "Cú sập thứ",
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lần sập thứ 5",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Cú sập thứ",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Cùng một công ty, cùng doanh thu gấp đôi, mà mất hơn 2,6 nghìn tỷ đô chỉ trong 2 tháng.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "ai_datacenter",
+      "things": [
+       {
+        "id": "logo/NVDA",
+        "x": 0.5,
+        "y": 0.7,
+        "h": 0.3,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "revenue_reinvestment",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.3,
+        "at": "Cùng một công ty",
+        "anim": "up",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Doanh thu gấp đôi",
+      "labelColor": "#2E9D5B",
+      "labelAt": "doanh thu gấp đôi"
+     },
+     "bottom": {
+      "set": "financial_chart_gallery",
+      "things": [
+       {
+        "id": "logo/NVDA",
+        "x": 0.5,
+        "y": 0.6,
+        "h": 0.28,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "candles_down",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.35,
+        "at": "mất hơn 2,6",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "-$2.6T",
+      "labelColor": "#E2504C",
+      "labelAt": "mất hơn 2,6"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thị trường không chỉ định giá con chip, mà định giá cả niềm tin vào người cầm lái.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "investment_simulation_room",
+     "things": [
+      {
+       "id": "valuation_scale_under_pressure",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.35,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "validated_ai_chip_test_bench",
+       "x": 0.3,
+       "y": 0.8,
+       "h": 0.3,
+       "at": "định giá con chip",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chip chỉ là một nửa",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "định giá con chip",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Đế chế có điểm yếu gì?.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Đế chế có điểm yếu gì?",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 9/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Cú sập này cho thấy rõ các điểm yếu của đế chế. Một: phụ thuộc vào một người.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "earnings_alert_control_room",
+     "at": "cho thấy rõ",
+     "things": [
+      {
+       "id": "nvda_drawdown_strip",
+       "x": 0.3,
+       "y": 0.62,
+       "h": 0.3,
+       "at": "cho thấy rõ",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/shock",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đế chế lộ điểm yếu",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "điểm yếu",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "at": "phụ thuộc vào",
+     "things": [
+      {
+       "id": "jensen_supporting_castle",
+       "x": 0.5,
+       "y": 0.93,
+       "h": 0.6,
+       "at": "phụ thuộc vào",
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.2,
+       "y": 0.45,
+       "h": 0.2,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Một mình gánh hết",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "một người",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "11 ngày vắng Jensen đủ làm thị trường hoảng loạn. Hai: Nvidia không tự sản xuất chip.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Vắng Jensen làm thị trường sợ",
+     "layout": "single",
+     "source": "",
+     "items": [
+      {
+       "at": "11 ngày",
+       "icon": "jensen_supporting_castle",
+       "big": "11",
+       "text": "ngày vắng Jensen",
+       "count": true,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "chip_factory",
+     "at": "Nvidia không tự",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.3,
+       "y": 0.55,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "electronics_workbench",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "sản xuất chip",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chỉ vẽ, không làm",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "sản xuất chip",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nó thiết kế, còn TSMC ở Đài Loan sản xuất.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "semiconductor_investor_exhibit",
+      "things": [
+       {
+        "id": "logo/NVDA",
+        "x": 0.5,
+        "y": 0.5,
+        "h": 0.25,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "code_editor_screen",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.35,
+        "at": "Nó thiết kế",
+        "anim": "up",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Chỉ thiết kế",
+      "labelColor": "#FFC93C",
+      "labelAt": "Nó thiết kế"
+     },
+     "bottom": {
+      "set": "taiwan_strait_map_room",
+      "things": [
+       {
+        "id": "logo/TSM",
+        "x": 0.5,
+        "y": 0.5,
+        "h": 0.25,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "semiconductor_fab",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.35,
+        "at": "TSMC ở Đài Loan",
+        "anim": "up",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "TSMC làm hết",
+      "labelColor": "#7BE0A0",
+      "labelAt": "TSMC ở Đài Loan"
+     },
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Công ty giá trị bậc nhất thế giới phụ thuộc vào vài nhà máy trên một hòn đảo. Ba: chính trị.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "boardroom",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.3,
+       "y": 0.55,
+       "h": 0.25,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "bậc nhất",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giàu nhất thế giới",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "bậc nhất",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "taiwan_strait_map_room",
+     "at": "một hòn đảo",
+     "things": [
+      {
+       "id": "taiwan_island_fabs",
+       "x": 0.5,
+       "y": 0.9,
+       "h": 0.45,
+       "at": "một hòn đảo",
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/TSM",
+       "x": 0.25,
+       "y": 0.5,
+       "h": 0.2,
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tất cả trên 1 đảo",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "một hòn đảo",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "at": "chính trị",
+     "things": [
+      {
+       "id": "penguin/warn",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "up",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "taiwan_island_fabs",
+       "x": 0.8,
+       "y": 0.8,
+       "h": 0.25,
+       "at": "chính trị",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Rủi ro chính trị",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "chính trị",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Dự báo doanh thu quý tới 130 tỷ đô của Nvidia đã tính sẵn 0 đồng chip trung tâm dữ liệu bán sang Trung Quốc.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Dự báo quý tới của Nvidia",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "130 tỷ đô",
+       "icon": "logo/NVDA",
+       "big": "$130B",
+       "text": "dự báo doanh thu quý tới",
+       "count": false,
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "0 đồng",
+       "icon": "china_datacenter_chip",
+       "big": "$0",
+       "text": "chip bán sang Trung Quốc",
+       "count": false,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bốn: chính khách hàng lớn nhất, như Google, Amazon, Microsoft, đang tự làm chip AI riêng. Năm: kỳ vọng.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Khách hàng tự làm chip AI",
+     "layout": "list",
+     "source": "",
+     "at": "chính khách hàng",
+     "items": [
+      {
+       "at": "Google",
+       "icon": "logo/GOOGL",
+       "text": "tự làm chip AI",
+       "color": "#E2504C"
+      },
+      {
+       "at": "Amazon",
+       "icon": "logo/AMZN",
+       "text": "tự làm chip AI",
+       "color": "#E2504C"
+      },
+      {
+       "at": "Microsoft",
+       "icon": "logo/MSFT",
+       "text": "tự làm chip AI",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "set": "equity_valuation_workbench",
+     "at": "kỳ vọng",
+     "things": [
+      {
+       "id": "valuation_scale_under_pressure",
+       "x": 0.3,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "kỳ vọng",
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "penguin/think",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Kỳ vọng quá cao",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "kỳ vọng",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Khi giá đã phản ánh một tương lai rất đẹp, chỉ một tin xấu là đủ mất hàng nghìn tỷ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "market_floor_press_gallery",
+     "things": [
+      {
+       "id": "ipo_ticket_over_price_cliff",
+       "x": 0.3,
+       "y": 0.9,
+       "h": 0.4,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "candles_up",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "tương lai rất đẹp",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giá đã rất cao",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "tương lai rất đẹp",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "set": "omaha_market_ticker_room",
+     "at": "chỉ một tin xấu",
+     "things": [
+      {
+       "id": "falling_price_dominoes",
+       "x": 0.3,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "chỉ một tin xấu",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "penguin/shock",
+       "x": 0.72,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "right",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mất nghìn tỷ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "hàng nghìn tỷ",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Công ty tốt, và cổ phiếu tốt ở mức giá nào, là 2 câu hỏi khác nhau.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "small_company_office",
+      "things": [
+       {
+        "id": "logo/NVDA",
+        "x": 0.5,
+        "y": 0.5,
+        "h": 0.25,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       },
+       {
+        "id": "penguin/thumbs_up",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55,
+        "at": "Công ty tốt",
+        "anim": "up",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Công ty tốt",
+      "labelColor": "#2E9D5B",
+      "labelAt": "Công ty tốt"
+     },
+     "bottom": {
+      "set": "equity_valuation_workbench",
+      "things": [
+       {
+        "id": "stock_holding_card",
+        "x": 0.5,
+        "y": 0.55,
+        "h": 0.25,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       },
+       {
+        "id": "valuation_scale_under_pressure",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.4,
+        "at": "mức giá nào",
+        "anim": "up",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Giá nào mới đáng?",
+      "labelColor": "#FFC93C",
+      "labelAt": "mức giá nào"
+     },
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "title": "Hai câu hỏi khác nhau",
+     "layout": "single",
+     "source": "",
+     "at": "2 câu hỏi",
+     "items": [
+      {
+       "at": "2 câu hỏi",
+       "icon": "penguin/think",
+       "big": "2",
+       "text": "câu hỏi khác nhau",
+       "count": true,
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Nếu cầm từ 1999, bạn có giữ nổi không?.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Nếu cầm từ 1999, bạn có giữ nổi không?",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 10/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Quay lại câu hỏi đầu video. Giá lên sàn 12 đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "at": "câu hỏi đầu",
+     "set": "ipo_brokerage_counter_1999",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "ipo_purchase_certificate",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "Quay lại",
+       "anim": "drop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cầm từ 1999?",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "câu hỏi đầu",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "Giá lên sàn",
+     "set": "ipo_opening_bell_floor",
+     "things": [
+      {
+       "id": "ipo_ticket_over_price_cliff",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.38,
+       "at": "Giá lên sàn",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$12",
+       "x": 0.7,
+       "y": 0.2,
+       "at": "12 đô",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Sau 6 lần chia tách cổ phiếu, 1 cổ phiếu năm 1999 giờ thành 480 cổ phiếu.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Chia tách 6 lần",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "Sau 6 lần",
+       "icon": "stock_split_certificates",
+       "big": "6",
+       "text": "lần chia tách",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "1 cổ phiếu",
+       "icon": "stock_certificate",
+       "big": "1",
+       "text": "cổ phiếu năm 1999",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "480 cổ phiếu",
+       "icon": "stock_split_fan",
+       "big": "480",
+       "text": "cổ phiếu ngày nay",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "1.000 đô khi đó mua được khoảng 40 nghìn cổ phiếu tính theo hôm nay.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "equity_valuation_workbench",
+     "things": [
+      {
+       "id": "penguin/calculator",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.55,
+       "y": 0.9,
+       "h": 0.28,
+       "at": "1.000 đô",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "stock_split_fan",
+       "x": 0.78,
+       "y": 0.9,
+       "h": 0.36,
+       "at": "40 nghìn",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$1K",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "1.000 đô",
+       "color": "#FFC93C",
+       "rot": 0
+      },
+      {
+       "text": "40K cổ phiếu",
+       "x": 0.75,
+       "y": 0.14,
+       "at": "40 nghìn",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "1.000",
+       "text": "đô khi đó",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "1.000",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Ở đỉnh tháng 10 năm nay, số đó đáng gần 9,6 triệu đô. Tới phiên 8 tháng 12, còn khoảng 5,2 triệu.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Đỉnh và hiện tại",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "gần 9,6 triệu đô",
+       "icon": "nvda_peak_position_display",
+       "big": "$9.6M",
+       "text": "đỉnh tháng 10",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "còn khoảng 5,2 triệu",
+       "icon": "nvda_drawdown_position_display",
+       "big": "$5.2M",
+       "text": "phiên 8 tháng 12",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Mất hơn 4,3 triệu đô trong 2 tháng, bạn có bán không?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "portfolio_review_room",
+     "things": [
+      {
+       "id": "penguin/sweat",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.32,
+       "at": "4,3 triệu đô",
+       "anim": "drop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.52,
+       "y": 0.55,
+       "h": 0.18,
+       "at": "Mất hơn",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "-$4.3M",
+       "x": 0.6,
+       "y": 0.18,
+       "at": "4,3 triệu đô",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "bạn có bán không",
+     "set": "omaha_broker_quote_room",
+     "things": [
+      {
+       "id": "penguin/shrug",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "broker_sale_stamp",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.3,
+       "at": "bạn có bán không",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bán hay giữ?",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "bạn có bán không",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hãy xếp 5 cú sập cạnh nhau: 2002 mất 90%, 2008 mất hơn 80%, 2018 mất hơn 50%, 2022 mất khoảng 66%, và 2026, tới giờ mất 45%.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "5 cú sập của Nvidia",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "2002 mất 90%",
+       "icon": "logo/NVDA",
+       "big": "-90%",
+       "text": "năm 2002",
+       "color": "#E2504C"
+      },
+      {
+       "at": "2008 mất hơn 80%",
+       "icon": "candles_down",
+       "big": "-80%",
+       "text": "năm 2008",
+       "color": "#E2504C"
+      },
+      {
+       "at": "2018 mất hơn 50%",
+       "icon": "nvda_inventory_selloff_chart",
+       "big": "-50%",
+       "text": "năm 2018",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "at": "2022 mất khoảng",
+     "title": "Hai cú sập gần nhất",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "2022 mất khoảng",
+       "icon": "nvda_tech_selloff_chart",
+       "big": "-66%",
+       "text": "năm 2022",
+       "color": "#E2504C"
+      },
+      {
+       "at": "tới giờ mất 45%",
+       "icon": "nvda_drawdown_position_display",
+       "big": "-45%",
+       "text": "năm 2026, đang diễn ra",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Lần nào cũng có lý do nghe rất hợp lý để bán.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "earnings_alert_control_room",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "sell_case_headlines",
+       "x": 0.7,
+       "y": 0.9,
+       "h": 0.36,
+       "at": "lý do",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Nghe có lý ghê",
+       "x": 0.5,
+       "y": 0.18,
+       "at": "hợp lý",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Và đây là điều phim tài liệu ít nói: cổ đông 3dfx cũng từng giữ qua cú sập, và họ mất gần hết.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_documentary_archive",
+     "things": [
+      {
+       "id": "penguin/magnifier",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "historical_3dfx_wordmark",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.3,
+       "at": "cổ đông 3dfx",
+       "anim": "drop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Điều ít ai kể",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "điều phim tài liệu",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "scene",
+     "at": "họ mất gần hết",
+     "set": "legacy_graphics_investor_desk",
+     "things": [
+      {
+       "id": "penguin_holding_failed_shares",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "bankrupt_company_cross",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.34,
+       "at": "họ mất gần hết",
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Mất gần hết",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "họ mất gần hết",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Giữ qua cú sập chỉ đáng khi công ty vẫn còn lợi thế mà đối thủ không sao chép được.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_investor_exhibit",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "protected_design_blueprint",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.36,
+       "at": "lợi thế",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Lợi thế khó chép",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "lợi thế",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Với Nvidia năm 2008, đó là CUDA. Với 3dfx năm 2000, không có gì cả. Vậy thì sao?",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "cuda_developer_lab",
+      "things": [
+       {
+        "id": "logo/NVDA",
+        "x": 0.5,
+        "y": 0.6,
+        "h": 0.22,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       },
+       {
+        "id": "gpu_parallel_cores",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.4,
+        "at": "đó là CUDA",
+        "anim": "up",
+        "idle": "float",
+        "flip": false
+       }
+      ],
+      "label": "2008: có CUDA",
+      "labelColor": "#2E9D5B",
+      "labelAt": "đó là CUDA"
+     },
+     "bottom": {
+      "set": "semiconductor_documentary_screening_room",
+      "things": [
+       {
+        "id": "historical_3dfx_wordmark",
+        "x": 0.5,
+        "y": 0.6,
+        "h": 0.22,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       },
+       {
+        "id": "failed_company_card",
+        "x": 0.5,
+        "y": 0.92,
+        "h": 0.4,
+        "at": "không có gì cả",
+        "anim": "drop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "2000: trống tay",
+      "labelColor": "#E2504C",
+      "labelAt": "không có gì cả"
+     },
+     "value": "high"
+    },
+    {
+     "kind": "scene",
+     "at": "Vậy thì sao",
+     "set": "investment_classroom",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.7,
+       "y": 0.7,
+       "h": 0.2,
+       "at": "Vậy thì sao",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Giữ hay không?",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Vậy thì sao",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Bạn không thể biết trước ai là Nvidia, ai là 3dfx.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "investment_simulation_room",
+     "things": [
+      {
+       "id": "penguin/shrug",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.22,
+       "y": 0.7,
+       "h": 0.2,
+       "at": "Nvidia",
+       "anim": "left",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "historical_3dfx_wordmark",
+       "x": 0.8,
+       "y": 0.7,
+       "h": 0.2,
+       "at": "3dfx",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Ai sống sót?",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "biết trước",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nên câu hỏi đúng không phải là cổ phiếu nào tăng 5.000 lần, mà là khi nó giảm 80%, bạn có lý do gì để tin nó sẽ hồi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "financial_chart_gallery",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "rocket",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.32,
+       "at": "5.000 lần",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "5.000 lần: chưa đủ",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "5.000 lần",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "at": "giảm 80%",
+     "title": "Câu hỏi đúng",
+     "layout": "single",
+     "source": "",
+     "items": [
+      {
+       "at": "giảm 80%",
+       "icon": "falling_price_dominoes",
+       "big": "-80%",
+       "text": "Lý do nào để tin nó hồi?",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "4 bài học cho túi tiền của bạn.",
+   "pause": 1.4,
+   "shots": [
+    {
+     "kind": "board",
+     "title": "4 bài học cho túi tiền của bạn",
+     "layout": "single",
+     "_fixed": true,
+     "items": [
+      {
+       "icon": "penguin/clipboard",
+       "text": "Phần 11/11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bài học 1: sống sót trước, thắng sau. Nvidia không giỏi nhất ngay từ đầu, nó chỉ chưa chết.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "chip_factory",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "safe",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "sống sót trước",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sống sót trước",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "sống sót trước",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Với nhà đầu tư, đó là không dùng đòn bẩy quá tay, không all in, để còn ở lại thị trường khi cơ hội tới.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Sống sót trước khi thắng",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "đòn bẩy quá tay",
+       "icon": "margin_position_ticket",
+       "big": "Không",
+       "text": "Vay quá tay dễ cháy túi",
+       "color": "#E2504C"
+      },
+      {
+       "at": "all in",
+       "icon": "single_asset_basket",
+       "big": "Không",
+       "text": "Đừng dồn hết vào 1 giỏ",
+       "color": "#E2504C"
+      },
+      {
+       "at": "cơ hội tới",
+       "icon": "rocket",
+       "big": "Còn vốn",
+       "text": "Có tiền khi cơ hội đến",
+       "color": "#2E9D5B"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bài học 2: cứng với tầm nhìn, mềm với chi tiết. Bỏ NV1 nhanh, giữ CUDA lâu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "investment_classroom",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "investment_thesis_folio",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "tầm nhìn",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Cứng tầm nhìn",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cứng với tầm nhìn",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "top": {
+      "set": "semiconductor_investor_exhibit",
+      "things": [
+       {
+        "id": "sega_console_chip_prototype",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.45,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Bỏ nhanh, đỡ lỗ",
+      "labelColor": "#E2504C",
+      "labelAt": "Bỏ NV1 nhanh"
+     },
+     "bottom": {
+      "set": "investment_simulation_room",
+      "things": [
+       {
+        "id": "code_editor_screen",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.45,
+        "anim": "pop",
+        "idle": "none",
+        "flip": false
+       }
+      ],
+      "label": "Giữ lâu, hái quả",
+      "labelColor": "#2E9D5B",
+      "labelAt": "giữ CUDA lâu"
+     },
+     "at": "Bỏ NV1 nhanh",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Trong đầu tư: giữ luận điểm, nhưng sẵn sàng sửa khi dữ kiện đổi. Bài học 3: tìm con hào.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "portfolio_review_room",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "investment_thesis_folio",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "giữ luận điểm",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đổi dữ kiện, đổi chi tiết",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "sẵn sàng sửa",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Thứ giữ Nvidia trên đỉnh không chỉ là chip nhanh, mà là cả hệ sinh thái người dùng không muốn rời đi.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "logo/NVDA",
+       "x": 0.28,
+       "y": 0.55,
+       "h": 0.22,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nvidia_h100_sxm",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.38,
+       "at": "chip nhanh",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "gpu_parallel_cores",
+       "x": 0.76,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "chip nhanh",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chip nhanh chưa đủ",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "không chỉ là",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Khi xem một dự án crypto, hãy hỏi: người dùng ở lại vì sản phẩm, hay chỉ vì phần thưởng token?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "minh_rental_study",
+     "things": [
+      {
+       "id": "penguin/magnifier",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "laptop_chart",
+       "x": 0.7,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "dự án crypto",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/BTC",
+       "x": 0.82,
+       "y": 0.42,
+       "h": 0.14,
+       "at": "dự án crypto",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Soi kỹ trước khi tin",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "hãy hỏi",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "split",
+     "top": {
+      "set": "crypto_product_demo_counter",
+      "things": [
+       {
+        "id": "phone_up",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.45,
+        "anim": "pop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Ở lại vì dùng thật",
+      "labelColor": "#2E9D5B",
+      "labelAt": "vì sản phẩm"
+     },
+     "bottom": {
+      "set": "market_floor_press_gallery",
+      "things": [
+       {
+        "id": "coin_stack",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.4,
+        "anim": "drop",
+        "idle": "breathe",
+        "flip": false
+       }
+      ],
+      "label": "Hết thưởng là đi",
+      "labelColor": "#E2504C",
+      "labelAt": "phần thưởng token"
+     },
+     "at": "người dùng ở lại",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Bài học 4: hỏi tiền đến từ đâu. Năm 2018 doanh thu đẹp nhờ thợ đào, rồi biến mất.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "payday_desk",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "money_bag",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "tiền đến từ đâu",
+       "anim": "drop",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Tiền từ đâu ra?",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "hỏi tiền",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Hôm nay doanh thu đến từ vài ông lớn công nghệ.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ai_datacenter",
+     "things": [
+      {
+       "id": "hyperscaler_gpu_purchase_orders",
+       "x": 0.5,
+       "y": 0.88,
+       "h": 0.38,
+       "at": "doanh thu đến từ",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/MSFT",
+       "x": 0.25,
+       "y": 0.55,
+       "h": 0.16,
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/GOOGL",
+       "x": 0.5,
+       "y": 0.45,
+       "h": 0.16,
+       "at": "vài ông lớn",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/AMZN",
+       "x": 0.75,
+       "y": 0.55,
+       "h": 0.16,
+       "at": "công nghệ",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Vài khách khổng lồ",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "Hôm nay",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Và tháng 11 vừa rồi cho thấy: doanh thu gấp đôi vẫn không cứu được giá khi niềm tin lung lay.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Doanh thu tăng, giá vẫn rơi",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "tháng 11",
+       "icon": "logo/NVDA",
+       "big": "Tháng 11",
+       "text": "Nvidia báo doanh thu",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "doanh thu gấp đôi",
+       "icon": "candles_up",
+       "big": "x2",
+       "text": "Doanh thu gấp đôi",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "niềm tin lung lay",
+       "icon": "cracked_nvda_castle",
+       "big": "Giá vẫn rơi",
+       "text": "Niềm tin lung lay",
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Doanh thu đẹp chưa đủ, phải biết nó bền đến đâu, và phụ thuộc vào ai.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "workers_finance_study_room",
+     "things": [
+      {
+       "id": "penguin/point_right",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "investment_thesis_folio",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.35,
+       "at": "bền đến đâu",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chưa đủ đâu",
+       "x": 0.5,
+       "y": 0.14,
+       "at": "chưa đủ",
+       "color": "#E2504C"
+      },
+      {
+       "text": "Bền đến đâu?",
+       "x": 0.5,
+       "y": 0.24,
+       "at": "bền đến đâu",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Tóm lại, Nvidia không gặp may một lần.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "semiconductor_investor_exhibit",
+     "things": [
+      {
+       "id": "penguin/cool",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "castle_moat_nvda",
+       "x": 0.72,
+       "y": 0.9,
+       "h": 0.4,
+       "at": "Nvidia",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.55,
+       "y": 0.5,
+       "h": 0.2,
+       "at": "Nvidia",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không phải may rủi",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "không gặp may",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Nó sống đủ lâu để may mắn tìm tới: suýt phá sản, bị Phố Wall chê đốt tiền vào CUDA, rồi đúng lúc AI bùng nổ, nó đã đứng sẵn ở đó.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "nvidia_rescue_test_bay",
+     "things": [
+      {
+       "id": "jensen_supporting_castle",
+       "x": 0.5,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "castle_moat_nvda",
+       "x": 0.82,
+       "y": 0.9,
+       "h": 0.35,
+       "at": "sống đủ lâu",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sống sót là thắng",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "sống đủ lâu",
+       "color": "#2E9D5B",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Ba chặng của Nvidia",
+     "layout": "list",
+     "source": "",
+     "items": [
+      {
+       "at": "suýt phá sản",
+       "icon": "bankrupt_company_cross",
+       "big": "",
+       "text": "Suýt phá sản",
+       "color": "#E2504C"
+      },
+      {
+       "at": "đốt tiền vào CUDA",
+       "icon": "code_editor_screen",
+       "big": "",
+       "text": "Bị chê đốt tiền",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "AI bùng nổ",
+       "icon": "nvidia_h100_sxm",
+       "big": "",
+       "text": "Đứng sẵn ở đó",
+       "color": "#2E9D5B"
+      }
+     ],
+     "at": "suýt phá sản",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Giờ nó đang ở giữa cú sập thứ 5. Lần này có hồi như 4 lần trước hay không, chưa ai biết.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "portfolio_review_room",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "nvda_drawdown_position_display",
+       "x": 0.7,
+       "y": 0.85,
+       "h": 0.4,
+       "at": "giữa cú sập",
+       "anim": "up",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Sập lần 5",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "thứ 5",
+       "color": "#E2504C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Lần thứ 5 thì sao?",
+     "layout": "row",
+     "source": "",
+     "at": "Lần này có hồi",
+     "items": [
+      {
+       "at": "4 lần trước",
+       "icon": "nvda_recovery_history_panels",
+       "big": "4",
+       "text": "4 lần đều hồi lại",
+       "color": "#2E9D5B"
+      },
+      {
+       "at": "chưa ai biết",
+       "icon": "penguin/shrug",
+       "big": "?",
+       "text": "Lần này chưa rõ",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Công ty mang tên sự ghen tị, cuối cùng khiến cả thế giới ghen tị.",
+   "shots": [
+    {
+     "kind": "split",
+     "top": {
+      "set": "graphics_card_archive_bench",
+      "things": [
+       {
+        "id": "geforce_gtx_580",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.35
+       },
+       {
+        "id": "penguin/think",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       }
+      ],
+      "label": "Tên nghĩa là ghen tị",
+      "labelColor": "#FFC93C",
+      "labelAt": "Công ty mang tên"
+     },
+     "bottom": {
+      "set": "ai_datacenter",
+      "things": [
+       {
+        "id": "castle_moat_nvda",
+        "x": 0.5,
+        "y": 0.9,
+        "h": 0.4
+       },
+       {
+        "id": "penguin/cool",
+        "x": 0.5,
+        "y": 0.94,
+        "h": 0.55
+       }
+      ],
+      "label": "Giờ thiên hạ ghen",
+      "labelColor": "#2E9D5B",
+      "labelAt": "cả thế giới"
+     },
+     "value": "low"
+    }
+   ]
+  },
+  {
+   "text": "Bình luận cho mình biết: nếu cầm Nvidia từ 1999, bạn sẽ bán ở cú sập nào?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "ipo_brokerage_counter_1999",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.3,
+       "y": 0.94,
+       "h": 0.55,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "logo/NVDA",
+       "x": 0.7,
+       "y": 0.6,
+       "h": 0.25,
+       "at": "Nvidia",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Bạn cầm tới đâu?",
+       "x": 0.5,
+       "y": 0.15,
+       "at": "cho mình biết",
+       "color": "#FFC93C",
+       "rot": 0
+      }
+     ],
+     "zoom": "none",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Bạn bán ở cú sập nào?",
+     "layout": "single",
+     "source": "",
+     "at": "từ 1999",
+     "items": [
+      {
+       "at": "từ 1999",
+       "icon": "logo/NVDA",
+       "big": "1999",
+       "text": "Cầm Nvidia từ đây",
+       "color": "#FFC93C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "speaker": "penguin",
+   "text": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+   "shots": [
+    {
+     "kind": "subscribe",
+     "set": "studio",
+     "zoom": "none",
+     "title": "THẤY HỮU ÍCH?",
+     "likeAt": "like",
+     "subAt": "đăng ký kênh",
+     "note": "Không phải lời khuyên đầu tư",
+     "things": [
+      {
+       "id": "penguin/point_right",
+       "x": 0.26,
+       "y": 0.97,
+       "h": 0.34
+      },
+      {
+       "id": "penguin/thumbs_up",
+       "x": 0.74,
+       "y": 0.97,
+       "h": 0.32,
+       "at": "video giá trị"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wish": [],
+ "dropped": [
+  "câu 3: món popcorn",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 3 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 4: bỏ cú hình 2 (không có mốc)",
+  "câu 4: bỏ cú hình 3 (không có mốc)",
+  "câu 5: bỏ cú hình 2 (không có mốc)",
+  "câu 5: bỏ cú hình 3 (không có mốc)",
+  "câu 7: bỏ cú hình 2 (không có mốc)",
+  "câu 8: món penguin/sick",
+  "câu 8: cảnh trống -> gắn penguin/explain",
+  "câu 8: bỏ cú hình 2 (không có mốc)",
+  "câu 9: bỏ cú hình 2 (không có mốc)",
+  "câu 6: phông japan_sega_office",
+  "câu 6: món jensen_bowing_penguin",
+  "câu 2: phông retail_gpu_stockout_shelf_room_placeholder",
+  "câu 2: cảnh trống -> gắn penguin/explain",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 5: bỏ cú hình 2 (không có mốc)",
+  "câu 6: phông wall_street_analyst_room",
+  "câu 7: bỏ cú hình 2 (không có mốc)",
+  "câu 8: bỏ cú hình 2 (không có mốc)",
+  "câu 9: bỏ cú hình 2 (không có mốc)",
+  "câu 10: món jensen_adult",
+  "câu 10: món jensen_adult",
+  "câu 13: món moat_castle_nvda",
+  "câu 13: bỏ cú hình 2 (không có mốc)",
+  "câu 1: phông imagenet_contest_hall",
+  "câu 3: món krizhevsky_penguin",
+  "câu 3: món sutskever_penguin",
+  "câu 3: món hinton_professor_penguin",
+  "câu 3: cảnh trống -> gắn penguin/explain",
+  "câu 7: món gamer_penguin",
+  "câu 7: món jensen_leather_jacket",
+  "câu 8: món jensen_leather_jacket",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 3 (không có mốc)",
+  "câu 2: bỏ cú hình 2 (không có mốc)",
+  "câu 2: bỏ cú hình 3 (không có mốc)",
+  "câu 3: món jensen_penguin_leather",
+  "câu 3: bỏ cú hình 2 (không có mốc)",
+  "câu 4: bỏ cú hình 2 (không có mốc)",
+  "câu 5: bỏ cú hình 2 (không có mốc)",
+  "câu 6: bỏ cú hình 2 (không có mốc)",
+  "câu 8: món jensen_penguin_leather",
+  "câu 8: cảnh trống -> gắn penguin/explain",
+  "câu 8: bỏ cú hình 2 (không có mốc)",
+  "câu 8: bỏ cú hình 3 (không có mốc)",
+  "câu 9: bỏ cú hình 2 (không có mốc)",
+  "câu 9: bỏ cú hình 3 (không có mốc)",
+  "câu 11: bỏ cú hình 2 (không có mốc)",
+  "câu 12: bỏ cú hình 2 (không có mốc)",
+  "câu 13: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 1: bỏ cú hình 3 (không có mốc)",
+  "câu 4: bỏ cú hình 2 (không có mốc)",
+  "câu 5: bỏ cú hình 2 (không có mốc)",
+  "câu 7: bỏ cú hình 2 (không có mốc)",
+  "câu 10: bỏ cú hình 2 (không có mốc)"
+ ],
+ "review": {
+  "pass": 8,
+  "lines": 129,
+  "low_lines": 121,
+  "min": 2.0,
+  "history": [
+   {
+    "round": 0,
+    "avg": 5.21,
+    "low": [
+     {
+      "k": 1,
+      "score": 6.0,
+      "issue": "Thiếu nhãn 1999 và số 9,6 triệu, 4,3 triệu nằm ở khung sau"
+     },
+     {
+      "k": 2,
+      "score": 3.0,
+      "issue": "Khung nhạt: nền trắng, chữ cụt 'đô mua cổ', số 1.000 lặp lại khung #1"
+     },
+     {
+      "k": 3,
+      "score": 7.0,
+      "issue": "Logo NVDA bị chìm vào lan can, nhãn $9.6M nhỏ"
+     },
+     {
+      "k": 5,
+      "score": 7.0,
+      "issue": "Chỉ nêu $5.8T, thiếu ý sập 90%, 80%"
+     },
+     {
+      "k": 7,
+      "score": 5.0,
+      "issue": "Logo NVDA lơ lửng không ăn nhập với lời chào; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 8,
+      "score": 7.0,
+      "issue": "Nửa dưới khung trống, icon nhỏ"
+     },
+     {
+      "k": 9,
+      "score": 5.0,
+      "issue": "Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 11,
+      "score": 4.0,
+      "issue": "Quán Denny's không có 3 kỹ sư, không hiện số 40 nghìn đô"
+     },
+     {
+      "k": 12,
+      "score": 3.0,
+      "issue": "Khung nhạt, chữ cụt '40 nghìn đô lên', sát khung trước"
+     },
+     {
+      "k": 13,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 14,
+      "score": 5.0,
+      "issue": "1 nhãn Jensen Huang cho 3 nhân vật, không rõ ai là ai, thiếu 1963 và Đài Loan"
+     },
+     {
+      "k": 15,
+      "score": 3.0,
+      "issue": "Khung nhạt: chỉ số 1963 trên nền trắng"
+     },
+     {
+      "k": 16,
+      "score": 7.0,
+      "issue": "Thiếu nhãn tên Jensen và Kentucky"
+     },
+     {
+      "k": 17,
+      "score": 6.0,
+      "issue": "Dùng lại ảnh khung #14, nhãn không chỉ rõ từng người"
+     },
+     {
+      "k": 18,
+      "score": 7.0,
+      "issue": "Hai nhãn NV và Next version xếp chồng sát"
+     },
+     {
+      "k": 19,
+      "score": 6.0,
+      "issue": "Nửa dưới bảng trống, penguin giận nhỏ xíu, thiếu chữ invidia"
+     },
+     {
+      "k": 20,
+      "score": 6.0,
+      "issue": "Logo Nvidia chỉ là huy hiệu nhỏ ở góc, không thấy màu xanh"
+     },
+     {
+      "k": 21,
+      "score": 4.0,
+      "issue": "Áo khoác ghế và lịch không nói được 'đâm đầu ngõ cụt'; phông phòng trưng bày tiết kiệm lặp nhiều lần"
+     },
+     {
+      "k": 23,
+      "score": 5.0,
+      "issue": "Thiếu nhãn NV1; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 24,
+      "score": 6.0,
+      "issue": "Logo NVDA bị cắt mép, hai bình tam giác vs cong hơi khó đọc"
+     },
+     {
+      "k": 25,
+      "score": 6.0,
+      "issue": "Cảnh sửa card chung chung, lặp phông"
+     },
+     {
+      "k": 26,
+      "score": 6.0,
+      "issue": "Lặp phông, ý 'không tương thích' chưa rõ"
+     },
+     {
+      "k": 27,
+      "score": 6.0,
+      "issue": "Logo Microsoft đè lên đầu penguin"
+     },
+     {
+      "k": 28,
+      "score": 5.0,
+      "issue": "Phông phòng trưng bày với biểu đồ bánh và heo đất không liên quan, lặp nhiều lần; Ảnh nv1_diamond_edge_3d lặp quá 3 lần trong video"
+     },
+     {
+      "k": 29,
+      "score": 5.0,
+      "issue": "Câu nhắc Sega nhưng không có logo/nhân vật Sega; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 30,
+      "score": 3.0,
+      "issue": "Phông xanh trừu tượng, nhãn Jensen đứng chỏng chơ không có người, Sega không có logo"
+     },
+     {
+      "k": 31,
+      "score": 5.0,
+      "issue": "Không có Jensen, đại diện Sega thiếu nhãn tên, nhãn che mất cửa sổ"
+     },
+     {
+      "k": 32,
+      "score": 5.0,
+      "issue": "Đại diện Sega thiếu nhãn, không có logo Sega; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 33,
+      "score": 5.0,
+      "issue": "Nói Jensen kể nhưng không có Jensen; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 34,
+      "score": 7.0,
+      "issue": "Nửa dưới bảng trống, icon nhỏ"
+     },
+     {
+      "k": 35,
+      "score": 6.0,
+      "issue": "Không hiện số 35 và 'một nửa' của câu"
+     },
+     {
+      "k": 36,
+      "score": 4.0,
+      "issue": "Nhà máy gắn logo NVDA mâu thuẫn ý 'uy tín cứu công ty', ý chính không có chữ; Ảnh logo/NVDA, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 37,
+      "score": 7.0,
+      "issue": "Nửa dưới trống"
+     },
+     {
+      "k": 39,
+      "score": 5.0,
+      "issue": "Thiếu nhãn RIVA 128; Ảnh logo/NVDA, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 40,
+      "score": 6.0,
+      "issue": "Bình tam giác khó hiểu, lặp phông"
+     },
+     {
+      "k": 41,
+      "score": 6.0,
+      "issue": "Không có penguin, tên lửa lơ lửng"
+     },
+     {
+      "k": 42,
+      "score": 2.0,
+      "issue": "Phông xanh trừu tượng, chỉ penguin làm dáng, không có số 1 triệu, 4 tháng; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 43,
+      "score": 2.0,
+      "issue": "Phông trừu tượng, penguin dang tay, không chữ; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 44,
+      "score": 2.0,
+      "issue": "Phông trừu tượng, thiếu 1999, $12; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 45,
+      "score": 4.0,
+      "issue": "Hai penguin nhỏ và số lơ lửng, trắng trống"
+     },
+     {
+      "k": 46,
+      "score": 2.0,
+      "issue": "Phông trừu tượng, không có GeForce 256; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 47,
+      "score": 2.0,
+      "issue": "Penguin trơ trọi, không nói ý đặt tên GPU; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 48,
+      "score": 2.0,
+      "issue": "Không có 3dfx, Voodoo; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 49,
+      "score": 2.0,
+      "issue": "Không hiện 6 tháng, 2000, 3dfx; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 50,
+      "score": 3.0,
+      "issue": "Khung nhạt: chỉ số 2000"
+     },
+     {
+      "k": 51,
+      "score": 2.0,
+      "issue": "Không có Xbox, Microsoft; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 52,
+      "score": 2.0,
+      "issue": "Không có bong bóng dotcom, SEC, Microsoft; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 53,
+      "score": 2.0,
+      "issue": "Không có 90%, 2002; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 54,
+      "score": 4.0,
+      "issue": "Hai penguin nhỏ + số trên nền trắng, lặp khung #53"
+     },
+     {
+      "k": 56,
+      "score": 5.0,
+      "issue": "Nhãn 'Năm 2000' sai (câu nói giữa những năm 2000), card GTX 580 là đời 2010; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 57,
+      "score": 6.0,
+      "issue": "Card quạt không thể hiện nhiều lõi nhỏ"
+     },
+     {
+      "k": 58,
+      "score": 7.0,
+      "issue": "Icon nhỏ, nửa dưới trống"
+     },
+     {
+      "k": 59,
+      "score": 6.0,
+      "issue": "Chưa thể hiện 'giả phép tính thành hình vẽ'"
+     },
+     {
+      "k": 60,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 61,
+      "score": 5.0,
+      "issue": "Logo NVDA nửa che kệ, thiếu chữ CUDA; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 62,
+      "score": 4.0,
+      "issue": "Phông xanh trừu tượng, con gấu không có nhãn tên (Phố Wall); Ảnh studio lặp quá 3 lần trong video"
+     },
+     {
+      "k": 63,
+      "score": 5.0,
+      "issue": "Ý 'CUDA gắn vào mọi chip' không rõ, thiếu chữ CUDA; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 64,
+      "score": 5.0,
+      "issue": "Phông văn phòng đêm lặp; Ảnh penguin/sweat lặp quá 3 lần trong video"
+     },
+     {
+      "k": 65,
+      "score": 5.0,
+      "issue": "Thiếu số 80%, phông phòng trưng bày không liên quan"
+     },
+     {
+      "k": 66,
+      "score": 7.0,
+      "issue": "Nửa dưới trống"
+     },
+     {
+      "k": 67,
+      "score": 5.0,
+      "issue": "Chart không rõ của NVDA, không có penguin, phông lặp"
+     },
+     {
+      "k": 68,
+      "score": 4.0,
+      "issue": "Penguin bị cắt ở góc, phông datacenter lặp quá nhiều"
+     },
+     {
+      "k": 69,
+      "score": 5.0,
+      "issue": "Thiếu logo NVDA, phông lớp học lặp; Ảnh penguin/explain, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 70,
+      "score": 6.0,
+      "issue": "Bảng trống, lặp phông"
+     },
+     {
+      "k": 71,
+      "score": 5.0,
+      "issue": "Logo NVDA bị cắt mép; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 72,
+      "score": 6.0,
+      "issue": "Tên lửa và card lẻ loi"
+     },
+     {
+      "k": 73,
+      "score": 5.0,
+      "issue": "Ảnh penguin/sweat, code_editor_screen lặp quá 3 lần trong video"
+     },
+     {
+      "k": 74,
+      "score": 5.0,
+      "issue": "Không có hình con hào, phông city_night lặp; Ảnh penguin/point lặp quá 3 lần trong video"
+     },
+     {
+      "k": 76,
+      "score": 5.0,
+      "issue": "Phông xanh trừu tượng; Ảnh studio, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 77,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 78,
+      "score": 5.0,
+      "issue": "Phông phòng đêm lặp nhiều lần"
+     },
+     {
+      "k": 79,
+      "score": 3.0,
+      "issue": "Ba nhãn tên nhưng chỉ 1 penguin, 3 nhân vật thiếu; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 80,
+      "score": 6.0,
+      "issue": "Sơ đồ AlexNet quá nhỏ"
+     },
+     {
+      "k": 81,
+      "score": 5.0,
+      "issue": "Ảnh penguin/point lặp quá 3 lần trong video"
+     },
+     {
+      "k": 82,
+      "score": 5.0,
+      "issue": "Không hiện 15%, 26%"
+     },
+     {
+      "k": 83,
+      "score": 7.0,
+      "issue": "Icon nhỏ"
+     },
+     {
+      "k": 84,
+      "score": 5.0,
+      "issue": "Phông datacenter lặp quá 3 lần; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 85,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 86,
+      "score": 5.0,
+      "issue": "Phông cuda_lab lặp quá 3 lần; Ảnh code_editor_screen lặp quá 3 lần trong video"
+     },
+     {
+      "k": 87,
+      "score": 4.0,
+      "issue": "Phòng trống, đồ nhỏ xíu, không có game thủ; Ảnh ai_chip lặp quá 3 lần trong video"
+     },
+     {
+      "k": 88,
+      "score": 5.0,
+      "issue": "Không có người, Jensen xoay công ty không thể hiện; Ảnh logo/NVDA, ai_chip lặp quá 3 lần trong video"
+     },
+     {
+      "k": 89,
+      "score": 4.0,
+      "issue": "Không có logo OpenAI, không có Jensen, phòng trống"
+     },
+     {
+      "k": 90,
+      "score": 5.0,
+      "issue": "Phông phòng đêm lặp; Ảnh night_office lặp quá 3 lần trong video"
+     },
+     {
+      "k": 91,
+      "score": 5.0,
+      "issue": "Lặp city_night lần 3; Ảnh penguin/point lặp quá 3 lần trong video"
+     },
+     {
+      "k": 93,
+      "score": 5.0,
+      "issue": "Thiếu logo ETH, thiếu 2017; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 95,
+      "score": 5.0,
+      "issue": "Không có thợ đào, kệ trống"
+     },
+     {
+      "k": 96,
+      "score": 5.0,
+      "issue": "Không thể hiện giá tăng; Ảnh rocket lặp quá 3 lần trong video"
+     },
+     {
+      "k": 97,
+      "score": 5.0,
+      "issue": "Datacenter lặp; Ảnh ai_datacenter, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 98,
+      "score": 5.0,
+      "issue": "Thiếu 2018"
+     },
+     {
+      "k": 99,
+      "score": 5.0,
+      "issue": "Hơi lặp phông; Ảnh semiconductor_investor_exhibit, logo/NVDA, penguin/sweat lặp quá 3 lần trong video"
+     },
+     {
+      "k": 100,
+      "score": 4.0,
+      "issue": "Không penguin, thiếu số; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 101,
+      "score": 3.0,
+      "issue": "Số -43% lệch câu 'hơn 50%'"
+     },
+     {
+      "k": 102,
+      "score": 6.0,
+      "issue": "Gấu không nhãn"
+     },
+     {
+      "k": 103,
+      "score": 6.0,
+      "issue": "Chung chung"
+     },
+     {
+      "k": 104,
+      "score": 4.0,
+      "issue": "Thiếu logo SEC, $5,5M, 2022; Ảnh small_company_office, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 105,
+      "score": 7.0,
+      "issue": "Hơi trống"
+     },
+     {
+      "k": 106,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 107,
+      "score": 5.0,
+      "issue": "Ảnh penguin/point lặp quá 3 lần trong video"
+     },
+     {
+      "k": 108,
+      "score": 6.0,
+      "issue": "Nửa phải gần trống"
+     },
+     {
+      "k": 109,
+      "score": 3.0,
+      "issue": "Penguin bị cắt ở góc, bóng bóng và lửa không rõ"
+     },
+     {
+      "k": 110,
+      "score": 5.0,
+      "issue": "Hình lửa và đống tiền mơ hồ"
+     },
+     {
+      "k": 111,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 112,
+      "score": 5.0,
+      "issue": "Penguin tím không nhãn"
+     },
+     {
+      "k": 114,
+      "score": 5.0,
+      "issue": "Thiếu 2022"
+     },
+     {
+      "k": 115,
+      "score": 5.0,
+      "issue": "Thiếu logo Arm, $40B; Ảnh logo/NVDA, regulatory_case_document lặp quá 3 lần trong video"
+     },
+     {
+      "k": 116,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 117,
+      "score": 2.0,
+      "issue": "Phông trống, biểu đồ đi lên, thiếu -66%; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 118,
+      "score": 3.0,
+      "issue": "Nhạt, số lặp"
+     },
+     {
+      "k": 119,
+      "score": 5.0,
+      "issue": "Thiếu -66%"
+     },
+     {
+      "k": 120,
+      "score": 5.0,
+      "issue": "Không penguin, logo nhỏ; Ảnh lab_university lặp quá 3 lần trong video"
+     },
+     {
+      "k": 121,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 122,
+      "score": 5.0,
+      "issue": "Datacenter lặp; Ảnh ai_datacenter, ai_chip lặp quá 3 lần trong video"
+     },
+     {
+      "k": 123,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 124,
+      "score": 5.0,
+      "issue": "Không logo NVDA; Ảnh semiconductor_investor_exhibit, ai_chip lặp quá 3 lần trong video"
+     },
+     {
+      "k": 125,
+      "score": 5.0,
+      "issue": "Cuda lab lặp; Ảnh cuda_developer_lab, logo/NVDA, code_editor_screen lặp quá 3 lần trong video"
+     },
+     {
+      "k": 126,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 127,
+      "score": 5.0,
+      "issue": "Datacenter lặp; Ảnh ai_datacenter, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 128,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 129,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 130,
+      "score": 4.0,
+      "issue": "Thiếu 24%, phông lặp; Ảnh financial_chart_gallery, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 131,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 132,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 134,
+      "score": 3.0,
+      "issue": "Phòng trống, thiếu $5T, penguin; Ảnh semiconductor_documentary_screening_room, logo/NVDA, rocket lặp quá 3 lần trong video"
+     },
+     {
+      "k": 135,
+      "score": 3.0,
+      "issue": "Nhạt"
+     },
+     {
+      "k": 136,
+      "score": 4.0,
+      "issue": "Thiếu $239; Ảnh investment_classroom lặp quá 3 lần trong video"
+     },
+     {
+      "k": 137,
+      "score": 2.0,
+      "issue": "Nhạt, lặp"
+     },
+     {
+      "k": 138,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 139,
+      "score": 5.0,
+      "issue": "Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 140,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 141,
+      "score": 5.0,
+      "issue": "Lặp phông; Ảnh night_office, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 142,
+      "score": 5.0,
+      "issue": "Phông không liên quan; Ảnh financial_chart_gallery, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 143,
+      "score": 3.0,
+      "issue": "Nhạt"
+     },
+     {
+      "k": 144,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 146,
+      "score": 4.0,
+      "issue": "Penguin cắt sát, lặp phông; Ảnh ai_datacenter, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 147,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 148,
+      "score": 3.0,
+      "issue": "Thiếu Jensen"
+     },
+     {
+      "k": 149,
+      "score": 5.0,
+      "issue": "Ảnh penguin/magnifier lặp quá 3 lần trong video"
+     },
+     {
+      "k": 150,
+      "score": 6.0,
+      "issue": "Thiếu nhãn Colette Kress"
+     },
+     {
+      "k": 151,
+      "score": 4.0,
+      "issue": "Thiếu 14%, nhãn; Ảnh regulatory_case_document, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 152,
+      "score": 3.0,
+      "issue": "Nhạt"
+     },
+     {
+      "k": 154,
+      "score": 4.0,
+      "issue": "Thiếu Jensen; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 155,
+      "score": 5.0,
+      "issue": "Ảnh semiconductor_documentary_screening_room, candles_up, rocket, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 156,
+      "score": 2.0,
+      "issue": "Penguin bị cắt"
+     },
+     {
+      "k": 158,
+      "score": 5.0,
+      "issue": "Lớp học lặp; Ảnh investment_classroom lặp quá 3 lần trong video"
+     },
+     {
+      "k": 159,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 160,
+      "score": 4.0,
+      "issue": "Không có Jensen"
+     },
+     {
+      "k": 162,
+      "score": 5.0,
+      "issue": "Phông lặp; Ảnh penguin/shock lặp quá 3 lần trong video"
+     },
+     {
+      "k": 163,
+      "score": 5.0,
+      "issue": "Datacenter lặp; Ảnh ai_datacenter, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 164,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 165,
+      "score": 4.0,
+      "issue": "Nhà máy mâu thuẫn ý chỉ thiết kế; Ảnh logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 166,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 167,
+      "score": 5.0,
+      "issue": "Phông lặp; Ảnh boardroom, logo/NVDA, money_bag lặp quá 3 lần trong video"
+     },
+     {
+      "k": 169,
+      "score": 5.0,
+      "issue": "Mơ hồ"
+     },
+     {
+      "k": 171,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 172,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 173,
+      "score": 5.0,
+      "issue": "Ảnh candles_up lặp quá 3 lần trong video"
+     },
+     {
+      "k": 174,
+      "score": 5.0,
+      "issue": "Ảnh penguin/shock lặp quá 3 lần trong video"
+     },
+     {
+      "k": 175,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 176,
+      "score": 4.0,
+      "issue": "Nhạt"
+     },
+     {
+      "k": 178,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh penguin/think lặp quá 3 lần trong video"
+     },
+     {
+      "k": 179,
+      "score": 5.0,
+      "issue": "Ảnh penguin/point lặp quá 3 lần trong video"
+     },
+     {
+      "k": 181,
+      "score": 5.0,
+      "issue": "Thiếu 40 nghìn"
+     },
+     {
+      "k": 182,
+      "score": 3.0,
+      "issue": "Nhạt"
+     },
+     {
+      "k": 184,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh penguin/sweat, money_bag, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 185,
+      "score": 5.0,
+      "issue": "Ảnh penguin/shrug lặp quá 3 lần trong video"
+     },
+     {
+      "k": 186,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 187,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 188,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh penguin/think lặp quá 3 lần trong video"
+     },
+     {
+      "k": 189,
+      "score": 5.0,
+      "issue": "Ảnh penguin/magnifier lặp quá 3 lần trong video"
+     },
+     {
+      "k": 190,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 191,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh semiconductor_investor_exhibit, penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 192,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 193,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh investment_classroom, penguin/think, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 194,
+      "score": 5.0,
+      "issue": "Ảnh penguin/shrug, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 195,
+      "score": 5.0,
+      "issue": "Phông không liên quan; Ảnh financial_chart_gallery, penguin/point, rocket lặp quá 3 lần trong video"
+     },
+     {
+      "k": 196,
+      "score": 5.0,
+      "issue": "Thưa"
+     },
+     {
+      "k": 198,
+      "score": 5.0,
+      "issue": "Nhà máy lặp; Ảnh penguin/explain lặp quá 3 lần trong video"
+     },
+     {
+      "k": 200,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh investment_classroom, penguin/point lặp quá 3 lần trong video"
+     },
+     {
+      "k": 201,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 202,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh portfolio_review_room, penguin/think lặp quá 3 lần trong video"
+     },
+     {
+      "k": 203,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh ai_datacenter, logo/NVDA, gpu_parallel_cores lặp quá 3 lần trong video"
+     },
+     {
+      "k": 204,
+      "score": 5.0,
+      "issue": "Phông không liên quan; Ảnh penguin/magnifier, laptop_chart lặp quá 3 lần trong video"
+     },
+     {
+      "k": 205,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 206,
+      "score": 5.0,
+      "issue": "Thiếu 2018; Ảnh penguin/point, money_bag lặp quá 3 lần trong video"
+     },
+     {
+      "k": 207,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh ai_datacenter lặp quá 3 lần trong video"
+     },
+     {
+      "k": 209,
+      "score": 6.0,
+      "issue": ""
+     },
+     {
+      "k": 210,
+      "score": 4.0,
+      "issue": "Câu tóm tắt thiếu bảng liệt kê; Ảnh semiconductor_investor_exhibit, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 211,
+      "score": 5.0,
+      "issue": "Mơ hồ"
+     },
+     {
+      "k": 213,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh portfolio_review_room, penguin/think lặp quá 3 lần trong video"
+     },
+     {
+      "k": 214,
+      "score": 7.0,
+      "issue": ""
+     },
+     {
+      "k": 215,
+      "score": 5.0,
+      "issue": "Thiếu đạo cụ"
+     },
+     {
+      "k": 216,
+      "score": 5.0,
+      "issue": "Lặp; Ảnh ipo_brokerage_counter_1999, logo/NVDA lặp quá 3 lần trong video"
+     },
+     {
+      "k": 217,
+      "score": 7.0,
+      "issue": ""
+     }
+    ]
+   }
+  ]
+ },
+ "audience_review": {
+  "score": 7.0,
+  "off_script": 0,
+  "repeats": 30,
+  "issues": [
+   "Có 30 ảnh lặp quá 3 lần"
+  ]
+ },
+ "marks": [
+  [
+   0,
+   "Mở đầu"
+  ],
+  [
+   5,
+   "3 kỹ sư, 1 quán ăn, 40 nghìn đô"
+  ],
+  [
+   15,
+   "Con chip đầu tiên thất bại, còn 30 ngày là phá sản"
+  ],
+  [
+   26,
+   "Giết ý tưởng sai, đặt tên cho cả ngành, rồi sập 90%"
+  ],
+  [
+   38,
+   "CUDA, khoản tiền Phố Wall cho là đốt bỏ"
+  ],
+  [
+   52,
+   "2012, 2 card game và một cuộc thi đổi cả ngành AI"
+  ],
+  [
+   62,
+   "Khi crypto ăn hết card đồ hoạ"
+  ],
+  [
+   72,
+   "Đáy tháng 10, ChatGPT tháng 11"
+  ],
+  [
+   88,
+   "11 ngày không có Jensen"
+  ],
+  [
+   102,
+   "Đế chế có điểm yếu gì?"
+  ],
+  [
+   111,
+   "Nếu cầm từ 1999, bạn có giữ nổi không?"
+  ],
+  [
+   124,
+   "4 bài học cho túi tiền của bạn"
+  ],
+  [
+   135,
+   "Tóm lại"
+  ]
+ ]
+}
