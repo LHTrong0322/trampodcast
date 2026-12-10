@@ -16,7 +16,7 @@ Luật: mục nào chưa có quyết định ở cột "Trọng chốt" thì KH�
 
 | # | Vấn đề | Đã làm | Trọng chốt |
 |---|---|---|---|
-| B1 | Thẻ: 13 tag cố định cho mọi video, cấm cả tag đúng chủ đề. Phát hiện thêm: `publish_plan.py` viết CỨNG mô tả và hashtag của video tiết kiệm cho MỌI video. | Thẻ 3 lớp (`seo_tags` riêng đứng đầu + 13 tag xanh), mô tả lấy từ kịch bản từng video (`seo_description`, `seo_takeaways`, `hashtags`), template có thêm các trường này (3 test). | Triển khai 10/12 |
+| B1 | Thẻ: 13 tag cố định cho mọi video, không có thẻ riêng theo chủ đề. Phát hiện thêm: `publish_plan.py` viết CỨNG mô tả và hashtag của video tiết kiệm cho MỌI video. | Thẻ 3 lớp (`seo_tags` riêng đứng đầu + 13 tag xanh; thẻ dưới 60 điểm vẫn bị loại ở mọi lớp theo luật 07/12), mô tả lấy từ kịch bản từng video (`seo_description`, `seo_takeaways`, `hashtags`), template có thêm các trường này (3 test). | Triển khai 10/12 |
 | B2 | Kiểu nhãn chữ bị cứng 1 kiểu nền tối | Trường `label_style` (`clean` mặc định / `sticker` kiểu Lóng), từng nhãn tự chọn được. Đã dựng thử ảnh tĩnh cả 2 kiểu. "Vibe OG" là câu chữ, không phải khung. | Linh hoạt, font sạch đẹp (10/12) |
 | B3 | Lab hybrid dùng 1 nhân vật + phông lặp | Giữ làm lab (QUY-TRINH-CHUNG.md mục 7) | Giữ làm lab |
 | B4 | Lab hybrid có `ai_video.py` gọi fal.ai / Veo (tốn tiền) | Cấm chạy khi Trọng chưa OK ngân sách (mục 7) | Giữ luật cấm |

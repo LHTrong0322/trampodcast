@@ -13,7 +13,8 @@ NVIDIA = {
 
 def test_own_tags_first_then_green():
     tags = PP.build_tags(NVIDIA)
-    assert tags[:3] == ["nvidia", "cổ phiếu nvidia", "lãi suất kép"]   # thẻ riêng đúng chủ đề được giữ, kể cả tag yếu
+    assert tags[:2] == ["nvidia", "cổ phiếu nvidia"]   # thẻ riêng đứng đầu
+    assert "lãi suất kép" not in tags   # luật 07/12: thẻ dưới 60 điểm bị loại cả ở lớp riêng
     assert "làm giàu" in tags
     assert len(tags) <= PP.MAX_TAGS and sum(len(t) + 1 for t in tags) <= PP.TAG_CHARS
 

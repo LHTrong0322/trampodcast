@@ -179,7 +179,9 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Máy tự: cảnh báo lịch trùng trong 2 tiếng, tính Chapters, ghi `scripts/posts/<tag>.json`, bình luận ghim sau giờ công khai 5 phút.
   Trước khi chạy, thêm vào kịch bản đã duyệt (chỉ trường SEO, không đụng lời đọc): `seo_tags` (3 đến 5 thẻ RIÊNG đúng chủ đề),
   `seo_description` (đoạn mở mô tả có từ khoá chính), `seo_takeaways`, `hashtags`. Mô tả viết riêng cho TỪNG video, đạt vidIQ trên 90.
-  Thẻ 3 lớp: thẻ riêng đứng đầu, rồi bộ 13 tag xanh làm lớp chung (tag điểm thấp chỉ bị loại ở lớp chung), tối đa 15 thẻ, 460 ký tự.
+  Thẻ 3 lớp (luật 07/12): thẻ riêng chi tiết đứng đầu, rồi lớp chung của mảng, rồi lớp thông dụng (bộ 13 tag xanh).
+  MỌI thẻ, kể cả thẻ riêng, phải từ 60 điểm vidIQ; tag đã đo dưới 60 (`WEAK_TAGS` trong publish_plan.py) máy tự loại.
+  Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm.
 - Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
 - Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).

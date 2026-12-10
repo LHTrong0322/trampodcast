@@ -61,7 +61,7 @@ GREEN_TAGS = [
     "tự do tài chính", "kiến thức tài chính", "bí quyết thành công", "thu nhập thụ động", "tư duy đầu tư",
     "quỹ dự phòng", "quản lý tài chính cá nhân",
 ]
-# Tag điểm thấp (< 60): không dùng làm thẻ chung. Nếu đúng chủ đề video thì vẫn được đặt trong seo_tags của kịch bản.
+# Tag điểm thấp (< 60) đã đo: luật Trọng 07/12 "mọi thẻ, kể cả lớp 1, phải từ 60 điểm", nên loại ở MỌI lớp.
 WEAK_TAGS = {
     "smart penguin insights", "làm giàu thông minh", "tiết kiệm hay đầu tư", "đầu tư cho người mới", "lãi suất kép",
     "cách quản lý tiền bạc", "bài học tài chính", "tái đầu tư",
@@ -71,13 +71,13 @@ MAX_TAGS = 15
 
 
 def build_tags(plan: dict) -> list[str]:
-    """Thẻ 3 lớp (Trọng + DIEM-CAN-REVIEW B1, 10/12): lớp 1 thẻ riêng đúng chủ đề video (seo_tags trong kịch bản, viết lúc
-    đóng gói SEO), lớp 2 và 3 lấy từ bộ tag xanh. Tag điểm thấp chỉ bị loại ở lớp chung, không loại thẻ riêng."""
+    """Thẻ 3 lớp (Trọng 07/12 + DIEM-CAN-REVIEW B1, 10/12): lớp 1 thẻ riêng đúng chủ đề video (seo_tags trong kịch bản,
+    AI đóng gói SEO tự kiểm từ 60 điểm vidIQ), lớp 2 và 3 lấy từ bộ tag xanh. Tag đã đo dưới 60 bị loại ở mọi lớp."""
     own = [str(t).strip() for t in (plan.get("seo_tags") or []) if str(t).strip()]
     seen, out, total = set(), [], 0
     for tg, layer in [(t, "own") for t in own] + [(t, "green") for t in GREEN_TAGS]:
         lo = tg.lower()
-        if lo in seen or (layer == "green" and lo in WEAK_TAGS):
+        if lo in seen or lo in WEAK_TAGS:
             continue
         if len(out) >= MAX_TAGS or total + len(tg) + 1 > TAG_CHARS:
             break
