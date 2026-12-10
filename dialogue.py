@@ -443,32 +443,86 @@ def trim_breath(pcm: bytes, sr: int, frame: float = 0.01, rel: float = 0.22, lea
     return out.tobytes()
 
 
-GEMINI_DAY = int(__import__("os").getenv("GEMINI_LINES_PER_DAY", "40"))   # khoảng 40 câu mới/ngày (đo 05 và 06/12)
+GEMINI_DAY = int(__import__("os").getenv("GEMINI_LINES_PER_DAY", "40"))   # khoảng 40 lượt gọi TTS/ngày (đo 05 và 06/12)
+TTS_BATCH = int(__import__("os").getenv("TTS_BATCH_SIZE", "3"))            # Trọng 10/12: gộp 3 câu / 1 lượt gọi TTS Gemini (giảm 3x lượt API)
+TTS_BATCH_MAX_CHARS = 420
+
+
+def _plan_batches(lines: list[dict], cast: dict, L) -> list[tuple[str, list[tuple[int, dict]]]]:
+    """Gộp tối đa TTS_BATCH câu liên tiếp cùng giọng Gemini thành 1 lượt gọi TTS.
+    Câu đã có lẻ trong cache thì giữ riêng để tái sử dụng không tốn lượt; không gộp vượt ranh giới chương (pause)."""
+    batches: list[tuple[str, list[tuple[int, dict]]]] = []
+    cur_voice, cur_group, cur_chars = "", [], 0
+
+    def flush():
+        nonlocal cur_voice, cur_group, cur_chars
+        if cur_group:
+            batches.append((cur_voice, cur_group))
+            cur_voice, cur_group, cur_chars = "", [], 0
+
+    for i, ln in enumerate(lines):
+        voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
+        txt = str(ln.get("text") or "").strip()
+        cached_single = False
+        if voice.startswith("gemini"):
+            try:
+                cached_single = bool(L.gemini_cached(voice, txt))
+            except Exception:
+                cached_single = False
+        if not voice.startswith("gemini") or TTS_BATCH <= 1 or cached_single:
+            flush()
+            batches.append((voice, [(i, ln)]))
+            continue
+        if cur_group and (voice != cur_voice or len(cur_group) >= TTS_BATCH or cur_chars + len(txt) + 1 > TTS_BATCH_MAX_CHARS):
+            flush()
+        cur_voice = voice
+        cur_group.append((i, ln))
+        cur_chars += len(txt) + 1
+        if ln.get("pause"):   # hết chương: ngắt cụm để không dính qua chương sau
+            flush()
+    flush()
+    return batches
+
+
+def _fade_pcm(pcm: bytes, sr: int, ms: int = 8) -> bytes:
+    """Vuốt nhẹ đầu/cuối đoạn PCM khi cắt cụm 3 câu để không có tiếng tách nhỏ."""
+    import array
+    a = array.array("h", pcm[: len(pcm) // 2 * 2])
+    n = min(len(a) // 4, int(sr * ms / 1000))
+    if n > 1:
+        for k in range(n):
+            a[k] = int(a[k] * k / n)
+            a[len(a) - 1 - k] = int(a[len(a) - 1 - k] * k / n)
+    return a.tobytes()
 
 
 def gemini_budget_note(plan: dict, cast: dict) -> int:
-    """Trọng 07/12 (trần lượt giọng): đếm trước số câu phải đọc MỚI bằng Gemini (câu đã có trong kho thì không tốn).
-    Vượt lượt 1 ngày thì báo Telegram ngay từ đầu: cần mấy ngày, để Trọng biết trước thay vì dựng hỏng giữa chừng."""
+    """Trọng 07/12 (trần lượt giọng) + 10/12 (gộp 3 câu/lượt): đếm số lượt gọi TTS MỚI bằng Gemini."""
     import insight_lab as L
-    need = 0
-    for ln in plan["lines"]:
-        voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
+    batches = _plan_batches(plan["lines"], cast, L)
+    need_calls, need_lines = 0, 0
+    for voice, group in batches:
+        if not voice.startswith("gemini"):
+            continue
+        joined = " ".join(str(ln.get("text") or "").strip() for _, ln in group)
         try:
-            if not L.gemini_cached(voice, ln["text"]):
-                need += 1
+            if not L.gemini_cached(voice, joined):
+                need_calls += 1
+                need_lines += len(group)
         except Exception:
-            need += voice.startswith("gemini")
-    print(f"   Giọng Gemini: cần đọc mới {need}/{len(plan['lines'])} câu (còn lại có sẵn trong kho)", flush=True)
-    if need > GEMINI_DAY:
-        days = -(-need // GEMINI_DAY)
+            need_calls += 1
+            need_lines += len(group)
+    print(f"   Giọng Gemini: cần {need_calls} lượt gọi mới cho {need_lines}/{len(plan['lines'])} câu (gộp tối đa {TTS_BATCH} câu/lượt)", flush=True)
+    if need_calls > GEMINI_DAY:
+        days = -(-need_calls // GEMINI_DAY)
         try:
             import insight_publish as PB
-            PB.tg_text(f"⚠️ Video này cần đọc mới {need} câu Gemini, quá lượt 1 ngày (khoảng {GEMINI_DAY} câu). "
-                       f"Sẽ mất khoảng {days} ngày: hôm nay đọc được phần đầu, câu đã đọc giữ trong kho, "
-                       "mai chạy lại chỉ đọc phần còn thiếu.")
+            PB.tg_text(f"⚠️ Video này cần {need_calls} lượt gọi Gemini mới ({need_lines} câu, đã gộp {TTS_BATCH} câu/lượt), "
+                       f"quá lượt 1 ngày (khoảng {GEMINI_DAY} lượt). Sẽ mất khoảng {days} ngày: hôm nay đọc phần đầu giữ vào kho, "
+                       "lượt sau chỉ đọc phần còn thiếu.")
         except Exception:
             pass
-    return need
+    return need_calls
 
 
 # Trọng 07/12: "giọng đọc cần khoảng nghỉ như người thật". Nghỉ sau câu tuỳ dấu câu (giây, tính cả GAP chung):
@@ -492,7 +546,7 @@ def natural_pause(ln: dict) -> float:
 
 def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 natural: bool = False) -> tuple[Path, list[float], list[list[float]], list]:
-    """Đọc giọng từng câu thoại bằng giọng riêng của nhân vật, ghép thành 1 file.
+    """Đọc giọng từng câu thoại (gộp tối đa TTS_BATCH câu cùng giọng Gemini thành 1 lượt gọi), ghép thành 1 file.
     Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu, mốc chữ thật từng câu hoặc None)."""
     import insight_lab as L
     import video as V
@@ -500,24 +554,82 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
     outdir.mkdir(parents=True, exist_ok=True)
     pcm_all, durs, mouths, heard, sr = b"", [], [], [], V.SR
     gemini_budget_note(plan, cast)
-    for i, ln in enumerate(plan["lines"]):
-        voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
-        d = outdir / f"{i:02d}"
-        if not L.speak(cfg, voice, [ln["text"]], d):
-            raise RuntimeError(f"không đọc được giọng {voice} cho câu {i + 1}")
+    lines = plan["lines"]
+    batches = _plan_batches(lines, cast, L)
+    for voice, group in batches:
+        if len(group) == 1:
+            i, ln = group[0]
+            d = outdir / f"{i:02d}"
+            if not L.speak(cfg, voice, [ln["text"]], d):
+                raise RuntimeError(f"không đọc được giọng {voice} cho câu {i + 1}")
+            with wave.open(str(d / "00.wav")) as w:
+                sr = w.getframerate()
+                pcm = w.readframes(w.getnframes())
+            pcm = trim_breath(pcm, sr)   # bỏ tiếng hít/thở ở đầu, cuối câu (nghe "huỵt" mỗi lần đổi hình)
+            speech = round(len(pcm) / 2 / sr, 3)
+            if natural and i + 1 < len(lines):   # nghỉ thêm sau câu (phần ngoài gap chung), tính vào độ dài câu để hình khớp giọng
+                pcm += b"\x00\x00" * int(sr * max(0.0, natural_pause(ln) - gap))
+            durs.append(round(len(pcm) / 2 / sr, 3))
+            mouths.append(mouth_track(pcm, sr))
+            hw = heard_times(ln["text"], pcm, sr, speech)
+            heard.append(hw)
+            print(f"   câu {i + 1}: mốc chữ {'theo giọng thật' if hw else 'ước theo độ dài chữ'}", flush=True)
+            pcm_all += pcm + b"\x00\x00" * int(sr * gap)
+            continue
+
+        # Cụm nhiều câu (2-3 câu cùng giọng Gemini): gọi TTS 1 lần, dùng Whisper cắt mốc từng câu
+        joined = " ".join(str(ln["text"]).strip() for _, ln in group)
+        d = outdir / f"b{group[0][0]:03d}"
+        if not L.speak(cfg, voice, [joined], d):
+            raise RuntimeError(f"không đọc được giọng {voice} cho cụm câu {group[0][0] + 1}-{group[-1][0] + 1}")
         with wave.open(str(d / "00.wav")) as w:
             sr = w.getframerate()
-            pcm = w.readframes(w.getnframes())
-        pcm = trim_breath(pcm, sr)   # bỏ tiếng hít/thở ở đầu, cuối câu (nghe "huỵt" mỗi lần đổi hình)
-        speech = round(len(pcm) / 2 / sr, 3)
-        if natural and i + 1 < len(plan["lines"]):   # nghỉ thêm sau câu (phần ngoài gap chung), tính vào độ dài câu để hình khớp giọng
-            pcm += b"\x00\x00" * int(sr * max(0.0, natural_pause(ln) - gap))
-        durs.append(round(len(pcm) / 2 / sr, 3))
-        mouths.append(mouth_track(pcm, sr))
-        hw = heard_times(ln["text"], pcm, sr, speech)
-        heard.append(hw)
-        print(f"   câu {i + 1}: mốc chữ {'theo giọng thật' if hw else 'ước theo độ dài chữ'}", flush=True)
-        pcm_all += pcm + b"\x00\x00" * int(sr * gap)
+            pcm_batch = w.readframes(w.getnframes())
+        pcm_batch = trim_breath(pcm_batch, sr)
+        total_sec = len(pcm_batch) / 2 / sr
+        hw_all = heard_times(joined, pcm_batch, sr, total_sec)
+        wcs = [len(words_of(ln["text"])) for _, ln in group]
+        cuts = [0.0]
+        if hw_all and len(hw_all) == sum(wcs):
+            off = 0
+            for wc in wcs[:-1]:
+                off += wc
+                prev_e = float(hw_all[off - 1]["e"])
+                next_s = float(hw_all[off]["s"])
+                t_cut = max(cuts[-1] + 0.05, min(total_sec - 0.05, (prev_e + next_s) / 2.0))
+                cuts.append(t_cut)
+        else:
+            lens = [max(1, len(str(ln["text"]).strip())) for _, ln in group]
+            tot_c = sum(lens)
+            acc = 0
+            for c_len in lens[:-1]:
+                acc += c_len
+                cuts.append(total_sec * acc / tot_c)
+        cuts.append(total_sec)
+
+        off = 0
+        for g_idx, (i, ln) in enumerate(group):
+            t0, t1 = cuts[g_idx], cuts[g_idx + 1]
+            b0 = max(0, int(t0 * sr)) * 2
+            b1 = min(len(pcm_batch), int(t1 * sr) * 2)
+            seg = _fade_pcm(pcm_batch[b0:b1], sr) if b1 > b0 else b"\x00\x00" * int(sr * 0.2)
+            if natural and i + 1 < len(lines):
+                # trong cùng cụm 3 câu đã có nghỉ tự nhiên của giọng nói, chỉ chèn thêm nếu là câu hỏi hoặc hết chương
+                extra_p = natural_pause(ln) - gap if (ln.get("pause") or str(ln["text"]).rstrip().endswith("?")) else 0.0
+                if extra_p > 0:
+                    seg += b"\x00\x00" * int(sr * extra_p)
+            durs.append(round(len(seg) / 2 / sr, 3))
+            mouths.append(mouth_track(seg, sr))
+            wc = wcs[g_idx]
+            if hw_all and len(hw_all) == sum(wcs):
+                sub_hw = [{"t": w["t"], "s": round(max(0.0, w["s"] - t0), 3), "e": round(max(0.0, w["e"] - t0), 3)}
+                          for w in hw_all[off:off + wc]]
+            else:
+                sub_hw = None
+            off += wc
+            heard.append(sub_hw)
+            print(f"   câu {i + 1} (cụm {len(group)}): mốc chữ {'theo giọng thật' if sub_hw else 'ước theo độ dài chữ'}", flush=True)
+            pcm_all += seg + b"\x00\x00" * int(sr * gap)
     out = outdir / "voice.wav"
     with wave.open(str(out), "wb") as w:
         w.setnchannels(1)
