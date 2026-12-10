@@ -84,29 +84,31 @@ def main() -> int:
     hook = str(plan.get("hook", "")).replace("\u2014", "-").replace("\u2013", "-")
     series = str(plan.get("video_series") or "Tư duy làm giàu")
 
+    # Bộ tag đã kiểm chứng điểm vidIQ >= 62 cho kênh mới (tuyệt đối không dùng tag < 60 như tên kênh, "lãi suất kép", "đầu tư cho người mới", "cách quản lý tiền bạc"...)
     tags = [
-        "tài chính cá nhân",
-        "tự do tài chính",
+        "làm giàu",
         "đầu tư tài chính",
-        "quản lý tài chính cá nhân",
-        "cách quản lý tiền bạc",
-        "tiết kiệm hay đầu tư",
-        "lãi suất kép",
-        "thu nhập thụ động",
-        "đầu tư cho người mới",
-        "kiến thức tài chính",
-        "quỹ dự phòng",
+        "tài chính cá nhân",
         "tiết kiệm tiền",
-        "làm giàu thông minh",
+        "tư duy làm giàu",
         "tư duy tài chính",
-        series,
-        "Smart Penguin Insights",
+        "tự do tài chính",
+        "kiến thức tài chính",
+        "bí quyết thành công",
+        "thu nhập thụ động",
+        "tư duy đầu tư",
+        "quỹ dự phòng",
+        "quản lý tài chính cá nhân",
     ]
-    # Loại bỏ tag quá ngách / trùng và giữ tổng <= 460 ký tự theo chuẩn vidIQ cho kênh mới
+    banned = {
+        "smart penguin insights", "làm giàu thông minh", "tiết kiệm hay đầu tư",
+        "đầu tư cho người mới", "lãi suất kép", "cách quản lý tiền bạc",
+        "bài học tài chính", "tái đầu tư",
+    }
     seen, clean_tags, total_len = set(), [], 0
     for tg in tags:
         lo = tg.lower().strip()
-        if lo and lo not in seen and len(tg.split()) <= 6 and total_len + len(tg) + 1 <= 460:
+        if lo and lo not in seen and lo not in banned and total_len + len(tg) + 1 <= 460:
             seen.add(lo)
             clean_tags.append(tg)
             total_len += len(tg) + 1
