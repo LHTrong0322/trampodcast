@@ -83,10 +83,9 @@ jobs:
           hinh = Path(os.environ["IN_HINH"])
           plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
           story = json.loads(hinh.read_text(encoding="utf-8"))
-          before = json.dumps(story["lines"], ensure_ascii=False)
           size = (1920, 1080) if "long" in hinh.name else (1080, 1920)
           out = RV.review(plan, story, size, Path("frame-review"))
-          assert json.dumps(out["lines"], ensure_ascii=False) == before, "STORY_ROUNDS=0 mà khung bị đổi"
+          # chỉ ghi điểm (review, audience_review) vào khung gốc, khung hình giữ nguyên dù bot khán giả có đánh dấu câu
           verdict = RV.summary(out)
           print(verdict)
           story["review"] = out.get("review")

@@ -585,7 +585,14 @@ def segment_ok(seg: bytes, sr: int, text: str) -> tuple[bool, str]:
     try:
         import tts_qa
         import word_align as WA
-        return tts_qa.judge(" ".join(w for _, _, w in WA.heard_words(seg, sr)), text)
+        ok, why = tts_qa.judge(" ".join(w for _, _, w in WA.heard_words(seg, sr)), text)
+        if ok:   # 10/12 (Buffett câu 18 đọc 2 lần vẫn "ổn"): Whisper nuốt lần đọc thứ 2, nghe riêng từng nửa
+            import numpy as np
+            a = np.frombuffer(seg, np.int16).astype(np.float32) / 32768
+            a16 = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32)
+            if tts_qa.doubled("", text, audio=a16):
+                return False, "đọc cả câu 2 lần"
+        return ok, why
     except Exception as ex:   # chưa cài Whisper (máy Mac): tin khoảng lặng
         return True, f"không nghe lại được ({str(ex)[:60]})"
 

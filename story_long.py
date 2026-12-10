@@ -249,6 +249,11 @@ def main(argv: list[str]) -> int:
         def ask(p: str) -> dict:
             m = re.search(r"\{.*\}", AI.codex_text(p + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác."), re.S)
             return json.loads(m.group(0)) if m else {}
+    elif os.getenv("STORY_ASK") == "claude":   # 10/12: Claude CI hết lượt tuần thì dùng Claude đăng nhập sẵn trên Mac (claude -p)
+        import script_review as SR
+
+        def ask(p: str) -> dict:
+            return SR.run_claude(p, turns=8, timeout=1500)
     if ask:
         SB._ask = ask
     story, marks = direct_long(plan, ask)

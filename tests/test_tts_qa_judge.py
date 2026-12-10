@@ -28,3 +28,20 @@ def test_long_line_rules_unchanged():
     assert not ok
     ok, why = tts_qa.judge(script, script)
     assert ok, why
+
+
+# 10/12: Buffett câu 18 "Cố gồng chờ nó hồi lên bốn mươi đô là bán tháo ngay." đọc 2 lần, khoảng nghỉ giữa có nhạc/hơi thở
+def test_doubled_finds_cut_without_true_silence(monkeypatch):
+    import numpy as np
+    import tts_qa
+    sr = 16000
+    voice = lambda s: (np.random.RandomState(1).randn(int(s * sr)) * 0.2).astype(np.float32)
+    breath = (np.random.RandomState(2).randn(int(0.6 * sr)) * 0.03).astype(np.float32)   # không đủ lặng cho ngưỡng cũ
+    a = np.concatenate([voice(3.0), breath, voice(3.0)])
+    script = "cố gồng chờ nó hồi lên bốn mươi đô là bán tháo ngay"
+
+    class Seg:
+        text = script
+    monkeypatch.setattr(tts_qa, "_model", lambda: type("M", (), {"transcribe": lambda self, seg, **k: ([Seg()] if len(seg) > sr else [], None)})())
+    cut = tts_qa.doubled("", script, audio=a)
+    assert cut is not None and 2.8 < cut < 4.0

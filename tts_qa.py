@@ -194,13 +194,20 @@ def doubled(path: str, text: str, audio=None) -> float | None:
         else:
             k += 1
 
+    if len(rms) > 40:   # 10/12 (Buffett câu 18 "Cố gồng..." đọc 2 lần vẫn lọt): khoảng lặng giữa 2 lần đọc không đủ "lặng"
+        lo, hi = int(0.3 * len(rms)), int(0.7 * len(rms))   # (nhạc nền, hơi thở) thì vẫn thử chỗ nhỏ tiếng nhất ở giữa đoạn
+        sm = np.convolve(rms, np.ones(15) / 15, mode="same")
+        quietest = float(lo + int(np.argmin(sm[lo:hi])))
+        if all(abs(quietest - g) > 15 for g in gaps):
+            gaps.append(quietest)
+
     def sim(seg):
         r, _ = _model().transcribe(seg, language="vi", beam_size=1)
         heard = words(" ".join(s.text for s in r))
         return difflib.SequenceMatcher(None, heard, script, autojunk=False).ratio()
     for g in sorted(gaps, key=lambda x: abs(x - len(rms) / 2))[:3]:
         cut = int(g * n)
-        if sim(a[:cut]) >= 0.7 and sim(a[cut:]) >= 0.7:
+        if sim(a[:cut]) >= 0.65 and sim(a[cut:]) >= 0.65:   # 10/12: Whisper nghe "cố gồng" thành "cũng gòng", 0.7 hụt
             return round(cut / sr, 2)
     return None
 
