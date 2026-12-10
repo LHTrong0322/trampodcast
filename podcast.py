@@ -268,6 +268,9 @@ def transition_sound() -> bytes:
     return _CHIME
 
 
+_SKIP_KEYS: set[str] = set()   # key đã 429 PerDay hoặc 403 trong lượt chạy này: bỏ qua ngay cho các câu sau
+
+
 class Gemini:
     def __init__(self, key: str):
         # Kho key: key truyền vào trước, rồi lần lượt các key dự phòng. Key nào hết lượt hoặc lỗi credit
@@ -277,19 +280,22 @@ class Gemini:
                 os.getenv("GEMINI_API_KEY2", "")]
         pool += [os.getenv(f"GEMINI_API_KEY{i}", "") for i in range(3, 10)]
         pool += os.getenv("GEMINI_API_KEYS", "").split(",")
-        self.keys = list(dict.fromkeys(k.strip() for k in pool if k and k.strip())) or [key]
+        uniq = list(dict.fromkeys(k.strip() for k in pool if k and k.strip())) or [key]
+        alive = [k for k in uniq if k not in _SKIP_KEYS]
+        self.keys = alive or uniq
         self.ki = 0
         self.key = self.keys[0]
         self.dead: set[str] = set()  # model đã lỗi trong lần chạy này → bỏ qua luôn
 
     def _post(self, model: str, body: dict, timeout=240) -> dict:
         url = f"{GEMINI_BASE}/{model}:generateContent"
-        for attempt in range(8):
+        for attempt in range(len(self.keys) + 8):
             r = requests.post(url, json=body, timeout=timeout,
                               headers={"x-goog-api-key": self.key})
             if r.status_code == 429 or r.status_code >= 500:
                 txt = r.text
-                if r.status_code == 429 and "PerDay" in txt:
+                if r.status_code == 429 and ("perday" in txt.lower() or "per day" in txt.lower()):
+                    _SKIP_KEYS.add(self.key)
                     if self._next_key("hết lượt trong ngày"):
                         continue
                     raise RuntimeError(f"{model}: hết lượt miễn phí trong ngày. {txt[:400]}")
@@ -298,9 +304,10 @@ class Gemini:
                 log(f"   … {model} bận ({r.status_code}), đợi {wait}s rồi thử lại")
                 time.sleep(wait)
                 continue
-            if r.status_code in (400, 401, 403) and re.search(r"credit|billing|quota|API_KEY_INVALID|PERMISSION_DENIED", r.text, re.I) \
-                    and self._next_key(f"lỗi {r.status_code}"):
-                continue
+            if r.status_code in (400, 401, 403) and re.search(r"credit|billing|quota|free tier|API_KEY_INVALID|PERMISSION_DENIED", r.text, re.I):
+                _SKIP_KEYS.add(self.key)
+                if self._next_key(f"lỗi {r.status_code}"):
+                    continue
             if r.status_code != 200:
                 raise RuntimeError(f"{model} HTTP {r.status_code}: {r.text[:300]}")
             return r.json()
