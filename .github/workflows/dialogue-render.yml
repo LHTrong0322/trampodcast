@@ -219,6 +219,14 @@ jobs:
           if os.environ.get("REQ_DRAFT") == "1":
               cap = ("🧪 BẢN NHÁP giọng free, CHƯA tốn lượt Gemini. Xem hình + nhịp + chữ.\n"
                      "Duyệt thì nhắn Claude 'duyệt nháp', bản chính sẽ đọc giọng Ludo trên đúng khung này.\n") + cap
+          try:   # 10/12: kèm kết quả bot chấm khung để Trọng biết khung đạt chưa trước khi duyệt (lỗi thì bỏ qua, vẫn gửi video)
+              import json
+              import story_review as RV
+              verdicts = [RV.summary(json.loads(f.read_text(encoding="utf-8"))) for f in sorted(Path("out").glob("hinh-*.json"))]
+              if verdicts:
+                  cap = ("\n".join(v[:200] for v in verdicts[:2]) + "\n" + cap)[:900]   # Telegram giới hạn chú thích video 1024 ký tự
+          except Exception as ex:
+              print("không đọc được kết quả chấm khung:", ex)
           shorts = sorted(Path("out").glob("short*.mp4"))
           if shorts:   # chế độ "shorts": gửi từng short
               for k, f in enumerate(shorts, 1):

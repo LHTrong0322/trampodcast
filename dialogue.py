@@ -544,6 +544,52 @@ def natural_pause(ln: dict) -> float:
     return PAUSE_COMMA
 
 
+def silence_cuts(pcm: bytes, sr: int, est: list[float], win: float = 1.0, frame: float = 0.02) -> list[float]:
+    """Dời từng mốc cắt ước lượng về giữa khoảng lặng gần nhất (trong +/- win giây), để không cắt ngang chữ.
+    Khoảng lặng = đoạn âm lượng thấp dài nhất quanh mốc; hoà thì lấy đoạn gần mốc ước hơn. Mốc luôn tăng dần."""
+    import array
+    a = array.array("h", pcm[: len(pcm) // 2 * 2])
+    n = max(1, int(sr * frame))
+    rms = [(sum(x * x for x in a[k:k + n]) / max(1, len(a[k:k + n]))) ** 0.5 for k in range(0, len(a), n)]
+    if not rms:
+        return list(est)
+    quiet = max(rms) * 0.06
+    total = len(rms) * frame
+    out: list[float] = []
+    for t in est:
+        lo = max(0, int((t - win) / frame))
+        hi = min(len(rms), int((t + win) / frame) + 1)
+        best, k = None, lo
+        while k < hi:
+            if rms[k] <= quiet:
+                j = k
+                while j < hi and rms[j] <= quiet:
+                    j += 1
+                mid = (k + j) / 2 * frame
+                key = (j - k, -abs(mid - t))
+                if best is None or key > best[0]:
+                    best = (key, mid)
+                k = j
+            else:
+                k += 1
+        c = best[1] if best else t
+        prev = out[-1] if out else 0.0
+        out.append(round(min(total - 0.05, max(prev + 0.05, c)), 3))
+    return out
+
+
+def segment_ok(seg: bytes, sr: int, text: str) -> tuple[bool, str]:
+    """Nghe lại 1 đoạn cắt từ cụm (Whisper trên máy, không tốn lượt Gemini) rồi so với câu kịch bản."""
+    if len(seg) < sr * 2 * 0.3:
+        return False, "đoạn quá ngắn"
+    try:
+        import tts_qa
+        import word_align as WA
+        return tts_qa.judge(" ".join(w for _, _, w in WA.heard_words(seg, sr)), text)
+    except Exception as ex:   # chưa cài Whisper (máy Mac): tin khoảng lặng
+        return True, f"không nghe lại được ({str(ex)[:60]})"
+
+
 def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 natural: bool = False) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại (gộp tối đa TTS_BATCH câu cùng giọng Gemini thành 1 lượt gọi), ghép thành 1 file.
@@ -592,28 +638,46 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
         total_sec = len(pcm_batch) / 2 / sr
         hw_all = heard_times(joined, pcm_batch, sr, total_sec)
         wcs = [len(words_of(ln["text"])) for _, ln in group]
-        if not (hw_all and len(hw_all) == sum(wcs)):
-            # 10/12 (DIEM-CAN-REVIEW A3): nghe lại không khớp số chữ thì KHÔNG cắt mò theo tỉ lệ ký tự (dễ cắt ngang chữ,
-            # hình lệch giọng). Đọc lẻ từng câu của cụm này: tốn thêm vài lượt nhưng chắc khớp.
-            print(f"   cụm câu {group[0][0] + 1}-{group[-1][0] + 1}: mốc chữ không khớp, đọc lẻ từng câu", flush=True)
-            for i, ln in group:
-                _one(voice, i, ln)
-            continue
-        cuts = [0.0]
-        off = 0
-        for wc in wcs[:-1]:
-            off += wc
-            prev_e = float(hw_all[off - 1]["e"])
-            next_s = float(hw_all[off]["s"])
-            cuts.append(max(cuts[-1] + 0.05, min(total_sec - 0.05, (prev_e + next_s) / 2.0)))
-        cuts.append(total_sec)
+        aligned = bool(hw_all) and len(hw_all) == sum(wcs)
+        if aligned:   # ranh giới câu = giữa chữ cuối câu trước và chữ đầu câu sau, rồi bám vào khoảng lặng gần nhất
+            est, off = [], 0
+            for wc in wcs[:-1]:
+                off += wc
+                est.append((float(hw_all[off - 1]["e"]) + float(hw_all[off]["s"])) / 2.0)
+            inner = silence_cuts(pcm_batch, sr, est, win=0.35)
+        else:
+            # 10/12 (AG phản biện: đọc lẻ cả cụm tốn 1 + 3 lượt). Nghe lại không khớp thì ước ranh giới theo số chữ,
+            # bám vào khoảng lặng giữa câu (người đọc luôn ngừng hơi ở dấu chấm), rồi nghe lại TỪNG đoạn:
+            # chỉ câu nào đoạn cắt ra sai mới đọc lẻ câu đó.
+            lens = [max(1, len(str(ln["text"]).strip())) for _, ln in group]
+            est, acc = [], 0
+            for c_len in lens[:-1]:
+                acc += c_len
+                est.append(total_sec * acc / sum(lens))
+            inner = silence_cuts(pcm_batch, sr, est, win=1.2)
+            print(f"   cụm câu {group[0][0] + 1}-{group[-1][0] + 1}: mốc chữ không khớp, cắt theo khoảng lặng rồi nghe lại từng câu",
+                  flush=True)
+        cuts = [0.0] + inner + [total_sec]
 
         off = 0
         for g_idx, (i, ln) in enumerate(group):
             t0, t1 = cuts[g_idx], cuts[g_idx + 1]
+            wc = wcs[g_idx]
             b0 = max(0, int(t0 * sr)) * 2
             b1 = min(len(pcm_batch), int(t1 * sr) * 2)
-            seg = _fade_pcm(pcm_batch[b0:b1], sr) if b1 > b0 else b"\x00\x00" * int(sr * 0.2)
+            seg = _fade_pcm(pcm_batch[b0:b1], sr) if b1 > b0 else b""
+            if aligned:
+                sub_hw = [{"t": w["t"], "s": round(max(0.0, w["s"] - t0), 3), "e": round(max(0.0, w["e"] - t0), 3)}
+                          for w in hw_all[off:off + wc]]
+            else:
+                ok, why = segment_ok(seg, sr, ln["text"])
+                if not ok:
+                    print(f"   câu {i + 1}: đoạn cắt từ cụm lỗi ({why}), đọc lẻ riêng câu này", flush=True)
+                    off += wc
+                    _one(voice, i, ln)
+                    continue
+                sub_hw = heard_times(ln["text"], seg, sr, len(seg) / 2 / sr)
+            off += wc
             if natural and i + 1 < len(lines):
                 # trong cùng cụm 3 câu đã có nghỉ tự nhiên của giọng nói, chỉ chèn thêm nếu là câu hỏi hoặc hết chương
                 extra_p = natural_pause(ln) - gap if (ln.get("pause") or str(ln["text"]).rstrip().endswith("?")) else 0.0
@@ -621,13 +685,6 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                     seg += b"\x00\x00" * int(sr * extra_p)
             durs.append(round(len(seg) / 2 / sr, 3))
             mouths.append(mouth_track(seg, sr))
-            wc = wcs[g_idx]
-            if hw_all and len(hw_all) == sum(wcs):
-                sub_hw = [{"t": w["t"], "s": round(max(0.0, w["s"] - t0), 3), "e": round(max(0.0, w["e"] - t0), 3)}
-                          for w in hw_all[off:off + wc]]
-            else:
-                sub_hw = None
-            off += wc
             heard.append(sub_hw)
             print(f"   câu {i + 1} (cụm {len(group)}): mốc chữ {'theo giọng thật' if sub_hw else 'ước theo độ dài chữ'}", flush=True)
             pcm_all += seg + b"\x00\x00" * int(sr * gap)

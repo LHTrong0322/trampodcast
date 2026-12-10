@@ -27,6 +27,7 @@ import story as S
 
 PASS = 8
 ROUNDS = 5
+GATE_LOW = 0.2   # 10/12: hơn 20% câu dưới PASS sau khi sửa = khung CHƯA ĐẠT, báo to trong tin nháp (NVIDIA 10/12: 121/129 câu dưới 8 vẫn báo như thường)
 PER_SHEET = 6
 
 PROMPT = """Bạn là BIÊN TẬP VIÊN HÌNH CỰC KỲ KHÓ TÍNH của kênh YouTube "Smart Penguin Insights" (crypto, tài chính, tiếng Việt).
@@ -385,6 +386,7 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
             items2, need = score(trial, size, work / f"v{rnd}", only=set(bad))
         except Exception as ex:
             log(f"   ! vòng sửa {rnd} lỗi ({str(ex)[:300]}), giữ bản trước")
+            history.append({"round": rnd, "error": str(ex)[:200]})
             break
         better, took = 0, set()
         for li in bad:
@@ -402,6 +404,10 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
                         "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]} for x in items2 if x["score"] < PASS]})
     story["review"] = {"pass": PASS, "lines": len(best), "low_lines": sum(1 for v in best.values() if v < PASS),
                        "min": min(best.values()), "history": history}
+    ok, why = gate(story)
+    story["review"]["gate"] = "ĐẠT" if ok else "CHƯA ĐẠT"
+    if not ok:
+        log(f"   ⛔ {why}")
     story["audience_review"] = audience_review(plan, story)
     return story
 
@@ -427,18 +433,37 @@ def audience_review(plan: dict, story: dict) -> dict:
     return {"score": round(max(1.0, score), 1), "off_script": len(off_script), "repeats": len(repeats), "issues": issues}
 
 
+def gate(story: dict) -> tuple[bool, str]:
+    """Khung có đủ chuẩn để Trọng duyệt nháp không. Không chặn dựng (nháp free), chỉ báo to để không ai đề nghị "duyệt nháp" mò."""
+    rv = story.get("review") or {}
+    if not rv or rv.get("error"):
+        return False, "KHUNG CHƯA ĐƯỢC CHẤM (bot chấm khung không chạy): xem kỹ từng khung trước khi duyệt"
+    n, low = rv.get("lines") or 0, rv.get("low_lines") or 0
+    errs = [h["error"] for h in rv.get("history") or [] if h.get("error")]
+    if n and low / n > GATE_LOW:
+        reason = f"; vòng sửa bị lỗi: {errs[0][:100]}" if errs else ""
+        return False, (f"KHUNG CHƯA ĐẠT: {low}/{n} câu dưới {rv.get('pass', PASS)} điểm (ngưỡng {int(GATE_LOW * 100)}%){reason}. "
+                       f"Đừng duyệt nháp: chạy nháp lại với \"fresh\": true khi Claude còn lượt, hoặc sửa khung")
+    return True, ""
+
+
 def summary(story: dict) -> str:
     rv = story.get("review") or {}
     if not rv or rv.get("error"):
-        return "Bot chấm khung: không chạy được" + (f" ({rv['error'][:120]})" if rv.get("error") else "")
+        return "⛔ Bot chấm khung: không chạy được, KHUNG CHƯA ĐƯỢC CHẤM" + (f" ({rv['error'][:120]})" if rv.get("error") else "")
     h = rv["history"]
     import story_bot as SB
     miss = f". THIẾU LOGO: {', '.join(SB.MISSING_LOGOS)} (gửi PNG vào assets/logos)" if SB.MISSING_LOGOS else ""
     drawn = f". Máy vẽ thêm: {', '.join(SB._DRAWN)}" if SB._DRAWN else ""
     ar = story.get("audience_review") or {}
     ar_txt = f". Khán giả khó tính: {ar.get('score', '?')}/10" + (f" ({'; '.join(ar['issues'])})" if ar.get("issues") else " (đạt)")
-    return (f"Bot chấm khung: vòng đầu trung bình {h[0]['avg']}/10, sửa {len(h) - 1} vòng, "
-            f"còn {rv['low_lines']}/{rv['lines']} câu dưới {rv['pass']} điểm{drawn}{miss}{ar_txt}")
+    done = [x for x in h[1:] if not x.get("error")]
+    err = next((x["error"] for x in h[1:] if x.get("error")), "")
+    ok, why = gate(story)
+    head = "" if ok else f"⛔ {why}. "
+    return (f"{head}Bot chấm khung: vòng đầu trung bình {h[0]['avg']}/10, sửa {len(done)} vòng"
+            + (f" (dừng vì lỗi: {err[:80]})" if err else "")
+            + f", còn {rv['low_lines']}/{rv['lines']} câu dưới {rv['pass']} điểm{drawn}{miss}{ar_txt}")
 
 
 def main(argv: list[str]) -> int:
