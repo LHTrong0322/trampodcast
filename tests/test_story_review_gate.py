@@ -67,3 +67,45 @@ def test_audience_flags_push_lines_into_redo():
                                                        {"n": 4, "why": "lạc đề", "fix": "logo/NVDA"}]})
     assert hit == [1, 4] and items[0]["score"] == 6.0 and items[1]["score"] == 5.0
     assert "lướt qua" in items[0]["issue"] and "Jensen" in items[0]["fix"]
+
+
+# 10/12 tối: Buffett ⛔ "GPT: Reading additional input from stdin..." che mất lỗi thật (Codex hết lượt), lỗi Gemini bị cắt mất
+def test_cli_err_takes_real_error_not_codex_banner():
+    banner = ("Reading additional input from stdin...\nOpenAI Codex v0.175.0\n--------\nworkdir: /tmp/x\nmodel: gpt-6.2-sol\n"
+              "--------\nuser\nchấm\nERROR: You’ve hit your usage limit. Try again at Dec 12th, 2026 1:03 PM.\n")
+    e = RV._cli_err("", banner)
+    assert e.startswith("ERROR: You’ve hit your usage limit") and "workdir" not in e
+
+
+def test_gemini_look_tries_next_model_and_reports_code(monkeypatch, tmp_path):
+    import io, json as _j, urllib.error, urllib.request
+    img = tmp_path / "a.jpg"
+    img.write_bytes(b"x")
+    monkeypatch.setenv("GEMINI_API_KEY", "k1")
+    monkeypatch.setenv("STORY_VISION_MODELS", "m-moi,m-cu")
+    seen = []
+
+    class R:
+        def __init__(self, b): self.b = b
+        def read(self): return self.b
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def fake(req, timeout=0):
+        seen.append(req.full_url.split("/models/")[1].split(":")[0])
+        if "m-moi" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 404, "nf", {}, io.BytesIO(b'{"error":{"message":"model not found"}}'))
+        txt = _j.dumps({"frames": [{"k": 1, "score": 9}], "need": []})
+        return R(_j.dumps({"candidates": [{"content": {"parts": [{"text": txt}]}}]}).encode())
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    got = RV._gemini_look("p", [img])
+    assert got["frames"][0]["k"] == 1 and seen == ["m-moi", "m-cu"]
+
+    def all404(req, timeout=0):
+        raise urllib.error.HTTPError(req.full_url, 404, "nf", {}, io.BytesIO(b'{"error":{"message":"model not found"}}'))
+    monkeypatch.setattr(urllib.request, "urlopen", all404)
+    try:
+        RV._gemini_look("p", [img])
+        assert False
+    except RuntimeError as ex:
+        assert "404: model not found" in str(ex)

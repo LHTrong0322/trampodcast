@@ -26,7 +26,7 @@ import dialogue as D
 import story as S
 
 PASS = 8
-ROUNDS = 5
+ROUNDS = int(os.getenv("STORY_ROUNDS", "5"))   # 10/12: STORY_ROUNDS=0 = chỉ chấm, không sửa khung (chấm lại khung đã dựng)
 GATE_LOW = 0.1   # 10/12: hơn 10% câu dưới PASS sau khi sửa = khung CHƯA ĐẠT (Trọng 10/12 chiều: NVIDIA nháp "quá tệ", siết từ 20% xuống 10%)
 PASS_OPEN = 9    # Trọng 10/12: "đoạn mở đầu thiếu hấp dẫn". Câu thuộc đoạn mở đầu (cú móc + lời hứa + lời chào) phải từ 9 điểm
 OPEN_SHORT = 3   # short không có thẻ chương: 3 câu đầu là đoạn mở đầu
@@ -199,6 +199,8 @@ def _sheets(items: list[dict], work: Path, wide: bool) -> list[Path]:
 def _gemini_look(prompt: str, files: list[Path]) -> dict:
     """Dự phòng chấm ảnh bằng Gemini Vision (chia lô 3 tờ duyệt mỗi lần để không quá tải payload)."""
     import base64
+    import time
+    import urllib.error
     import urllib.request
     keys = []
     for k in ("GEMINI_API_KEY", "INSIGHT_GEMINI_API_KEY", *(f"GEMINI_API_KEY{i}" for i in range(2, 10))):
@@ -211,6 +213,8 @@ def _gemini_look(prompt: str, files: list[Path]) -> dict:
             keys.append(v)
     if not keys:
         raise RuntimeError("không có GEMINI_API_KEY")
+    # 10/12: gemini-2.5-flash cũ có thể đã tắt; thử model chữ đang dùng ở key_check trước, đổi được qua STORY_VISION_MODELS
+    models = [m.strip() for m in os.getenv("STORY_VISION_MODELS", "gemini-3.8-flash,gemini-2.5-flash").split(",") if m.strip()]
     all_frames, all_need = [], []
     key_idx = 0
     for start in range(0, len(files), 3):
@@ -222,29 +226,49 @@ def _gemini_look(prompt: str, files: list[Path]) -> dict:
                            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode("utf-8")
         ok = False
         last_err = ""
-        for step in range(len(keys)):
-            key = keys[(key_idx + step) % len(keys)]
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-            try:
-                with urllib.request.urlopen(req, timeout=180) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                txt = "".join(p.get("text", "") for c in data.get("candidates") or []
-                              for p in (c.get("content") or {}).get("parts") or [])
-                m = re.search(r"\{.*\}", txt, re.S)
-                if m:
-                    got = json.loads(m.group(0))
-                    all_frames.extend(got.get("frames") or [])
-                    all_need.extend(got.get("need") or [])
-                    key_idx = (key_idx + step) % len(keys)
-                    ok = True
-                    break
-                last_err = f"không trả JSON: {txt[:120]}"
-            except Exception as ex:
-                last_err = str(ex)[:150]
+        for model in models:
+            for step in range(len(keys)):
+                key = keys[(key_idx + step) % len(keys)]
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+                try:
+                    with urllib.request.urlopen(req, timeout=180) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
+                    txt = "".join(p.get("text", "") for c in data.get("candidates") or []
+                                  for p in (c.get("content") or {}).get("parts") or [])
+                    m = re.search(r"\{.*\}", txt, re.S)
+                    if m:
+                        got = json.loads(m.group(0))
+                        all_frames.extend(got.get("frames") or [])
+                        all_need.extend(got.get("need") or [])
+                        key_idx = (key_idx + step) % len(keys)
+                        models = [model] + [x for x in models if x != model]   # lô sau thử model vừa chạy được trước
+                        ok = True
+                        break
+                    last_err = f"{model} không trả JSON: {txt[:100]}"
+                except urllib.error.HTTPError as ex:   # 10/12: in mã lỗi + lời Google, không chỉ "HTTP Error 404"
+                    try:
+                        msg = json.loads(ex.read().decode("utf-8")).get("error", {}).get("message", "")
+                    except Exception:
+                        msg = ""
+                    last_err = f"{model} {ex.code}: {msg[:100]}"
+                    if ex.code == 503:
+                        time.sleep(5)
+                except Exception as ex:
+                    last_err = f"{model}: {str(ex)[:100]}"
+            if ok:
+                break
         if not ok:
             raise RuntimeError(f"Gemini Vision (lô {start // 3 + 1}): {last_err}")
     return {"frames": all_frames, "need": all_need}
+
+
+def _cli_err(*outs: str) -> str:
+    """10/12: Codex in banner (model, workdir...) trước, lỗi thật ("hit your usage limit") nằm cuối. Lấy dòng lỗi, bỏ banner."""
+    text = "\n".join(o for o in outs if o)
+    hits = [ln.strip() for ln in text.splitlines() if re.search(r"error|limit|lượt|quota|denied|unauthor", ln, re.I)]
+    out = hits[-1] if hits else (text.strip().splitlines() or [""])[-1]
+    return re.sub(r"\s+", " ", out)[:160]
 
 
 def _look(prompt: str, files: list[Path]) -> dict:
@@ -255,7 +279,7 @@ def _look(prompt: str, files: list[Path]) -> dict:
             import preflight as PF
             return PF._claude(prompt, len(files))
         except Exception as ex:
-            errs.append(f"Claude: {str(ex)[:200]}")
+            errs.append(f"Claude: {_cli_err(str(ex))}")
     if shutil.which("codex"):
         work = Path(tempfile.mkdtemp(prefix="codex-look-"))
         last = work / "last.txt"
@@ -268,11 +292,11 @@ def _look(prompt: str, files: list[Path]) -> dict:
         m = re.search(r"\{.*\}", txt or "", re.S)
         if m:
             return json.loads(m.group(0))
-        errs.append(f"GPT: {(txt or r.stderr)[:200]}")
+        errs.append(f"GPT: {_cli_err(txt, r.stderr)}")
     try:
         return _gemini_look(prompt, files)
     except Exception as ex:
-        errs.append(str(ex)[:200])
+        errs.append(str(ex)[:220])
     raise RuntimeError("không có mô hình chấm ảnh: " + "; ".join(errs))
 
 
@@ -397,8 +421,8 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
     try:
         items, need = score(story, size, work / "v0")
     except Exception as ex:
-        log(f"   ! bot chấm khung lỗi ({str(ex)[:300]}), dựng tiếp bản đạo diễn")
-        story["review"] = {"error": str(ex)[:300]}
+        log(f"   ! bot chấm khung lỗi ({str(ex)[:700]}), dựng tiếp bản đạo diễn")
+        story["review"] = {"error": str(ex)[:700]}   # 10/12: 300 ký tự cắt mất lỗi Gemini (nhánh thứ 3)
         return story
     if not items:
         return story

@@ -1,0 +1,108 @@
+name: Chấm lại khung (chỉ chấm, không sửa, không dựng)
+
+# 10/12: bot chấm khung lỗi lúc làm nháp (Claude + GPT hết lượt) thì khung lưu ở drafts/ mang ⛔ "chưa được chấm" mãi.
+# Workflow này chấm lại đúng khung đó (STORY_ROUNDS=0: không đổi khung, video đã dựng vẫn khớp), gửi kết quả Telegram,
+# ghi điểm vào khung để lần dựng sau báo đúng. Không tốn lượt giọng.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "kịch bản đã duyệt, vd scripts/warren-buffett-approved.json"
+        required: true
+      hinh:
+        description: "khung cần chấm, vd drafts/warren-buffett-approved/hinh-long.json"
+        required: true
+      ask:
+        description: "mô hình chấm: để trống = Claude → GPT → Gemini; gpt = bỏ qua Claude"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frame-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+      GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+      GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+      GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+      GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+      GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+      GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+      GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+      GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      STORY_ROUNDS: "0"
+      STORY_ASK: ${{ github.event.inputs.ask }}
+      IN_SCRIPT: ${{ github.event.inputs.script }}
+      IN_HINH: ${{ github.event.inputs.hinh }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cài thư viện
+        run: |
+          pip install -q requests pyyaml pillow numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm i -g --silent @anthropic-ai/claude-code
+          if [ -n "$CODEX_AUTH_JSON" ]; then
+            npm i -g --silent @openai/codex || true
+            mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          fi
+
+      - name: Cài Remotion (chụp khung)
+        working-directory: remotion
+        run: npm ci --silent
+
+      - name: Chấm khung
+        run: |
+          python - <<'EOF'
+          import json, os
+          from pathlib import Path
+          import story_review as RV
+          import insight_publish as PB
+          hinh = Path(os.environ["IN_HINH"])
+          plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
+          story = json.loads(hinh.read_text(encoding="utf-8"))
+          before = json.dumps(story["lines"], ensure_ascii=False)
+          size = (1920, 1080) if "long" in hinh.name else (1080, 1920)
+          out = RV.review(plan, story, size, Path("frame-review"))
+          assert json.dumps(out["lines"], ensure_ascii=False) == before, "STORY_ROUNDS=0 mà khung bị đổi"
+          verdict = RV.summary(out)
+          print(verdict)
+          story["review"] = out.get("review")
+          if out.get("audience_review"):
+              story["audience_review"] = out["audience_review"]
+          hinh.write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
+          low = [x for h in (out.get("review") or {}).get("history") or [] for x in h.get("low") or []][:15]
+          detail = "\n".join(f"#{x['k']} {x['score']}đ: {x['issue'][:90]}" for x in low)
+          PB.tg_text((f"🔎 Chấm lại khung {hinh.parent.name} (chỉ chấm, không sửa)\n{verdict}\n{detail}")[:4000])
+          EOF
+
+      - name: Lưu điểm vào khung
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$IN_HINH"
+          git diff --cached --quiet && exit 0
+          git commit -m "Chấm lại khung $(dirname "$IN_HINH" | xargs basename) (frame-review)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
