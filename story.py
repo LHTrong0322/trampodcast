@@ -471,6 +471,59 @@ def _finish(props: dict, sfx_dir: Path) -> dict:
     return props
 
 
+def _fmt_srt_time(sec: float) -> str:
+    ms = int(round(max(0.0, sec) * 1000))
+    h, ms = divmod(ms, 3_600_000)
+    m, ms = divmod(ms, 60_000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def _split_caption(text: str, max_chars: int = 72) -> list[str]:
+    clean = " ".join(str(text or "").replace("\u2014", ",").replace("\u2013", ",").split())
+    if not clean:
+        return []
+    if len(clean) <= max_chars:
+        return [clean]
+    parts = [p.strip() for p in re.split(r"(?<=[.!?;:])\s+", clean) if p.strip()]
+    out: list[str] = []
+    for p in parts:
+        if len(p) <= max_chars:
+            out.append(p)
+            continue
+        cur = ""
+        for w in p.split():
+            if cur and len(cur) + 1 + len(w) > max_chars:
+                out.append(cur)
+                cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        if cur:
+            out.append(cur)
+    return out
+
+
+def write_srt(lines: list[dict], durs: list[float], gap: float, out_srt: Path) -> Path:
+    """Xuất file phụ đề mềm .srt chuẩn YouTube CC khớp đúng độ dài thực từng câu."""
+    out_srt.parent.mkdir(parents=True, exist_ok=True)
+    idx, t, blocks = 1, 0.0, []
+    for ln, d in zip(lines, durs):
+        dur = max(0.05, float(d))
+        segs = _split_caption(ln.get("text", ""))
+        if segs:
+            total_c = sum(len(s) for s in segs) or 1
+            cur = t
+            for k, s in enumerate(segs):
+                seg_d = dur * (len(s) / total_c)
+                end = t + dur if k == len(segs) - 1 else min(t + dur, cur + seg_d)
+                blocks.append(f"{idx}\n{_fmt_srt_time(cur)} --> {_fmt_srt_time(max(cur + 0.05, end))}\n{s}\n")
+                idx += 1
+                cur = end
+        t = round(t + dur + gap, 3)
+    out_srt.write_text("\n".join(blocks), encoding="utf-8")
+    return out_srt
+
+
 def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_voice"),
            size: tuple[int, int] = (1080, 1920)) -> dict:
     if plan.get("format") == "dialogue":   # kịch bản đối thoại của bot tin nóng: máy tự ghép cảnh (story_auto.py)
@@ -493,11 +546,12 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_v
     wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir, gap=GAP, natural=True)
     props = _finish(build_props(plan, durs, heard, audio=D._public(wav, f"story/{workdir.name}-voice.wav"), size=size), workdir)
     D._remotion(props, out)
+    srt_path = write_srt(plan["lines"], durs, GAP, out.with_suffix(".srt"))
     starts, t = [], 0.0   # giây bắt đầu từng câu (video dài cần để ghi mốc chương)
     for d in durs:
         starts.append(t)
         t = round(t + d + GAP, 3)
-    return {"path": out, "duration": props["duration"], "starts": starts}
+    return {"path": out, "srt": srt_path, "duration": props["duration"], "starts": starts}
 
 
 def main(argv: list[str]) -> int:

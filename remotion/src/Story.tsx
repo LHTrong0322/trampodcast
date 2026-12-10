@@ -76,7 +76,8 @@ const ThingView: React.FC<{th: Thing; W: number; H: number}> = ({th, W, H}) => {
     <div style={{position: 'absolute', left: th.x * W, top: th.y * H, height: h, zIndex: th.z ?? 1, opacity: o,
       transform: `translate(-50%, -100%) translate(${tx}px, ${ty + by}px) rotate(${r}deg) scale(${sc}) scaleY(${sy})`,
       transformOrigin: '50% 100%'}}>
-      <Img src={staticFile(th.src)} style={{height: h, transform: th.flip ? 'scaleX(-1)' : undefined}} />
+      <Img src={staticFile(th.src)} style={{height: h, transform: th.flip ? 'scaleX(-1)' : undefined,
+        filter: 'drop-shadow(0 14px 20px rgba(15, 18, 34, 0.34))'}} />
     </div>
   );
 };
@@ -106,18 +107,27 @@ const LabelView: React.FC<{lb: Label; W: number; H: number}> = ({lb, W, H}) => {
   );
 };
 
-// phông phủ kín khung; máy quay đẩy chậm vào (hoặc lùi ra) suốt cú hình
-const SceneView: React.FC<{s: SceneSpec; W: number; H: number; dur: number}> = ({s, W, H, dur}) => {
+// phông phủ kín khung; máy quay đẩy chậm vào (hoặc lùi ra) suốt cú hình. 15 giây Hook đầu đẩy mượt và có ánh sáng nổi bật hơn.
+const SceneView: React.FC<{s: SceneSpec; W: number; H: number; dur: number; isHook?: boolean}> = ({s, W, H, dur, isHook}) => {
   const {t} = useT();
   const p = Math.min(1, t / Math.max(0.5, dur));
-  const z = s.zoom === 'none' ? 1 : s.zoom === 'out' ? 1.12 - 0.1 * p : 1.02 + 0.1 * p;
+  const zoomAmp = isHook ? 0.13 : 0.1;
+  const z = s.zoom === 'none' ? (isHook ? 1 + 0.04 * p : 1) : s.zoom === 'out' ? 1.02 + zoomAmp * (1 - p) : 1.02 + zoomAmp * p;
+  const panX = isHook ? (s.zoom === 'out' ? 14 - 28 * p : -14 + 28 * p) : 0;
   const [fx, fy] = s.focus ?? [0.5, 0.6];
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: s.tint ?? '#DDE7FA'}}>
-      <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: `${fx * 100}% ${fy * 100}%`}}>
+      <AbsoluteFill style={{transform: `translateX(${panX}px) scale(${z})`, transformOrigin: `${fx * 100}% ${fy * 100}%`}}>
         {s.set ? <Img src={staticFile(s.set)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : null}
         {(s.things ?? []).map((th, i) => <ThingView key={i} th={th} W={W} H={H} />)}
       </AbsoluteFill>
+      {/* ánh sáng điện ảnh nhẹ ở rìa giúp nền có chiều sâu, nhân vật và chữ nổi bật hơn */}
+      <AbsoluteFill style={{
+        pointerEvents: 'none',
+        background: isHook
+          ? 'radial-gradient(ellipse at 50% 48%, rgba(255, 248, 225, 0.08) 0%, rgba(15, 20, 38, 0.28) 100%)'
+          : 'radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(15, 20, 38, 0.20) 100%)',
+      }} />
       {(s.labels ?? []).map((lb, i) => <LabelView key={i} lb={lb} W={W} H={H} />)}
     </AbsoluteFill>
   );
@@ -369,6 +379,13 @@ const LogoView: React.FC<{lg: Logo}> = ({lg}) => {
   );
 };
 
+// chuyển cảnh mượt nhanh (~4 khung hình) để đổi cảnh êm mắt, không cắt gắt
+const ShotFade: React.FC<{active: boolean; children: React.ReactNode}> = ({active, children}) => {
+  const {f} = useT();
+  const op = active ? interpolate(f, [0, 4], [0.25, 1], clamp) : 1;
+  return <AbsoluteFill style={{opacity: op}}>{children}</AbsoluteFill>;
+};
+
 export const Story: React.FC<StoryProps> = (p) => {
   useFonts();
   const {width: W, height: H} = useVideoConfig();
@@ -380,10 +397,12 @@ export const Story: React.FC<StoryProps> = (p) => {
     <AbsoluteFill style={{background: PAPER}}>
       {p.shots.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * p.fps)} durationInFrames={Math.max(1, Math.round(s.dur * p.fps))}>
-          {s.kind === 'board' ? <Board s={s} W={W} H={H} />
-            : s.kind === 'split' ? <Split s={s} W={W} H={H} />
-            : s.kind === 'subscribe' ? <Subscribe s={s} W={W} H={H} />
-            : <SceneView s={s} W={W} H={H} dur={s.dur} />}
+          <ShotFade active={i > 0}>
+            {s.kind === 'board' ? <Board s={s} W={W} H={H} />
+              : s.kind === 'split' ? <Split s={s} W={W} H={H} />
+              : s.kind === 'subscribe' ? <Subscribe s={s} W={W} H={H} />
+              : <SceneView s={s} W={W} H={H} dur={s.dur} isHook={s.start < 15} />}
+          </ShotFade>
         </Sequence>
       ))}
       {(p.cameos ?? []).map((c, i) => (
