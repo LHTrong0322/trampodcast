@@ -4,11 +4,13 @@ Luật dùng sổ: xem `QUY-TRINH-CHUNG.md` mục 8 và 9.
 - Nhận việc: thêm 1 dòng `ĐANG LÀM`, commit + push ngay. Xong/lỗi: sửa đúng dòng đó với kết quả THẬT.
 - Trạng thái dùng: `ĐANG LÀM`, `XONG`, `LỖI`, `CHỜ TRỌNG`, `CẦN SOÁT`, `CẦN CLAUDE`, `CẦN AG`, `TIẾP QUẢN`.
 - Dòng mới thêm lên TRÊN CÙNG bảng. Giờ là giờ Việt Nam.
+- Giữ sổ ngắn: dòng `XONG` cũ hơn 3 ngày chuyển xuống `PHOI-HOP-CU.md` (AI nào mở phiên thấy thì chuyển luôn).
 
 | Ngày giờ | Ai | Video / việc | Trạng thái | Ghi chú (run id, nguyên nhân, việc tiếp theo) |
 |---|---|---|---|---|
+| 10/12 19:00 | Claude | Sửa theo AG phản biện: cụm 3 câu cắt theo khoảng lặng (A3b); cửa khung báo ⛔ trong tin nháp (F1); đầu phiên đọc theo bảng | XONG | Repo AG nhớ `git pull`. Đề xuất F2 đến F4 chờ Trọng. |
 | 10/12 18:00 | Claude | Nối highlight_bot vào máy dựng Short; sửa nhap.py; cập nhật repo AG | XONG | `"highlight": true` trong kịch bản (QUY-TRINH-CHUNG.md Bước 3). Repo AG đã kéo tới 714524c. |
-| 10/12 18:00 | Claude | Bỏ câu miễn trừ khỏi mô tả YouTube 4 video tiết kiệm | ĐANG LÀM | Chạy social-schedule `update_seo` lần lượt 4 file. Caption Facebook chưa sửa được (DIEM-CAN-REVIEW E4). |
+| 10/12 18:00 | Claude | Bỏ câu miễn trừ khỏi mô tả YouTube 4 video tiết kiệm | XONG | update_seo thành công (run 48509265573, 48509457797, 48509652040 + s3). Caption Facebook chưa sửa được (DIEM-CAN-REVIEW E4). |
 | 10/12 17:00 | Claude | Warren Buffett: chạy lại NHÁP giọng free trên khung đã sửa (A2) | ĐANG LÀM | Run 48504285279 (commit dfb020e), 30 đến 90 phút, tự gửi Telegram. Trọng xem nháp, nhắn "duyệt nháp" thì chạy bản chính sau 15:00 ngày còn lượt (đã sửa lỗi câu ngắn A1). |
 | 10/12 16:45 | Claude | Triển khai DIEM-CAN-REVIEW: A1, A3, B1, B2, B5, C7, D2 | XONG | tts_qa câu ngắn, gộp 3 câu đọc lẻ khi lệch, SEO theo từng video + thẻ 3 lớp, label_style, bỏ câu miễn trừ trong mô tả, highlight_bot dùng Gemini chung. 10 test mới đều qua. AG: `git pull` rồi đọc lại QUY-TRINH-CHUNG.md mục 4, 5. |
 | 10/12 15:30 | Claude | Đồng bộ quy trình 2 AI | XONG | Tạo QUY-TRINH-CHUNG.md (nguồn luật duy nhất), sổ này, DIEM-CAN-REVIEW.md. Trọng chốt: nhãn chữ linh hoạt theo nội dung, Short dài theo khung AG, không đọc câu "không phải lời khuyên đầu tư". |

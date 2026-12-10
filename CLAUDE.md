@@ -13,7 +13,7 @@ Các mục dưới đây chỉ áp dụng cho phiên code có Trọng (sửa cod
 - Trọng (@Trong0322), không có nền code, làm theo kiểu vibe coding. Giải thích bằng tiếng Việt dễ hiểu, hướng dẫn từng bước rõ ràng.
 - Tuyệt đối không dùng dấu gạch dài (em dash, en dash) ở bất cứ đâu: code, comment, commit message, text video, caption. Dùng dấu phẩy hoặc dấu hai chấm.
 - Luật và quy trình làm video DÙNG CHUNG với Antigravity nằm ở `QUY-TRINH-CHUNG.md` (nguồn luật duy nhất, thắng HANDOFF.md khi lệch).
-  Đầu mỗi phiên làm video: đọc nó + `PHOI-HOP.md` (sổ phối hợp 2 AI) + `DIEM-CAN-REVIEW.md`. Luật mới Trọng chốt thì sửa ngay file đó.
+  Đầu mỗi phiên làm video: đọc theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file đó (không đọc hết mọi file). Luật mới Trọng chốt thì sửa ngay file đó.
 - Lịch sử quyết định cũ nằm ở `HANDOFF.md`: đọc khi cần bối cảnh.
 
 ## 2. Quy trình code: bộ agent-skills (addyosmani/agent-skills)

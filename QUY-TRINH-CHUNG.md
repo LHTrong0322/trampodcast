@@ -3,7 +3,15 @@
 Đây là NGUỒN LUẬT DUY NHẤT cho mọi AI làm video kênh Smart Penguin Insights (Claude Code, Antigravity, hoặc AI khác).
 Đồng bộ lần đầu 10/12/2026, gộp từ: ANTIGRAVITY.md (07/12), bộ nhớ của Claude, bàn giao của Antigravity (10/12).
 
-Đọc HẾT file này trước khi làm. Rồi đọc `PHOI-HOP.md` (ai đang làm gì) và `DIEM-CAN-REVIEW.md` (việc chờ Trọng chốt).
+ĐỌC GÌ, KHI NÀO (10/12: không đọc hết mọi file mỗi phiên, đỡ tốn credit):
+| Lúc | Đọc |
+|---|---|
+| Đầu MỌI phiên | Mục 1, 2, 11 của file này + các dòng `ĐANG LÀM` / `CHỜ TRỌNG` / `CẦN ...` trong `PHOI-HOP.md` (bỏ qua dòng `XONG`) |
+| Viết kịch bản | Mục 3 + Bước 0 đến 2 (mục 5) + `qc/qc_script.md` |
+| Dựng hình, nháp, bản chính | Mục 4 + Bước 3 đến 6 + `qc/qc_hinh.md` + `qc/kho_loi.md` |
+| SEO, đặt lịch | Bước 7 |
+| Sửa code | Mục 6, 12 |
+| Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
@@ -191,6 +199,10 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
 - Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).
 
+CỬA KHUNG (10/12): tin Telegram bản nháp giờ ghi kết quả bot chấm khung. Mở đầu bằng "⛔ KHUNG CHƯA ĐẠT" khi hơn 20% câu
+dưới 8 điểm, hoặc bot chấm không chạy được (vd Claude hết lượt). Thấy ⛔ thì AI KHÔNG được đề nghị Trọng "duyệt nháp":
+chạy nháp lại với `"fresh": true` khi Claude còn lượt, hoặc sửa đúng các khung bị chê.
+
 ## 6. Ghi chú kỹ thuật
 
 - Workflow dựng chỉ tự chạy khi `render-requests/*.json` đổi trên main. Đẩy file khác không kích hoạt gì.
@@ -227,7 +239,7 @@ phụ đề mềm `.srt`, âm lượng chuẩn -16 LUFS). Là PHÒNG THÍ NGHI�
 
 ```
 Bạn làm video cho kênh Smart Penguin Insights của tôi (Trọng). Repo: LHTrong0322/trampodcast.
-Trước khi làm: git pull, đọc HẾT QUY-TRINH-CHUNG.md, PHOI-HOP.md, DIEM-CAN-REVIEW.md và làm đúng luật trong đó.
+Trước khi làm: git pull, đọc QUY-TRINH-CHUNG.md theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file (không cần đọc hết) và làm đúng luật.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
