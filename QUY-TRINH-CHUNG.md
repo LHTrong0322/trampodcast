@@ -134,6 +134,11 @@ Ghi đè `render-requests/dung.json` (1 dòng):
 ```
 `visual`: `long` (16:9), `shorts` (9:16 cắt từ `shorts`), `story`, hoặc bỏ trống (khuôn đối thoại).
 Dài + short: chạy dài trước, xong mới chạy shorts. Chạy lại cùng kịch bản: đổi chữ trong `note`.
+Short do BOT chọn: thêm `"highlight": true` vào kịch bản (lúc ghi JSON ở Bước 2), rồi chạy `"visual": "shorts"`. Bot khán giả khó tính
+chọn tối đa 3 Short bằng cách ghép các câu ĐÃ DUYỆT (không viết chữ mới), mỗi Short 30 đến 150 giây, đạt từ 8 điểm ở cả 4 tiêu chí
+(hook 3 giây, dễ hiểu, giá trị, giữ chân). Bản chính dùng ĐÚNG các Short của bản nháp, không chọn lại.
+Xem trước trên Mac: `python3 highlight_bot.py scripts/<ten>-approved.json` (chỉ in đề xuất, không sửa file).
+Không có `"highlight"` thì vẫn dựng theo `shorts` (số phần) như cũ.
 ```bash
 git add scripts/<ten>-draft.md scripts/<ten>-approved.json render-requests/dung.json
 git commit -m "[AG] Nháp giọng free: <tên video>"      # Claude dùng tiền tố [Claude]
@@ -270,6 +275,8 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
    Trạng thái sau khi đăng: `scripts/posts/<tag>.state.json`.
 
 ### Bot chọn highlight cắt Short
-- `highlight_bot.py`: Gemini đóng vai khán giả khó tính, đọc transcript có mốc giây, chọn 3 đến 4 đoạn 30 đến 150 giây.
-  Chỉ giữ đoạn đạt từ 8 điểm ở CẢ 4 tiêu chí `hook_3s`, `de_hieu`, `gia_tri`, `giu_chan`. Hiện CHƯA được nối vào workflow nào
-  (xem DIEM-CAN-REVIEW.md mục C7).
+- `highlight_bot.py`: Gemini đóng vai khán giả khó tính, đọc lời đã duyệt đánh số từng câu, chọn tối đa 3 Short (khoảng câu,
+  30 đến 150 giây). Chỉ giữ Short đạt từ 8 điểm ở CẢ 4 tiêu chí `hook_3s`, `de_hieu`, `gia_tri`, `giu_chan`, không trùng câu.
+  Nối vào `story_long.render_shorts` qua `"highlight": true` (ghi vào `short_scripts`, `shorts`, `short_titles`).
+- `nhap.py`: dấu kịch bản bỏ qua trường SEO (`seo_*`, `hashtags`, `highlight`, `description`, `pinned_comment`), nên thêm SEO
+  sau bản nháp không làm mất khung. Lưu nháp short không xoá khung video dài.

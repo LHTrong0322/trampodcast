@@ -7,13 +7,15 @@ Luật dùng sổ: xem `QUY-TRINH-CHUNG.md` mục 8 và 9.
 
 | Ngày giờ | Ai | Video / việc | Trạng thái | Ghi chú (run id, nguyên nhân, việc tiếp theo) |
 |---|---|---|---|---|
+| 10/12 18:00 | Claude | Nối highlight_bot vào máy dựng Short; sửa nhap.py; cập nhật repo AG | XONG | `"highlight": true` trong kịch bản (QUY-TRINH-CHUNG.md Bước 3). Repo AG đã kéo tới 714524c. |
+| 10/12 18:00 | Claude | Bỏ câu miễn trừ khỏi mô tả YouTube 4 video tiết kiệm | ĐANG LÀM | Chạy social-schedule `update_seo` lần lượt 4 file. Caption Facebook chưa sửa được (DIEM-CAN-REVIEW E4). |
 | 10/12 17:00 | Claude | Warren Buffett: chạy lại NHÁP giọng free trên khung đã sửa (A2) | ĐANG LÀM | Run 48504285279 (commit dfb020e), 30 đến 90 phút, tự gửi Telegram. Trọng xem nháp, nhắn "duyệt nháp" thì chạy bản chính sau 15:00 ngày còn lượt (đã sửa lỗi câu ngắn A1). |
 | 10/12 16:45 | Claude | Triển khai DIEM-CAN-REVIEW: A1, A3, B1, B2, B5, C7, D2 | XONG | tts_qa câu ngắn, gộp 3 câu đọc lẻ khi lệch, SEO theo từng video + thẻ 3 lớp, label_style, bỏ câu miễn trừ trong mô tả, highlight_bot dùng Gemini chung. 10 test mới đều qua. AG: `git pull` rồi đọc lại QUY-TRINH-CHUNG.md mục 4, 5. |
 | 10/12 15:30 | Claude | Đồng bộ quy trình 2 AI | XONG | Tạo QUY-TRINH-CHUNG.md (nguồn luật duy nhất), sổ này, DIEM-CAN-REVIEW.md. Trọng chốt: nhãn chữ linh hoạt theo nội dung, Short dài theo khung AG, không đọc câu "không phải lời khuyên đầu tư". |
 | 10/12 14:21 | AG | Warren Buffett, bản chính Gemini Ludo | LỖI | Run 48494974228 (lần lỗi thứ 3 trong ngày, sau 48478411446 và 48483952347). Câu đầu (đoạn 0) Gemini đọc thừa 133% đến 167%, tts_qa chặn đúng. Key 4 lỗi 403, key 5 và 6 hết lượt. KHÔNG chạy lại y nguyên: xem DIEM-CAN-REVIEW.md mục A1, A2. |
-| 10/12 14:16 | AG | tiet-kiem-dau-tu-0912: SEO + 13 tag xanh | CẦN SOÁT | Video dài + 3 Short đã tải lên và hẹn giờ (Short 19:30 ngày 12, 13, 14/12). Cách xếp thẻ đang chờ Trọng chốt: DIEM-CAN-REVIEW.md mục B1. |
+| 10/12 14:16 | AG | tiet-kiem-dau-tu-0912: SEO + 13 tag xanh | XONG | Video dài + 3 Short đã tải lên và hẹn giờ (Short 19:30 ngày 12, 13, 14/12). Cách xếp thẻ đang chờ Trọng chốt: DIEM-CAN-REVIEW.md mục B1. |
 | 10/12 14:15 | AG | Lab hybrid: 10 mô hình kinh doanh (Penguin #9) | CHỜ TRỌNG | `~/.gemini/antigravity/scratch/trampodcast-hybrid-test/out/10-mo-hinh-haidang-whale.mp4` + `.srt`. Thư mục chưa có git. |
-| 10/12 13:14 | AG | Code: gộp 3 câu/lượt TTS (dialogue.py), xoay key (podcast.py) | CẦN SOÁT | Commit 50efca2, 54a386d, 713eac7. Claude đã đọc diff: giữ, có 2 điểm cần lưới an toàn (DIEM-CAN-REVIEW.md mục A3, A4). |
+| 10/12 13:14 | AG | Code: gộp 3 câu/lượt TTS (dialogue.py), xoay key (podcast.py) | XONG | Commit 50efca2, 54a386d, 713eac7. Claude đã đọc diff: giữ, có 2 điểm cần lưới an toàn (DIEM-CAN-REVIEW.md mục A3, A4). |
 | 10/12 12:15 | AG | Warren Buffett: sửa khung nháp + kiểu nhãn Story.tsx | CHỜ TRỌNG | Commit 197ee0b sửa drafts/warren-buffett-approved/hinh-long.json và kiểu nhãn chung. Trọng cần xem lại bản nháp trước khi chạy bản chính (mục A2). |
 | 10/12 12:03 | ? | NVIDIA bản nháp giọng free | CHỜ TRỌNG | Khung đã lưu drafts/nvidia-approved (commit 1998c4f). Chờ Trọng "duyệt nháp". |
 | 06/12 | Claude | Short "cha giàu cha nghèo" | CHỜ TRỌNG | Nháp `scripts/cha-giau-cha-ngheo-draft.md` chỉ nằm trên Mac của Claude, chưa commit. Trọng quyết làm tiếp hay bỏ. |

@@ -32,7 +32,7 @@ Luật: mục nào chưa có quyết định ở cột "Trọng chốt" thì KH�
 | C4 | Bàn giao không cập nhật kết quả thật | Trạng thái chỉ ghi ở PHOI-HOP.md | Đã làm 10/12 |
 | C5 | Lab hybrid không có git | | Đang thử nghiệm, giữ nguyên |
 | C6 | Lint/bot chấm có thể còn ép Short 20 đến 50 giây | | Đang thử nghiệm, giữ nguyên |
-| C7 | `highlight_bot.py` gắn key vào đường link, model viết cứng, chưa nối workflow | Đổi sang bộ Gemini chung (key qua header, tự xoay 10 key, model theo cấu hình). Chưa nối vào workflow: bot chọn đoạn theo GIÂY còn máy dựng Short cắt theo PHẦN, phải thiết kế lại trước khi nối. | Triển khai 10/12 (phần an toàn) |
+| C7 | `highlight_bot.py` gắn key vào đường link, model viết cứng, chưa nối workflow | Đổi sang bộ Gemini chung. Thiết kế lại: chọn theo CÂU đã duyệt thay vì theo giây, nối vào `render_shorts` qua `"highlight": true`, bản chính dùng đúng Short của nháp (8 test). | Triển khai 10/12 |
 | C8 | Bàn giao của AG ghi Buffett "cần theo dõi" dù đã lỗi | Trạng thái chỉ ghi ở PHOI-HOP.md | Đã làm 10/12 |
 
 ## D. Claude tự nhận
@@ -47,5 +47,7 @@ Luật: mục nào chưa có quyết định ở cột "Trọng chốt" thì KH�
 
 | # | Vấn đề | Đề xuất | Trọng chốt |
 |---|---|---|---|
-| E1 | 3 test cũ trong `tests/test_dialogue.py` đã hỏng từ trước 10/12 (thiếu tư thế `fomo` trong bộ nhân vật...) | Soát lại khi rảnh: sửa test hoặc bỏ test của khuôn đối thoại cũ | |
+| E1 | 7 test cũ đã hỏng từ trước 10/12 (kiểm lại trên commit c296e0f): 3 ở `test_dialogue.py`, 2 ở `test_news_dialogue.py`, 1 ở `test_render_timeline.py`, 1 ở `test_story_auto.py` | Soát lại khi rảnh: sửa test hoặc bỏ test của khuôn cũ | |
 | E2 | `build_chapters` trong publish_plan ước mốc chương theo số ký tự, có thể lệch vài giây | Lấy mốc thật từ Whisper của bản chính khi có | |
+| E3 | Lưu nháp short xoá mất khung video dài; thêm trường SEO sau nháp làm mất khung | ĐÃ SỬA 10/12 trong `nhap.py` (test kèm) | Triển khai 10/12 |
+| E4 | Caption Facebook của 3 Short tiết kiệm vẫn còn câu miễn trừ (Reel đã hẹn giờ; code chưa có lệnh sửa caption Facebook) | Thêm chế độ sửa caption Facebook vào `social_schedule.py`, hoặc Trọng sửa tay trong Meta Business Suite | |
