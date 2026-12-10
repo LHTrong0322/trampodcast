@@ -84,6 +84,33 @@ def main() -> int:
     hook = str(plan.get("hook", "")).replace("\u2014", "-").replace("\u2013", "-")
     series = str(plan.get("video_series") or "Tư duy làm giàu")
 
+    tags = [
+        "tài chính cá nhân",
+        "tự do tài chính",
+        "đầu tư tài chính",
+        "quản lý tài chính cá nhân",
+        "cách quản lý tiền bạc",
+        "tiết kiệm hay đầu tư",
+        "lãi suất kép",
+        "thu nhập thụ động",
+        "đầu tư cho người mới",
+        "kiến thức tài chính",
+        "quỹ dự phòng",
+        "tiết kiệm tiền",
+        "làm giàu thông minh",
+        "tư duy tài chính",
+        series,
+        "Smart Penguin Insights",
+    ]
+    # Loại bỏ tag quá ngách / trùng và giữ tổng <= 460 ký tự theo chuẩn vidIQ cho kênh mới
+    seen, clean_tags, total_len = set(), [], 0
+    for tg in tags:
+        lo = tg.lower().strip()
+        if lo and lo not in seen and len(tg.split()) <= 6 and total_len + len(tg) + 1 <= 460:
+            seen.add(lo)
+            clean_tags.append(tg)
+            total_len += len(tg) + 1
+
     post_obj = {
         "tag": args.tag,
         "approved_by": f"Trọng duyệt đăng {when_vn:%d/%m %H:%M} (VN)",
@@ -93,12 +120,16 @@ def main() -> int:
             "playlist": series,
             "title": title,
             "description": (
-                f"{hook}{chap_txt}{src_txt}\n\n"
-                "⚠️ Nội dung chia sẻ kiến thức và tư duy tài chính cá nhân, không phải lời khuyên đầu tư.\n"
+                f"{hook} Trong video quản lý tài chính cá nhân này, chúng ta cùng phân tích sâu cách kết hợp tiết kiệm tiền, xây dựng quỹ dự phòng và đầu tư tài chính hưởng lãi suất kép để hướng tới tự do tài chính bền vững."
+                f"\n\n📌 BẠN SẼ HỌC ĐƯỢC GÌ TRONG VIDEO NÀY?\n"
+                f"- Cách quản lý tiền bạc thông minh và tránh bẫy chi tiêu khiến người trẻ mãi trắng tay.\n"
+                f"- Tư duy tài chính và chiến lược tái đầu tư tạo thu nhập thụ động dài hạn.{chap_txt}{src_txt}\n\n"
+                "🔔 ĐĂNG KÝ kênh Smart Penguin Insights để nhận thêm kiến thức tài chính cá nhân mỗi tuần.\n"
+                "⚠️ Nội dung chia sẻ kiến thức tài chính cá nhân, không phải lời khuyên đầu tư.\n"
                 "🐧 Smart Penguin Insights · @Trong0322\n\n"
-                "#taichinhcanhan #dautu #tuduylamgiau #smartpenguininsights"
+                "#taichinhcanhan #tudotaichinh #daututaichinh #laikep #kienthuctaichinh"
             ),
-            "tags": [series, "tài chính cá nhân", "đầu tư cho người mới", "Smart Penguin Insights"],
+            "tags": clean_tags,
             "thumb": args.thumb or f"scripts/posts/thumbs/{args.tag}.jpg",
             "comment_at": cmt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         },
