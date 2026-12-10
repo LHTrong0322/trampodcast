@@ -20,7 +20,7 @@ Luật: mục nào chưa có quyết định ở cột "Trọng chốt" thì KH�
 | B2 | Kiểu nhãn chữ bị cứng 1 kiểu nền tối | Trường `label_style` (`clean` mặc định / `sticker` kiểu Lóng), từng nhãn tự chọn được. Đã dựng thử ảnh tĩnh cả 2 kiểu. "Vibe OG" là câu chữ, không phải khung. | Linh hoạt, font sạch đẹp (10/12) |
 | B3 | Lab hybrid dùng 1 nhân vật + phông lặp | Giữ làm lab (QUY-TRINH-CHUNG.md mục 7) | Giữ làm lab |
 | B4 | Lab hybrid có `ai_video.py` gọi fal.ai / Veo (tốn tiền) | Cấm chạy khi Trọng chưa OK ngân sách (mục 7) | Giữ luật cấm |
-| B5 | Câu "không phải lời khuyên đầu tư" trong mô tả YouTube | Bỏ khỏi `publish_plan.py`, `insight_publish.py`, bỏ nhắc trong `compliance.py`. Video tiết kiệm đã hẹn giờ vẫn còn câu cũ: sửa trên YouTube cần lệnh `update_seo`, chờ Trọng OK. | Bỏ (10/12) |
+| B5 | Câu "không phải lời khuyên đầu tư" trong mô tả YouTube | Trọng chốt lại 10/12 (sau phản biện AG): 1 dòng nhỏ cuối mô tả, không đọc lên. `publish_plan.py`, `insight_publish.py` tự thêm, `compliance.py` nhắc nếu thiếu. 4 video tiết kiệm đã cập nhật. | Triển khai 10/12 |
 
 ## C. Phối hợp, quy trình
 
@@ -50,7 +50,7 @@ Luật: mục nào chưa có quyết định ở cột "Trọng chốt" thì KH�
 | E1 | 7 test cũ đã hỏng từ trước 10/12 (kiểm lại trên commit c296e0f): 3 ở `test_dialogue.py`, 2 ở `test_news_dialogue.py`, 1 ở `test_render_timeline.py`, 1 ở `test_story_auto.py` | Soát lại khi rảnh: sửa test hoặc bỏ test của khuôn cũ | |
 | E2 | `build_chapters` trong publish_plan ước mốc chương theo số ký tự, có thể lệch vài giây | Lấy mốc thật từ Whisper của bản chính khi có | |
 | E3 | Lưu nháp short xoá mất khung video dài; thêm trường SEO sau nháp làm mất khung | ĐÃ SỬA 10/12 trong `nhap.py` (test kèm) | Triển khai 10/12 |
-| E4 | Caption Facebook của 3 Short tiết kiệm vẫn còn câu miễn trừ (Reel đã hẹn giờ; code chưa có lệnh sửa caption Facebook) | Thêm chế độ sửa caption Facebook vào `social_schedule.py`, hoặc Trọng sửa tay trong Meta Business Suite | |
+| E4 | Caption Facebook của 3 Short tiết kiệm | Không cần sửa nữa: caption Facebook vẫn có câu miễn trừ, hợp với luật mới | Xong 10/12 |
 | A3b | AG phản biện: cụm 3 câu nghe lệch số chữ thì đọc lẻ cả 3 (tốn 1 + 3 = 4 lượt) | ĐÃ SỬA 10/12: cắt theo khoảng lặng giữa câu, Whisper nghe lại TỪNG đoạn, chỉ câu lỗi mới đọc lẻ (thường 1 lượt, tệ nhất 2) | Triển khai 10/12 |
 | F1 | NVIDIA nháp 10/12: bot chấm khung vòng đầu 5,2/10, 121/129 câu dưới 8, vòng sửa lỗi vì Claude hết lượt, vậy mà tin nháp vẫn như thường | ĐÃ SỬA: cửa khung (`story_review.gate`), tin Telegram mở đầu ⛔ KHUNG CHƯA ĐẠT + lý do | Triển khai 10/12 |
 | F2 | Điểm khung vòng đầu thấp (5,2/10) trùng lúc rút gọn 80% danh mục đồ nghề trong lời đạo diễn (9/12) và lúc đạo diễn chạy bằng GPT thay Claude | Đề xuất: đo lại 1 nháp với danh mục đầy đủ, so điểm vòng đầu; nếu cao hơn thì lọc danh mục theo CẢNH (từng phần) thay vì cắt cứng 80% | |

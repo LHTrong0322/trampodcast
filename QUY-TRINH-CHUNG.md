@@ -57,7 +57,8 @@ mà không phải giải thích lại gì.
 - Cấm từ mồi scam: x100 chắc chắn, giveaway, gửi coin nhận lại, airdrop miễn phí, lãi đảm bảo.
 - Không hô hào mua bán.
 - Câu "không phải lời khuyên đầu tư": KHÔNG đọc lên. Chỉ hiện chữ trên màn kết like + đăng ký (Trọng chốt lại 10/12).
-  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc. Mô tả YouTube cũng KHÔNG ghi câu này (Trọng chốt 10/12).
+  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc. Mô tả YouTube: 1 dòng NHỎ ở cuối
+  "Nội dung chia sẻ kiến thức, không phải lời khuyên đầu tư." (Trọng chốt lại 10/12 sau phản biện của AG; `publish_plan.py` tự thêm).
 - Kịch bản viết chữ số (phụ đề hiện `9`), máy đọc tự chuyển số sang chữ (`vi_num.py`).
 - Câu ngắn, ví dụ đời thường, câu hỏi bắc cầu giữa các phần. Mỗi câu mang 1 điều mới, câu lặp/đệm thì bỏ.
 
