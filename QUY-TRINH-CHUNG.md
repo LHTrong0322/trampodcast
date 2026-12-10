@@ -49,7 +49,8 @@ mà không phải giải thích lại gì.
 - Cấm từ mồi scam: x100 chắc chắn, giveaway, gửi coin nhận lại, airdrop miễn phí, lãi đảm bảo.
 - Không hô hào mua bán.
 - Câu "không phải lời khuyên đầu tư": KHÔNG đọc lên. Chỉ hiện chữ trên màn kết like + đăng ký (Trọng chốt lại 10/12).
-  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc.
+  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc. (Riêng mô tả YouTube: `compliance.py` hiện nhắc
+  nên có câu này trong mô tả; giữ hay bỏ đang chờ Trọng chốt, DIEM-CAN-REVIEW.md mục B5.)
 - Kịch bản viết chữ số (phụ đề hiện `9`), máy đọc tự chuyển số sang chữ (`vi_num.py`).
 - Câu ngắn, ví dụ đời thường, câu hỏi bắc cầu giữa các phần. Mỗi câu mang 1 điều mới, câu lặp/đệm thì bỏ.
 
@@ -231,3 +232,36 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Lời đọc trong JSON khớp từng chữ bản Trọng duyệt; khung bản chính khớp bản nháp Trọng đã xem.
 - [ ] Chỉ commit file của việc này, có tiền tố [Claude]/[AG]; PHOI-HOP.md đã ghi kết quả thật.
 - [ ] Không đăng gì lên mạng xã hội khi chưa có lệnh.
+
+## 12. Phụ lục kỹ thuật (Antigravity soạn 10/12, Claude đã đối chiếu code)
+
+### Remotion
+- `remotion/render.mjs`: `node render.mjs props.json out.mp4`. h264, crf 20. `ONLY_FRAMES="3,40,90"` chỉ xuất ảnh tĩnh để kiểm nhanh.
+- `remotion/lint.mjs`: `node lint.mjs props.json out.json 0.5`, dựng thử mỗi 0,5 giây, bắt chữ đè, tràn, bị che, từ mồ côi.
+- 8 composition trong `remotion/src/Root.tsx`: `Story` (khuôn chính kiểu Lóng, 16:9 và 9:16), `Dialogue`, `Insight`, `InsightShort`
+  (khuôn cũ), `Thumb`, `ShortThumb` (ảnh bìa), `HookImpact`, `EndCard`.
+- `Story.tsx`: 4 loại cú hình `scene` (phông + `things` + `labels`), `board` (bảng giấy, layout `single`/`row`/`list`/`steps`),
+  `split` (2 cảnh trên/dưới), `subscribe` (màn like + đăng ký). Toạ độ `x`, `y`, `h` từ 0 đến 1, nhân vật neo ở chân.
+  `anim`: pop/left/right/up/drop/none. `idle`: breathe/bounce/shake/float/none (bỏ nhảy mạnh từ 09/12).
+  Vùng an toàn: Short `SAFE_R = 130`, `SAFE_B = 380`; video dài 60 và 110. Lớp phủ: `cameos`, `logos` (`"id": "logo/SPX"`).
+- Trường `"at"` của món/nhãn phải là cụm chữ NGUYÊN VĂN trong câu; Whisper đo giây thật của cụm đó để bật món đúng lúc.
+
+### Kho tài nguyên
+- `assets/kit/kit.json` (danh mục), `props/` (khoảng 545 đạo cụ), `sets/` (khoảng 155 phông 9:16), `sets_wide/` (khoảng 156 phông 16:9),
+  `usage.json` (lịch sử dùng phông để tránh lặp), `style_sheet.png` (mẫu nét vẽ cho `draw_kit.py`).
+- `assets/cast/` nhân vật (có `talk/<pose>_closed.png`), `assets/mascot/` Smart Penguin, `assets/logos/` logo thật,
+  `assets/voices/` mẫu giọng, `assets/posts/<tag>/` ảnh bìa Short.
+
+### File JSON chuẩn
+1. Kịch bản: `scripts/<ten>-approved.json` (khuôn: `scripts/TEMPLATE-approved.json`). Có thể thêm `hook_stat`, `hook_label`,
+   `hook_beats`, `agenda_label`, và trong mỗi phần `quote`, `beats` (`{"at": "...", "type": "bignum"|"compare"|"statement", ...}`).
+2. Khung đạo diễn đã chốt: `drafts/<ten>-approved/hinh-long.json` + `meta.json` (`script`, `fingerprint`, `visual`).
+   Đây là thứ Trọng duyệt ở bản nháp: KHÔNG sửa tay rồi chạy bản chính (mục 5, Bước 6).
+3. Kế hoạch đăng: `scripts/posts/<tag>.json` (khối `youtube`: `publish_at` UTC, `playlist`, `title`, `description` có mục lục,
+   `tags`, `thumb`, `comment_at`) và `<tag>-s1.json` (thêm khối `facebook`; mô tả YouTube dùng `{LONG_URL}` để tự điền link video dài).
+   Trạng thái sau khi đăng: `scripts/posts/<tag>.state.json`.
+
+### Bot chọn highlight cắt Short
+- `highlight_bot.py`: Gemini đóng vai khán giả khó tính, đọc transcript có mốc giây, chọn 3 đến 4 đoạn 30 đến 150 giây.
+  Chỉ giữ đoạn đạt từ 8 điểm ở CẢ 4 tiêu chí `hook_3s`, `de_hieu`, `gia_tri`, `giu_chan`. Hiện CHƯA được nối vào workflow nào
+  (xem DIEM-CAN-REVIEW.md mục C7).

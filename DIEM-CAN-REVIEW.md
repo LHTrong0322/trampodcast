@@ -21,6 +21,7 @@ Sửa xong mục nào thì ghi commit vào cột đó và thêm dòng vào PHOI-
 | B2 | Kiểu nhãn chữ hiện đang cứng 1 kiểu "OG" nền tối cho MỌI video (commit 197ee0b sửa `remotion/src/Story.tsx`), trái với quyết định "linh hoạt theo nội dung" | Thêm 1 trường kiểu nhãn (vd `label_style: "long"` hoặc `"og"`) cho bot đạo diễn chọn theo nội dung, mặc định theo tông video. | |
 | B3 | Lab hybrid dùng 1 nhân vật cố định + phông/bảng lặp, ít "mỗi câu 1 hình riêng, đúng logo" | Giữ làm lab. Chỉ đưa vào repo chính phần hay (phụ đề mềm .srt, âm lượng -16 LUFS) sau khi Trọng xem video. | |
 | B4 | Lab hybrid có `ai_video.py` gọi fal.ai / Veo (tốn tiền thật) | Cấm chạy khi Trọng chưa OK ngân sách. | |
+| B5 | Câu "không phải lời khuyên đầu tư" trong MÔ TẢ YouTube: `compliance.py` đang nhắc phải có (luật 26/11), còn Trọng chốt 10/12 "chỉ xuất hiện ở màn like + sub" | Đề xuất GIỮ 1 dòng ngắn cuối mô tả (người xem không nghe thấy, chỉ giúp an toàn với bộ lọc YouTube niche crypto). Trọng chốt giữ hay bỏ. | |
 
 ## C. Phối hợp, quy trình
 
@@ -31,6 +32,8 @@ Sửa xong mục nào thì ghi commit vào cột đó và thêm dòng vào PHOI-
 | C3 | Sửa `podcast.py` (vùng đỏ 5:00 sáng) không báo rủi ro trước | Luật vùng đỏ mục 2.6 QUY-TRINH-CHUNG.md. Thay đổi 54a386d nhỏ và hợp lý, đề xuất GIỮ. | |
 | C4 | Bàn giao của AG không cập nhật kết quả thật (Buffett đã lỗi, vẫn ghi "cần theo dõi") | Kết quả ghi vào PHOI-HOP.md, không ghi vào file riêng của 1 AI | Đã làm 10/12 |
 | C5 | Lab hybrid không có git, mất máy là mất code | `git init` trong thư mục lab, hoặc đưa vào repo chính dưới `lab/` (không đụng pipeline) | |
+| C7 | `highlight_bot.py` (chọn đoạn cắt Short) viết xong nhưng chưa nối vào workflow nào, nên chưa chạy thật. Ngoài ra nó gắn key Gemini vào đường link (`?key=`), dễ lộ key trong log; code khác dùng header. Model `gemini-2.5-flash` viết cứng. | Nối vào bước `visual: "shorts"` sau khi Trọng duyệt; đổi sang gửi key qua header và dùng chung bộ xoay key. | |
+| C8 | Bàn giao bổ sung của AG vẫn ghi Buffett "cần theo dõi" dù đã lỗi 3 lần | Từ nay trạng thái chỉ ghi ở PHOI-HOP.md | Đã làm 10/12 |
 | C6 | Short dài tới 150 giây (Trọng đã chốt theo AG) nhưng `video_lint.py` / luật cũ trong HANDOFF.md có thể còn ép 20 đến 50 giây | Soát lint và các bot chấm cho khớp con số mới | |
 
 ## D. Claude tự nhận
