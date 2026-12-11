@@ -3059,6 +3059,26 @@
       "vi": "penguin DJ (tím nhạt, tai nghe xanh neon, dây chuyền bạc, áo trắng)",
       "en": "a flat vector NFT-style Pudgy penguin portrait, lavender purple body, giant neon green headphones, silver chain, white jacket, one flipper raised: DJ, music, party, hype, trend",
       "person": true
+    },
+    "pudgy_v_emperor": {
+      "vi": "penguin hoàng đế (xanh nhạt, vòng nguyệt quế vàng, áo choàng xanh lá)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, light blue body, gold laurel wreath on the head, green emperor cape with a gold clasp: king, emperor, winner, dominance, all-time high",
+      "person": true
+    },
+    "pudgy_v_bank_guard": {
+      "vi": "penguin bảo vệ ngân hàng (xám, mũ lưỡi trai navy có huy hiệu vàng, đồng phục navy)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, navy security guard peaked cap with a gold badge, navy uniform with a gold star on the shoulder: bank security, regulator, police, protection, custody",
+      "person": true
+    },
+    "pudgy_v_astronaut": {
+      "vi": "penguin phi hành gia (nâu, mũ kính trong suốt có đồng xu vàng phản chiếu)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, chocolate brown body, clear glass astronaut helmet with a gold coin reflection: to the moon, price pump, space, big gains",
+      "person": true
+    },
+    "pudgy_v_accountant": {
+      "vi": "penguin kế toán (đen, kính che nắng xanh lá, dây đeo đỏ, cầm máy tính vàng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, black body, green accountant visor, red suspenders over a white shirt, holding a gold calculator: accounting, tax, budgeting, counting numbers, bookkeeping",
+      "person": true
     }
   },
   "cameos": {
