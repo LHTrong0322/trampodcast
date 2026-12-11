@@ -39,17 +39,24 @@ STYLE = {
     "sg": ("Ludo, host of a premium Vietnamese business podcast. Deep, warm, composed and confident. Educated urban "
            "Saigon accent, polished and modern, no countryside coloring. Measured pace, about 160 words per minute, "
            "steady intonation. English crypto terms pronounced naturally in English."),
-    # Trọng 23/11: giọng KOL phải giọng Bắc chuẩn, nghiêm túc hơn, không nhại giọng miền Tây/miền Nam
-    "kol": ("Ludo, a respected young Vietnamese finance and crypto KOL. Confident, credible and serious, calm authority, "
-            "never playful, never salesy. Standard Northern Vietnamese (Hanoi) accent, crisp and polished, "
-            "absolutely no Southern or Mekong accent. About 165 words per minute, firm sentence endings. English crypto terms pronounced naturally in English. Project and token names "
-            "(Aave, Hype, Uni, Virtual, Ena...) are read smoothly as ONE word, never spelled out letter by letter."),
-    # Trọng 11/12: bản kể chuyện giàu cảm xúc hơn, nhấn nhá đúng nhịp hook, số liệu và cú bẻ lái nhưng vẫn giữ chất giọng Bắc chuẩn đáng tin
-    "kol_story": ("Ludo, a respected Vietnamese finance documentary storyteller. Standard Northern Vietnamese (Hanoi) accent, "
-                  "crisp and polished, absolutely no Southern or Mekong accent. Engaging documentary cadence around 165 words per minute: "
-                  "build sharp curiosity on opening hooks, clearly emphasize shocking numbers and contrasts, pause briefly before twists "
-                  "like 'Nhưng khoan đã', and shift to a warm, reflective tone on life lessons. Firm, clean sentence endings. "
-                  "English brand and finance terms pronounced naturally in English."),
+    # Bản kol cũ (trước 11/12): giữ lại để kho cache cũ vẫn khớp 100%, không tốn lượt đọc lại câu đã có
+    "_kol_legacy": ("Ludo, a respected young Vietnamese finance and crypto KOL. Confident, credible and serious, calm authority, "
+                    "never playful, never salesy. Standard Northern Vietnamese (Hanoi) accent, crisp and polished, "
+                    "absolutely no Southern or Mekong accent. About 165 words per minute, firm sentence endings. English crypto terms pronounced naturally in English. Project and token names "
+                    "(Aave, Hype, Uni, Virtual, Ena...) are read smoothly as ONE word, never spelled out letter by letter."),
+    # Trọng 11/12: nâng cấp mặc định cho MỌI video về sau: vẫn giọng Bắc chuẩn Hà Nội đáng tin của Ludo KOL,
+    # nhưng nhấn nhá cảm xúc tự nhiên như người thật (kéo tò mò ở mở đầu, nhấn số liệu và tương phản, ngừng kịch tính trước cú bẻ lái, trầm ấm ở bài học)
+    "kol": ("Ludo, a charismatic, credible young Vietnamese finance storyteller and KOL. Standard Northern Vietnamese (Hanoi) accent, "
+            "crisp and polished, absolutely no Southern or Mekong accent. Natural human emotion and expressive cadence around 165 words per minute: "
+            "build genuine curiosity on opening hooks, punch key numbers and sharp contrasts with clear vocal emphasis, "
+            "take brief natural dramatic pauses before twists or reveals, and warm up with a sincere, reflective tone on key takeaways. "
+            "Never robotic, never flat, never salesy. Firm sentence endings. English finance and crypto terms pronounced naturally in English; "
+            "project and token names (Aave, Hype, Uni, Virtual, Ena...) are read smoothly as ONE word, never spelled out letter by letter."),
+    "kol_story": ("Ludo, a charismatic, credible young Vietnamese finance documentary storyteller. Standard Northern Vietnamese (Hanoi) accent, "
+                  "crisp and polished, absolutely no Southern or Mekong accent. Natural human emotion and expressive cadence around 165 words per minute: "
+                  "build sharp curiosity on opening hooks, punch shocking numbers and contrasts with clear vocal emphasis, "
+                  "take brief natural dramatic pauses before twists like 'Nhưng khoan đã', and shift to a warm, reflective tone on life lessons. "
+                  "Never robotic, never flat. Firm sentence endings. English brand and finance terms pronounced naturally in English."),
 }
 
 

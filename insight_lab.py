@@ -1017,6 +1017,36 @@ def _tts_key(name: str, style: str, voice_style: str, txt: str) -> str:
     return hashlib.sha1(f"{name}|{style}|{voice_style}|{txt}".encode()).hexdigest()[:20]
 
 
+def _tts_key_text(name: str, txt: str) -> str:
+    """Khoá cache theo (tên giọng + nội dung chữ), không đổi khi tinh chỉnh lời dặn style, tránh tốn lượt đọc lại câu cũ."""
+    import hashlib
+    return "t_" + hashlib.sha1(f"{name}|text|{txt}".encode()).hexdigest()[:20]
+
+
+def _find_tts_cache(cache: Path, name: str, style: str, voice_style: str, txt: str) -> Path | None:
+    """Tìm file giọng đã đọc trong kho: khớp tuyệt đối trước, rồi khớp theo (giọng + chữ), rồi khớp bản kol cũ."""
+    exact = cache / f"{_tts_key(name, style, voice_style, txt)}.wav"
+    if exact.exists():
+        return exact
+    if os.getenv("TTS_FRESH") == "1":
+        return None
+    by_txt = cache / f"{_tts_key_text(name, txt)}.wav"
+    if by_txt.exists():
+        return by_txt
+    try:
+        import voice_ludo2 as VL
+        for st_name, st_prompt in (("kol", VL.STYLE.get("_kol_legacy", "")), ("kol", VL.STYLE.get("kol", "")),
+                                   ("kol_story", VL.STYLE.get("kol_story", ""))):
+            if not st_prompt:
+                continue
+            cand = cache / f"{_tts_key(name, st_name, st_prompt, txt)}.wav"
+            if cand.exists():
+                return cand
+    except Exception:
+        pass
+    return None
+
+
 def gemini_cached(voice: str, text: str) -> bool:
     """Câu này đã có trong kho giọng chưa (dùng lại, không tốn lượt Gemini). Trọng 07/12: để báo trước số lượt cần."""
     prov, name = voice.split(":", 1)
@@ -1031,7 +1061,7 @@ def gemini_cached(voice: str, text: str) -> bool:
     import voice_ludo2 as VL
     txt = VA.speakable(text) if len(text.split()) < 60 else VL.lines(VA.speakable(text))
     cache = Path(os.getenv("TTS_CACHE", "public/insight/tts-cache"))
-    return (cache / f"{_tts_key(name, style, VL.STYLE[style], txt)}.wav").exists()
+    return _find_tts_cache(cache, name, style, VL.STYLE[style], txt) is not None
 
 
 def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
@@ -1116,22 +1146,24 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
         # Kho giọng đã đọc (nhánh podcast-data): đoạn nào đã đọc đạt rồi thì lần dựng sau dùng lại, không tốn lượt Gemini
         import hashlib
         cache = Path(os.getenv("TTS_CACHE", "public/insight/tts-cache"))
-        hit = cache / f"{_tts_key(name, style, cfg['podcast'].get('voice_style', ''), txt)}.wav"
-        if hit.exists():
+        voice_style_now = cfg["podcast"].get("voice_style", "")
+        hit = cache / f"{_tts_key(name, style, voice_style_now, txt)}.wav"
+        found = _find_tts_cache(cache, name, style, voice_style_now, txt)
+        if found is not None:
             # Trọng 05/12 (short index fund: "không đặt cược vào riêng ai" đọc 2 lần): giọng trong kho cũng phải nghe lại,
             # kho có bản đọc lặp thì bỏ bản đó, đọc mới
             try:
-                good, why_hit = tts_qa.check(str(hit), txt)
-                if good and tts_qa.doubled(str(hit), txt):
+                good, why_hit = tts_qa.check(str(found), txt)
+                if good and tts_qa.doubled(str(found), txt):
                     good, why_hit = False, "đọc cả đoạn 2 lần"
             except Exception as ex:
                 good, why_hit = True, f"không nghe lại được ({str(ex)[:80]})"
             if good:
-                shutil.copy(hit, outdir / f"{i:02d}.wav")
+                shutil.copy(found, outdir / f"{i:02d}.wav")
                 log(f"   ♻ đoạn {i}: dùng lại giọng đã đọc (không tốn lượt)")
                 continue
             log(f"   ! đoạn {i}: giọng trong kho lỗi ({why_hit}), bỏ và đọc lại")
-            hit.unlink()
+            found.unlink()
         raw = outdir / f"{i:02d}.raw.wav"
         # Trọng chốt 21/11: nghe lại từng đoạn trước khi dựng, lặp/thiếu/thừa thì đọc lại (tối đa 4 lần)
         for attempt in range(4):
@@ -1172,6 +1204,7 @@ def speak(cfg: dict, voice: str, parts: list[str], outdir: Path) -> bool:
         try:
             cache.mkdir(parents=True, exist_ok=True)
             shutil.copy(outdir / f"{i:02d}.wav", hit)
+            shutil.copy(outdir / f"{i:02d}.wav", cache / f"{_tts_key_text(name, txt)}.wav")
             import time as _t
             for old_f in cache.glob("*.wav"):   # giữ kho gọn: xoá file quá 10 ngày
                 if _t.time() - old_f.stat().st_mtime > 10 * 86400:
