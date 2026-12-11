@@ -3079,6 +3079,56 @@
       "vi": "penguin kế toán (đen, kính che nắng xanh lá, dây đeo đỏ, cầm máy tính vàng)",
       "en": "a flat vector NFT-style Pudgy penguin portrait, black body, green accountant visor, red suspenders over a white shirt, holding a gold calculator: accounting, tax, budgeting, counting numbers, bookkeeping",
       "person": true
+    },
+    "pudgy_v_nv_ceo_gpu": {
+      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) giơ card đồ hoạ xanh phát sáng",
+      "en": "a flat vector NFT-style Pudgy penguin caricature of the NVIDIA CEO (black body, swept-back silver-grey hair patch, black leather jacket), holding up a glowing green graphics card: NVIDIA, Jensen Huang, GPU, AI chips, bull market for AI",
+      "person": true
+    },
+    "pudgy_v_nv_ceo_stage": {
+      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) đeo mic, giơ tay thuyết trình",
+      "en": "a flat vector NFT-style Pudgy penguin caricature of the NVIDIA CEO (black body, swept-back silver-grey hair patch, black leather jacket), wearing a headset microphone and presenting on stage with one flipper raised: NVIDIA keynote, Jensen Huang, announcement, AI conference",
+      "person": true
+    },
+    "pudgy_v_nv_ceo_wafer": {
+      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) cầm tấm wafer chip xanh và bút ký",
+      "en": "a flat vector NFT-style Pudgy penguin caricature of the NVIDIA CEO (black body, swept-back silver-grey hair patch, black leather jacket), holding a round silicon wafer and a marker, signing it: NVIDIA, Jensen Huang, semiconductor, chip, autograph",
+      "person": true
+    },
+    "pudgy_v_nv_engineer": {
+      "vi": "penguin kỹ sư chip AI (xám, áo blouse trắng, kính bảo hộ, cầm chip xanh)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, white lab coat, clear safety glasses, holding a green circuit board AI chip: engineer, chip design, AI hardware, semiconductor research",
+      "person": true
+    },
+    "pudgy_v_nv_cleanroom": {
+      "vi": "penguin kỹ thuật viên phòng sạch (đồ bảo hộ trắng, khẩu trang xanh, kẹp chip nhỏ)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, white hooded cleanroom suit, light blue face mask, holding a tray of tiny green chips with tweezers: semiconductor fab, chip manufacturing, TSMC style foundry worker, supply chain",
+      "person": true
+    },
+    "pudgy_v_buffett_cola": {
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy, cà vạt đỏ) giơ lon nước đỏ không nhãn",
+      "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), holding up a plain unlabeled red soda can: Warren Buffett, value investing, Berkshire, cheers",
+      "person": true
+    },
+    "pudgy_v_buffett_news": {
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy) đọc báo",
+      "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), reading a folded newspaper: Warren Buffett, research, reading annual reports, long term investing",
+      "person": true
+    },
+    "pudgy_v_buffett_icecream": {
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy) cười ăn kem",
+      "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), laughing while holding a vanilla soft-serve ice cream cone: Warren Buffett, happy, simple pleasures, chill investor",
+      "person": true
+    },
+    "pudgy_v_buffett_compound": {
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest đen) ôm chồng xu vàng có mầm cây",
+      "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), holding a stack of gold coins with a tiny green sprout growing on top: compounding, patience, long term growth, snowball",
+      "person": true
+    },
+    "pudgy_v_buffett_jensen": {
+      "vi": "penguin Warren Buffett bắt tay penguin CEO NVIDIA (hai con, nền trong suốt)",
+      "en": "two flat vector NFT-style Pudgy penguins shaking flippers: Warren Buffett (white hair, glasses, navy suit, red tie) and the NVIDIA CEO (silver-grey hair, black leather jacket): Buffett meets NVIDIA, old money meets AI, value investing vs tech",
+      "person": true
     }
   },
   "cameos": {
