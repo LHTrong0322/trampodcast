@@ -52,7 +52,7 @@ jobs:
 
       - name: Cài thư viện và ffmpeg
         run: |
-          pip install -q requests pyyaml
+          pip install -q requests pyyaml faster-whisper
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Cài Remotion (dùng chung bộ thư viện của repo)
@@ -65,11 +65,11 @@ jobs:
           key: hybrid-ludo-tts-${{ github.run_id }}
           restore-keys: hybrid-ludo-tts-
 
-      - name: Thu giọng Gemini Ludo@kol và xuất file .srt
+      - name: Rà soát cắt ghép giọng Gemini Ludo@kol và xuất file .srt
         run: |
           mkdir -p hybrid-test/out
           set -o pipefail
-          python -u hybrid-test/swap_pro_voice.py --voice Ludo 2>&1 | tee hybrid-test/out/render.log
+          python -u hybrid-test/swap_pro_voice.py --voice Ludo --qa 2>&1 | tee hybrid-test/out/render.log
 
       - uses: actions/cache/save@v4
         if: always()
