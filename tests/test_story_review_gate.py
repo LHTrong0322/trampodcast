@@ -109,3 +109,11 @@ def test_gemini_look_tries_next_model_and_reports_code(monkeypatch, tmp_path):
         assert False
     except RuntimeError as ex:
         assert "404: model not found" in str(ex)
+
+
+def test_pick_redo_opening_first_then_worst_capped():
+    st = _story_with_chapter()   # câu 0, 1 là mở đầu (cần 9), câu 3 là thân bài (cần 8)
+    best = {0: 8.5, 1: 9.5, 3: 2.0}
+    assert RV.pick_redo(st, best, cap=1) == [0]          # mở đầu dưới 9 được ưu tiên dù câu 3 thấp hơn
+    assert RV.pick_redo(st, best, cap=5) == [0, 3]
+    assert RV.pick_redo(st, {0: 9, 1: 9, 3: 8}, cap=5) == []

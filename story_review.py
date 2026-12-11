@@ -32,6 +32,16 @@ PASS_OPEN = 9    # Trọng 10/12: "đoạn mở đầu thiếu hấp dẫn". Câ
 OPEN_SHORT = 3   # short không có thẻ chương: 3 câu đầu là đoạn mở đầu
 AUD_MIN = 8      # bot khán giả: hook 3 giây và giữ chân 15 giây dưới 8 thì khung CHƯA ĐẠT
 PER_SHEET = 6
+REDO_MAX = int(os.getenv("STORY_REDO_MAX", "30"))          # 11/12: mỗi vòng làm lại tối đa 30 câu (NVIDIA 148 câu x 5 vòng quá giờ 330 phút, run bị huỷ)
+BUDGET_MIN = float(os.getenv("STORY_REVIEW_MINUTES", "150"))   # 11/12: quá giờ này thì dừng vòng sửa, giữ khung tốt nhất, để kịp đọc giọng + dựng
+
+
+def pick_redo(story: dict, best: dict[int, float], cap: int = REDO_MAX) -> list[int]:
+    """Câu cần làm lại vòng này: câu đoạn mở đầu trước, rồi câu điểm thấp nhất, tối đa cap câu, trả theo thứ tự câu."""
+    opn = open_lines(story)
+    bad = [li for li, sc in best.items() if sc < need_of(story, li)]
+    bad.sort(key=lambda li: (li not in opn, best[li], li))
+    return sorted(bad[:max(1, cap)])
 
 PROMPT = """Bạn là BIÊN TẬP VIÊN HÌNH CỰC KỲ KHÓ TÍNH của kênh YouTube "Smart Penguin Insights" (crypto, tài chính, tiếng Việt).
 Nhiệm vụ của bạn là PHẢN BIỆN ĐỘC LẬP, tuyệt đối KHÔNG hùa theo hay chấm nương tay cho đạo diễn hình. Phải soi như khán giả khó tính nhất.
@@ -434,9 +444,15 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
     best = {li: _line_score(items, li) for li in {x["line"] for x in items}}
     history = [{"round": 0, "avg": round(first, 2), "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]}
                                                           for x in items if x["score"] < PASS]}]
+    import time
+    t0 = time.monotonic()
     for rnd in range(1, ROUNDS + 1):
-        bad = sorted(li for li, sc in best.items() if sc < need_of(story, li))
-        if not bad:
+        bad = pick_redo(story, best)
+        if not bad or not [li for li, sc in best.items() if sc < need_of(story, li)]:
+            break
+        if (time.monotonic() - t0) / 60 > BUDGET_MIN:
+            log(f"   Hết giờ chấm khung ({BUDGET_MIN:.0f} phút), dừng ở vòng {rnd - 1}, giữ khung tốt nhất")
+            history.append({"round": rnd, "error": f"hết giờ chấm khung {BUDGET_MIN:.0f} phút"})
             break
         try:
             fixed = _redo(plan, story, bad, items, need, wide)
