@@ -2727,5 +2727,39 @@
    "money_bag",
    "phone_down"
   ]
+ },
+ {
+  "key": "a8d6982cd582",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-11T15:07Z",
+  "title": "Mở đầu",
+  "sets": [
+   "diner_booth",
+   "equity_valuation_workbench",
+   "ipo_brokerage_counter_1999",
+   "nebraska_newspaper_route",
+   "omaha_breakfast_pickup",
+   "omaha_broker_quote_room",
+   "omaha_coca_delivery_porch",
+   "omaha_market_ticker_room",
+   "studio"
+  ],
+  "props": [
+   "bacon_egg_cheese_sandwich",
+   "buffett_boy_timing_paper_delivery",
+   "buffett_checking_market_menu",
+   "buffett_eating_sausage",
+   "buffett_holding_shares",
+   "buffett_omaha_house",
+   "burger_breakfast",
+   "candles_down",
+   "candles_up",
+   "penguin_blindfolded_with_shares",
+   "soda_can",
+   "stock_certificate",
+   "two_sausage_patties"
+  ]
  }
 ]
