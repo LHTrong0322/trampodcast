@@ -1,5 +1,13 @@
-"""Nạp giọng xịn Gemini Ludo@kol cho hybrid-test/storyboard_brand.json, kèm bot rà soát Whisper
-tự cắt bỏ đoạn đọc nhầm prompt tiếng Anh (hoặc đọc lại riêng đoạn lỗi) và xuất file .srt sạch.
+"""Nạp giọng xịn Gemini Ludo@kol cho hybrid-test/storyboard_brand.json (phiên bản v3 chuẩn sạch, chống lặp lỗi):
+
+4 lớp bảo vệ vĩnh viễn:
+  1. Khung prompt 3 mục chuẩn từ podcast.py (# AUDIO PROFILE / # DIRECTOR'S NOTES / # TRANSCRIPT)
+     + tách dòng lấy hơi tự nhiên như voice_ludo2.lines() -> không bao giờ đọc nhầm prompt tiếng Anh.
+  2. Giải mã đúng theo mimeType (tránh đọc nhầm header WAV thành tiếng rè/tạch) + fade-in/fade-out 25ms ở điểm nối.
+  3. Cổng gác QA nghiêm ngặt bằng chính tts_qa.py của repo (bắt lỗi đọc thừa, đọc thiếu, đọc lặp, tiếng ực đầu câu)
+     + kiểm tra lọt từ tiếng Anh prompt. CHỈ đoạn đạt 100% mới được lưu vào cache v3; lỗi thì tự đọc lại (tối đa 3 lần).
+  4. Chuỗi lọc tạp âm & master studio (nâng cấp từ voice_master.py): afftdn khử rè/tạp âm nền + highpass + EQ +
+     deesser + acompressor + loudnorm chuẩn YouTube (-14 LUFS).
 
 Ưu tiên dùng INSIGHT_GEMINI_API_KEY, GEMINI_API_KEY2..9 và GEMINI_API_KEYS trước, để chừa key chính
 GEMINI_API_KEY cho pipeline podcast 5:00 sáng. Không bao giờ in API key ra log.
@@ -13,20 +21,25 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
-import unicodedata
 import wave
 from pathlib import Path
 
+import numpy as np
 import requests
 
 ROOT = Path(__file__).resolve().parent
+REPO_ROOT = ROOT.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 SB_IN = ROOT / "storyboard_brand.json"
 SB_OUT = ROOT / "storyboard_brand_pro.json"
 SRT_OUT = ROOT / "out" / "10-mo-hinh-smart-penguin-ludo.srt"
 AUDIO_DIR = ROOT / "public" / "audio"
-CACHE_DIR = ROOT / "cache" / "tts_pro"
+CACHE_DIR = ROOT / "cache" / "tts_pro_v3"
 
 GEMINI_MODEL = "gemini-3.8-flash-tts"
 LUDO_KOL_STYLE = (
@@ -36,11 +49,22 @@ LUDO_KOL_STYLE = (
     "English business and tech terms pronounced naturally in English."
 )
 
-PROMPT_LEAK_WORDS = {
+# Chuỗi lọc rè, khử tạp âm nền và làm ấm/sáng giọng chuẩn studio (dựa trên voice_master.py + afftdn)
+MASTER_CHAIN = (
+    "afftdn=nf=-25,"
+    "highpass=f=85,lowpass=f=11000,"
+    "equalizer=f=250:t=q:w=1.2:g=-2.5,"
+    "equalizer=f=3500:t=q:w=1.0:g=2.2,"
+    "deesser=i=0.35,"
+    "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,"
+    "loudnorm=I=-14:TP=-1.0:LRA=7"
+)
+
+FORBIDDEN_PROMPT_WORDS = {
     "ludo", "respected", "confident", "credible", "authority", "playful", "salesy",
     "northern", "hanoi", "accent", "polished", "absolutely", "southern", "mekong",
-    "minute", "intonation", "sentence", "endings", "pronounced", "naturally",
-    "transcript", "director", "headings", "aloud", "profile", "nguyên", "văn",
+    "minute", "intonation", "endings", "pronounced", "naturally",
+    "transcript", "director", "headings", "aloud", "profile",
 }
 
 
@@ -73,7 +97,27 @@ def _gemini_keys() -> list[str]:
     return out
 
 
-def split_chunks(text: str, max_chars: int = 1200) -> list[str]:
+def format_lines(text: str) -> str:
+    """Tách mỗi câu 1 dòng, câu dài tách sau dấu phẩy để giọng Ludo ngắt nghỉ tự nhiên như voice_ludo2.py."""
+    out = []
+    for s in re.split(r"(?<=[.!?:])\s+", text.strip()):
+        if len(s.split()) > 22 and ", " in s:
+            parts = s.split(", ")
+            cur = parts[0]
+            for p in parts[1:]:
+                if len(cur.split()) >= 9:
+                    out.append(cur + ",")
+                    cur = p
+                else:
+                    cur += ", " + p
+            if cur:
+                out.append(cur)
+        elif s:
+            out.append(s)
+    return "\n".join(out)
+
+
+def split_chunks(text: str, max_chars: int = 1100) -> list[str]:
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
     out, cur = [], ""
     for s in sents:
@@ -87,14 +131,45 @@ def split_chunks(text: str, max_chars: int = 1200) -> list[str]:
     return out
 
 
-def tts_gemini(text: str, voice: str, model: str, keys: list[str], dead: set[int]) -> bytes:
+def decode_to_pcm24k(raw: bytes, mime: str) -> bytes:
+    """Giải mã an toàn mọi định dạng (raw L16 hoặc WAV/MP3/OGG) về đúng PCM 24kHz 16-bit mono."""
+    m = (mime or "").lower()
+    if ("l16" in m or "pcm" in m) and not raw.startswith(b"RIFF"):
+        rate_m = re.search(r"rate=(\d+)", m)
+        in_sr = int(rate_m.group(1)) if rate_m else 24000
+        if in_sr == 24000:
+            return raw[: len(raw) // 2 * 2]
+        return subprocess.run(
+            [_ffmpeg_bin(), "-loglevel", "error", "-f", "s16le", "-ar", str(in_sr), "-ac", "1",
+             "-i", "pipe:0", "-f", "s16le", "-ar", "24000", "-ac", "1", "pipe:1"],
+            input=raw, capture_output=True, check=True,
+        ).stdout
+    return subprocess.run(
+        [_ffmpeg_bin(), "-loglevel", "error", "-i", "pipe:0",
+         "-f", "s16le", "-ar", "24000", "-ac", "1", "pipe:1"],
+        input=raw, capture_output=True, check=True,
+    ).stdout
+
+
+def smooth_edges(pcm: bytes, sr: int = 24000, ms: int = 25) -> bytes:
+    """Fade-in / fade-out nhẹ 25ms để triệt tiêu tiếng nổ tạch (click/pop) giữa các đoạn nối."""
+    a = np.frombuffer(pcm[: len(pcm) // 2 * 2], dtype="<i2").astype(np.float32)
+    n = min(len(a) // 4, int(sr * ms / 1000))
+    if n > 1:
+        ramp = np.linspace(0.0, 1.0, n, dtype=np.float32)
+        a[:n] *= ramp
+        a[-n:] *= ramp[::-1]
+    return np.clip(a, -32768, 32767).astype("<i2").tobytes()
+
+
+def tts_gemini_once(text: str, voice: str, model: str, keys: list[str], dead: set[int]) -> bytes:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     prompt = (
         "# AUDIO PROFILE\n" + LUDO_KOL_STYLE + "\n\n"
         "# DIRECTOR'S NOTES\nRead ONLY the transcript below, in Vietnamese, word for word, exactly ONCE. "
         "Never repeat any sentence or phrase. Stop right after the last word. "
         "Do not read these notes or any headings aloud.\n\n"
-        "# TRANSCRIPT\n" + text.strip()
+        "# TRANSCRIPT\n" + format_lines(text)
     )
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -108,7 +183,7 @@ def tts_gemini(text: str, voice: str, model: str, keys: list[str], dead: set[int
         if idx in dead:
             continue
         for attempt in range(3):
-            r = requests.post(url, params={"key": key}, json=body, timeout=90)
+            r = requests.post(url, params={"key": key}, json=body, timeout=120)
             if r.status_code == 429:
                 last_err = f"key#{idx + 1} 429: {r.text[:160]}"
                 if "PerDay" in r.text or "per day" in r.text.lower():
@@ -125,93 +200,56 @@ def tts_gemini(text: str, voice: str, model: str, keys: list[str], dead: set[int
                 continue
             if not r.ok:
                 raise RuntimeError(f"Gemini TTS lỗi {r.status_code}: {r.text[:200]}")
+            pcm = bytearray()
             parts = (((r.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
             for p in parts:
                 inline = p.get("inlineData") or {}
                 if inline.get("data"):
-                    return base64.b64decode(inline["data"])
-            raise RuntimeError("Gemini TTS không trả dữ liệu audio")
+                    pcm += decode_to_pcm24k(base64.b64decode(inline["data"]), inline.get("mimeType", ""))
+            if not pcm:
+                raise RuntimeError("Gemini TTS không trả dữ liệu audio")
+            return smooth_edges(bytes(pcm))
     raise RuntimeError(f"Hết lượt mọi key Gemini TTS ({last_err})")
 
 
-def _norm(w: str) -> str:
-    w = unicodedata.normalize("NFC", w.lower())
-    return re.sub(r"[^\wÀ-ỹ]", "", w)
+def strict_qa_check(pcm: bytes, expected_text: str, sr: int = 24000) -> tuple[bool, str, bytes]:
+    """Cổng gác QA nghiêm ngặt bằng tts_qa.py + kiểm tra lọt từ prompt tiếng Anh."""
+    import tts_qa as QA
 
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+        wav_p = Path(tf.name)
+    try:
+        with wave.open(str(wav_p), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes(pcm)
 
-def qa_and_trim_pcm(pcm: bytes, expected_text: str, sr: int, whisper_model) -> tuple[bytes | None, str]:
-    """Dùng faster-whisper rà soát đoạn audio (giải mã bằng ffmpeg -> numpy như tts_qa.py để tránh lỗi PyAV trên GitHub):
-    - Tự cắt bỏ đoạn đọc nhầm prompt tiếng Anh ở đầu hoặc giữa (trả về PCM sạch).
-    - Nếu cả đoạn bị lỗi nặng / đọc sai ngôn ngữ thì trả (None, lý do) để đọc lại riêng đoạn đó.
-    """
-    import numpy as np
-    raw16 = subprocess.run(
-        [_ffmpeg_bin(), "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
-         "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
-        input=pcm, capture_output=True, check=True,
-    ).stdout
-    audio = np.frombuffer(raw16, np.int16).astype(np.float32) / 32768.0
-    segs, info = whisper_model.transcribe(audio, word_timestamps=True, beam_size=1)
-    words = []
-    for s in segs:
-        for wd in (s.words or []):
-            nw = _norm(wd.word)
-            if nw:
-                words.append((nw, float(wd.start), float(wd.end)))
+        # 1. Nếu Gemini lỡ đọc lặp cả đoạn 2 lần liền -> cắt sạch nửa sau
+        cut_s = QA.double_cut(str(wav_p))
+        if cut_s and cut_s > 2.0:
+            pcm = smooth_edges(pcm[: int(cut_s * sr) * 2])
+            with wave.open(str(wav_p), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(sr)
+                w.writeframes(pcm)
 
-    if not words:
-        return None, "whisper không nghe thấy lời nào"
+        # 2. Kiểm tra lỗi tiếng ực đầu câu + tỷ lệ khớp kịch bản bằng tts_qa.check()
+        ok, reason = QA.check(str(wav_p), expected_text)
+        if not ok:
+            return False, reason, pcm
 
-    exp_words = [_norm(w) for w in expected_text.split() if _norm(w)]
-    exp_set = set(exp_words)
-    first_targets = set(exp_words[:10])
+        # 3. Kiểm tra tuyệt đối không lọt từ khóa prompt tiếng Anh
+        heard_words = set(QA.words(" ".join(t for _, _, t in QA.transcribe(str(wav_p)))))
+        script_words = set(QA.words(expected_text))
+        leaked = sorted((heard_words & FORBIDDEN_PROMPT_WORDS) - script_words)
+        if leaked:
+            return False, f"lọt từ prompt tiếng Anh: {', '.join(leaked[:4])}", pcm
 
-    # Đánh dấu các khoảng thời gian bị dính từ khóa prompt tiếng Anh (không nằm trong kịch bản gốc)
-    bad_spans = []
-    i = 0
-    while i < len(words):
-        nw, st, en = words[i]
-        if nw in PROMPT_LEAK_WORDS and nw not in exp_set:
-            j = i
-            while j + 1 < len(words):
-                nxt = words[j + 1][0]
-                # Kéo dài vùng cắt cho đến khi gặp cụm 2 từ liên tiếp thuộc kịch bản tiếng Việt
-                if nxt in exp_set and (j + 2 >= len(words) or words[j + 2][0] in exp_set):
-                    break
-                j += 1
-            bad_spans.append((max(0.0, st - 0.08), words[j][2] + 0.08))
-            i = j + 1
-        else:
-            i += 1
-
-    # Kiểm tra tỷ lệ từ khớp kịch bản gốc (bỏ các đoạn dính prompt)
-    kept_words = [nw for nw, st, en in words if not any(a <= (st + en) / 2 <= b for a, b in bad_spans)]
-    overlap = sum(1 for nw in kept_words if nw in exp_set) / max(1, len(kept_words))
-    coverage = sum(1 for nw in exp_words if nw in set(kept_words)) / max(1, len(exp_words))
-
-    if overlap < 0.45 or coverage < 0.38:
-        return None, f"khớp thấp (overlap={overlap:.0%}, cov={coverage:.0%}, lang={getattr(info, 'language', '?')})"
-
-    if not bad_spans:
-        return pcm, f"SẠCH (overlap={overlap:.0%}, cov={coverage:.0%})"
-
-    # Cắt bỏ chính xác các khoảng bad_spans trong buffer PCM 16-bit mono
-    total_samples = len(pcm) // 2
-    keep = bytearray()
-    cur_sample = 0
-    for a, b in bad_spans:
-        sa = max(cur_sample, min(total_samples, int(a * sr)))
-        sb = max(sa, min(total_samples, int(b * sr)))
-        if sa > cur_sample:
-            keep += pcm[cur_sample * 2: sa * 2]
-        cur_sample = sb
-    if cur_sample < total_samples:
-        keep += pcm[cur_sample * 2:]
-
-    cut_sec = sum(b - a for a, b in bad_spans)
-    if len(keep) < sr * 2:
-        return None, f"cắt xong quá ngắn (đã cắt {cut_sec:.1f}s)"
-    return bytes(keep), f"ĐÃ CẮT {len(bad_spans)} đoạn prompt ({cut_sec:.1f}s)"
+        return True, reason, pcm
+    finally:
+        wav_p.unlink(missing_ok=True)
 
 
 def fmt_srt(sec: float) -> str:
@@ -226,17 +264,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="Ludo")
     ap.add_argument("--model", default=GEMINI_MODEL)
-    ap.add_argument("--qa", action="store_true", help="Rà soát Whisper, tự cắt prompt tiếng Anh và đọc lại đoạn lỗi")
+    ap.add_argument("--max-retries", type=int, default=3)
     args = ap.parse_args()
 
     keys = _gemini_keys()
-    print(f"Tìm thấy {len(keys)} key Gemini TTS, bắt đầu xử lý giọng {args.voice}@kol (QA={'BẬT' if args.qa else 'TẮT'})...", flush=True)
-
-    whisper_model = None
-    if args.qa:
-        from faster_whisper import WhisperModel
-        print("Đang tải mô hình faster-whisper (small, int8) để rà soát cắt ghép...", flush=True)
-        whisper_model = WhisperModel("small", device="cpu", compute_type="int8")
+    if not keys:
+        raise RuntimeError("Chưa cấu hình key Gemini trong Secrets")
+    print(f"Khởi chạy v3 chuẩn sạch ({len(keys)} key Gemini, giọng {args.voice}@kol, QA nghiêm ngặt + lọc rè studio)...", flush=True)
 
     data = json.loads(SB_IN.read_text(encoding="utf-8"))
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -250,42 +284,38 @@ def main():
     srt_lines = []
     srt_idx = 1
     dead: set[int] = set()
-    trimmed_cnt, reread_cnt = 0, 0
 
     for i, sh in enumerate(data["shots"], 1):
-        seg_file = CACHE_DIR / f"ludo_{sh['id']}.pcm"
-        pcm = seg_file.read_bytes() if (seg_file.exists() and seg_file.stat().st_size > 1000) else None
-        status = "CACHE"
-
-        if pcm is not None and whisper_model is not None:
-            cleaned, msg = qa_and_trim_pcm(pcm, sh["text"], sr, whisper_model)
-            if cleaned is None:
-                print(f"  [{i:02d}/{len(data['shots'])}] LỖI   {sh['id']}: {msg} -> đọc lại bằng khung chuẩn", flush=True)
-                pcm = None
-            elif cleaned != pcm:
-                pcm = cleaned
-                seg_file.write_bytes(pcm)
-                trimmed_cnt += 1
-                status = f"TRIM ({msg})"
-            else:
-                status = f"CACHE OK ({msg})"
-
-        if pcm is None:
-            if not keys:
-                raise RuntimeError("Thiếu key Gemini để đọc lại đoạn lỗi")
+        seg_file = CACHE_DIR / f"ludo_v3_{sh['id']}.pcm"
+        if seg_file.exists() and seg_file.stat().st_size > 1000:
+            pcm = seg_file.read_bytes()
+            dur = len(pcm) / (sr * 2)
+            print(f"  [{i:02d}/{len(data['shots'])}] CACHE v3  {sh['id']} ({dur:.2f}s)", flush=True)
+        else:
             parts = bytearray()
-            for ch in split_chunks(sh["text"]):
-                parts += tts_gemini(ch, args.voice, args.model, keys, dead)
+            for c_idx, ch in enumerate(split_chunks(sh["text"]), 1):
+                ok_chunk = None
+                last_why = ""
+                for att in range(1, args.max_retries + 1):
+                    raw_pcm = tts_gemini_once(ch, args.voice, args.model, keys, dead)
+                    passed, why, cleaned_pcm = strict_qa_check(raw_pcm, ch, sr=sr)
+                    if passed:
+                        ok_chunk = cleaned_pcm
+                        print(f"    -> {sh['id']} đoạn {c_idx} lần {att}: ĐẠT ({why})", flush=True)
+                        break
+                    last_why = why
+                    print(f"    ! {sh['id']} đoạn {c_idx} lần {att}: TỪ CHỐI ({why}) -> đọc lại", flush=True)
+                    time.sleep(2.0)
+                if ok_chunk is None:
+                    raise RuntimeError(f"Cảnh {sh['id']} đoạn {c_idx} không qua được cổng QA sau {args.max_retries} lần ({last_why})")
+                parts += ok_chunk
                 parts += sent_pcm
                 time.sleep(1.2)
             parts += pause_pcm
             pcm = bytes(parts)
             seg_file.write_bytes(pcm)
-            reread_cnt += 1
-            status = "ĐỌC LẠI"
-
-        dur = len(pcm) / (sr * 2)
-        print(f"  [{i:02d}/{len(data['shots'])}] {status:34s} {sh['id']} ({dur:.2f}s)", flush=True)
+            dur = len(pcm) / (sr * 2)
+            print(f"  [{i:02d}/{len(data['shots'])}] TTS v3 OK {sh['id']} ({dur:.2f}s)", flush=True)
 
         sh["start"] = round(cur_t, 3)
         sh["dur"] = round(dur, 3)
@@ -310,7 +340,7 @@ def main():
 
     mp3_path = AUDIO_DIR / "full_pro.mp3"
     subprocess.run(
-        [_ffmpeg_bin(), "-y", "-i", str(wav_path), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-b:a", "128k", str(mp3_path)],
+        [_ffmpeg_bin(), "-y", "-i", str(wav_path), "-af", MASTER_CHAIN, "-ar", "48000", "-b:a", "160k", str(mp3_path)],
         check=True, capture_output=True,
     )
     wav_path.unlink(missing_ok=True)
@@ -320,7 +350,7 @@ def main():
     SB_OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     SRT_OUT.parent.mkdir(parents=True, exist_ok=True)
     SRT_OUT.write_text("\n".join(srt_lines), encoding="utf-8")
-    print(f"HOÀN TẤT RÀ SOÁT & CẮT GHÉP: {cur_t/60:.2f} phút (đã cắt {trimmed_cnt} đoạn, đọc lại {reread_cnt} đoạn)", flush=True)
+    print(f"HOÀN TẤT v3 SẠCH STUDIO: {cur_t/60:.2f} phút ({cur_t:.1f}s) -> {mp3_path}", flush=True)
 
 
 if __name__ == "__main__":

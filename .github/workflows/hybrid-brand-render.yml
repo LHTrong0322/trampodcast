@@ -61,21 +61,21 @@ jobs:
 
       - uses: actions/cache/restore@v4
         with:
-          path: hybrid-test/cache/tts_pro
-          key: hybrid-ludo-tts-${{ github.run_id }}
-          restore-keys: hybrid-ludo-tts-
+          path: hybrid-test/cache/tts_pro_v3
+          key: hybrid-ludo-clean-v3-${{ github.run_id }}
+          restore-keys: hybrid-ludo-clean-v3-
 
-      - name: Rà soát cắt ghép giọng Gemini Ludo@kol và xuất file .srt
+      - name: Thu giọng Gemini Ludo@kol (v3 QA nghiêm ngặt + lọc rè studio) và xuất .srt
         run: |
           mkdir -p hybrid-test/out
           set -o pipefail
-          python -u hybrid-test/swap_pro_voice.py --voice Ludo --qa 2>&1 | tee hybrid-test/out/render.log
+          python -u hybrid-test/swap_pro_voice.py --voice Ludo 2>&1 | tee hybrid-test/out/render.log
 
       - uses: actions/cache/save@v4
         if: always()
         with:
-          path: hybrid-test/cache/tts_pro
-          key: hybrid-ludo-tts-${{ github.run_id }}
+          path: hybrid-test/cache/tts_pro_v3
+          key: hybrid-ludo-clean-v3-${{ github.run_id }}
 
       - name: Dựng video dài 16:9 bằng Remotion (không sub cứng)
         run: |
