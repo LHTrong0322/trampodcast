@@ -461,7 +461,7 @@ def _plan_batches(lines: list[dict], cast: dict, L) -> list[tuple[str, list[tupl
             cur_voice, cur_group, cur_chars = "", [], 0
 
     for i, ln in enumerate(lines):
-        voice = cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
+        voice = ln.get("voice") or cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
         txt = str(ln.get("text") or "").strip()
         cached_single = False
         if voice.startswith("gemini"):
