@@ -36,10 +36,14 @@ REDO_MAX = int(os.getenv("STORY_REDO_MAX", "30"))          # 11/12: mỗi vòng 
 BUDGET_MIN = float(os.getenv("STORY_REVIEW_MINUTES", "150"))   # 11/12: quá giờ này thì dừng vòng sửa, giữ khung tốt nhất, để kịp đọc giọng + dựng
 
 
-def pick_redo(story: dict, best: dict[int, float], cap: int = REDO_MAX) -> list[int]:
-    """Câu cần làm lại vòng này: câu đoạn mở đầu trước, rồi câu điểm thấp nhất, tối đa cap câu, trả theo thứ tự câu."""
+OPEN_ROUNDS = int(os.getenv("STORY_OPEN_ROUNDS", "3"))   # 11/12: lượt sửa RIÊNG đoạn mở đầu (chỉ ~9 câu, rẻ) chạy trước các vòng sửa chung
+
+
+def pick_redo(story: dict, best: dict[int, float], cap: int = REDO_MAX, only_open: bool = False) -> list[int]:
+    """Câu cần làm lại vòng này: câu đoạn mở đầu trước, rồi câu điểm thấp nhất, tối đa cap câu, trả theo thứ tự câu.
+    only_open: chỉ câu đoạn mở đầu (lượt sửa riêng)."""
     opn = open_lines(story)
-    bad = [li for li, sc in best.items() if sc < need_of(story, li)]
+    bad = [li for li, sc in best.items() if sc < need_of(story, li) and (li in opn or not only_open)]
     bad.sort(key=lambda li: (li not in opn, best[li], li))
     return sorted(bad[:max(1, cap)])
 
@@ -407,6 +411,17 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
                              f"{x['issue']} Nên: {x['fix']}")
     extra = ("BIÊN TẬP VIÊN HÌNH CHẤM CÁC CÂU NÀY CHƯA ĐẠT, làm lại hình cho đúng nghĩa từng câu:\n" + "\n".join(notes)
              + "\nGiữ nguyên các cú hình đã đúng nghĩa, thay các cú bị chấm thấp.")
+    # 11/12: chống lặp ngay trong vòng sửa (NVIDIA nháp 3: 27 ảnh lặp quá 3 lần dù used_note chặn giữa các phần)
+    try:
+        from story_long import used_note
+        extra += used_note([ln for i, ln in enumerate(story["lines"]) if i not in set(bad)])
+    except Exception as ex:
+        log(f"   ! không tạo được danh sách món đã dùng ({str(ex)[:120]})")
+    if all(li in open_lines(story) for li in bad):
+        extra += ("\nĐÂY LÀ ĐOẠN MỞ ĐẦU, 15 giây quyết định người xem ở lại hay lướt. Mỗi câu BẮT BUỘC: đủ nhân vật chính được nhắc trong câu "
+                  "(vd 3 nhà sáng lập, Jensen Huang) đang HÀNH ĐỘNG, đạo cụ đúng nghĩa to rõ, con số hoặc chữ đắt nhất của câu hiện to trên hình, "
+                  "phông bối cảnh đời thực có chiều sâu. CẤM phông studio/bảng trống, CẤM logo đứng một mình, CẤM cảnh không có người. "
+                  "Tuyệt đối không dùng lại cú hình cũ bị chấm thấp.")
     new = SB.direct(plan, lines=[story["lines"][li]["text"] for li in bad], wide=wide, cta=False, extra=extra,
                     title=story.get("title") or plan.get("title", ""))
     out = {}
@@ -446,9 +461,13 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
                                                           for x in items if x["score"] < PASS]}]
     import time
     t0 = time.monotonic()
-    for rnd in range(1, ROUNDS + 1):
-        bad = pick_redo(story, best)
-        if not bad or not [li for li, sc in best.items() if sc < need_of(story, li)]:
+    # 11/12: OPEN_ROUNDS lượt đầu chỉ sửa đoạn mở đầu, rồi mới tới ROUNDS vòng sửa chung (bỏ lượt mở đầu nếu ROUNDS=0 = chỉ chấm)
+    sched = ([True] * OPEN_ROUNDS if ROUNDS > 0 else []) + [False] * ROUNDS
+    for rnd, only_open in enumerate(sched, 1):
+        bad = pick_redo(story, best, only_open=only_open)
+        if not bad:
+            if only_open:
+                continue   # mở đầu đã đạt, sang vòng chung
             break
         if (time.monotonic() - t0) / 60 > BUDGET_MIN:
             log(f"   Hết giờ chấm khung ({BUDGET_MIN:.0f} phút), dừng ở vòng {rnd - 1}, giữ khung tốt nhất")

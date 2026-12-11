@@ -117,3 +117,14 @@ def test_pick_redo_opening_first_then_worst_capped():
     assert RV.pick_redo(st, best, cap=1) == [0]          # mở đầu dưới 9 được ưu tiên dù câu 3 thấp hơn
     assert RV.pick_redo(st, best, cap=5) == [0, 3]
     assert RV.pick_redo(st, {0: 9, 1: 9, 3: 8}, cap=5) == []
+
+
+def test_pick_redo_only_open():
+    import story_review as RV
+    story = {"lines": [
+        {"text": "a", "shots": []},
+        {"text": "b", "shots": [{"_fixed": True, "kind": "board"}]},
+        {"text": "c", "shots": []}]}
+    best = {0: 5.0, 2: 5.0}
+    assert RV.pick_redo(story, best, only_open=True) == [0]
+    assert RV.pick_redo(story, best) == [0, 2]

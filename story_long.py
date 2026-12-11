@@ -96,9 +96,12 @@ def used_note(lines: list[dict]) -> str:
             for it in sh.get("items") or []:
                 if it.get("icon"):
                     seen[it["icon"]] = seen.get(it["icon"], 0) + 1
-    ban = sorted(k for k, v in seen.items() if v >= 3)
-    lim = sorted(k for k, v in seen.items() if v == 2)
+    logos = sorted(k for k, v in seen.items() if v >= 3 and k.startswith("logo/"))   # 11/12: logo NVDA 26 lần, nhưng logo vẫn bắt buộc khi câu nhắc tên
+    ban = sorted(k for k, v in seen.items() if v >= 3 and not k.startswith("logo/"))
+    lim = sorted(k for k, v in seen.items() if v == 2 and not k.startswith("logo/"))
     out = ""
+    if logos:
+        out += "\nLOGO ĐÃ HIỆN QUÁ NHIỀU, chỉ đặt lại khi câu đang đọc NÓI RÕ TÊN công ty đó, còn lại dùng cảnh/nhân vật/đạo cụ khác: " + ", ".join(logos)
     if ban:
         out += "\nCÁC KHỐI TRƯỚC ĐÃ DÙNG ĐỦ 3 LẦN, CẤM DÙNG NỮA (bot chấm trừ còn 5 điểm): " + ", ".join(ban)
     if lim:
