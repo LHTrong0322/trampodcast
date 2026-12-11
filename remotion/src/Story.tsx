@@ -72,12 +72,14 @@ const ThingView: React.FC<{th: Thing; W: number; H: number}> = ({th, W, H}) => {
   if (idle === 'shake') r += Math.sin(g * 10) * 0.5;
   if (idle === 'float') by = Math.sin(g * 1.8) * 5;
   const h = th.h * H;
+  const enterZ = (k - 1) * 70;
+  const enterRotY = (1 - k) * (th.x < 0.5 ? -14 : 14);
   return (
     <div style={{position: 'absolute', left: th.x * W, top: th.y * H, height: h, zIndex: th.z ?? 1, opacity: o,
-      transform: `translate(-50%, -100%) translate(${tx}px, ${ty + by}px) rotate(${r}deg) scale(${sc}) scaleY(${sy})`,
-      transformOrigin: '50% 100%'}}>
+      transform: `perspective(1000px) translate(-50%, -100%) translate3d(${tx}px, ${ty + by}px, ${enterZ}px) rotate(${r}deg) rotateY(${enterRotY}deg) scale(${sc}) scaleY(${sy})`,
+      transformOrigin: '50% 100%', transformStyle: 'preserve-3d'}}>
       <Img src={staticFile(th.src)} style={{height: h, transform: th.flip ? 'scaleX(-1)' : undefined,
-        filter: 'drop-shadow(0 14px 20px rgba(15, 18, 34, 0.34))'}} />
+        filter: 'drop-shadow(0 20px 26px rgba(10, 14, 30, 0.45))'}} />
     </div>
   );
 };
@@ -95,38 +97,56 @@ const LabelView: React.FC<{lb: Label; W: number; H: number}> = ({lb, W, H}) => {
       boxShadow: `0 8px 0 ${INK}`, textAlign: 'center'}}>{lb.text}</div>
   );
   const txtCol = accent.toUpperCase() === '#FFFFFF' ? '#F8FAFC' : accent;
+  const enterRx = (1 - k) * 24;
   return (
     <div style={{position: 'absolute', left: lb.x * W, top: lb.y * H, zIndex: 5, opacity: o,
-      transform: `translate(-50%, -50%) rotate(0deg) scale(${0.86 + 0.14 * k})`,
+      transform: `perspective(1100px) translate(-50%, -50%) rotateX(${enterRx}deg) rotate(0deg) scale(${0.86 + 0.14 * k})`,
       fontFamily: FONT, fontWeight: 800, fontSize: lb.size ?? 58, lineHeight: 1.12, letterSpacing: '0.015em',
       color: txtCol, whiteSpace: 'pre',
-      background: 'rgba(17, 19, 32, 0.92)', padding: '14px 30px', borderRadius: 14,
-      border: '1.5px solid rgba(255, 255, 255, 0.16)', borderLeft: `8px solid ${accent}`,
-      boxShadow: '0 14px 36px rgba(8, 10, 22, 0.48)', textShadow: '0 2px 10px rgba(0, 0, 0, 0.35)',
+      background: 'rgba(17, 19, 32, 0.93)', padding: '14px 30px', borderRadius: 14,
+      border: '1.5px solid rgba(255, 255, 255, 0.18)', borderLeft: `8px solid ${accent}`,
+      boxShadow: '0 20px 44px rgba(6, 8, 20, 0.56)', textShadow: '0 2px 10px rgba(0, 0, 0, 0.38)',
       textAlign: 'center'}}>{lb.text}</div>
   );
 };
 
-// phông phủ kín khung; máy quay đẩy chậm vào (hoặc lùi ra) suốt cú hình. 15 giây Hook đầu đẩy mượt và có ánh sáng nổi bật hơn.
+// Trọng 11/12: Camera 3D Parallax tách lớp chiều sâu (nền lùi xa, nhân vật nổi gần di chuyển nhanh hơn, chữ nổi HUD)
 const SceneView: React.FC<{s: SceneSpec; W: number; H: number; dur: number; isHook?: boolean}> = ({s, W, H, dur, isHook}) => {
   const {t} = useT();
   const p = Math.min(1, t / Math.max(0.5, dur));
-  const zoomAmp = isHook ? 0.13 : 0.1;
-  const z = s.zoom === 'none' ? (isHook ? 1 + 0.04 * p : 1) : s.zoom === 'out' ? 1.02 + zoomAmp * (1 - p) : 1.02 + zoomAmp * p;
-  const panX = isHook ? (s.zoom === 'out' ? 14 - 28 * p : -14 + 28 * p) : 0;
+  const zoomAmp = isHook ? 0.12 : 0.085;
+  const z = s.zoom === 'none' ? (isHook ? 1 + 0.04 * p : 1.01 + 0.02 * p) : s.zoom === 'out' ? 1.02 + zoomAmp * (1 - p) : 1.02 + zoomAmp * p;
+  const dir = s.zoom === 'out' ? -1 : 1;
+  const yaw = (isHook ? 2.6 : 1.8) * dir * (-1 + 2 * p);
+  const pitch = (isHook ? 1.4 : 0.9) * (1 - 2 * p);
+  const bgPanX = (isHook ? 22 : 14) * dir * (-1 + 2 * p);
+  const fgPanX = bgPanX * 1.9;
   const [fx, fy] = s.focus ?? [0.5, 0.6];
+  const lightX = 42 + 16 * p;
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: s.tint ?? '#DDE7FA'}}>
-      <AbsoluteFill style={{transform: `translateX(${panX}px) scale(${z})`, transformOrigin: `${fx * 100}% ${fy * 100}%`}}>
-        {s.set ? <Img src={staticFile(s.set)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : null}
+    <AbsoluteFill style={{overflow: 'hidden', background: s.tint ?? '#DDE7FA', perspective: 1400, perspectiveOrigin: '50% 48%'}}>
+      {/* Lớp nền (xa): phóng nhẹ 1.08 để xoay 3D không hở mép, di chuyển chậm hơn tiền cảnh */}
+      <AbsoluteFill style={{
+        transform: `translate3d(${bgPanX}px, 0px, -60px) rotateY(${yaw * 0.55}deg) rotateX(${pitch * 0.55}deg) scale(${z * 1.08})`,
+        transformOrigin: `${fx * 100}% ${fy * 100}%`,
+      }}>
+        {s.set ? <Img src={staticFile(s.set)} style={{width: '100%', height: '100%', objectFit: 'cover',
+          filter: isHook ? 'contrast(1.04) saturate(1.07)' : 'contrast(1.02) saturate(1.03)'}} /> : null}
+      </AbsoluteFill>
+      {/* Lớp tiền cảnh (nhân vật & đạo cụ): tách chiều sâu gần hơn, parallax nhanh hơn tạo cảm giác 3D rõ nét */}
+      <AbsoluteFill style={{
+        transform: `translate3d(${fgPanX}px, 0px, 35px) rotateY(${yaw * 0.85}deg) rotateX(${pitch * 0.7}deg) scale(${z * 1.02})`,
+        transformOrigin: `${fx * 100}% ${fy * 100}%`,
+        transformStyle: 'preserve-3d',
+      }}>
         {(s.things ?? []).map((th, i) => <ThingView key={i} th={th} W={W} H={H} />)}
       </AbsoluteFill>
-      {/* ánh sáng điện ảnh nhẹ ở rìa giúp nền có chiều sâu, nhân vật và chữ nổi bật hơn */}
+      {/* Ánh sáng điện ảnh quét nhẹ theo góc máy 3D */}
       <AbsoluteFill style={{
         pointerEvents: 'none',
         background: isHook
-          ? 'radial-gradient(ellipse at 50% 48%, rgba(255, 248, 225, 0.08) 0%, rgba(15, 20, 38, 0.28) 100%)'
-          : 'radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(15, 20, 38, 0.20) 100%)',
+          ? `radial-gradient(ellipse at ${lightX}% 44%, rgba(255, 248, 220, 0.14) 0%, rgba(12, 16, 34, 0.30) 100%)`
+          : `radial-gradient(ellipse at ${lightX}% 48%, rgba(255, 250, 235, 0.07) 0%, rgba(12, 16, 34, 0.22) 100%)`,
       }} />
       {(s.labels ?? []).map((lb, i) => <LabelView key={i} lb={lb} W={W} H={H} />)}
     </AbsoluteFill>
@@ -159,8 +179,9 @@ const ItemView: React.FC<{it: Item; size: 'xl' | 'md' | 'sm'; accent: string; di
   const fs = big.length > 10 ? bs * 0.62 : big.length > 7 ? bs * 0.8 : bs;
   return (
     <div style={{display: 'flex', flexDirection: dir === 'col' ? 'column' : 'row', alignItems: 'center', gap: dir === 'col' ? 10 : 34,
-      opacity: o, transform: `scale(${0.55 + 0.45 * k})`, flex: dir === 'col' ? 1 : undefined}}>
-      {it.icon ? <Img src={staticFile(it.icon)} style={{height: ic, width: ic, objectFit: 'contain'}} /> : null}
+      opacity: o, transform: `perspective(900px) rotateX(${(1 - k) * 20}deg) scale(${0.7 + 0.3 * k})`, flex: dir === 'col' ? 1 : undefined}}>
+      {it.icon ? <Img src={staticFile(it.icon)} style={{height: ic, width: ic, objectFit: 'contain',
+        filter: 'drop-shadow(0 16px 24px rgba(15, 20, 40, 0.22))'}} /> : null}
       <div style={{display: 'flex', flexDirection: 'column', alignItems: dir === 'col' ? 'center' : 'flex-start'}}>
         {big ? <div style={{fontFamily: DISPLAY_FONT.barlow, fontWeight: 900, fontSize: fs * 1.08, color: it.color ?? accent, lineHeight: 1,
           letterSpacing: '-0.01em', whiteSpace: 'nowrap', textShadow: '0 6px 18px rgba(18, 22, 42, 0.18)'}}>
