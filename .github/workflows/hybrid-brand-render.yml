@@ -83,22 +83,8 @@ jobs:
           cd hybrid-test
           ./node_modules/.bin/remotion render src/index.ts HybridLong out/10-mo-hinh-smart-penguin-ludo.mp4 --props=storyboard_brand_pro.json --concurrency=4 --crf=23
 
-      - name: Gửi video và link tải về Telegram
-        env:
-          IN_NOTE: ${{ github.event.inputs.note }}
-        run: |
-          python - <<'EOF'
-          import json, os
-          from pathlib import Path
-          import insight_publish as PB
-          note = os.environ.get("IN_NOTE", "").strip()
-          if not note and Path("hybrid-test/run.json").exists():
-              note = json.loads(Path("hybrid-test/run.json").read_text(encoding="utf-8")).get("note", "")
-          cap = f"🎬 Bản Final giọng Gemini Ludo@kol (không sub cứng)\n{note}".strip()
-          PB.tg_video(Path("hybrid-test/out/10-mo-hinh-smart-penguin-ludo.mp4"), cap)
-          EOF
-
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: hybrid-smart-penguin-ludo
           path: |
@@ -106,6 +92,68 @@ jobs:
             hybrid-test/out/10-mo-hinh-smart-penguin-ludo.srt
             hybrid-test/storyboard_brand_pro.json
           retention-days: 14
+
+      - name: Gửi video xem trước và link tải bản gốc về Telegram
+        env:
+          IN_NOTE: ${{ github.event.inputs.note }}
+        run: |
+          python - <<'EOF'
+          import json, os, subprocess
+          from pathlib import Path
+          import requests
+
+          tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not tok or not chat:
+              print("Thiếu TELEGRAM_BOT_TOKEN hoặc TELEGRAM_CHAT_ID, bỏ qua gửi Telegram.")
+              raise SystemExit(0)
+
+          api = f"https://api.telegram.org/bot{tok}"
+          mp4 = Path("hybrid-test/out/10-mo-hinh-smart-penguin-ludo.mp4")
+          srt = Path("hybrid-test/out/10-mo-hinh-smart-penguin-ludo.srt")
+          run_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+          note = os.environ.get("IN_NOTE", "").strip()
+          if not note and Path("hybrid-test/run.json").exists():
+              note = json.loads(Path("hybrid-test/run.json").read_text(encoding="utf-8")).get("note", "")
+
+          send_path = mp4
+          cap = f"🎬 Bản Final giọng Gemini Ludo@kol (không sub cứng)\n{note}\n📥 Tải bản gốc + file .srt tại GitHub Artifacts:\n{run_url}"
+          if mp4.stat().st_size > 46_000_000:
+              small = mp4.with_name(mp4.stem + "-tg-preview.mp4")
+              dur = float(subprocess.check_output(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(mp4)],
+                  text=True).strip() or "890")
+              v_kbps = max(160, int(320_000 / max(dur, 1.0)) - 64)
+              scale = "scale=-2:720" if v_kbps >= 650 else "scale=-2:480"
+              subprocess.run(
+                  ["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", scale,
+                   "-c:v", "libx264", "-b:v", f"{v_kbps}k", "-maxrate", f"{int(v_kbps * 1.2)}k",
+                   "-bufsize", f"{v_kbps * 2}k", "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k", str(small)],
+                  check=True,
+              )
+              send_path = small
+              cap += "\n(Video phát trực tiếp là bản nén nhẹ cho Telegram; tải bản nét gốc ở link trên)"
+
+          with send_path.open("rb") as f:
+              r = requests.post(
+                  f"{api}/sendVideo",
+                  timeout=600,
+                  data={"chat_id": chat, "caption": cap[:1000], "supports_streaming": "true"},
+                  files={"video": (send_path.name, f, "video/mp4")},
+              )
+          if not r.ok:
+              print("Telegram sendVideo lỗi:", r.text[:250])
+              requests.post(f"{api}/sendMessage", data={"chat_id": chat, "text": cap[:4000]}, timeout=30)
+
+          if srt.exists():
+              with srt.open("rb") as f:
+                  requests.post(
+                      f"{api}/sendDocument",
+                      timeout=120,
+                      data={"chat_id": chat, "caption": "📄 File phụ đề .srt sạch cho YouTube CC"},
+                      files={"document": (srt.name, f, "text/plain")},
+                  )
+          EOF
 
       - name: Báo lỗi vào Telegram nếu thất bại
         if: failure()
