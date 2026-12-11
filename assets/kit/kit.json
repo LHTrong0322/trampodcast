@@ -3049,6 +3049,26 @@
       "vi": "penguin hồng, kính đen tròn, áo hoodie xanh",
       "en": "a cute hand-drawn Pudgy penguin portrait, pastel pink body, round black sunglasses and a loose blue hoodie: cool kid, chill",
       "person": true
+    },
+    "pudgy_nft_beanie_chain": {
+      "vi": "penguin nâu, mũ len đen, dây chuyền vàng kim cương (vector NFT)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, chocolate brown body, black beanie and a gold chain necklace with a diamond pendant: rich, hip-hop, flexing wealth",
+      "person": true
+    },
+    "pudgy_nft_ski_goggles": {
+      "vi": "penguin đỏ, kính trượt tuyết, áo gile xanh lá (vector NFT)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, red body, blue ski goggles on the forehead and a green hooded vest",
+      "person": true
+    },
+    "pudgy_nft_orange_vest": {
+      "vi": "penguin navy-đen, áo phao cam, ghim đồng xu vàng (vector NFT)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, deep navy-black body, orange puffer vest with a small gold coin pin",
+      "person": true
+    },
+    "pudgy_nft_cap_palm_shirt": {
+      "vi": "penguin xám, mũ xanh có đồng xu vàng, áo cọ (vector NFT)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, blue baseball cap with a gold coin emblem and a teal Hawaiian palm-tree shirt: relaxed holiday, chill",
+      "person": true
     }
   },
   "cameos": {
