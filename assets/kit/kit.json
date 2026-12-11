@@ -2989,6 +2989,66 @@
       "vi": "Jensen tuổi teen rửa bát",
       "en": "A full-body penguin character WITH HEAD, flippers and feet, matching the existing teenage Jensen Huang design, apron over work clothes, standing and actively scrubbing a plate under running water at a",
       "person": true
+    },
+    "pudgy_degen": {
+      "vi": "penguin Degen (thân hồng, mũ lưỡi trai xanh neon đội ngược)",
+      "en": "a cute hand-drawn Pudgy penguin portrait, pastel pink body, backwards neon green baseball cap, cheeky smirk: the crypto degen trader",
+      "person": true
+    },
+    "pudgy_whale": {
+      "vi": "penguin Cá voi (thân xanh nhạt, mũ cá voi nhỏ phun nước)",
+      "en": "a cute hand-drawn Pudgy penguin portrait, light blue body, a tiny blue whale with a water spout sitting on its head: the crypto whale",
+      "person": true
+    },
+    "pudgy_bull": {
+      "vi": "penguin Bò (mũ đỏ có sừng bò)",
+      "en": "a cute hand-drawn Pudgy penguin portrait, light blue body, red helmet with two bull horns, confident grin: the bull market",
+      "person": true
+    },
+    "pudgy_bear": {
+      "vi": "penguin Gấu (mũ trùm nâu tai gấu)",
+      "en": "a cute hand-drawn Pudgy penguin portrait, light blue body, brown hood with round bear ears, grumpy look: the bear market",
+      "person": true
+    },
+    "pudgy_piggy_bank": {
+      "vi": "penguin tím ôm heo đất, bỏ đồng xu vào",
+      "en": "a cute hand-drawn Pudgy penguin with lilac body holding a pink piggy bank and dropping a gold coin in: saving money"
+    },
+    "pudgy_hug_btc": {
+      "vi": "penguin xanh mint ôm đồng Bitcoin vàng",
+      "en": "a cute hand-drawn Pudgy penguin with mint green body hugging a giant shiny gold Bitcoin coin"
+    },
+    "pudgy_sleep_on_coins": {
+      "vi": "penguin hồng ngủ trên đống tiền vàng",
+      "en": "a cute hand-drawn Pudgy penguin with pink body and a striped night cap, sleeping happily on a pile of gold coins: getting rich while sleeping, passive income"
+    },
+    "pudgy_candle_chart": {
+      "vi": "penguin đeo kính cầm biểu đồ nến xanh đi lên",
+      "en": "a cute hand-drawn Pudgy penguin with blue body and round glasses proudly holding a green candlestick chart going up"
+    },
+    "pudgy_rocket_ride": {
+      "vi": "penguin xám đội mũ phi công cưỡi tên lửa đỏ bay lên",
+      "en": "a cute hand-drawn Pudgy penguin with grey body and a brown aviator helmet riding a small red rocket blasting upward with stars: to the moon, price pumping"
+    },
+    "pudgy_genz_headphones": {
+      "vi": "penguin Gen Z (xanh mint, mũ lưỡi trai đỏ ngược, tai nghe)",
+      "en": "a cute hand-drawn Pudgy penguin portrait, mint green body, backwards red baseball cap and big headphones: the Gen Z investor",
+      "person": true
+    },
+    "pudgy_investor_suit": {
+      "vi": "penguin nhà đầu tư già (navy, kính tròn, vest, cà vạt đỏ)",
+      "en": "a cute hand-drawn Pudgy penguin portrait, deep navy body, round glasses, dark suit and red tie: the old wise value investor",
+      "person": true
+    },
+    "pudgy_crown": {
+      "vi": "penguin xanh nhạt đội vương miện vàng nhỏ",
+      "en": "a cute hand-drawn Pudgy penguin portrait, light blue body wearing a small gold crown: king, winner",
+      "person": true
+    },
+    "pudgy_sunglasses_hoodie": {
+      "vi": "penguin hồng, kính đen tròn, áo hoodie xanh",
+      "en": "a cute hand-drawn Pudgy penguin portrait, pastel pink body, round black sunglasses and a loose blue hoodie: cool kid, chill",
+      "person": true
     }
   },
   "cameos": {
