@@ -3009,6 +3009,56 @@
       "vi": "penguin xám, mũ xanh có đồng xu vàng, áo cọ (vector NFT)",
       "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, blue baseball cap with a gold coin emblem and a teal Hawaiian palm-tree shirt: relaxed holiday, chill",
       "person": true
+    },
+    "pudgy_v_pirate": {
+      "vi": "penguin cướp biển (nâu, mũ ba góc, khuyên tai vàng, cầm đồng xu vàng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, brown body, black tricorn pirate hat with gold trim, gold hoop earring, holding a gold treasure coin: pirate captain, treasure, risky bet",
+      "person": true
+    },
+    "pudgy_v_superhero": {
+      "vi": "penguin siêu anh hùng (đỏ, áo choàng vàng, mặt nạ đen, huy hiệu đồng xu)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, red body, yellow cape, black domino mask, gold coin emblem on the chest: hero, rescue, savior of the market",
+      "person": true
+    },
+    "pudgy_v_samurai": {
+      "vi": "penguin samurai (đen, mũ giáp đỏ vàng, giáp vai đỏ)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, black body, red and gold samurai kabuto helmet with a crescent crest and red armor: discipline, warrior, strict rules",
+      "person": true
+    },
+    "pudgy_v_miner": {
+      "vi": "penguin thợ mỏ (xanh xám, mũ vàng có đèn, yếm xanh, cầm cuốc)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, slate blue body, yellow hard hat with a headlamp, blue overalls, holding a pickaxe: crypto miner, mining, hard work",
+      "person": true
+    },
+    "pudgy_v_detective": {
+      "vi": "penguin thám tử (xám, áo măng tô be, kính lúp)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, tan trench coat, holding a magnifying glass to one eye: investigator, research, checking facts, scam hunting",
+      "person": true
+    },
+    "pudgy_v_graduate": {
+      "vi": "penguin tốt nghiệp (hồng, mũ cử nhân, kính tròn, cuộn bằng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, pink body, black graduation cap with gold tassel, round glasses, rolled diploma: education, learning, beginner, scholar",
+      "person": true
+    },
+    "pudgy_v_santa": {
+      "vi": "penguin ông già Noel (xám, mũ đỏ, hộp quà xanh có đồng xu vàng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, red Santa hat with a white pom-pom, holding a green gift box with a gold ribbon and a gold coin: Christmas, year end, gift, bonus",
+      "person": true
+    },
+    "pudgy_v_rockstar": {
+      "vi": "penguin rock star (đen, áo da đinh tán, kính phi công vàng, đàn guitar vàng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, black body, studded black leather jacket, gold mirrored aviator sunglasses, holding a gold electric guitar: rock star, cool, hype, celebrity",
+      "person": true
+    },
+    "pudgy_v_banker": {
+      "vi": "penguin chủ ngân hàng (navy, vest sọc, cà vạt vàng, kính tròn vàng, cặp da)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, navy body, pinstripe suit, gold tie, round gold glasses, brown leather briefcase: banker, Wall Street, finance, institution",
+      "person": true
+    },
+    "pudgy_v_dj": {
+      "vi": "penguin DJ (tím nhạt, tai nghe xanh neon, dây chuyền bạc, áo trắng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, lavender purple body, giant neon green headphones, silver chain, white jacket, one flipper raised: DJ, music, party, hype, trend",
+      "person": true
     }
   },
   "cameos": {
