@@ -63,7 +63,7 @@ def _gemini_keys() -> list[str]:
     return out
 
 
-def split_chunks(text: str, max_chars: int = 380) -> list[str]:
+def split_chunks(text: str, max_chars: int = 1200) -> list[str]:
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
     out, cur = [], ""
     for s in sents:
