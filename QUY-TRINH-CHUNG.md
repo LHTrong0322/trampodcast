@@ -99,6 +99,11 @@ món bật ra đúng lúc nói tới. Đạo diễn: `story_bot.py`. Chấm khun
 - Hình phải đúng người, vật, LOGO được nhắc. Món thiếu thì vẽ thêm (`draw_kit.py`), không dùng món na ná.
 - Mọi nhân vật (kể cả người thật như Buffett) vẽ thành penguin kiểu Pudgy NFT: đầu vòm tròn, mặt trắng,
   mắt chấm xa nhau, má hồng, mỏ cam nhỏ, viền đen dày, mỗi con 1 màu thân + 1 món đặc trưng. Trọng có giấy phép Pudgy.
+- NGUỒN VẼ (Trọng chốt 11/12): phiên có người trên Mac vẽ bằng GOOGLE FLOW trước (flow.google.com, đăng nhập sẵn trong Browser pane,
+  Nano Banana 3, kèm ảnh `assets/cast/pudgy_nft_ref.png` làm tham chiếu, free theo credit tháng của Flow). Flow hết credit mới đến
+  Codex (gói Plus), rồi Cloudflare/Vercel/Gemini theo `ai_image.py`. Flow không có API nên bot trên GitHub Actions vẫn đi theo chuỗi cũ.
+  Ảnh Flow rộng 512, có dấu sao Google ở góc dưới phải: phải xoá dấu sao, tách nền trong suốt, resize 768 rồi mới vào `assets/kit/props/`.
+  Không dùng vidIQ để gen ảnh (tốn credit riêng của Trọng).
 - Số liệu luôn kèm 1 hình minh hoạ đúng nghĩa. Số trống trơn là tệ.
 - Chỉ vẽ món hợp chủ đề kênh (không xe cộ, thể thao, nấu ăn).
 - Mỗi video có phông/cảnh MỚI hợp nội dung; 2 video đăng liền nhau không lặp phông quen.
