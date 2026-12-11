@@ -140,27 +140,24 @@ def _norm(w: str) -> str:
 
 
 def qa_and_trim_pcm(pcm: bytes, expected_text: str, sr: int, whisper_model) -> tuple[bytes | None, str]:
-    """Dùng faster-whisper rà soát đoạn audio:
+    """Dùng faster-whisper rà soát đoạn audio (giải mã bằng ffmpeg -> numpy như tts_qa.py để tránh lỗi PyAV trên GitHub):
     - Tự cắt bỏ đoạn đọc nhầm prompt tiếng Anh ở đầu hoặc giữa (trả về PCM sạch).
     - Nếu cả đoạn bị lỗi nặng / đọc sai ngôn ngữ thì trả (None, lý do) để đọc lại riêng đoạn đó.
     """
-    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
-        wav_p = Path(tf.name)
-    try:
-        with wave.open(str(wav_p), "wb") as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(sr)
-            w.writeframes(pcm)
-        segs, info = whisper_model.transcribe(str(wav_p), word_timestamps=True, beam_size=1)
-        words = []
-        for s in segs:
-            for wd in (s.words or []):
-                nw = _norm(wd.word)
-                if nw:
-                    words.append((nw, float(wd.start), float(wd.end)))
-    finally:
-        wav_p.unlink(missing_ok=True)
+    import numpy as np
+    raw16 = subprocess.run(
+        [_ffmpeg_bin(), "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
+         "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+        input=pcm, capture_output=True, check=True,
+    ).stdout
+    audio = np.frombuffer(raw16, np.int16).astype(np.float32) / 32768.0
+    segs, info = whisper_model.transcribe(audio, word_timestamps=True, beam_size=1)
+    words = []
+    for s in segs:
+        for wd in (s.words or []):
+            nw = _norm(wd.word)
+            if nw:
+                words.append((nw, float(wd.start), float(wd.end)))
 
     if not words:
         return None, "whisper không nghe thấy lời nào"

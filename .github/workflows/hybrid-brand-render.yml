@@ -52,7 +52,7 @@ jobs:
 
       - name: Cài thư viện và ffmpeg
         run: |
-          pip install -q requests pyyaml faster-whisper
+          pip install -q requests pyyaml numpy faster-whisper
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Cài Remotion (dùng chung bộ thư viện của repo)
@@ -154,6 +154,13 @@ jobs:
                       files={"document": (srt.name, f, "text/plain")},
                   )
           EOF
+
+      - name: Ghi lỗi thành chú thích để kiểm tra nhanh
+        if: failure()
+        run: |
+          [ -f hybrid-test/out/render.log ] || exit 0
+          msg=$(grep -v "^\s*$" hybrid-test/out/render.log | tail -n 25 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Hybrid Brand Loi::${msg}"
 
       - name: Báo lỗi vào Telegram nếu thất bại
         if: failure()
