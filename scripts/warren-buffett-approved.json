@@ -13,7 +13,7 @@
   "hook_screen": "150 TỶ ĐÔ · BỮA SÁNG 3 ĐÔ",
   "hook_stat": "$150 TỶ",
   "hook_label": "chưa bao giờ ăn sáng quá 3,17 đô",
-  "hook": "Warren Buffett qua đời ở tuổi chín mươi sáu, để lại khoảng một trăm năm mươi tỷ đô, nhưng chưa bao giờ trả quá ba chấm mười bảy đô cho bữa sáng. Thực đơn sáng của cụ còn phụ thuộc vào thị trường chứng khoán. Sáng nào thị trường xanh: bánh mì kẹp thịt xông khói, trứng và phô mai, giá ba chấm mười bảy đô. Sáng nào thị trường đỏ: hai miếng xúc xích, giá hai chấm sáu mốt đô. Tài sản khoảng một trăm năm mươi tỷ đô, và hôm nay thị trường giảm, nên ăn xúc xích. Suốt gần bảy thập kỷ, cụ vẫn sống trong căn nhà mua năm 1958 với giá ba mươi mốt nghìn năm trăm đô. Cụ không phát minh ra điện thoại, không viết một dòng code nào, không đào mỏ dầu. Cụ chỉ mua từng mảnh công ty của người khác, rồi phần lớn thời gian là ngồi yên. Nhưng khoan đã. Nếu bạn nghĩ cụ giàu vì ăn sáng ba đô, hay vì cứ mua cổ phiếu rồi nhắm mắt ngồi yên, bạn đang nghe phiên bản dễ chịu nhất, và cũng dễ khiến bạn mất tiền oan nhất. Làm sao cậu bé đưa báo nhút nhát ở Nebraska biến một trăm đô tiền túi thành một trăm năm mươi tỷ, và đâu là ba sự thật mà chín mươi phần trăm video về cụ không bao giờ kể?",
+  "hook": "Warren Buffett qua đời ở tuổi chín mươi sáu, để lại khoảng một trăm năm mươi tỷ đô, nhưng cả đời chưa bao giờ trả quá ba chấm mười bảy đô cho bữa sáng. Lạ ở chỗ, sáng nay cụ ăn món gì còn phụ thuộc vào bảng điện chứng khoán. Thị trường xanh: bánh mì thịt xông khói, trứng và phô mai, giá ba chấm mười bảy đô. Thị trường đỏ: hai miếng xúc xích, giá hai chấm sáu mốt đô. Hôm nay thị trường giảm, nên tỷ phú ăn xúc xích. Suốt gần bảy thập kỷ, cụ ở lì trong căn nhà mua năm 1958 giá ba mươi mốt nghìn năm trăm đô. Cụ không phát minh ra điện thoại, không viết một dòng code nào, cũng chẳng đào mỏ dầu. Cụ chỉ mua từng mảnh công ty của người khác, rồi ngồi yên. Nhưng khoan đã. Nếu bạn tin cụ giàu vì ăn sáng ba đô, hay cứ mua cổ phiếu rồi nhắm mắt ngồi yên, bạn đang tin vào phiên bản dễ khiến mình mất tiền oan nhất. Làm sao cậu bé đưa báo nhút nhát ở Nebraska biến một trăm đô tiền túi thành một trăm năm mươi tỷ, và đâu là ba sự thật mà chín mươi phần trăm video về cụ không bao giờ kể?",
   "hook_beats": [
     {
       "at": "một trăm năm mươi tỷ đô",
@@ -53,7 +53,7 @@
       "tone": "up"
     }
   ],
-  "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Hôm nay mình kể trọn cuộc đời huyền thoại Warren Buffett: từ cậu bé bán Coca năm xu, mối hận tốn hai trăm tỷ đô, cỗ máy in tiền mang tên float, cho tới ba sự thật ít người biết ở cuối video.",
+  "intro": "Chào mừng mọi người quay lại Smart Penguin Insights. Hôm nay mình kể trọn chín mươi sáu năm cuộc đời cụ Buffett: từ phi vụ bán Coca năm xu, mối hận mất hai trăm tỷ đô, cỗ máy float, tới ba sự thật ít người biết ở cuối video.",
   "agenda_label": "5 CHƯƠNG CUỘC ĐỜI + 3 SỰ THẬT ÍT NGƯỜI BIẾT",
   "visual_queries": [],
   "sections": [

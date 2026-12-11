@@ -44,6 +44,12 @@ STYLE = {
             "never playful, never salesy. Standard Northern Vietnamese (Hanoi) accent, crisp and polished, "
             "absolutely no Southern or Mekong accent. About 165 words per minute, firm sentence endings. English crypto terms pronounced naturally in English. Project and token names "
             "(Aave, Hype, Uni, Virtual, Ena...) are read smoothly as ONE word, never spelled out letter by letter."),
+    # Trọng 11/12: bản kể chuyện giàu cảm xúc hơn, nhấn nhá đúng nhịp hook, số liệu và cú bẻ lái nhưng vẫn giữ chất giọng Bắc chuẩn đáng tin
+    "kol_story": ("Ludo, a respected Vietnamese finance documentary storyteller. Standard Northern Vietnamese (Hanoi) accent, "
+                  "crisp and polished, absolutely no Southern or Mekong accent. Engaging documentary cadence around 165 words per minute: "
+                  "build sharp curiosity on opening hooks, clearly emphasize shocking numbers and contrasts, pause briefly before twists "
+                  "like 'Nhưng khoan đã', and shift to a warm, reflective tone on life lessons. Firm, clean sentence endings. "
+                  "English brand and finance terms pronounced naturally in English."),
 }
 
 

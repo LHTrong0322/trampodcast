@@ -3,79 +3,119 @@
  "title": "Cuộc đời của huyền thoại Warren Buffett và sự thật ít người biết",
  "lines": [
   {
-   "text": "Warren Buffett qua đời ở tuổi chín mươi sáu, để lại khoảng một trăm năm mươi tỷ đô, nhưng chưa bao giờ trả quá ba chấm mười bảy đô cho bữa sáng.",
-   "shots": [
-    {
-     "kind": "scene",
-     "set": "factory_shift_entrance",
-     "things": [
-      {
-       "id": "buffett/neutral",
-       "x": 0.5,
-       "y": 0.94,
-       "h": 0.6,
-       "anim": "pop",
-       "idle": "breathe",
-       "flip": false
-      }
-     ],
-     "labels": [
-      {
-       "text": "$150B",
-       "x": 0.5,
-       "y": 0.2,
-       "at": "một trăm năm mươi tỷ đô",
-       "color": "#FFC93C"
-      }
-     ],
-     "zoom": "none",
-     "value": "high"
-    }
-   ]
-  },
-  {
-   "text": "Thực đơn sáng của cụ còn phụ thuộc vào thị trường chứng khoán.",
+   "text": "Warren Buffett qua đời ở tuổi chín mươi sáu, để lại khoảng một trăm năm mươi tỷ đô, nhưng cả đời chưa bao giờ trả quá ba chấm mười bảy đô cho bữa sáng.",
    "shots": [
     {
      "kind": "scene",
      "set": "omaha_diner_window",
      "things": [
       {
-       "id": "buffett_checking_market_menu",
+       "id": "buffett_at_breakfast",
        "x": 0.5,
        "y": 0.94,
-       "h": 0.6,
-       "at": "Thực đơn sáng",
+       "h": 0.62,
        "anim": "pop",
        "idle": "breathe",
-       "flip": false
-      },
-      {
-       "id": "logo/SPX",
-       "x": 0.2,
-       "y": 0.4,
-       "h": 0.2,
-       "anim": "up",
-       "idle": "shake",
        "flip": false
       }
      ],
      "labels": [
       {
-       "text": "Menu theo S&P 500",
+       "text": "~$150 TỶ",
        "x": 0.5,
-       "y": 0.15,
-       "at": "phụ thuộc",
-       "color": "#FFC93C"
+       "y": 0.17,
+       "at": "một trăm năm mươi tỷ đô",
+       "color": "#FFC93C",
+       "size": 68
       }
      ],
-     "zoom": "none",
-     "value": "low"
+     "zoom": "in",
+     "value": "high"
+    },
+    {
+     "at": "chưa bao giờ",
+     "kind": "scene",
+     "set": "omaha_breakfast_pickup",
+     "things": [
+      {
+       "id": "buffett_collecting_breakfast",
+       "x": 0.36,
+       "y": 0.94,
+       "h": 0.58,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "burger_breakfast",
+       "x": 0.72,
+       "y": 0.86,
+       "h": 0.34,
+       "at": "bữa sáng",
+       "anim": "drop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "BỮA SÁNG < $3,17",
+       "x": 0.5,
+       "y": 0.17,
+       "at": "ba chấm mười bảy đô",
+       "color": "#E2504C",
+       "size": 62
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
     }
    ]
   },
   {
-   "text": "Sáng nào thị trường xanh: bánh mì kẹp thịt xông khói, trứng và phô mai, giá ba chấm mười bảy đô.",
+   "text": "Lạ ở chỗ, sáng nay cụ ăn món gì còn phụ thuộc vào bảng điện chứng khoán.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "omaha_market_ticker_room",
+     "things": [
+      {
+       "id": "buffett_checking_market_menu",
+       "x": 0.38,
+       "y": 0.94,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "breakfast_market_panel",
+       "x": 0.74,
+       "y": 0.82,
+       "h": 0.38,
+       "at": "bảng điện",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "MENU THEO CHỨNG KHOÁN",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "phụ thuộc",
+       "color": "#FFC93C",
+       "size": 56
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Thị trường xanh: bánh mì thịt xông khói, trứng và phô mai, giá ba chấm mười bảy đô.",
    "shots": [
     {
      "kind": "split",
@@ -85,31 +125,31 @@
        {
         "id": "candles_up",
         "x": 0.5,
-        "y": 0.8,
-        "h": 0.4,
+        "y": 0.84,
+        "h": 0.46,
         "anim": "pop",
         "idle": "breathe",
         "flip": false
        }
       ],
-      "label": "XANH: $3.17",
+      "label": "XANH · $3,17",
       "labelColor": "#2E9D5B",
-      "labelAt": "thị trường xanh"
+      "labelAt": "Thị trường xanh"
      },
      "bottom": {
-      "set": "omaha_breakfast_pickup",
+      "set": "diner_booth",
       "things": [
        {
         "id": "bacon_egg_cheese_sandwich",
         "x": 0.5,
-        "y": 0.8,
-        "h": 0.4,
+        "y": 0.84,
+        "h": 0.44,
         "anim": "drop",
         "idle": "float",
         "flip": false
        }
       ],
-      "label": "Đầy đủ",
+      "label": "THỊT · TRỨNG · PHÔ MAI",
       "labelColor": "#FFC93C",
       "labelAt": "thịt xông khói"
      },
@@ -118,26 +158,26 @@
    ]
   },
   {
-   "text": "Sáng nào thị trường đỏ: hai miếng xúc xích, giá hai chấm sáu mốt đô.",
+   "text": "Thị trường đỏ: hai miếng xúc xích, giá hai chấm sáu mốt đô. Hôm nay thị trường giảm, nên tỷ phú ăn xúc xích.",
    "shots": [
     {
      "kind": "split",
      "top": {
-      "set": "market_floor_press_gallery",
+      "set": "omaha_broker_quote_room",
       "things": [
        {
         "id": "candles_down",
         "x": 0.5,
-        "y": 0.8,
-        "h": 0.4,
+        "y": 0.84,
+        "h": 0.46,
         "anim": "pop",
-        "idle": "shake",
+        "idle": "breathe",
         "flip": false
        }
       ],
-      "label": "ĐỎ: $2.61",
+      "label": "ĐỎ · $2,61",
       "labelColor": "#E2504C",
-      "labelAt": "thị trường đỏ"
+      "labelAt": "Thị trường đỏ"
      },
      "bottom": {
       "set": "diner_griddle_counter",
@@ -145,25 +185,21 @@
        {
         "id": "two_sausage_patties",
         "x": 0.5,
-        "y": 0.8,
-        "h": 0.35,
+        "y": 0.84,
+        "h": 0.4,
         "anim": "drop",
         "idle": "none",
         "flip": false
        }
       ],
-      "label": "Tiết kiệm",
+      "label": "2 MIẾNG XÚC XÍCH",
       "labelColor": "#FFC93C",
       "labelAt": "xúc xích"
      },
      "value": "high"
-    }
-   ]
-  },
-  {
-   "text": "Tài sản khoảng một trăm năm mươi tỷ đô, và hôm nay thị trường giảm, nên ăn xúc xích.",
-   "shots": [
+    },
     {
+     "at": "Hôm nay",
      "kind": "scene",
      "set": "diner_booth",
      "things": [
@@ -171,7 +207,7 @@
        "id": "buffett_eating_sausage",
        "x": 0.5,
        "y": 0.94,
-       "h": 0.6,
+       "h": 0.62,
        "anim": "pop",
        "idle": "breathe",
        "flip": false
@@ -179,18 +215,12 @@
      ],
      "labels": [
       {
-       "text": "$150B",
-       "x": 0.3,
-       "y": 0.2,
-       "at": "tài sản khoảng",
-       "color": "#FFC93C"
-      },
-      {
-       "text": "Market Down",
-       "x": 0.7,
-       "y": 0.2,
+       "text": "THỊ TRƯỜNG GIẢM -> ĂN XÚC XÍCH",
+       "x": 0.5,
+       "y": 0.16,
        "at": "thị trường giảm",
-       "color": "#E2504C"
+       "color": "#E2504C",
+       "size": 52
       }
      ],
      "zoom": "in",
@@ -199,75 +229,59 @@
    ]
   },
   {
-   "text": "Suốt gần bảy thập kỷ, cụ vẫn sống trong căn nhà mua năm 1958 với giá ba mươi mốt nghìn năm trăm đô.",
+   "text": "Suốt gần bảy thập kỷ, cụ ở lì trong căn nhà mua năm 1958 giá ba mươi mốt nghìn năm trăm đô.",
    "shots": [
     {
      "kind": "scene",
      "set": "omaha_buffett_residential_block",
      "things": [
       {
-       "id": "buffett/wave",
-       "x": 0.5,
-       "y": 0.94,
-       "h": 0.55,
-       "anim": "pop",
-       "idle": "breathe",
+       "id": "buffett_omaha_house",
+       "x": 0.34,
+       "y": 0.92,
+       "h": 0.5,
+       "anim": "left",
+       "idle": "none",
        "flip": false
       },
       {
-       "id": "house",
-       "x": 0.2,
-       "y": 0.9,
-       "h": 0.3,
-       "at": "năm 1958",
-       "anim": "left",
-       "idle": "none",
+       "id": "buffett/wave",
+       "x": 0.72,
+       "y": 0.95,
+       "h": 0.58,
+       "anim": "pop",
+       "idle": "breathe",
        "flip": false
       }
      ],
      "labels": [
       {
-       "text": "$31.5K",
+       "text": "NHÀ 1958 · $31.500",
        "x": 0.5,
-       "y": 0.15,
-       "at": "ba mươi mốt nghìn năm trăm đô",
-       "color": "#FFC93C"
-      }
-     ],
-     "zoom": "none",
-     "value": "high"
-    },
-    {
-     "kind": "board",
-     "layout": "single",
-     "items": [
-      {
-       "big": "1958",
-       "text": "",
+       "y": 0.16,
+       "at": "1958",
        "color": "#FFC93C",
-       "icon": "penguin/point"
+       "size": 60
       }
      ],
-     "value": "high",
-     "at": "1958",
-     "_num": true
+     "zoom": "in",
+     "value": "high"
     }
    ]
   },
   {
-   "text": "Cụ không phát minh ra điện thoại, không viết một dòng code nào, không đào mỏ dầu.",
+   "text": "Cụ không phát minh ra điện thoại, không viết một dòng code nào, cũng chẳng đào mỏ dầu. Cụ chỉ mua từng mảnh công ty của người khác, rồi ngồi yên.",
    "shots": [
     {
      "kind": "board",
      "title": "BUFFETT KHÔNG LÀM GÌ?",
      "layout": "list",
-     "source": "Berkshire Hathaway",
      "items": [
       {
        "at": "điện thoại",
        "icon": "crossed_out_telephone_blueprint",
        "big": "KHÔNG",
-       "text": "Phát minh",
+       "text": "Phát minh sản phẩm",
        "count": false,
        "color": "#E2504C"
       },
@@ -275,7 +289,7 @@
        "at": "dòng code",
        "icon": "crossed_out_code_line",
        "big": "KHÔNG",
-       "text": "Viết Code",
+       "text": "Viết phần mềm",
        "count": false,
        "color": "#E2504C"
       },
@@ -283,27 +297,23 @@
        "at": "mỏ dầu",
        "icon": "crossed_out_oil_rig",
        "big": "KHÔNG",
-       "text": "Đào dầu",
+       "text": "Đào tài nguyên",
        "count": false,
        "color": "#E2504C"
       }
      ],
      "value": "high"
-    }
-   ]
-  },
-  {
-   "text": "Cụ chỉ mua từng mảnh công ty của người khác, rồi phần lớn thời gian là ngồi yên. Nhưng khoan đã.",
-   "shots": [
+    },
     {
+     "at": "Cụ chỉ mua",
      "kind": "scene",
      "set": "wood_room",
      "things": [
       {
        "id": "buffett_holding_shares",
        "x": 0.5,
-       "y": 0.94,
-       "h": 0.6,
+       "y": 0.95,
+       "h": 0.62,
        "anim": "pop",
        "idle": "breathe",
        "flip": false
@@ -311,28 +321,62 @@
      ],
      "labels": [
       {
-       "text": "Buy & Hold",
+       "text": "MUA & NGỒI YÊN",
        "x": 0.5,
-       "y": 0.15,
+       "y": 0.16,
        "at": "ngồi yên",
-       "color": "#2E9D5B"
+       "color": "#2E9D5B",
+       "size": 62
       }
      ],
      "zoom": "in",
-     "value": "low"
+     "value": "high"
     }
-   ],
-   "cameo": {
-    "at": "Nhưng khoan đã",
-    "pose": "shock",
-    "side": "right",
-    "dur": 2.2
-   }
+   ]
   },
   {
-   "text": "Nếu bạn nghĩ cụ giàu vì ăn sáng ba đô, hay vì cứ mua cổ phiếu rồi nhắm mắt ngồi yên, bạn đang nghe phiên bản dễ chịu nhất, và cũng dễ khiến bạn mất tiền oan nhất.",
+   "text": "Nhưng khoan đã. Nếu bạn tin cụ giàu vì ăn sáng ba đô, hay cứ mua cổ phiếu rồi nhắm mắt ngồi yên, bạn đang tin vào phiên bản dễ khiến mình mất tiền oan nhất.",
+   "pause": 0.65,
    "shots": [
     {
+     "kind": "scene",
+     "set": "financial_documentary_archive",
+     "things": [
+      {
+       "id": "penguin/warn",
+       "x": 0.34,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hidden_buffett_files",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.42,
+       "at": "Nhưng khoan đã",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "KHOAN ĐÃ!",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Nhưng khoan đã",
+       "color": "#E2504C",
+       "size": 68
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    },
+    {
+     "at": "nhắm mắt",
      "kind": "split",
      "top": {
       "set": "omaha_diner_window",
@@ -340,16 +384,16 @@
        {
         "id": "burger_breakfast",
         "x": 0.5,
-        "y": 0.8,
-        "h": 0.4,
+        "y": 0.84,
+        "h": 0.44,
         "anim": "pop",
         "idle": "float",
         "flip": false
        }
       ],
-      "label": "Bữa sáng $3",
+      "label": "BỮA SÁNG $3",
       "labelColor": "#FFC93C",
-      "labelAt": "ăn sáng ba đô"
+      "labelAt": "nhắm mắt"
      },
      "bottom": {
       "set": "equity_valuation_workbench",
@@ -358,13 +402,13 @@
         "id": "penguin_blindfolded_with_shares",
         "x": 0.5,
         "y": 0.94,
-        "h": 0.6,
+        "h": 0.58,
         "anim": "pop",
-        "idle": "shake",
+        "idle": "breathe",
         "flip": false
        }
       ],
-      "label": "Dễ mất tiền",
+      "label": "DỄ MẤT TIỀN OAN",
       "labelColor": "#E2504C",
       "labelAt": "mất tiền oan"
      },
@@ -374,6 +418,7 @@
   },
   {
    "text": "Làm sao cậu bé đưa báo nhút nhát ở Nebraska biến một trăm đô tiền túi thành một trăm năm mươi tỷ, và đâu là ba sự thật mà chín mươi phần trăm video về cụ không bao giờ kể?",
+   "pause": 0.75,
    "shots": [
     {
      "kind": "scene",
@@ -382,8 +427,8 @@
       {
        "id": "buffett_boy_delivering_paper",
        "x": 0.5,
-       "y": 0.94,
-       "h": 0.6,
+       "y": 0.95,
+       "h": 0.62,
        "anim": "left",
        "idle": "breathe",
        "flip": false
@@ -391,87 +436,132 @@
      ],
      "labels": [
       {
-       "text": "$100 -> $150B",
+       "text": "$100 -> $150 TỶ",
        "x": 0.5,
-       "y": 0.2,
+       "y": 0.16,
        "at": "biến một trăm đô",
-       "color": "#2E9D5B"
+       "color": "#2E9D5B",
+       "size": 66
       }
      ],
      "zoom": "out",
      "value": "high"
-    }
-   ]
-  },
-  {
-   "text": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
-   "shots": [
+    },
     {
+     "at": "ba sự thật",
      "kind": "scene",
-     "set": "financial_documentary_archive",
+     "set": "buffett_documentary_photo_wall",
      "things": [
       {
-       "id": "penguin/wave",
-       "x": 0.5,
-       "y": 0.94,
-       "h": 0.6,
+       "id": "penguin/magnifier",
+       "x": 0.34,
+       "y": 0.95,
+       "h": 0.58,
        "anim": "pop",
        "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "hidden_buffett_files",
+       "x": 0.72,
+       "y": 0.88,
+       "h": 0.44,
+       "at": "ba sự thật",
+       "anim": "drop",
+       "idle": "none",
        "flip": false
       }
      ],
      "labels": [
       {
-       "text": "Smart Penguin Insights",
+       "text": "3 SỰ THẬT ÍT NGƯỜI BIẾT",
        "x": 0.5,
-       "y": 0.2,
-       "at": "Smart Penguin Insights",
-       "color": "#FFC93C"
+       "y": 0.16,
+       "at": "ba sự thật",
+       "color": "#E2504C",
+       "size": 58
       }
      ],
-     "zoom": "none",
-     "value": "low"
+     "zoom": "in",
+     "value": "high"
     }
    ]
   },
   {
-   "text": "Hôm nay mình kể trọn cuộc đời huyền thoại Warren Buffett: từ cậu bé bán Coca năm xu, mối hận tốn hai trăm tỷ đô, cỗ máy in tiền mang tên float, cho tới ba sự thật ít người biết ở cuối video.",
+   "text": "Chào mừng mọi người quay lại Smart Penguin Insights. Hôm nay mình kể trọn chín mươi sáu năm cuộc đời cụ Buffett: từ phi vụ bán Coca năm xu, mối hận mất hai trăm tỷ đô, cỗ máy float, tới ba sự thật ít người biết ở cuối video.",
+   "pause": 1.1,
    "shots": [
     {
+     "kind": "scene",
+     "set": "buffett_documentary_photo_wall",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.34,
+       "y": 0.95,
+       "h": 0.6,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "buffett_life_contact_sheet",
+       "x": 0.72,
+       "y": 0.86,
+       "h": 0.46,
+       "at": "chín mươi sáu năm",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "SMART PENGUIN INSIGHTS",
+       "x": 0.5,
+       "y": 0.16,
+       "at": "Smart Penguin Insights",
+       "color": "#FFC93C",
+       "size": 58
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "at": "bán Coca",
      "kind": "board",
-     "title": "CUỘC ĐỜI HUYỀN THOẠI",
-     "layout": "steps",
-     "source": "Biography of Buffett",
+     "title": "96 NĂM HUYỀN THOẠI BUFFETT",
+     "layout": "list",
      "items": [
       {
-       "at": "bán Coca năm xu",
+       "at": "bán Coca",
        "icon": "buffett_boy_selling_coca",
-       "big": "5¢",
-       "text": "Bán Coca",
+       "big": "5 XU",
+       "text": "Phi vụ bán Coca",
        "count": false,
        "color": "#FFC93C"
       },
       {
-       "at": "hai trăm tỷ đô",
-       "icon": "bankrupt_company_cross",
+       "at": "hai trăm tỷ",
+       "icon": "buffett_costly_deal_ledger",
        "big": "$200B",
-       "text": "Mối hận sai lầm",
+       "text": "Mối hận 12,5 xu",
        "count": true,
        "color": "#E2504C"
       },
       {
-       "at": "mang tên float",
-       "icon": "insurance_float_machine",
-       "big": "FLOAT",
-       "text": "Cỗ máy in tiền",
+       "at": "ba sự thật",
+       "icon": "hidden_buffett_files",
+       "big": "3 SỰ THẬT",
+       "text": "Ít người biết cuối video",
        "count": false,
        "color": "#2E9D5B"
       }
      ],
      "value": "high"
     }
-   ],
-   "pause": 1.1
+   ]
   },
   {
    "text": "Cậu bé bán Coca và bài học tốn 160 đô.",
@@ -5653,31 +5743,31 @@
    "Mở đầu"
   ],
   [
-   12,
+   9,
    "Cậu bé bán Coca và bài học tốn 160 đô"
   ],
   [
-   27,
+   24,
    "Tấm bằng 100 đô, cánh cửa GEICO và mẩu xì gà"
   ],
   [
-   57,
+   54,
    "Mối hận 12,5 xu tốn 200 tỷ đô và cỗ máy Float"
   ],
   [
-   87,
+   84,
    "Coca-Cola, cú ngã Dexter và Nhà tiên tri xứ Omaha"
   ],
   [
-   107,
+   104,
    "Cho đi, khủng hoảng 2008 và lời chào cuối"
   ],
   [
-   138,
+   135,
    "3 sự thật ít người biết đằng sau huyền thoại"
   ],
   [
-   162,
+   159,
    "Tóm lại"
   ]
  ],
