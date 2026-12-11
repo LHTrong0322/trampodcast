@@ -3129,6 +3129,56 @@
       "vi": "penguin Warren Buffett bắt tay penguin CEO NVIDIA (hai con, nền trong suốt)",
       "en": "two flat vector NFT-style Pudgy penguins shaking flippers: Warren Buffett (white hair, glasses, navy suit, red tie) and the NVIDIA CEO (silver-grey hair, black leather jacket): Buffett meets NVIDIA, old money meets AI, value investing vs tech",
       "person": true
+    },
+    "pudgy_v_trader": {
+      "vi": "penguin day trader (đen, tai nghe gaming, áo thun trắng, cầm tablet biểu đồ nến xanh)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, navy-black body, gaming headset around the neck, white t-shirt, holding a tablet with a green rising candlestick chart: day trader, chart watching, trading, scalping, bull run",
+      "person": true
+    },
+    "pudgy_v_chef": {
+      "vi": "penguin đầu bếp (xám, mũ đầu bếp trắng, áo đầu bếp, chảo có đồng xu vàng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, tall white chef hat, white chef jacket, silver frying pan with a gold coin sizzling: cooking, chef, cook the market, recipe, kitchen",
+      "person": true
+    },
+    "pudgy_v_farmer": {
+      "vi": "penguin nông dân (nâu, mũ rơm, áo sơ mi jean, thùng xu vàng và mầm xanh)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, brown body, woven straw hat, blue denim shirt, wheat stalk in the beak, wooden crate of gold coins and green sprouts: yield farming, harvest, staking rewards, farmer",
+      "person": true
+    },
+    "pudgy_v_firefighter": {
+      "vi": "penguin lính cứu hoả (đỏ, mũ vàng huy hiệu, áo bảo hộ sọc bạc, bình chữa cháy)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, red body, yellow firefighter helmet with a gold shield, dark fire coat with reflective stripes, holding a red fire extinguisher: emergency, crisis, liquidation, rescue, put out the fire",
+      "person": true
+    },
+    "pudgy_v_pilot": {
+      "vi": "penguin phi công (đen, mũ da bay có tai, kính bay, khăn trắng, máy bay giấy)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, navy-black body, brown leather aviator cap with fur ear flaps and flying goggles, brown leather jacket, white scarf, holding a paper plane: pilot, takeoff, flight, to the moon, travel",
+      "person": true
+    },
+    "pudgy_v_judge": {
+      "vi": "penguin thẩm phán (đen, tóc giả trắng quăn, áo choàng toà án, búa gỗ)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, navy-black body, white curled judge wig, black judge robe with white collar band, holding a wooden gavel: judge, court, lawsuit, regulation, SEC ruling, verdict",
+      "person": true
+    },
+    "pudgy_v_diver": {
+      "vi": "penguin thợ lặn (xanh ngọc, kính lặn, bình dưỡng khí, đồng xu vàng, bong bóng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, teal body, diving mask on the forehead, black wetsuit, orange tank straps, holding up a gold coin with bubbles around: scuba diver, buy the dip, deep dive, treasure",
+      "person": true
+    },
+    "pudgy_v_surfer": {
+      "vi": "penguin lướt sóng (xanh nhạt, áo lướt sóng cam san hô, ván lướt vàng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, pale blue body, coral rash guard with a white stripe, yellow surfboard, relaxed grin: surfer, ride the wave, volatility, chill, summer",
+      "person": true
+    },
+    "pudgy_v_wizard": {
+      "vi": "penguin phù thuỷ (tím, mũ nhọn xanh đậm có sao vàng, râu trắng, gậy xu vàng)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, purple body, dark blue pointed wizard hat with gold stars, white beard patch, star robe, wooden staff topped with a glowing gold coin: wizard, magic, airdrop, alchemy, mystery",
+      "person": true
+    },
+    "pudgy_v_boxer": {
+      "vi": "penguin võ sĩ (đỏ, găng đỏ, đai vô địch vàng, khăn trắng vai)",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, red body, red boxing gloves in a guard pose, gold championship belt, white towel on the shoulder: boxer, fight, champion, FUD fighter, resilience, battle",
+      "person": true
     }
   },
   "cameos": {
