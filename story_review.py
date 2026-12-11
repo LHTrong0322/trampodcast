@@ -227,8 +227,8 @@ def _gemini_look(prompt: str, files: list[Path]) -> dict:
             keys.append(v)
     if not keys:
         raise RuntimeError("không có GEMINI_API_KEY")
-    # 10/12: gemini-2.5-flash cũ có thể đã tắt; thử model chữ đang dùng ở key_check trước, đổi được qua STORY_VISION_MODELS
-    models = [m.strip() for m in os.getenv("STORY_VISION_MODELS", "gemini-3.8-flash,gemini-2.5-flash").split(",") if m.strip()]
+    # 11/12 (Trọng chốt): ưu tiên Gemini Vision xoay vòng đủ model mới -> cũ qua toàn bộ 10 key
+    models = [m.strip() for m in os.getenv("STORY_VISION_MODELS", "gemini-3-flash-preview,gemini-3.8-flash,gemini-2.5-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
     all_frames, all_need = [], []
     key_idx = 0
     for start in range(0, len(files), 3):
@@ -286,7 +286,7 @@ def _cli_err(*outs: str) -> str:
 
 
 def _look(prompt: str, files: list[Path]) -> dict:
-    """Mô hình có mắt chấm ảnh: Claude -> Codex GPT -> Gemini Vision. Trả JSON."""
+    """Mô hình có mắt chấm ảnh (Trọng 11/12): ưu tiên Claude -> Gemini Vision (xoay 10 key) -> Codex GPT. Trả JSON."""
     errs = []
     if os.getenv("STORY_ASK") != "gpt" and shutil.which("claude"):
         try:
@@ -294,6 +294,10 @@ def _look(prompt: str, files: list[Path]) -> dict:
             return PF._claude(prompt, len(files))
         except Exception as ex:
             errs.append(f"Claude: {_cli_err(str(ex))}")
+    try:
+        return _gemini_look(prompt, files)
+    except Exception as ex:
+        errs.append(str(ex)[:220])
     if shutil.which("codex"):
         work = Path(tempfile.mkdtemp(prefix="codex-look-"))
         last = work / "last.txt"
@@ -301,17 +305,20 @@ def _look(prompt: str, files: list[Path]) -> dict:
         for f in files:
             args += ["-i", str(f)]
         r = subprocess.run(args + ["--", prompt + "\n\nCác tờ duyệt đã đính kèm sẵn bằng cờ -i, KHÔNG gọi tool đọc file. Chỉ in ra JSON hợp lệ."],
-                           capture_output=True, text=True, timeout=1200, stdin=subprocess.DEVNULL)
+                           capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL)
         txt = last.read_text(encoding="utf-8") if last.exists() else r.stdout
         m = re.search(r"\{.*\}", txt or "", re.S)
         if m:
             return json.loads(m.group(0))
         errs.append(f"GPT: {_cli_err(txt, r.stderr)}")
+    msg = "không có mô hình chấm ảnh: " + "; ".join(errs)
     try:
-        return _gemini_look(prompt, files)
-    except Exception as ex:
-        errs.append(str(ex)[:220])
-    raise RuntimeError("không có mô hình chấm ảnh: " + "; ".join(errs))
+        import insight_publish as PB
+        PB.tg_text(f"⚠️ Bot chấm khung đã thử hết cả Claude, Gemini Vision và Codex nhưng đều lỗi:\n{msg[:350]}\n\n"
+                   "Đề xuất: kiểm tra lại key Gemini (key-check.yml) hoặc chờ mốc reset Claude rồi chạy lại để khung hình được chấm kỹ.")
+    except Exception:
+        pass
+    raise RuntimeError(msg)
 
 
 def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None = None) -> tuple[list[dict], list[dict]]:

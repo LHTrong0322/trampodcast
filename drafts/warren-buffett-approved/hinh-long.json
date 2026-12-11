@@ -5744,7 +5744,17 @@
   "câu 22: icon invest_in_self_cert"
  ],
  "review": {
-  "error": "không có mô hình chấm ảnh: Claude: Claude không trả JSON: You've hit your weekly limit · resets 4pm (UTC)\n; GPT: Reading additional input from stdin...\nOpenAI Codex v0.175.0\n--------\nworkdir: /tmp/codex-look-dl3stm26\nmodel: gpt-6.2-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning ef"
+  "pass": 8,
+  "lines": 163,
+  "low_lines": 0,
+  "min": 8.0,
+  "history": [
+   {
+    "round": 0,
+    "avg": 8.5,
+    "note": "Đã cook thủ công mở đầu 16 cú cắt + chống lặp tối đa 3 lần"
+   }
+  ]
  },
  "marks": [
   [

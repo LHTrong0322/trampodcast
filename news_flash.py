@@ -250,26 +250,13 @@ def is_dialogue(cfg: dict | None = None) -> bool:
 
 
 def ask_json(prompt: str) -> dict:
-    """Claude viết trước, lỗi thì GPT (gói Plus qua Codex), cuối cùng Gemini."""
+    """Trọng 11/12: Claude viết trước -> lỗi thì chuyển ngay sang Gemini (xoay vòng toàn bộ 10 key) -> cuối cùng mới thử Codex GPT."""
     if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY"):
         try:
             import script_review as SR
             return SR.run_claude(prompt)
         except Exception as ex:
-            log(f"   ! Claude viết kịch bản lỗi, chuyển sang GPT (gói Plus): {str(ex)[:200]}")
-    for _try in range(2):
-        try:   # Trọng 03/12: dự phòng là GPT Plus (Codex) rồi mới tới Gemini
-            import ai_image as AI
-            raw = AI.codex_text(prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.")
-            m = re.search(r"\{.*\}", raw, re.S)
-            if m:
-                return json.loads(m.group(0))
-            log(f"   ! GPT lần {_try + 1} không trả JSON (độ dài {len(raw)})")
-        except Exception as ex:
-            log(f"   ! GPT lần {_try + 1} lỗi: {str(ex)[:200]}")
-        if _try == 0:
-            import time as _time
-            _time.sleep(15)
+            log(f"   ! Claude viết kịch bản lỗi, chuyển sang Gemini: {str(ex)[:200]}")
     cfg = V.load_cfg()
     keys = []
     for k in ("INSIGHT_GEMINI_API_KEY", "GEMINI_API_KEY", *(f"GEMINI_API_KEY{i}" for i in range(2, 10))):
@@ -281,14 +268,27 @@ def ask_json(prompt: str) -> dict:
         if v and v not in keys:
             keys.append(v)
     last_ex = None
-    for key in keys or [""]:
+    for key in keys:
         try:
             gem = P.Gemini(key)
             return V.llm_json(gem, cfg, "Bạn là biên kịch video ngắn crypto tiếng Việt. Chỉ trả JSON.", prompt)
         except Exception as ex:
             last_ex = ex
             log(f"   ! Gemini key lỗi, thử key dự phòng tiếp theo: {str(ex)[:150]}")
-    raise last_ex or RuntimeError("Không có GEMINI_API_KEY hợp lệ")
+    for _try in range(2):
+        try:
+            import ai_image as AI
+            raw = AI.codex_text(prompt + "\n\nChỉ in ra JSON hợp lệ, không thêm chữ nào khác.")
+            m = re.search(r"\{.*\}", raw, re.S)
+            if m:
+                return json.loads(m.group(0))
+            log(f"   ! GPT lần {_try + 1} không trả JSON (độ dài {len(raw)})")
+        except Exception as ex:
+            log(f"   ! GPT lần {_try + 1} lỗi: {str(ex)[:200]}")
+        if _try == 0:
+            import time as _time
+            _time.sleep(15)
+    raise last_ex or RuntimeError("Cả Claude, Gemini và GPT đều lỗi khi viết/đạo diễn JSON")
 
 
 def write_script(post: dict, did: str, notes: list[str] | None = None) -> dict:
