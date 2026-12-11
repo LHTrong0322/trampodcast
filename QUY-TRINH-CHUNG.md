@@ -104,6 +104,9 @@ món bật ra đúng lúc nói tới. Đạo diễn: `story_bot.py`. Chấm khun
   Codex (gói Plus), rồi Cloudflare/Vercel/Gemini theo `ai_image.py`. Flow không có API nên bot trên GitHub Actions vẫn đi theo chuỗi cũ.
   Ảnh Flow rộng 512, có dấu sao Google ở góc dưới phải: phải xoá dấu sao, tách nền trong suốt, resize 768 rồi mới vào `assets/kit/props/`.
   Không dùng vidIQ để gen ảnh (tốn credit riêng của Trọng).
+- Bộ `pudgy_*` (38 penguin vector kiểu NFT, cờ `person` trong `kit.json`): bot đạo diễn thấy mô tả có câu "dùng khi nói ..." để chọn đúng con
+  theo câu đang đọc (vd thợ lặn cho mua đáy, thẩm phán cho SEC, cướp biển cho hack). Mỗi video tối đa 2 đến 3 con. Con ghi "chỉ dùng khi nói"
+  (CEO NVIDIA, Buffett) chỉ dùng khi lời đọc nhắc đúng người đó. Thêm con mới thì viết luôn câu "dùng khi nói ..." vào `vi` trong `kit.json`.
 - Số liệu luôn kèm 1 hình minh hoạ đúng nghĩa. Số trống trơn là tệ.
 - Chỉ vẽ món hợp chủ đề kênh (không xe cộ, thể thao, nấu ăn).
 - Mỗi video có phông/cảnh MỚI hợp nội dung; 2 video đăng liền nhau không lặp phông quen.

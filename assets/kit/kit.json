@@ -1,5 +1,5 @@
 {
-  "_note": "Bộ đồ nghề cố định kiểu Lóng (03/12/2026): video nào cũng ghép cảnh từ đúng bộ này, không vẽ tranh mới cho từng video. Chỉ gồm thứ hợp chủ đề kênh: crypto, BTC/ETH, cổ phiếu, vĩ mô/Fed, ngân hàng, ETF, vàng, biểu đồ, ví, bài học đầu tư. Không có xe cộ, thể thao, nấu ăn... Thiếu món thì thêm vào đây rồi chạy draw_kit.py: Codex vẽ theo cùng tờ mẫu nét assets/kit/style_sheet.png, món mới ở lại cho mọi video sau.",
+  "_note": "Bộ đồ nghề cố định kiểu Lóng (03/12/2026): video nào cũng ghép cảnh từ đúng bộ này, không vẽ tranh mới cho từng video. Chỉ gồm thứ hợp chủ đề kênh: crypto, BTC/ETH, cổ phiếu, vĩ mô/Fed, ngân hàng, ETF, vàng, biểu đồ, ví, bài học đầu tư. Không có xe cộ, thể thao, nấu ăn... Thiếu món thì thêm vào đây rồi chạy draw_kit.py: Codex vẽ theo cùng tờ mẫu nét assets/kit/style_sheet.png, món mới ở lại cho mọi video sau. Bộ pudgy_* (38 con penguin vector kiểu NFT, person:true) dùng như đạo cụ nhân vật phụ: mô tả vi có câu \"dùng khi nói ...\" cho đạo diễn chọn. Mỗi video chọn tối đa 2 đến 3 con, không lặp con vừa dùng, kể cả khi người thật (buffett, nv_ceo) chỉ dùng khi lời đọc nhắc đúng người đó.",
   "sets": {
     "street": {
       "vi": "con phố nhỏ: ngân hàng, quán cà phê, tiệm đổi tiền",
@@ -2991,192 +2991,192 @@
       "person": true
     },
     "pudgy_nft_beanie_chain": {
-      "vi": "penguin nâu, mũ len đen, dây chuyền vàng kim cương (vector NFT)",
+      "vi": "penguin nâu, mũ len đen, dây chuyền vàng kim cương (vector NFT). dùng khi nói dân chơi coin, flex tài sản, memecoin, NFT",
       "en": "a flat vector NFT-style Pudgy penguin portrait, chocolate brown body, black beanie and a gold chain necklace with a diamond pendant: rich, hip-hop, flexing wealth",
       "person": true
     },
     "pudgy_nft_ski_goggles": {
-      "vi": "penguin đỏ, kính trượt tuyết, áo gile xanh lá (vector NFT)",
+      "vi": "penguin đỏ, kính trượt tuyết, áo gile xanh lá (vector NFT). dùng khi nói thị trường trượt dốc, né rủi ro, nhân vật phụ tình huống",
       "en": "a flat vector NFT-style Pudgy penguin portrait, red body, blue ski goggles on the forehead and a green hooded vest",
       "person": true
     },
     "pudgy_nft_orange_vest": {
-      "vi": "penguin navy-đen, áo phao cam, ghim đồng xu vàng (vector NFT)",
+      "vi": "penguin navy-đen, áo phao cam, ghim đồng xu vàng (vector NFT). dùng khi nói cứu hộ, phao cứu sinh, giữ vốn, quản trị rủi ro",
       "en": "a flat vector NFT-style Pudgy penguin portrait, deep navy-black body, orange puffer vest with a small gold coin pin",
       "person": true
     },
     "pudgy_nft_cap_palm_shirt": {
-      "vi": "penguin xám, mũ xanh có đồng xu vàng, áo cọ (vector NFT)",
+      "vi": "penguin xám, mũ xanh có đồng xu vàng, áo cọ (vector NFT). dùng khi nói nghỉ hưu sớm, tự do tài chính, đi chơi lãi to",
       "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, blue baseball cap with a gold coin emblem and a teal Hawaiian palm-tree shirt: relaxed holiday, chill",
       "person": true
     },
     "pudgy_v_pirate": {
-      "vi": "penguin cướp biển (nâu, mũ ba góc, khuyên tai vàng, cầm đồng xu vàng)",
+      "vi": "penguin cướp biển (nâu, mũ ba góc, khuyên tai vàng, cầm đồng xu vàng). dùng khi nói hack, cướp, lừa đảo, rug pull, kho báu, săn coin",
       "en": "a flat vector NFT-style Pudgy penguin portrait, brown body, black tricorn pirate hat with gold trim, gold hoop earring, holding a gold treasure coin: pirate captain, treasure, risky bet",
       "person": true
     },
     "pudgy_v_superhero": {
-      "vi": "penguin siêu anh hùng (đỏ, áo choàng vàng, mặt nạ đen, huy hiệu đồng xu)",
+      "vi": "penguin siêu anh hùng (đỏ, áo choàng vàng, mặt nạ đen, huy hiệu đồng xu). dùng khi nói cứu thị trường, anh hùng, giải cứu, tin tốt đảo chiều",
       "en": "a flat vector NFT-style Pudgy penguin portrait, red body, yellow cape, black domino mask, gold coin emblem on the chest: hero, rescue, savior of the market",
       "person": true
     },
     "pudgy_v_samurai": {
-      "vi": "penguin samurai (đen, mũ giáp đỏ vàng, giáp vai đỏ)",
+      "vi": "penguin samurai (đen, mũ giáp đỏ vàng, giáp vai đỏ). dùng khi nói kỷ luật, cắt lỗ dứt khoát, chiến đấu với thị trường",
       "en": "a flat vector NFT-style Pudgy penguin portrait, black body, red and gold samurai kabuto helmet with a crescent crest and red armor: discipline, warrior, strict rules",
       "person": true
     },
     "pudgy_v_miner": {
-      "vi": "penguin thợ mỏ (xanh xám, mũ vàng có đèn, yếm xanh, cầm cuốc)",
+      "vi": "penguin thợ mỏ (xanh xám, mũ vàng có đèn, yếm xanh, cầm cuốc). dùng khi nói đào coin, thợ đào, miner, năng lượng, đào vàng",
       "en": "a flat vector NFT-style Pudgy penguin portrait, slate blue body, yellow hard hat with a headlamp, blue overalls, holding a pickaxe: crypto miner, mining, hard work",
       "person": true
     },
     "pudgy_v_detective": {
-      "vi": "penguin thám tử (xám, áo măng tô be, kính lúp)",
+      "vi": "penguin thám tử (xám, áo măng tô be, kính lúp). dùng khi nói điều tra, truy vết ví, soi on-chain, phát hiện gian lận",
       "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, tan trench coat, holding a magnifying glass to one eye: investigator, research, checking facts, scam hunting",
       "person": true
     },
     "pudgy_v_graduate": {
-      "vi": "penguin tốt nghiệp (hồng, mũ cử nhân, kính tròn, cuộn bằng)",
+      "vi": "penguin tốt nghiệp (hồng, mũ cử nhân, kính tròn, cuộn bằng). dùng khi nói học đầu tư, kiến thức, bài học, khoá học, người mới",
       "en": "a flat vector NFT-style Pudgy penguin portrait, pink body, black graduation cap with gold tassel, round glasses, rolled diploma: education, learning, beginner, scholar",
       "person": true
     },
     "pudgy_v_santa": {
-      "vi": "penguin ông già Noel (xám, mũ đỏ, hộp quà xanh có đồng xu vàng)",
+      "vi": "penguin ông già Noel (xám, mũ đỏ, hộp quà xanh có đồng xu vàng). dùng khi nói Giáng sinh, Santa rally, quà cuối năm, thưởng, airdrop",
       "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, red Santa hat with a white pom-pom, holding a green gift box with a gold ribbon and a gold coin: Christmas, year end, gift, bonus",
       "person": true
     },
     "pudgy_v_rockstar": {
-      "vi": "penguin rock star (đen, áo da đinh tán, kính phi công vàng, đàn guitar vàng)",
+      "vi": "penguin rock star (đen, áo da đinh tán, kính phi công vàng, đàn guitar vàng). dùng khi nói nổi tiếng, KOL, hype, giá bay, party coin",
       "en": "a flat vector NFT-style Pudgy penguin portrait, black body, studded black leather jacket, gold mirrored aviator sunglasses, holding a gold electric guitar: rock star, cool, hype, celebrity",
       "person": true
     },
     "pudgy_v_banker": {
-      "vi": "penguin chủ ngân hàng (navy, vest sọc, cà vạt vàng, kính tròn vàng, cặp da)",
+      "vi": "penguin chủ ngân hàng (navy, vest sọc, cà vạt vàng, kính tròn vàng, cặp da). dùng khi nói chủ ngân hàng, tập đoàn tài chính, Phố Wall, quỹ lớn",
       "en": "a flat vector NFT-style Pudgy penguin portrait, navy body, pinstripe suit, gold tie, round gold glasses, brown leather briefcase: banker, Wall Street, finance, institution",
       "person": true
     },
     "pudgy_v_dj": {
-      "vi": "penguin DJ (tím nhạt, tai nghe xanh neon, dây chuyền bạc, áo trắng)",
+      "vi": "penguin DJ (tím nhạt, tai nghe xanh neon, dây chuyền bạc, áo trắng). dùng khi nói nhạc, tiệc, sóng thị trường lên xuống nhịp, hưng phấn",
       "en": "a flat vector NFT-style Pudgy penguin portrait, lavender purple body, giant neon green headphones, silver chain, white jacket, one flipper raised: DJ, music, party, hype, trend",
       "person": true
     },
     "pudgy_v_emperor": {
-      "vi": "penguin hoàng đế (xanh nhạt, vòng nguyệt quế vàng, áo choàng xanh lá)",
+      "vi": "penguin hoàng đế (xanh nhạt, vòng nguyệt quế vàng, áo choàng xanh lá). dùng khi nói vua coin, thống trị, Bitcoin dominance, quyền lực",
       "en": "a flat vector NFT-style Pudgy penguin portrait, light blue body, gold laurel wreath on the head, green emperor cape with a gold clasp: king, emperor, winner, dominance, all-time high",
       "person": true
     },
     "pudgy_v_bank_guard": {
-      "vi": "penguin bảo vệ ngân hàng (xám, mũ lưỡi trai navy có huy hiệu vàng, đồng phục navy)",
+      "vi": "penguin bảo vệ ngân hàng (xám, mũ lưỡi trai navy có huy hiệu vàng, đồng phục navy). dùng khi nói bảo vệ tài sản, ví lạnh, bảo mật, két sắt, custody",
       "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, navy security guard peaked cap with a gold badge, navy uniform with a gold star on the shoulder: bank security, regulator, police, protection, custody",
       "person": true
     },
     "pudgy_v_astronaut": {
-      "vi": "penguin phi hành gia (nâu, mũ kính trong suốt có đồng xu vàng phản chiếu)",
+      "vi": "penguin phi hành gia (nâu, mũ kính trong suốt có đồng xu vàng phản chiếu). dùng khi nói to the moon, giá lên mặt trăng, tăng vọt, vũ trụ",
       "en": "a flat vector NFT-style Pudgy penguin portrait, chocolate brown body, clear glass astronaut helmet with a gold coin reflection: to the moon, price pump, space, big gains",
       "person": true
     },
     "pudgy_v_accountant": {
-      "vi": "penguin kế toán (đen, kính che nắng xanh lá, dây đeo đỏ, cầm máy tính vàng)",
+      "vi": "penguin kế toán (đen, kính che nắng xanh lá, dây đeo đỏ, cầm máy tính vàng). dùng khi nói thuế, kế toán, báo cáo tài chính, lãi lỗ, tính toán",
       "en": "a flat vector NFT-style Pudgy penguin portrait, black body, green accountant visor, red suspenders over a white shirt, holding a gold calculator: accounting, tax, budgeting, counting numbers, bookkeeping",
       "person": true
     },
     "pudgy_v_nv_ceo_gpu": {
-      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) giơ card đồ hoạ xanh phát sáng",
+      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) giơ card đồ hoạ xanh phát sáng. chỉ dùng khi nói CEO NVIDIA, Jensen Huang, GPU, chip AI, card đồ hoạ",
       "en": "a flat vector NFT-style Pudgy penguin caricature of the NVIDIA CEO (black body, swept-back silver-grey hair patch, black leather jacket), holding up a glowing green graphics card: NVIDIA, Jensen Huang, GPU, AI chips, bull market for AI",
       "person": true
     },
     "pudgy_v_nv_ceo_stage": {
-      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) đeo mic, giơ tay thuyết trình",
+      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) đeo mic, giơ tay thuyết trình. chỉ dùng khi nói CEO NVIDIA phát biểu, keynote, công bố sản phẩm",
       "en": "a flat vector NFT-style Pudgy penguin caricature of the NVIDIA CEO (black body, swept-back silver-grey hair patch, black leather jacket), wearing a headset microphone and presenting on stage with one flipper raised: NVIDIA keynote, Jensen Huang, announcement, AI conference",
       "person": true
     },
     "pudgy_v_nv_ceo_wafer": {
-      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) cầm tấm wafer chip xanh và bút ký",
+      "vi": "penguin CEO NVIDIA (đen, tóc bạc, áo da đen) cầm tấm wafer chip xanh và bút ký. chỉ dùng khi nói CEO NVIDIA, sản xuất chip, wafer, TSMC, nguồn cung",
       "en": "a flat vector NFT-style Pudgy penguin caricature of the NVIDIA CEO (black body, swept-back silver-grey hair patch, black leather jacket), holding a round silicon wafer and a marker, signing it: NVIDIA, Jensen Huang, semiconductor, chip, autograph",
       "person": true
     },
     "pudgy_v_nv_engineer": {
-      "vi": "penguin kỹ sư chip AI (xám, áo blouse trắng, kính bảo hộ, cầm chip xanh)",
+      "vi": "penguin kỹ sư chip AI (xám, áo blouse trắng, kính bảo hộ, cầm chip xanh). dùng khi nói kỹ sư chip, nghiên cứu AI, công nghệ bán dẫn",
       "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, white lab coat, clear safety glasses, holding a green circuit board AI chip: engineer, chip design, AI hardware, semiconductor research",
       "person": true
     },
     "pudgy_v_nv_cleanroom": {
-      "vi": "penguin kỹ thuật viên phòng sạch (đồ bảo hộ trắng, khẩu trang xanh, kẹp chip nhỏ)",
+      "vi": "penguin kỹ thuật viên phòng sạch (đồ bảo hộ trắng, khẩu trang xanh, kẹp chip nhỏ). dùng khi nói nhà máy chip, phòng sạch, sản xuất bán dẫn",
       "en": "a flat vector NFT-style Pudgy penguin portrait, white hooded cleanroom suit, light blue face mask, holding a tray of tiny green chips with tweezers: semiconductor fab, chip manufacturing, TSMC style foundry worker, supply chain",
       "person": true
     },
     "pudgy_v_buffett_cola": {
-      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy, cà vạt đỏ) giơ lon nước đỏ không nhãn",
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy, cà vạt đỏ) giơ lon nước đỏ không nhãn. chỉ dùng khi nói Warren Buffett, Coca-Cola, cổ phiếu ăn chắc mặc bền",
       "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), holding up a plain unlabeled red soda can: Warren Buffett, value investing, Berkshire, cheers",
       "person": true
     },
     "pudgy_v_buffett_news": {
-      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy) đọc báo",
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy) đọc báo. chỉ dùng khi nói Warren Buffett đọc tin, nghiên cứu, thư gửi cổ đông",
       "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), reading a folded newspaper: Warren Buffett, research, reading annual reports, long term investing",
       "person": true
     },
     "pudgy_v_buffett_icecream": {
-      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy) cười ăn kem",
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest navy) cười ăn kem. chỉ dùng khi nói Warren Buffett, đời sống giản dị, ăn kem, Dairy Queen",
       "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), laughing while holding a vanilla soft-serve ice cream cone: Warren Buffett, happy, simple pleasures, chill investor",
       "person": true
     },
     "pudgy_v_buffett_compound": {
-      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest đen) ôm chồng xu vàng có mầm cây",
+      "vi": "penguin Warren Buffett (tóc trắng, kính đen, vest đen) ôm chồng xu vàng có mầm cây. chỉ dùng khi nói Warren Buffett, lãi kép, đầu tư dài hạn, tích luỹ",
       "en": "a flat vector NFT-style Pudgy penguin caricature of Warren Buffett (navy-black body, fluffy white swept-back hair, bushy white eyebrows, thick black rectangular glasses, navy suit, red tie), holding a stack of gold coins with a tiny green sprout growing on top: compounding, patience, long term growth, snowball",
       "person": true
     },
     "pudgy_v_buffett_jensen": {
-      "vi": "penguin Warren Buffett bắt tay penguin CEO NVIDIA (hai con, nền trong suốt)",
+      "vi": "penguin Warren Buffett bắt tay penguin CEO NVIDIA (hai con, nền trong suốt). chỉ dùng khi nói cả Buffett và CEO NVIDIA, 2 trường phái, giá trị gặp công nghệ",
       "en": "two flat vector NFT-style Pudgy penguins shaking flippers: Warren Buffett (white hair, glasses, navy suit, red tie) and the NVIDIA CEO (silver-grey hair, black leather jacket): Buffett meets NVIDIA, old money meets AI, value investing vs tech",
       "person": true
     },
     "pudgy_v_trader": {
-      "vi": "penguin day trader (đen, tai nghe gaming, áo thun trắng, cầm tablet biểu đồ nến xanh)",
+      "vi": "penguin day trader (đen, tai nghe gaming, áo thun trắng, cầm tablet biểu đồ nến xanh). dùng khi nói day trade, lướt sóng ngắn hạn, soi biểu đồ nến, scalping",
       "en": "a flat vector NFT-style Pudgy penguin portrait, navy-black body, gaming headset around the neck, white t-shirt, holding a tablet with a green rising candlestick chart: day trader, chart watching, trading, scalping, bull run",
       "person": true
     },
     "pudgy_v_chef": {
-      "vi": "penguin đầu bếp (xám, mũ đầu bếp trắng, áo đầu bếp, chảo có đồng xu vàng)",
+      "vi": "penguin đầu bếp (xám, mũ đầu bếp trắng, áo đầu bếp, chảo có đồng xu vàng). dùng khi nói công thức, nấu, thêm gia vị, hâm nóng thị trường, lợi nhuận ra lò",
       "en": "a flat vector NFT-style Pudgy penguin portrait, grey body, tall white chef hat, white chef jacket, silver frying pan with a gold coin sizzling: cooking, chef, cook the market, recipe, kitchen",
       "person": true
     },
     "pudgy_v_farmer": {
-      "vi": "penguin nông dân (nâu, mũ rơm, áo sơ mi jean, thùng xu vàng và mầm xanh)",
+      "vi": "penguin nông dân (nâu, mũ rơm, áo sơ mi jean, thùng xu vàng và mầm xanh). dùng khi nói gieo trồng, thu hoạch, staking, lãi theo mùa, DCA kiên nhẫn",
       "en": "a flat vector NFT-style Pudgy penguin portrait, brown body, woven straw hat, blue denim shirt, wheat stalk in the beak, wooden crate of gold coins and green sprouts: yield farming, harvest, staking rewards, farmer",
       "person": true
     },
     "pudgy_v_firefighter": {
-      "vi": "penguin lính cứu hoả (đỏ, mũ vàng huy hiệu, áo bảo hộ sọc bạc, bình chữa cháy)",
+      "vi": "penguin lính cứu hoả (đỏ, mũ vàng huy hiệu, áo bảo hộ sọc bạc, bình chữa cháy). dùng khi nói thanh lý, cháy tài khoản, dập khủng hoảng, can thiệp khẩn cấp",
       "en": "a flat vector NFT-style Pudgy penguin portrait, red body, yellow firefighter helmet with a gold shield, dark fire coat with reflective stripes, holding a red fire extinguisher: emergency, crisis, liquidation, rescue, put out the fire",
       "person": true
     },
     "pudgy_v_pilot": {
-      "vi": "penguin phi công (đen, mũ da bay có tai, kính bay, khăn trắng, máy bay giấy)",
+      "vi": "penguin phi công (đen, mũ da bay có tai, kính bay, khăn trắng, máy bay giấy). dùng khi nói cất cánh, hạ cánh, hạ cánh mềm, Fed lái nền kinh tế, hành trình",
       "en": "a flat vector NFT-style Pudgy penguin portrait, navy-black body, brown leather aviator cap with fur ear flaps and flying goggles, brown leather jacket, white scarf, holding a paper plane: pilot, takeoff, flight, to the moon, travel",
       "person": true
     },
     "pudgy_v_judge": {
-      "vi": "penguin thẩm phán (đen, tóc giả trắng quăn, áo choàng toà án, búa gỗ)",
+      "vi": "penguin thẩm phán (đen, tóc giả trắng quăn, áo choàng toà án, búa gỗ). dùng khi nói SEC, toà án, phán quyết, kiện tụng, luật, quy định",
       "en": "a flat vector NFT-style Pudgy penguin portrait, navy-black body, white curled judge wig, black judge robe with white collar band, holding a wooden gavel: judge, court, lawsuit, regulation, SEC ruling, verdict",
       "person": true
     },
     "pudgy_v_diver": {
-      "vi": "penguin thợ lặn (xanh ngọc, kính lặn, bình dưỡng khí, đồng xu vàng, bong bóng)",
+      "vi": "penguin thợ lặn (xanh ngọc, kính lặn, bình dưỡng khí, đồng xu vàng, bong bóng). dùng khi nói mua đáy, buy the dip, lặn sâu, giá chạm đáy",
       "en": "a flat vector NFT-style Pudgy penguin portrait, teal body, diving mask on the forehead, black wetsuit, orange tank straps, holding up a gold coin with bubbles around: scuba diver, buy the dip, deep dive, treasure",
       "person": true
     },
     "pudgy_v_surfer": {
-      "vi": "penguin lướt sóng (xanh nhạt, áo lướt sóng cam san hô, ván lướt vàng)",
+      "vi": "penguin lướt sóng (xanh nhạt, áo lướt sóng cam san hô, ván lướt vàng). dùng khi nói cưỡi sóng, theo xu hướng, sóng tăng, momentum",
       "en": "a flat vector NFT-style Pudgy penguin portrait, pale blue body, coral rash guard with a white stripe, yellow surfboard, relaxed grin: surfer, ride the wave, volatility, chill, summer",
       "person": true
     },
     "pudgy_v_wizard": {
-      "vi": "penguin phù thuỷ (tím, mũ nhọn xanh đậm có sao vàng, râu trắng, gậy xu vàng)",
+      "vi": "penguin phù thuỷ (tím, mũ nhọn xanh đậm có sao vàng, râu trắng, gậy xu vàng). dùng khi nói phép màu, tin đồn, dự đoán, chu kỳ, bí ẩn khó hiểu",
       "en": "a flat vector NFT-style Pudgy penguin portrait, purple body, dark blue pointed wizard hat with gold stars, white beard patch, star robe, wooden staff topped with a glowing gold coin: wizard, magic, airdrop, alchemy, mystery",
       "person": true
     },
     "pudgy_v_boxer": {
-      "vi": "penguin võ sĩ (đỏ, găng đỏ, đai vô địch vàng, khăn trắng vai)",
+      "vi": "penguin võ sĩ (đỏ, găng đỏ, đai vô địch vàng, khăn trắng vai). dùng khi nói đối đầu, bò gấu đấu nhau, cú knock out, nhà vô địch, cạnh tranh",
       "en": "a flat vector NFT-style Pudgy penguin portrait, red body, red boxing gloves in a guard pose, gold championship belt, white towel on the shoulder: boxer, fight, champion, FUD fighter, resilience, battle",
       "person": true
     }

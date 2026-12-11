@@ -201,6 +201,9 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
   Câu tóm tắt ("Tóm lại", "3 điều") -> board layout list liệt kê đủ các ý, mỗi ý 1 ô bật đúng lúc đọc tới.
 - Nhân vật: Smart Penguin (penguin/*) là người dẫn và giải thích, cả video 1 giọng kể Smart Penguin.
   Người thật chỉ dùng khi lời đọc nói về đúng người đó (buffett = Warren Buffett). Không dùng nhân vật ngoài luồng không có trong kịch bản.
+  Nhân vật vẽ thêm có tên pudgy_*: penguin Pudgy làm vai phụ, đọc câu "dùng khi nói ..." trong mô tả để chọn đúng con hợp câu đang đọc
+  (vd pudgy_v_diver cho mua đáy, pudgy_v_judge cho SEC và phán quyết, pudgy_v_pirate cho hack và lừa đảo). Mỗi video dùng tối đa 2 đến 3 con,
+  cho đứng cạnh Smart Penguin hoặc đứng riêng làm minh hoạ. Con ghi "chỉ dùng khi nói" (CEO NVIDIA, Buffett) chỉ dùng khi lời đọc nhắc đúng người đó.
 - LUẬT SỐ 1 (Trọng 04/12): hình phải minh hoạ ĐÚNG thứ câu đang nói. Nói tới ai thì hình có người đó, nói tới vật gì thì có vật đó,
   nói tới công ty, chỉ số, coin (S&P 500, Apple, Bitcoin, VN30...) thì có LOGO THẬT của nó (logo/<MÃ>, vd S&P 500 là logo/SPX).
   KHÔNG dùng món "na ná" lạc nghĩa (vd nói vợ cụ Buffett mà vẽ trái tim, nói Apple mà vẽ tấm bằng khen).
