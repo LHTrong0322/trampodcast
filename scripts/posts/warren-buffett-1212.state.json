@@ -1,9 +1,9 @@
 {
  "yt_id": "gRqup_EkP64",
  "fb_id": "1830063334953738",
- "fb_caption_clean": false,
+ "fb_caption_clean": true,
  "comments_done": [],
- "thumb_ok": false,
- "fb_thumb_ok": false,
- "fb_title_v2": false
+ "thumb_ok": true,
+ "fb_thumb_ok": true,
+ "fb_title_v2": true
 }
