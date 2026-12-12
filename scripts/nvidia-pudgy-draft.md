@@ -4,25 +4,22 @@ Nguồn: câu chuyện Nvidia của kênh CEO Zoned (kịch bản tiếng Anh Tr
 Dạng: video dài 16:9 (khoảng 10 phút), Short do bot khán giả chọn
 Series: Từ số 0 đến nghìn tỷ
 Hình: chỉ dùng Pudgy vector trong kho + món vẽ mới cùng nét vector, chuyển động 3D
-Giọng: nháp VieNeu Hải Đăng, bản chính Ludo KOL
+Giọng: bản chính Ludo KOL (Trọng 13/12: dựng giọng xịn luôn)
 Ngày kéo số liệu: 12/12/2026 (giá đóng cửa 11/12)
-Trạng thái: Trọng duyệt bản 10 phút (12/12 09:55, "ok cook đi"), chốt tiêu đề, lời chào đặt sau đoạn mở. Bản duyệt: scripts/nvidia-pudgy-approved.json
+Trạng thái: 13/12 Trọng xem nháp, yêu cầu dựng lại: mở đầu 1 câu vị thế Nvidia, bỏ đoạn mất tiền và cú sập ở đầu, đồ nghề vẽ lại bằng Google Flow, bản chính giọng Ludo. Mở đầu mới chờ Trọng duyệt. Bản duyệt: scripts/nvidia-pudgy-approved.json
 
 ## Tiêu đề (Trọng chốt 12/12)
 Tóm tắt Nvidia trong 10 phút: Từ quán Denny's đến đế chế chip AI nghìn tỷ
 
 ## Hook + lời hứa (khoảng 15 giây)
-Lời đọc: Tháng 10 năm nay, Nvidia đáng 5,8 nghìn tỷ đô. Hôm nay, còn khoảng 3,1 nghìn tỷ. 2,7 nghìn tỷ đô bốc hơi chỉ trong 2 tháng. Đây là toàn bộ 33 năm của Nvidia trong 10 phút, và hết video, bạn sẽ biết 3 nước đi đã kéo Nvidia sống dậy sau mỗi cú sập, kể cả cú sập này. Vì đây không phải lần đầu. Công ty này từng chỉ còn 30 ngày là phá sản. Từng bị Phố Wall chê là đốt tiền suốt cả chục năm. Cổ phiếu của nó đã sập hơn một nửa nhiều lần. Và lần nào nó cũng đứng dậy được.
-Chữ trên hình (hook_screen): 33 NĂM NVIDIA TRONG 10 PHÚT
-Khung tóm tắt (mới): suốt video có thanh mốc thời gian mỏng ở mép trên, đánh dấu năm đang kể (1993, 1995, 1999, 2007, 2012, 2022, 2026) và chạy dần theo câu chuyện, để người xem thấy mình đang ở đâu trong 10 phút.
+Lời đọc: Nvidia là công ty đứng sau phần lớn chip AI trên thế giới, vốn hoá khoảng 3 nghìn tỷ đô. Đây là 33 năm của Nvidia trong 10 phút, và hết video, bạn sẽ biết 3 nước đi đã đưa một công ty làm card đồ hoạ cho game thành đế chế chip AI nghìn tỷ đô.
+Chữ trên hình (hook_screen): NVIDIA: 33 NĂM TRONG 10 PHÚT
+Khung tóm tắt: suốt video có thanh mốc thời gian mỏng ở mép trên, đánh dấu năm đang kể (1993, 1995, 1999, 2007, 2012, 2022, 2026) và chạy dần theo câu chuyện.
 Hình từng câu:
-1. "5,8 nghìn tỷ đô": tháp vàng vốn hoá cao vút, Jensen penguin (pudgy_v_nv_ceo_stage) đứng trên đỉnh giơ tay, nhãn to $5.8T, logo NVDA.
-2. "còn khoảng 3,1 nghìn tỷ": máy quay lùi lại, nửa tháp vỡ vụn rơi xuống, nhãn đổi $3.1T đếm lùi.
-3. "2,7 nghìn tỷ đô bốc hơi": xấp tiền vector bay tan thành khói, đồng hồ "2 tháng".
-4. "33 năm của Nvidia trong 10 phút" + lời hứa: đồng hồ đếm ngược 10:00 bật lên, dải mốc năm 1993 đến 2026 trải ngang; 3 ô số 1, 2, 3 úp mặt bay vào (chưa lật), Jensen penguin đứng giữa. Câu này xong trong khoảng 15 giây đầu.
-5. "30 ngày là phá sản": cắt cứng về cảnh tối, đồng hồ cát vector còn ít cát, lịch "30 ngày", dải mốc sáng năm 1995.
-6. "đốt tiền suốt cả chục năm": penguin Phố Wall (pudgy_v_banker) lắc đầu, đống tiền vector đang cháy, dải mốc sáng 2007 đến 2012.
-7. "sập hơn một nửa nhiều lần... đứng dậy được": dải biểu đồ có nhiều vực thẳm đỏ, mỗi vực bật nhãn năm, sau mỗi vực đường giá leo lên lại.
+1. "phần lớn chip AI trên thế giới": Jensen penguin (pudgy_v_nv_ceo_stage) đứng giữa sân khấu, sau lưng là bức tường máy chủ AI sáng xanh lá, logo NVDA.
+2. "3 nghìn tỷ đô": thẻ số to $3.1T bật lên cạnh Jensen, nhãn nhỏ "vốn hoá, phiên 11/12/2026".
+3. "33 năm của Nvidia trong 10 phút" + lời hứa: đồng hồ 10:00 bật lên, dải mốc năm 1993 đến 2026 trải ngang; 3 ô số 1, 2, 3 úp mặt bay vào (chưa lật).
+4. "card đồ hoạ cho game": máy quay lao xuống một card đồ hoạ cũ, rồi kéo lùi ra thành cả dãy máy chủ AI, nối thẳng sang cảnh quán Denny's.
 
 ## Mở đầu (trước chương 1)
 Lời đọc: Mọi chuyện bắt đầu ở một chỗ rất bình thường: cái bàn trong quán Denny's, chuỗi quán ăn bình dân ở Mỹ. Năm 1993, 3 kỹ sư ngồi đó, gom khoảng 40 nghìn đô, mở một công ty làm card đồ hoạ cho game. Một trong 3 người, hồi tuổi teen, từng đứng rửa bát cho chính chuỗi quán ấy. Tên ông là Jensen Huang. Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.
@@ -68,8 +65,8 @@ Phần thêm ngoài câu chuyện gốc: hook thời sự 2026, 3 nước đi đ
 Nvidia lúc này là đáy hay bẫy? Comment 1 là đáy, 2 là bẫy.
 
 ## Ảnh bìa
-thumb_before: $5.8T / thumb_after: $3.1T / thumb_text: Lần suýt chết thứ mấy? / thumb_tag: NVIDIA / thumb_kicker: 33 năm trong 10 phút
-Hình: Jensen penguin (pudgy_v_nv_ceo_stage) đứng cạnh tháp vốn hoá gãy đôi, logo NVDA.
+thumb_before: $40K / thumb_after: $3.1T / thumb_text: Từ quán ăn bình dân / thumb_tag: NVIDIA / thumb_kicker: 33 năm trong 10 phút
+Hình: Jensen penguin (pudgy_v_nv_ceo_stage) ngồi ở bàn quán Denny's, sau lưng là tháp máy chủ AI cao vút, logo NVDA.
 
 ## Đổi khung 12/12 (Trọng: "tóm tắt NVDA trong ... phút")
 - Tiêu đề, chữ mở đầu và lời hứa đổi sang khung tóm tắt 10 phút, thêm thanh mốc thời gian chạy suốt video.
