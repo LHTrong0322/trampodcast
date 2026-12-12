@@ -3123,9 +3123,10 @@
       "vector": true
     },
     "label_cuda": {
-      "vi": "Nhãn CUDA phát sáng",
-      "en": "A glowing green holographic label that says 'CUDA'.",
-      "vector": true
+      "vi": "Nhãn CUDA phát sáng xanh",
+      "en": "A glowing green holographic tag with the word CUDA",
+      "vector": true,
+      "src": "google_flow_1312"
     },
     "coding_penguin": {
       "vi": "Chim cánh cụt lập trình",
@@ -3281,9 +3282,10 @@
       "vector": true
     },
     "prop_rtx_gpu": {
-      "vi": "Hộp card đồ hoạ Nvidia GeForce RTX",
-      "en": "Nvidia GeForce RTX graphics card box with ray tracing badge",
-      "vector": true
+      "vi": "Hộp card đồ hoạ chơi game xanh đen thế hệ mới",
+      "en": "Retail box of a modern green and black gaming graphics card",
+      "vector": true,
+      "src": "google_flow_1312"
     },
     "prop_imagenet_board": {
       "vi": "Bảng thi đấu thị giác máy tính ImageNet hiển thị ảnh mèo, ch",
@@ -3313,9 +3315,10 @@
       "vector": true
     },
     "server_rack_data_center": {
-      "vi": "Hệ thống tủ rack máy chủ trung tâm dữ liệu AI",
-      "en": "AI data center server rack",
-      "vector": true
+      "vi": "Tủ rack máy chủ trung tâm dữ liệu AI",
+      "en": "Black AI data center server rack with green lights",
+      "vector": true,
+      "src": "google_flow_1312"
     },
     "smart_investor_reading": {
       "vi": "Chim cánh cụt nhà đầu tư điềm tĩnh đọc báo cáo tài chính",
@@ -3464,9 +3467,70 @@
       "vector": true
     },
     "early_game_graphics_card": {
-      "vi": "Card đồ hoạ chơi game kiểu đầu thập niên 90",
-      "en": "An early 1990s computer graphics expansion card with green printed circuit board, exposed square graphics chip, rows of small memory chips, gold edge connector and metal VGA bracket, accompanied by a ",
-      "vector": true
+      "vi": "Card đồ hoạ chơi game đầu thập niên 90",
+      "en": "Early 1990s green graphics card",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_nv1_card": {
+      "vi": "Card NV1 đời 1995 với màn hình bề mặt cong",
+      "en": "1995 graphics card with a small curved wavy 3D surface screen",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_geforce256_box": {
+      "vi": "Hộp card GeForce 256 đời 1999 in chữ GPU to",
+      "en": "1999 graphics card retail box with big GPU letters",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_hourglass_30days": {
+      "vi": "Đồng hồ cát hết 30 ngày",
+      "en": "Hourglass with sand running out and a 30 DAYS tag",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_elevator_trillion": {
+      "vi": "Bảng thang máy các tầng $1T, $2T, $3T, $5T",
+      "en": "Elevator panel with $1T $2T $3T $5T buttons and green up arrow",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_empty_ceo_chair": {
+      "vi": "Ghế CEO trống dưới ánh đèn",
+      "en": "Empty black executive chair under a spotlight",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_dusty_gpu_stack": {
+      "vi": "Kho card đồ hoạ chất đống phủ bụi",
+      "en": "Tall stack of dusty old graphics cards with boxes",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_ai_chat_laptop": {
+      "vi": "Laptop mở cửa sổ chat AI",
+      "en": "Laptop showing an AI chat window",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "pudgy_v_sega_exec": {
+      "vi": "penguin sếp Sega (áo vest xanh, cà vạt đỏ) cầm túi $5M. chỉ dùng khi nói Sega rót 5 triệu đô",
+      "en": "Pudgy penguin executive in navy suit and red tie holding a $5M money bag",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_h100_sold_out_counter": {
+      "vi": "Quầy bán chip AI hết hàng, dây xếp hàng",
+      "en": "Shop counter with AI chip boxes, SOLD OUT sign and queue ropes",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_money_on_fire": {
+      "vi": "Đống tiền đô đang cháy",
+      "en": "Pile of dollar bills catching fire",
+      "vector": true,
+      "src": "google_flow_1312"
     }
   },
   "cameos": {
