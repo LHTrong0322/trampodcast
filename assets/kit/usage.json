@@ -3008,5 +3008,47 @@
    "pudgy_v_samurai",
    "pudgy_v_wizard"
   ]
+ },
+ {
+  "key": "6d462a90a58f",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T18:22Z",
+  "title": "Mở đầu",
+  "sets": [
+   "set_data_center",
+   "set_dennys_diner",
+   "set_dennys_dishwashing_kitchen",
+   "set_dennys_founders_corner",
+   "set_dennys_roadside_exterior",
+   "set_dennys_window_booth",
+   "set_diner_sink_closeup",
+   "set_first_graphics_workshop",
+   "set_future_city",
+   "set_nvidia_hq",
+   "set_tech_museum",
+   "set_time_tunnel",
+   "set_wall_street"
+  ],
+  "props": [
+   "decade_calendar_stack",
+   "dennys_restaurant_booth",
+   "diner_coffee_menu",
+   "early_game_graphics_card",
+   "founders_diner_meeting",
+   "founders_graphics_prototype",
+   "founders_seed_cash",
+   "jensen_young_dishwasher",
+   "market_cap_peak",
+   "penguin_opening_diner_door",
+   "penguin_seated_diner",
+   "prop_hourglass_30days",
+   "pudgy_v_banker",
+   "pudgy_v_jensen_jacket",
+   "pudgy_v_nv_ceo_gpu",
+   "pudgy_v_nv_ceo_stage",
+   "server_rack_data_center"
+  ]
  }
 ]

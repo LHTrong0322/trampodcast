@@ -781,6 +781,196 @@
       "vi": "Góc cận bồn rửa bát trong bếp quán ăn Mỹ",
       "en": "Wide 16:9 vector close interior view of a vintage American diner's commercial dishwashing station, chrome spray faucet and metal draining boards at the edges, white tiled walls, stacks of plates fading into the background, warm kitchen light and subtle steam, empty central working area, no people, n",
       "vector": true
+    },
+    "set_kentucky_boarding_school": {
+      "vi": "Trường nội trú vùng quê Kentucky",
+      "en": "an old brick boarding school building in rural Kentucky with grey sky and bare trees, empty floor in the middle, no people, no text, no logo",
+      "vector": true
+    },
+    "set_dorm_bathroom": {
+      "vi": "Nhà vệ sinh trường nội trú",
+      "en": "a dingy boarding school bathroom with rows of stalls and tiled walls, empty floor in the middle, no people, no text, no logo",
+      "vector": true
+    },
+    "set_airport_departure": {
+      "vi": "Sân bay Đài Loan",
+      "en": "an empty airport departure hall in Taiwan in the 1970s, large windows with a plane outside, empty floor in the middle, no text, no logo",
+      "vector": true
+    },
+    "set_oregon_campus": {
+      "vi": "Khuôn viên đại học Oregon State",
+      "en": "a green university campus with brick engineering buildings and trees, empty path in the middle, no people, no text, no logo",
+      "vector": true
+    },
+    "set_sega_hq_meeting": {
+      "vi": "Phòng họp trụ sở Sega",
+      "en": "a Japanese video game company boardroom with a long table, game console posters without text, large windows, empty open floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_game_store_shelves": {
+      "vi": "Cửa hàng máy tính và game thập niên 90",
+      "en": "a 1990s computer and video game store interior with shelves of boxed products, no readable text, empty open floor in the middle, no people, no logos",
+      "vector": true
+    },
+    "set_programmer_office_night": {
+      "vi": "văn phòng lập trình ban đêm",
+      "en": "a dim programmer office at night with empty desks and glowing monitors, empty floor in the middle, no text, no logos",
+      "vector": true
+    },
+    "set_toronto_university_lab": {
+      "vi": "phòng lab Đại học Toronto",
+      "en": "a university AI research lab in Toronto with benches and computers, empty floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_bedroom_gpu_desk": {
+      "vi": "phòng ngủ có bàn máy tính",
+      "en": "a small cozy bedroom with a computer desk and bed, empty floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_openai_startup_office": {
+      "vi": "văn phòng startup mới toanh",
+      "en": "a small new startup office with a few desks and whiteboards, empty floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_gpu_mining_farm": {
+      "vi": "trại đào coin bằng card đồ hoạ",
+      "en": "a dim warehouse full of crypto mining rigs with rows of glowing graphics cards, empty floor in the middle, no text, no logos",
+      "vector": true
+    },
+    "set_empty_gpu_aisle": {
+      "vi": "kệ bán card đồ hoạ trống trơn",
+      "en": "a computer store aisle with completely empty shelves, bare floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_gamer_den_neon": {
+      "vi": "phòng game đèn neon",
+      "en": "a dark gamer room with neon lights and reflective surfaces, empty floor, no people, no text, no logos",
+      "vector": true
+    },
+    "set_deal_signing_room": {
+      "vi": "phòng ký thương vụ",
+      "en": "a glass corporate boardroom with a long table and a city view, empty floor, no people, no text, no logos",
+      "vector": true
+    },
+    "set_regulator_hearing_room": {
+      "vi": "phòng điều trần của cơ quan quản lý",
+      "en": "a government hearing room with a long wooden bench and flags, empty floor, no people, no text, no logos",
+      "vector": true
+    },
+    "set_busy_city_square": {
+      "vi": "quảng trường thành phố đông người",
+      "en": "a bustling modern city square with big screens and empty open ground in the middle, no text, no logos",
+      "vector": true
+    },
+    "set_chip_shop_front": {
+      "vi": "mặt tiền cửa hàng bán chip",
+      "en": "a tech shop storefront on a street with a wide empty pavement, no people, no text, no logos",
+      "vector": true
+    },
+    "set_rock_concert_crowd": {
+      "vi": "sân khấu nhạc rock đông fan",
+      "en": "a rock concert stage with spotlights and a silhouette crowd in the background, empty stage floor, no text, no logos",
+      "vector": true
+    },
+    "set_ai_inference_hall": {
+      "vi": "sảnh máy chủ AI",
+      "en": "a huge AI data hall with glowing blue server aisles, empty floor in the middle, no people, no text",
+      "vector": true
+    },
+    "set_summit_stage": {
+      "vi": "đỉnh núi vàng",
+      "en": "a golden mountain summit at sunrise with a flat clear ground, no people, no text",
+      "vector": true
+    },
+    "set_bank_loan_counter": {
+      "vi": "quầy cho vay ngân hàng",
+      "en": "a bank loan counter with glass windows, empty floor, no people, no text",
+      "vector": true
+    },
+    "set_ocean_surf_wave": {
+      "vi": "biển sóng lớn",
+      "en": "a sandy beach with a big wave rising in the distance, empty sand in the middle, no people, no text",
+      "vector": true
+    },
+    "set_ai_campus_night": {
+      "vi": "khuôn viên công ty AI ban đêm",
+      "en": "a modern tech campus at night with glowing green windows, empty plaza in the middle, no people, no text, no logo",
+      "vector": true
+    },
+    "set_fortress_moat_dusk": {
+      "vi": "Pháo đài có hào nước lúc hoàng hôn",
+      "en": "an empty stone fortress with a wide water moat and drawbridge at dusk, flat vector style, open empty ground in the center, no people, no text, no logos",
+      "vector": true
+    },
+    "set_marble_envy_hall": {
+      "vi": "đại sảnh cẩm thạch",
+      "en": "a grand marble hall with tall columns and warm golden light, empty floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_survivor_summit": {
+      "vi": "đỉnh núi lúc bình minh",
+      "en": "a rocky mountain summit at sunrise with a winding path below, empty, no people, no text, no logos",
+      "vector": true
+    },
+    "set_greek_temple": {
+      "vi": "đền Hy Lạp cổ",
+      "en": "an ancient Greek marble temple interior with columns and an empty central floor, no people, no text, no logos",
+      "vector": true
+    },
+    "set_long_term_investor_study": {
+      "vi": "phòng đọc sách nhà nhà đầu tư dài hạn",
+      "en": "a quiet wood-paneled home study with bookshelves and a window at dusk, empty floor in the middle, no text, no logos",
+      "vector": true
+    },
+    "set_ancient_envy_temple_court": {
+      "vi": "sân đền đá cẩm thạch cổ",
+      "en": "an ancient white marble temple courtyard with tall columns at golden hour, empty floor in the middle, no text, no logos",
+      "vector": true
+    },
+    "set_rooftop_city_dusk": {
+      "vi": "sân thượng thành phố lúc hoàng hôn",
+      "en": "an empty city rooftop terrace at dusk with a glowing skyline, empty floor in the middle, no text, no logos",
+      "vector": true
+    },
+    "set_nvidia_glass_campus_day": {
+      "vi": "khuôn viên kính trụ sở Nvidia ban ngày",
+      "en": "a wide sunny Silicon Valley tech campus plaza with tall glass buildings and green trees, empty open floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_chip_empire_skyline": {
+      "vi": "đường chân trời đế chế chip lúc hoàng hôn",
+      "en": "a futuristic city skyline at golden dusk with glowing semiconductor towers and an empty wide plaza in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_crypto_skyline_dawn": {
+      "vi": "thành phố tài chính lúc bình minh",
+      "en": "a financial district rooftop terrace at sunrise with skyscrapers in the distance and an empty floor in the middle, no people, no text, no logos",
+      "vector": true
+    },
+    "set_trillion_plaza": {
+      "vi": "quảng trường tài chính với toà tháp kính cao",
+      "en": "an empty glass-tower financial plaza at golden dusk with towering skyscrapers, wide open empty floor in the center, no people, no text, no logos",
+      "vector": true
+    },
+    "set_boarding_dormitory_room": {
+      "vi": "phòng ngủ tập thể trường nội trú",
+      "en": "an empty boarding school dormitory room with rows of bunk beds, plain floor in the middle, no text, no logos",
+      "vector": true
+    },
+    "set_lsi_logic_office": {
+      "vi": "văn phòng hãng chip thập niên 80",
+      "en": "empty 1980s semiconductor company office with desks and chip diagrams on the wall, no people, no text, no logos",
+      "vector": true
+    },
+    "set_sun_microsystems_office": {
+      "vi": "văn phòng máy trạm thập niên 80",
+      "en": "empty 1980s workstation company engineering office with big computers and desks, no people, no text, no logos",
+      "vector": true
+    },
+    "set_latin_dictionary_desk": {
+      "vi": "bàn đọc từ điển cổ",
+      "en": "empty old wooden study desk in a warm library corner with bookshelves, no people, no text, no logos",
+      "vector": true
     }
   },
   "props": {
@@ -3531,6 +3721,341 @@
       "en": "Pile of dollar bills catching fire",
       "vector": true,
       "src": "google_flow_1312"
+    },
+    "jensen_brothers_suitcase": {
+      "vi": "Jensen và anh trai xách vali",
+      "en": "two young penguin brothers in school uniforms carrying suitcases, full-body penguin characters WITH HEAD, friendly Pudgy vector style",
+      "person": true,
+      "vector": true
+    },
+    "prop_ipo_bell": {
+      "vi": "Chuông lên sàn",
+      "en": "a shiny golden stock exchange opening bell with a wooden handle",
+      "vector": true
+    },
+    "prop_voodoo_card": {
+      "vi": "Card đồ hoạ Voodoo",
+      "en": "a 1990s red-orange graphics card with a large fan and gold connector, flat vector style, no text",
+      "vector": true
+    },
+    "pudgy_v_toronto_trio": {
+      "vi": "nhóm 3 nhà nghiên cứu Toronto",
+      "en": "three friendly Pudgy-style penguin researchers, two young students and one gray-haired professor, standing together full-body WITH HEAD",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_digger": {
+      "vi": "penguin đào hào",
+      "en": "full-body penguin character WITH HEAD in a hard hat holding a shovel, digging a ditch",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_openai_founder": {
+      "vi": "penguin sáng lập startup",
+      "en": "full-body Pudgy-style penguin startup founder WITH HEAD in a casual hoodie, arms open to receive a box",
+      "person": true,
+      "vector": true
+    },
+    "prop_gpu_cores_grid": {
+      "vi": "chip GPU hàng nghìn lõi",
+      "en": "a GPU chip opened up showing a grid of thousands of tiny glowing green cores",
+      "vector": true
+    },
+    "prop_medical_scan": {
+      "vi": "máy quét y học",
+      "en": "a medical scanner screen with a DNA helix and a heart scan",
+      "vector": true
+    },
+    "prop_math_disguised_as_drawing": {
+      "vi": "phép toán nguỵ trang thành hình vẽ",
+      "en": "a math formula sheet wearing a costume disguised as a colorful triangle drawing",
+      "vector": true
+    },
+    "prop_university_hall": {
+      "vi": "toà nhà đại học",
+      "en": "a classic university hall building with columns and a flag",
+      "vector": true
+    },
+    "prop_lab_bench": {
+      "vi": "bàn phòng thí nghiệm",
+      "en": "a research lab bench with a computer and flasks",
+      "vector": true
+    },
+    "prop_two_gaming_cards": {
+      "vi": "2 card chơi game",
+      "en": "two green and black gaming graphics cards side by side on a desk",
+      "vector": true
+    },
+    "rtx_card_glowing": {
+      "vi": "card đồ hoạ RTX phát tia sáng",
+      "en": "a sleek green and black graphics card with beams of light rays bouncing off it",
+      "vector": true
+    },
+    "pudgy_v_regulator_stamp": {
+      "vi": "penguin quan chức đóng dấu từ chối",
+      "en": "a friendly Pudgy-style penguin in a grey suit stamping a red REJECTED stamp on a folder",
+      "person": true,
+      "vector": true
+    },
+    "globe_with_flags": {
+      "vi": "quả địa cầu cắm cờ nhiều nước",
+      "en": "a globe with many small national flags and hands reaching toward it",
+      "vector": true
+    },
+    "penguin_queue_line": {
+      "vi": "hàng dài penguin xếp hàng",
+      "en": "a long line of small Pudgy-style penguins queueing in a row facing the right",
+      "vector": true
+    },
+    "jensen_leather_mobbed": {
+      "vi": "penguin Jensen áo da bị fan vây",
+      "en": "a Pudgy-style penguin with silver hair in a black leather jacket surrounded by cheering penguin fans holding phones",
+      "person": true,
+      "vector": true
+    },
+    "pie_chart_ai_share": {
+      "vi": "biểu đồ tròn AI chiếm phần lớn",
+      "en": "a big pie chart where one large green slice labeled by a chip icon takes most of the circle, no text",
+      "vector": true
+    },
+    "penguin_crowd_phones": {
+      "vi": "đám đông penguin cầm điện thoại",
+      "en": "a crowd of Pudgy-style penguins looking at phones and chatting excitedly",
+      "vector": true
+    },
+    "chatgpt_chat_window": {
+      "vi": "cửa sổ chat AI",
+      "en": "a floating chat window with message bubbles and a robot icon",
+      "vector": true
+    },
+    "chip_pledge_loan": {
+      "vi": "chip thế chấp vay tiền",
+      "en": "a computer chip placed on a bank counter next to a loan document and a bag of cash, vector style",
+      "vector": true
+    },
+    "bad_idea_paper_pile": {
+      "vi": "đống giấy ý tưởng sai bị vò",
+      "en": "a pile of crumpled paper balls with red X marks spilling out of a small trash bin",
+      "vector": true
+    },
+    "share_certificates_stack": {
+      "vi": "chồng cổ phiếu giấy",
+      "en": "a neat stack of paper stock share certificates with gold seals, held together with a ribbon",
+      "vector": true
+    },
+    "prop_triangle_vs_curve": {
+      "vi": "Khối tam giác và mặt cong đồ hoạ",
+      "en": "3D triangle mesh versus curved surface",
+      "vector": true
+    },
+    "jensen_boy": {
+      "vi": "Cậu bé Jensen",
+      "en": "young Jensen boy penguin",
+      "person": true,
+      "vector": true
+    },
+    "geforce256_box": {
+      "vi": "Hộp GeForce 256",
+      "en": "GeForce 256 box",
+      "vector": true
+    },
+    "dennys_sign": {
+      "vi": "Biển Denny's",
+      "en": "Denny's diner sign",
+      "vector": true
+    },
+    "stopwatch_ten_min": {
+      "vi": "đồng hồ bấm giờ 10:00",
+      "en": "a large vector stopwatch showing 10:00 on its face, bright and clear",
+      "vector": true
+    },
+    "calendar_pages_flying": {
+      "vi": "tờ lịch bay qua đường hầm",
+      "en": "a swirl of many torn calendar pages flying through the air",
+      "vector": true
+    },
+    "stopwatch_10min": {
+      "vi": "đồng hồ bấm giờ 10:00",
+      "en": "a large stopwatch showing 10:00",
+      "vector": true
+    },
+    "stopwatch_10min_clock": {
+      "vi": "đồng hồ bấm giờ 10 phút",
+      "en": "a big stopwatch with the dial showing ten minutes, bold clean numbers, no other text",
+      "vector": true
+    },
+    "chess_board_three_moves": {
+      "vi": "bàn cờ 3 nước đi",
+      "en": "a small chessboard with three glowing green pawns advanced one after another, no text",
+      "vector": true
+    },
+    "nvidia_3t_pillar": {
+      "vi": "Cột hoặc tháp tiền khổng lồ ghi 3 nghìn tỷ đô, minh hoạ vốn ",
+      "en": "giant stack or tower of money labeled 3 trillion dollars, representing market cap",
+      "vector": true
+    },
+    "three_milestones_signs": {
+      "vi": "Ba cột mốc phát sáng đánh số 1, 2, 3 trong đường hầm thời gi",
+      "en": "three glowing numbered milestone markers 1, 2, 3 in a time tunnel, representing three moves",
+      "vector": true
+    },
+    "chris_malachowsky": {
+      "vi": "Chris Malachowsky, đồng sáng lập Nvidia, penguin áo sơ mi",
+      "en": "Chris Malachowsky, Nvidia co-founder, penguin in shirt",
+      "person": true,
+      "vector": true
+    },
+    "curtis_priem": {
+      "vi": "Curtis Priem, đồng sáng lập Nvidia, penguin tóc vàng",
+      "en": "Curtis Priem, Nvidia co-founder, blond penguin",
+      "person": true,
+      "vector": true
+    },
+    "engineer_entering_diner": {
+      "vi": "Penguin kỹ sư trẻ mặc sơ mi cầm cặp bước vào quán Denny's",
+      "en": "young engineer penguin in shirt holding briefcase entering Denny's diner",
+      "person": true,
+      "vector": true
+    },
+    "dennys_sign_text": {
+      "vi": "Biển hiệu quán Denny's có chữ Denny's rõ nét (biển vàng hiện",
+      "en": "Denny's roadside diner sign with legible 'Denny's' lettering, yellow and red, hand-drawn cartoon style",
+      "vector": true
+    },
+    "penguin_engineer_entering_diner_clean": {
+      "vi": "Kỹ sư penguin bước vào quán Denny's, ảnh sạch, không dải đen",
+      "en": "Engineer penguin walking into a Denny's diner, clean render, no dark overlay or glitch across the face, holding a briefcase",
+      "person": true,
+      "vector": true
+    },
+    "nvidia_founders_labeled_trio": {
+      "vi": "3 kỹ sư sáng lập Nvidia (Jensen, Chris, Curtis) ngồi bàn quá",
+      "en": "Three founder penguins at a diner table, each with a distinct look, to be labeled by name",
+      "person": true,
+      "vector": true
+    },
+    "young_jensen_dishwasher": {
+      "vi": "Jensen Huang tuổi teen rửa bát",
+      "en": "a full-body teenage penguin character WITH HEAD in an apron washing dishes at a diner sink, friendly Pudgy style",
+      "person": true,
+      "vector": true
+    },
+    "two_boys_boarding_gate": {
+      "vi": "hai cậu bé trước cổng trường nội trú",
+      "en": "two full-body young penguin boys WITH HEADS carrying small suitcases standing side by side, friendly Pudgy style",
+      "person": true,
+      "vector": true
+    },
+    "tired_boy_before_toilets": {
+      "vi": "cậu bé ngán ngẩm trước dãy toilet",
+      "en": "a full-body young penguin boy WITH HEAD holding a mop, looking weary, standing in front of a row of toilet stalls",
+      "person": true,
+      "vector": true
+    },
+    "boy_with_bucket_dorm": {
+      "vi": "cậu bé xách xô nước phòng ngủ tập thể",
+      "en": "a full-body young penguin boy WITH HEAD carrying a water bucket in a boarding school dormitory",
+      "person": true,
+      "vector": true
+    },
+    "nvidia_founders_named_labels": {
+      "vi": "Bảng tên Chris Malachowsky và Curtis Priem",
+      "en": "name tags for Chris Malachowsky and Curtis Priem",
+      "vector": true
+    },
+    "jensen_enter_boardroom": {
+      "vi": "Jensen Huang bước vào phòng họp Nvidia, được mời quay lại",
+      "en": "Jensen Huang walking into the Nvidia boardroom, welcomed back",
+      "person": true,
+      "vector": true
+    },
+    "market_cap_5_8t_pillar": {
+      "vi": "Cột vốn hoá 5,8 nghìn tỷ đô cao vút với logo Nvidia",
+      "en": "tall $5.8T market cap pillar with Nvidia logo",
+      "vector": true
+    },
+    "three_moves_whiteboard": {
+      "vi": "Bảng trắng liệt kê 3 nước đi của Nvidia",
+      "en": "whiteboard listing Nvidia's three strategic moves",
+      "vector": true
+    },
+    "nvidia_arm_handshake": {
+      "vi": "Jensen bắt tay đại diện Arm, hai logo lớn",
+      "en": "Jensen shaking hands with an Arm representative, two large logos",
+      "vector": true
+    },
+    "prop_two_boys_gate": {
+      "vi": "hai cậu bé trước cổng trường",
+      "en": "two young boy penguins in school uniforms with suitcases standing in front of a boarding school gate, full-body with heads",
+      "person": true,
+      "vector": true
+    },
+    "prop_boy_toilets": {
+      "vi": "cậu bé Jensen ngán ngẩm trước dãy toilet",
+      "en": "a teen boy penguin holding a cleaning bucket looking exhausted in front of a row of toilets, full-body with head",
+      "person": true,
+      "vector": true
+    },
+    "prop_lsi_logo_sign": {
+      "vi": "bảng tên LSI Logic",
+      "en": "a corporate sign reading LSI Logic with a chip icon",
+      "vector": true
+    },
+    "nvidia_1993_company_sign": {
+      "vi": "bảng tên NVIDIA 1993",
+      "en": "a small company sign reading NVIDIA 1993 with a green eye icon",
+      "vector": true
+    },
+    "boring_2d_screen_flat": {
+      "vi": "màn hình 2D nhàm chán",
+      "en": "an old computer monitor showing dull flat grey 2D graphics",
+      "vector": true
+    },
+    "prop_rocket_lunchbox": {
+      "vi": "tên lửa nhỏ cạnh hộp cơm trưa",
+      "en": "a tiny toy rocket standing next to a lunchbox",
+      "vector": true
+    },
+    "prop_name_whiteboard_question": {
+      "vi": "bảng trắng dấu hỏi",
+      "en": "a whiteboard with large question marks",
+      "vector": true
+    },
+    "latin_dictionary_nv": {
+      "vi": "từ điển Latin chữ N V sáng",
+      "en": "an open old Latin dictionary with the letters N and V glowing and the word invidia",
+      "vector": true
+    },
+    "pudgy_rivals_green_eyes": {
+      "vi": "đối thủ mắt xanh ghen tị",
+      "en": "a group of rival penguins in suits with envious green eyes staring at a glowing chip, full-body with heads",
+      "person": true,
+      "vector": true
+    },
+    "prop_chips_triangles_board": {
+      "vi": "bảng nhiều chip với hình tam giác",
+      "en": "a board showing several chips with triangle mesh 3D shapes",
+      "vector": true
+    },
+    "prop_clock_ahead": {
+      "vi": "đồng hồ chạy trước giờ",
+      "en": "a big clock with hands running ahead and a curved surface icon",
+      "vector": true
+    },
+    "prop_plug_mismatch": {
+      "vi": "phích cắm không khớp ổ",
+      "en": "a plug that does not fit a wall socket with a red X",
+      "vector": true
+    },
+    "prop_directx_triangle": {
+      "vi": "chữ DirectX và khối tam giác",
+      "en": "a sign reading DirectX next to a glowing triangle block",
+      "vector": true
+    },
+    "prop_nv1_unsold_pile": {
+      "vi": "đống hộp NV1 ế",
+      "en": "a pile of unsold dusty graphics card boxes with a falling sales arrow",
+      "vector": true
     }
   },
   "cameos": {
