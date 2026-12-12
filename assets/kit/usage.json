@@ -2761,5 +2761,94 @@
    "stock_certificate",
    "two_sausage_patties"
   ]
+ },
+ {
+  "key": "a8a485f9112e",
+  "tag": "",
+  "item": "short1",
+  "public": false,
+  "at": "2026-12-12T02:49Z",
+  "title": "SAI LẦM KHI TIN VÀO BỮA SÁNG 3 ĐÔ",
+  "sets": [
+   "earnings_alert_control_room",
+   "factory_guardhouse_exterior",
+   "financial_chart_gallery",
+   "ipo_brokerage_counter_1999",
+   "omaha_breakfast_pickup",
+   "omaha_broker_quote_gallery",
+   "savings_archive",
+   "studio",
+   "workers_finance_study_room"
+  ],
+  "props": [
+   "buffett_boy_seated_with_shares",
+   "buffett_collecting_breakfast",
+   "burger_breakfast",
+   "failed_company_card",
+   "piggy_bank",
+   "snowball",
+   "stock_certificate",
+   "stock_holding_card"
+  ]
+ },
+ {
+  "key": "00f8845bf994",
+  "tag": "",
+  "item": "short2",
+  "public": false,
+  "at": "2026-12-12T03:27Z",
+  "title": "DI CHÚC: ĐỪNG CỐ LÀM WARREN BUFFETT",
+  "sets": [
+   "advisor_office",
+   "boardroom",
+   "city_night",
+   "columbia_value_lecture_room",
+   "crypto_product_demo_counter",
+   "financial_chart_gallery",
+   "investment_classroom",
+   "investment_simulation_room",
+   "layoff_hallway",
+   "market_floor_press_gallery",
+   "minh_rental_study",
+   "portfolio_review_room",
+   "rooftop_dinner_terrace",
+   "seaside_boardwalk",
+   "studio"
+  ],
+  "props": [
+   "btc_coin",
+   "buffett_wife",
+   "bull",
+   "candles_up",
+   "dollar_stack",
+   "get_rich_ad_phone",
+   "index_fund",
+   "laptop_chart",
+   "layoff_box",
+   "money_bag",
+   "pudgy_nft_beanie_chain",
+   "pudgy_v_graduate",
+   "regulatory_case_document",
+   "rocket",
+   "whale"
+  ]
+ },
+ {
+  "key": "85dc5218552e",
+  "tag": "",
+  "item": "short3",
+  "public": false,
+  "at": "2026-12-12T03:51Z",
+  "title": "BÍ MẬT ĐÒN BẨY CỦA TỶ PHÚ BUFFETT",
+  "sets": [
+   "city_night",
+   "street",
+   "studio",
+   "tiny_rental_room"
+  ],
+  "props": [
+   "insurance_float_machine",
+   "wallet_empty"
+  ]
  }
 ]
