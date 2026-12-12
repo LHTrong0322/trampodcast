@@ -60,6 +60,8 @@ def repeats(heard: list[str], script: list[str], n: int = 4) -> list[str]:
 def stutters(heard: list[str], script: list[str]) -> list[str]:
     """Bắt lỗi đọc vấp / lặp liền kề 1 đến 3 từ (vd 'áp lực áp lực') mà kịch bản không có."""
     out = []
+    script_dbl = {k: {" ".join(script[j:j + k]) for j in range(len(script) - 2 * k + 1)
+                      if script[j:j + k] == script[j + k:j + 2 * k]} for k in (1, 2, 3)}
     for k in (1, 2, 3):
         if len(heard) < 2 * k:
             continue
@@ -68,8 +70,12 @@ def stutters(heard: list[str], script: list[str]) -> list[str]:
             a = heard[i:i + k]
             if a == heard[i + k:i + 2 * k]:
                 phrase = " ".join(a)
-                if f"{phrase} {phrase}" not in script_adj and phrase not in out:
-                    out.append(phrase)
+                if f"{phrase} {phrase}" in script_adj or phrase in out:
+                    continue
+                # 12/12: kịch bản "Ting ting", Whisper ghi "tinh tinh": từ láy có sẵn trong kịch bản, không phải đọc vấp
+                if any(difflib.SequenceMatcher(None, phrase, sp).ratio() >= 0.75 for sp in script_dbl[k]):
+                    continue
+                out.append(phrase)
     return out
 
 

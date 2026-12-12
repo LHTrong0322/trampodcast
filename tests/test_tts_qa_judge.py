@@ -45,3 +45,13 @@ def test_doubled_finds_cut_without_true_silence(monkeypatch):
     monkeypatch.setattr(tts_qa, "_model", lambda: type("M", (), {"transcribe": lambda self, seg, **k: ([Seg()] if len(seg) > sr else [], None)})())
     cut = tts_qa.doubled("", script, audio=a)
     assert cut is not None and 2.8 < cut < 4.0
+
+
+# 12/12: v3 hybrid run #6 kẹt ở intro_1: kịch bản "Ting ting", Whisper nghe "tinh tinh" bị báo đọc vấp oan
+def test_scripted_reduplication_spelled_differently_passes():
+    assert tts_qa.stutters(["thông", "báo", "tinh", "tinh", "tiền"], ["thông", "báo", "ting", "ting", "tiền"]) == []
+
+
+def test_real_stutter_still_caught():
+    assert tts_qa.stutters(["thông", "báo", "báo", "tiền"], ["thông", "báo", "tiền"]) == ["báo"]
+    assert tts_qa.stutters(["áp", "lực", "áp", "lực"], ["ting", "ting", "áp", "lực"]) == ["áp lực"]
