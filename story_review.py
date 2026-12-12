@@ -469,9 +469,17 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
     import time
     t0 = time.monotonic()
     # 11/12: OPEN_ROUNDS lượt đầu chỉ sửa đoạn mở đầu, rồi mới tới ROUNDS vòng sửa chung (bỏ lượt mở đầu nếu ROUNDS=0 = chỉ chấm)
-    sched = ([True] * OPEN_ROUNDS if ROUNDS > 0 else []) + [False] * ROUNDS
+    # Trọng 13/12: kịch bản ghi "review_budget" (vd {"rounds": 2, "open_rounds": 3, "redo_max": 20}) để bớt vòng sửa,
+    # đỡ tốn credit Claude trước khi video dài dựng xong. Không ghi thì giữ mặc định ở trên.
+    bud = plan.get("review_budget") or {}
+    rounds = int(bud.get("rounds", ROUNDS))
+    open_rounds = int(bud.get("open_rounds", OPEN_ROUNDS))
+    cap = int(bud.get("redo_max", REDO_MAX))
+    if bud:
+        log(f"   Ngân sách chấm khung: {open_rounds} lượt mở đầu + {rounds} vòng chung, tối đa {cap} câu mỗi vòng")
+    sched = ([True] * open_rounds if rounds > 0 else []) + [False] * rounds
     for rnd, only_open in enumerate(sched, 1):
-        bad = pick_redo(story, best, only_open=only_open)
+        bad = pick_redo(story, best, cap=cap, only_open=only_open)
         if not bad:
             if only_open:
                 continue   # mở đầu đã đạt, sang vòng chung
