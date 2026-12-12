@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp, DISPLAY_FONT, FONT, useFonts} from './ui';
 
 // Trọng 03/12: khuôn "kể chuyện kiểu Lóng". Lời đọc ở ngoài khung (không bong bóng, không phụ đề),
@@ -29,7 +29,8 @@ export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'
 export type Logo = {t: number; dur: number; ticker: string; name: string; slot?: number; src?: string};
 export type StoryProps = {fps: number; width: number; height: number; duration: number; audio?: string; sfx?: string;
   shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}; labelStyle?: LabelStyle; motion?: string;
-  timeline?: {years: number[]; marks: {t: number; year: number}[]} | null};
+  timeline?: {years: number[]; marks: {t: number; year: number}[]} | null;
+  brandIntro?: {t: number; dur: number; src: string} | null};
 let LABEL_STYLE: LabelStyle = 'clean';   // Trọng 10/12: linh hoạt theo nội dung video
 // Trọng 12/12 (video NVIDIA làm lại): kịch bản ghi "motion": "3d" thì bật chuyển động 3D đầy đủ: nhân vật xoay người
 // bước vào bằng lò xo, đứng có độ dày như bìa cắt, lắc nhẹ quanh trục, bóng đổ dưới chân, lớp sâu gần xa chạy lệch
@@ -588,6 +589,13 @@ export const Story: React.FC<StoryProps> = (p) => {
         </Sequence>
       ))}
       {p.timeline ? <TimelineBar tl={p.timeline} W={W} /> : null}
+      {p.brandIntro ? (   // Trọng 12/12: intro avatar phù thuỷ ("Bản mới") phát chồng lên câu chào kênh, có tiếng ting riêng
+        <Sequence from={Math.round(p.brandIntro.t * p.fps)} durationInFrames={Math.max(1, Math.round(p.brandIntro.dur * p.fps))}>
+          <AbsoluteFill style={{zIndex: 60}}>
+            <OffthreadVideo src={staticFile(p.brandIntro.src)} volume={0.75} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          </AbsoluteFill>
+        </Sequence>
+      ) : null}
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
       {p.sfx ? <Audio src={staticFile(p.sfx)} volume={0.5} /> : null}
     </AbsoluteFill>

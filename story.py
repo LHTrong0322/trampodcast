@@ -234,6 +234,34 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
     return out
 
 
+def project_brand_intro(plan: dict, lines: list[dict], durs: list[float], heard: list | None, wide: bool) -> dict | None:
+    """Trọng 12/12: intro thương hiệu (avatar phù thuỷ, "Bản mới") phát chồng lên đúng câu chào kênh.
+    plan["brand_intro"] = tên bản, file ở assets/brand/intro-<tên>-16x9.mp4 (dọc: -9x16). Không ghi thì không có gì."""
+    name = plan.get("brand_intro")
+    if not name:
+        return None
+    f = ROOT / "assets" / "brand" / f"intro-{name}-{'16x9' if wide else '9x16'}.mp4"
+    if not f.exists():
+        print(f"   !! THIẾU INTRO {f}: bỏ qua intro thương hiệu", flush=True)
+        return None
+    t = 0.0
+    for i, (ln, d) in enumerate(zip(lines, durs)):
+        if "chào mừng mọi người" in ln["text"].lower():
+            words = (heard[i] if heard and i < len(heard) else None) or D.word_times(ln["text"], d)
+            t = _at(words, "Chào mừng mọi người", t, t)   # câu có gộp chữ phía trước thì intro bật đúng chữ "Chào"
+            dur = 4.2
+            try:
+                import subprocess
+                dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                                           capture_output=True, text=True, timeout=20).stdout.strip() or 4.2)
+            except Exception:
+                pass
+            return {"t": round(t, 3), "dur": round(dur, 3), "src": D._public(f, f"brand/{f.name}")}
+        t = round(t + d + GAP, 3)
+    print("   !! INTRO THƯƠNG HIỆU: không thấy câu \"Chào mừng mọi người\", bỏ qua", flush=True)
+    return None
+
+
 def project_timeline(plan: dict, lines: list[dict], durs: list[float], heard: list | None) -> dict | None:
     """Trọng 12/12 (Tóm tắt Nvidia trong 10 phút): thanh mốc năm mỏng ở mép trên, sáng dần năm đang kể.
     plan["timeline"] = [{"year": 1993, "at": "Năm 1993"}, ...]: mốc bật đúng lúc giọng đọc tới cụm "at",
@@ -446,7 +474,8 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
             # "sticker" vàng viền đen kiểu Lóng (đời thường, vui). Từng nhãn có thể tự đặt "style" riêng.
             "labelStyle": plan.get("label_style") or "clean",
             "motion": plan.get("motion") or "",   # Trọng 12/12: "3d" = chuyển động 3D đầy đủ (Story.tsx), trống = như cũ
-            "timeline": project_timeline(plan, lines, durs, heard)}
+            "timeline": project_timeline(plan, lines, durs, heard),
+            "brandIntro": project_brand_intro(plan, lines, durs, heard, wide)}
 
 
 def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr: int = 24000) -> Path:

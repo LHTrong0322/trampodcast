@@ -163,6 +163,12 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
     for k, _name in marks:   # Trọng 07/12: hết một phần thì nghỉ lâu hơn trước khi sang chương mới
         if 0 < k <= len(story["lines"]):
             story["lines"][k - 1]["pause"] = 1.1
+    if plan.get("brand_intro"):   # Trọng 12/12: intro avatar phù thuỷ phát đúng câu chào kênh, giọng chờ intro chạy xong
+        story["brand_intro"] = plan["brand_intro"]
+        for ln in story["lines"]:
+            if "chào mừng mọi người" in ln["text"].lower():
+                ln["pause"] = max(float(ln.get("pause") or 0), 2.2)
+                break
     (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     long_path = out_dir / f"smart-penguin-{tag}-16x9.mp4"
     patch_file = Path("patch_cut_url.txt")

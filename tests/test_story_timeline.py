@@ -11,3 +11,13 @@ def test_thanh_moc_nam_bat_theo_thu_tu_va_bo_qua_khi_khong_co():
     assert tl["years"] == [1993, 2012, 2026]
     assert [m["year"] for m in tl["marks"]] == [1993, 2012]
     assert tl["marks"][0]["t"] < tl["marks"][1]["t"]
+
+
+def test_intro_thuong_hieu_bat_dung_cau_chao_va_bo_qua_khi_khong_ghi():
+    lines = [{"text": "Năm 1993, họ mở công ty.", "shots": []},
+             {"text": "Tên ông là Jensen Huang. Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.", "shots": []}]
+    assert S.project_brand_intro({}, lines, [2.0, 5.0], None, True) is None
+    bi = S.project_brand_intro({"brand_intro": "phu-thuy-B"}, lines, [2.0, 5.0], None, True)
+    assert bi["src"].endswith("intro-phu-thuy-B-16x9.mp4")
+    assert 2.25 < bi["t"] < 7.25   # nằm trong câu chào, sau chữ "Jensen Huang"
+    assert S.project_brand_intro({"brand_intro": "khong-co"}, lines, [2.0, 5.0], None, True) is None
