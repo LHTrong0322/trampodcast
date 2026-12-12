@@ -28,7 +28,8 @@ export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split
 export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean; small?: boolean};
 export type Logo = {t: number; dur: number; ticker: string; name: string; slot?: number; src?: string};
 export type StoryProps = {fps: number; width: number; height: number; duration: number; audio?: string; sfx?: string;
-  shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}; labelStyle?: LabelStyle; motion?: string};
+  shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}; labelStyle?: LabelStyle; motion?: string;
+  timeline?: {years: number[]; marks: {t: number; year: number}[]} | null};
 let LABEL_STYLE: LabelStyle = 'clean';   // Trọng 10/12: linh hoạt theo nội dung video
 // Trọng 12/12 (video NVIDIA làm lại): kịch bản ghi "motion": "3d" thì bật chuyển động 3D đầy đủ: nhân vật xoay người
 // bước vào bằng lò xo, đứng có độ dày như bìa cắt, lắc nhẹ quanh trục, bóng đổ dưới chân, lớp sâu gần xa chạy lệch
@@ -513,6 +514,49 @@ const ShotFade: React.FC<{active: boolean; children: React.ReactNode; dir?: numb
   return <AbsoluteFill style={{opacity: op}}>{children}</AbsoluteFill>;
 };
 
+
+// Trọng 12/12 (Tóm tắt Nvidia trong 10 phút): thanh mốc năm mỏng ở mép trên, sáng dần năm đang kể,
+// để người xem biết mình đang ở đâu trong cả câu chuyện. Chỉ vẽ khi kịch bản ghi "timeline".
+const TimelineBar: React.FC<{tl: {years: number[]; marks: {t: number; year: number}[]}; W: number}> = ({tl, W}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const sec = f / fps;
+  const ys = tl.years;
+  if (!ys.length || !tl.marks.length || sec < tl.marks[0].t) return null;
+  const done = tl.marks.filter((m) => m.t <= sec);
+  const cur = done[done.length - 1];
+  const ci = Math.max(0, ys.indexOf(cur.year));
+  const pi = done.length > 1 ? Math.max(0, ys.indexOf(done[done.length - 2].year)) : ci;
+  const k = ease((sec - cur.t) / 0.7);
+  const pos = pi + (ci - pi) * k;
+  const fadeIn = ease((sec - tl.marks[0].t) / 0.6);
+  const padX = WIDE ? 90 : 60;
+  const top = WIDE ? 22 : 70;
+  const span = W - padX * 2;
+  const x = (i: number) => padX + (ys.length > 1 ? (span * i) / (ys.length - 1) : span / 2);
+  return (
+    <div style={{position: 'absolute', left: 0, top, width: W, height: 56, zIndex: 30, opacity: 0.95 * fadeIn, pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', left: padX, top: 13, width: span, height: 4, borderRadius: 2, background: 'rgba(28,26,46,0.18)'}} />
+      <div style={{position: 'absolute', left: padX, top: 13, width: x(pos) - padX, height: 4, borderRadius: 2, background: GOLD,
+        boxShadow: '0 0 10px rgba(255,201,60,0.7)'}} />
+      {ys.map((y, i) => {
+        const on = i <= pos + 0.001;
+        const isCur = i === ci;
+        const pulse = isCur ? 1 + 0.25 * Math.max(0, 1 - (sec - cur.t) / 0.5) : 1;
+        return (
+          <div key={y} style={{position: 'absolute', left: x(i), top: 0, transform: 'translateX(-50%)', textAlign: 'center'}}>
+            <div style={{width: isCur ? 22 : 14, height: isCur ? 22 : 14, margin: `${isCur ? 4 : 8}px auto 0`, borderRadius: '50%',
+              background: on ? GOLD : PAPER, border: `3px solid ${INK}`, transform: `scale(${pulse})`}} />
+            <div style={{marginTop: 4, fontFamily: FONT, fontWeight: isCur ? 900 : 700,
+              fontSize: isCur ? (WIDE ? 24 : 30) : (WIDE ? 17 : 22), color: INK, opacity: on ? 1 : 0.45,
+              textShadow: '0 1px 0 rgba(255,255,255,0.8)'}}>{y}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const Story: React.FC<StoryProps> = (p) => {
   useFonts();
   const {width: W, height: H} = useVideoConfig();
@@ -543,6 +587,7 @@ export const Story: React.FC<StoryProps> = (p) => {
           <LogoView lg={lg} />
         </Sequence>
       ))}
+      {p.timeline ? <TimelineBar tl={p.timeline} W={W} /> : null}
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
       {p.sfx ? <Audio src={staticFile(p.sfx)} volume={0.5} /> : null}
     </AbsoluteFill>

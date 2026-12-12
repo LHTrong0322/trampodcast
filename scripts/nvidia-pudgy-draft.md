@@ -6,11 +6,10 @@ Series: Từ số 0 đến nghìn tỷ
 Hình: chỉ dùng Pudgy vector trong kho + món vẽ mới cùng nét vector, chuyển động 3D
 Giọng: nháp VieNeu Hải Đăng, bản chính Ludo KOL
 Ngày kéo số liệu: 12/12/2026 (giá đóng cửa 11/12)
-Trạng thái: Trọng đổi khung thành "Tóm tắt NVDA trong 10 phút" (12/12 02:44): CHỜ "ok kịch bản" bản 10 phút
+Trạng thái: Trọng duyệt bản 10 phút (12/12 09:55, "ok cook đi"), chốt tiêu đề, lời chào đặt sau đoạn mở. Bản duyệt: scripts/nvidia-pudgy-approved.json
 
-## Tiêu đề
-1. Tóm tắt Nvidia trong 10 phút: từ quán Denny's đến 5,8 nghìn tỷ đô
-2. Nvidia trong 10 phút: từng còn 30 ngày là phá sản, giờ mất $2.7T
+## Tiêu đề (Trọng chốt 12/12)
+Tóm tắt Nvidia trong 10 phút: Từ quán Denny's đến đế chế chip AI nghìn tỷ
 
 ## Hook + lời hứa (khoảng 15 giây)
 Lời đọc: Tháng 10 năm nay, Nvidia đáng 5,8 nghìn tỷ đô. Hôm nay, còn khoảng 3,1 nghìn tỷ. 2,7 nghìn tỷ đô bốc hơi chỉ trong 2 tháng. Đây là toàn bộ 33 năm của Nvidia trong 10 phút, và hết video, bạn sẽ biết 3 nước đi đã kéo Nvidia sống dậy sau mỗi cú sập, kể cả cú sập này. Vì đây không phải lần đầu. Công ty này từng chỉ còn 30 ngày là phá sản. Từng bị Phố Wall chê là đốt tiền suốt cả chục năm. Cổ phiếu của nó đã sập hơn một nửa nhiều lần. Và lần nào nó cũng đứng dậy được.

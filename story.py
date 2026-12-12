@@ -234,6 +234,30 @@ def project_logos(lines: list[dict], durs: list[float], heard: list | None, out_
     return out
 
 
+def project_timeline(plan: dict, lines: list[dict], durs: list[float], heard: list | None) -> dict | None:
+    """Trọng 12/12 (Tóm tắt Nvidia trong 10 phút): thanh mốc năm mỏng ở mép trên, sáng dần năm đang kể.
+    plan["timeline"] = [{"year": 1993, "at": "Năm 1993"}, ...]: mốc bật đúng lúc giọng đọc tới cụm "at",
+    theo thứ tự, mốc sau không chạy ngược mốc trước. Không có "timeline" thì không vẽ gì (video khác không đổi)."""
+    tl = [x for x in (plan.get("timeline") or []) if isinstance(x, dict) and x.get("year")]
+    if not tl:
+        return None
+    marks, k, t, last = [], 0, 0.0, -1.0
+    for i, (ln, d) in enumerate(zip(lines, durs)):
+        words = (heard[i] if heard and i < len(heard) else None) or D.word_times(ln["text"], d)
+        low = " ".join(D.words_of(ln["text"])).lower()
+        while k < len(tl):
+            at = str(tl[k].get("at") or tl[k]["year"])
+            if " ".join(D.words_of(at)).lower() not in low:
+                break
+            st = max(_at(words, at, t, t, after=last), last + 0.01)
+            marks.append({"t": round(st, 3), "year": int(tl[k]["year"])})
+            last, k = st, k + 1
+        t = round(t + d + GAP, 3)
+    if k < len(tl):
+        print(f"   !! THANH MỐC NĂM: không thấy cụm \"{tl[k].get('at')}\" trong lời đọc, các mốc từ {tl[k]['year']} không bật", flush=True)
+    return {"years": [int(x["year"]) for x in tl], "marks": marks} if marks else None
+
+
 # Trọng 04/12: "đoạn nào value thì giữ lâu, đoạn nào ít value thì lướt nhanh, no value thì không cần nữa".
 # Mỗi cú hình có "value": high (thẻ số, so sánh, ý chính), low (minh hoạ phụ, nhắc lại ý đã có), none (bỏ hẳn).
 HOLD_HIGH = 4.0   # cú high giữ ít nhất chừng này giây: cú sau trong cùng câu lùi lại, hết chỗ thì bỏ cú sau
@@ -421,7 +445,8 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
             # Trọng 10/12: kiểu nhãn chữ linh hoạt theo nội dung. "clean" nền tối chữ sạch (nghiêm túc, số liệu),
             # "sticker" vàng viền đen kiểu Lóng (đời thường, vui). Từng nhãn có thể tự đặt "style" riêng.
             "labelStyle": plan.get("label_style") or "clean",
-            "motion": plan.get("motion") or ""}   # Trọng 12/12: "3d" = chuyển động 3D đầy đủ (Story.tsx), trống = như cũ
+            "motion": plan.get("motion") or "",   # Trọng 12/12: "3d" = chuyển động 3D đầy đủ (Story.tsx), trống = như cũ
+            "timeline": project_timeline(plan, lines, durs, heard)}
 
 
 def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr: int = 24000) -> Path:

@@ -1,0 +1,13 @@
+import story as S
+
+
+def test_thanh_moc_nam_bat_theo_thu_tu_va_bo_qua_khi_khong_co():
+    lines = [{"text": "Mở đầu không có năm.", "shots": []}, {"text": "Năm 1993, họ mở công ty.", "shots": []},
+             {"text": "Rồi năm 2012, AI tới.", "shots": []}]
+    durs = [2.0, 2.0, 2.0]
+    assert S.project_timeline({}, lines, durs, None) is None
+    tl = S.project_timeline({"timeline": [{"year": 1993, "at": "Năm 1993"}, {"year": 2012, "at": "năm 2012"},
+                                          {"year": 2026, "at": "không có cụm này"}]}, lines, durs, None)
+    assert tl["years"] == [1993, 2012, 2026]
+    assert [m["year"] for m in tl["marks"]] == [1993, 2012]
+    assert tl["marks"][0]["t"] < tl["marks"][1]["t"]

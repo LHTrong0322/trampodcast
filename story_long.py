@@ -130,7 +130,8 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
     return {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped,
             "label_style": plan.get("label_style") or "clean",
             # Trọng 12/12: "motion": "3d" -> Story.tsx dựng chuyển động 3D đầy đủ (chỉ video ghi cờ này)
-            "motion": plan.get("motion") or "", "art_style": plan.get("art_style") or ""}, marks
+            "motion": plan.get("motion") or "", "art_style": plan.get("art_style") or "",
+            "timeline": plan.get("timeline") or []}, marks
 
 
 def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None) -> dict:
@@ -145,6 +146,8 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         story = preset
         if plan.get("motion"):   # 12/12: cờ chuyển động 3D lấy theo kịch bản, kể cả khung nháp cũ chưa ghi
             story["motion"] = plan["motion"]
+        if plan.get("timeline"):   # 12/12: thanh mốc năm lấy theo kịch bản
+            story["timeline"] = plan["timeline"]
         marks = [(int(k), str(n)) for k, n in preset.get("marks") or []]
         print(f"Dùng khung hình bản nháp đã duyệt ({len(story['lines'])} câu), không đạo diễn lại", flush=True)
     else:
