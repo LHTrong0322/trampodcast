@@ -2850,5 +2850,20 @@
    "insurance_float_machine",
    "wallet_empty"
   ]
+ },
+ {
+  "key": "2bd2c54e9f4a",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T04:14Z",
+  "title": "Mở đầu",
+  "sets": [
+   "studio"
+  ],
+  "props": [
+   "pudgy_v_banker",
+   "pudgy_v_nv_ceo_stage"
+  ]
  }
 ]
