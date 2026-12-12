@@ -1,9 +1,9 @@
 {
  "tag": "tiet-kiem-dau-tu-0912",
- "approved_by": "Trọng 10/12 (VN): Short P3 cắt từ video dài đã duyệt, lên lịch 19:30 ngày 14/12",
+ "approved_by": "Trọng 12/12 (VN): dời Short P3 sang 08:00 sáng Thứ 2 ngày 14/12 (nhường 18:00 cho video dài Warren Buffett)",
  "youtube": {
   "item": "short3",
-  "publish_at": "2026-12-14T12:30:00Z",
+  "publish_at": "2026-12-14T01:00:00Z",
   "playlist": "Shorts insight",
   "update_seo": true,
   "title": "Tấm khiên, Vũ khí & 4 điều tối kỵ trước khi đầu tư (P3) #Shorts",
@@ -20,13 +20,13 @@
    "quản lý tài chính cá nhân"
   ],
   "thumb": "assets/posts/tiet-kiem-dau-tu-0912/short3-cover.jpg",
-  "comment_at": "2026-12-14T12:35:00Z"
+  "comment_at": "2026-12-14T01:05:00Z"
  },
  "facebook": {
   "item": "short3",
-  "publish_unix": 1797251400,
+  "publish_unix": 1797210000,
   "caption": "Tiết kiệm là tấm khiên, đầu tư là vũ khí! Và đây là 4 điều tối kỵ người mới cần tránh 🐧 Bạn chọn số 1 hay số 2? 👇\n\nKhông phải lời khuyên đầu tư.\n#quyduphong #dautuchonguoimoi #taichinhcanhan #smartpenguininsights",
   "thumb": "assets/posts/tiet-kiem-dau-tu-0912/short3-cover.jpg",
-  "comment_at": "2026-12-14T12:35:00Z"
+  "comment_at": "2026-12-14T01:05:00Z"
  }
 }

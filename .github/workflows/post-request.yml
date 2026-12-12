@@ -38,10 +38,17 @@ jobs:
           RUN=$(python -c "import json;print(json.load(open('post-requests/dang.json'))['run_id'])")
           TAG=$(python -c "import json;print(json.load(open('post-requests/dang.json'))['tag'])")
           PLAN=$(python -c "import json;print(json.load(open('post-requests/dang.json'))['plan'])")
+          RETIME=$(python -c "import json;print(json.load(open('post-requests/dang.json')).get('retime_plan',''))")
+          ITEM=$(python -c "import json;p=json.load(open('$PLAN'));print((p.get('youtube') or p.get('facebook') or {}).get('item','short1'))")
           echo "PLAN=$PLAN" >> "$GITHUB_ENV"
+          echo "RETIME=$RETIME" >> "$GITHUB_ENV"
           gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n dialogue-video -D art
           mkdir -p rel
-          cp art/video.mp4 "rel/$TAG-short1-9x16.mp4"
+          if [ "$ITEM" = "long" ]; then
+            cp art/video.mp4 "rel/$TAG-16x9.mp4"
+          else
+            cp art/video.mp4 "rel/$TAG-short1-9x16.mp4"
+          fi
           python -c "import json,sys;p=json.load(open('$PLAN'));y=p.get('youtube') or {};json.dump({'title':y.get('title',''),'description':y.get('description',''),'tags':y.get('tags',[])},open('rel/seo-$TAG.json','w'),ensure_ascii=False)"
           ls -la rel
           if gh release view "insight-$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -59,7 +66,9 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python social_schedule.py post "$PLAN"
+        run: |
+          if [ -n "$RETIME" ]; then python social_schedule.py retime "$RETIME"; fi
+          python social_schedule.py post "$PLAN"
       - name: Lưu trạng thái
         if: always()
         run: |
