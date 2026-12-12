@@ -288,16 +288,24 @@ def _cli_err(*outs: str) -> str:
 def _look(prompt: str, files: list[Path]) -> dict:
     """Mô hình có mắt chấm ảnh (Trọng 11/12): ưu tiên Claude -> Gemini Vision (xoay 10 key) -> Codex GPT. Trả JSON."""
     errs = []
+    gem_first = os.getenv("AI_GEMINI_FIRST") == "1"   # Trọng 13/12: Gemini (xoay cả loạt key) trước, Claude sau cùng
+    if gem_first:
+        try:
+            return _gemini_look(prompt, files)
+        except Exception as ex:
+            errs.append(str(ex)[:220])
+            print("   ! Hết lượt cả loạt key Gemini Vision, chuyển sang Claude", flush=True)
     if os.getenv("STORY_ASK") != "gpt" and shutil.which("claude"):
         try:
             import preflight as PF
             return PF._claude(prompt, len(files))
         except Exception as ex:
             errs.append(f"Claude: {_cli_err(str(ex))}")
-    try:
-        return _gemini_look(prompt, files)
-    except Exception as ex:
-        errs.append(str(ex)[:220])
+    if not gem_first:
+        try:
+            return _gemini_look(prompt, files)
+        except Exception as ex:
+            errs.append(str(ex)[:220])
     if shutil.which("codex"):
         work = Path(tempfile.mkdtemp(prefix="codex-look-"))
         last = work / "last.txt"

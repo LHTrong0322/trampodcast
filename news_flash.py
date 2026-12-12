@@ -251,7 +251,10 @@ def is_dialogue(cfg: dict | None = None) -> bool:
 
 def ask_json(prompt: str) -> dict:
     """Trọng 11/12: Claude viết trước -> lỗi thì chuyển ngay sang Gemini (xoay vòng toàn bộ 10 key) -> cuối cùng mới thử Codex GPT."""
-    if os.getenv("CLAUDE_CODE_OAUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY"):
+    # Trọng 13/12: AI_GEMINI_FIRST=1 (bật ở dialogue-render.yml) = xoay hết key Gemini trước, hết lượt cả loạt mới tới Claude
+    gem_first = os.getenv("AI_GEMINI_FIRST") == "1"
+    has_claude = bool(os.getenv("CLAUDE_CODE_OAUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY"))
+    if has_claude and not gem_first:
         try:
             import script_review as SR
             return SR.run_claude(prompt)
@@ -275,6 +278,14 @@ def ask_json(prompt: str) -> dict:
         except Exception as ex:
             last_ex = ex
             log(f"   ! Gemini key lỗi, thử key dự phòng tiếp theo: {str(ex)[:150]}")
+    if has_claude and gem_first:
+        log("   ! Hết lượt cả loạt key Gemini, chuyển sang Claude")
+        try:
+            import script_review as SR
+            return SR.run_claude(prompt)
+        except Exception as ex:
+            last_ex = ex
+            log(f"   ! Claude cũng lỗi, thử GPT: {str(ex)[:200]}")
     for _try in range(2):
         try:
             import ai_image as AI
