@@ -134,6 +134,12 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
             "timeline": plan.get("timeline") or []}, marks
 
 
+def free_voice(voice: str) -> bool:
+    """Giọng free (nháp Hải Đăng, VieNeu clone, ElevenLabs thử): đọc không tốn lượt Gemini, nên cổng chất lượng
+    không chặn xuất (Trọng cần xem nháp; bước lưu khung nháp chỉ chạy khi dựng thành công)."""
+    return (voice or "").startswith(("vieneu:", "vieneu_clone:", "elevenlabs:"))
+
+
 def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None) -> dict:
     """preset (Trọng 07/12): khung hình của bản nháp giọng free đã duyệt (nhap.py). Có thì dựng đúng khung đó,
     không đạo diễn hay chấm lại, để bản giọng chính giống hệt bản nháp Trọng đã xem."""
@@ -157,7 +163,8 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         print(RV.summary(story), flush=True)
         story["marks"] = [[k, n] for k, n in marks]   # lưu mốc chương để bản giọng chính dùng lại
         ok_gate, why_gate = RV.gate(story)
-        if not ok_gate and os.getenv("STORY_FORCE_EXPORT") != "1":
+        # 12/12: nháp giọng free (Hải Đăng) vẫn xuất để Trọng xem và lưu khung (cổng chỉ báo ⛔), chỉ chặn bản giọng trả phí
+        if not ok_gate and os.getenv("STORY_FORCE_EXPORT") != "1" and not free_voice(voice):
             (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
             raise RuntimeError(f"CỔNG CHẤT LƯỢNG CHẶN XUẤT VIDEO: {why_gate}. Đã dừng trước bước đọc giọng/xuất file (món vẽ mới vẫn được lưu vào kho để lượt sau dựng lại).")
     for k, _name in marks:   # Trọng 07/12: hết một phần thì nghỉ lâu hơn trước khi sang chương mới
@@ -244,7 +251,7 @@ def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None
                 st = RV.review(plan, st, TALL, out_dir / f"review-short{n + 1}")
                 print(f"Short {n + 1}: " + RV.summary(st), flush=True)
                 ok_s, why_s = RV.gate(st)
-                if not ok_s and os.getenv("STORY_FORCE_EXPORT") != "1":
+                if not ok_s and os.getenv("STORY_FORCE_EXPORT") != "1" and not free_voice(voice):
                     (out_dir / f"hinh-short{n + 1}.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
                     print(f"   ⛔ Short {n + 1} chưa đạt chuẩn ({why_s}), bỏ qua không xuất file", flush=True)
                     continue

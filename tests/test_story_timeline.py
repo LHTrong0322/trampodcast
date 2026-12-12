@@ -21,3 +21,11 @@ def test_intro_thuong_hieu_bat_dung_cau_chao_va_bo_qua_khi_khong_ghi():
     assert bi["src"].endswith("intro-phu-thuy-B-16x9.mp4")
     assert 2.25 < bi["t"] < 7.25   # nằm trong câu chào, sau chữ "Jensen Huang"
     assert S.project_brand_intro({"brand_intro": "khong-co"}, lines, [2.0, 5.0], None, True) is None
+
+
+def test_cong_chat_luong_khong_chan_nhap_giong_free():
+    import story_long as SL
+    assert SL.free_voice("vieneu:Hải Đăng")
+    assert SL.free_voice("vieneu_clone:abc")
+    assert not SL.free_voice("")
+    assert not SL.free_voice("gemini:Ludo@kol")
