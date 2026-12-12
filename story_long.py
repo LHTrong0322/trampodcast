@@ -153,6 +153,10 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         story = RV.review(plan, story, WIDE, out_dir / "review-long")
         print(RV.summary(story), flush=True)
         story["marks"] = [[k, n] for k, n in marks]   # lưu mốc chương để bản giọng chính dùng lại
+        ok_gate, why_gate = RV.gate(story)
+        if not ok_gate and os.getenv("STORY_FORCE_EXPORT") != "1":
+            (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
+            raise RuntimeError(f"CỔNG CHẤT LƯỢNG CHẶN XUẤT VIDEO: {why_gate}. Đã dừng trước bước đọc giọng/xuất file (món vẽ mới vẫn được lưu vào kho để lượt sau dựng lại).")
     for k, _name in marks:   # Trọng 07/12: hết một phần thì nghỉ lâu hơn trước khi sang chương mới
         if 0 < k <= len(story["lines"]):
             story["lines"][k - 1]["pause"] = 1.1
@@ -230,6 +234,11 @@ def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None
                 st = SB.direct(plan, n=n, ask=ask, title=title if n < len(titles) else None)
                 st = RV.review(plan, st, TALL, out_dir / f"review-short{n + 1}")
                 print(f"Short {n + 1}: " + RV.summary(st), flush=True)
+                ok_s, why_s = RV.gate(st)
+                if not ok_s and os.getenv("STORY_FORCE_EXPORT") != "1":
+                    (out_dir / f"hinh-short{n + 1}.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+                    print(f"   ⛔ Short {n + 1} chưa đạt chuẩn ({why_s}), bỏ qua không xuất file", flush=True)
+                    continue
             st["_short"] = {"section": i, "title": title}   # để bản chính dựng lại đúng Short này
             for k in ("motion", "label_style"):   # 12/12: short cùng kiểu chuyển động, kiểu nhãn với video dài
                 if plan.get(k):
