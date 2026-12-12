@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Trạm Podcast Crypto</title>
+  <link>https://trampodcast.pages.dev/</link>
+  <language>vi</language>
+  <description>Tin crypto chọn lọc cho nhà đầu tư, đọc bởi Mai Hương. Agent build by @Trong0322.</description>
+  <atom:link href="https://trampodcast.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
+  <itunes:author>Trọng</itunes:author>
+  <itunes:owner>
+    <itunes:name>Trọng</itunes:name>
+    <itunes:email>lehoangtrong0302@gmail.com</itunes:email>
+  </itunes:owner>
+  <image><url>https://trampodcast.pages.dev/cover.png</url><title>Trạm Podcast Crypto</title><link>https://trampodcast.pages.dev/</link></image>
+  <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+  <itunes:category text="Business"><itunes:category text="Investing"/></itunes:category>
+  <itunes:type>episodic</itunes:type>
+  <itunes:explicit>false</itunes:explicit>
+  <item>
+    <title>Lỗ hổng Ledger lan rộng và Cuộc đua Kháng lượng tử của các gã khổng lồ</title>
+    <description>Thị trường crypto chao đảo khi Bitcoin trượt dưới 46.000 USD do áp lực từ thợ đào và nỗi lo bảo mật lượng tử. Các tổ chức lớn như FDIC, Nasdaq và NYSE đang định hình lại cấu trúc thị trường thông qua các quy định stablecoin và token hóa cổ phiếu.</description>
+    <guid isPermaLink="false">20261212-0501</guid>
+    <pubDate>Sat, 12 Dec 2026 05:01:38 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261212-0501.mp3" length="6676942" type="audio/mpeg"/>
+    <itunes:duration>668</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Coinbase Thắng Kiện Staking &amp; Cảnh Báo Bảo Mật Ledger Khẩn Cấp</title>
+    <description>Coinbase giành chiến thắng pháp lý quan trọng khi dịch vụ staking được phán quyết không phải là chứng khoán, trong khi người dùng Ledger đối mặt với rủi ro mất Bitcoin do lỗ hổng bảo mật Taproot. Thị trường crypto lao dốc mạnh dưới mốc 48.000 USD sau khi dữ liệu CPI Mỹ cho thấy lạm phát vẫn còn dai dẳng.</description>
+    <guid isPermaLink="false">20261211-1304</guid>
+    <pubDate>Fri, 11 Dec 2026 13:04:58 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261211-1304.mp3" length="4595505" type="audio/mpeg"/>
+    <itunes:duration>459</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Fed tăng lãi suất gây áp lực lên $BTC, GameStop bán sạch kho dự trữ Bitcoin</title>
+    <description>Fed chính thức tăng lãi suất thêm 0,25% và phát tín hiệu sẽ có thêm 2-3 đợt tăng nữa trong năm 2027, khiến Bitcoin mất mốc 50.000 USD. Trong khi đó, ngành crypto đang chuyển sang trạng thái &#x27;War Mode&#x27; chống lượng tử với cam kết từ 83 tổ chức lớn và kế hoạch nâng cấp Ethereum vào quý 1/2027.</description>
+    <guid isPermaLink="false">20261210-0502</guid>
+    <pubDate>Thu, 10 Dec 2026 05:02:10 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261210-0502.mp3" length="4239718" type="audio/mpeg"/>
+    <itunes:duration>424</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Mỹ mở đường cho Crypto vào quỹ hưu trí 401(k) và lộ trình &#x27;Phòng thủ Lượng tử&#x27; 2027</title>
+    <description>Bộ Lao động Mỹ chính thức ban hành quy định hỗ trợ đưa crypto vào quỹ hưu trí 401(k), trong khi SEC đề xuất cho phép các công ty chứng khoán lưu ký tài sản crypto. Các dự án lớn như Bitcoin, Ethereum và Solana đồng loạt xác lập năm 2027 là cột mốc hoàn tất nâng cấp kháng lượng tử.</description>
+    <guid isPermaLink="false">20261209-0502</guid>
+    <pubDate>Wed, 09 Dec 2026 05:02:02 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261209-0502.mp3" length="5051603" type="audio/mpeg"/>
+    <itunes:duration>505</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Liên minh tài chính chi 15 triệu USD cứu Bitcoin, ETF rút ròng kỷ lục 1,8 tỷ USD</title>
+    <description>Các ông lớn BlackRock và Fidelity thành lập liên minh bảo mật để đối phó rủi ro lượng tử, trong khi thị trường Bitcoin ETF ghi nhận tuần tháo chạy vốn lớn thứ hai trong lịch sử. Bất chấp nỗi sợ hãi AI bẻ khóa mật mã, các thực thể lớn như Strategy và Strive vẫn tiếp tục tích lũy thêm hàng chục triệu USD Bitcoin.</description>
+    <guid isPermaLink="false">20261208-0501</guid>
+    <pubDate>Tue, 08 Dec 2026 05:01:40 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261208-0501.mp3" length="5593644" type="audio/mpeg"/>
+    <itunes:duration>559</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>NSA Siết Chặt Nghiên Cứu AI, Ethereum Cảnh Báo Tornado Cash Và Làn Sóng &#x27;Đổi Ví&#x27; Kháng Lượng Tử</title>
+    <description>NSA đang xem xét kiểm soát nghiêm ngặt nghiên cứu AI bẻ khóa mật mã trong khi Ethereum Foundation cảnh báo lỗ hổng trên đường cong BN254 ảnh hưởng đến Tornado Cash. Thị trường ghi nhận đợt di chuyển BTC quy mô lớn sang các ví SegWit để phòng ngừa rủi ro lượng tử, giúp giá hồi phục lên vùng 47.000 USD.</description>
+    <guid isPermaLink="false">20261207-0959</guid>
+    <pubDate>Mon, 07 Dec 2026 09:59:26 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261207-0959.mp3" length="4874754" type="audio/mpeg"/>
+    <itunes:duration>487</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Thanh lý kỷ lục 9 tỷ USD, thị trường chao đảo trước tin đồn AI bẻ khóa mật mã</title>
+    <description>Thị trường crypto vừa trải qua đợt bán tháo kinh hoàng nhất trong lịch sử với hơn 9 tỷ USD bị thanh lý khi giá Bitcoin rơi về vùng 42,000 USD. Nỗi sợ hãi lên đỉnh điểm do các tin đồn về việc OpenAI bẻ khóa thành công các thuật toán mật mã, buộc các sàn lớn như Binance và OKX phải tung quỹ giải cứu.</description>
+    <guid isPermaLink="false">20261206-0501</guid>
+    <pubDate>Sun, 06 Dec 2026 05:01:30 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261206-0501.mp3" length="5546362" type="audio/mpeg"/>
+    <itunes:duration>555</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin thủng mốc $49,000, thanh lý hơn 1 tỷ USD khi &#x27;cơn bão&#x27; lượng tử và vĩ mô ập đến</title>
+    <description>Thị trường crypto chứng kiến đợt bán tháo lớn nhất trong nhiều năm khi Bitcoin rơi xuống vùng $48,900, kéo theo hơn 1 tỷ USD bị thanh lý. Trong khi đó, các blockchain hàng đầu như Bitcoin và Ethereum đồng loạt đẩy nhanh lộ trình nâng cấp kháng lượng tử để trấn an nhà đầu tư.</description>
+    <guid isPermaLink="false">20261205-0501</guid>
+    <pubDate>Sat, 05 Dec 2026 05:01:34 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261205-0501.mp3" length="5294803" type="audio/mpeg"/>
+    <itunes:duration>529</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Cơn ác mộng mật mã hậu lượng tử khiến thị trường đỏ lửa; $BTC chạm đáy 2 năm</title>
+    <description>Cảnh báo từ NSA và 8 tập đoàn công nghệ lớn về rủi ro AI bẻ khóa mật mã truyền thống đã kích hoạt làn sóng bán tháo, khiến thị trường crypto bốc hơi hơn 2,5 tỷ USD vị thế đòn bẩy. Các blockchain lớn như Solana, BNB Chain và Starknet đồng loạt công bố lộ trình nâng cấp hậu lượng tử để bảo vệ tài sản người dùng.</description>
+    <guid isPermaLink="false">20261204-0420</guid>
+    <pubDate>Fri, 04 Dec 2026 04:20:24 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261204-0420.mp3" length="5720338" type="audio/mpeg"/>
+    <itunes:duration>572</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Warren Buffett qua đời, Bitcoin vật lộn dưới $60,000 và đợt xả ETF kỷ lục</title>
+    <description>Thị trường tài chính chấn động trước tin huyền thoại đầu tư Warren Buffett qua đời ở tuổi 96, trong khi Bitcoin liên tục mất mốc $60,000 do áp lực rút vốn kỷ lục từ các quỹ ETF. Tại Việt Nam, vụ án Shark Bình liên quan đến token AntEx gây chú ý với số tiền chiếm đoạt hơn 100 tỷ đồng.</description>
+    <guid isPermaLink="false">20261203-0112</guid>
+    <pubDate>Thu, 03 Dec 2026 01:12:34 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261203-0112.mp3" length="3732420" type="audio/mpeg"/>
+    <itunes:duration>373</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Anthropic giải vây nỗi lo bẻ khóa Bitcoin, Binance gửi &#x27;trát hầu tòa&#x27; on-chain cho hacker</title>
+    <description>Nỗi lo về việc AI bẻ khóa mật mã crypto đã được dập tắt sau báo cáo chính thức từ Anthropic, trong khi Binance thực hiện bước đi pháp lý chưa từng có khi gửi thông báo tòa án trực tiếp vào ví của hacker. Tại Nga, dù đã mở giao dịch crypto nhưng Bộ Tài chính nước này khẳng định sẽ không đưa Bitcoin vào quỹ dự trữ quốc gia vì rủi ro biến động.</description>
+    <guid isPermaLink="false">20261202-0501</guid>
+    <pubDate>Wed, 02 Dec 2026 05:01:37 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261202-0501.mp3" length="5182999" type="audio/mpeg"/>
+    <itunes:duration>518</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin khép lại tháng 11 tệ nhất trong 2 năm; Tin đồn AI bẻ khóa mật mã được giải mã</title>
+    <description>Thị trường crypto vừa kết thúc tháng 11 đầy sóng gió với mức giảm hơn 23% của $BTC và dòng vốn rút ròng kỷ lục từ các quỹ ETF. Trong khi đó, các chuyên gia đã chính thức bác bỏ lo ngại về việc mô hình AI của Anthropic có thể bẻ khóa hệ thống mật mã của blockchain.</description>
+    <guid isPermaLink="false">20261201-1722</guid>
+    <pubDate>Tue, 01 Dec 2026 17:22:24 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261201-1722.mp3" length="5246477" type="audio/mpeg"/>
+    <itunes:duration>525</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>ETF Bitcoin rút ròng kỷ lục và biến động tại dự án nhà Trump</title>
+    <description>Thị trường crypto khép lại tháng 11 với dòng tiền rút ròng kỷ lục gần 6 tỷ USD từ các quỹ ETF Bitcoin Spot tại Mỹ. Trong khi đó, dự án World Liberty Financial của gia đình Trump tiếp tục gây xôn xao khi gỡ bỏ hình ảnh các nhà sáng lập giữa bối cảnh giá token sụt giảm mạnh.</description>
+    <guid isPermaLink="false">20261130-1007</guid>
+    <pubDate>Mon, 30 Nov 2026 10:07:23 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261130-1007.mp3" length="7168305" type="audio/mpeg"/>
+    <itunes:duration>717</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Dự án nhà Trump &#x27;vỡ trận&#x27;, $WLFI chia đôi và ETF rút ròng 8 ngày liên tiếp</title>
+    <description>Dự án World Liberty Financial của gia đình Trump đối mặt với làn sóng bán tháo và cáo buộc gian lận khiến token $WLFI và stablecoin $USD1 lao dốc. Trong khi đó, các quỹ ETF tại Mỹ ghi nhận chuỗi rút ròng dài nhất lịch sử khi dòng tiền tổ chức tạm thời rút lui.</description>
+    <guid isPermaLink="false">20261129-0501</guid>
+    <pubDate>Sun, 29 Nov 2026 05:01:22 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261129-0501.mp3" length="5557856" type="audio/mpeg"/>
+    <itunes:duration>556</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin hồi phục lên $62,000, Liên minh Á-Âu bắt tay quản lý Crypto và Binance lấn sân Tokenized IPO</title>
+    <description>Thị trường ghi nhận sự hồi phục của Bitcoin lên mốc $62,000 sau chuỗi ngày biến động, trong khi khối Á-Âu và ASEAN đẩy mạnh hợp tác quản lý cross-border. Binance gây chú ý với kế hoạch triển khai chương trình IPO token hóa, mở rộng vai trò của sàn giao dịch trong mảng tài chính truyền thống.</description>
+    <guid isPermaLink="false">20261128-0501</guid>
+    <pubDate>Sat, 28 Nov 2026 05:01:53 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261128-0501.mp3" length="5742281" type="audio/mpeg"/>
+    <itunes:duration>574</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin hồi phục lên $61,000 bất chấp vĩ mô, Việt Nam ban hành khung xử phạt crypto</title>
+    <description>Bitcoin ghi nhận đà hồi phục ấn tượng lên ngưỡng $61,000 dù số liệu lạm phát Mỹ cao hơn dự báo; trong khi đó, Việt Nam chính thức ban hành nghị định đầu tiên quy định về xử phạt vi phạm hành chính trong giao dịch crypto.</description>
+    <guid isPermaLink="false">20261127-0501</guid>
+    <pubDate>Fri, 27 Nov 2026 05:01:29 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261127-0501.mp3" length="5296109" type="audio/mpeg"/>
+    <itunes:duration>530</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin lùi sâu dưới $58,000: Áp lực kép từ lạm phát Mỹ và &#x27;cơn lốc&#x27; thuế quan của Trump</title>
+    <description>Thị trường crypto và chứng khoán Mỹ đồng loạt đỏ lửa sau khi dữ liệu lạm phát Core PCE cao hơn dự kiến và các đề xuất thuế quan khắc nghiệt của ông Trump nhắm vào 14 quốc gia. Trong khi Bitcoin ETF ghi nhận tháng rút ròng kỷ lục 4.9 tỷ USD, các nỗ lực pháp lý tại Mỹ và Ukraine vẫn tiến triển với dự luật dự trữ Bitcoin chiến lược và luật hóa tài sản số.</description>
+    <guid isPermaLink="false">20261126-0501</guid>
+    <pubDate>Thu, 26 Nov 2026 05:01:39 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261126-0501.mp3" length="5432469" type="audio/mpeg"/>
+    <itunes:duration>543</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Hàn Quốc gỡ bỏ lệnh cấm ICO &amp; Coldcard xác nhận lỗ hổng Private Key 107 triệu USD</title>
+    <description>Hàn Quốc đề xuất dự luật mới gỡ bỏ lệnh cấm ICO kéo dài gần một thập kỷ, đồng thời siết chặt sở hữu sàn giao dịch ở mức 20%. Thị trường crypto chao đảo khi Bitcoin một lần nữa đánh mất mốc $60,000 do áp lực rút vốn ETF kỷ lục và lo ngại về các gói thuế quan mới của chính quyền Trump.</description>
+    <guid isPermaLink="false">20261125-0501</guid>
+    <pubDate>Wed, 25 Nov 2026 05:01:33 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261125-0501.mp3" length="5529644" type="audio/mpeg"/>
+    <itunes:duration>553</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>NVIDIA phục chức Jensen Huang gây chấn động, Bitcoin xuyên thủng mốc $60,000</title>
+    <description>Thị trường tài chính toàn cầu biến động dữ dội sau khi NVIDIA phục chức CEO Jensen Huang, giúp chứng khoán Mỹ tăng vọt nhưng Bitcoin vẫn chịu áp lực bán lớn. Trong khi đó, dòng tiền ETF ghi nhận chuỗi rút ròng kỷ lục và các cơ quan pháp lý Mỹ liên tục đưa ra các động thái quan trọng liên quan đến vụ hack Binance và quy định lưu ký.</description>
+    <guid isPermaLink="false">20261124-1251</guid>
+    <pubDate>Tue, 24 Nov 2026 12:51:44 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261124-1251.mp3" length="5801579" type="audio/mpeg"/>
+    <itunes:duration>580</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin hồi phục lên mốc $61,000, dòng tiền ETF ghi nhận tuần rút ròng kỷ lục $1.79 tỷ</title>
+    <description>Thị trường crypto đang nỗ lực phục hồi sau khi Bitcoin chạm đáy $55,100, tuy nhiên áp lực từ dòng tiền ETF rút ròng kỷ lục và các vụ exploit bảo mật vẫn đang đè nặng lên tâm lý nhà đầu tư. Tuần tới sẽ là tâm điểm vĩ mô với các dữ liệu GDP và lạm phát PCE quan trọng từ Mỹ có thể quyết định lộ trình lãi suất của Fed.</description>
+    <guid isPermaLink="false">20261123-1204</guid>
+    <pubDate>Mon, 23 Nov 2026 12:04:23 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261123-1204.mp3" length="5678542" type="audio/mpeg"/>
+    <itunes:duration>568</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin thủng đáy $56,000, thị trường thanh lý kỷ lục 2.3 tỷ USD trong cơn hoảng loạn</title>
+    <description>Thị trường crypto chìm trong sắc đỏ khi Bitcoin rơi xuống vùng $55,000, kéo theo làn sóng thanh lý lệnh long lớn nhất trong nhiều tháng qua. Giữa bối cảnh vĩ mô tiêu cực từ nhóm cổ phiếu công nghệ, Nga và ECB lại có những bước tiến mới trong việc hợp pháp hóa và thử nghiệm token hóa tài sản.</description>
+    <guid isPermaLink="false">20261122-0853</guid>
+    <pubDate>Sun, 22 Nov 2026 08:53:08 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261122-0853.mp3" length="5542966" type="audio/mpeg"/>
+    <itunes:duration>554</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin thủng mốc $58,000, Nasdaq ghi nhận tuần tệ nhất từ thời đại dịch</title>
+    <description>Thị trường crypto và chứng khoán Mỹ đồng loạt chìm trong sắc đỏ khi Bitcoin rơi về đáy mới $57,778 và Nasdaq bốc hơi hơn 4,000 tỷ USD vốn hóa chỉ trong một tuần. Áp lực bán tháo lan rộng từ nhóm cổ phiếu AI sang crypto sau khi Anthropic IPO và thông tin SEC điều tra sai phạm kế toán tại Nvidia.</description>
+    <guid isPermaLink="false">20261121-0958</guid>
+    <pubDate>Sat, 21 Nov 2026 09:58:37 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261121-0958.mp3" length="6340485" type="audio/mpeg"/>
+    <itunes:duration>634</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Anthropic IPO kỷ lục gây chấn động, Bitcoin thủng mốc $62,000 và khủng hoảng tại Sky</title>
+    <description>Thị trường crypto chứng kiến đợt bán tháo mạnh khi Bitcoin rơi xuống dưới $62,000 cùng lúc với sự kiện IPO lịch sử của Anthropic. Trong khi đó, dự án Sky (MakerDAO) đối mặt với cuộc khủng hoảng niềm tin nghiêm trọng liên quan đến dòng tiền bất hợp pháp từ Triều Tiên.</description>
+    <guid isPermaLink="false">20261120-0955</guid>
+    <pubDate>Fri, 20 Nov 2026 09:55:28 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261120-0955.mp3" length="4974020" type="audio/mpeg"/>
+    <itunes:duration>497</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Fed dọa tăng lãi suất 0.5% và Cơn sốt IPO Anthropic hút thanh khoản thị trường</title>
+    <description>Thị trường crypto chao đảo khi quan chức Fed phát tín hiệu có thể tăng lãi suất 0.5% trong tháng 12, khiến Bitcoin lùi về vùng $62,000. Cùng lúc đó, đợt IPO khổng lồ trị giá 1.5 nghìn tỷ USD của Anthropic đang trở thành tâm điểm thu hút dòng tiền, buộc nhiều tổ chức và miner phải cơ cấu lại danh mục.</description>
+    <guid isPermaLink="false">20261119-0955</guid>
+    <pubDate>Thu, 19 Nov 2026 09:55:20 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261119-0955.mp3" length="5439260" type="audio/mpeg"/>
+    <itunes:duration>544</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Nvidia báo lãi kỷ lục nhưng từ chối Jensen Huang, World Bank bắt tay Circle thử nghiệm USDC</title>
+    <description>Thị trường ghi nhận sự phân cực khi Nvidia báo cáo doanh thu Q3 vượt kỳ vọng nhưng HĐQT vẫn kiên quyết bác bỏ việc phục chức cho Jensen Huang, trong khi World Bank chính thức bắt tay với Circle để thử nghiệm stablecoin trong thanh toán quốc tế. Dòng tiền tổ chức tiếp tục đổ mạnh vào crypto khi các ngân hàng lớn như Wells Fargo và Goldman Sachs đồng loạt báo cáo tăng gấp đôi lượng nắm giữ ETF Bitcoin trong quý 3.</description>
+    <guid isPermaLink="false">20261118-1018</guid>
+    <pubDate>Wed, 18 Nov 2026 10:18:21 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261118-1018.mp3" length="5248305" type="audio/mpeg"/>
+    <itunes:duration>525</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Nvidia bác bỏ việc phục chức cho Jensen Huang, cá voi Bitcoin gồng lỗ kỷ lục $8 tỷ</title>
+    <description>Thị trường crypto chìm trong sắc đỏ khi HĐQT Nvidia từ chối đưa Jensen Huang trở lại, gây áp lực lớn lên nhóm cổ phiếu công nghệ và AI. Trong khi các quỹ ETF Bitcoin ghi nhận tuần rút ròng thứ 3 liên tiếp với hơn 1 tỷ USD, cá voi ngắn hạn đang gánh chịu mức lỗ chưa thực hiện kỷ lục lên tới 8 tỷ USD.</description>
+    <guid isPermaLink="false">20261117-1118</guid>
+    <pubDate>Tue, 17 Nov 2026 11:18:30 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261117-1118.mp3" length="5873677" type="audio/mpeg"/>
+    <itunes:duration>587</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>CZ bác bỏ tin Binance xả coin, 64.000 máy đào Bitcoin bị tấn công và diễn biến mới vụ Jensen Huang</title>
+    <description>Thị trường crypto vừa trải qua tuần biến động dữ dội với tổng cộng 5.9 tỷ USD bị thanh lý khi Bitcoin chạm đáy 4 tháng tại vùng $62,000 trước khi hồi phục nhẹ. Trong khi đó, các thợ đào đối mặt rủi ro bảo mật lớn với 64,000 máy đào bị chiếm quyền kiểm soát và Nvidia đối mặt áp lực từ chính phủ Mỹ.</description>
+    <guid isPermaLink="false">20261116-0832</guid>
+    <pubDate>Mon, 16 Nov 2026 08:32:58 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261116-0832.mp3" length="5387538" type="audio/mpeg"/>
+    <itunes:duration>539</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bitcoin thủng mốc $63,000, &quot;cháy&quot; 2 tỷ USD; Kịch tính chiến dịch đưa Jensen Huang trở lại Nvidia</title>
+    <description>Thị trường crypto chứng kiến đợt bán tháo mạnh nhất trong nhiều tháng khi Bitcoin rơi xuống vùng $63,000, kích hoạt làn sóng thanh lý lệnh Long kỷ lục. Trong khi đó, áp lực từ các cổ đông và Elon Musk đang tạo ra cuộc xoay chuyển tại Nvidia sau vụ từ chức của Jensen Huang.</description>
+    <guid isPermaLink="false">20261115-0830</guid>
+    <pubDate>Sun, 15 Nov 2026 08:30:39 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261115-0830.mp3" length="4578264" type="audio/mpeg"/>
+    <itunes:duration>458</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Nvidia náo loạn, Bitcoin chạm đáy 3 tháng và làn sóng thanh lý 1.6 tỷ USD</title>
+    <description>Thị trường crypto vừa trải qua đợt bán tháo mạnh nhất kể từ mùa hè khi Bitcoin thủng mốc $68,000 do dư chấn từ sự ra đi của CEO Nvidia và nỗi lo lạm phát Mỹ. Tuy nhiên, kỳ vọng phục hồi vẫn hiện hữu khi Tổng thống Trump đẩy nhanh việc kiện toàn bộ máy SEC/CFTC và các tổ chức lớn như JPMorgan tăng mạnh nắm giữ crypto.</description>
+    <guid isPermaLink="false">20261114-0857</guid>
+    <pubDate>Sat, 14 Nov 2026 08:57:33 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261114-0857.mp3" length="5098885" type="audio/mpeg"/>
+    <itunes:duration>510</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Nvidia CEO Jensen Huang từ chức, thị trường crypto chao đảo theo chứng khoán Mỹ</title>
+    <description>CEO Nvidia Jensen Huang chính thức từ chức sau loạt bê bối cá nhân, gây ra làn sóng bán tháo mạnh trên thị trường công nghệ và crypto khiến $BTC thủng mốc $71,000. Đồng thời, DOJ Mỹ đã thu hồi thành công 1.2 tỷ USD từ vụ hack Binance, trong khi DTCC công bố kế hoạch đưa tài sản token hóa lên mạng Solana.</description>
+    <guid isPermaLink="false">20261113-0922</guid>
+    <pubDate>Fri, 13 Nov 2026 09:22:04 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261113-0922.mp3" length="5627864" type="audio/mpeg"/>
+    <itunes:duration>563</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Nvidia đối mặt &#x27;biến cố&#x27; thay CEO, MSCI chính thức loại Strategy khỏi chỉ số</title>
+    <description>Thị trường chấn động trước tin đồn hội đồng quản trị Nvidia chuẩn bị sa thải Jensen Huang vì bê bối cá nhân, trong khi MSCI chính thức loại Strategy khỏi các chỉ số lớn gây áp lực bán hàng tỷ USD. Dòng tiền stablecoin ghi nhận mức sụt giảm mạnh nhất kể từ năm 2022, báo hiệu sự thận trọng của các nhà đầu tư lớn trước áp lực lãi suất từ Fed.</description>
+    <guid isPermaLink="false">20261112-0940</guid>
+    <pubDate>Thu, 12 Nov 2026 09:40:43 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261112-0940.mp3" length="5108811" type="audio/mpeg"/>
+    <itunes:duration>511</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Lạm phát Mỹ nóng hơn dự báo gây sức ép lên Bitcoin; Loạt ngân hàng lớn rót 270 triệu USD vào stablecoin</title>
+    <description>Chỉ số CPI tháng 10 của Mỹ tăng vượt kỳ vọng khiến xác suất Fed tăng lãi suất tháng 12 biến động mạnh, kéo theo đợt thanh lý hơn 600 triệu USD trên thị trường crypto. Trong khi đó, các ông lớn ngân hàng như Goldman Sachs và Citi đang bắt tay thành lập liên minh stablecoin mới để thách thức vị thế của Tether và Circle.</description>
+    <guid isPermaLink="false">20261111-0842</guid>
+    <pubDate>Wed, 11 Nov 2026 08:42:19 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261111-0842.mp3" length="5440305" type="audio/mpeg"/>
+    <itunes:duration>544</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>NYSE bắt tay Avalanche &amp; Strategy gom thêm 82 triệu USD Bitcoin</title>
+    <description>Sở Giao dịch Chứng khoán New York (NYSE) công bố kế hoạch sử dụng blockchain Avalanche để thanh toán chứng khoán token hóa, trong khi các quỹ ETF Bitcoin ghi nhận tuần rút ròng kỷ lục hơn 1.2 tỷ USD. Thị trường cũng xôn xao trước động thái MARA bán 1.1 tỷ USD BTC để trả nợ và việc Elizabeth Warren nhắm vào các doanh nghiệp crypto của gia đình Trump.</description>
+    <guid isPermaLink="false">20261110-1106</guid>
+    <pubDate>Tue, 10 Nov 2026 11:06:48 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261110-1106.mp3" length="4882852" type="audio/mpeg"/>
+    <itunes:duration>488</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Bê bối CEO Nvidia Gây Sốc &amp; Đợt Thanh Lý 1 Tỷ USD Toàn Thị Trưởng</title>
+    <description>Thị trường crypto chao đảo trước thông tin CEO Nvidia bị điều tra liên quan đến gián điệp, dẫn đến đợt thanh lý hơn 1 tỷ USD. Đồng thời, áp lực pháp lý gia tăng khi Thượng viện Mỹ mở rộng điều tra Binance, Tether và các công ty của gia đình Donald Trump.</description>
+    <guid isPermaLink="false">20261109-0809</guid>
+    <pubDate>Mon, 09 Nov 2026 08:09:38 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261109-0809.mp3" length="6090494" type="audio/mpeg"/>
+    <itunes:duration>609</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Sóng gió bủa vây MEXC và áp lực rút ròng kỷ lục từ Bitcoin ETF</title>
+    <description>Thị trường crypto đối mặt với áp lực lớn khi Bộ Tài chính Mỹ (FinCEN) nhắm vào sàn MEXC khiến nhiều sàn lớn thắt chặt kiểm soát, đồng thời các quỹ Bitcoin ETF ghi nhận tuần rút ròng tồi tệ nhất từ tháng 6.</description>
+    <guid isPermaLink="false">20261108-0846</guid>
+    <pubDate>Sun, 08 Nov 2026 08:46:42 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261108-0846.mp3" length="4355963" type="audio/mpeg"/>
+    <itunes:duration>436</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>MEXC bị Mỹ cấm vận và Làn sóng rút vốn ETF Crypto</title>
+    <description>Bộ Tài chính Mỹ giáng đòn mạnh vào sàn MEXC với cáo buộc hỗ trợ 16 tỷ USD giao dịch bất hợp pháp, đồng thời các quỹ ETF Bitcoin và Ethereum ghi nhận dòng tiền ra lớn. Trong khi đó, các quy định pháp lý tại Nga, Nigeria và Hy Lạp có những bước tiến mới quan trọng.</description>
+    <guid isPermaLink="false">20261107-1516</guid>
+    <pubDate>Sat, 07 Nov 2026 15:16:30 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261107-1516.mp3" length="6399000" type="audio/mpeg"/>
+    <itunes:duration>640</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Chính quyền Trump thúc đẩy Crypto vào quỹ hưu trí 401(k) và ETF Bitcoin rút ròng 430 triệu USD</title>
+    <description>Thị trường tiền mã hóa ghi nhận những chuyển động trái chiều khi chính sách Mỹ mở cửa cho crypto vào quỹ hưu trí nhưng dòng tiền ETF lại rút ra mạnh mẽ do áp lực từ nhóm cổ phiếu công nghệ. Trong khi các tổ chức lớn như Strive tiếp tục tích lũy BTC, Nga cũng đang hoàn thiện khung pháp lý để chính thức cho phép giao dịch crypto vào tháng 11.</description>
+    <guid isPermaLink="false">20261107-0210</guid>
+    <pubDate>Sat, 07 Nov 2026 02:10:38 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261107-0210.mp3" length="5051082" type="audio/mpeg"/>
+    <itunes:duration>505</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Báo cáo việc làm Mỹ vượt kỳ vọng, thị trường Crypto &#x27;đỏ lửa&#x27; với thanh lý hơn 1 tỷ USD</title>
+    <description>Thị trường tiền mã hóa xóa sạch đà tăng sau bầu cử khi báo cáo việc làm Mỹ quá mạnh khiến kỳ vọng hạ lãi suất bị lung lay. Đồng thời, áp lực pháp lý gia tăng tại Mỹ và Trung Quốc gây lo ngại về triển vọng trung hạn.</description>
+    <guid isPermaLink="false">20261107-0101</guid>
+    <pubDate>Sat, 07 Nov 2026 01:01:13 +0700</pubDate>
+    <enclosure url="https://trampodcast.pages.dev/audio/20261107-0101.mp3" length="6699408" type="audio/mpeg"/>
+    <itunes:duration>670</itunes:duration>
+    <itunes:image href="https://trampodcast.pages.dev/cover.png"/>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+</channel>
+</rss>

@@ -1,0 +1,171 @@
+{
+ "title": "NSA nhờ 3 hãng AI dừng nghiên cứu mật mã, Bitcoin có an toàn?",
+ "short_title": "Vì sao 3 hãng AI dừng nghiên cứu mật mã?",
+ "description": "Reuters đưa tin NSA nhờ Google, OpenAI và Anthropic tạm dừng một số nghiên cứu mật mã. Cùng lúc Binance dời gần một nửa kho BTC sang ví mới. Retail nên làm gì?",
+ "theme": "NSA, mật mã và Bitcoin",
+ "hook": "NSA nhờ, 3 hãng AI lớn nhất thế giới dừng ngay một nghiên cứu.",
+ "hook_stat": "3 hãng",
+ "hook_label": "cùng dừng nghiên cứu mật mã",
+ "intro": "Chào mọi người, hôm nay có 2 điều dân crypto cần biết: NSA muốn siết nghiên cứu mật mã, và Binance vừa dời gần một nửa kho Bitcoin.",
+ "sections": [
+  {
+   "heading": "NSA nhờ 3 hãng AI dừng nghiên cứu mật mã",
+   "key_stat": "3 hãng",
+   "key_label": "tạm dừng nghiên cứu mật mã",
+   "narration": "Điều thứ nhất. Theo Reuters, cơ quan an ninh quốc gia Mỹ NSA đang cân nhắc siết nghiên cứu mật mã bằng AI. Google, OpenAI và Anthropic được cho là đã tạm dừng một số nghiên cứu theo đề nghị của NSA. Backdoor, hay cửa hậu, là chìa khóa dự phòng mà nhà sản xuất giữ lại, như thợ khóa giữ một chìa chung mở được mọi cửa. Một nghị sĩ Mỹ nói NSA muốn che các cửa hậu trong mã hóa và hệ điều hành. Một số nhà mật mã học ngờ rằng AI đang tìm ra lỗ hổng mà NSA đã biết từ trước. Hiện mới chỉ có Reuters đưa tin, NSA chưa xác nhận.",
+   "visual_queries": [
+    "padlock code screen",
+    "cryptography code laptop",
+    "server room data center",
+    "locksmith keys closeup"
+   ],
+   "source_ids": [
+    0
+   ],
+   "bullets": [
+    "3 hãng AI tạm dừng nghiên cứu",
+    "Backdoor là chìa khóa dự phòng",
+    "Mới có Reuters đưa tin"
+   ],
+   "quote": "Cửa hậu giống chìa chung mà nhà sản xuất giữ lại.",
+   "data": {
+    "type": "none",
+    "tickers": [],
+    "items": [],
+    "title": ""
+   },
+   "project": {
+    "name": "",
+    "ticker": ""
+   },
+   "edu": "true",
+   "mood": "think",
+   "emphasis": "",
+   "beats": [
+    {
+     "at": "Theo Reuters, cơ quan",
+     "type": "versus",
+     "left": {
+      "label": "NSA",
+      "value": "Siết",
+      "logo": "NSA",
+      "tone": "flat"
+     },
+     "right": {
+      "label": "Reuters",
+      "value": "Đưa tin",
+      "logo": "REUTERS",
+      "tone": "flat"
+     },
+     "source": "Reuters",
+     "label": "Báo cáo của Reuters về NSA"
+    },
+    {
+     "at": "Google, OpenAI và Anthropic",
+     "type": "bignum",
+     "value": "3 hãng",
+     "label": "tạm dừng nghiên cứu mật mã",
+     "logo": "GOOGLE",
+     "tone": "down"
+    },
+    {
+     "at": "tạm dừng một số nghiên cứu",
+     "type": "logos",
+     "logo": "GOOGLE,OPENAI,ANTHROPIC",
+     "label": "Google, OpenAI, Anthropic lần lượt hiện"
+    },
+    {
+     "at": "Backdoor, hay cửa hậu",
+     "type": "photo",
+     "gen": "a locksmith holding one master key that opens many different doors, flat illustration",
+     "query": "master key locks",
+     "label": "Cửa hậu: chìa dự phòng"
+    },
+    {
+     "at": "Một nghị sĩ Mỹ nói",
+     "type": "statement",
+     "text": "Cửa hậu nằm trong mã hóa và hệ điều hành"
+    },
+    {
+     "at": "Một số nhà mật mã học",
+     "type": "flow",
+     "steps": [
+      "AI tìm lỗ hổng",
+      "NSA đã biết từ trước"
+     ],
+     "step_at": [
+      "ngờ rằng AI đang tìm",
+      "NSA đã biết từ trước"
+     ],
+     "label": "Nghi vấn của giới mật mã"
+    },
+    {
+     "at": "Hiện mới chỉ có Reuters",
+     "type": "versus",
+     "left": {
+      "label": "Nguồn tin",
+      "value": "1",
+      "tone": "flat"
+     },
+     "right": {
+      "label": "Xác nhận chính thức",
+      "value": "0",
+      "tone": "down"
+     },
+     "note": "NSA chưa lên tiếng"
+    }
+   ]
+  }
+ ],
+ "outro": "Tóm lại, NSA mới chỉ được Reuters đưa tin, còn Binance đã dời gần một nửa kho BTC. Việc retail nên làm: chia ví, tự quản. Bạn tin mật mã của Bitcoin an toàn thêm bao lâu nữa? Bình luận nhé.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "NSA nhờ, 3 hãng AI lớn nhất thế giới dừng ngay một nghiên cứu. Họ đang giấu gì?"
+ },
+ "pinned_comment": "Bạn tin mật mã của Bitcoin an toàn thêm bao lâu nữa?",
+ "short_cta": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+ "thumb_stat": "3 hãng",
+ "thumb_text": "Họ đang giấu gì?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "NSA và mật mã Bitcoin",
+ "thumb_points": [
+  "NSA",
+  "Binance",
+  "Retail"
+ ],
+ "thumb_style": "stat",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "script_score": 4.6,
+ "script_review": {
+  "score": 4.6,
+  "scores": {
+   "hook_3s": 6.0,
+   "loi_hua": 5.0,
+   "giu_chan": 4.0,
+   "gia_tri": 4.0,
+   "de_hieu": 7.5,
+   "chinh_xac": 7.0,
+   "quy_tac": 5.0,
+   "ket": 6.0,
+   "hinh_anh": 3.5,
+   "short": 4.0,
+   "giao_duc": 5.0,
+   "dang_xem": 4.0,
+   "goc_nhin": 3.5,
+   "series": 6.0
+  },
+  "nhan_xet": "Kịch bản mới có 1 phần trong khi intro hứa 2 điều, thiếu hẳn phần Binance và hành động cụ thể cho retail, nên lời hứa và kết không khớp thân bài. Hook có hướng nhưng giật tít 'giấu gì', hình còn nhiều thẻ lặp lại lời đọc, thiếu biểu đồ giá, hook_screen và series.",
+  "pass": false
+ },
+ "source_post": {
+  "author": "Cointelegraph, Telegram @WatcherGuru, Telegram @Fivemincryptoann",
+  "handle": "",
+  "url": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
+  "text": "Nguồn: Cointelegraph (07:57 07/12 giờ VN)\nNSA mulls restrictions on AI-powered cryptography research: Reuters\nNSA mulls restrictions on AI-powered cryptography research: Reuters. Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency.\n\nNguồn: Telegram @WatcherGuru (07:01 07/12 giờ VN)\nJUST IN: 🇺🇸 Rep. Thomas Massie says the NSA is trying to restrict AI cryptography research due to government backdoors in encryption and operating systems.\nJUST IN: 🇺🇸 Rep. Thomas Massie says the NSA is trying to restrict AI cryptography research due to government backdoors in encryption and operating systems.\n\n@WatcherGuru\n\nNguồn: Cointelegraph (06:18 07/12 giờ VN)\nCrypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest\nCrypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest. The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA.\n\nNguồn: Telegram @Fivemincryptoann (10:05 07/12 giờ VN)\n🔥🔥🔥 Tin vắn Thị trường Thứ Hai - 07/12 + Vàng vượt $3K8 rồi chỉnh, BTC hồi nhẹ lên $46-47K, dàn altcoin xanh: $XMR +21%, $ZEC +6%, $PEPE +16%, $BCH +13% + NSA c\n🔥🔥🔥 Tin vắn Thị trường Thứ Hai - 07/12 + Vàng vượt $3K8 rồi chỉnh, BTC hồi nhẹ lên $46-47K, dàn altcoin xanh: $XMR +21%, $ZEC +6%, $PEPE +16%, $BCH +13% + NSA cân nhắc siết nghiên cứu AI phá mã hóa, OpenAI, Google và Anthropic được cho là đã tạm dừng một…\n\nNguồn: Telegram @Fivemincryptoann (10:05 07/12 giờ VN)\n🔥🔥🔥 Tin vắn Thị trường Thứ Hai - 07/12\n🔥🔥🔥 Tin vắn Thị trường Thứ Hai - 07/12\n\n+ Vàng vượt $3K8 rồi chỉnh, BTC hồi nhẹ lên $46-47K, dàn altcoin xanh: $XMR +21%, $ZEC +6%, $PEPE +16%, $BCH +13%\n\n+ NSA cân nhắc siết nghiên cứu AI phá mã hóa, OpenAI, Google và Anthropic được cho là đã tạm dừng một số nghiên cứu [CT]\n\n🗓 Lịch sự kiện\n+ 2h00 sáng 10/12: Fed công bố quyết định lãi suất tháng 12, tỉ lệ cược tăng lãi suất nhẹ là 95%\n+ 20h30 10/12: Lạm phát CPI 🇺🇸 tháng 11\nLạm phát CPI Y/Y (Dự báo = 3,7%)\nLạm phát Core CPI Y/Y (Dự báo = 2,9%)\nKhông có số liệu Y/Y trước đó do thiếu dữ liệu đợt đóng cửa năm ngoái\n\n⏰ Mốc thời gian giao dịch Bitcoin cần chú ý: 12-13h & 20-21h hôm nay và 4-5h & 8-9h sáng mai [CT]\n\n+ Tuần rồi ETF BTC bán ròng -$1,8B, tuần thứ 6 âm liên tiếp, ETH tiếp tục -$364M, altcoin có ZEC múc mạnh +$42,8M [CT]\n\n+ Binance chuyển gần một nửa kho Bitcoin của sàn sang ví mới chưa lộ public key để giảm rủi ro từ máy tính lượng tử [CT]\n\n+ EF và Vitalik cảnh báo công nghệ bảo mật của Tornado Cash không còn an toàn, khuyên người dùng rút tiền trong vài tuần tới [CT]\n\n+ Sàn quyền chọn Hegic trên Arbitrum bị đánh cắp khoảng $1,88M sau khi lộ khóa quản trị [CT]\n\n🔓Token unlock [CT]\n• 11/12: $APT mở khóa 0,51% cung lưu hành ($"
+ }
+}
