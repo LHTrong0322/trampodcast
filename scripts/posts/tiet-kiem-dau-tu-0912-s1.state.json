@@ -2,7 +2,11 @@
  "yt_id": "9LlQyB9U1_0",
  "thumb_ok": true,
  "fb_id": "4554985444647750",
- "comments_done": [],
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
  "fb_caption_clean": true,
- "tiktok_vidiq_post": "a37ea74f-b937-4d10-9c83-6ce59b298c60"
+ "tiktok_vidiq_post": "a37ea74f-b937-4d10-9c83-6ce59b298c60",
+ "asr_removed": true
 }
