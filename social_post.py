@@ -21,9 +21,15 @@ import social_upload as SU
 FB = SU.FB_VER
 
 
-def fetch_release(tag: str, out: Path) -> dict:
+def fetch_release(tag: str, out: Path, artifact: dict | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     repo = os.environ["GITHUB_REPOSITORY"]
+    if artifact:   # 12/12: video dựng bằng workflow lab (vd hybrid-brand-render) chỉ nằm ở Artifacts, không có Release: lấy thẳng từ run
+        subprocess.run(["gh", "run", "download", str(artifact["run_id"]), "-R", repo, "-n", artifact["name"], "-D", str(out)], check=True)
+        mp4 = sorted(out.rglob("*.mp4"))
+        if not mp4:
+            raise RuntimeError(f"Artifact {artifact['name']} của run {artifact['run_id']} không có file mp4")
+        return {"long": mp4[0], "thumb": None, "seo": {}, **{f"short{i}": None for i in range(1, 6)}}
     subprocess.run(["gh", "release", "download", f"insight-{tag}", "-R", repo, "-D", str(out), "--clobber"], check=True)
     f = {p.name: p for p in out.iterdir()}
     # bản nháp (giọng dự phòng) cũng có đuôi -16x9.mp4 / short1-9x16.mp4: luôn lấy bản chính, bỏ file "-nhap-"

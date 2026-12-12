@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # 12/12: tải video từ Artifacts của run dựng (plan có "artifact")
 
 concurrency:
   group: social-schedule
