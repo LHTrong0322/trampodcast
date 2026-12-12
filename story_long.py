@@ -112,6 +112,8 @@ def used_note(lines: list[dict]) -> str:
 def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
     """Kịch bản hình cả video dài + [(chỉ số câu bắt đầu, tên chương)]."""
     lines, marks, wish, dropped = [], [], [], []
+    if plan.get("art_style"):   # Trọng 12/12: "art_style": "vector" -> đạo diễn chỉ dùng món vector, món vẽ mới cùng nét vector
+        os.environ["KIT_ART_STYLE"] = str(plan["art_style"])
     secs = plan.get("sections") or []
     bl = blocks(plan)
     for b in bl:
@@ -126,7 +128,9 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
         wish += story.get("wish") or []
         dropped += story.get("dropped") or []
     return {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped,
-            "label_style": plan.get("label_style") or "clean"}, marks
+            "label_style": plan.get("label_style") or "clean",
+            # Trọng 12/12: "motion": "3d" -> Story.tsx dựng chuyển động 3D đầy đủ (chỉ video ghi cờ này)
+            "motion": plan.get("motion") or "", "art_style": plan.get("art_style") or ""}, marks
 
 
 def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None) -> dict:
@@ -139,6 +143,8 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
     plan.setdefault("tag", tag)   # Trọng 05/12: mã video để nhật ký cảnh biết bản nào được đăng công khai
     if preset and preset.get("lines"):
         story = preset
+        if plan.get("motion"):   # 12/12: cờ chuyển động 3D lấy theo kịch bản, kể cả khung nháp cũ chưa ghi
+            story["motion"] = plan["motion"]
         marks = [(int(k), str(n)) for k, n in preset.get("marks") or []]
         print(f"Dùng khung hình bản nháp đã duyệt ({len(story['lines'])} câu), không đạo diễn lại", flush=True)
     else:
@@ -212,6 +218,8 @@ def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None
     shr = plan.get("short_hooks") or {}
     titles = plan.get("short_titles") or []
     out = []
+    if plan.get("art_style"):
+        os.environ["KIT_ART_STYLE"] = str(plan["art_style"])
     for n, i in enumerate(plan.get("shorts") or []):
         try:
             title = str((titles[n] if n < len(titles) else "") or shr.get(str(i)) or shr.get(i) or plan["sections"][i]["heading"])
@@ -223,6 +231,9 @@ def render_shorts(plan: dict, out_dir: Path, tag: str, voice: str = "", ask=None
                 st = RV.review(plan, st, TALL, out_dir / f"review-short{n + 1}")
                 print(f"Short {n + 1}: " + RV.summary(st), flush=True)
             st["_short"] = {"section": i, "title": title}   # để bản chính dựng lại đúng Short này
+            for k in ("motion", "label_style"):   # 12/12: short cùng kiểu chuyển động, kiểu nhãn với video dài
+                if plan.get(k):
+                    st[k] = plan[k]
             (out_dir / f"hinh-short{n + 1}.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
             sp = out_dir / f"smart-penguin-{tag}-short{n + 1}-9x16.mp4"
             S.render(st, sp, voice=voice, workdir=Path(f"story_short{n + 1}_voice"), size=TALL)

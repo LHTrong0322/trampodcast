@@ -420,7 +420,8 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
             "brand": {"name": "Smart Penguin Insights"},
             # Trọng 10/12: kiểu nhãn chữ linh hoạt theo nội dung. "clean" nền tối chữ sạch (nghiêm túc, số liệu),
             # "sticker" vàng viền đen kiểu Lóng (đời thường, vui). Từng nhãn có thể tự đặt "style" riêng.
-            "labelStyle": plan.get("label_style") or "clean"}
+            "labelStyle": plan.get("label_style") or "clean",
+            "motion": plan.get("motion") or ""}   # Trọng 12/12: "3d" = chuyển động 3D đầy đủ (Story.tsx), trống = như cũ
 
 
 def sfx_track(pops: list[float], cuts: list[float], total: float, out: Path, sr: int = 24000) -> Path:

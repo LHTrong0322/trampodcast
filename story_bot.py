@@ -106,14 +106,20 @@ def kit_catalog(context: str = "") -> str:
             return f"  [VỪA DÙNG ở {'video ngay trước' if ago == 1 else '2 video trước'}: hạn chế]"
         return f"  [dùng cách đây {ago} video, dùng lại được]"
 
-    valid_sets = [(k, v) for k, v in kit["sets"].items() if S.set_file(kit, k)]
+    vec = DK.vector_mode()   # Trọng 12/12: video nét vector chỉ được dùng món vector (pudgy_v_* và món vẽ mới cờ vector)
+
+    def is_vec(k: str, v: dict) -> bool:
+        return k.startswith("pudgy_v_") or bool(v.get("vector"))
+
+    valid_sets = [(k, v) for k, v in kit["sets"].items() if S.set_file(kit, k) and (not vec or is_vec(k, v))]
     if ctx_words and len(valid_sets) > 45:
         valid_sets.sort(key=lambda kv: (_rel(kv[0], kv[1]) * 3 + (1 if not seen.get(kv[0]) else 0)), reverse=True)
         valid_sets = valid_sets[:45]
     sets = "\n".join(f"  {k}: {v.get('vi', '')}" + tag(k) for k, v in valid_sets)
 
     all_props = [(k, v) for k, v in kit["props"].items()
-                 if not k.startswith("_") and not v.get("hide") and not v.get("person") and (S.KIT / "props" / f"{k}.png").exists()]
+                 if not k.startswith("_") and not v.get("hide") and not v.get("person") and (S.KIT / "props" / f"{k}.png").exists()
+                 and (not vec or is_vec(k, v))]
     if ctx_words and len(all_props) > 85:
         core = all_props[:25]
         rest = sorted(all_props[25:], key=lambda kv: _rel(kv[0], kv[1]), reverse=True)[:60]
@@ -122,16 +128,20 @@ def kit_catalog(context: str = "") -> str:
 
     ppl = [f"  penguin (Smart Penguin, MC của kênh, kính râm, áo blouse): {', '.join(sorted(MS.poses()))}"]
     for cid, c in cast["characters"].items():
-        if cid != "penguin" and c.get("poses"):
+        if cid != "penguin" and c.get("poses") and not vec:
             if not ctx_words or cid in ctx_low or c.get("name", "").lower() in ctx_low:
                 ppl.append(f"  {cid} ({c.get('desc', '')[:90]}): {', '.join(c['poses'])}")
     logos = ", ".join(sorted(f"logo/{f.stem}" for f in (ROOT / "assets" / "logos").glob("*.png")))
-    all_people = [(k, v) for k, v in kit["props"].items() if v.get("person") and (S.KIT / "props" / f"{k}.png").exists()]
+    all_people = [(k, v) for k, v in kit["props"].items() if v.get("person") and (S.KIT / "props" / f"{k}.png").exists()
+                  and (not vec or is_vec(k, v))]
     if ctx_words and len(all_people) > 25:
         all_people.sort(key=lambda kv: _rel(kv[0], kv[1]), reverse=True)
         all_people = all_people[:25]
     people = ", ".join(f"{k} ({v['vi']})" for k, v in all_people)
-    return (f"PHÔNG (set):\n{sets}\n\nĐẠO CỤ (id): {props}\n\nNHÂN VẬT (id/tư thế):\n" + "\n".join(ppl)
+    vnote = ("NÉT VECTOR (Trọng 12/12): video này CHỈ dùng món trong danh sách dưới (dàn Pudgy vector và món vector). "
+             "Thiếu phông hay đạo cụ nào thì KHAI BÁO món mới trong \"new\", máy vẽ ngay cùng nét vector. "
+             "Mỗi chương nên có 1 đến 2 phông mới, đạo cụ mới cho từng mốc chuyện quan trọng.\n\n") if vec else ""
+    return (vnote + f"PHÔNG (set):\n{sets or '  (chưa có phông vector: khai báo phông mới trong new)'}\n\nĐẠO CỤ (id): {props}\n\nNHÂN VẬT (id/tư thế):\n" + "\n".join(ppl)
             + (f"\n  nhân vật vẽ thêm (dùng như đạo cụ, id): {people}" if people else "")
             + f"\n\nLOGO THẬT (id, làm icon bảng hoặc món trong cảnh): {logos}\n"
             "  Công ty, chỉ số, coin chưa có trong danh sách vẫn ghi được logo/<MÃ> (vd logo/TSLA, logo/ETH), máy tự tải.")
@@ -260,6 +270,16 @@ def _ask(prompt: str) -> dict:
     return NF.ask_json(prompt)
 
 
+def _fallback_set(kit: dict) -> str:
+    """Phông thay khi phông đạo diễn chọn không có. Video nét vector (12/12) lấy phông vector có sẵn, không lẫn nét cũ."""
+    import draw_kit as DK
+    if DK.vector_mode():
+        for k, v in kit["sets"].items():
+            if v.get("vector") and S.set_file(kit, k):
+                return k
+    return "studio"
+
+
 def _clean(story: dict) -> tuple[dict, list[str]]:
     """Gỡ phần sai thay vì bỏ cả video: món không có trong bộ, "at" không có trong câu. Trả (kịch bản, danh sách đã gỡ)."""
     kit, cast = S.load_kit(), D.load_cast()
@@ -275,7 +295,7 @@ def _clean(story: dict) -> tuple[dict, list[str]]:
         def fix_scene(sc: dict):
             if sc.get("set") and not S.set_file(kit, sc["set"]):
                 dropped.append(f"câu {i}: phông {sc['set']}")
-                sc["set"] = "studio"
+                sc["set"] = _fallback_set(kit)
             keep = []
             for th in sc.get("things") or []:
                 if not S.asset(kit, cast, str(th.get("id", "")))[0]:
@@ -316,7 +336,7 @@ def _clean(story: dict) -> tuple[dict, list[str]]:
                 continue
             shots.append(sh)
         if not shots:
-            shots = [{"kind": "scene", "set": "studio", "things": [{"id": "penguin/explain", "x": 0.5, "y": 0.92, "h": 0.42}]}]
+            shots = [{"kind": "scene", "set": _fallback_set(kit), "things": [{"id": "penguin/explain", "x": 0.5, "y": 0.92, "h": 0.42}]}]
         ln["shots"] = shots
         cm = ln.get("cameo")
         if cm:

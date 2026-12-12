@@ -37,6 +37,18 @@ STYLE = ("Use the attached sheet ONLY as the art style reference and match it EX
          "Do not copy the characters or scenes of the sheet. ")
 NO_TEXT = " No text, no letters, no numbers, no logos anywhere."
 
+# Trọng 12/12 (video NVIDIA làm lại): kịch bản ghi "art_style": "vector" thì món vẽ mới theo nét vector của dàn
+# Pudgy vector (pudgy_v_*), không theo tờ mẫu nét 2D cũ. story_long đặt KIT_ART_STYLE=vector trong lượt dựng đó.
+VSHEET = KIT / "style_sheet_vector.png"
+VSTYLE = ("Use the attached sheet ONLY as the art style reference and match it EXACTLY: clean flat vector illustration "
+          "like Pudgy Penguins NFT art, smooth bold black outlines of the same weight, flat fills with one soft cel shade "
+          "and a small glossy highlight, slightly rounded chunky shapes, the same soft palette. "
+          "Do not copy the characters of the sheet. ")
+
+
+def vector_mode() -> bool:
+    return os.getenv("KIT_ART_STYLE", "").strip().lower() == "vector" and VSHEET.exists()
+
 
 def load() -> dict:
     return json.loads((KIT / "kit.json").read_text(encoding="utf-8"))
@@ -62,7 +74,7 @@ def jobs(kit: dict, redo: set[str]) -> list[dict]:
         out.append({"id": f"bg/wide_{name}", "key": name, "kind": "wide", "ref": vert, "dst": dst.with_suffix(".png"),
                     "jpg": True, "size": "1536x1024",
                     "prompt": ("Redraw the attached vertical scene as a WIDE horizontal 3:2 view of the SAME place: same objects, "
-                               "same colors, same lighting, EXACTLY the same flat cartoon art style and outline weight, "
+                               "same colors, same lighting, EXACTLY the same art style and outline weight, "
                                "simply extended to the left and right. Eye-level view, the floor or ground fills the bottom "
                                "third and is flat and EMPTY in the middle so characters can stand on it. No characters, "
                                "no animals, no people." + NO_TEXT)})
@@ -115,9 +127,11 @@ USAGE = KIT / "usage.json"   # phông, đạo cụ từng video đã dùng: đ�
 def _set_job(name: str, en: str, wide: bool) -> list[dict]:
     """Phông mới: bản dọc 2:3 theo tờ mẫu nét; video dài thì vẽ thêm bản ngang từ chính bản dọc (cùng 1 nơi)."""
     vert = KIT / "sets" / f"{name}.jpg"
-    jobs_ = [{"id": f"bg/set_{name}", "key": name, "kind": "sets", "ref": SHEET, "dst": vert.with_suffix(".png"), "jpg": True,
+    vec = vector_mode()
+    jobs_ = [{"id": f"bg/set_{name}", "key": name, "kind": "sets", "ref": VSHEET if vec else SHEET, "dst": vert.with_suffix(".png"), "jpg": True,
               "size": "1024x1536",
-              "prompt": STYLE + f"Vertical 2:3 empty background set: {en}. Eye-level view, the floor or ground "
+              "prompt": (VSTYLE + "Soft depth: background slightly lighter and less detailed than the foreground. " if vec else STYLE)
+                        + f"Vertical 2:3 empty background set: {en}. Eye-level view, the floor or ground "
                         "fills the bottom third and is flat and EMPTY in the middle so characters can stand on "
                         "it later. No characters, no animals, no people." + NO_TEXT}]
     if wide:
@@ -238,12 +252,18 @@ def draw_new(items: list[dict], wide: bool = False) -> list[str]:
                 continue
             n_sets += 1
             sj = _set_job(name, en, wide)
-            sj[0]["entry"] = {"vi": str(it.get("vi") or name)[:80], "en": en[:300]}
+            sj[0]["entry"] = {"vi": str(it.get("vi") or name)[:80], "en": en[:300], **({"vector": True} if vector_mode() else {})}
             sj[0]["then"] = sj[1:]
             todo.append(sj[0])
             continue
         person = it.get("kind") == "person"
-        if person and DC.PUDGY_SHEET.exists():   # Trọng 05/12: người vẽ theo dàn Pudgy đã duyệt, không theo tờ mẫu nét chung
+        vec = vector_mode()
+        if vec:   # Trọng 12/12: nét vector như dàn pudgy_v_*; người là penguin Pudgy bán thân như dàn đó
+            what = (f"ONE character: a chubby Pudgy penguin caricature with the SAME head shape, eyes, blush cheeks, beak and outline "
+                    f"as the penguins on the sheet, dressed and styled as: {en}. Upper body, 3/4 front view, expressive pose"
+                    if person else f"ONE single object only: {en}. Centered, filling about 80% of the frame, slight 3/4 view so it reads as 3D")
+            ref, prompt = VSHEET, VSTYLE + f"Draw {what}. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT
+        elif person and DC.PUDGY_SHEET.exists():   # Trọng 05/12: người vẽ theo dàn Pudgy đã duyệt, không theo tờ mẫu nét chung
             ref, prompt = DC.PUDGY_SHEET, (DC.PUDGY.replace("{color}", __import__("random").choice(DC.PUDGY_COLORS)) + f"The ONE detail that tells who it is: {en}. Full body, "
                                            "standing, facing the viewer. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT)
         else:
@@ -253,7 +273,8 @@ def draw_new(items: list[dict], wide: bool = False) -> list[str]:
             ref, prompt = SHEET, STYLE + f"Draw {what}. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT
         todo.append({"id": f"prop/{name}", "key": name, "kind": "props", "ref": ref, "dst": KIT / "props" / f"{name}.png",
                      "size": "1024x1024", "prompt": prompt,
-                     "entry": {"vi": str(it.get("vi") or name)[:60], "en": en[:200], **({"person": True} if person else {})}})
+                     "entry": {"vi": str(it.get("vi") or name)[:60], "en": en[:200], **({"person": True} if person else {}),
+                               **({"vector": True} if vec else {})}})
     if not todo:
         return []
     global _drawn

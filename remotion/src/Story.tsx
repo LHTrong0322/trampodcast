@@ -28,8 +28,25 @@ export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split
 export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean; small?: boolean};
 export type Logo = {t: number; dur: number; ticker: string; name: string; slot?: number; src?: string};
 export type StoryProps = {fps: number; width: number; height: number; duration: number; audio?: string; sfx?: string;
-  shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}; labelStyle?: LabelStyle};
+  shots: Shot[]; cameos?: Cameo[]; logos?: Logo[]; brand?: {name?: string}; labelStyle?: LabelStyle; motion?: string};
 let LABEL_STYLE: LabelStyle = 'clean';   // Trọng 10/12: linh hoạt theo nội dung video
+// Trọng 12/12 (video NVIDIA làm lại): kịch bản ghi "motion": "3d" thì bật chuyển động 3D đầy đủ: nhân vật xoay người
+// bước vào bằng lò xo, đứng có độ dày như bìa cắt, lắc nhẹ quanh trục, bóng đổ dưới chân, lớp sâu gần xa chạy lệch
+// theo máy quay, bụi sáng tiền cảnh, chuyển cảnh lật 3D. Không ghi cờ thì như cũ (video khác không đổi).
+let MOTION3D = false;
+const CamCtx = React.createContext({pan: 0, yaw: 0});
+const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+
+// ảnh có độ dày: vài lớp tối hơn lùi ra sau, xoay nhẹ là thấy cạnh dày như mô hình bìa cứng
+const Extrude: React.FC<{src: string; h: number; flip?: boolean; filter?: string}> = ({src, h, flip, filter}) => (
+  <div style={{position: 'relative', height: h, transformStyle: 'preserve-3d'}}>
+    {[4, 3, 2, 1].map((i) => (
+      <Img key={i} src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0, height: h,
+        transform: `translateZ(${-i * 2.6}px)${flip ? ' scaleX(-1)' : ''}`, filter: 'brightness(0.32) saturate(0.6)'}} />
+    ))}
+    <Img src={staticFile(src)} style={{position: 'relative', height: h, transform: flip ? 'scaleX(-1)' : undefined, filter}} />
+  </div>
+);
 
 const INK = '#1C1A2E';
 const PAPER = '#FBF8F1';
@@ -52,10 +69,58 @@ const appear = (f: number, fps: number, t0: number, out?: number) => {
   return {k, o: Math.min(1, k * 1.6) * o, on: f >= Math.round(t0 * fps)};
 };
 
+const Thing3D: React.FC<{th: Thing; W: number; H: number}> = ({th, W, H}) => {
+  const {f, fps, t} = useT();
+  const cam = React.useContext(CamCtx);
+  const t0 = th.t ?? 0;
+  const {o, on} = appear(f, fps, t0, th.out);
+  if (!on) return null;
+  // lò xo chậm hơn, có vượt nhẹ: nhân vật xoay người từ nghiêng sang chính diện như bước ra sân khấu
+  const kk = spring({frame: f - Math.round(t0 * fps), fps, config: {damping: 13, stiffness: 115, mass: 0.9}});
+  const seed = th.x * 11.3 + th.y * 7.1;
+  const side = th.x < 0.5 ? -1 : 1;
+  const depth = Math.min(1, Math.max(0, (th.y - 0.45) / 0.55));   // 0 xa (chân cao trên khung), 1 gần (chân sát đáy)
+  const a = th.anim ?? 'pop';
+  let tx = 0, ty = 0, z = 0, rx = 0, ry = 0, rz = th.rot ?? 0, sc = 1;
+  if (a === 'pop' || a === 'none') { ry = (1 - kk) * side * 62; z = (1 - kk) * -380; sc = 0.6 + 0.4 * kk; }
+  if (a === 'left') { tx = (1 - kk) * -W * 0.6; ry = (1 - kk) * -48; }
+  if (a === 'right') { tx = (1 - kk) * W * 0.6; ry = (1 - kk) * 48; }
+  if (a === 'up') { ty = (1 - kk) * H * 0.35; rx = (1 - kk) * -38; }
+  if (a === 'drop') { ty = (1 - kk) * -H * 0.55; rx = (1 - kk) * 55; rz += (1 - kk) * side * 22; }
+  const g = Math.max(0, t - t0);
+  const live = ease(g / 0.9);   // lắc nhẹ chỉ bắt đầu sau khi đã vào chỗ
+  const idle = th.idle ?? 'breathe';
+  const sway = Math.sin(g * 0.85 + seed) * 7 * live;
+  let by = 0, sy = 1 + 0.012 * Math.sin(g * 2.4 + seed);
+  if (idle === 'float') by = Math.sin(g * 1.7 + seed) * 7;
+  if (idle === 'bounce') by = -Math.abs(Math.sin(g * 2.2 + seed)) * 5;
+  if (idle === 'shake') rz += Math.sin(g * 10) * 0.8;
+  if (idle === 'none') sy = 1;
+  const h = th.h * H;
+  const parX = cam.pan * (0.35 + depth * 1.25);
+  const lift = Math.max(0, -(ty + by)) / (H * 0.3);
+  return (
+    <>
+      <div style={{position: 'absolute', left: th.x * W + tx + parX, top: th.y * H - h * 0.015, width: h * 0.62, height: h * 0.085,
+        zIndex: (th.z ?? 1) - 0.5, opacity: o * Math.min(1, kk * 1.3) * Math.max(0.15, 1 - lift),
+        transform: `translate(-50%, -50%) scale(${(0.7 + 0.3 * kk) * (1 - 0.35 * Math.min(1, lift))})`,
+        background: 'radial-gradient(ellipse at 50% 50%, rgba(12, 14, 30, 0.42) 0%, rgba(12, 14, 30, 0.18) 45%, rgba(12, 14, 30, 0) 72%)',
+        filter: 'blur(2px)'}} />
+      <div style={{position: 'absolute', left: th.x * W, top: th.y * H, height: h, zIndex: th.z ?? 1, opacity: o,
+        transform: `perspective(1100px) translate(-50%, -100%) translate3d(${tx + parX}px, ${ty + by}px, ${z + depth * 50}px) `
+          + `rotateX(${rx}deg) rotateY(${ry + sway + cam.yaw * (0.6 + depth)}deg) rotateZ(${rz}deg) scale(${sc}) scaleY(${sy})`,
+        transformOrigin: '50% 100%', transformStyle: 'preserve-3d'}}>
+        <Extrude src={th.src} h={h} flip={th.flip} filter="drop-shadow(0 18px 22px rgba(10, 14, 30, 0.38))" />
+      </div>
+    </>
+  );
+};
+
 const ThingView: React.FC<{th: Thing; W: number; H: number}> = ({th, W, H}) => {
   const {f, fps, t} = useT();
   const t0 = th.t ?? 0;
   const {k, o, on} = appear(f, fps, t0, th.out);
+  if (MOTION3D) return <Thing3D th={th} W={W} H={H} />;
   if (!on) return null;
   const a = th.anim ?? 'pop';
   let tx = 0, ty = 0, sc = 1;
@@ -110,16 +175,36 @@ const LabelView: React.FC<{lb: Label; W: number; H: number}> = ({lb, W, H}) => {
   );
 };
 
+// bụi sáng tiền cảnh (gần máy quay nhất): trôi chậm, lệch nhanh nhất theo máy quay, cho cảm giác có không khí và chiều sâu
+const Dust: React.FC<{W: number; H: number; pan: number}> = ({W, H, pan}) => {
+  const {t} = useT();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {Array.from({length: 14}).map((_, i) => {
+        const r = (n: number) => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); };
+        const size = 6 + r(1) * 16;
+        const x = r(2) * W + pan * (0.6 + r(3)) + Math.sin(t * 0.4 + i) * 12;
+        const y = ((r(4) * H - t * (8 + r(5) * 14)) % H + H) % H;
+        return <div key={i} style={{position: 'absolute', left: x, top: y, width: size, height: size, borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(255, 246, 214, 0.75) 0%, rgba(255, 246, 214, 0) 70%)',
+          opacity: 0.25 + 0.3 * r(6), filter: `blur(${1 + r(7) * 2}px)`}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
 // Trọng 11/12: Camera 3D Parallax tách lớp chiều sâu (nền lùi xa, nhân vật nổi gần di chuyển nhanh hơn, chữ nổi HUD)
 const SceneView: React.FC<{s: SceneSpec; W: number; H: number; dur: number; isHook?: boolean}> = ({s, W, H, dur, isHook}) => {
   const {t} = useT();
   const p = Math.min(1, t / Math.max(0.5, dur));
-  const zoomAmp = isHook ? 0.12 : 0.085;
+  const zoomAmp = (isHook ? 0.12 : 0.085) * (MOTION3D ? 1.25 : 1);
   const z = s.zoom === 'none' ? (isHook ? 1 + 0.04 * p : 1.01 + 0.02 * p) : s.zoom === 'out' ? 1.02 + zoomAmp * (1 - p) : 1.02 + zoomAmp * p;
   const dir = s.zoom === 'out' ? -1 : 1;
-  const yaw = (isHook ? 2.6 : 1.8) * dir * (-1 + 2 * p);
-  const pitch = (isHook ? 1.4 : 0.9) * (1 - 2 * p);
-  const bgPanX = (isHook ? 22 : 14) * dir * (-1 + 2 * p);
+  const m3 = MOTION3D ? 1.7 : 1;   // 12/12: chế độ 3D máy quay lượn rộng hơn, lớp gần xa lệch rõ hơn
+  const sweep = MOTION3D ? -1 + 2 * ease(p * 1.05) : -1 + 2 * p;
+  const yaw = (isHook ? 2.6 : 1.8) * dir * sweep * m3;
+  const pitch = (isHook ? 1.4 : 0.9) * (1 - 2 * p) * m3;
+  const bgPanX = (isHook ? 22 : 14) * dir * sweep * m3;
   const fgPanX = bgPanX * 1.9;
   const [fx, fy] = s.focus ?? [0.5, 0.6];
   const lightX = 42 + 16 * p;
@@ -135,12 +220,17 @@ const SceneView: React.FC<{s: SceneSpec; W: number; H: number; dur: number; isHo
       </AbsoluteFill>
       {/* Lớp tiền cảnh (nhân vật & đạo cụ): tách chiều sâu gần hơn, parallax nhanh hơn tạo cảm giác 3D rõ nét */}
       <AbsoluteFill style={{
-        transform: `translate3d(${fgPanX}px, 0px, 35px) rotateY(${yaw * 0.85}deg) rotateX(${pitch * 0.7}deg) scale(${z * 1.02})`,
+        transform: MOTION3D
+          ? `translate3d(${bgPanX * 1.2}px, 0px, ${35 + 40 * p}px) rotateY(${yaw * 0.5}deg) rotateX(${pitch * 0.6}deg) scale(${z * 1.02})`
+          : `translate3d(${fgPanX}px, 0px, 35px) rotateY(${yaw * 0.85}deg) rotateX(${pitch * 0.7}deg) scale(${z * 1.02})`,
         transformOrigin: `${fx * 100}% ${fy * 100}%`,
         transformStyle: 'preserve-3d',
       }}>
-        {(s.things ?? []).map((th, i) => <ThingView key={i} th={th} W={W} H={H} />)}
+        <CamCtx.Provider value={{pan: MOTION3D ? fgPanX - bgPanX * 1.2 : 0, yaw: MOTION3D ? yaw * 0.6 : 0}}>
+          {(s.things ?? []).map((th, i) => <ThingView key={i} th={th} W={W} H={H} />)}
+        </CamCtx.Provider>
       </AbsoluteFill>
+      {MOTION3D ? <Dust W={W} H={H} pan={fgPanX * 1.6} /> : null}
       {/* Ánh sáng điện ảnh quét nhẹ theo góc máy 3D */}
       <AbsoluteFill style={{
         pointerEvents: 'none',
@@ -180,8 +270,13 @@ const ItemView: React.FC<{it: Item; size: 'xl' | 'md' | 'sm'; accent: string; di
   return (
     <div style={{display: 'flex', flexDirection: dir === 'col' ? 'column' : 'row', alignItems: 'center', gap: dir === 'col' ? 10 : 34,
       opacity: o, transform: `perspective(900px) rotateX(${(1 - k) * 20}deg) scale(${0.7 + 0.3 * k})`, flex: dir === 'col' ? 1 : undefined}}>
-      {it.icon ? <Img src={staticFile(it.icon)} style={{height: ic, width: ic, objectFit: 'contain',
-        filter: 'drop-shadow(0 16px 24px rgba(15, 20, 40, 0.22))'}} /> : null}
+      {it.icon ? (MOTION3D ? (
+        <div style={{height: ic, width: ic, display: 'flex', justifyContent: 'center', alignItems: 'flex-end', transformStyle: 'preserve-3d',
+          transform: `perspective(900px) rotateY(${(1 - k) * -70 + Math.sin((f / fps - it.t) * 0.9 + ic) * 9 * Math.min(1, k)}deg) translateY(${Math.sin((f / fps) * 1.6 + ic) * 5}px)`}}>
+          <Extrude src={it.icon} h={ic} filter="drop-shadow(0 16px 24px rgba(15, 20, 40, 0.22))" />
+        </div>
+      ) : <Img src={staticFile(it.icon)} style={{height: ic, width: ic, objectFit: 'contain',
+        filter: 'drop-shadow(0 16px 24px rgba(15, 20, 40, 0.22))'}} />) : null}
       <div style={{display: 'flex', flexDirection: 'column', alignItems: dir === 'col' ? 'center' : 'flex-start'}}>
         {big ? <div style={{fontFamily: DISPLAY_FONT.barlow, fontWeight: 900, fontSize: fs * 1.08, color: it.color ?? accent, lineHeight: 1,
           letterSpacing: '-0.01em', whiteSpace: 'nowrap', textShadow: '0 6px 18px rgba(18, 22, 42, 0.18)'}}>
@@ -200,8 +295,10 @@ const Board: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
   const accent = s.accent ?? '#2E9D5B';
   const tk = spring({frame: f - Math.round((s.titleT ?? 0) * fps), fps, config: {damping: 13, stiffness: 160}});
   const src = s.source ? interpolate(f, [fps * 0.6, fps * 0.9], [0, 1], clamp) : 0;
+  const bp = Math.min(1, f / Math.max(1, s.dur * fps));
   return (
-    <AbsoluteFill style={{background: PAPER}}>
+    <AbsoluteFill style={{background: PAPER, ...(MOTION3D ? {perspective: 1600,
+      transform: `perspective(1600px) rotateX(${(1 - ease(f / (fps * 0.6))) * 10}deg) rotateY(${(-1 + 2 * bp) * 2.2}deg) scale(${1.02 + 0.03 * bp})`} : {})}}>
       {/* lưới chấm mờ như giấy kẻ */}
       <AbsoluteFill style={{backgroundImage: 'radial-gradient(#E4DDCB 2.4px, transparent 2.6px)', backgroundSize: '44px 44px', opacity: 0.8}} />
       {s.title ? (
@@ -401,8 +498,17 @@ const LogoView: React.FC<{lg: Logo}> = ({lg}) => {
 };
 
 // chuyển cảnh mượt nhanh (~4 khung hình) để đổi cảnh êm mắt, không cắt gắt
-const ShotFade: React.FC<{active: boolean; children: React.ReactNode}> = ({active, children}) => {
+const ShotFade: React.FC<{active: boolean; children: React.ReactNode; dir?: number}> = ({active, children, dir = 1}) => {
   const {f} = useT();
+  if (MOTION3D && active) {   // 12/12: cảnh mới lật vào như mặt hộp xoay 3D, xen kẽ trái phải
+    const q = ease(f / 8);
+    return (
+      <AbsoluteFill style={{background: '#0E1020'}}>
+        <AbsoluteFill style={{opacity: interpolate(f, [0, 5], [0.35, 1], clamp), transformOrigin: dir > 0 ? '0% 50%' : '100% 50%',
+          transform: `perspective(1800px) rotateY(${(1 - q) * dir * -22}deg) translateZ(${(1 - q) * -160}px)`}}>{children}</AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
   const op = active ? interpolate(f, [0, 4], [0.25, 1], clamp) : 1;
   return <AbsoluteFill style={{opacity: op}}>{children}</AbsoluteFill>;
 };
@@ -414,11 +520,12 @@ export const Story: React.FC<StoryProps> = (p) => {
   SAFE_R = WIDE ? 60 : 130;
   SAFE_B = WIDE ? 110 : 380;
   LABEL_STYLE = p.labelStyle === 'sticker' ? 'sticker' : 'clean';
+  MOTION3D = p.motion === '3d';
   return (
     <AbsoluteFill style={{background: PAPER}}>
       {p.shots.map((s, i) => (
         <Sequence key={i} from={Math.round(s.start * p.fps)} durationInFrames={Math.max(1, Math.round(s.dur * p.fps))}>
-          <ShotFade active={i > 0}>
+          <ShotFade active={i > 0} dir={i % 2 ? 1 : -1}>
             {s.kind === 'board' ? <Board s={s} W={W} H={H} />
               : s.kind === 'split' ? <Split s={s} W={W} H={H} />
               : s.kind === 'subscribe' ? <Subscribe s={s} W={W} H={H} />
