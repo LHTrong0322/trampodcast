@@ -392,6 +392,17 @@ def comments():
                     st["fb_caption_clean"] = True
             except Exception as ex:
                 print("FACEBOOK CAPTION lỗi:", str(ex)[:150])
+        # Trọng 12/12: đổi tiêu đề video dài Facebook đã đặt lịch (state "fb_title_v2": false = cần đổi theo plan)
+        fbp = plan.get("facebook") or {}
+        if st.get("fb_id") and st.get("fb_title_v2") is False and fbp.get("title") and fbp.get("item") == "long":
+            try:
+                r = requests.post(f"https://graph.facebook.com/{FB}/{st['fb_id']}", timeout=60, data={
+                    "access_token": os.environ["FB_PAGE_TOKEN"].strip(), "name": fbp["title"][:250]})
+                print("FACEBOOK TIÊU ĐỀ MỚI:", "OK" if r.ok else f"LỖI {r.text[:200]}")
+                if r.ok:
+                    st["fb_title_v2"] = True
+            except Exception as ex:
+                print("FACEBOOK TIÊU ĐỀ lỗi:", str(ex)[:150])
         # Trọng 21/11: gỡ phụ đề tự động của YouTube (đè lên phụ đề có sẵn trong video). YouTube tạo nó vài phút
         # đến vài giờ sau khi đăng, nên cứ mỗi lần chạy thì thử lại cho tới khi gỡ được (tối đa 48 giờ).
         pub0 = (plan.get("youtube") or {}).get("publish_at", "")
