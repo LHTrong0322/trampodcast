@@ -73,14 +73,6 @@
       "vi": "nhà máy chip",
       "en": "a clean high-tech semiconductor factory interior with glowing wafer machines and robotic arms, empty open floor in the center, no people, no text, no logos"
     },
-    "ai_datacenter": {
-      "vi": "trung tâm dữ liệu AI",
-      "en": "a large AI data center hall with rows of server racks and blue glowing GPU lights, empty open floor in the center, no people, no text, no logos"
-    },
-    "boarding_school": {
-      "vi": "trường nội trú vùng quê Kentucky",
-      "en": "a plain rural boarding school hallway with a bathroom door, wooden floor and a countryside window"
-    },
     "diner_kitchen": {
       "vi": "bếp quán ăn kiểu Mỹ",
       "en": "a busy American diner kitchen with a steel sink, stove and hanging pans"
@@ -541,10 +533,6 @@
       "vi": "Gian quan sát thị trường",
       "en": "An elevated viewing gallery overlooking a securities exchange, with tiered desks and wall monitors displaying only abstract market traces in the distance, clear empty central floor, no people, text, or logos."
     },
-    "taiwan_strait_map_room": {
-      "vi": "Phòng bản đồ chuỗi cung ứng eo biển Đài Loan",
-      "en": "A semiconductor logistics map room overlooking a coastal harbor, with an unlabeled relief coastline map mounted along a side wall and a clear empty central floor, no people, text, or logos."
-    },
     "chip_export_inspection_bay": {
       "vi": "Kho kiểm hóa chip xuất khẩu",
       "en": "An electronics export customs inspection bay with metal rails and loading docks receding along the sides, overhead inspection lights and a clear empty central floor, no people, text, or logos."
@@ -557,45 +545,21 @@
       "vi": "Phòng theo dõi tin doanh nghiệp",
       "en": "A financial news monitoring room with broadcast terminals along the walls casting red light across a clear empty central floor, no people, text, or logos."
     },
-    "semiconductor_quality_test_lab": {
-      "vi": "Phòng kiểm định chip",
-      "en": "A semiconductor quality assurance laboratory with wafer microscopes and cleanroom cabinets along the side walls, bright task lighting and a clear empty central floor, no people, text, or logos."
-    },
-    "ipo_opening_bell_floor": {
-      "vi": "Sàn gõ chuông phiên IPO",
-      "en": "A late-1990s American stock exchange opening bell platform with dramatic warm spotlights, dark wooden railings and a deep trading pit behind it, no people, clear empty center floor, no text, no logos."
-    },
     "legacy_graphics_investor_desk": {
       "vi": "Góc theo dõi cổ phiếu hãng card đồ họa đời cũ",
       "en": "An early-2000s retail investor workspace with a beige CRT monitor, a low side desk and shelves of vintage PC hardware packaging, muted evening light, no people, clear empty center floor, no legible text, no logos."
-    },
-    "cuda_developer_workbench": {
-      "vi": "Góc lập trình tính toán GPU",
-      "en": "A late-2000s GPU software development lab with workstation towers, cable trays and dark test monitors along the back wall, no people, clear empty center floor, no text, no logos."
     },
     "legacy_gpu_support_counter": {
       "vi": "Quầy kiểm thử card đồ họa đời cũ",
       "en": "An early-2000s graphics card hardware test room with antistatic racks, spare beige PC cases and a workbench along the far wall, no people, clear empty center floor, no text, no logos."
     },
-    "cuda_developer_lab": {
-      "vi": "Phòng phát triển CUDA",
-      "en": "A 2008 GPU software development lab with period desktop towers and benches receding along the walls, no people, clear empty center floor, no text, no logos."
-    },
     "graphics_card_archive_bench": {
       "vi": "Kho card đồ họa cuối thập niên 1990",
       "en": "A retro PC graphics hardware archive with empty display shelves and antistatic benches along the back wall, no people, clear empty center floor, no text, no logos."
     },
-    "graphics_prototype_repair_bay": {
-      "vi": "Khoang cứu thử mẫu card đồ họa",
-      "en": "A cramped mid-1990s graphics card prototype repair bay after hours, with dramatic amber emergency lighting and old oscilloscopes on side shelves, empty center floor and clear foreground, no people, no text, no logos, wide 16:9 composition."
-    },
     "crypto_product_demo_counter": {
       "vi": "Quầy thử sản phẩm thanh toán crypto",
       "en": "A modern crypto payment product testing room with point-of-sale hardware demonstrations at the edges, quiet daylight, empty center floor, no people, no text, no logos, wide 16:9 composition."
-    },
-    "nvidia_rescue_test_bay": {
-      "vi": "Khoang thử card đồ họa sau giờ làm",
-      "en": "A late-night graphics hardware reliability lab with side benches, unlit test monitors, and one hard amber spotlight over a clear open central floor, cinematic shadows, no people, no text, no logos."
     },
     "ipo_brokerage_counter_1999": {
       "vi": "Quầy môi giới cổ phiếu cuối thập niên 1990",
@@ -605,33 +569,13 @@
       "vi": "Phòng chiếu tư liệu cổ phiếu ngành chip",
       "en": "A small private screening and exhibit room for a documentary about semiconductor investing, with a projector beam, softly lit archival circuit board cases along the walls, warm aisle lights and an open central floor, no people, no text, no logos."
     },
-    "san_jose_dennys_corner_booth": {
-      "vi": "Góc bàn Denny's ở San Jose",
-      "en": "An empty inexpensive early 1990s American diner in San Jose at dusk, corner with deep red vinyl booths, chrome trim, warm pendant lights and street reflections in plate glass, wide cinematic angle, clear central floor, no people, text or logos."
-    },
-    "dennys_table_insert": {
-      "vi": "Góc cận bàn góp vốn",
-      "en": "Empty early 1990s San Jose diner booth seen from just above tabletop height, red vinyl booth backs and amber window reflections at the edges, clear central area and open floor for a separately composited table and seated figures, no people, text or logos."
-    },
     "taiwan_family_room_1960s": {
       "vi": "Phòng gia đình ở Đài Loan thập niên 1960",
       "en": "An empty modest Taiwanese family room in the early 1960s, diffuse daylight through wooden shutters, simple terrazzo floor, sparse period furnishings pushed to the edges, clear central floor for a bassinet, no people, text or logos."
     },
-    "taiwan_departure_terminal": {
-      "vi": "Nhà ga khởi hành ở Đài Loan",
-      "en": "Empty early 1970s Taiwanese airport departure concourse with period windows, parked passenger aircraft visible outside, a few seats along the edges and a clear central floor, no people, text or logos."
-    },
-    "kentucky_boarding_restroom": {
-      "vi": "Nhà vệ sinh trường nội trú Kentucky",
-      "en": "Empty modest rural Kentucky boarding school restroom from the early 1970s, worn ceramic tiles, old sinks and stalls along the edges, unobstructed central tile floor for a child scrubbing pose, no people, text or logos."
-    },
     "dennys_booth_side_angle": {
       "vi": "Góc ngang bàn trao đổi ở Denny's",
       "en": "Empty early 1990s San Jose diner seen along red booth backs from the aisle, warm pendant lighting, background details pushed to the edges and clear central floor for seated founders, no people, text or logos."
-    },
-    "dennys_booth_reverse_angle": {
-      "vi": "Góc đối diện bàn trao đổi ở Denny's",
-      "en": "Empty reverse view from a San Jose diner booth toward an early 1990s pie counter, with chrome edging and red vinyl at the edges, clear central floor and compositing space for a seated engineer, no people, text or logos."
     }
   },
   "props": {
@@ -1069,11 +1013,6 @@
       "en": "a small child penguin in Pudgy style with a school backpack, cute and shy, representing young Jensen Huang",
       "person": true
     },
-    "jensen_brother": {
-      "vi": "anh trai Jensen",
-      "en": "a slightly older child penguin in Pudgy style with a plain shirt, the brother of young Jensen Huang",
-      "person": true
-    },
     "jensen_teen": {
       "vi": "Jensen tuổi teen",
       "en": "a teenage penguin in Pudgy style wearing a white apron and rubber gloves, washing dishes",
@@ -1082,16 +1021,6 @@
     "jensen_young": {
       "vi": "Jensen Huang trưởng thành",
       "en": "an adult friendly penguin in Pudgy style wearing a black leather jacket, representing Jensen Huang",
-      "person": true
-    },
-    "chris_malachowsky": {
-      "vi": "Chris Malachowsky",
-      "en": "an adult engineer penguin in Pudgy style with a plaid shirt and glasses",
-      "person": true
-    },
-    "curtis_priem": {
-      "vi": "Curtis Priem",
-      "en": "an adult engineer penguin in Pudgy style with a gray sweater and a laptop bag",
       "person": true
     },
     "taiwan_map": {
@@ -1109,22 +1038,6 @@
     "game_controller": {
       "vi": "tay cầm chơi game",
       "en": "a game controller with a 3D cube floating above it"
-    },
-    "geforce_box": {
-      "vi": "hộp card GeForce 256 in chữ GPU",
-      "en": "a graphics card retail box printed with the big letters GPU and GeForce 256"
-    },
-    "voodoo_card": {
-      "vi": "card đồ hoạ 3dfx Voodoo",
-      "en": "a vintage 1990s PC graphics card with a green circuit board and the word Voodoo"
-    },
-    "xbox_console": {
-      "vi": "máy chơi game Xbox đời đầu",
-      "en": "a first generation black and green game console with a big X logo"
-    },
-    "castle_moat_nvda": {
-      "vi": "lâu đài có hào nước mang logo NVDA",
-      "en": "a small castle surrounded by a water moat with a green NVDA flag on top"
     },
     "cat": {
       "vi": "con mèo",
@@ -1153,82 +1066,25 @@
       "en": "an elderly professor penguin with a professor cap and glasses",
       "person": true
     },
-    "dgx1_box": {
-      "vi": "siêu máy tính DGX-1",
-      "en": "a black and green server box labeled DGX-1 with a green glow"
-    },
     "sec_building": {
       "vi": "trụ sở SEC Mỹ",
       "en": "a small US government regulator headquarters building with columns and a sign reading SEC"
-    },
-    "colette_kress": {
-      "vi": "Colette Kress, giám đốc tài chính",
-      "en": "a friendly Pudgy-style penguin businesswoman in a dark blazer with short hair, a chief financial officer",
-      "person": true
-    },
-    "taiwan_island_fabs": {
-      "vi": "hòn đảo có nhà máy chip TSMC",
-      "en": "a small island with several chip fabrication factories with smokestacks and a TSMC sign"
-    },
-    "kentucky_boarding_school": {
-      "vi": "Biển trường nội trú Kentucky và cửa nhà vệ sinh để đặt trong",
-      "en": "Kentucky boarding school sign and restroom doorway for young Jensen's school scene"
-    },
-    "restroom_cleaning_kit": {
-      "vi": "Bàn chải cọ, xô và găng tay dùng trong cảnh Jensen cọ nhà vệ",
-      "en": "Scrub brush, bucket, and gloves for Jensen's restroom cleaning scene"
     },
     "electronics_workbench": {
       "vi": "Bàn thử mạch có bảng mạch và thiết bị đo dành cho cảnh kỹ sư",
       "en": "Electronics test bench with a circuit board and measuring equipment for the electrical engineer scene"
     },
-    "nv1_diamond_edge_3d": {
-      "vi": "Card NV1 đời 1995 theo mẫu Diamond Edge 3D",
-      "en": "1995 NVIDIA NV1 graphics card based on the Diamond Edge 3D"
-    },
     "riva_128_card": {
       "vi": "Card đồ hoạ RIVA 128 đời 1997, phân biệt được với NV1 và GeF",
       "en": "1997 RIVA 128 graphics card, visually distinct from the NV1 and GeForce cards"
-    },
-    "mesh_primitives_comparison": {
-      "vi": "Cùng một vật 3D dưới dạng lưới tam giác và miếng vá bậc hai ",
-      "en": "The same 3D object rendered as a triangle mesh and as quadratic patches for a rendering comparison"
-    },
-    "gpu_parallel_cores": {
-      "vi": "Sơ đồ GPU với nhiều ô lõi và nhiều phép tính đơn giản chạy đ",
-      "en": "GPU diagram with many small cores executing simple operations in parallel"
     },
     "code_editor_screen": {
       "vi": "Cửa sổ trình soạn mã, dùng cho các cảnh lập trình CUDA và ph",
       "en": "Code editor window for CUDA programming and lab software scenes"
     },
-    "faulty_laptop_gpu": {
-      "vi": "Laptop có lỗi hiển thị và cận cảnh chip đồ hoạ bị lỗi để kể ",
-      "en": "Laptop with display artifacts and an inset of its faulty graphics chip for the 2008 failure scene"
-    },
-    "geforce_gtx_580": {
-      "vi": "Card GeForce GTX 580 để đặt hai chiếc cạnh nhau trong cảnh h",
-      "en": "GeForce GTX 580 card to show two units side by side in the AlexNet training scene"
-    },
-    "geforce_mining_era_card": {
-      "vi": "Card GeForce thời kỳ đào Ethereum 2017–2018, phân biệt được ",
-      "en": "GeForce graphics card from the 2017–2018 Ethereum mining era, distinct from Voodoo and GeForce 256"
-    },
-    "nvidia_h100_sxm": {
-      "vi": "Module H100 SXM dành cho trung tâm dữ liệu, với đế và cụm bộ",
-      "en": "NVIDIA H100 SXM data center module with a distinctive substrate and memory packages"
-    },
-    "gpu_inventory_pallet": {
-      "vi": "Pallet chất nhiều hộp card đồ hoạ tồn kho",
-      "en": "Warehouse pallet stacked with unsold graphics card boxes"
-    },
     "regulatory_case_document": {
       "vi": "Hồ sơ hoặc trang công bố của cơ quan quản lý, có vùng ghi tê",
       "en": "Regulatory filing or announcement sheet with space for the agency name, date, and finding"
-    },
-    "semiconductor_fab": {
-      "vi": "Biểu tượng nhà máy chế tạo bán dẫn để đặt lên bản đồ Đài Loa",
-      "en": "Semiconductor fabrication plant icon for placement on a map of Taiwan"
     },
     "margin_position_ticket": {
       "vi": "Phiếu vị thế ký quỹ có các dòng vốn tự có, tiền vay và giá t",
@@ -2694,38 +2550,9 @@
       "vi": "Cánh đồng và nhà kho của trang trại",
       "en": "A wide illustrative acreage insert with continuous cultivated field rows, a small working barn, and a simple fence tracing the edge of the parcel, no labels or acreage figures."
     },
-    "cracked_nvda_castle": {
-      "vi": "Lâu đài Nvidia nứt móng",
-      "en": "An isolated Pudgy-style investment metaphor of a tall castle built from semiconductor wafers, leaning above a deep jagged fracture in its foundation, with a flat blank front shield for a separately co"
-    },
-    "jensen_supporting_castle": {
-      "vi": "Jensen chống đỡ lâu đài Nvidia một mình",
-      "en": "A full-body penguin character WITH HEAD, visible feet and both flippers, a recognizable friendly Pudgy-style caricature of adult Jensen Huang in glasses and a black leather jacket, knees bent under th",
-      "person": true
-    },
-    "jensen_absence_calendar": {
-      "vi": "Ghế Jensen bỏ trống cạnh lịch",
-      "en": "An integrated Pudgy-style prop showing an empty executive chair with Jensen Huang's signature black leather jacket draped over it beside a large unnumbered calendar with consecutive days crossed out. "
-    },
-    "outsourced_fab_barrier": {
-      "vi": "Vạch phân cách giữa hãng thiết kế và xưởng gia công",
-      "en": "An isolated clean industrial separator with a dashed outsourcing arrow that passes through a wafer handoff checkpoint, showing that chip design is passed to an external factory. Friendly Pudgy-style g"
-    },
     "chip_crate_at_customs_barrier": {
       "vi": "Kiện chip máy chủ dừng trước thanh chắn Hải quan",
       "en": "A single integrated Pudgy-style prop of a clearly visible server accelerator module in an open padded export crate halted behind a lowered red-and-white customs inspection barrier. Transparent backgro"
-    },
-    "china_datacenter_chip": {
-      "vi": "Chip trung tâm dữ liệu bán sang Trung Quốc",
-      "en": "A compact, readable Pudgy-style infographic icon of a server accelerator in front of a datacenter rack and a recognizable outline map of China. Transparent background, no letters or numerals."
-    },
-    "valuation_scale_under_pressure": {
-      "vi": "Cân định giá lệch vì kỳ vọng",
-      "en": "An isolated Pudgy-style financial valuation balance scale, with a small semiconductor wafer on one pan and a towering precarious stack of forward projection sheets pushing down the other pan. Leave a "
-    },
-    "validated_ai_chip_test_bench": {
-      "vi": "Bàn kiểm định chip AI đạt chuẩn",
-      "en": "A compact isolated Pudgy-style electronics testing bench with a server accelerator module physically seated in a test jig and a green check indicator on the attached tester. Transparent background, no"
     },
     "ipo_opening_bell": {
       "vi": "Chuông mở phiên IPO",
@@ -2749,15 +2576,6 @@
       "en": "Full-body penguin character WITH HEAD, both flippers and feet visible, the Smart Penguin mascot in black sunglasses and a white lab coat sitting at a low trading desk, following a printed risk report ",
       "person": true
     },
-    "penguin_holding_failed_shares": {
-      "vi": "Smart Penguin tái hiện cổ đông vẫn giữ cổ phiếu khi giá sụp",
-      "en": "Full-body penguin character WITH HEAD, both flippers and feet visible, the Smart Penguin mascot in black sunglasses and a white lab coat, seated on a low stool, gripping an uncancelled stock certifica",
-      "person": true
-    },
-    "unprotected_platform_socket": {
-      "vi": "Khay trống minh họa thiếu lợi thế phần mềm",
-      "en": "A shallow antistatic workstation tray with an unmistakably empty recessed slot for a software development kit, framed by a loose connector and blank tab, transparent background, no lettering."
-    },
     "unresolved_gpu_exhibit_pair": {
       "vi": "Hai khay card đồ họa chưa lộ kết cục",
       "en": "Two equally lit vintage graphics cards of comparable size on matching neutral museum plinths side by side, the same visual weight and height, both destination placards blank, no logos, transparent bac"
@@ -2765,14 +2583,6 @@
     "stock_split_fan": {
       "vi": "Xấp cổ phiếu sau chia tách",
       "en": "One large vintage stock certificate fanning into a thick stack of identical smaller certificates, a clear illustration of a stock split, no readable text or numbers."
-    },
-    "nvda_peak_position_display": {
-      "vi": "Màn hình vị thế Nvidia ở đỉnh",
-      "en": "A portfolio monitor with the official Nvidia mark, a rising equity trace and a distinct marker on the peak, without readable figures or dates."
-    },
-    "nvda_drawdown_position_display": {
-      "vi": "Màn hình vị thế Nvidia giảm sâu",
-      "en": "A portfolio monitor with the official Nvidia mark and a steep red equity drawdown from a marked prior peak, without readable figures or dates."
     },
     "trading_day_calendar": {
       "vi": "Lịch phiên giao dịch",
@@ -2783,25 +2593,9 @@
       "en": "A full-body penguin character WITH HEAD, both flippers and both feet, matching Smart Penguin with sunglasses and white lab coat, sitting at a portfolio desk with one flipper hovering over an unlabeled",
       "person": true
     },
-    "nvda_drawdown_strip": {
-      "vi": "Dải năm đợt giảm của Nvidia",
-      "en": "A single wide Nvidia stock history exhibit with the official Nvidia mark and exactly five visually distinct red drawdown sections, no readable dates or percentages."
-    },
     "nvda_dotcom_chart": {
       "vi": "Biểu đồ Nvidia thời dotcom",
       "en": "An early-2000s computer monitor showing a deep red Nvidia drawdown trace and the official Nvidia mark, without numeric labels or dates."
-    },
-    "nvda_financial_crisis_chart": {
-      "vi": "Biểu đồ Nvidia thời khủng hoảng tài chính",
-      "en": "A late-2000s market monitor showing a steep red Nvidia drawdown and the official Nvidia mark, without numeric labels or dates."
-    },
-    "nvda_inventory_selloff_chart": {
-      "vi": "Biểu đồ Nvidia trong đợt bán tháo 2018",
-      "en": "A modern monitor showing a falling red Nvidia equity trace, with the official Nvidia mark and a small stack of unsold graphics-card boxes next to the monitor, without numeric labels or dates."
-    },
-    "nvda_tech_selloff_chart": {
-      "vi": "Biểu đồ Nvidia trong đợt bán tháo 2022",
-      "en": "A modern market terminal showing a staged red decline and the official Nvidia mark, without numeric labels or dates."
     },
     "drawdown_2002_date_tab": {
       "vi": "Thẻ năm 2002",
@@ -2819,10 +2613,6 @@
       "vi": "Thẻ năm 2022",
       "en": "A wide clean date tab showing only the exact digits 2022, in dark upright bold type on ivory."
     },
-    "drawdown_2026_calendar": {
-      "vi": "Lịch theo dõi đợt giảm gần nhất",
-      "en": "A compact trading calendar with a red bookmark marking the latest observed session, no readable numbers or lettering."
-    },
     "penguin_reading_sell_case": {
       "vi": "Smart Penguin đọc lý do bán",
       "en": "A full-body penguin character WITH HEAD, both flippers and both feet, matching Smart Penguin with sunglasses and white lab coat, thoughtfully turning a marked-up financial newspaper page at a desk und",
@@ -2836,18 +2626,6 @@
       "vi": "Smart Penguin rà tư liệu phim",
       "en": "A full-body penguin character WITH HEAD, both flippers and both feet, matching Smart Penguin with sunglasses and white lab coat, seated at a documentary film editing table threading a film strip besid",
       "person": true
-    },
-    "historical_3dfx_wordmark": {
-      "vi": "Logo lịch sử 3dfx",
-      "en": "An isolated faithful reproduction of the official historical 3dfx Interactive wordmark used around 2000, preserving its original typography and colors, no extra lettering, transparent background."
-    },
-    "protected_design_blueprint": {
-      "vi": "Bản thiết kế lợi thế khó sao chép",
-      "en": "A GPU architecture blueprint behind a transparent locked display case, with visible interconnected layers and no legible lettering."
-    },
-    "cuda_programming_workstation": {
-      "vi": "Máy trạm lập trình CUDA",
-      "en": "A period-appropriate 2008 developer workstation showing a GPU kernel editor and a parallel processing grid, with a physical graphics card on the bench, no logos and no legible text."
     },
     "graphics_repair_survival_rig": {
       "vi": "Card mẫu còn hoạt động trên bàn thử",
@@ -2875,18 +2653,6 @@
       "en": "Full-body penguin character WITH HEAD, both flippers and both feet, the Smart Penguin mascot with sunglasses and a white coat, holding a phone and deliberately pressing its claim button. The enlarged ",
       "person": true
     },
-    "gpu_revenue_ledger": {
-      "vi": "Sổ doanh thu GPU",
-      "en": "An open GPU sales ledger with a graphics card thumbnail and ruled invoice rows, paired with physical order slips clipped to the page, no legible figures, writing or logos."
-    },
-    "gpu_mining_rig": {
-      "vi": "Dàn card đồ họa đào coin",
-      "en": "A recognizable open-frame cryptocurrency mining rig with several period graphics cards mounted in parallel, exposed power leads and cooling fans, no readable markings or numerals."
-    },
-    "hyperscaler_gpu_purchase_orders": {
-      "vi": "Đơn mua GPU cho trung tâm dữ liệu lớn",
-      "en": "A single cohesive dispatch vignette with a GPU server shipping crate and a short fan of bulk purchase orders clipped to it, differentiated by simple unbranded colored customer tabs. Include a rack-ser"
-    },
     "customer_contract_maturity_map": {
       "vi": "Lịch đáo hạn hợp đồng khách hàng",
       "en": "A compact contract maturity timeline on a stand with horizontal bars of different lengths pinned beneath an unnumbered calendar strip and one contract clipped beside it, no readable text or numerical "
@@ -2895,99 +2661,26 @@
       "vi": "Biểu đồ doanh thu theo khách hàng",
       "en": "A presentation chart comparing revenue shares from anonymous customers, with one clearly dominant bar and several shorter bars, each linked to a matching plain customer folder tab. No figures, readabl"
     },
-    "nvda_recovery_history_panels": {
-      "vi": "Dải bốn nhịp hồi của Nvidia",
-      "en": "One compact archival market display with four equally sized miniature schematic charts, each showing a deep fall followed by a recovery to its prior level. Use strong red descending segments and green"
-    },
     "dennys_founders_at_table": {
       "vi": "Cụm bàn ăn với ba vị trí ngồi, chồng tiền trên bàn và vùng đ",
       "en": "Diner table setup with three seated positions, seed money on the tabletop, and space for Denny’s branding, fitted to the existing founder characters."
-    },
-    "semiconductor_fabrication_machine": {
-      "vi": "Máy chế tạo wafer kích thước công nghiệp, có buồng xử lý mở ",
-      "en": "Industrial wafer fabrication tool with an identifiable open process chamber."
-    },
-    "jensen_school_restroom_cleaning": {
-      "vi": "Jensen lúc nhỏ theo tạo hình đang dùng, quỳ cọ sàn nhà vệ si",
-      "en": "Young Jensen in the existing design, kneeling to scrub a boarding-school restroom floor, with face and flippers visible.",
-      "person": true
-    },
-    "triangle_and_curved_patch_pair": {
-      "vi": "Cùng một vật thể 3D ở hai phiên bản dễ đối chiếu, một dùng l",
-      "en": "Matched 3D object pair, one built from triangle mesh and one from clearly bounded curved patches."
-    },
-    "sega_console_chip_prototype": {
-      "vi": "Nguyên mẫu chip cho máy chơi game Sega trên bàn thử, có chỗ ",
-      "en": "Sega console chip prototype on a test bench, with space for brand and test-status labels."
-    },
-    "sega_project_representative": {
-      "vi": "Đại diện dự án Sega dạng penguin dùng cho cảnh nhận báo cáo ",
-      "en": "Penguin Sega project representative for receiving the chip test report and the handshake scene, in simple business attire.",
-      "person": true
-    },
-    "period_graphics_accelerator_card": {
-      "vi": "Card tăng tốc đồ họa đời trước GeForce 256, đúng dáng phần c",
-      "en": "Pre-GeForce 256 graphics accelerator card with a recognizable late-1990s form factor."
-    },
-    "cpu_few_large_cores_diagram": {
-      "vi": "Sơ đồ CPU nhìn từ trên với một vài lõi lớn, cùng phong cách ",
-      "en": "Top-down CPU diagram with a small number of large cores, styled and scaled to match the many-core GPU diagram."
-    },
-    "imagenet_classification_triplet": {
-      "vi": "Ba ô ảnh minh họa mèo, xe và chó có chỗ ghi nhãn dự đoán, để",
-      "en": "Three image tiles showing a cat, car, and dog with prediction-label space for an ImageNet classification screen."
-    },
-    "alexnet_layer_diagram": {
-      "vi": "Sơ đồ AlexNet rút gọn với ảnh vào, các khối lớp và nhãn dự đ",
-      "en": "Simplified AlexNet layer diagram with an input image, network layer blocks, and predicted output label."
     },
     "ethereum_gpu_miner": {
       "vi": "Thợ đào Ethereum dạng penguin vận hành dàn nhiều GPU, trang ",
       "en": "Ethereum miner penguin operating a multi-GPU rig, in simple workwear with room for a role label.",
       "person": true
     },
-    "retail_gpu_stockout_shelf": {
-      "vi": "Kệ bán card đồ họa trống có tem giá GPU và biển hết hàng, dù",
-      "en": "Empty graphics card shelf with GPU price tags and a sold-out sign for the gamer purchase scene."
-    },
-    "arm_acquisition_blocked_document": {
-      "vi": "Hồ sơ thỏa thuận mua Arm có chỗ đặt hai logo, giá trị thương",
-      "en": "Arm acquisition agreement prop with space for both company logos, deal value, and a terminated-deal stamp."
-    },
     "verified_source_financial_notice": {
       "vi": "Khung hồ sơ tài chính phẳng có vùng đọc rõ cho tổ chức phát ",
       "en": "Flat financial notice layout with readable fields for issuer, date, filing identifier, and a one-line summary."
-    },
-    "ipo_ticket_over_price_cliff": {
-      "vi": "Phiếu mua cổ phiếu trước vách giá",
-      "en": "A single integrated transparent-background foreground illustration in a friendly finance cartoon style. An oversized late-1990s paper stock purchase ticket is clipped to the base of a dramatically ris"
     },
     "shutdown_deadline_calendar": {
       "vi": "Lịch đếm ngược tới hạn đóng cửa",
       "en": "A transparent-background infographic icon of a tear-off business calendar clipped to a red shutdown notice with a shuttered storefront pictogram. Use a large circled square to signal the deadline and "
     },
-    "ipo_purchase_certificate": {
-      "vi": "Chứng chỉ gắn với lệnh mua IPO Nvidia",
-      "en": "A transparent-background cartoon prop showing a worn late-1990s stock certificate clipped to its original purchase order, with an embossed seal and a clearly framed empty date area for a separate over"
-    },
-    "founders_pooling_seed_cash": {
-      "vi": "Ba nhà sáng lập góp tiền trên bàn",
-      "en": "Three full-body penguin characters WITH HEAD, flippers and feet seated at a cheap diner table, recognizable young Jensen Huang in a black leather jacket, Chris Malachowsky and Curtis Priem matching th",
-      "person": true
-    },
     "jensen_newborn_in_bassinet": {
       "vi": "Jensen sơ sinh trong nôi",
       "en": "A full-body penguin character WITH HEAD, tiny visible flippers and feet, depicting newborn Jensen Huang gently swaddled in an open period-appropriate woven bassinet. Friendly Pudgy-style historical re",
-      "person": true
-    },
-    "jensen_arriving_with_luggage": {
-      "vi": "Jensen đến trường nội trú",
-      "en": "A full-body penguin character WITH HEAD, flippers and feet, matching the existing young Jensen Huang design, walking toward a rural Kentucky boarding school carrying a small worn suitcase, dressed in ",
-      "person": true
-    },
-    "jensen_teen_washing_dishes": {
-      "vi": "Jensen tuổi teen rửa bát",
-      "en": "A full-body penguin character WITH HEAD, flippers and feet, matching the existing teenage Jensen Huang design, apron over work clothes, standing and actively scrubbing a plate under running water at a",
       "person": true
     },
     "pudgy_nft_beanie_chain": {
