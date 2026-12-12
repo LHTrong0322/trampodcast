@@ -1,0 +1,62 @@
+name: Vẽ ảnh nền ảnh bìa bằng AI (bấm tay)
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompts:
+        description: "File JSON danh sách {name, prompt}, vd scripts/posts/thumbs/drafts/10-mo-hinh-1612-prompts.json"
+        required: true
+      ref:
+        description: "Ảnh nhân vật mẫu (để trống nếu không cần)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-thumb
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
+      - name: Cài Codex (nguồn ảnh dự phòng)
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+        run: |
+          if [ -n "$CODEX_AUTH_JSON" ]; then npm i -g --silent @openai/codex || echo "Không cài được Codex, bỏ qua"; else echo "Chưa có CODEX_AUTH_JSON, bỏ qua"; fi
+      - name: Vẽ
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+          GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+          GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+          GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+          GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+          GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+        run: python ai_thumb.py "${{ github.event.inputs.prompts }}" "${{ github.event.inputs.ref }}" scripts/posts/thumbs/drafts
+      - name: Lưu ảnh vào repo
+        if: always()
+        run: |
+          git config user.name "tram-podcast-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add scripts/posts/thumbs/drafts/*.png 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Ảnh nền AI cho ảnh bìa $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
