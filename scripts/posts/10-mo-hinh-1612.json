@@ -1,14 +1,14 @@
 {
  "tag": "10-mo-hinh-1612",
  "source_run_id": 48953526630,
- "approved_by": "Trọng 12/12 (VN): duyệt bản Final giọng sạch v3 (run 48953526630), nhắn 'bạn làm thay mình và set lịch luôn nhé' sau khi xem nội dung YouTube, đặt lịch 20:00 Thứ 4 16/12/2026",
+ "approved_by": "Trọng 12/12 (VN): duyệt bản Final giọng sạch v3 (run 48953526630), nhắn 'bạn làm thay mình và set lịch luôn nhé' sau khi xem nội dung YouTube, đặt lịch 20:00 Thứ 4 16/12/2026; Trọng 12/12 23:35: dời sang 18:00 Thứ 4 16/12, bình luận 18:05, lên lịch Facebook với caption đã xem",
  "artifact": {
   "run_id": 48953526630,
   "name": "hybrid-smart-penguin-ludo"
  },
  "youtube": {
   "item": "long",
-  "publish_at": "2026-12-16T13:00:00Z",
+  "publish_at": "2026-12-16T11:00:00Z",
   "playlist": "Tư duy làm giàu",
   "title": "10 mô hình kinh doanh tự động vốn nhỏ: tiền về cả khi bạn ngủ",
   "description": "10 mô hình kinh doanh tự động vốn nhỏ giúp tiền chảy về cả lúc bạn đang ngủ: từ máy pha cà phê tự động, Print-on-Demand, kho lưu trữ mini đến vibe coding bán tool cho chủ shop. Không chỉ liệt kê, video bóc đòn tâm lý khiến khách sẵn sàng trả tiền cho từng mô hình.\n\n📌 BẠN SẼ HỌC ĐƯỢC GÌ TRONG VIDEO NÀY?\n✅ 8 cỗ máy tạo dòng tiền thực tế: tự động hoá, cho thuê tài sản, đòn bẩy số\n✅ Vì sao khách trả tiền cho tốc độ, sự rõ ràng và trải nghiệm, không phải cho sản phẩm\n✅ Vibe coding: chưa học lập trình vẫn làm được web và tool nhỏ để bán theo ngách\n✅ Mô hình chốt hạ với số vốn nhỏ hơn bạn nghĩ\n✅ Bộ lọc ý tưởng 30 giây: trả tiền 1 lần hay lặp lại?\n\n⏱ MỤC LỤC VIDEO:\n00:00 Mở đầu\n01:21 Số 1: Máy pha cà phê hạt tự động\n02:40 Số 2: Bản đồ du lịch tương tác và cẩm nang địa phương\n04:08 Số 3: Máy kem tươi và kẹo bông gòn robot\n05:14 Số 4: Cho thuê thiết bị, dụng cụ, đồ chơi chuyên dụng\n07:09 Số 5: Print-on-Demand, in theo yêu cầu\n08:24 Số 6: Kho lưu trữ mini tự quản\n09:37 Số 7: Bán template và tài liệu số\n10:48 Số 8: Máy giặt sấy và vệ sinh giày, mũ 24/7\n11:58 Số 9: Vibe coding, bán web và tool theo ngách\n13:36 Số 10: Cho thuê rạp chiếu phim mini di động\n14:58 Tổng kết: bộ lọc ý tưởng 30 giây\n\n▶ Xem tiếp:\nCuộc đời Warren Buffett: Từ 100 đô đến 150 tỷ đô https://www.youtube.com/watch?v=gRqup_EkP64\n💬 Telegram: https://t.me/SmartPanda0322\n🐦 X: https://x.com/Trong0322\n\n🔔 Đăng ký Smart Penguin Insights để nhận kiến thức đầu tư và kiếm tiền dễ hiểu mỗi tuần.\n\n⚠️ Nội dung chia sẻ kiến thức, không phải lời khuyên đầu tư.\n🐧 Smart Penguin Insights · @Trong0322\n\n#kinhdoanhtudong #thunhapthudong #ytuongkinhdoanh",
@@ -29,8 +29,17 @@
    "tài chính cá nhân",
    "kiến thức tài chính"
   ],
-  "comment_at": "2026-12-16T13:05:00Z",
+  "comment_at": "2026-12-16T11:05:00Z",
   "comment": "Trong 10 mô hình vừa rồi, bạn thấy số mấy hợp với mình nhất? Comment con số bên dưới nhé.\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
+  "thumb": "scripts/posts/thumbs/10-mo-hinh-1612.jpg"
+ },
+ "facebook": {
+  "item": "long",
+  "publish_unix": 1797418800,
+  "title": "10 mô hình kinh doanh tự động vốn nhỏ: tiền về cả khi bạn ngủ",
+  "caption": "10 mô hình kinh doanh tự động vốn nhỏ, tiền về cả lúc bạn đang ngủ. Bí mật không nằm ở cái máy, mà ở đòn tâm lý khiến khách sẵn sàng trả tiền.\n\nTrong video:\n- Máy pha cà phê, máy kem robot, máy giặt sấy 24/7\n- Print-on-Demand, template, vibe coding bán tool theo ngách\n- Cho thuê thiết bị, kho mini, rạp chiếu phim di động\n- Bộ lọc ý tưởng 30 giây: khách trả tiền 1 lần hay lặp lại?\n\nBạn thấy mô hình số mấy hợp với mình nhất? Comment con số nhé 👇\n\n#kinhdoanhtudong #thunhapthudong #ytuongkinhdoanh #kinhdoanhvonnho #smartpenguininsights",
+  "comment_at": "2026-12-16T11:05:00Z",
+  "comment": "🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
   "thumb": "scripts/posts/thumbs/10-mo-hinh-1612.jpg"
  }
 }
