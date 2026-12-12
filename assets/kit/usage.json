@@ -2865,5 +2865,148 @@
    "pudgy_v_banker",
    "pudgy_v_nv_ceo_stage"
   ]
+ },
+ {
+  "key": "b623043b3f62",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T04:22Z",
+  "title": "Cái tên mang nghĩa ghen tị",
+  "sets": [
+   "studio"
+  ],
+  "props": [
+   "pudgy_v_accountant",
+   "pudgy_v_astronaut",
+   "pudgy_v_banker",
+   "pudgy_v_buffett_icecream",
+   "pudgy_v_dj",
+   "pudgy_v_nv_ceo_stage",
+   "pudgy_v_nv_engineer",
+   "pudgy_v_santa",
+   "pudgy_v_superhero"
+  ]
+ },
+ {
+  "key": "9288f316dd3c",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T04:28Z",
+  "title": "Nước đi số 1, giết thật nhanh con chip tồi",
+  "sets": [
+   "studio"
+  ],
+  "props": [
+   "pudgy_v_boxer",
+   "pudgy_v_dj",
+   "pudgy_v_nv_ceo_wafer",
+   "pudgy_v_nv_engineer",
+   "pudgy_v_rockstar",
+   "pudgy_v_samurai"
+  ]
+ },
+ {
+  "key": "0992bf870d11",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T04:32Z",
+  "title": "Nước đi số 2, cược 10 năm vào thứ Phố Wall ghét",
+  "sets": [
+   "studio"
+  ],
+  "props": [
+   "pudgy_v_accountant",
+   "pudgy_v_astronaut",
+   "pudgy_v_banker",
+   "pudgy_v_firefighter",
+   "pudgy_v_graduate",
+   "pudgy_v_nv_ceo_stage",
+   "pudgy_v_nv_ceo_wafer",
+   "pudgy_v_superhero"
+  ]
+ },
+ {
+  "key": "c093ed2e2bc7",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T04:36Z",
+  "title": "Nước đi số 3, sống đủ lâu để may mắn tìm tới",
+  "sets": [
+   "mining_cave",
+   "studio"
+  ],
+  "props": [
+   "pudgy_v_emperor",
+   "pudgy_v_judge",
+   "pudgy_v_miner",
+   "pudgy_v_pirate",
+   "pudgy_v_rockstar",
+   "pudgy_v_trader"
+  ]
+ },
+ {
+  "key": "1ddd2e8c6725",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T04:54Z",
+  "title": "Cú sập 2026 và 3 rủi ro thật",
+  "sets": [
+   "set_boardroom",
+   "set_border_wall",
+   "set_castle_moat",
+   "set_ceo_office",
+   "set_code_room",
+   "set_design_lab",
+   "set_factory_floor",
+   "set_future_city",
+   "set_history_chart",
+   "set_island_factory",
+   "set_library",
+   "set_nvidia_hq"
+  ],
+  "props": [
+   "prop_castle_moat",
+   "prop_chip_google",
+   "prop_empty_chair",
+   "prop_fence",
+   "prop_island",
+   "prop_resignation_letter",
+   "pudgy_v_buffett_jensen",
+   "pudgy_v_detective",
+   "pudgy_v_judge",
+   "pudgy_v_nv_cleanroom",
+   "pudgy_v_samurai",
+   "pudgy_v_wizard"
+  ]
+ },
+ {
+  "key": "29cf518f3a09",
+  "tag": "lab_long",
+  "item": "long",
+  "public": false,
+  "at": "2026-12-12T05:07Z",
+  "title": "Tóm lại",
+  "sets": [
+   "set_factory_floor",
+   "set_future_city",
+   "set_market_graph",
+   "set_nvidia_hq",
+   "set_server_vault",
+   "set_trading_floor_future",
+   "studio"
+  ],
+  "props": [
+   "pudgy_v_diver",
+   "pudgy_v_invidia_statue",
+   "pudgy_v_jensen_box",
+   "pudgy_v_pilot",
+   "pudgy_v_samurai",
+   "pudgy_v_wizard"
+  ]
  }
 ]

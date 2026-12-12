@@ -576,6 +576,211 @@
     "dennys_booth_side_angle": {
       "vi": "Góc ngang bàn trao đổi ở Denny's",
       "en": "Empty early 1990s San Jose diner seen along red booth backs from the aisle, warm pendant lighting, background details pushed to the edges and clear central floor for seated founders, no people, text or logos."
+    },
+    "set_ceo_office": {
+      "vi": "Văn phòng CEO",
+      "en": "a luxurious modern office with a view of a futuristic city, a large glass desk, and a bookshelf",
+      "vector": true
+    },
+    "set_castle_moat": {
+      "vi": "Lâu đài và hào nước",
+      "en": "a medieval stone castle surrounded by a wide, deep water moat under a blue sky",
+      "vector": true
+    },
+    "set_factory_island": {
+      "vi": "Đảo nhà máy",
+      "en": "a green island in the middle of the ocean filled with massive, high-tech semiconductor factories",
+      "vector": true
+    },
+    "set_china_border": {
+      "vi": "Biên giới",
+      "en": "a high-tech border crossing with barriers and warning signs, representing export control",
+      "vector": true
+    },
+    "set_data_center": {
+      "vi": "Trung tâm dữ liệu",
+      "en": "a vast server room with rows of glowing server racks and blinking blue lights",
+      "vector": true
+    },
+    "set_office_meeting": {
+      "vi": "Phòng họp",
+      "en": "a glass-walled conference room with a large round table and digital screens",
+      "vector": true
+    },
+    "set_executive_office": {
+      "vi": "Văn phòng lãnh đạo sang trọng",
+      "en": "Luxurious executive office with mahogany wood panels and a large empty leather chair.",
+      "vector": true
+    },
+    "set_taiwan_coast": {
+      "vi": "Bờ biển Đài Loan với các nhà máy",
+      "en": "Coast of a tropical island with high-tech semiconductor factories in the background.",
+      "vector": true
+    },
+    "set_market_graph": {
+      "vi": "Phông biểu đồ thị trường vector",
+      "en": "Clean white background with stylized declining stock market line graphs.",
+      "vector": true
+    },
+    "set_design_studio": {
+      "vi": "Phòng thiết kế công nghệ",
+      "en": "Modern tech studio with blue glowing blueprint projections of microchips.",
+      "vector": true
+    },
+    "set_server_vault": {
+      "vi": "Phòng máy chủ trung tâm dữ liệu",
+      "en": "Cold server room with rows of racks and blinking green/blue LED lights.",
+      "vector": true
+    },
+    "set_nvidia_hq": {
+      "vi": "Sảnh trụ sở Nvidia",
+      "en": "A futuristic lobby with green glowing accents and geometric patterns, vector style",
+      "vector": true
+    },
+    "set_history_chart": {
+      "vi": "Phông biểu đồ lịch sử",
+      "en": "A background with subtle grey historical stock price lines and dates, vector style",
+      "vector": true
+    },
+    "set_design_lab": {
+      "vi": "Phòng thiết kế chip",
+      "en": "A lab with holograms of chip architectures and blue screens, vector style",
+      "vector": true
+    },
+    "set_factory_floor": {
+      "vi": "Sàn nhà máy chip",
+      "en": "An industrial cleanroom floor with robotic arms and yellow hazard lines, vector style",
+      "vector": true
+    },
+    "set_island_factory": {
+      "vi": "Hòn đảo nhà máy",
+      "en": "A tropical island in the ocean with a large hi-tech factory on top, vector style",
+      "vector": true
+    },
+    "set_border_wall": {
+      "vi": "Bức tường biên giới",
+      "en": "A high metal fence with warning signs and a cloudy sky, vector style",
+      "vector": true
+    },
+    "set_future_city": {
+      "vi": "Thành phố tương lai",
+      "en": "A bright futuristic city with flying vehicles and green parks, vector style",
+      "vector": true
+    },
+    "set_code_room": {
+      "vi": "Phòng lập trình",
+      "en": "A dark room with multiple monitors showing green code and terminal lines, vector style",
+      "vector": true
+    },
+    "set_boardroom": {
+      "vi": "Phòng họp hội đồng",
+      "en": "A large oval wooden table with leather chairs and a projector screen, vector style",
+      "vector": true
+    },
+    "set_library": {
+      "vi": "Thư viện cổ điển",
+      "en": "A library with tall bookshelves and a warm wooden floor, vector style",
+      "vector": true
+    },
+    "set_time_tunnel": {
+      "vi": "đường hầm thời gian công nghệ",
+      "en": "A futuristic digital tunnel with neon lines representing a journey through time, 3D vector style.",
+      "vector": true
+    },
+    "set_tech_museum": {
+      "vi": "bảo tàng công nghệ",
+      "en": "A modern technology museum hall with a timeline of electronic chips on the walls, clean vector style.",
+      "vector": true
+    },
+    "set_stormy_ocean": {
+      "vi": "Biển bão",
+      "en": "a dark stormy ocean with huge waves under a gray sky, vector style",
+      "vector": true
+    },
+    "set_trading_floor_future": {
+      "vi": "Sàn giao dịch tương lai",
+      "en": "Modern high-tech trading floor with holographic screens and neon lights, empty center, vector style",
+      "vector": true
+    },
+    "set_wall_street": {
+      "vi": "Phố Wall New York",
+      "en": "Outdoor Wall Street with the New York Stock Exchange building facade, financial district vibe, empty center",
+      "vector": true
+    },
+    "set_dennys_diner": {
+      "vi": "Bên trong quán Denny's",
+      "en": "Classic American diner interior with yellow booths, checkered floor, cozy 90s lighting, empty central floor",
+      "vector": true
+    },
+    "set_diner_kitchen": {
+      "vi": "Bếp quán ăn",
+      "en": "Commercial restaurant kitchen with stainless steel sinks and stacks of dirty plates, steam, empty center",
+      "vector": true
+    },
+    "set_dennys_kitchen": {
+      "vi": "Bếp quán ăn Denny's",
+      "en": "A commercial kitchen of a 1990s American diner with stainless steel sinks and stacks of dishes, empty center",
+      "vector": true
+    },
+    "set_exchange_crash_hall": {
+      "vi": "Đại sảnh sàn chứng khoán giữa phiên lao dốc",
+      "en": "Wide cinematic 16:9 vector illustration of a real modern American stock exchange hall during a dramatic selloff, towering electronic display walls with a steep descending red trace from the upper left to lower right, green illumination fading into red emergency light, deep perspective, reflective fl",
+      "vector": true
+    },
+    "set_financial_vault_alarm": {
+      "vi": "Kho tiền tài chính bật đèn báo động đỏ",
+      "en": "Cinematic 16:9 vector background of a large financial institution cash vault with a massive open steel circular door, near-empty cash shelves receding into shadow, red alarm lights along the ceiling, metallic reflections and strong depth, empty clear central floor, no people, no text, no numbers, no",
+      "vector": true
+    },
+    "set_startup_cash_crisis": {
+      "vi": "Văn phòng khởi nghiệp thập niên 90 bên bờ cạn vốn",
+      "en": "Wide 16:9 vector illustration of a financially distressed 1990s Silicon Valley graphics startup office at night, old beige CRT monitors, sparse workstations, scattered unpaid paper invoices at the room edges, dim desk lamps and rain-streaked windows, strong physical depth, empty central floor, no pe",
+      "vector": true
+    },
+    "set_wall_street_exchange": {
+      "vi": "Phố tài chính Wall Street trước sàn giao dịch New York",
+      "en": "Wide cinematic 16:9 vector illustration of the real Wall Street financial district in Lower Manhattan, recognizable neoclassical New York Stock Exchange facade with tall columns, American flags, stone financial buildings and deep street perspective, warm afternoon light, clear empty central pavement",
+      "vector": true
+    },
+    "set_red_trading_terminal": {
+      "vi": "Khu giao dịch chứng khoán đỏ rực khi giá giảm",
+      "en": "Wide 16:9 vector background of a real stockbroker workstation room during a severe market decline, physical monitor banks with descending red candlestick patterns, red reflections on desks, dark window glass, deep perspective, unobstructed central floor, no people, no text, no numbers, no logos.",
+      "vector": true
+    },
+    "set_green_exchange_gallery": {
+      "vi": "Phòng quan sát sàn chứng khoán trong phiên phục hồi",
+      "en": "Wide 16:9 vector illustration of a glass-walled stock exchange observation gallery overlooking trading terminals, morning light, strong rising green market traces on distant physical displays, bright hopeful atmosphere, deep architectural perspective, empty central floor, no people, no text, no numb",
+      "vector": true
+    },
+    "set_dennys_roadside_exterior": {
+      "vi": "Ngoại cảnh quán ăn bình dân ven đường ở California đầu thập niên 90",
+      "en": "Wide cinematic 16:9 vector exterior of an ordinary early 1990s California roadside American diner inspired by a Denny's restaurant, low angular roof, yellow and red trim, large warm windows, parked period cars far to the sides, quiet sunrise and long shadows, empty central entrance pavement, no peop",
+      "vector": true
+    },
+    "set_dennys_window_booth": {
+      "vi": "Bên trong quán Denny's với ghế da đỏ sát cửa sổ",
+      "en": "Wide 16:9 vector interior of an authentic modest early 1990s American Denny's-style diner, red vinyl booths along the windows, chrome trim, checkered floor, warm pendant lights, breakfast counter receding into the distance, open central foreground for a seated character and table, no people, no lett",
+      "vector": true
+    },
+    "set_dennys_founders_corner": {
+      "vi": "Góc quán ăn nơi ba nhà sáng lập gặp nhau năm 1993",
+      "en": "Wide 16:9 vector background of a quiet corner inside an inexpensive California family diner in 1993, warm morning sunlight through venetian blinds, vintage pendant lamps, distant breakfast counter, red booth backs at the far edges, empty central foreground reserved for three founders seated at their",
+      "vector": true
+    },
+    "set_first_graphics_workshop": {
+      "vi": "Xưởng thiết kế card đồ hoạ khởi nghiệp năm 1993",
+      "en": "Wide 16:9 vector background of a modest early 1990s Silicon Valley graphics card startup workshop, beige desktop computers, CRT monitors showing simple colorful polygon game graphics, oscilloscopes and electronic components along the side benches, daylight through horizontal blinds, clear central fl",
+      "vector": true
+    },
+    "set_dennys_dishwashing_kitchen": {
+      "vi": "Gian bếp rửa bát của quán Denny's thời Jensen còn thiếu niên",
+      "en": "Wide cinematic 16:9 vector background of a working American family diner dishwashing kitchen in the late 1970s, stainless steel industrial sinks and pipes along the back wall, drying shelves, ceramic plates, warm light spilling through a serving window from the diner, tiled floor, clear central fore",
+      "vector": true
+    },
+    "set_diner_sink_closeup": {
+      "vi": "Góc cận bồn rửa bát trong bếp quán ăn Mỹ",
+      "en": "Wide 16:9 vector close interior view of a vintage American diner's commercial dishwashing station, chrome spray faucet and metal draining boards at the edges, white tiled walls, stacks of plates fading into the background, warm kitchen light and subtle steam, empty central working area, no people, n",
+      "vector": true
     }
   },
   "props": {
@@ -2872,6 +3077,396 @@
       "vi": "penguin võ sĩ (đỏ, găng đỏ, đai vô địch vàng, khăn trắng vai). dùng khi nói đối đầu, bò gấu đấu nhau, cú knock out, nhà vô địch, cạnh tranh",
       "en": "a flat vector NFT-style Pudgy penguin portrait, red body, red boxing gloves in a guard pose, gold championship belt, white towel on the shoulder: boxer, fight, champion, FUD fighter, resilience, battle",
       "person": true
+    },
+    "pudgy_v_jensen_sad": {
+      "vi": "Jensen buồn bã",
+      "en": "penguin CEO Jensen Huang in a black leather jacket, looking sad and tired, holding a resignation letter",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_jensen_formal": {
+      "vi": "Jensen chỉnh tề",
+      "en": "penguin CEO Jensen Huang in a black leather jacket, standing confidently, waving",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_coder": {
+      "vi": "Lập trình viên",
+      "en": "penguin coder sitting at a desk with triple monitors showing code, wearing headphones",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_leader_group": {
+      "vi": "Nhóm lãnh đạo",
+      "en": "three professional penguins in suits standing together as a management team",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_jensen_box": {
+      "vi": "Jensen Huang ôm thùng đồ",
+      "en": "Penguin character in a black leather jacket carrying a cardboard box full of office supplies.",
+      "vector": true
+    },
+    "nvidia_castle": {
+      "vi": "Lâu đài Nvidia",
+      "en": "A majestic castle built from green computer chips with a glowing NVDA logo on the tower.",
+      "vector": true
+    },
+    "factory_island": {
+      "vi": "Hòn đảo nhà máy chip",
+      "en": "A floating island covered in high-tech cleanrooms and cooling towers.",
+      "vector": true
+    },
+    "export_wall": {
+      "vi": "Bức tường ngăn xuất khẩu",
+      "en": "A red brick wall barrier with a 'Stop' sign and a chip icon behind it.",
+      "vector": true
+    },
+    "label_cuda": {
+      "vi": "Nhãn CUDA phát sáng",
+      "en": "A glowing green holographic label that says 'CUDA'.",
+      "vector": true
+    },
+    "coding_penguin": {
+      "vi": "Chim cánh cụt lập trình",
+      "en": "Penguin sitting at a desk with a laptop and lines of code scrolling on the screen.",
+      "vector": true
+    },
+    "leadership_board": {
+      "vi": "Nhóm lãnh đạo penguin",
+      "en": "Three penguins in sharp business suits standing together in a formal line.",
+      "vector": true
+    },
+    "prop_resignation_letter": {
+      "vi": "Đơn từ chức",
+      "en": "A white paper letter with the word RESIGNATION in bold, vector style",
+      "vector": true
+    },
+    "prop_empty_chair": {
+      "vi": "Ghế xoay trống",
+      "en": "A high-back black leather executive chair, empty, vector style",
+      "vector": true
+    },
+    "prop_castle_moat": {
+      "vi": "Mô hình hào nước",
+      "en": "A circular water moat prop with a tiny stone wall, vector style",
+      "vector": true
+    },
+    "prop_island": {
+      "vi": "Mô hình hòn đảo",
+      "en": "A small 3D island with palm trees and a factory building, vector style",
+      "vector": true
+    },
+    "prop_fence": {
+      "vi": "Hàng rào thép",
+      "en": "A sharp metal chain-link fence section, vector style",
+      "vector": true
+    },
+    "prop_chip_google": {
+      "vi": "Chip Google TPU",
+      "en": "A square processor chip with a small Google G logo, vector style",
+      "vector": true
+    },
+    "prop_nvda_stock": {
+      "vi": "chứng chỉ cổ phiếu Nvidia vàng",
+      "en": "A glowing golden stock certificate with the NVDA logo on it, vector style.",
+      "vector": true
+    },
+    "prop_storm": {
+      "vi": "đám mây bão và sấm sét",
+      "en": "A dark storm cloud with a yellow lightning bolt hitting the ground, vector style.",
+      "vector": true
+    },
+    "pudgy_v_jensen_king": {
+      "vi": "Jensen Huang phong cách hoàng đế",
+      "en": "A penguin version of Jensen Huang in a black leather jacket, wearing a golden laurel wreath and holding a glowing green GPU like a scepter.",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_jensen_jacket": {
+      "vi": "Jensen Huang áo da",
+      "en": "pudgy penguin character dressed as NVIDIA CEO Jensen Huang in a black leather jacket and glasses",
+      "person": true,
+      "vector": true
+    },
+    "prop_trap": {
+      "vi": "Bẫy gấu",
+      "en": "a metallic bear trap with sharp teeth, vector style",
+      "vector": true
+    },
+    "pudgy_v_diamond_hands": {
+      "vi": "penguin cầm kim cương",
+      "en": "a cute penguin character holding a giant shining blue diamond with both hands",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_envious": {
+      "vi": "penguin ghen tị",
+      "en": "a penguin character looking through binoculars with glowing green eyes of envy",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_invidia_statue": {
+      "vi": "Tượng nữ thần ghen tị Pudgy",
+      "en": "A golden penguin statue representing the goddess of envy, holding a glowing green chip, vector style",
+      "person": true,
+      "vector": true
+    },
+    "prop_broken_chart": {
+      "vi": "Biểu đồ nến vỡ",
+      "en": "A broken downward trend line chart with cracks, red color, vector style",
+      "vector": true
+    },
+    "dennys_diner_bg": {
+      "vi": "Phông nền quán ăn bình dân Denny's thập niên 90 có bàn ghế, ",
+      "en": "1990s retro American diner Denny's interior with booths, counter, and coffee cups",
+      "vector": true
+    },
+    "jensen_young_dishwasher": {
+      "vi": "Jensen Huang thời thiếu niên đeo tạp dề đang rửa bát trong b",
+      "en": "Young teenage Jensen Huang wearing an apron washing dishes in a commercial kitchen",
+      "person": true,
+      "vector": true
+    },
+    "jensen_cleaning_toilet": {
+      "vi": "Cậu bé Jensen Huang cầm cây lau nhà cọ rửa nhà vệ sinh trườn",
+      "en": "Young boy Jensen Huang holding a mop cleaning a rustic boarding school restroom",
+      "person": true,
+      "vector": true
+    },
+    "founders_chris_curtis": {
+      "vi": "Hai kỹ sư đồng sáng lập Chris Malachowsky và Curtis Priem ph",
+      "en": "Two 1990s computer hardware engineers Chris Malachowsky and Curtis Priem",
+      "person": true,
+      "vector": true
+    },
+    "logo_sega": {
+      "vi": "Logo hãng game Sega",
+      "en": "Official Sega company logo",
+      "vector": true
+    },
+    "dennys_restaurant_booth": {
+      "vi": "Bàn ghế góc quán ăn bình dân Denny's",
+      "en": "American diner booth table Denny's style",
+      "vector": true
+    },
+    "prop_riva128_box": {
+      "vi": "Hộp card đồ hoạ RIVA 128",
+      "en": "RIVA 128 graphics card retail box",
+      "vector": true
+    },
+    "prop_xbox_console": {
+      "vi": "Máy chơi game Xbox đời đầu",
+      "en": "Original classic Xbox console",
+      "vector": true
+    },
+    "logo_3dfx": {
+      "vi": "Logo công ty 3dfx Interactive",
+      "en": "3dfx Interactive logo",
+      "vector": true
+    },
+    "prop_gpu_vs_cpu": {
+      "vi": "Sơ đồ so sánh kiến trúc CPU vài lõi lớn vs GPU hàng ngàn lõi",
+      "en": "Diagram comparing few large CPU cores vs thousands of small parallel GPU cores",
+      "vector": true
+    },
+    "prop_castle_moat_graphic": {
+      "vi": "Hình ảnh ẩn dụ toà lâu đài Nvidia với hào sâu bao quanh chốn",
+      "en": "Metaphor illustration of Nvidia castle fortress surrounded by deep water moat",
+      "vector": true
+    },
+    "prop_dgx1": {
+      "vi": "Siêu máy tính AI Nvidia DGX-1 có chữ ký của Jensen Huang",
+      "en": "Nvidia DGX-1 AI supercomputer box signed by Jensen Huang",
+      "vector": true
+    },
+    "prop_rtx_gpu": {
+      "vi": "Hộp card đồ hoạ Nvidia GeForce RTX",
+      "en": "Nvidia GeForce RTX graphics card box with ray tracing badge",
+      "vector": true
+    },
+    "prop_imagenet_board": {
+      "vi": "Bảng thi đấu thị giác máy tính ImageNet hiển thị ảnh mèo, ch",
+      "en": "ImageNet computer vision competition leaderboard with cat and dog test photos",
+      "vector": true
+    },
+    "prop_h100_gpu": {
+      "vi": "Con chip GPU máy chủ Nvidia H100 toả sáng công nghệ",
+      "en": "Nvidia H100 AI datacenter GPU chip prop with glowing tech circuitry",
+      "vector": true
+    },
+    "logo_arm": {
+      "vi": "Logo chính thức của hãng chip ARM",
+      "en": "Official company logo of ARM Holdings",
+      "vector": true
+    },
+    "pudgy_v_gamer": {
+      "vi": "Chim cánh cụt game thủ đeo tai nghe RGB cầm gamepad máy tính",
+      "en": "Penguin gamer wearing RGB gaming headset holding gamepad controller",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_tsmc_technician": {
+      "vi": "Kỹ sư phòng sạch TSMC mặc đồ bảo hộ vô trùng cầm tấm wafer s",
+      "en": "Cleanroom technician in clean suit holding silicon wafer inside semiconductor fab",
+      "person": true,
+      "vector": true
+    },
+    "server_rack_data_center": {
+      "vi": "Hệ thống tủ rack máy chủ trung tâm dữ liệu AI",
+      "en": "AI data center server rack",
+      "vector": true
+    },
+    "smart_investor_reading": {
+      "vi": "Chim cánh cụt nhà đầu tư điềm tĩnh đọc báo cáo tài chính",
+      "en": "Calm penguin investor reading financial report",
+      "person": true,
+      "vector": true
+    },
+    "prop_burning_money": {
+      "vi": "Tiền đang cháy",
+      "en": "A pile of floating green dollar bills catching fire with orange flames",
+      "vector": true
+    },
+    "prop_empty_safe": {
+      "vi": "Két sắt rỗng",
+      "en": "An open metallic floor safe with nothing inside, spider web in corner",
+      "vector": true
+    },
+    "pudgy_v_founders_3": {
+      "vi": "3 nhà sáng lập Nvidia",
+      "en": "Three penguins in 90s casual tech wear sitting together around a blueprint",
+      "vector": true
+    },
+    "pudgy_v_jensen_anxious": {
+      "vi": "Jensen Huang lo lắng",
+      "en": "Pudgy penguin version of Jensen Huang in black leather jacket looking anxious, sweating slightly, next to a countdown clock",
+      "person": true,
+      "vector": true
+    },
+    "pudgy_v_three_founders": {
+      "vi": "Ba nhà sáng lập",
+      "en": "Three pudgy penguins dressed as 1990s engineers sitting around a diner table discussing",
+      "person": true,
+      "vector": true
+    },
+    "prop_money_fire": {
+      "vi": "Tiền bốc cháy",
+      "en": "A pile of burning US dollar bills in a trash can",
+      "vector": true
+    },
+    "market_cap_peak": {
+      "vi": "Cột vốn hoá xanh cao bằng những chồng tiền đô",
+      "en": "A towering emerald green financial valuation column made of tightly stacked US dollar bundles on a solid pedestal, bright upward edge, crisp bold vector silhouette, transparent background, no text or ",
+      "vector": true
+    },
+    "market_cap_collapse": {
+      "vi": "Cột vốn hoá sụt còn hơn nửa với mũi tên đỏ",
+      "en": "A financial valuation column of dollar bundles collapsed to roughly 53 percent of its former height, faint outline of the original tall column, broken upper portion scattering dollar bills, oversized ",
+      "vector": true
+    },
+    "evaporating_dollar_fortune": {
+      "vi": "Khối tiền đô khổng lồ đang tan thành hơi",
+      "en": "Huge pile of bundled US dollar banknotes visibly disintegrating from the top into curling translucent vapor and tiny green paper fragments, lower bundles still intact, dramatic red rim lighting, bold ",
+      "vector": true
+    },
+    "dollar_smoke_plume": {
+      "vi": "Làn khói cuốn theo những tờ đô đang biến mất",
+      "en": "Compact rising spiral of pale translucent smoke carrying partially dissolved green dollar banknotes and paper fragments, clear upward motion, bold clean vector shapes, transparent background, no words",
+      "vector": true
+    },
+    "two_month_calendar": {
+      "vi": "Hai tờ lịch tháng liên tiếp bị xé khỏi gáy",
+      "en": "Two distinct monthly calendar pages peeling off a small red-bound desk calendar in succession, visible blank weekly grids, clear time-passing metaphor, bold vector art, isolated transparent background",
+      "vector": true
+    },
+    "founders_diner_meeting": {
+      "vi": "Jensen Huang, Chris Malachowsky và Curtis Priem cùng ngồi bà",
+      "en": "One cohesive wide vector group illustration of exactly three young Nvidia cofounders as friendly Pudgy penguins in 1993, each a full-body penguin character WITH HEAD, complete flippers and feet. Young",
+      "person": true,
+      "vector": true
+    },
+    "penguin_stopwatch_host": {
+      "vi": "Smart Penguin bấm đồng hồ tính thời lượng",
+      "en": "Smart Penguin as a full-body penguin character WITH HEAD, black sunglasses, white lab coat, complete feet and flippers, actively pressing the button of a large stopwatch while looking at its dial, dyn",
+      "person": true,
+      "vector": true
+    },
+    "penguin_strategy_chess": {
+      "vi": "Smart Penguin thực hiện nước cờ chiến lược",
+      "en": "Smart Penguin as a full-body penguin character WITH HEAD, wearing black sunglasses and a white lab coat, moving a green knight across a compact chessboard with three distinct highlighted destination s",
+      "person": true,
+      "vector": true
+    },
+    "penguin_checking_empty_safe": {
+      "vi": "Smart Penguin cúi kiểm tra két sắt trống trơn",
+      "en": "Smart Penguin as a full-body penguin character WITH HEAD, wearing black sunglasses and white lab coat, complete flippers and feet, crouching and leaning into a wide-open completely empty steel office ",
+      "person": true,
+      "vector": true
+    },
+    "bankruptcy_countdown_clock": {
+      "vi": "Đồng hồ đếm ngược đỏ cảnh báo phá sản",
+      "en": "Large red mechanical countdown clock with a nearly exhausted red circular time segment, urgent clock hands and a small torn calendar attached to its base, bold clean financial emergency vector illustr",
+      "vector": true
+    },
+    "wall_street_critic": {
+      "vi": "Chuyên gia Phố Wall cười khẩy chỉ vào khoản chi",
+      "en": "A skeptical Wall Street financial analyst represented as a friendly Pudgy full-body penguin character WITH HEAD, complete flippers and feet, charcoal business suit, burgundy tie, holding an open resea",
+      "person": true,
+      "vector": true
+    },
+    "burning_research_budget": {
+      "vi": "Xấp tiền đầu tư nghiên cứu bốc cháy",
+      "en": "Large tied stacks of US dollar bills catching vivid orange and red flames, with an unbranded green circuit board resting beside the burning budget, visual metaphor for criticized technology research s",
+      "vector": true
+    },
+    "decade_calendar_stack": {
+      "vi": "Chồng lịch nhiều năm đã qua",
+      "en": "A thick stack of worn yearly desk calendars with progressively curled loose leaves, clear visual metaphor for a decade passing, simple warm vector shapes, transparent background, no lettering or numbe",
+      "vector": true
+    },
+    "crashing_candlestick_screen": {
+      "vi": "Màn hình nến đỏ giảm quá nửa",
+      "en": "A compact physical stock market monitor showing a sequence of bold red candlesticks plunging from the upper left to well below the midpoint, sharp downward red arrow, highly legible vector design, tra",
+      "vector": true
+    },
+    "recovery_candlestick_screen": {
+      "vi": "Màn hình nến xanh bật mạnh từ đáy",
+      "en": "A compact physical financial monitor showing a deep trough followed by vigorous ascending green candlesticks recovering to the previous high, strong green upward arrow, clean bold vector design, trans",
+      "vector": true
+    },
+    "penguin_opening_diner_door": {
+      "vi": "Smart Penguin đẩy cửa kính bước vào quán ăn",
+      "en": "Smart Penguin as a full-body penguin character WITH HEAD, wearing black sunglasses and white lab coat, complete feet and flippers, leaning forward while actively pulling open a glass American diner en",
+      "person": true,
+      "vector": true
+    },
+    "penguin_seated_diner": {
+      "vi": "Smart Penguin ngồi bàn ăn bình dân và mở thực đơn",
+      "en": "Smart Penguin as a full-body penguin character WITH HEAD, black sunglasses and white lab coat, complete feet and flippers, seated naturally on a red vinyl diner bench at a cream Formica breakfast tabl",
+      "person": true,
+      "vector": true
+    },
+    "diner_coffee_menu": {
+      "vi": "Tách cà phê và thực đơn trên bàn quán ăn Mỹ",
+      "en": "A classic thick white ceramic mug filled with steaming black coffee, a folded illustrated American diner breakfast menu, a small sugar dispenser and chrome napkin holder arranged together on a matchin",
+      "vector": true
+    },
+    "founders_seed_cash": {
+      "vi": "Ba phần tiền góp vốn đặt chung trên mặt bàn",
+      "en": "Three small separate piles of bundled US dollar banknotes pushed together into one startup seed funding pile, resting on a cream diner tabletop beside the corner of a pencil graphics circuit sketch, c",
+      "vector": true
+    },
+    "founders_graphics_prototype": {
+      "vi": "Ba nhà sáng lập cùng thử nghiệm nguyên mẫu card game",
+      "en": "Exactly three young Nvidia founders Jensen Huang, Chris Malachowsky and Curtis Priem as distinct friendly Pudgy penguins, each a full-body penguin character WITH HEAD, complete flippers and feet, dres",
+      "person": true,
+      "vector": true
+    },
+    "early_game_graphics_card": {
+      "vi": "Card đồ hoạ chơi game kiểu đầu thập niên 90",
+      "en": "An early 1990s computer graphics expansion card with green printed circuit board, exposed square graphics chip, rows of small memory chips, gold edge connector and metal VGA bracket, accompanied by a ",
+      "vector": true
     }
   },
   "cameos": {
