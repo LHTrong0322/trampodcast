@@ -300,6 +300,9 @@ def post(plan_path: Path):
     line = tiktok_handoff(plan, rel, st)
     if line:
         report.append(line)
+    elif not st.get("tiktok_vidiq_post") and (st.get("yt_id") or st.get("fb_id")):
+        when_tt = (y or {}).get("publish_at") or ""
+        report.append(f"🎵 TikTok (vidIQ): CHƯA ĐỒNG BỘ cho {plan.get('tag', '')} (cần đặt lịch cùng giờ YouTube {when_tt})")
     st.setdefault("comments_done", [])
     _state_path(plan_path).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
     if st.get("yt_id") or st.get("fb_id"):
@@ -511,8 +514,12 @@ def retime(plan_path: Path):
                           data={"access_token": tok, "scheduled_publish_time": str(fb["publish_unix"])}, timeout=60)
         when = datetime.fromtimestamp(fb["publish_unix"], timezone.utc).isoformat()
         report.append(f"Facebook: {'dời lịch sang ' + when if r.ok else 'lỗi ' + r.text[:200]} id {st['fb_id']}")
+    if st.get("tiktok_vidiq_post") and y.get("publish_at"):
+        report.append(f"🎵 TikTok (vidIQ): CẦN DỜI bài {st['tiktok_vidiq_post']} sang {y['publish_at']} (giờ VN +7)")
     for line in report:
         print("KẾT QUẢ:", line, flush=True)
+    if report:
+        _tg("🕒 ĐÃ DỜI LỊCH " + plan.get("tag", "") + "\n" + "\n".join(report))
 
 
 if __name__ == "__main__":

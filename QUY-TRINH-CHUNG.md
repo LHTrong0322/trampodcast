@@ -206,6 +206,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm.
 - Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
+- Đồng bộ TikTok (luật 12/12 Trọng chốt): LUÔN LUÔN đồng bộ TikTok (qua vidIQ, tài khoản `_000rBMsglcGS3J4706N717ICAW4au_F7cIu`, mã bài lưu vào `tiktok_vidiq_post` trong `scripts/posts/<tag>.state.json`) với MỌI thay đổi của YouTube (lên lịch mới cho cả video dài và Short, dời giờ, thay bản mới, xoá bài). AI nào không có kết nối vidIQ thì ghi ngay `CẦN CLAUDE` vào `PHOI-HOP.md` kèm mã bài + giờ mới và báo rõ cho Trọng.
 - Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).
 
 CỬA KHUNG (10/12, Trọng siết lại chiều 10/12 sau bản nháp NVIDIA "quá tệ"): tin Telegram bản nháp ghi kết quả bot chấm khung. Mở đầu bằng
