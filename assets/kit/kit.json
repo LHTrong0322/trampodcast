@@ -4056,6 +4056,60 @@
       "vi": "đống hộp NV1 ế",
       "en": "a pile of unsold dusty graphics card boxes with a falling sales arrow",
       "vector": true
+    },
+    "prop_chip_napkin_sketch": {
+      "vi": "bản phác chip vẽ tay trên khăn giấy",
+      "en": "a crumpled paper napkin with a hand-drawn sketch of a computer chip and circuit lines",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_retro_gpu_1993": {
+      "vi": "card đồ hoạ đời đầu những năm 1990 cạnh hộp",
+      "en": "a 1990s green graphics card next to its colorful retro box",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_h100_cluster": {
+      "vi": "dãy tủ máy chủ GPU trung tâm dữ liệu",
+      "en": "rows of dark data center server racks with glowing green lights",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "crowd_penguins_phones": {
+      "vi": "đám đông penguin cầm điện thoại",
+      "en": "a big crowd of penguins all holding smartphones, some with headsets and glasses",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "student_penguin_backpack": {
+      "vi": "penguin sinh viên đeo ba lô",
+      "en": "a young penguin student with gray hair, black jacket and a backpack, waving",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "dennys_wall_sign_vintage": {
+      "vi": "biển neon quán ăn kiểu Mỹ cổ",
+      "en": "a retro American diner neon sign that reads DINER with an arrow",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "founders_seed_money_pile": {
+      "vi": "cọc tiền và xu vốn khởi nghiệp",
+      "en": "stacks of dollar bills with gold coins, startup seed money",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_giant_5t_monument": {
+      "vi": "tháp vàng có mũi tên đi lên (mốc vốn hoá nghìn tỷ)",
+      "en": "a tall golden monument tower topped with an upward arrow, symbol of a record valuation",
+      "vector": true,
+      "src": "google_flow_1312"
+    },
+    "prop_three_golden_keys": {
+      "vi": "chùm ba chìa khoá vàng",
+      "en": "three golden skeleton keys on a ring",
+      "vector": true,
+      "src": "google_flow_1312"
     }
   },
   "cameos": {
