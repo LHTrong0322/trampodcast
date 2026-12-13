@@ -463,15 +463,13 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
         old = story["lines"][li]
         keep = [sh for sh in old["shots"] if _fixed(sh) and not sh.get("_intro")]
         shots = keep + (nl.get("shots") or [])
-        if plan.get("brand_intro"):   # 13/12: cú bắt đầu ở câu chào kênh bị intro phủ, không chấm
-            for j, sh in enumerate(shots):
-                if j and str(sh.get("at") or "").lower().startswith("chào mừng"):
-                    sh["_intro"] = True
         if keep and len(shots) > len(keep) and not shots[len(keep)].get("at"):   # cú sau thẻ chương phải có mốc chữ
             ws = old["text"].split()
             k = min(max(2, len(ws) // 3), max(0, len(ws) - 2))
             shots[len(keep)]["at"] = " ".join(ws[k:k + 2])
         out[li] = {**old, "shots": shots, **({"cameo": nl["cameo"]} if nl.get("cameo") else {})}
+        if plan.get("brand_intro"):   # 13/12: cú bị intro thương hiệu phủ, không chấm (tách cú nếu cần)
+            SB.mark_intro({"lines": [out[li]]})
     return out
 
 

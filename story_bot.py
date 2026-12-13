@@ -256,7 +256,9 @@ Số phần tử "lines" phải đúng bằng số câu đọc."""
 
 
 def hints_of(plan: dict) -> str:
-    out = [f"- \"{b.get('at', '')}\": {json.dumps({k: b[k] for k in ('type', 'value', 'label', 'source') if b.get(k)}, ensure_ascii=False)[:300]}"
+    # 13/12: giữ cả "text" (kế hoạch HÌNH của cú móc, vd Jensen trên sân khấu + dãy máy chủ + logo NVDA). Trước đây bỏ mất,
+    # nên vòng sửa mở đầu (story_review._redo gọi direct không truyền hints) đạo diễn lại mà không thấy kế hoạch đã duyệt.
+    out = [f"- \"{b.get('at', '')}\": {json.dumps({k: b[k] for k in ('type', 'value', 'label', 'text', 'source') if b.get(k)}, ensure_ascii=False)[:360]}"
            for b in plan.get("hook_beats") or []]   # short mở bằng cú móc của video dài: cần thẻ số của cú móc
     for sec in plan.get("sections") or []:
         for b in sec.get("beats") or []:
@@ -571,12 +573,17 @@ def ensure_numbers(story: dict, as_label: bool = False) -> list[str]:
             items.append(it)
         scene = next((sh for sh in shots if sh.get("kind", "scene") == "scene" and sh.get("things")), None) if as_label else None
         if scene is not None:
+            # 13/12 lượt 3: mỗi số một nhãn chồng lên nhãn có sẵn thành chữ lộn xộn ("33 10 phút SỬ", bị chấm 5).
+            # Gộp các số thiếu thành MỘT nhãn ngắn (số + chữ đơn vị liền sau), đặt dưới nhãn đã có, không đè.
             labs = scene.setdefault("labels", [])
-            for k, (it, (tok, p)) in enumerate(zip(items, miss)):
-                lb = {"text": f"{it['big']} {it['text']}".strip()[:34], "x": 0.5, "y": 0.12 + 0.1 * (len(labs)), "color": it["color"]}
-                if k:
-                    lb["at"] = it["at"]
-                labs.append(lb)
+            parts = []
+            for tok, p in miss:
+                ws = text[p:].split()
+                unit = ws[1].strip(",.?!:;") if len(ws) > 1 and not any(ch.isdigit() for ch in ws[1]) else ""
+                parts.append(f"{tok} {unit}".strip())
+            ys = [float(lb.get("y", 0.12)) for lb in labs if isinstance(lb, dict)]
+            y = 0.14 if not ys else min(0.86, max(ys) + 0.13)
+            labs.append({"text": " · ".join(parts)[:30].upper(), "x": 0.5, "y": round(y, 2), "color": items[0]["color"], "_num": True})
             added += [tok for tok, _ in miss]
             continue
         host = next((sh for sh in shots if sh.get("kind") == "board" and len(sh.get("items") or []) + len(items) <= 3), None)
@@ -599,6 +606,42 @@ def ensure_numbers(story: dict, as_label: bool = False) -> list[str]:
         ln["shots"] = shots[:idx] + [board] + shots[idx:]
         added += [tok for tok, _ in miss]
     return added
+
+
+def mark_intro(story: dict) -> int:
+    """13/12: intro thương hiệu (avatar phù thuỷ) phủ kín màn hình từ chữ "Chào mừng mọi người" tới hết câu.
+    Đánh dấu _intro các cú hình nằm dưới intro để bot chấm và bot khán giả bỏ qua. Câu có chữ trước lời chào
+    (vd "Tên ông là Jensen Huang. Chào mừng...") mà đạo diễn chỉ đặt 1 cú cho cả câu thì tách thêm 1 cú bắt đầu
+    ở "Chào mừng" (bản sao cú cuối, bị intro phủ), để cú trước chỉ phải minh hoạ phần chữ trước lời chào.
+    NVIDIA lượt 3: câu 6 bị chấm 4 vì cảnh mascot vẫy tay cho cả câu. Trả số cú đã đánh dấu."""
+    import copy
+    n = 0
+    for ln in story.get("lines") or []:
+        low = str(ln.get("text") or "").lower()
+        g = low.find("chào mừng mọi người")
+        if g < 0:
+            continue
+        shots = ln.get("shots") or []
+        if not shots:
+            break
+        for j, sh in enumerate(shots):
+            at = str(sh.get("at") or "").lower()
+            pos = 0 if j == 0 else (low.find(at) if at else -1)
+            if pos >= g and not sh.get("_intro"):
+                sh["_intro"] = True
+                n += 1
+        if g > 0 and not any(sh.get("_intro") for sh in shots):
+            last = copy.deepcopy(next((sh for sh in reversed(shots) if sh.get("kind") != "subscribe"), shots[-1]))
+            last.update({"at": "Chào mừng", "_intro": True})
+            last.pop("_fixed", None)
+            for k in ("things", "labels"):   # mốc chữ bên trong cú gốc nằm trước lời chào, bỏ để không bật ngược thời gian
+                for x in last.get(k) or []:
+                    if isinstance(x, dict):
+                        x.pop("at", None)
+            shots.append(last)
+            n += 1
+        break
+    return n
 
 
 def lessons_note() -> str:

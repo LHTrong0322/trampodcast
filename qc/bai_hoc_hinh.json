@@ -2,11 +2,106 @@
  "ghi_chu": "Sổ bài học bot đạo diễn hình (Trọng duyệt 13/12/2026). Máy tự ghi sau mỗi lượt dựng có bot chấm. Bỏ 1 bài học sai: thêm chữ của nó vào bo_qua.",
  "bo_qua": [],
  "runs": [
-  {"id": "49009162022", "ngay": "13/12/2026", "video": "NVDA 10 phút, bản chính lượt 1", "tb_vong0": 5.7, "khung_duoi_chuan_vong0": 110,
-   "loi_khung": [["Phông studio dùng lặp lại nhiều lần, nhạt, không đúng bối cảnh câu đang đọc", 93], ["Câu nhắc tên công ty mà hình không có logo thật của công ty đó", 30], ["Mascot penguin chung chung thay cho nhân vật được nhắc trong câu", 20]],
-   "khan_gia_che": []},
-  {"id": "49072822388", "ngay": "13/12/2026", "video": "NVDA 10 phút, bản chính lượt 2", "tb_vong0": 7.07, "khung_duoi_chuan_vong0": 49, "hook_3s": 7.0,
-   "loi_khung": [["Câu nhắc tên công ty mà hình không có logo thật của công ty đó", 28], ["Dùng 1 ảnh/phông quá 3 lần trong video", 4], ["Đoạn mở đầu thiếu con số đắt nhất của câu hiện to trên hình", 2], ["Đoạn mở đầu dùng cảnh tĩnh chỉ có biển hiệu, thiếu nhân vật đang hành động", 1], ["Bảng trắng chỉ có con số, quá nhạt so với cảnh có người", 1], ["Mascot vẫy tay trên phông tĩnh, không liên quan câu đang đọc", 1]],
-   "khan_gia_che": [["Câu 1 chưa đủ sốc để dừng lướt: thiếu con số lớn và nhân vật chính ngay trên hình", 1]]}
+  {
+   "id": "49009162022",
+   "ngay": "13/12/2026",
+   "video": "NVDA 10 phút, bản chính lượt 1",
+   "tb_vong0": 5.7,
+   "khung_duoi_chuan_vong0": 110,
+   "loi_khung": [
+    [
+     "Phông studio dùng lặp lại nhiều lần, nhạt, không đúng bối cảnh câu đang đọc",
+     93
+    ],
+    [
+     "Câu nhắc tên công ty mà hình không có logo thật của công ty đó",
+     30
+    ],
+    [
+     "Mascot penguin chung chung thay cho nhân vật được nhắc trong câu",
+     20
+    ]
+   ],
+   "khan_gia_che": []
+  },
+  {
+   "id": "49072822388",
+   "ngay": "13/12/2026",
+   "video": "NVDA 10 phút, bản chính lượt 2",
+   "tb_vong0": 7.07,
+   "khung_duoi_chuan_vong0": 49,
+   "hook_3s": 7.0,
+   "loi_khung": [
+    [
+     "Câu nhắc tên công ty mà hình không có logo thật của công ty đó",
+     28
+    ],
+    [
+     "Dùng 1 ảnh/phông quá 3 lần trong video",
+     4
+    ],
+    [
+     "Đoạn mở đầu thiếu con số đắt nhất của câu hiện to trên hình",
+     2
+    ],
+    [
+     "Đoạn mở đầu dùng cảnh tĩnh chỉ có biển hiệu, thiếu nhân vật đang hành động",
+     1
+    ],
+    [
+     "Bảng trắng chỉ có con số, quá nhạt so với cảnh có người",
+     1
+    ],
+    [
+     "Mascot vẫy tay trên phông tĩnh, không liên quan câu đang đọc",
+     1
+    ]
+   ],
+   "khan_gia_che": [
+    [
+     "Câu 1 chưa đủ sốc để dừng lướt: thiếu con số lớn và nhân vật chính ngay trên hình",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "49077468670",
+   "ngay": "13/12/2026",
+   "video": "NVDA 10 phút, bản chính lượt 3",
+   "tb_vong0": 6.12,
+   "khung_duoi_chuan_vong0": 88,
+   "loi_khung": [
+    [
+     "Câu nhắc tên công ty mà hình không có logo thật của công ty đó",
+     8
+    ],
+    [
+     "Dùng 1 ảnh/phông quá 3 lần trong video",
+     8
+    ],
+    [
+     "Nhãn chữ đè chồng lên nhau thành chữ lộn xộn, đọc không ra",
+     1
+    ],
+    [
+     "Đoạn mở đầu thiếu nhân vật đang hành động, chỉ có đồ vật tĩnh",
+     3
+    ],
+    [
+     "Biển hiệu quán ăn để trống, không có tên quán được nhắc trong câu",
+     1
+    ],
+    [
+     "Thiếu nhãn tên khi nhắc nhiều người cùng lúc (ai là ai)",
+     1
+    ]
+   ],
+   "khan_gia_che": [
+    [
+     "Câu 1 chưa đủ sốc để dừng lướt: thiếu con số lớn và nhân vật chính ngay trên hình",
+     1
+    ]
+   ]
+  }
  ]
 }

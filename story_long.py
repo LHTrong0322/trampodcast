@@ -158,11 +158,8 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         print(f"Dùng khung hình bản nháp đã duyệt ({len(story['lines'])} câu), không đạo diễn lại", flush=True)
     else:
         story, marks = direct_long(plan, ask)
-        if plan.get("brand_intro"):   # 13/12: cú hình bắt đầu ở câu chào kênh bị intro phủ, bot chấm bỏ qua (NVIDIA câu 6 bị chấm 4 oan)
-            for ln in story["lines"]:
-                for j, sh in enumerate(ln.get("shots") or []):
-                    if j and str(sh.get("at") or "").lower().startswith("chào mừng"):
-                        sh["_intro"] = True
+        if plan.get("brand_intro"):   # 13/12: cú hình bị intro thương hiệu phủ, bot chấm bỏ qua (NVIDIA câu 6 bị chấm 4 oan)
+            SB.mark_intro(story)
         import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
         story = RV.review(plan, story, WIDE, out_dir / "review-long")
         print(RV.summary(story), flush=True)

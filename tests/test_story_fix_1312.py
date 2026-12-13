@@ -59,3 +59,41 @@ def test_cau_nhac_jensen_thay_mascot():
 def test_cu_intro_che_khong_cham():
     assert RV._fixed({"kind": "scene", "_intro": True})
     assert not RV._fixed({"kind": "scene"})
+
+
+def test_open_numbers_one_label_below_existing():
+    """Lượt 3: nhãn số đè lên nhãn có sẵn thành chữ lộn xộn. Gộp thành 1 nhãn, đặt dưới nhãn cũ."""
+    st = {"lines": [{"text": "Đây là 33 năm của Nvidia trong 10 phút.", "shots": [
+        {"kind": "scene", "set": "set_x", "things": [{"id": "p1", "x": 0.5, "y": 0.6}],
+         "labels": [{"text": "LỊCH SỬ NVIDIA", "x": 0.5, "y": 0.2}]}]}]}
+    SB.ensure_numbers(st, as_label=True)
+    labs = st["lines"][0]["shots"][0]["labels"]
+    assert len(labs) == 2
+    assert labs[1]["text"] == "33 NĂM · 10 PHÚT"
+    assert labs[1]["y"] > labs[0]["y"] + 0.1
+    assert "–" not in labs[1]["text"] and "—" not in labs[1]["text"]
+
+
+def test_mark_intro_splits_greeting_line():
+    """Lượt 3: câu 6 chỉ có 1 cú cho cả câu, phần chào kênh bị chấm. Tách 1 cú ở "Chào mừng" bị intro phủ."""
+    st = {"lines": [{"text": "Tên ông là Jensen Huang. Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+                     "shots": [{"kind": "scene", "set": "set_a", "things": [{"id": "p", "at": "Jensen"}]}]}]}
+    assert SB.mark_intro(st) == 1
+    shots = st["lines"][0]["shots"]
+    assert len(shots) == 2 and not shots[0].get("_intro")
+    assert shots[1]["_intro"] and shots[1]["at"] == "Chào mừng" and "at" not in shots[1]["things"][0]
+    assert RV._fixed(shots[1]) and not RV._fixed(shots[0])
+    assert SB.mark_intro(st) == 0   # chạy lại không tách thêm
+
+
+def test_mark_intro_marks_shots_after_greeting():
+    st = {"lines": [{"text": "Tên ông là Jensen Huang. Chào mừng mọi người đã quay trở lại.",
+                     "shots": [{"kind": "scene", "set": "a"}, {"kind": "scene", "set": "b", "at": "mọi người"}]}]}
+    SB.mark_intro(st)
+    assert [bool(s.get("_intro")) for s in st["lines"][0]["shots"]] == [False, True]
+
+
+def test_hints_keep_hook_visual_plan():
+    """Vòng sửa mở đầu phải thấy kế hoạch HÌNH của cú móc đã duyệt."""
+    plan = {"hook_beats": [{"at": "chip AI", "type": "statement", "text": "HÌNH: Jensen trên sân khấu, logo NVDA"}]}
+    assert "Jensen trên sân khấu" in SB.hints_of(plan)
