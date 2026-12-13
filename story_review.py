@@ -478,7 +478,7 @@ def council(plan: dict, notes: list[str], wide: bool) -> str:
     talk, plans, need, agreed = "", [], [], False
     try:
         for t in range(COUNCIL_TALKS):
-            res = SB._ask(COUNCIL_PLAN.format(notes=txt, talk=talk, sets=sets))
+            res = SB.ask_director(COUNCIL_PLAN.format(notes=txt, talk=talk, sets=sets))
             plans = [x for x in (res or {}).get("plans") or [] if isinstance(x, dict)]
             need = [x for x in (res or {}).get("need") or [] if isinstance(x, dict) and x.get("id")]
             if not plans:
@@ -501,6 +501,8 @@ def council(plan: dict, notes: list[str], wide: bool) -> str:
             drawn = SB.draw_wanted(need, wide=wide)
             if drawn:
                 log(f"   Vẽ mới theo kế hoạch: {', '.join(drawn)}")
+            else:
+                log(f"   Món cần vẽ thêm bằng Google Flow (lượt sau): {', '.join(str(n.get('id')) for n in need)}")
         except Exception as ex:
             log(f"   ! không vẽ được món mới theo kế hoạch ({str(ex)[:120]})")
     return ("\nKẾ HOẠCH ĐÃ " + ("CHỐT VỚI BOT CHẤM" if agreed else "BÀN VỚI BOT CHẤM (theo bản cuối)")
@@ -865,6 +867,12 @@ def summary(story: dict) -> str:
     import story_bot as SB
     miss = f". THIẾU LOGO: {', '.join(SB.MISSING_LOGOS)} (gửi PNG vào assets/logos)" if SB.MISSING_LOGOS else ""
     drawn = f". Máy vẽ thêm: {', '.join(SB._DRAWN)}" if SB._DRAWN else ""
+    try:
+        fw = Path("out") / SB.FLOW_WANT
+        n_flow = len(json.loads(fw.read_text(encoding="utf-8"))) if fw.exists() else 0
+    except Exception:
+        n_flow = 0
+    drawn += f". Cần vẽ bằng Google Flow: {n_flow} món" if n_flow else ""
     ar = story.get("audience_review") or {}
     ar_txt = f". Khán giả khó tính: {ar.get('score', '?')}/10" + (f" ({'; '.join(ar['issues'])})" if ar.get("issues") else " (đạt)")
     done = [x for x in h[1:] if not x.get("error")]

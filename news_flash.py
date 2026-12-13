@@ -249,11 +249,12 @@ def is_dialogue(cfg: dict | None = None) -> bool:
     return str(ncfg(cfg or V.load_cfg()).get("format", "insight")).strip() == "dialogue"
 
 
-def ask_json(prompt: str) -> dict:
-    """Trọng 11/12: Claude viết trước -> lỗi thì chuyển ngay sang Gemini (xoay vòng toàn bộ 10 key) -> cuối cùng mới thử Codex GPT."""
+def ask_json(prompt: str, claude: bool = True) -> dict:
+    """Trọng 11/12: Claude viết trước -> lỗi thì chuyển ngay sang Gemini (xoay vòng toàn bộ 10 key) -> cuối cùng mới thử Codex GPT.
+    claude=False (Trọng 13/12: "không dùng claude làm bot đạo diễn nữa vì tốn quá nhiều credit"): chỉ Gemini rồi GPT."""
     # Trọng 13/12: AI_GEMINI_FIRST=1 (bật ở dialogue-render.yml) = xoay hết key Gemini trước, hết lượt cả loạt mới tới Claude
     gem_first = os.getenv("AI_GEMINI_FIRST") == "1"
-    has_claude = bool(os.getenv("CLAUDE_CODE_OAUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY"))
+    has_claude = claude and bool(os.getenv("CLAUDE_CODE_OAUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY"))
     if has_claude and not gem_first:
         try:
             import script_review as SR
@@ -299,7 +300,7 @@ def ask_json(prompt: str) -> dict:
         if _try == 0:
             import time as _time
             _time.sleep(15)
-    raise last_ex or RuntimeError("Cả Claude, Gemini và GPT đều lỗi khi viết/đạo diễn JSON")
+    raise last_ex or RuntimeError(("Cả Claude, Gemini và GPT" if has_claude else "Cả Gemini và GPT") + " đều lỗi khi viết/đạo diễn JSON")
 
 
 def write_script(post: dict, did: str, notes: list[str] | None = None) -> dict:

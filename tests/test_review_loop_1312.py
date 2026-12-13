@@ -101,6 +101,7 @@ def test_hop_dao_dien_va_bot_cham(monkeypatch):
         return answers.pop(0)
     drawn = []
     monkeypatch.setattr(SB, "_ask", ask)
+    monkeypatch.setattr(SB, "ask_director", ask)
     monkeypatch.setattr(SB, "draw_wanted", lambda need, wide=False: drawn.extend(n["id"] for n in need) or drawn)
     monkeypatch.setattr(RV.S, "load_kit", lambda: {"sets": {"office": {}}})
     out = RV.council({}, ['Câu 1 đọc: "abc"', "Câu 1 bị chấm 5/10"], True)
@@ -119,3 +120,36 @@ def test_noi_tiep_bo_qua_cau_the_chuong_may_viet():
                        {"text": f"{chap}.", "shots": [SL.chapter_board(0, 1, chap)]},
                        {"text": "Năm 1993 ba kỹ sư mở công ty.", "shots": [{"kind": "scene"}]}]}
     assert SL.usable_resume(plan, story)
+
+
+def test_dao_dien_khong_dung_claude(monkeypatch):
+    """Trọng 13/12: không dùng Claude làm bot đạo diễn (tốn credit). Hết Gemini thì sang GPT, không gọi Claude."""
+    import news_flash as NF
+    import script_review as SR
+    import story_bot as SB
+    called = []
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "x")
+    monkeypatch.setenv("AI_GEMINI_FIRST", "1")
+    for k in ["INSIGHT_GEMINI_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEYS"] + [f"GEMINI_API_KEY{i}" for i in range(2, 10)]:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(SR, "run_claude", lambda *a, **k: called.append("claude") or {"lines": []})
+    import ai_image as AI
+    monkeypatch.setattr(AI, "codex_text", lambda p: called.append("gpt") or '{"lines": [1]}')
+    assert SB.ask_director("x") == {"lines": [1]}
+    assert called == ["gpt"]
+    assert SB.direct.__defaults__ is not None
+
+
+def test_mon_thieu_ghi_danh_sach_ve_flow_khong_ve_codex(monkeypatch, tmp_path):
+    import story_bot as SB
+    import draw_kit as DK
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "out").mkdir()
+    monkeypatch.delenv("STORY_DRAW_ENGINE", raising=False)
+    monkeypatch.setattr(SB.S, "load_kit", lambda: {"props": {"co_san": {}}, "sets": {}})
+    monkeypatch.setattr(DK, "draw_new", lambda *a, **k: (_ for _ in ()).throw(AssertionError("không được vẽ Codex")))
+    got = SB.draw_wanted([{"id": "set dennys booth", "kind": "set", "vi": "quán", "en": "diner"},
+                          {"id": "co_san", "kind": "prop"}])
+    assert got == []
+    want = json.loads((tmp_path / "out" / SB.FLOW_WANT).read_text(encoding="utf-8"))
+    assert [w["id"] for w in want] == ["set_dennys_booth"]

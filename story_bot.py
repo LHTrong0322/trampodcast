@@ -272,6 +272,12 @@ def _ask(prompt: str) -> dict:
     return NF.ask_json(prompt)
 
 
+def ask_director(prompt: str) -> dict:
+    """Trọng 13/12: "sau không dùng claude làm bot đạo diễn nữa vì tốn quá nhiều credit": đạo diễn chỉ Gemini (xoay key) rồi GPT."""
+    import news_flash as NF
+    return NF.ask_json(prompt, claude=False)
+
+
 _FB_USED: dict[str, int] = {}   # 13/12: đếm phông/món thay thế đã dùng trong lượt dựng, để xoay vòng không lặp
 _FB_STOP = {"set", "prop", "v", "the", "a", "of", "and", "with", "pudgy", "new", "old", "big", "small",
             "room", "hall", "interior", "background", "scene", "in", "on", "at", "for"}
@@ -659,7 +665,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
     """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ.
     Mặc định: short thứ n của kế hoạch, khung dọc, kết bằng cảnh like + đăng ký kênh.
     Video dài (story_long.py): truyền text từng phần, wide=True, cta=False, extra = dặn riêng cho phần đó."""
-    ask = ask or _ask
+    ask = ask or ask_director
     redo = lines is not None   # bot chấm khung gọi làm lại vài câu: không ghi nhật ký cảnh (đã ghi cả video lúc đầu)
     if cta is None:
         cta = text is None
@@ -977,7 +983,39 @@ def logo_note(lines: list[str]) -> str:
     return ("\n\nDỰ ÁN ĐƯỢC NHẮC (hình của câu đó phải có logo thật, làm icon bảng hoặc món trong cảnh):\n" + "\n".join(hits[:20])) if hits else ""
 
 
+FLOW_WANT = "can-ve-flow.json"
+
+
+def flow_wanted(want: list[dict]) -> list[dict]:
+    """Trọng 13/12 ("thiếu cái nào thì vẽ tiếp với google flow nhé, codex tôi thấy vẽ hơi kém"): món thiếu KHÔNG vẽ bằng Codex,
+    ghi vào out/can-ve-flow.json để Claude vẽ bằng Google Flow (trên Chrome của Trọng) rồi thêm vào kho cho lượt sau.
+    Trả danh sách đã gộp (không trùng id)."""
+    out_dir = Path("out") if Path("out").is_dir() else Path(".")
+    f = out_dir / FLOW_WANT
+    try:
+        have = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    except Exception:
+        have = []
+    kit = S.load_kit()
+    ids = {str(x.get("id")) for x in have}
+    for w in want:
+        wid = re.sub(r"[^a-z0-9_]", "", re.sub(r"[\s-]+", "_", str(w.get("id", "")).strip().lower()))[:40]
+        if not wid or wid in ids or wid in (kit.get("props") or {}) or wid in (kit.get("sets") or {}):
+            continue
+        ids.add(wid)
+        have.append({"id": wid, "kind": w.get("kind", "prop"), "vi": w.get("vi", ""), "en": w.get("en", "")})
+    try:
+        f.write_text(json.dumps(have, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception:
+        pass
+    return have
+
+
 def draw_wanted(want: list[dict], wide: bool = False) -> list[str]:
+    if os.getenv("STORY_DRAW_ENGINE", "flow") != "codex":   # Trọng 13/12: vẽ bằng Google Flow, không Codex
+        if want:
+            flow_wanted(want)
+        return []
     import draw_kit as DK
     left = DK.MAX_NEW - len(_DRAWN)
     if left <= 0 or not DK.can_draw():

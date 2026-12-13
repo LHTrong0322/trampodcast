@@ -262,6 +262,7 @@ jobs:
             out/short*.mp4
             out/hinh-short*.json
             out/hinh-long.json
+            out/can-ve-flow.json
             out/render.log
           retention-days: 14
 
