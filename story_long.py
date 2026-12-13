@@ -184,6 +184,12 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
                 if plan.get(k):
                     story[k] = plan[k]
             print(f"Dựng nối tiếp khung lượt trước ({len(story['lines'])} câu), chỉ chấm và sửa câu chưa đạt", flush=True)
+            try:   # luật máy mới (logo, người, nhóm người) áp luôn lên khung cũ, không cần đạo diễn lại
+                put = SB.ensure_people(story) + SB.ensure_groups(story, plan.get("title", "")) + SB.ensure_logos(story)
+                if put:
+                    print(f"   + máy gắn nhân vật/nhóm/logo còn thiếu trên khung cũ: {put} chỗ", flush=True)
+            except Exception as ex:
+                print(f"   ! không gắn được nhân vật/logo trên khung cũ ({str(ex)[:120]})", flush=True)
         else:
             if resume:
                 print("Khung lượt trước lệch lời kịch bản hiện tại, đạo diễn lại từ đầu", flush=True)

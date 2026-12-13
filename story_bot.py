@@ -716,7 +716,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                        "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])
             continue
         story, dropped = _clean(story)
-        put = ensure_people(story) + ensure_logos(story)
+        put = ensure_people(story) + ensure_groups(story, ctx_text) + ensure_logos(story)
         if put:
             print(f"   + máy gắn nhân vật/logo còn thiếu: {put} chỗ", flush=True)
         nums = ensure_numbers(story, as_label=open_block)
@@ -837,6 +837,46 @@ def ensure_people(story: dict) -> int:
             name = PEOPLE_NAME.get(fam)
             if name and not any(name.lower() in str(lb.get("text", "")).lower() for lb in sc.get("labels") or []):
                 sc.setdefault("labels", []).append({"text": name, "x": x, "y": 0.3, "color": "#FFC93C"})
+            n += 1
+    return n
+
+
+# 13/12 (NVIDIA lượt 4, mở đầu câu 5 bị chấm 6: "Một trong 3 người..." mà hình chỉ có Jensen):
+# câu nhắc cả nhóm người thì hình phải có đủ nhóm. (chủ đề, cụm chữ nhắc nhóm, các món đã đủ nhóm, món thêm vào, nhãn)
+SHOW_GROUPS = [
+    ("nvidia", ("3 người", "ba người", "3 kỹ sư", "ba kỹ sư", "3 nhà sáng lập", "ba nhà sáng lập", "3 người sáng lập"),
+     ("pudgy_v_three_founders", "pudgy_v_founders_3", "nvidia_founders_labeled_trio", "founders_diner_meeting",
+      "founders_graphics_prototype", "founders_chris_curtis", "chris_malachowsky", "curtis_priem"),
+     ("founders_chris_curtis",), "Chris Malachowsky và Curtis Priem"),
+]
+
+
+def ensure_groups(story: dict, ctx: str = "") -> int:
+    """Câu nhắc nhóm người (vd "3 kỹ sư", "một trong 3 người") mà hình không có món nào thể hiện nhóm đó thì máy thêm
+    các thành viên còn lại vào cảnh đầu tiên, phía phải, kèm nhãn tên. Chỉ áp khi video đúng chủ đề (ctx hoặc lời có tên chủ đề)."""
+    kit = S.load_kit()
+    whole = (ctx + " " + " ".join(ln.get("text", "") for ln in story.get("lines") or [])).lower()
+    n = 0
+    for topic, words, have, add, name in SHOW_GROUPS:
+        if topic not in whole:
+            continue
+        for ln in story.get("lines") or []:
+            low = ln.get("text", "").lower()
+            if not any(w in low for w in words):
+                continue
+            shots = ln.get("shots") or []
+            if any(i in have for sh in shots for i in _ids_in(sh)):
+                continue
+            sc = next((sh for sh in shots if sh.get("kind", "scene") == "scene" and not sh.get("_intro")), None)
+            ids = [a for a in add if a in kit["props"] and (S.KIT / "props" / f"{a}.png").exists()]
+            if sc is None or not ids:
+                continue
+            things = sc.setdefault("things", [])
+            for k, a in enumerate(ids):
+                things.append({"id": a, "x": round(0.76 - 0.14 * k, 2), "y": 0.94, "h": 0.5, "anim": "pop", "idle": "breathe"})
+            labs = sc.setdefault("labels", [])
+            ys = [float(lb.get("y", 0.12)) for lb in labs if isinstance(lb, dict)]
+            labs.append({"text": name, "x": 0.76, "y": round(min(0.86, max(ys) + 0.13) if ys else 0.3, 2), "color": "#FFC93C"})
             n += 1
     return n
 

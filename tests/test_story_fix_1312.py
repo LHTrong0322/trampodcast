@@ -131,3 +131,16 @@ def test_logos_on_split_board_and_chapter_card_lines():
     for ln in st["lines"]:
         assert "logo/NVDA" in json.dumps(ln["shots"]), ln["text"]
     assert "logo/NVDA" not in json.dumps(st["lines"][0]["shots"][0])   # thẻ chương giữ nguyên
+
+
+def test_group_mentioned_gets_whole_group():
+    """Lượt 4: "Một trong 3 người, hồi tuổi teen, từng đứng rửa bát" chỉ có Jensen, bị chấm 6. Máy thêm 2 người còn lại."""
+    st = {"lines": [{"text": "Một trong 3 người, hồi tuổi teen, từng đứng rửa bát cho chính chuỗi quán ấy.",
+                     "shots": [{"kind": "scene", "set": "set_dennys_kitchen", "things": [{"id": "young_jensen_dishwasher", "x": 0.35}]}]}]}
+    assert SB.ensure_groups(st, "Tóm tắt Nvidia trong 10 phút") == 1
+    sc = st["lines"][0]["shots"][0]
+    assert "founders_chris_curtis" in [t["id"] for t in sc["things"]]
+    assert any("Chris Malachowsky" in lb["text"] for lb in sc["labels"])
+    assert SB.ensure_groups(st, "Tóm tắt Nvidia") == 0   # đã đủ nhóm thì thôi
+    other = {"lines": [{"text": "Có 3 người cùng góp vốn.", "shots": [{"kind": "scene", "set": "a", "things": []}]}]}
+    assert SB.ensure_groups(other, "Warren Buffett") == 0   # video chủ đề khác không đụng
