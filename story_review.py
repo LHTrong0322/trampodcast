@@ -498,6 +498,7 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
     best = {li: _line_score(items, li) for li in {x["line"] for x in items}}
     history = [{"round": 0, "avg": round(first, 2), "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]}
                                                           for x in items if x["score"] < PASS]}]
+    history[0]["aud"] = [str(f.get("why") or "") for f in aud0.get("luot_qua") or [] if isinstance(f, dict)]
     import time
     t0 = time.monotonic()
     # 11/12: OPEN_ROUNDS lượt đầu chỉ sửa đoạn mở đầu, rồi mới tới ROUNDS vòng sửa chung (bỏ lượt mở đầu nếu ROUNDS=0 = chỉ chấm)
@@ -555,6 +556,12 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
                        "open_low": sorted(li + 1 for li, v in best.items() if li in opn and v < PASS_OPEN),
                        "min": min(best.values()), "history": history}
     story["audience_review"] = audience_review(plan, story)
+    try:   # Trọng 13/12: sổ bài học, lỗi vòng 0 của lượt này để bot đạo diễn tránh ở video sau
+        import bai_hoc as BH
+        if BH.record(story, plan.get("title", "")):
+            log("   Đã ghi sổ bài học (qc/bai_hoc_hinh.json)")
+    except Exception as ex:
+        log(f"   ! không ghi được sổ bài học ({str(ex)[:120]})")
     ok, why = gate(story)
     story["review"]["gate"] = "ĐẠT" if ok else "CHƯA ĐẠT"
     if not ok:

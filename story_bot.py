@@ -601,6 +601,15 @@ def ensure_numbers(story: dict, as_label: bool = False) -> list[str]:
     return added
 
 
+def lessons_note() -> str:
+    """Trọng 13/12: sổ bài học (qc/bai_hoc_hinh.json), lỗi bot chấm và khán giả hay trừ ở các video trước. Lỗi thì bỏ qua."""
+    try:
+        import bai_hoc as BH
+        return BH.note()
+    except Exception:
+        return ""
+
+
 def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool = False, hints: str | None = None,
            title: str | None = None, cta: bool | None = None, extra: str = "", lines: list[str] | None = None,
            open_block: bool = False) -> dict:
@@ -633,7 +642,7 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                                     title=title or plan.get("short_title") or shr.get(str(i_sec)) or shr.get(i_sec) or plan.get("title", ""),
                                     new_rule=new_rule(),
                                     lines="\n".join(f"{k}. {t}" for k, t in enumerate(lines, 1))) + logo_note(lines) + people_note(lines) \
-        + (f"\n\nDẶN RIÊNG:\n{extra}" if extra else "")
+        + lessons_note() + (f"\n\nDẶN RIÊNG:\n{extra}" if extra else "")
     err_note = ""
     for attempt in range(5):
         res = ask(prompt + err_note)
