@@ -36,6 +36,9 @@ REDO_MAX = int(os.getenv("STORY_REDO_MAX", "30"))          # 11/12: mỗi vòng 
 BUDGET_MIN = float(os.getenv("STORY_REVIEW_MINUTES", "150"))   # 11/12: quá giờ này thì dừng vòng sửa, giữ khung tốt nhất, để kịp đọc giọng + dựng
 
 
+LINE_TRIES = int(os.getenv("STORY_LINE_TRIES", "3"))   # 13/12: hết vòng chung, mỗi câu còn dưới chuẩn được sửa riêng thêm tối đa 3 lần
+LINE_BATCH = 6     # 13/12: mỗi lượt sửa từng câu gom tối đa 6 câu (mỗi câu nhận/bỏ riêng), đỡ tốn lượt gọi bot
+AUD_TRIES = int(os.getenv("STORY_AUD_TRIES", "2"))   # 13/12: khán giả chê hook/giữ chân thì sửa riêng câu mở đầu bị chê, tối đa 2 lần
 OPEN_ROUNDS = int(os.getenv("STORY_OPEN_ROUNDS", "3"))   # 11/12: lượt sửa RIÊNG đoạn mở đầu (chỉ ~9 câu, rẻ) chạy trước các vòng sửa chung
 
 
@@ -93,7 +96,7 @@ CHẤM từng khung 1 đến 10:
 - GIÁ TRỊ (Trọng 04/12, không tính vào điểm): mỗi khung ghi "value": "high" nếu người xem cần đọc kịp (thẻ số, so sánh, ý chính),
   "low" nếu chỉ minh hoạ phụ hoặc nhắc lại ý khung trước đã có, "none" nếu không thêm gì (vd nhãn chép lại điều vừa nói, cảnh trùng ý
   với thẻ số ngay trước). Máy giữ khung high ít nhất 4 giây, khung low lướt 2,5 giây, khung none bị bỏ.
-{no_logo}Từ {pass_} điểm là đạt. Khung dưới {pass_}: ghi "issue" (sai gì, cụ thể) và "fix" (nên đặt hình gì: người, vật, logo/<MÃ>, nhãn chữ gì).
+{no_logo}Từ {pass_} điểm là đạt (khung [MỞ ĐẦU] từ {pass_open}). MỌI khung dưới chuẩn của nó (khung [MỞ ĐẦU] dưới {pass_open}, khung khác dưới {pass_}) BẮT BUỘC ghi "issue" (thiếu gì, sai gì, cụ thể) và "fix" (thêm hoặc đổi đúng món gì: người, vật, logo/<MÃ>, nhãn chữ gì). Khung [MỞ ĐẦU] được 8 thì phải nói rõ còn thiếu gì để lên 9, không được để trống.
 Nếu bộ tranh thiếu hẳn món cần (người, vật cụ thể), ghi vào "need" để máy vẽ thêm.
 
 Chỉ in ra JSON: {{"frames": [{{"k": 1, "score": 8, "value": "high", "issue": "", "fix": ""}}], "need": [{{"id": "buffett_wife", "kind": "person|prop", "vi": "...", "en": "..."}}]}}
@@ -359,6 +362,11 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
         except (TypeError, ValueError):
             x["score"] = float(PASS)   # không chấm khung này thì coi như đạt, không sửa mò
         x["issue"], x["fix"] = str(f.get("issue") or ""), str(f.get("fix") or "")
+        # 13/12 (NVIDIA lượt 5): khung mở đầu 8 điểm mà không có lý do, đạo diễn sửa mò, 3 vòng sửa mở đầu không cứu được câu nào
+        if not x["issue"].strip() and x["score"] < need_of(story, x["line"]):
+            x["issue"] = "Chưa đủ sức hút cho đoạn mở đầu (bot chấm không ghi lý do)"
+            x["fix"] = x["fix"] or ("giữ khung này, làm chữ đắt nhất của câu (con số, tên lớn) to rõ hơn, nhân vật chính đang hành động, "
+                                    "đủ logo và nhãn tên; bớt chữ phụ cho gọn")
         v = str(f.get("value") or "").lower()
         if v in ("high", "low", "none"):   # ghi mức giá trị vào cú hình: lúc dựng máy giữ lâu, lướt nhanh hoặc bỏ theo đó
             story["lines"][x["line"]]["shots"][x["shot"]]["value"] = v
@@ -430,6 +438,76 @@ def _line_score(items: list[dict], li: int) -> float:
     return min(s) if s else 10.0
 
 
+COUNCIL_PLAN = """Bạn là ĐẠO DIỄN HÌNH của kênh "Smart Penguin Insights" (video kể chuyện bằng tranh penguin vẽ tay, giọng đọc ngoài khung).
+Các câu dưới đây bị BIÊN TẬP VIÊN HÌNH (bot chấm) và khán giả chấm CHƯA ĐẠT. Lời đọc đã duyệt, không sửa được, chỉ sửa HÌNH.
+TRƯỚC KHI DỰNG LẠI, hãy suy nghĩ và LÊN KẾ HOẠCH cho từng câu, để bot chấm duyệt trước:
+{notes}
+{talk}
+Phông có sẵn trong kho (dùng đúng mã): {sets}
+Mỗi kế hoạch nói rõ: phông (mã có sẵn, hoặc phông MỚI cần vẽ nếu kho không có bối cảnh đúng), nhân vật nào đang LÀM GÌ, đạo cụ,
+logo thật (logo/<MÃ>), chữ to trên hình (con số, tên lớn), và vì sao kế hoạch này sửa đúng lời chê. Không lặp lại cảnh cũ bị chê.
+Phông, người, vật chưa có trong kho thì ghi vào "need" (kind: set, person hoặc prop) để máy vẽ mới trước khi dựng.
+Chỉ in JSON: {{"plans": [{{"n": 1, "set": "...", "action": "...", "things": ["..."], "big_text": "...", "why": "..."}}],
+"need": [{{"id": "set_dennys_booth", "kind": "set", "vi": "...", "en": "..."}}]}}"""
+
+COUNCIL_CHECK = """Bạn là BIÊN TẬP VIÊN HÌNH CỰC KỲ KHÓ TÍNH đã chấm các câu này chưa đạt. Đạo diễn vừa đưa kế hoạch sửa. Duyệt TỪNG kế hoạch
+theo đúng luật chấm của bạn (đúng nghĩa câu, đủ người/logo/con số được nhắc, cảnh có nhân vật hành động, không nhạt, không lặp,
+không nhồi chữ ở 3 giây đầu). Kế hoạch chưa đủ để lên chuẩn thì "ok": false và ghi "note" cụ thể cần đổi gì.
+Lời chê ban đầu:
+{notes}
+Kế hoạch của đạo diễn:
+{plans}
+Chỉ in JSON: {{"review": [{{"n": 1, "ok": true, "note": ""}}]}}"""
+
+COUNCIL_TALKS = int(os.getenv("STORY_COUNCIL_TALKS", "2"))   # số lần đạo diễn và bot chấm trao đổi kế hoạch trước khi dựng lại
+
+
+def council(plan: dict, notes: list[str], wide: bool) -> str:
+    """Trọng 13/12: "bot đạo diễn + bot chấm điểm phải có liên kết với nhau, sau đoạn bị lỗi phải cùng ngồi với nhau đề feedback
+    + lên kế hoạch để cùng nhau done task đó". Đạo diễn lên kế hoạch từng câu chưa đạt, bot chấm duyệt và góp ý (bằng chữ, rẻ),
+    tối đa COUNCIL_TALKS lần; món/phông mới trong kế hoạch được vẽ trước. Trả đoạn dặn đạo diễn dựng theo kế hoạch đã chốt
+    ("" nếu không họp được, vòng sửa chạy như cũ)."""
+    if not notes or COUNCIL_TALKS <= 0 or os.getenv("STORY_COUNCIL", "1") == "0":
+        return ""
+    import story_bot as SB
+    try:
+        sets = ", ".join(sorted(S.load_kit().get("sets") or {})[:220])
+    except Exception:
+        sets = ""
+    txt = "\n".join(notes)
+    talk, plans, need, agreed = "", [], [], False
+    try:
+        for t in range(COUNCIL_TALKS):
+            res = SB._ask(COUNCIL_PLAN.format(notes=txt, talk=talk, sets=sets))
+            plans = [x for x in (res or {}).get("plans") or [] if isinstance(x, dict)]
+            need = [x for x in (res or {}).get("need") or [] if isinstance(x, dict) and x.get("id")]
+            if not plans:
+                return ""
+            chk = SB._ask(COUNCIL_CHECK.format(notes=txt, plans=json.dumps(plans, ensure_ascii=False)[:6000]))
+            bad = [r for r in (chk or {}).get("review") or [] if isinstance(r, dict) and r.get("ok") is False]
+            log(f"   Họp đạo diễn + bot chấm (lần {t + 1}): {len(plans)} kế hoạch, bot chấm duyệt {len(plans) - len(bad)}"
+                + (f", góp ý câu {', '.join(str(r.get('n')) for r in bad)}" if bad else ""))
+            if not bad:
+                agreed = True
+                break
+            talk = ("BOT CHẤM ĐÃ ĐỌC KẾ HOẠCH TRƯỚC CỦA BẠN VÀ GÓP Ý, sửa kế hoạch theo góp ý này:\n"
+                    + "\n".join(f"Câu {r.get('n')}: {r.get('note', '')}" for r in bad)
+                    + "\nKế hoạch trước: " + json.dumps(plans, ensure_ascii=False)[:4000])
+    except Exception as ex:
+        log(f"   ! họp đạo diễn + bot chấm lỗi ({str(ex)[:200]}), sửa như cũ")
+        return ""
+    if need:
+        try:
+            drawn = SB.draw_wanted(need, wide=wide)
+            if drawn:
+                log(f"   Vẽ mới theo kế hoạch: {', '.join(drawn)}")
+        except Exception as ex:
+            log(f"   ! không vẽ được món mới theo kế hoạch ({str(ex)[:120]})")
+    return ("\nKẾ HOẠCH ĐÃ " + ("CHỐT VỚI BOT CHẤM" if agreed else "BÀN VỚI BOT CHẤM (theo bản cuối)")
+            + ", DỰNG ĐÚNG THEO KẾ HOẠCH NÀY cho từng câu (số câu như danh sách trên):\n"
+            + json.dumps(plans, ensure_ascii=False)[:6000])
+
+
 def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list[dict], wide: bool) -> dict[int, dict]:
     """Đạo diễn làm lại đúng các câu bad theo góp ý. Trả {chỉ số câu: câu mới}."""
     import story_bot as SB
@@ -442,6 +520,11 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
             if x["line"] == li and x["score"] < need_of(story, li):
                 notes.append(f"Câu {n}, cú hình cũ \"{_what(ln['shots'][x['shot']])}\" bị chấm {x['score']:.0f}/10: "
                              f"{x['issue']} Nên: {x['fix']}")
+        sc = _line_score(items, li)
+        if sc >= PASS:   # 13/12: khung đã khá (chỉ thiếu để lên chuẩn mở đầu), làm lại từ đầu thường tệ hơn (lượt 5)
+            old_shots = [sh for sh in ln["shots"] if not _fixed(sh)]
+            notes.append(f"Câu {n} đã được {sc:.0f}/10, chỉ còn thiếu chút: GIỮ NGUYÊN khung cũ dưới đây (cùng phông, nhân vật, bố cục), "
+                         f"chỉ thêm hoặc đổi đúng món bị chê: {json.dumps(old_shots, ensure_ascii=False)[:1500]}")
     extra = ("BIÊN TẬP VIÊN HÌNH CHẤM CÁC CÂU NÀY CHƯA ĐẠT, làm lại hình cho đúng nghĩa từng câu:\n" + "\n".join(notes)
              + "\nGiữ nguyên các cú hình đã đúng nghĩa, thay các cú bị chấm thấp.")
     # 11/12: chống lặp ngay trong vòng sửa (NVIDIA nháp 3: 27 ảnh lặp quá 3 lần dù used_note chặn giữa các phần)
@@ -454,7 +537,10 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
         extra += ("\nĐÂY LÀ ĐOẠN MỞ ĐẦU, 15 giây quyết định người xem ở lại hay lướt. Mỗi câu BẮT BUỘC: đủ nhân vật chính được nhắc trong câu "
                   "(vd 3 nhà sáng lập, Jensen Huang) đang HÀNH ĐỘNG, đạo cụ đúng nghĩa to rõ, con số hoặc chữ đắt nhất của câu hiện to trên hình, "
                   "phông bối cảnh đời thực có chiều sâu. CẤM phông studio/bảng trống, CẤM logo đứng một mình, CẤM cảnh không có người. "
-                  "Tuyệt đối không dùng lại cú hình cũ bị chấm thấp.")
+                  "Câu dưới 8 điểm: làm cảnh mới, không dùng lại cú hình cũ. Câu đã từ 8 điểm: giữ khung cũ, chỉ thêm đúng món thiếu. "
+                  "Câu mở màn video (3 giây đầu): 1 cảnh rõ, 1 con số hoặc chữ to, nhân vật chính và logo, không nhồi nhiều nhãn chữ nhỏ.")
+    said = [f'Câu {n} đọc: "{story["lines"][li]["text"]}"' for n, li in enumerate(bad, 1)]
+    extra += council(plan, said + notes, wide)   # Trọng 13/12: đạo diễn và bot chấm họp, chốt kế hoạch trước khi dựng lại
     new = SB.direct(plan, lines=[story["lines"][li]["text"] for li in bad], wide=wide, cta=False, extra=extra,
                     title=story.get("title") or plan.get("title", ""),
                     open_block=all(li in open_lines(story) for li in bad))
@@ -509,51 +595,130 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
     if bud:
         log(f"   Ngân sách chấm khung: {open_rounds} lượt mở đầu + {rounds} vòng chung, tối đa {cap} câu mỗi vòng")
     sched = ([True] * open_rounds if rounds > 0 else []) + [False] * rounds
+    st = {"items": items, "need": need}
+
+    def one_round(rnd: int, bad: list[int], accept=None) -> int:
+        """Làm lại các câu bad, chấm lại, chỉ nhận câu tốt hơn. Trả số câu tốt hơn (lỗi thì ném lên)."""
+        fixed = _redo(plan, story, bad, st["items"], st["need"], wide)
+        trial = json.loads(json.dumps(story))
+        for li, ln in fixed.items():
+            trial["lines"][li] = ln
+        err, miss = S.check(trial, S.load_kit(), D.load_cast())
+        if err or miss:
+            import story_bot as SB
+            trial, _ = SB._clean(trial)
+        items2, st["need"] = score(trial, size, work / f"v{rnd}", only=set(bad))
+        better, took = 0, set()
+        for li in bad:
+            sc = _line_score(items2, li)
+            if (accept(li, sc) if accept else sc > best[li]):   # chỉ nhận câu làm lại tốt hơn
+                story["lines"][li] = trial["lines"][li]
+                best[li] = sc
+                better += 1
+                took.add(li)
+        # câu không nhận bản làm lại thì giữ lời chấm của hình cũ (lời chấm bản mới trỏ sai số thứ tự cú hình: lỗi 05/12)
+        st["items"] = [x for x in st["items"] if x["line"] not in took] + [x for x in items2 if x["line"] in took]
+        _why(story, items2)
+        history.append({"round": rnd, "redo": len(bad), "better": better,
+                        "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]} for x in items2 if x["score"] < PASS]})
+        return better
+
+    def over_time(rnd: int) -> bool:
+        if (time.monotonic() - t0) / 60 > BUDGET_MIN:
+            log(f"   Hết giờ chấm khung ({BUDGET_MIN:.0f} phút), dừng ở vòng {rnd - 1}, giữ khung tốt nhất")
+            history.append({"round": rnd, "error": f"hết giờ chấm khung {BUDGET_MIN:.0f} phút"})
+            return True
+        return False
+
+    def low_now() -> int:
+        return sum(1 for li, v in best.items() if v < need_of(story, li))
+
+    rnd = 0
     for rnd, only_open in enumerate(sched, 1):
         bad = pick_redo(story, best, cap=cap, only_open=only_open)
         if not bad:
             if only_open:
                 continue   # mở đầu đã đạt, sang vòng chung
             break
-        if (time.monotonic() - t0) / 60 > BUDGET_MIN:
-            log(f"   Hết giờ chấm khung ({BUDGET_MIN:.0f} phút), dừng ở vòng {rnd - 1}, giữ khung tốt nhất")
-            history.append({"round": rnd, "error": f"hết giờ chấm khung {BUDGET_MIN:.0f} phút"})
+        if over_time(rnd):
             break
         try:
-            fixed = _redo(plan, story, bad, items, need, wide)
-            trial = json.loads(json.dumps(story))
-            for li, ln in fixed.items():
-                trial["lines"][li] = ln
-            err, miss = S.check(trial, S.load_kit(), D.load_cast())
-            if err or miss:
-                import story_bot as SB
-                trial, _ = SB._clean(trial)
-            items2, need = score(trial, size, work / f"v{rnd}", only=set(bad))
+            better = one_round(rnd, bad)
         except Exception as ex:
             log(f"   ! vòng sửa {rnd} lỗi ({str(ex)[:300]}), giữ bản trước")
             history.append({"round": rnd, "error": str(ex)[:200]})
             break
-        better, took = 0, set()
-        for li in bad:
-            sc = _line_score(items2, li)
-            if sc > best[li]:   # chỉ nhận câu làm lại tốt hơn
-                story["lines"][li] = trial["lines"][li]
-                best[li] = sc
-                better += 1
-                took.add(li)
-        # câu không nhận bản làm lại thì giữ lời chấm của hình cũ (lời chấm bản mới trỏ sai số thứ tự cú hình: lỗi 05/12)
-        items = [x for x in items if x["line"] not in took] + [x for x in items2 if x["line"] in took]
-        _why(story, items2)
-        log(f"   Chấm khung vòng {rnd}: làm lại {len(bad)} câu, tốt hơn {better}, "
-            f"còn dưới chuẩn: {sum(1 for li, v in best.items() if v < need_of(story, li))} câu")
-        history.append({"round": rnd, "redo": len(bad), "better": better,
-                        "low": [{"k": x["k"], "score": x["score"], "issue": x["issue"]} for x in items2 if x["score"] < PASS]})
-    opn = open_lines(story)
-    story["review"] = {"pass": PASS, "pass_open": PASS_OPEN, "lines": len(best),
-                       "low_lines": sum(1 for li, v in best.items() if v < need_of(story, li)),
-                       "open_low": sorted(li + 1 for li, v in best.items() if li in opn and v < PASS_OPEN),
-                       "min": min(best.values()), "history": history}
+        log(f"   Chấm khung vòng {rnd}: làm lại {len(bad)} câu, tốt hơn {better}, còn dưới chuẩn: {low_now()} câu")
+    # Trọng 13/12 ("tôi muốn quy trình fix từng cái một, tại sao lại bị lỗi rồi dừng?"): hết các vòng chung mà còn câu dưới chuẩn
+    # thì SỬA TIẾP TỪNG CÂU, mỗi câu tối đa LINE_TRIES lần nữa, câu mở đầu trước, tới khi đạt hoặc hết lượt/hết giờ.
+    tries: dict[int, int] = {}
+    if rounds > 0:
+        while not history[-1].get("error"):
+            left = [li for li, v in best.items() if v < need_of(story, li) and tries.get(li, 0) < LINE_TRIES]
+            if not left:
+                break
+            opn = open_lines(story)
+            left.sort(key=lambda li: (li not in opn, best[li], li))
+            bad = sorted(left[:LINE_BATCH])
+            rnd += 1
+            if over_time(rnd):
+                break
+            for li in bad:
+                tries[li] = tries.get(li, 0) + 1
+            try:
+                better = one_round(rnd, bad)
+            except Exception as ex:
+                log(f"   ! lượt sửa từng câu {rnd} lỗi ({str(ex)[:300]}), giữ bản trước")
+                history.append({"round": rnd, "error": str(ex)[:200]})
+                break
+            log(f"   Sửa từng câu (vòng {rnd}): câu {', '.join(str(li + 1) for li in bad)}, tốt hơn {better}, "
+                f"còn dưới chuẩn: {low_now()} câu")
+    items, need = st["items"], st["need"]
+    def put_review() -> None:
+        opn = open_lines(story)
+        low = sorted(li + 1 for li, v in best.items() if v < need_of(story, li))
+        story["review"] = {"pass": PASS, "pass_open": PASS_OPEN, "lines": len(best), "low_lines": len(low), "low_list": low,
+                           "open_low": sorted(li + 1 for li, v in best.items() if li in opn and v < PASS_OPEN),
+                           "min": min(best.values()), "history": history}
+
+    put_review()
     story["audience_review"] = audience_review(plan, story)
+    # Trọng 13/12: khán giả chê hook 3 giây / giữ chân 15 giây thì sửa riêng câu mở đầu bị chê rồi cho khán giả xem lại,
+    # thay vì chặn video (lượt 5 bị chặn vì hook 6/10 mà không vòng nào sửa theo lời khán giả)
+    for a in range(AUD_TRIES if rounds > 0 else 0):
+        ar = story["audience_review"]
+        weak = [k for k in ("hook_3s", "giu_15s") if ar.get(k, 10) < AUD_MIN]
+        if not weak or (history and history[-1].get("error")):
+            break
+        opn = open_lines(story)
+        mine = sorted(li for li in best if li in opn)
+        if not mine:
+            break
+        lq = [f for f in ar.get("luot_qua") or [] if isinstance(f, dict) and str(f.get("n", "")).isdigit()
+              and int(f["n"]) - 1 in mine]
+        if "hook_3s" in weak and not any(int(f["n"]) - 1 == mine[0] for f in lq):
+            lq.append({"n": mine[0] + 1, "why": f"hook 3 giây chỉ {ar['hook_3s']:.0f}/10, hình câu 1 chưa làm người xem dừng lướt",
+                       "fix": "1 cảnh rõ, con số hoặc tên lớn to giữa khung, nhân vật chính đang hành động, logo, bớt chữ phụ"})
+        if not lq:   # giữ chân yếu mà khán giả không chỉ câu: sửa 3 câu mở đầu điểm thấp nhất
+            lq = [{"n": li + 1, "why": f"giữ chân 15 giây chỉ {ar.get('giu_15s', 0):.0f}/10", "fix": "cảnh kịch tính hơn, chữ đắt nhất to rõ"}
+                  for li in sorted(mine, key=lambda li: best[li])[:3]]
+        bad = sorted({int(f["n"]) - 1 for f in lq})[:LINE_BATCH]
+        _apply_audience(story, st["items"], {"luot_qua": lq})
+        rnd += 1
+        if over_time(rnd):
+            break
+        try:   # nhận bản mới nếu bot chấm khung vẫn cho đạt chuẩn (hoặc không tệ hơn bản cũ nếu bản cũ chưa đạt)
+            better = one_round(rnd, bad, accept=lambda li, sc: sc >= min(best[li], need_of(story, li)))
+        except Exception as ex:
+            log(f"   ! lượt sửa theo khán giả lỗi ({str(ex)[:300]}), giữ bản trước")
+            history.append({"round": rnd, "error": str(ex)[:200]})
+            break
+        log(f"   Sửa theo khán giả (lần {a + 1}): câu {', '.join(str(li + 1) for li in bad)}, nhận {better} câu mới")
+        if not better:
+            continue
+        put_review()
+        story["audience_review"] = audience_review(plan, story)
+    items, need = st["items"], st["need"]
     try:   # Trọng 13/12: sổ bài học, lỗi vòng 0 của lượt này để bot đạo diễn tránh ở video sau
         import bai_hoc as BH
         if BH.record(story, plan.get("title", "")):
@@ -708,7 +873,9 @@ def summary(story: dict) -> str:
     head = "" if ok else f"⛔ {why}. "
     return (f"{head}Bot chấm khung: vòng đầu trung bình {h[0]['avg']}/10, sửa {len(done)} vòng"
             + (f" (dừng vì lỗi: {err[:80]})" if err else "")
-            + f", còn {rv['low_lines']}/{rv['lines']} câu dưới {rv['pass']} điểm{drawn}{miss}{ar_txt}")
+            + f", còn {rv['low_lines']}/{rv['lines']} câu dưới chuẩn"
+            + (f" (câu {', '.join(map(str, rv['low_list'][:15]))}{'...' if len(rv['low_list']) > 15 else ''})" if rv.get("low_list") else "")
+            + f"{drawn}{miss}{ar_txt}")
 
 
 def main(argv: list[str]) -> int:
