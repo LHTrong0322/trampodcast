@@ -202,6 +202,15 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
             story, marks = direct_long(plan, ask)
         if plan.get("brand_intro"):   # 13/12: cú hình bị intro thương hiệu phủ, bot chấm bỏ qua (NVIDIA câu 6 bị chấm 4 oan)
             SB.mark_intro(story)
+        voice_err = ""
+        if os.environ.get("STORY_PREVOICE", "1") != "0" and not voice.startswith(("vieneu", "elevenlabs")):
+            # Trọng 13/12 (lượt 7 chấm khung 2 tiếng rồi mới hết lượt giọng ở câu 123/125): đọc giọng TRƯỚC, vào kho tts-cache
+            try:
+                print("Đọc giọng trước khi chấm khung (lời không đổi khi chấm, dựng thật dùng lại kho, không tốn thêm lượt)", flush=True)
+                S.prevoice(story, voice, workdir=Path("story_long_voice"))
+            except Exception as ex:
+                voice_err = str(ex)[:300]
+                print(f"   ⚠ Chưa đọc đủ giọng ({voice_err}). Vẫn chấm và sửa khung, lưu khung để lượt sau chỉ đọc nốt giọng", flush=True)
         import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
         story = RV.review(plan, story, WIDE, out_dir / "review-long")
         print(RV.summary(story), flush=True)
@@ -231,7 +240,14 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         return {"long": long_path, "shorts": [], "chapters": [(0.0, n) for _, n in marks], "duration": 625.78,
                 "voice": voice or "story", "plan": plan, "data": data, "scenes": [], "story": story}
     print(f"Dựng video dài khuôn kể chuyện · {len(story['lines'])} câu", flush=True)
-    r = S.render(story, long_path, voice=voice, workdir=Path("story_long_voice"), size=WIDE)
+    try:
+        r = S.render(story, long_path, voice=voice, workdir=Path("story_long_voice"), size=WIDE)
+    except Exception as ex:
+        if "hết lượt" in str(ex):
+            raise RuntimeError("HẾT LƯỢT GIỌNG Gemini trong ngày, chưa đọc đủ lời nên chưa xuất được video. Khung đã chấm "
+                               "(hinh-long.json) và giọng đã đọc đều được lưu: chạy lại sau 15:00 giờ VN với resume_run = mã run "
+                               f"này, chỉ tốn vài lượt giọng còn thiếu. Lỗi: {str(ex)[:300]}") from ex
+        raise
     try:
         import tts_qa
         glitches = tts_qa.clean_video_glitches(str(long_path))

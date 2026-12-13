@@ -579,15 +579,8 @@ def write_srt(lines: list[dict], durs: list[float], gap: float, out_srt: Path) -
     return out_srt
 
 
-def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_voice"),
-           size: tuple[int, int] = (1080, 1920)) -> dict:
-    if plan.get("format") == "dialogue":   # kịch bản đối thoại của bot tin nóng: máy tự ghép cảnh (story_auto.py)
-        import story_auto as SA
-        plan = SA.convert(plan)
-    kit, cast = load_kit(), D.load_cast()
-    err, miss = check(plan, kit, cast)
-    if err or miss:
-        raise RuntimeError("kịch bản chưa dựng được: " + "; ".join(err[:5] + [f"thiếu {m}" for m in miss[:5]]))
+def _spoken(plan: dict, cast: dict, voice: str = "") -> tuple[dict, dict]:
+    """Lời đọc + cast theo giọng đã chọn (dùng chung cho dựng video và đọc giọng trước)."""
     cast = json.loads(json.dumps(cast))
     if voice:
         cast["characters"]["penguin"]["voice"] = voice
@@ -599,6 +592,27 @@ def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_v
     spoken = {"lines": [{"speaker": ln.get("speaker", "penguin"), "text": ln["text"], "pause": ln.get("pause"),
                          **({"voice": ln["voice"]} if ln.get("voice") and not override_free else {})}
                         for ln in plan["lines"]]}
+    return spoken, cast
+
+
+def prevoice(plan: dict, voice: str = "", workdir: Path = Path("story_voice")) -> None:
+    """Trọng 13/12 (NVIDIA lượt 7 chấm khung 2 tiếng rồi mới đọc giọng, hết lượt giọng ở câu 123/125):
+    đọc giọng TRƯỚC khi chấm khung. Giọng chỉ phụ thuộc lời (bot chấm không đổi lời), nên đọc xong vào kho
+    tts-cache, lúc dựng thật không tốn thêm lượt. Hết lượt giọng thì biết ngay từ đầu, không phí 2 tiếng."""
+    spoken, cast = _spoken(plan, D.load_cast(), voice)
+    D.speak_lines(spoken, cast, workdir, gap=GAP, natural=True)
+
+
+def render(plan: dict, out: Path, voice: str = "", workdir: Path = Path("story_voice"),
+           size: tuple[int, int] = (1080, 1920)) -> dict:
+    if plan.get("format") == "dialogue":   # kịch bản đối thoại của bot tin nóng: máy tự ghép cảnh (story_auto.py)
+        import story_auto as SA
+        plan = SA.convert(plan)
+    kit, cast = load_kit(), D.load_cast()
+    err, miss = check(plan, kit, cast)
+    if err or miss:
+        raise RuntimeError("kịch bản chưa dựng được: " + "; ".join(err[:5] + [f"thiếu {m}" for m in miss[:5]]))
+    spoken, cast = _spoken(plan, cast, voice)
     # Trọng 07/12: nghỉ như người thật (dấu câu, hết chương); gap = GAP của story để giọng và hình không lệch dần
     wav, durs, _mouths, heard = D.speak_lines(spoken, cast, workdir, gap=GAP, natural=True)
     props = _finish(build_props(plan, durs, heard, audio=D._public(wav, f"story/{workdir.name}-voice.wav"), size=size), workdir)
