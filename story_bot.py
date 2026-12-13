@@ -270,13 +270,57 @@ def _ask(prompt: str) -> dict:
     return NF.ask_json(prompt)
 
 
-def _fallback_set(kit: dict) -> str:
-    """Phông thay khi phông đạo diễn chọn không có. Video nét vector (12/12) lấy phông vector có sẵn, không lẫn nét cũ."""
+_FB_USED: dict[str, int] = {}   # 13/12: đếm phông/món thay thế đã dùng trong lượt dựng, để xoay vòng không lặp
+_FB_STOP = {"set", "prop", "v", "the", "a", "of", "and", "with", "pudgy", "new", "old", "big", "small",
+            "room", "hall", "interior", "background", "scene", "in", "on", "at", "for"}
+_FB_GLOOM = {"crash", "crashing", "burning", "burn", "fire", "collapse", "bankrupt", "falling"}   # Trọng 13/12: mở đầu cấm cảnh sập
+_FB_DULL = {"studio", "news_desk", "trade_night"}
+
+
+def _toks(x: str) -> set[str]:
+    import re as _re
+    return {t for t in _re.split(r"[^a-z0-9]+", str(x).lower()) if len(t) > 1 and t not in _FB_STOP}
+
+
+def _near(kit: dict, name: str, kind: str, text: str = "") -> str | None:
+    """13/12 (NVIDIA nháp: 183 chỗ bị gỡ, 93 khung thành phông studio trống, bot chấm còn 5 điểm và chặn cổng):
+    món/phông đạo diễn đặt tên không có trong bộ thì tìm món CÓ SẴN gần nghĩa nhất (trùng chữ trong mã và mô tả),
+    ưu tiên món ít dùng. Không món nào gần nghĩa thì trả None."""
     import draw_kit as DK
-    if DK.vector_mode():
-        for k, v in kit["sets"].items():
-            if v.get("vector") and S.set_file(kit, k):
-                return k
+    want = _toks(name) | (_toks(text) if text else set())
+    if not want:
+        return None
+    pool = kit["sets"] if kind == "set" else kit["props"]
+    vec = DK.vector_mode()
+    best, key = None, (0, 0)
+    for k, v in pool.items():
+        if k.startswith("_") or not isinstance(v, dict) or k in _FB_DULL or (_toks(k) & _FB_GLOOM and not want & _FB_GLOOM):
+            continue
+        if vec and not v.get("vector"):
+            continue
+        if kind == "set" and not S.set_file(kit, k):
+            continue
+        sc = len(want & (_toks(k) | _toks(v.get("en", "")) | _toks(v.get("vi", ""))))
+        if sc and (sc, -_FB_USED.get(k, 0)) > key:
+            best, key = k, (sc, -_FB_USED.get(k, 0))
+    if best:
+        _FB_USED[best] = _FB_USED.get(best, 0) + 1
+    return best
+
+
+def _fallback_set(kit: dict, name: str = "", text: str = "") -> str:
+    """Phông thay khi phông đạo diễn chọn không có. 13/12: tìm phông có sẵn gần nghĩa nhất trước,
+    không được thì xoay vòng phông ít dùng nhất (video vector chỉ lấy phông vector), studio là đường cùng."""
+    import draw_kit as DK
+    hit = _near(kit, name, "set") or _near(kit, name, "set", text)
+    if hit:
+        return hit
+    cands = [k for k, v in kit["sets"].items() if isinstance(v, dict) and k not in _FB_DULL and not _toks(k) & _FB_GLOOM
+             and (v.get("vector") or not DK.vector_mode()) and S.set_file(kit, k)]
+    if cands:
+        k = min(cands, key=lambda c: (_FB_USED.get(c, 0), c))
+        _FB_USED[k] = _FB_USED.get(k, 0) + 1
+        return k
     return "studio"
 
 
@@ -295,12 +339,16 @@ def _clean(story: dict) -> tuple[dict, list[str]]:
         def fix_scene(sc: dict):
             if sc.get("set") and not S.set_file(kit, sc["set"]):
                 dropped.append(f"câu {i}: phông {sc['set']}")
-                sc["set"] = _fallback_set(kit)
+                sc["set"] = _fallback_set(kit, sc["set"], ln["text"])
+                dropped[-1] += f" -> {sc['set']}"
             keep = []
             for th in sc.get("things") or []:
                 if not S.asset(kit, cast, str(th.get("id", "")))[0]:
-                    dropped.append(f"câu {i}: món {th.get('id')}")
-                    continue
+                    alt = _near(kit, str(th.get("id", "")), "prop") if "/" not in str(th.get("id", "")) else None
+                    dropped.append(f"câu {i}: món {th.get('id')}" + (f" -> {alt}" if alt else ""))
+                    if not alt:
+                        continue
+                    th["id"] = alt
                 ok_at(th)
                 ok_at(th, "out")
                 keep.append(th)
@@ -336,7 +384,7 @@ def _clean(story: dict) -> tuple[dict, list[str]]:
                 continue
             shots.append(sh)
         if not shots:
-            shots = [{"kind": "scene", "set": _fallback_set(kit), "things": [{"id": "penguin/explain", "x": 0.5, "y": 0.92, "h": 0.42}]}]
+            shots = [{"kind": "scene", "set": _fallback_set(kit, "", ln["text"]), "things": [{"id": "penguin/explain", "x": 0.5, "y": 0.92, "h": 0.42}]}]
         ln["shots"] = shots
         cm = ln.get("cameo")
         if cm:

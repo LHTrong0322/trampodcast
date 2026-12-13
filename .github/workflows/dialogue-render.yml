@@ -237,12 +237,15 @@ jobs:
           EOF
 
       - uses: actions/upload-artifact@v4
+        if: always()   # 13/12: run bị cổng chặn vẫn giữ khung + lời chấm (hinh-long.json) để sửa đúng chỗ
         with:
           name: dialogue-video
           path: |
             out/video.mp4
             out/short*.mp4
             out/hinh-short*.json
+            out/hinh-long.json
+            out/render.log
           retention-days: 14
 
       - name: Ghi lỗi thành chú thích (xem được qua API công khai, không cần đăng nhập)

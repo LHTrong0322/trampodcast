@@ -396,6 +396,8 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
         ids = ([sh["set"]] if sh.get("set") else []) + [t["id"] for t in sh.get("things") or [] if isinstance(t, dict) and t.get("id")]
         over = []
         for aid in ids:
+            if aid.startswith("logo/"):   # 13/12: logo bắt buộc mỗi khi câu nhắc tên (luật ngay trên), không tính là lặp ảnh
+                continue
             seen[aid] = seen.get(aid, 0) + 1
             if seen[aid] > 3:
                 over.append(aid)
@@ -405,6 +407,21 @@ def score(story: dict, size: tuple[int, int], work: Path, only: set[int] | None 
             x["issue"] = (x["issue"] + "; " + msg).strip("; ")
             x["fix"] = (x["fix"] + "; đổi sang ảnh/phông khác khớp kịch bản").strip("; ")
     return items, [n for n in res.get("need") or [] if isinstance(n, dict)]
+
+
+def _why(story: dict, items: list[dict]) -> None:
+    """13/12: in lý do khung bị chấm thấp ra log (run lỗi không còn tờ duyệt để xem): lỗi hay gặp nhất + từng khung mở đầu."""
+    try:
+        from collections import Counter
+        opn = open_lines(story)
+        c = Counter(p.strip()[:80] for x in items if x["score"] < PASS for p in (x.get("issue") or "").split(";") if p.strip())
+        for msg, n in c.most_common(8):
+            log(f"     · {n} khung: {msg}")
+        for x in items:
+            if x["line"] in opn and x["score"] < PASS_OPEN:
+                log(f"     · mở đầu câu {x['line'] + 1} ({x['score']:.0f}đ): {(x.get('issue') or '')[:220]}")
+    except Exception as ex:
+        log(f"   ! không in được lý do chấm ({str(ex)[:120]})")
 
 
 def _line_score(items: list[dict], li: int) -> float:
@@ -468,6 +485,7 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
         return story
     first = sum(x["score"] for x in items) / len(items)
     log(f"   Chấm khung vòng 0: {len(items)} khung, trung bình {first:.1f}, dưới {PASS}: {sum(x['score'] < PASS for x in items)}")
+    _why(story, items)
     aud0 = audience_pass(plan, story)   # Trọng 10/12: bot khán giả soi TRƯỚC vòng sửa, câu bị chê đi vào vòng sửa luôn
     for x in _apply_audience(story, items, aud0):
         log(f"   Khán giả chê câu {x}")
@@ -520,6 +538,7 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
                 took.add(li)
         # câu không nhận bản làm lại thì giữ lời chấm của hình cũ (lời chấm bản mới trỏ sai số thứ tự cú hình: lỗi 05/12)
         items = [x for x in items if x["line"] not in took] + [x for x in items2 if x["line"] in took]
+        _why(story, items2)
         log(f"   Chấm khung vòng {rnd}: làm lại {len(bad)} câu, tốt hơn {better}, "
             f"còn dưới chuẩn: {sum(1 for li, v in best.items() if v < need_of(story, li))} câu")
         history.append({"round": rnd, "redo": len(bad), "better": better,

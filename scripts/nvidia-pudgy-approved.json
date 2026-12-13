@@ -197,8 +197,8 @@
   ],
   "brand_intro": "phu-thuy-B",
   "review_budget": {
-    "rounds": 2,
+    "rounds": 4,
     "open_rounds": 3,
-    "redo_max": 20
+    "redo_max": 30
   }
 }
