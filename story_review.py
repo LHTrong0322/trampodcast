@@ -119,7 +119,8 @@ def need_of(story: dict, li: int) -> float:
 
 def _fixed(sh: dict) -> bool:
     """Cú hình máy tự đặt (thẻ chương, màn đăng ký kênh): không chấm, không sửa."""
-    return bool(sh.get("_fixed")) or sh.get("kind") == "subscribe"
+    # 13/12: cú hình đúng lúc câu chào kênh bị intro thương hiệu (avatar phù thuỷ) phủ kín, người xem không thấy, không chấm
+    return bool(sh.get("_fixed")) or bool(sh.get("_intro")) or sh.get("kind") == "subscribe"
 
 
 def _what(sh: dict) -> str:
@@ -455,12 +456,17 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
                   "phông bối cảnh đời thực có chiều sâu. CẤM phông studio/bảng trống, CẤM logo đứng một mình, CẤM cảnh không có người. "
                   "Tuyệt đối không dùng lại cú hình cũ bị chấm thấp.")
     new = SB.direct(plan, lines=[story["lines"][li]["text"] for li in bad], wide=wide, cta=False, extra=extra,
-                    title=story.get("title") or plan.get("title", ""))
+                    title=story.get("title") or plan.get("title", ""),
+                    open_block=all(li in open_lines(story) for li in bad))
     out = {}
     for li, nl in zip(bad, new["lines"]):
         old = story["lines"][li]
-        keep = [sh for sh in old["shots"] if _fixed(sh)]
+        keep = [sh for sh in old["shots"] if _fixed(sh) and not sh.get("_intro")]
         shots = keep + (nl.get("shots") or [])
+        if plan.get("brand_intro"):   # 13/12: cú bắt đầu ở câu chào kênh bị intro phủ, không chấm
+            for j, sh in enumerate(shots):
+                if j and str(sh.get("at") or "").lower().startswith("chào mừng"):
+                    sh["_intro"] = True
         if keep and len(shots) > len(keep) and not shots[len(keep)].get("at"):   # cú sau thẻ chương phải có mốc chữ
             ws = old["text"].split()
             k = min(max(2, len(ws) // 3), max(0, len(ws) - 2))

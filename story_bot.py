@@ -544,8 +544,10 @@ def numbers_have_icons(story: dict) -> int:
     return n
 
 
-def ensure_numbers(story: dict) -> list[str]:
-    """Chèn bảng số cho các số bị thiếu trên hình. Trả danh sách số đã chèn (để ghi log)."""
+def ensure_numbers(story: dict, as_label: bool = False) -> list[str]:
+    """Chèn bảng số cho các số bị thiếu trên hình. Trả danh sách số đã chèn (để ghi log).
+    as_label (13/12, đoạn mở đầu NVIDIA câu 2 bị chấm 4 vì máy chèn khung bảng trắng chỉ có con số): số thiếu
+    thành nhãn to trên chính cảnh đang có, không tạo khung bảng trắng riêng."""
     added = []
     for ln in story.get("lines") or []:
         shots = ln.get("shots") or []
@@ -567,6 +569,16 @@ def ensure_numbers(story: dict) -> list[str]:
             if k:   # ô thứ 2, 3 bật đúng lúc đọc tới số của nó
                 it["at"] = word.strip(",.?!:;")
             items.append(it)
+        scene = next((sh for sh in shots if sh.get("kind", "scene") == "scene" and sh.get("things")), None) if as_label else None
+        if scene is not None:
+            labs = scene.setdefault("labels", [])
+            for k, (it, (tok, p)) in enumerate(zip(items, miss)):
+                lb = {"text": f"{it['big']} {it['text']}".strip()[:34], "x": 0.5, "y": 0.12 + 0.1 * (len(labs)), "color": it["color"]}
+                if k:
+                    lb["at"] = it["at"]
+                labs.append(lb)
+            added += [tok for tok, _ in miss]
+            continue
         host = next((sh for sh in shots if sh.get("kind") == "board" and len(sh.get("items") or []) + len(items) <= 3), None)
         if host:   # Trọng 05/12 ("hiển thị nhạt quá"): thêm ô vào bảng đã có, không tạo khung chỉ có 1 con số trên nền trắng
             for it in items:
@@ -590,7 +602,8 @@ def ensure_numbers(story: dict) -> list[str]:
 
 
 def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool = False, hints: str | None = None,
-           title: str | None = None, cta: bool | None = None, extra: str = "", lines: list[str] | None = None) -> dict:
+           title: str | None = None, cta: bool | None = None, extra: str = "", lines: list[str] | None = None,
+           open_block: bool = False) -> dict:
     """Kế hoạch đã duyệt (khuôn cũ) -> kịch bản hình kiểu Lóng cho story.py. Lời đọc giữ nguyên từng chữ.
     Mặc định: short thứ n của kế hoạch, khung dọc, kết bằng cảnh like + đăng ký kênh.
     Video dài (story_long.py): truyền text từng phần, wide=True, cta=False, extra = dặn riêng cho phần đó."""
@@ -651,7 +664,10 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
                        "".join(f"\n- món không có trong bộ: {m}" for m in miss[:12])
             continue
         story, dropped = _clean(story)
-        nums = ensure_numbers(story)
+        put = ensure_people(story) + ensure_logos(story)
+        if put:
+            print(f"   + máy gắn nhân vật/logo còn thiếu: {put} chỗ", flush=True)
+        nums = ensure_numbers(story, as_label=open_block)
         bare = numbers_have_icons(story)
         if bare:
             print(f"   + máy gắn hình cho {bare} ô số đang trống trơn", flush=True)
@@ -715,6 +731,94 @@ def new_rule() -> str:
 # Trọng 05/12: "đoạn Warren Buffett với vợ là quan trọng nhưng lại bỏ qua luôn". Người được nhắc mà bộ đã có hình thì nhắc
 # đạo diễn bắt buộc đặt đúng nhân vật đó (cả 2 người khi câu nói tới cả 2).
 PEOPLE = [("buffett_wife", ("buffett", "vợ")), ("buffett", ("buffett",))]
+# 13/12: người máy tự đặt vào cảnh khi câu nhắc tên mà hình không có (ensure_people); xoay vòng các dáng để không lặp quá 3 lần
+SHOW_PEOPLE = [("pudgy_v_jensen", ("jensen",))]
+# 13/12: các dáng khác của cùng 1 người (có 1 dáng trên hình là đủ, không gắn thêm)
+PEOPLE_ALIAS = {"pudgy_v_jensen": ("pudgy_v_jensen", "pudgy_v_nv_ceo", "jensen_", "pudgy_v_buffett_jensen")}
+PEOPLE_NAME = {"pudgy_v_jensen": "Jensen Huang"}
+
+
+def _ids_in(sh: dict) -> list[str]:
+    out = [str(t.get("id", "")) for t in sh.get("things") or [] if isinstance(t, dict)]
+    for h in ("top", "bottom"):
+        if isinstance(sh.get(h), dict):
+            out += _ids_in(sh[h])
+    return out
+
+
+def ensure_people(story: dict) -> int:
+    """13/12 (NVIDIA mở đầu câu 6 bị chấm 4: câu "Tên ông là Jensen Huang" mà hình là mascot vẫy tay):
+    câu nhắc người có trong PEOPLE mà không cú hình nào có người đó thì máy đặt người đó vào cảnh đầu tiên,
+    thay mascot penguin nếu có, kèm nhãn tên. Trả số câu đã sửa."""
+    kit = S.load_kit()
+    used: dict[str, int] = {}
+    for ln in story.get("lines") or []:
+        for sh in ln.get("shots") or []:
+            for i in _ids_in(sh):
+                used[i] = used.get(i, 0) + 1
+    n = 0
+    for ln in story.get("lines") or []:
+        low = ln.get("text", "").lower()
+        for fam, words in SHOW_PEOPLE:
+            if not all(w in low for w in words):
+                continue
+            al = (fam,) + PEOPLE_ALIAS.get(fam, ())
+            shots = ln.get("shots") or []
+            if any(i.split("/")[0].startswith(al) for sh in shots for i in _ids_in(sh)):
+                continue
+            poses = sorted(k for k in kit["props"] if k.startswith(fam) and (S.KIT / "props" / f"{k}.png").exists()
+                           and not any(w in k for w in ("sad", "anxious", "box")))
+            sc = next((sh for sh in shots if sh.get("kind", "scene") == "scene"), None)
+            if not poses or sc is None:
+                continue
+            pid = min(poses, key=lambda k: (used.get(k, 0), k))
+            used[pid] = used.get(pid, 0) + 1
+            things = sc.setdefault("things", [])
+            mas = next((t for t in things if str(t.get("id", "")).startswith("penguin/")), None)
+            if mas is not None:
+                mas["id"] = pid
+                mas.pop("at", None)
+                x = float(mas.get("x", 0.5))
+            else:
+                x = 0.3
+                things.insert(0, {"id": pid, "x": x, "y": 0.92, "h": 0.55, "anim": "pop", "idle": "breathe"})
+            name = PEOPLE_NAME.get(fam)
+            if name and not any(name.lower() in str(lb.get("text", "")).lower() for lb in sc.get("labels") or []):
+                sc.setdefault("labels", []).append({"text": name, "x": x, "y": 0.3, "color": "#FFC93C"})
+            n += 1
+    return n
+
+
+def ensure_logos(story: dict) -> int:
+    """13/12 (NVIDIA: "Câu nhắc NVDA mà hình không có logo thật" bị trần 5 điểm ở nhiều câu, cả câu mở đầu):
+    câu nhắc công ty/coin có logo trong kho mà không cú hình nào có logo đó thì máy gắn logo nhỏ ở góc cảnh đầu tiên
+    (hoặc làm icon cho ô bảng đầu tiên chưa có icon). Trả số logo đã gắn."""
+    import project_logos as PL
+    n = 0
+    for ln in story.get("lines") or []:
+        shots = ln.get("shots") or []
+        if not shots or any(sh.get("kind") == "subscribe" or sh.get("_fixed") for sh in shots):
+            continue
+        blob = json.dumps(shots, ensure_ascii=False)
+        for k, (t, _name, said) in enumerate(PL.mentions(ln.get("text", ""))):
+            if t in PL.NO_LOGO or t in MISSING_LOGOS or f"logo/{t}" in blob or not (PL.LOGOS / f"{t}.png").exists():
+                continue
+            sc = next((sh for sh in shots if sh.get("kind", "scene") == "scene"), None)
+            if sc is not None:
+                th = {"id": f"logo/{t}", "x": 0.88 - 0.14 * k, "y": 0.2, "h": 0.14, "anim": "pop"}
+                if said and said.lower() in ln.get("text", "").lower() and shots.index(sc) == 0:
+                    th["at"] = said
+                sc.setdefault("things", []).append(th)
+                n += 1
+                continue
+            for sh in shots:
+                it = next((x for x in sh.get("items") or [] if not x.get("icon")), None)
+                if it is not None:
+                    it["icon"] = f"logo/{t}"
+                    n += 1
+                    break
+            blob = json.dumps(shots, ensure_ascii=False)
+    return n
 
 
 def show_people(story: dict) -> int:

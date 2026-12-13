@@ -118,7 +118,7 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
     bl = blocks(plan)
     for b in bl:
         story = SB.direct(plan, text=_say(b["text"]), ask=ask, wide=True, hints=b["hints"], title=b["chapter"],
-                          cta=b is bl[-1], extra=b["extra"] + used_note(lines))   # khối cuối kết bằng màn like + đăng ký kênh
+                          cta=b is bl[-1], extra=b["extra"] + used_note(lines), open_block=b is bl[0])   # khối cuối kết bằng màn like + đăng ký kênh
         if b["section"] is not None and story["lines"]:
             # Trọng 09/12: bảng mở chương phải hiện đủ lâu (~2.5-3s) để người xem kịp đọc, không lướt qua dưới 1s
             ch_line = {"text": f"{b['chapter']}.", "pause": 1.4, "shots": [chapter_board(b["section"], len(secs), b["chapter"])]}
@@ -158,6 +158,11 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         print(f"Dùng khung hình bản nháp đã duyệt ({len(story['lines'])} câu), không đạo diễn lại", flush=True)
     else:
         story, marks = direct_long(plan, ask)
+        if plan.get("brand_intro"):   # 13/12: cú hình bắt đầu ở câu chào kênh bị intro phủ, bot chấm bỏ qua (NVIDIA câu 6 bị chấm 4 oan)
+            for ln in story["lines"]:
+                for j, sh in enumerate(ln.get("shots") or []):
+                    if j and str(sh.get("at") or "").lower().startswith("chào mừng"):
+                        sh["_intro"] = True
         import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
         story = RV.review(plan, story, WIDE, out_dir / "review-long")
         print(RV.summary(story), flush=True)
