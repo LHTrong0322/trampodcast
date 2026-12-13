@@ -224,6 +224,71 @@
      1
     ]
    ]
+  },
+  {
+   "id": "49108252529",
+   "ngay": "13/12/2026",
+   "video": "Tóm tắt Nvidia trong 10 phút: Từ quán Denny's đến đế chế chip AI nghìn tỷ",
+   "tb_vong0": 6.46,
+   "khung_duoi_chuan_vong0": 79,
+   "hook_3s": 7.0,
+   "giu_15s": 8.0,
+   "loi_khung": [
+    [
+     "Dùng 1 ảnh/phông quá 3 lần trong video",
+     2
+    ],
+    [
+     "Khung mở đầu thiếu nhãn số $3T hoặc 3 nghìn tỷ đô theo đúng kịch bản",
+     1
+    ],
+    [
+     "nhân vật Jensen chưa có nhãn tên nhận diện",
+     1
+    ],
+    [
+     "Nửa phải chỉ có một khối hộp màu xanh trơn tuột không có số liệu, không có logo NVDA",
+     1
+    ],
+    [
+     "đoạn mở đầu thiếu sức hút thị giác",
+     1
+    ],
+    [
+     "Khung mở đầu dùng bảng trắng tĩnh trơ trọi, hai icon nhỏ lọt thỏm, không có nhân vật dẫn dắt kịch tính",
+     1
+    ],
+    [
+     "Nửa trái thiếu logo NVDA năm 1993",
+     1
+    ],
+    [
+     "nửa phải nhãn 'Đế chế AI' nhưng lại đặt chồng cọc tiền đô không liên quan tới AI",
+     1
+    ]
+   ],
+   "khan_gia_che": [
+    [
+     "Giây đầu tiên quá tham chi tiết chia đôi chia ba màn hình, nhét đủ thứ logo và cột mốc làm rối mắt chứ không t",
+     1
+    ],
+    [
+     "Đang trong mạch kể chuyện quán ăn tự nhiên chèn bảng trắng liệt kê tiền góp khô như slide thuyết trình đại học",
+     1
+    ],
+    [
+     "Lại dùng bảng trắng liệt kê tên trường với tên công ty làm mạch phim bị đơ cứng như đọc hồ sơ xin việc",
+     1
+    ],
+    [
+     "Giải thích nguồn gốc tên công ty lại vác bảng trắng ra viết chữ thay vì biểu đạt bằng hình ảnh ẩn dụ",
+     1
+    ],
+    [
+     "Doanh số lao dốc mà đưa bảng chữ tóm tắt làm người xem mất hết cảm giác khủng hoảng",
+     1
+    ]
+   ]
   }
  ]
 }
