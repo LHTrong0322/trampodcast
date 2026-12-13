@@ -268,7 +268,10 @@ def transition_sound() -> bytes:
     return _CHIME
 
 
-_SKIP_KEYS: set[str] = set()   # key đã 429 PerDay hoặc 403 trong lượt chạy này: bỏ qua ngay cho các câu sau
+_SKIP_KEYS: set[str] = set()   # key đã 403 (hỏng, hết free tier) trong lượt chạy này: bỏ qua ngay cho các câu sau
+# Trọng 13/12: lượt miễn phí trong ngày tính RIÊNG từng model. Key hết lượt model A vẫn còn lượt model B,
+# nên chỉ đánh dấu cặp (key, model), không bỏ cả key (trước đây bỏ cả key làm phí lượt model khác).
+_SPENT: set[tuple[str, str]] = set()
 
 
 class Gemini:
@@ -289,14 +292,17 @@ class Gemini:
 
     def _post(self, model: str, body: dict, timeout=240) -> dict:
         url = f"{GEMINI_BASE}/{model}:generateContent"
+        if not self._key_for(model):
+            raise RuntimeError(f"{model}: hết lượt miễn phí trong ngày trên mọi key.")
         for attempt in range(len(self.keys) + 8):
             r = requests.post(url, json=body, timeout=timeout,
                               headers={"x-goog-api-key": self.key})
             if r.status_code == 429 or r.status_code >= 500:
                 txt = r.text
                 if r.status_code == 429 and ("perday" in txt.lower() or "per day" in txt.lower()):
-                    _SKIP_KEYS.add(self.key)
-                    if self._next_key("hết lượt trong ngày"):
+                    _SPENT.add((self.key, model))
+                    if self._key_for(model):
+                        log(f"   ↪ Key Gemini hết lượt ngày của {model}, chuyển sang key số {self.ki + 1}/{len(self.keys)}")
                         continue
                     raise RuntimeError(f"{model}: hết lượt miễn phí trong ngày. {txt[:400]}")
                 m = re.search(r'"retryDelay":\s*"(\d+)', txt)
@@ -312,6 +318,14 @@ class Gemini:
                 raise RuntimeError(f"{model} HTTP {r.status_code}: {r.text[:300]}")
             return r.json()
         raise RuntimeError(f"{model}: hết lượt thử (rate limit)")
+
+    def _key_for(self, model: str) -> bool:
+        """Chọn key đầu tiên còn lượt cho model này. Trả False nếu mọi key đã hết lượt model này."""
+        for i, k in enumerate(self.keys):
+            if k not in _SKIP_KEYS and (k, model) not in _SPENT:
+                self.ki, self.key = i, k
+                return True
+        return False
 
     def _next_key(self, why: str) -> bool:
         """Chuyển sang key dự phòng kế tiếp trong kho. Trả False nếu đã dùng hết key."""
