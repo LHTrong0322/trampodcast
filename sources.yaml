@@ -102,6 +102,7 @@ video:
 # ---------------------------------------------------------------------
 news_flash:
   enabled: true
+  auto_pick: false            # Trọng 13/12: tắt tự lọc tin nóng làm video (thay bằng bản tin Telegram news_brief). Lệnh topic/setscript chạy tay vẫn dùng được
   voice: "gemini:Ludo@kol"   # Trọng 24/11: giọng xịn như video đã duyệt (Hải Đăng chỉ là nháp). Gemini hết lượt thì dừng, báo Telegram (luật 20/11)
   min_importance: 9           # điểm quan trọng tối thiểu (thang 10) để làm video
   min_viral: 9                # hoặc điểm "câu view" tối thiểu (thang 10)
@@ -119,6 +120,22 @@ news_flash:
   # Trọng 04/12: kịch bản giữ khuôn đối thoại (bản duyệt trên Telegram), HÌNH ghép kiểu kênh Lóng từ bộ đồ nghề (story_auto.py)
   # + cảnh kết kêu gọi like, đăng ký có giá trị. Đổi "dialogue" để quay lại hình khuôn đối thoại cũ
   visual: story
+
+# ---------------------------------------------------------------------
+#  BẢN TIN NÓNG TELEGRAM (Trọng 13/12, news_brief.py + .github/workflows/news-brief.yml)
+#  Thay cho bot lọc tin nóng làm video: 3 lần/ngày gom tin, Gemini chọn vài tin nóng nhất,
+#  viết thành news ngắn kiểu update kênh Telegram. Chỉ dùng Gemini, không dùng Claude.
+# ---------------------------------------------------------------------
+news_brief:
+  enabled: true
+  post_to: ""                 # TRỐNG = chỉ gửi bản xem trước vào chat riêng của Trọng. Điền "@ten_kenh" hoặc "-100xxx" để đăng thật (bot phải là admin kênh)
+  title: "CRYPTO UPDATE"      # dòng đầu bản tin
+  max_items: 5                # tối đa bao nhiêu tin mỗi bản tin
+  min_items: 1                # ít hơn số này thì lần đó không đăng
+  min_importance: 6           # điểm quan trọng tối thiểu (thang 10) để được vào bản tin
+  lookback_hours: 9           # xem tin trong bao nhiêu giờ gần nhất (chạy 8 tiếng/lần, dư 1 tiếng)
+  show_sources: true          # hiện link nguồn dưới mỗi tin
+  footer: "🐧 Smart Penguin Insights · Không phải lời khuyên đầu tư"
 
 # ---------------------------------------------------------------------
 #  TRẠM INSIGHT, link bài X → video chia sẻ insight

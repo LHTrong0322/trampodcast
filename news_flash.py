@@ -964,6 +964,9 @@ def main():
         log("Tin nóng đang tắt trong sources.yaml (news_flash.enabled)")
         return output("build", "")
     if a.mode == "pick":
+        if not ncfg(cfg).get("auto_pick", True):   # Trọng 13/12: bỏ tự lọc tin nóng làm video, thay bằng news_brief.py
+            log("Tự lọc tin nóng làm video đang tắt (news_flash.auto_pick: false). Tin nóng giờ là bản tin Telegram (news_brief.py).")
+            return output("build", "")
         pick(out, cfg)
         return output("build", wait_reply(out, cfg))
     if a.mode == "setscript":   # Trọng tự sửa kịch bản trong chat: ghi đè kịch bản, gửi lại Telegram chờ bấm duyệt

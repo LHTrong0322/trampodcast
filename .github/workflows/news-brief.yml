@@ -1,0 +1,84 @@
+name: Bản tin nóng Telegram 8 tiếng (gom tin → Gemini viết news ngắn)
+
+# Trọng 13/12: thay cho bot lọc tin nóng làm video (news-flash.yml, đã bỏ lịch tự chạy).
+# Mỗi lượt: gom tin mới, Gemini chọn vài tin nóng nhất, viết thành bản tin ngắn kiểu update kênh Telegram.
+# sources.yaml news_brief.post_to trống = chỉ gửi bản xem trước cho Trọng, KHÔNG đăng kênh.
+# Quay lại: xoá file này, thêm lại lịch cron trong news-flash.yml.
+on:
+  schedule:
+    # 07:17, 15:17, 23:17 giờ VN (giữ giờ cũ của bot tin nóng, tránh podcast 05:02)
+    - cron: "17 0,8,16 * * *"
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "1 = chỉ gửi bản xem trước cho Trọng (không đăng kênh dù đã cấu hình post_to)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+      GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+      GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+      GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+      GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+      GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+      GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+      GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+      GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_NEWS_CHAT: ${{ secrets.TELEGRAM_NEWS_CHAT }}
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_SESSION: ${{ secrets.TG_SESSION }}
+      BRIEF_PREVIEW: ${{ github.event.inputs.preview }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lấy dữ liệu (nhánh podcast-data)
+        run: |
+          git clone --depth 1 --branch podcast-data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" public
+          rm -rf public/.git
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cài thư viện
+        run: pip install -q requests feedparser pyyaml beautifulsoup4 telethon
+
+      - name: Gom tin và viết bản tin
+        run: python news_brief.py --out public
+
+      - name: Báo lỗi vào Telegram
+        if: failure()
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Bot bản tin Telegram bị lỗi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+
+      - name: Lưu dữ liệu (nhánh podcast-data)
+        if: always()
+        run: |
+          rm -rf public/insight/render public/video/weekly
+          cd public
+          git init -q -b podcast-data
+          git config user.name "tram-podcast-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Bản tin Telegram $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" podcast-data

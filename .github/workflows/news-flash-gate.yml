@@ -51,7 +51,7 @@ jobs:
             # Hàng "podcast" chỉ giữ 1 lượt chờ: gọi thêm khi đang có lượt chờ sẽ làm huỷ lượt đó.
             # Bỏ qua run "queued" quá 2 tiếng (run ma không có job, lỗi GitHub 23/11 làm chặn mãi)
             CUT=$(date -u -d '-2 hours' +%Y-%m-%dT%H:%M:%SZ)
-            for f in podcast.yml insight.yml news-flash.yml video-weekly.yml insight-lab.yml voice-samples.yml; do
+            for f in podcast.yml insight.yml news-flash.yml news-brief.yml video-weekly.yml insight-lab.yml voice-samples.yml; do
               for s in in_progress queued pending waiting requested; do
                 N=$(gh api "repos/$R/actions/workflows/$f/runs?status=$s&per_page=20" \
                       -q "[.workflow_runs[] | select(\"$s\" != \"queued\" or .created_at > \"$CUT\")] | length" 2>/dev/null)

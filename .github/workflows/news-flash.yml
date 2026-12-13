@@ -1,13 +1,13 @@
-name: Tin nóng 8 tiếng (lọc tin → kịch bản short chờ duyệt → dựng giọng xịn)
+name: Video tin nóng theo chủ đề (chạy tay, kịch bản chờ duyệt → dựng giọng xịn)
 
 # Trọng 23/11: cứ 4 tiếng lọc tin, chỉ tin cực kỳ quan trọng hoặc rất dễ viral mới viết kịch bản short.
 # Kịch bản gửi Telegram chờ Trọng duyệt (nút ✅/✏️/❌ hoặc /duyet, /sua, /bo, /tin). Duyệt xong mới dựng.
 # Lượt "poll" do news-flash-gate.yml gọi khi có lệnh mới trên Telegram. KHÔNG bao giờ tự đăng.
 on:
-  schedule:
-    # Trọng 02/12: giãn từ 4 tiếng lên 8 tiếng để bớt tốn credit Claude.
-    # 07:17, 15:17, 23:17 giờ VN (tránh giờ chẵn và tránh podcast 05:02)
-    - cron: "17 0,8,16 * * *"
+  # Trọng 13/12: BỎ lượt tự lọc tin nóng làm video (không còn hợp định hướng kênh).
+  # Tin nóng giờ là bản tin ngắn trên Telegram: news_brief.py + news-brief.yml.
+  # Workflow này chỉ còn chạy tay (video theo chủ đề Trọng chọn, sửa/duyệt kịch bản).
+  # Quay lại: thêm lại khối schedule cron "17 0,8,16 * * *" và đổi news_flash.auto_pick: true trong sources.yaml.
   workflow_dispatch:
     inputs:
       mode:
