@@ -167,6 +167,63 @@
      1
     ]
    ]
+  },
+  {
+   "id": "49091839030",
+   "ngay": "13/12/2026",
+   "video": "Tóm tắt Nvidia trong 10 phút: Từ quán Denny's đến đế chế chip AI nghìn tỷ",
+   "tb_vong0": 7.65,
+   "khung_duoi_chuan_vong0": 26,
+   "hook_3s": 6.0,
+   "giu_15s": 8.0,
+   "loi_khung": [
+    [
+     "Khung nhạt",
+     9
+    ],
+    [
+     "Dùng 1 ảnh/phông quá 3 lần trong video",
+     3
+    ],
+    [
+     "Câu nhắc NVDA mà hình không có logo thật",
+     2
+    ],
+    [
+     "Lặp bối cảnh quán Denny's quá nhiều lần",
+     1
+    ],
+    [
+     "Khung nhạt, chỉ có mascot đứng trên phông trống",
+     1
+    ],
+    [
+     "Khung nhạt, chỉ có logo đứng một mình",
+     1
+    ],
+    [
+     "Khung nhạt, lặp lại ý khung trước",
+     1
+    ],
+    [
+     "Hình chung chung, không bật lên được ý 'giết sĩ diện'",
+     1
+    ]
+   ],
+   "khan_gia_che": [
+    [
+     "Hình ảnh chim cánh cụt đứng yên hỏi NVIDIA rất nhạt nhẽo, làm đứt mạch kể chuyện về cái tên",
+     1
+    ],
+    [
+     "Hành động facepalm quá phổ biến và lười biếng, không lột tả được sự khổ sở của lập trình viên",
+     1
+    ],
+    [
+     "Hình thư viện không liên quan đến tâm thế của người cầm cổ phiếu đang lo lắng",
+     1
+    ]
+   ]
   }
  ]
 }
