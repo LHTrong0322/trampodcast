@@ -849,13 +849,21 @@ def ensure_logos(story: dict) -> int:
     n = 0
     for ln in story.get("lines") or []:
         shots = ln.get("shots") or []
-        if not shots or any(sh.get("kind") == "subscribe" or sh.get("_fixed") for sh in shots):
+        if not shots or any(sh.get("kind") == "subscribe" for sh in shots):
             continue
+        free = [sh for sh in shots if not sh.get("_fixed")]   # 13/12 lượt 4: bỏ qua thẻ chương chứ không bỏ cả câu
         blob = json.dumps(shots, ensure_ascii=False)
         for k, (t, _name, said) in enumerate(PL.mentions(ln.get("text", ""))):
             if t in PL.NO_LOGO or t in MISSING_LOGOS or f"logo/{t}" in blob or not (PL.LOGOS / f"{t}.png").exists():
                 continue
-            sc = next((sh for sh in shots if sh.get("kind", "scene") == "scene"), None)
+            sc = next((sh for sh in free if sh.get("kind", "scene") == "scene"), None)
+            if sc is None:   # 13/12 lượt 4: câu chỉ có cảnh chia đôi thì gắn vào nửa trên
+                sp = next((sh for sh in free if sh.get("kind") == "split" and isinstance(sh.get("top"), dict)), None)
+                if sp is not None:
+                    sp["top"].setdefault("things", []).append({"id": f"logo/{t}", "x": 0.88, "y": 0.25, "h": 0.2, "anim": "pop"})
+                    n += 1
+                    blob = json.dumps(shots, ensure_ascii=False)
+                    continue
             if sc is not None:
                 th = {"id": f"logo/{t}", "x": 0.88 - 0.14 * k, "y": 0.2, "h": 0.14, "anim": "pop"}
                 if said and said.lower() in ln.get("text", "").lower() and shots.index(sc) == 0:
@@ -863,12 +871,20 @@ def ensure_logos(story: dict) -> int:
                 sc.setdefault("things", []).append(th)
                 n += 1
                 continue
-            for sh in shots:
+            done = False
+            for sh in free:
                 it = next((x for x in sh.get("items") or [] if not x.get("icon")), None)
                 if it is not None:
                     it["icon"] = f"logo/{t}"
                     n += 1
+                    done = True
                     break
+            if not done:   # 13/12 lượt 4: bảng mà ô nào cũng có icon rồi thì thêm 1 ô logo (bảng tối đa 3 ô)
+                bd = next((sh for sh in free if sh.get("kind") == "board" and len(sh.get("items") or []) < 3), None)
+                if bd is not None:
+                    bd.setdefault("items", []).append({"icon": f"logo/{t}", "text": _name})
+                    bd["layout"] = "row"
+                    n += 1
             blob = json.dumps(shots, ensure_ascii=False)
     return n
 

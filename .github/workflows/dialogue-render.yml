@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # 13/12: tải khung hình của lượt trước bị cổng chặn ("resume_run") để dựng nối tiếp
 
 concurrency:
   group: dialogue-render   # hàng riêng, không đụng hàng "podcast"
@@ -72,18 +73,20 @@ jobs:
           python - <<'EOF'
           import json, os
           from pathlib import Path
-          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": "", "clone_url": ""}
+          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": "", "clone_url": "", "resume_run": ""}
           if not req["script"]:
               req.update(json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8")))
           assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
           # Trọng 07/12: "draft": true = bản nháp giọng free (nhap.py), không tốn lượt Gemini
           req["draft"] = "1" if str(req.get("draft")).lower() in ("1", "true", "yes") else ""
           req["fresh"] = "1" if str(req.get("fresh")).lower() in ("1", "true", "yes") else ""
+          # 13/12: "resume_run": <id run trước bị cổng chặn> = lấy khung đã chấm của run đó, chỉ chấm và sửa tiếp chỗ hỏng
+          req["resume_run"] = "".join(ch for ch in str(req.get("resume_run") or "") if ch.isdigit())
           if req["draft"]:
               import nhap
               req["voice"] = nhap.DRAFT_VOICE
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url"):
+              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url", "resume_run"):
                   v = str(req.get(k) or "").replace("\n", " ")
                   f.write(f"REQ_{k.upper()}={v}\n")
           print("Dựng:", req)
@@ -114,6 +117,15 @@ jobs:
           path: public/insight/tts-cache
           key: dialogue-tts-${{ github.run_id }}
           restore-keys: dialogue-tts-
+
+      - name: Tải khung hình lượt trước để dựng nối tiếp (nếu có resume_run)
+        if: env.REQ_RESUME_RUN != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: dialogue-video
+          run-id: ${{ env.REQ_RESUME_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: resume_in
 
       - name: Đọc giọng + dựng
         env:
@@ -165,7 +177,12 @@ jobs:
               lab = Path("lab_long")
               lab.mkdir(exist_ok=True)
               (lab / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
-              res = SL.render(lab, Path("out"), voice=os.environ.get("IN_VOICE", "").strip(), shorts=False, preset=preset)
+              resume = None
+              if os.environ.get("REQ_RESUME_RUN"):   # 13/12: nối tiếp khung đã chấm của run trước bị cổng chặn
+                  got = sorted(Path("resume_in").rglob("hinh-long.json"))
+                  resume = json.loads(got[0].read_text(encoding="utf-8")) if got else None
+                  print("Khung lượt trước:", f"{len(resume['lines'])} câu từ run {os.environ['REQ_RESUME_RUN']}" if resume else "không thấy, đạo diễn lại")
+              res = SL.render(lab, Path("out"), voice=os.environ.get("IN_VOICE", "").strip(), shorts=False, preset=preset, resume=resume)
               shutil.copy(res["long"], "out/video.mp4")
               shutil.copy("out/hinh-long.json", "out/hinh.json")
               print("Chương:", res["chapters"])

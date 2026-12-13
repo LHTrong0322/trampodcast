@@ -573,8 +573,11 @@ Dưới đây là TỪNG CÂU đọc kèm thứ hiện trên màn hình lúc đ�
 
 {rows}
 
+LỜI ĐỌC ĐÃ ĐƯỢC CHỦ KÊNH DUYỆT, KHÔNG SỬA ĐƯỢC. Bạn chỉ chấm PHẦN HÌNH: hình có làm đúng lời đọc đó hấp dẫn, dễ hiểu, giữ chân hơn không.
+KHÔNG trừ điểm vì nội dung, câu chữ hay độ dài của lời đọc; câu nào muốn lướt chỉ vì lời đọc thì không ghi vào "luot_qua".
+
 Chấm 1 đến 10, gắt như người xem thật:
-- hook_3s: câu 1 + hình câu 1 có làm bạn DỪNG LƯỚT không (con số sốc, nghịch lý, xung đột thấy ngay trên hình). Mở bằng bảng chữ, logo đứng một mình, lời chào: tối đa 4.
+- hook_3s: HÌNH câu 1 (đi cùng lời đọc câu 1) có làm bạn DỪNG LƯỚT không (con số sốc, nghịch lý, xung đột thấy ngay trên hình). Mở bằng bảng chữ, logo đứng một mình, lời chào: tối đa 4.
 - giu_15s: hết đoạn [MỞ ĐẦU] bạn có biết rõ mình sẽ nhận được gì và có muốn xem tiếp không.
 - lien_quan: hình có minh hoạ ĐÚNG câu đang đọc không (đúng người, vật, logo, địa điểm). Mỗi câu hình lạc đề trừ thẳng tay.
 - nhip: có đoạn nào hình lặp, đứng yên, khô như sách giáo khoa làm bạn muốn bỏ đi không.
@@ -652,6 +655,11 @@ def audience_review(plan: dict, story: dict) -> dict:
     if out.get("hook_3s") is not None:
         score = min(score, out["hook_3s"], out.get("giu_15s", 10), out.get("lien_quan", 10), out.get("nhip", 10))
         lq = [int(f["n"]) for f in aud.get("luot_qua") or [] if str(f.get("n", "")).isdigit()]
+        for f in (aud.get("luot_qua") or [])[:8]:   # 13/12: in lý do khán giả chê ra log (trước đây chỉ có số câu)
+            if isinstance(f, dict):
+                log(f"     · khán giả chê câu {f.get('n')}: {str(f.get('why') or '')[:160]} | nên: {str(f.get('fix') or '')[:120]}")
+        if aud.get("nhan_xet"):
+            log(f"     · khán giả nhận xét: {str(aud['nhan_xet'])[:200]}")
         if lq:
             issues.append(f"Muốn lướt qua ở câu {', '.join(map(str, lq[:12]))}")
         for k, nm in (("hook_3s", "hook 3 giây"), ("giu_15s", "giữ chân 15 giây")):

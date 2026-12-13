@@ -1,5 +1,6 @@
 """Trọng 13/12: NVIDIA bản chính bị cổng chặn vì máy thay món thiếu bằng phông studio trống, chèn bảng trắng chỉ có số
 vào đoạn mở đầu, thiếu logo NVDA, câu nhắc Jensen mà hình là mascot. Các test này chặn lỗi quay lại."""
+import json
 import os
 
 import story as S
@@ -97,3 +98,36 @@ def test_hints_keep_hook_visual_plan():
     """Vòng sửa mở đầu phải thấy kế hoạch HÌNH của cú móc đã duyệt."""
     plan = {"hook_beats": [{"at": "chip AI", "type": "statement", "text": "HÌNH: Jensen trên sân khấu, logo NVDA"}]}
     assert "Jensen trên sân khấu" in SB.hints_of(plan)
+
+
+def test_resume_only_when_lines_match_script():
+    """Lượt 5: dựng nối tiếp khung lượt trước, nhưng kịch bản đã sửa lời thì phải đạo diễn lại."""
+    import story_long as SL
+    plan = {"hook": "Nvidia đứng sau phần lớn chip AI.", "intro": "Mọi chuyện bắt đầu ở quán Denny's.",
+            "sections": [{"heading": "Phần 1", "narration": "Năm 1993 ba kỹ sư mở công ty."}], "outro": "Tóm lại là vậy."}
+    ok = {"lines": [{"text": "Nvidia đứng sau phần lớn chip AI.", "shots": [{"kind": "scene"}]},
+                    {"text": "Năm 1993 ba kỹ sư mở công ty.", "shots": [{"kind": "scene"}]}]}
+    assert SL.usable_resume(plan, ok)
+    bad = {"lines": ok["lines"] + [{"text": "Một câu đã bị sửa khác hẳn kịch bản đang dùng.", "shots": [{"kind": "scene"}]}]}
+    assert not SL.usable_resume(plan, bad)
+    assert not SL.usable_resume(plan, None)
+
+
+def test_audience_judges_visuals_not_script():
+    """Lượt 4: khán giả chấm hook 5/10 vì lời đọc (đã duyệt, không sửa được), cổng chặn mãi. Chỉ chấm hình."""
+    assert "LỜI ĐỌC ĐÃ ĐƯỢC CHỦ KÊNH DUYỆT" in RV.AUD_PROMPT and "KHÔNG trừ điểm vì nội dung" in RV.AUD_PROMPT
+    RV.AUD_PROMPT.format(title="x", rows="y")   # vẫn format được
+
+
+def test_logos_on_split_board_and_chapter_card_lines():
+    """Lượt 4: còn 9 khung "nhắc NVDA mà không có logo" vì câu có thẻ chương, cảnh chia đôi hoặc bảng đủ icon."""
+    st = {"lines": [
+        {"text": "Nvidia ra mắt card đầu tiên.", "shots": [{"kind": "board", "_fixed": True, "items": [{"text": "Phần 1"}]},
+                                                        {"kind": "scene", "set": "a", "things": []}]},
+        {"text": "Nvidia so với 3dfx.", "shots": [{"kind": "split", "top": {"set": "a", "things": []}, "bottom": {"set": "b"}}]},
+        {"text": "Nvidia tăng giá.", "shots": [{"kind": "board", "items": [{"icon": "penguin/point", "big": "1"}]}]},
+    ]}
+    SB.ensure_logos(st)
+    for ln in st["lines"]:
+        assert "logo/NVDA" in json.dumps(ln["shots"]), ln["text"]
+    assert "logo/NVDA" not in json.dumps(st["lines"][0]["shots"][0])   # thẻ chương giữ nguyên

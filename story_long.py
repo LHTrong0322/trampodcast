@@ -140,7 +140,25 @@ def free_voice(voice: str) -> bool:
     return (voice or "").startswith(("vieneu:", "vieneu_clone:", "elevenlabs:"))
 
 
-def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None) -> dict:
+def usable_resume(plan: dict, resume: dict | None) -> bool:
+    """13/12: khung của lượt trước dùng nối tiếp được không: có câu, và mọi câu đều nằm nguyên văn trong kịch bản hiện tại
+    (kịch bản đã sửa lời sau lượt đó thì khung lệch lời, phải đạo diễn lại)."""
+    if not resume or not resume.get("lines"):
+        return False
+    import re
+    norm = lambda x: re.sub(r"\s+", " ", str(x)).strip().lower()
+    full = norm(" ".join(_say(b["text"]) for b in blocks(plan)) + " " + " ".join(b["text"] for b in blocks(plan)))
+    for ln in resume["lines"]:
+        t = norm(ln.get("text", ""))
+        if not t or any(sh.get("kind") == "subscribe" for sh in ln.get("shots") or []):
+            continue   # màn đăng ký kênh cuối do máy viết, không có trong kịch bản
+        if t[:60] not in full and t[-60:] not in full:
+            return False
+    return True
+
+
+def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None,
+           resume: dict | None = None) -> dict:
     """preset (Trọng 07/12): khung hình của bản nháp giọng free đã duyệt (nhap.py). Có thì dựng đúng khung đó,
     không đạo diễn hay chấm lại, để bản giọng chính giống hệt bản nháp Trọng đã xem."""
     plan = json.loads((lab / "plan.json").read_text(encoding="utf-8"))
@@ -157,7 +175,19 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         marks = [(int(k), str(n)) for k, n in preset.get("marks") or []]
         print(f"Dùng khung hình bản nháp đã duyệt ({len(story['lines'])} câu), không đạo diễn lại", flush=True)
     else:
-        story, marks = direct_long(plan, ask)
+        if usable_resume(plan, resume):
+            # 13/12 (NVIDIA lượt 4 chỉ còn 1 câu mở đầu dưới 9): dùng lại khung đã chấm của lượt trước, chấm và sửa tiếp
+            # đúng chỗ hỏng, không đạo diễn lại 118 câu (đạo diễn lại thì câu đã đạt có thể hỏng lại, tốn thêm lượt)
+            story = {k: v for k, v in resume.items() if k not in ("review", "audience_review")}
+            marks = [(int(k), str(n)) for k, n in resume.get("marks") or []]
+            for k in ("motion", "timeline"):
+                if plan.get(k):
+                    story[k] = plan[k]
+            print(f"Dựng nối tiếp khung lượt trước ({len(story['lines'])} câu), chỉ chấm và sửa câu chưa đạt", flush=True)
+        else:
+            if resume:
+                print("Khung lượt trước lệch lời kịch bản hiện tại, đạo diễn lại từ đầu", flush=True)
+            story, marks = direct_long(plan, ask)
         if plan.get("brand_intro"):   # 13/12: cú hình bị intro thương hiệu phủ, bot chấm bỏ qua (NVIDIA câu 6 bị chấm 4 oan)
             SB.mark_intro(story)
         import story_review as RV   # Trọng 04/12: chấm điểm từng khung, sửa khung lạc nghĩa TRƯỚC khi đọc giọng và dựng
