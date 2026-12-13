@@ -102,6 +102,71 @@
      1
     ]
    ]
+  },
+  {
+   "id": "49085739154",
+   "ngay": "13/12/2026",
+   "video": "Tóm tắt Nvidia trong 10 phút: Từ quán Denny's đến đế chế chip AI nghìn tỷ",
+   "tb_vong0": 6.68,
+   "khung_duoi_chuan_vong0": 51,
+   "hook_3s": 5.0,
+   "giu_15s": 7.0,
+   "loi_khung": [
+    [
+     "Câu nhắc NVDA mà hình không có logo thật",
+     9
+    ],
+    [
+     "Dùng 1 ảnh/phông quá 3 lần trong video",
+     5
+    ],
+    [
+     "Lặp lại số năm 2000 vô ích",
+     2
+    ],
+    [
+     "Đoạn mở đầu dùng bảng trắng thiếu hấp dẫn, vi phạm luật gắt cho intro",
+     1
+    ],
+    [
+     "Khung nhạt, thiếu nhân vật hành động dù câu nhắc tới 3 kỹ sư",
+     1
+    ],
+    [
+     "Khung nhạt, chỉ có mascot suy nghĩ trên phông phòng trống, không lột tả được sự khắc nghiệt",
+     1
+    ],
+    [
+     "Thiếu logo LSI Logic được nhắc trực tiếp trong câu",
+     1
+    ],
+    [
+     "Thiếu nhãn tên cho 2 kỹ sư đồng sáng lập (Chris và Curtis)",
+     1
+    ]
+   ],
+   "khan_gia_che": [
+    [
+     "Mo dau bang con so 3 nghin ty va hinh anh CEO tren san khau da qua cu, khong tao duoc su to mo tuc thi",
+     1
+    ],
+    [
+     "Cau hoi cau gio ve ten cong ty lam loang mach truyen dang hap dan",
+     1
+    ],
+    [
+     "Dua ra mot cau hoi phan bien ve ky thuat qua sau khong can thiet cho clip tom tat nhanh",
+     1
+    ],
+    [
+     "Giai thich ve margin va chi phi bang bang trang qua kho khan va kieu sach giao khoa",
+     1
+    ],
+    [
+     "Thong tin ve TSMC va Dai Loan la kien thuc cu, de lam nguoi xem thay nhat",
+     1
+    ]
+   ]
   }
  ]
 }
