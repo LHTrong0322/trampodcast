@@ -107,3 +107,15 @@ def test_hop_dao_dien_va_bot_cham(monkeypatch):
     assert "can nhan vat hanh dong" in asks[2]      # đạo diễn nhận góp ý của bot chấm
     assert "CHỐT VỚI BOT CHẤM" in out and "set_dennys_booth" in out
     assert drawn == ["set_dennys_booth"]            # phông mới trong kế hoạch được vẽ trước khi dựng
+
+
+def test_noi_tiep_bo_qua_cau_the_chuong_may_viet():
+    """Lượt 5 và 6 không nối tiếp được vì câu thẻ chương "Phần 1: ..." không có trong lời kịch bản."""
+    import story_long as SL
+    plan = {"hook": "Nvidia đứng sau phần lớn chip AI.", "intro": "Mọi chuyện bắt đầu ở quán Denny's.",
+            "sections": [{"heading": "Ba kỹ sư", "narration": "Năm 1993 ba kỹ sư mở công ty."}], "outro": "Tóm lại là vậy."}
+    chap = [b["chapter"] for b in SL.blocks(plan) if b["section"] is not None][0]
+    story = {"lines": [{"text": "Nvidia đứng sau phần lớn chip AI.", "shots": [{"kind": "scene"}]},
+                       {"text": f"{chap}.", "shots": [SL.chapter_board(0, 1, chap)]},
+                       {"text": "Năm 1993 ba kỹ sư mở công ty.", "shots": [{"kind": "scene"}]}]}
+    assert SL.usable_resume(plan, story)

@@ -148,11 +148,17 @@ def usable_resume(plan: dict, resume: dict | None) -> bool:
     import re
     norm = lambda x: re.sub(r"\s+", " ", str(x)).strip().lower()
     full = norm(" ".join(_say(b["text"]) for b in blocks(plan)) + " " + " ".join(b["text"] for b in blocks(plan)))
+    heads = {norm(f"{b['chapter']}.") for b in blocks(plan)} | {norm(b["chapter"]) for b in blocks(plan)}
     for ln in resume["lines"]:
         t = norm(ln.get("text", ""))
-        if not t or any(sh.get("kind") == "subscribe" for sh in ln.get("shots") or []):
+        shots = ln.get("shots") or []
+        if not t or any(sh.get("kind") == "subscribe" for sh in shots):
             continue   # màn đăng ký kênh cuối do máy viết, không có trong kịch bản
+        # 13/12 (lượt 5 và 6 không nối tiếp được): câu thẻ chương do máy viết ("Phần 1: ...") không có trong lời kịch bản
+        if t in heads or (shots and all(sh.get("_fixed") and sh.get("kind") == "board" for sh in shots)):
+            continue
         if t[:60] not in full and t[-60:] not in full:
+            print(f"   Câu khung cũ không có trong kịch bản: {t[:80]}", flush=True)
             return False
     return True
 
