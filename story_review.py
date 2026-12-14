@@ -37,6 +37,8 @@ BUDGET_MIN = float(os.getenv("STORY_REVIEW_MINUTES", "150"))   # 11/12: quá gi�
 
 
 LINE_TRIES = int(os.getenv("STORY_LINE_TRIES", "3"))   # 13/12: hết vòng chung, mỗi câu còn dưới chuẩn được sửa riêng thêm tối đa 3 lần
+AUD_LINE_TRIES = 2   # 14/12: mỗi câu khán giả chê được sửa tối đa 2 lần trong lượt
+AUD_MAX = int(os.getenv("STORY_AUD_MAX", "12"))   # 14/12: mỗi lần sửa theo khán giả tối đa 12 câu (mở đầu trước)
 LINE_BATCH = 6     # 13/12: mỗi lượt sửa từng câu gom tối đa 6 câu (mỗi câu nhận/bỏ riêng), đỡ tốn lượt gọi bot
 AUD_TRIES = int(os.getenv("STORY_AUD_TRIES", "2"))   # 13/12: khán giả chê hook/giữ chân thì sửa riêng câu mở đầu bị chê, tối đa 2 lần
 OPEN_ROUNDS = int(os.getenv("STORY_OPEN_ROUNDS", "3"))   # 11/12: lượt sửa RIÊNG đoạn mở đầu (chỉ ~9 câu, rẻ) chạy trước các vòng sửa chung
@@ -79,7 +81,7 @@ CHẤM từng khung 1 đến 10:
   + Câu tóm tắt ("Tóm lại...") mà không có bảng liệt kê đủ các ý: tối đa 4.
   + Lặp lại 1 ảnh (phông, đạo cụ hay tư thế) quá 3 lần trong cả video: tối đa 5, phải đổi sang ảnh/phông khác khớp kịch bản.
   + Nhân vật ngoài luồng (vd fomo/*) không có trong kịch bản xuất hiện trong khung (trừ mascot thương hiệu penguin/* và cụ Buffett buffett/* khi nói về tư duy đầu tư): tối đa 3, phải xoá hoặc thay bằng đúng nhân vật của kịch bản.
-  + Có nhân vật trong scene mà thiếu nhãn tên phía trên để người xem nhận biết: tối đa 6, phải thêm nhãn tên nhân vật.
+  + Người thật (vd Jensen Huang) ở đoạn [MỞ ĐẦU] hoặc lần đầu xuất hiện trong video, hay 2 nhân vật đứng cạnh nhau, mà thiếu nhãn tên phía trên: tối đa 6, phải thêm nhãn tên. Mascot penguin, hoặc người đứng một mình đã có nhãn ở lần xuất hiện trước, thì không cần nhãn (14/12: luật này khớp với luật của đạo diễn).
   + Nhân vật bị mất đầu, cắt mất mặt, hoặc hình lỗi giải phẫu: tối đa 2 điểm (bắt buộc vẽ lại hoặc đổi ngay).
   + Ghép icon rời rạc vô hồn thay vì cảnh hành động thật (nhắc bữa ăn mà không có nhân vật ngồi ăn, nhắc hẹn hò/xa xỉ mà không có cảnh hẹn hò/penguin nữ thật): tối đa 4 điểm.
   + Dùng nhầm biểu đồ đầu tư đi xuống (candles_down) cho cảnh tiêu xài hết tiền/cháy túi: tối đa 4 điểm (phải dùng ví rỗng, heo vỡ, tiền bay).
@@ -606,9 +608,13 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
         for li, ln in fixed.items():
             trial["lines"][li] = ln
         err, miss = S.check(trial, S.load_kit(), D.load_cast())
+        import story_bot as SB
         if err or miss:
-            import story_bot as SB
             trial, _ = SB._clean(trial)
+        try:   # 14/12: nhãn tên người thật (mở đầu, lần đầu xuất hiện) và vùng an toàn, tính trên toàn bộ khung
+            SB.polish(trial, wide)
+        except Exception as ex:
+            log(f"   ! không chỉnh được nhãn tên/vùng an toàn ({str(ex)[:120]})")
         items2, st["need"] = score(trial, size, work / f"v{rnd}", only=set(bad))
         better, took = 0, set()
         for li in bad:
@@ -685,38 +691,39 @@ def review(plan: dict, story: dict, size: tuple[int, int] = (1080, 1920), work: 
 
     put_review()
     story["audience_review"] = audience_review(plan, story)
-    # Trọng 13/12: khán giả chê hook 3 giây / giữ chân 15 giây thì sửa riêng câu mở đầu bị chê rồi cho khán giả xem lại,
-    # thay vì chặn video (lượt 5 bị chặn vì hook 6/10 mà không vòng nào sửa theo lời khán giả)
+    # Trọng 13/12: khán giả chê hook 3 giây / giữ chân 15 giây thì sửa riêng câu mở đầu bị chê rồi cho khán giả xem lại.
+    # Trọng 14/12 ("Bot khán giả chấm sao không fix ngay lúc đó luôn"): lượt 8 khán giả chê 8 câu (1, 2, 9, 37, 57, 93, 102, 124)
+    # mà vòng này chỉ nhận câu mở đầu, còn lại bỏ qua. Nay MỌI câu khán giả muốn lướt đều được sửa ngay trong lượt (mở đầu trước),
+    # tối đa AUD_TRIES lần, mỗi lần tối đa AUD_BATCH câu; nhận bản mới khi bot chấm khung không chấm tệ hơn.
+    aud_tries: dict[int, int] = {}
     for a in range(AUD_TRIES if rounds > 0 else 0):
         ar = story["audience_review"]
         weak = [k for k in ("hook_3s", "giu_15s") if ar.get(k, 10) < AUD_MIN]
-        if not weak or (history and history[-1].get("error")):
+        if history and history[-1].get("error"):
             break
-        opn = open_lines(story)
-        mine = sorted(li for li in best if li in opn)
-        if not mine:
+        lq = aud_fixes(story, ar, best, weak)
+        lq = [f for f in lq if aud_tries.get(int(f["n"]) - 1, 0) < AUD_LINE_TRIES]
+        if not lq:
             break
-        lq = [f for f in ar.get("luot_qua") or [] if isinstance(f, dict) and str(f.get("n", "")).isdigit()
-              and int(f["n"]) - 1 in mine]
-        if "hook_3s" in weak and not any(int(f["n"]) - 1 == mine[0] for f in lq):
-            lq.append({"n": mine[0] + 1, "why": f"hook 3 giây chỉ {ar['hook_3s']:.0f}/10, hình câu 1 chưa làm người xem dừng lướt",
-                       "fix": "1 cảnh rõ, con số hoặc tên lớn to giữa khung, nhân vật chính đang hành động, logo, bớt chữ phụ"})
-        if not lq:   # giữ chân yếu mà khán giả không chỉ câu: sửa 3 câu mở đầu điểm thấp nhất
-            lq = [{"n": li + 1, "why": f"giữ chân 15 giây chỉ {ar.get('giu_15s', 0):.0f}/10", "fix": "cảnh kịch tính hơn, chữ đắt nhất to rõ"}
-                  for li in sorted(mine, key=lambda li: best[li])[:3]]
-        bad = sorted({int(f["n"]) - 1 for f in lq})[:LINE_BATCH]
+        bad = sorted({int(f["n"]) - 1 for f in lq})
+        for li in bad:
+            aud_tries[li] = aud_tries.get(li, 0) + 1
         _apply_audience(story, st["items"], {"luot_qua": lq})
-        rnd += 1
-        if over_time(rnd):
-            break
-        try:   # nhận bản mới nếu bot chấm khung vẫn cho đạt chuẩn (hoặc không tệ hơn bản cũ nếu bản cũ chưa đạt)
-            better = one_round(rnd, bad, accept=lambda li, sc: sc >= min(best[li], need_of(story, li)))
-        except Exception as ex:
-            log(f"   ! lượt sửa theo khán giả lỗi ({str(ex)[:300]}), giữ bản trước")
-            history.append({"round": rnd, "error": str(ex)[:200]})
-            break
-        log(f"   Sửa theo khán giả (lần {a + 1}): câu {', '.join(str(li + 1) for li in bad)}, nhận {better} câu mới")
-        if not better:
+        better = 0
+        for k in range(0, len(bad), LINE_BATCH):
+            part = bad[k:k + LINE_BATCH]
+            rnd += 1
+            if over_time(rnd):
+                break
+            try:   # nhận bản mới nếu bot chấm khung không chấm tệ hơn (khán giả đã chê bản cũ)
+                got = one_round(rnd, part, accept=lambda li, sc: sc >= min(best[li], need_of(story, li)))
+            except Exception as ex:
+                log(f"   ! lượt sửa theo khán giả lỗi ({str(ex)[:300]}), giữ bản trước")
+                history.append({"round": rnd, "error": str(ex)[:200]})
+                break
+            better += got
+            log(f"   Sửa theo khán giả (lần {a + 1}): câu {', '.join(str(li + 1) for li in part)}, nhận {got} câu mới")
+        if not better or (history and history[-1].get("error")):
             continue
         put_review()
         story["audience_review"] = audience_review(plan, story)
@@ -750,6 +757,48 @@ Chấm 1 đến 10, gắt như người xem thật:
 - nhip: có đoạn nào hình lặp, đứng yên, khô như sách giáo khoa làm bạn muốn bỏ đi không.
 Liệt kê MỌI câu làm bạn muốn lướt đi hoặc thấy hình chẳng liên quan ("luot_qua"), ghi số câu n, lý do ngắn, và hình nên thay bằng gì (người, vật, logo/<MÃ>, nhãn chữ).
 Chỉ in JSON: {{"hook_3s": 0, "giu_15s": 0, "lien_quan": 0, "nhip": 0, "luot_qua": [{{"n": 1, "why": "...", "fix": "..."}}], "nhan_xet": "1 câu"}}"""
+
+
+BOARD_WORDS = ("bảng trắng", "bang trang", "board", "bảng chữ", "bang chu", "slide", "sách giáo khoa", "sach giao khoa", "đi học", "di hoc")
+BOARD_SHARE = 0.15   # 14/12: tối đa khoảng 15% số câu chỉ có bảng trắng
+BOARD_FIX = ("KHÔNG dùng bảng trắng (board) cho câu này: dựng scene đời thực có nhân vật đang hành động, đạo cụ đúng nghĩa "
+             "và con số/chữ đắt nhất thành nhãn to trên cảnh")
+
+
+def aud_fixes(story: dict, ar: dict, best: dict[int, float], weak: list[str]) -> list[dict]:
+    """14/12: danh sách câu cần sửa theo khán giả: mọi câu khán giả muốn lướt qua (mở đầu trước, tối đa AUD_MAX),
+    cộng câu mở màn nếu hook 3 giây yếu, cộng 3 câu mở đầu điểm thấp nhất nếu giữ chân yếu mà khán giả không chỉ câu.
+    Câu bị chê vì bảng trắng thì dặn đạo diễn bỏ bảng, dựng cảnh."""
+    lines = story.get("lines") or []
+    opn = open_lines(story)
+
+    def ok(li: int) -> bool:   # câu có khung chấm được (không phải chỉ thẻ chương, màn đăng ký)
+        return li in best and 0 <= li < len(lines)
+    lq: dict[int, dict] = {}
+    for f in ar.get("luot_qua") or []:
+        if not isinstance(f, dict) or not str(f.get("n", "")).isdigit():
+            continue
+        li = int(f["n"]) - 1
+        if not ok(li):
+            continue
+        g = {"n": li + 1, "why": str(f.get("why") or ""), "fix": str(f.get("fix") or "")}
+        if any(w in (g["why"] + " " + g["fix"]).lower() for w in BOARD_WORDS):
+            g["fix"] = (g["fix"] + "; " + BOARD_FIX).strip("; ")
+        lq[li] = g
+    mine = sorted(li for li in best if li in opn)
+    if "hook_3s" in weak and mine and mine[0] not in lq:
+        lq[mine[0]] = {"n": mine[0] + 1, "why": f"hook 3 giây chỉ {ar['hook_3s']:.0f}/10, hình câu 1 chưa làm người xem dừng lướt",
+                       "fix": "1 cảnh rõ, con số hoặc tên lớn to giữa khung, nhân vật chính đang hành động có nhãn tên, logo, bớt chữ phụ"}
+    if "giu_15s" in weak and not any(li in opn for li in lq):
+        for li in sorted(mine, key=lambda li: best[li])[:3]:
+            lq[li] = {"n": li + 1, "why": f"giữ chân 15 giây chỉ {ar.get('giu_15s', 0):.0f}/10", "fix": "cảnh kịch tính hơn, chữ đắt nhất to rõ"}
+    boards = [li for li in board_lines(story) if ok(li)]
+    allow = max(3, int(len(best) * BOARD_SHARE))
+    if len(boards) > allow:   # quá nhiều câu chỉ có bảng trắng: đổi bớt các câu bảng điểm thấp nhất sang cảnh
+        for li in sorted((li for li in boards if li not in lq), key=lambda li: (best[li], li))[:min(6, len(boards) - allow)]:
+            lq[li] = {"n": li + 1, "why": f"video có {len(boards)} câu chỉ có bảng trắng, người xem thấy như đi học", "fix": BOARD_FIX}
+    order = sorted(lq, key=lambda li: (li not in opn, li))[:AUD_MAX]
+    return [lq[li] for li in order]
 
 
 def audience_pass(plan: dict, story: dict) -> dict:
@@ -793,6 +842,21 @@ def _apply_audience(story: dict, items: list[dict], aud: dict) -> list[int]:
     return hit
 
 
+def board_lines(story: dict) -> list[int]:
+    """Câu mà mọi cú hình chấm được đều là bảng trắng (không có cảnh nào), trừ câu tóm tắt cuối liệt kê ý."""
+    out = []
+    lines = story.get("lines") or []
+    for li, ln in enumerate(lines):
+        shots = [sh for sh in ln.get("shots") or [] if not _fixed(sh)]
+        if not shots or any(sh.get("kind", "scene") != "board" for sh in shots):
+            continue
+        low = str(ln.get("text", "")).lower()
+        if li >= len(lines) - 3 and any(w in low for w in ("tóm lại", "điều", "bình luận")):
+            continue
+        out.append(li)
+    return out
+
+
 def audience_review(plan: dict, story: dict) -> dict:
     """Bot đóng vai khán giả khó tính chấm tổng thể video: nhân vật ngoài luồng, nhãn tên, chống lặp và mức độ đọng giá trị,
     cộng điểm khán giả bằng mô hình (hook 3 giây, giữ chân 15 giây, liên quan, nhịp) trên khung CUỐI."""
@@ -812,7 +876,11 @@ def audience_review(plan: dict, story: dict) -> dict:
     if repeats:
         issues.append(f"Có {len(repeats)} ảnh lặp quá 3 lần")
     score = 10.0 - min(4.0, len(off_script) * 0.8) - min(5.0, len(repeats) * 0.5)
-    out = {"off_script": len(off_script), "repeats": len(repeats), "issues": issues}
+    # 14/12 (lượt 8 khán giả: "lạm dụng bảng trắng khiến hành trình kịch tính thành tiết học"): đếm câu chỉ có bảng trắng
+    boards = board_lines(story)
+    if boards:
+        issues.append(f"Có {len(boards)} câu chỉ có bảng trắng (câu {', '.join(str(li + 1) for li in boards[:10])})")
+    out = {"off_script": len(off_script), "repeats": len(repeats), "boards": len(boards), "issues": issues}
     aud = audience_pass(plan, story) if story.get("lines") else {}
     for k in ("hook_3s", "giu_15s", "lien_quan", "nhip"):
         try:

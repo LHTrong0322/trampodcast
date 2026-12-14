@@ -178,7 +178,7 @@ CÁCH DỰNG (học cách dựng của kênh Lóng, KHÔNG học nội dung củ
          layout: single (1 ô to), row (2 ô so sánh), list (3 ô), steps (các bước có mũi tên, cho phép tính, quy trình).
   split: chia trên dưới, 2 cảnh đối lập (người sợ / người tham, trước / sau, retail / cá voi), mỗi nửa 1 nhãn.
 - 2 cú hình liền nhau KHÔNG dùng cùng phông, cả video dùng ít nhất 3 phông khác nhau. Không lặp lại 1 ảnh (phông, đạo cụ hay tư thế nhân vật) quá 3 lần trong cả video. Hình phải liên quan sát kịch bản và liên tục theo mạch chuyện.
-- NHÂN VẬT LIÊN QUAN & NHÃN TÊN (Trọng 08/12): CHỈ dùng nhân vật có trong kịch bản, mascot thương hiệu (penguin/*), và cụ Buffett (buffett/*) khi nói về tư duy đầu tư. CẤM TUYỆT ĐỐI cho nhân vật ngoài luồng (như fomo/*) xuất hiện nếu kịch bản không nhắc tới. CHỈ gắn nhãn tên gọn sạch ở gần sát phía trên đầu nhân vật khi có từ 2 nhân vật đứng cạnh nhau để dễ phân biệt (1 nhân vật đứng riêng thì không cần hiện nhãn tên).
+- NHÂN VẬT LIÊN QUAN & NHÃN TÊN (Trọng 08/12): CHỈ dùng nhân vật có trong kịch bản, mascot thương hiệu (penguin/*), và cụ Buffett (buffett/*) khi nói về tư duy đầu tư. CẤM TUYỆT ĐỐI cho nhân vật ngoài luồng (như fomo/*) xuất hiện nếu kịch bản không nhắc tới. CHỈ gắn nhãn tên gọn sạch ở gần sát phía trên đầu nhân vật khi có từ 2 nhân vật đứng cạnh nhau để dễ phân biệt (1 nhân vật đứng riêng thì không cần hiện nhãn tên). Riêng người thật (vd Jensen Huang) ở đoạn mở đầu và lần đầu xuất hiện thì máy tự gắn nhãn tên ngay trên đầu (14/12), đạo diễn không cần thêm.
 - CẢNH SỐNG ĐỘNG NHƯ THẬT & TỰ PHẢN BIỆN (Trọng 09/12):
   1. KHÔNG ghép các icon rời rạc vô hồn! Cảnh nào nói về hoạt động thật thì nhân vật PHẢI làm hành động đó như thật (nói bữa ăn -> nhân vật ngồi bàn ăn cùng thức ăn; nói hẹn hò -> nhân vật đi hẹn hò với penguin nữ hoặc nhà hàng xa xỉ thật; nói mất việc -> nhân vật ĐẦY ĐỦ ĐẦU TAY CHÂN ôm thùng đồ trước cổng). Nếu bộ đồ nghề chưa có cảnh/tư thế sống động đó thì khai báo vẽ mới trong "new" (ghi rõ "full-body penguin character WITH HEAD").
   2. KHÔNG dùng chart chứng khoán đi xuống (candles_down) cho cảnh tiêu xài hết tiền hay cháy túi (tiền tiêu hết -> dùng ví rỗng, heo đất vỡ, tiền bay). KHÔNG dùng phông trừu tượng/biểu đồ xanh (như waves, market_bg) cho cảnh đời thực (phòng trọ, nhà ở, quán ăn, đường phố) mà phải dùng đúng phông bối cảnh thật.
@@ -731,6 +731,9 @@ def direct(plan: dict, text: str | None = None, ask=None, n: int = 0, wide: bool
             print(f"   + máy gắn hình cho {bare} ô số đang trống trơn", flush=True)
         no_empty_start(story)
         show_people(story)
+        # 14/12: logo/nhãn không bị máy quay cắt. Nhãn tên người thật (label_people) cần nhìn cả video (đoạn mở đầu, lần đầu
+        # xuất hiện) nên gắn ở story_long/story_review trên toàn bộ khung, không gắn ở đây (direct chỉ thấy 1 phần hoặc vài câu)
+        keep_in_frame(story, wide)
         if nums:
             print(f"   + máy chèn bảng số còn thiếu trên hình: {', '.join(nums)}", flush=True)
         if cta:
@@ -933,6 +936,120 @@ def ensure_logos(story: dict) -> int:
                     n += 1
             blob = json.dumps(shots, ensure_ascii=False)
     return n
+
+
+def _open_idx(story: dict) -> set[int]:
+    """Đoạn mở đầu: video dài là các câu trước thẻ chương đầu tiên, short là 3 câu đầu (giống story_review.open_lines)."""
+    lines = story.get("lines") or []
+    for li, ln in enumerate(lines):
+        if any(sh.get("_fixed") and sh.get("kind") == "board" for sh in ln.get("shots") or []):
+            return set(range(li))
+    return set(range(min(3, len(lines))))
+
+
+def _scenes(sh: dict) -> list[dict]:
+    if sh.get("kind", "scene") == "scene":
+        return [sh]
+    if sh.get("kind") == "split":
+        return [sh[h] for h in ("top", "bottom") if isinstance(sh.get(h), dict)]
+    return []
+
+
+def label_people(story: dict) -> int:
+    """14/12 (NVIDIA lượt 8, câu mở màn bị chấm 5 hai lần liền vì "thiếu nhãn tên Jensen Huang"): người thật (PEOPLE_NAME)
+    ở đoạn mở đầu và lần đầu xuất hiện trong video luôn có nhãn tên ngay trên đầu, kể cả khi đứng một mình,
+    để người xem lần đầu biết đó là ai. Các lần sau giữ luật cũ (chỉ gắn khi có từ 2 nhân vật). Trả số nhãn đã gắn."""
+    opn = _open_idx(story)
+    seen: set[str] = set()
+    n = 0
+    for li, ln in enumerate(story.get("lines") or []):
+        for sh in ln.get("shots") or []:
+            if sh.get("_intro"):
+                continue
+            for sc in _scenes(sh):
+                for th in sc.get("things") or []:
+                    tid = str(th.get("id", ""))
+                    fam = next((f for f, al in PEOPLE_ALIAS.items() if tid.startswith(al) and f in PEOPLE_NAME
+                                and "buffett" not in tid), None)
+                    if fam is None:
+                        continue
+                    first = fam not in seen
+                    seen.add(fam)
+                    if li not in opn and not first:
+                        continue
+                    name = PEOPLE_NAME[fam]
+                    labs = sc.setdefault("labels", [])
+                    if any(name.split()[0].lower() in str(lb.get("text", "")).lower() for lb in labs if isinstance(lb, dict)):
+                        continue
+                    x = float(th.get("x", 0.5))
+                    head = float(th.get("y", 0.92)) - float(th.get("h", 0.5))   # mép trên ảnh nhân vật
+                    lb = {"text": name, "x": x, "y": round(max(0.1, head + 0.02), 3), "size": 44, "color": "#FFC93C"}
+                    if th.get("at"):
+                        lb["at"] = th["at"]
+                    labs.append(lb)
+                    n += 1
+    return n
+
+
+# 14/12 (NVIDIA lượt 8: "logo NVDA ở góc trên bên phải bị cắt mất một phần"): máy quay phóng tới ~1,17 lần quanh điểm nhìn
+# (mặc định 0,5 ngang, 0,6 dọc) nên món đặt sát mép trên/phải bị cắt. Giữ logo và nhãn chữ trong vùng an toàn sau khi phóng.
+ZOOM_MAX = 1.18
+SAFE_EDGE = 0.04
+
+
+def _logo_aspect(tid: str) -> float:
+    try:
+        import project_logos as PL
+        from PIL import Image
+        f = PL.logo_file(tid.split("/", 1)[1].upper())
+        if f and Path(f).exists():
+            w, h = Image.open(f).size
+            return w / max(1, h)
+    except Exception:
+        pass
+    return 1.0
+
+
+def keep_in_frame(story: dict, wide: bool = True) -> int:
+    """Kéo logo (logo/<MÃ>) vào trong khung an toàn có tính cả lúc máy quay phóng to, và nhãn chữ không lòi ra mép.
+    Trả số món đã dời."""
+    ar = (1920 / 1080) if wide else (1080 / 1920)   # rộng / cao của khung
+    n = 0
+    for ln in story.get("lines") or []:
+        for sh in ln.get("shots") or []:
+            for sc in _scenes(sh):
+                fx, fy = (sc.get("focus") or [0.5, 0.6])[:2]
+                lo_x, hi_x = fx - (fx - SAFE_EDGE) / ZOOM_MAX, fx + (1 - SAFE_EDGE - fx) / ZOOM_MAX
+                lo_y, hi_y = fy - (fy - SAFE_EDGE) / ZOOM_MAX, fy + (1 - SAFE_EDGE - fy) / ZOOM_MAX
+                for th in sc.get("things") or []:
+                    tid = str(th.get("id", ""))
+                    if not tid.startswith("logo/"):
+                        continue
+                    h = min(float(th.get("h", 0.14)), 0.3)
+                    w = h * _logo_aspect(tid) / ar
+                    x, y = float(th.get("x", 0.5)), float(th.get("y", 0.2))
+                    nx = min(max(x, lo_x + w / 2), hi_x - w / 2)
+                    ny = min(max(y, lo_y + h), hi_y)
+                    if abs(nx - x) > 1e-3 or abs(ny - y) > 1e-3:
+                        th["x"], th["y"] = round(nx, 3), round(ny, 3)
+                        n += 1
+                for lb in sc.get("labels") or []:
+                    if not isinstance(lb, dict):
+                        continue
+                    size = float(lb.get("size") or 58)
+                    lw = (len(str(lb.get("text", ""))) * size * 0.56 + 70) / (1920 if wide else 1080)
+                    x, y = float(lb.get("x", 0.5)), float(lb.get("y", 0.2))
+                    nx = min(max(x, SAFE_EDGE + lw / 2), 1 - SAFE_EDGE - lw / 2) if lw < 0.9 else 0.5
+                    ny = min(max(y, 0.08), 0.92)
+                    if abs(nx - x) > 1e-3 or abs(ny - y) > 1e-3:
+                        lb["x"], lb["y"] = round(nx, 3), round(ny, 3)
+                        n += 1
+    return n
+
+
+def polish(story: dict, wide: bool = True) -> int:
+    """Các luật máy sửa thẳng trên khung (không cần đạo diễn lại): nhãn tên người thật, logo và nhãn trong vùng an toàn."""
+    return label_people(story) + keep_in_frame(story, wide)
 
 
 def show_people(story: dict) -> int:

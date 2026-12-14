@@ -173,7 +173,13 @@ def money(text: str) -> str:
             return "$" + _short_num(float(n.replace(".", "")))
         return "$" + n.replace(",", ".")
     text = re.sub(r"(\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?)\s*\$", tail, text)
-    return V.en_money(text)
+    text = V.en_money(text)
+    # 14/12 (NVIDIA lượt 8, câu mở màn bị chấm 5 vì nhãn "$3,000B"): từ 1000 tỷ trở lên viết theo nghìn tỷ, "$3,000B" -> "$3T"
+    def big_b(m):
+        v = float(m.group(1).replace(",", "").replace(".", "") if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", m.group(1))
+                  else m.group(1).replace(",", "."))
+        return "$" + f"{v / 1000:.2f}".rstrip("0").rstrip(".") + "T" if v >= 1000 else m.group(0)
+    return re.sub(r"\$(\d{1,3}(?:[.,]\d{3})+|\d{4,}(?:[.,]\d+)?)B\b", big_b, text)
 
 
 def _at(words: list[dict], at: str | None, start: float, default: float, after: float = -1.0) -> float:

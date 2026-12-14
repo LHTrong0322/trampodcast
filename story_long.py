@@ -202,6 +202,12 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
             story, marks = direct_long(plan, ask)
         if plan.get("brand_intro"):   # 13/12: cú hình bị intro thương hiệu phủ, bot chấm bỏ qua (NVIDIA câu 6 bị chấm 4 oan)
             SB.mark_intro(story)
+        try:   # 14/12: nhãn tên người thật ở mở đầu + lần đầu xuất hiện, logo/nhãn trong vùng an toàn (áp cả lên khung lượt trước)
+            put = SB.polish(story, wide=True)
+            if put:
+                print(f"   + máy gắn nhãn tên / dời logo, nhãn vào vùng an toàn: {put} chỗ", flush=True)
+        except Exception as ex:
+            print(f"   ! không chỉnh được nhãn tên/vùng an toàn ({str(ex)[:120]})", flush=True)
         voice_err = ""
         if os.environ.get("STORY_PREVOICE", "1") != "0" and not voice.startswith(("vieneu", "elevenlabs")):
             # Trọng 13/12 (lượt 7 chấm khung 2 tiếng rồi mới hết lượt giọng ở câu 123/125): đọc giọng TRƯỚC, vào kho tts-cache
