@@ -154,12 +154,12 @@ def clean_picks(data: dict, items: list[dict], max_items: int, min_importance: f
             imp = 0
         if not (ids and head and body) or imp < min_importance:
             continue
-        srcs, urls = [], set()
-        for i in ids:
-            u = items[i].get("url", "")
-            if u and u not in urls:
-                urls.add(u)
-                srcs.append({"name": items[i]["source"].replace("Telegram ", ""), "url": u})
+        srcs, names = [], set()
+        for i in ids:   # Trọng 14/12: 1 nguồn chỉ hiện 1 lần (bản 13:30 có "@Fivemincryptoann · @Fivemincryptoann")
+            u, name = items[i].get("url", ""), items[i]["source"].replace("Telegram ", "")
+            if u and name not in names:
+                names.add(name)
+                srcs.append({"name": name, "url": u})
         out.append({"emoji": str(it.get("emoji") or "🔹").strip()[:4], "headline": fix_terms(head),
                     "body": fix_terms(body), "importance": imp, "sources": srcs[:2]})
     return out[:max_items]
@@ -187,7 +187,7 @@ def render(picks: list[dict], when: datetime, cfg: dict) -> str:
 # ---------------------------------------------------------------------------
 def target(cfg: dict) -> tuple[str, bool]:
     """(chat_id, có đăng thật không). Chưa cấu hình kênh → chỉ xem trước trong chat riêng của Trọng."""
-    post_to = str(os.getenv("TELEGRAM_NEWS_CHAT") or bcfg(cfg).get("post_to") or "").strip()
+    post_to = str(os.getenv("TELEGRAM_NEWS_CHAT") or bcfg(cfg).get("post_to") or cfg.get("telegram_channel") or "").strip()
     if post_to and os.getenv("BRIEF_PREVIEW") != "1":
         return post_to, True
     return str(os.getenv("TELEGRAM_CHAT_ID", "")).strip(), False
@@ -243,11 +243,61 @@ def run(out: Path, cfg: dict):
     save_state(out, st)
 
 
+def tg_get(method: str, **data) -> dict:
+    import requests
+    token = os.getenv("TELEGRAM_BOT_TOKEN")
+    if not token:
+        return {}
+    r = requests.post(f"https://api.telegram.org/bot{token}/{method}", data=data, timeout=30)
+    return r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+
+
+def find_chat(candidates: list[str]):
+    """Chỉ đọc: tìm kênh Telegram bot đang ở (qua getUpdates, không xoá tin) và kiểm tra các username gợi ý.
+    In id, tên, username và quyền của bot, để điền sources.yaml telegram_channel."""
+    me = (tg_get("getMe").get("result") or {})
+    bot_id = me.get("id")
+    log(f"Bot: @{me.get('username', '?')}")
+    chats = {}
+    ups = tg_get("getUpdates", timeout=0, allowed_updates='["my_chat_member","channel_post","message"]')
+    for u in ups.get("result") or []:
+        for k in ("my_chat_member", "channel_post", "message"):
+            c = (u.get(k) or {}).get("chat") or {}
+            if c.get("type") in ("channel", "supergroup", "group"):
+                chats[str(c["id"])] = c
+    for name in candidates:
+        c = tg_get("getChat", chat_id=name).get("result")
+        if c:
+            chats[str(c["id"])] = c
+        else:
+            log(f"   {name}: không tìm thấy (kênh private hoặc sai tên)")
+    for cid, c in chats.items():
+        st = ((tg_get("getChatMember", chat_id=cid, user_id=bot_id).get("result") or {}).get("status")) if bot_id else "?"
+        log(f"   KÊNH id={cid} · tên={c.get('title', '')} · @{c.get('username', '')} · loại={c.get('type')} · bot={st}")
+
+
+def post_file(cfg: dict, path: Path):
+    """Đăng nguyên văn 1 bản tin soạn sẵn (HTML) lên kênh. Chỉ dùng khi Trọng bảo đăng một bản cụ thể."""
+    chat, live = target(cfg)
+    if not live:
+        raise SystemExit("Chưa cấu hình kênh (telegram_channel), không đăng.")
+    text = P.nodash(path.read_text(encoding="utf-8").strip())
+    log(f"Đăng {path} lên kênh {chat}")
+    if not send(chat, text):
+        raise SystemExit("Telegram từ chối, xem lỗi ở trên.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="public")
+    ap.add_argument("--find-chat", nargs="*", default=None, help="chỉ đọc: tìm id kênh Telegram")
+    ap.add_argument("--post-file", default="", help="đăng nguyên văn file HTML này lên kênh")
     a = ap.parse_args()
     cfg = P.yaml.safe_load((Path(__file__).resolve().parent / "sources.yaml").read_text(encoding="utf-8"))
+    if a.find_chat is not None:
+        return find_chat(a.find_chat)
+    if a.post_file:
+        return post_file(cfg, Path(a.post_file))
     run(Path(a.out), cfg)
 
 

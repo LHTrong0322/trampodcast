@@ -42,3 +42,16 @@ def test_target_preview_until_channel_set(monkeypatch):
     assert NB.target({"news_brief": {"post_to": "@kenh"}}) == ("@kenh", True)
     monkeypatch.setenv("BRIEF_PREVIEW", "1")
     assert NB.target({"news_brief": {"post_to": "@kenh"}}) == ("111", False)
+
+
+def test_same_source_shown_once():
+    items = [dict(ITEMS[1], url="https://t.me/x/1"), dict(ITEMS[1], url="https://t.me/x/2")]
+    data = {"items": [{"headline": "H", "body": "B", "importance": 8, "ids": [0, 1]}]}
+    assert len(NB.clean_picks(data, items, 5, 6)[0]["sources"]) == 1
+
+
+def test_target_falls_back_to_shared_channel(monkeypatch):
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "111")
+    monkeypatch.delenv("TELEGRAM_NEWS_CHAT", raising=False)
+    monkeypatch.delenv("BRIEF_PREVIEW", raising=False)
+    assert NB.target({"telegram_channel": "-100123", "news_brief": {"post_to": ""}}) == ("-100123", True)

@@ -121,6 +121,10 @@ news_flash:
   # + cảnh kết kêu gọi like, đăng ký có giá trị. Đổi "dialogue" để quay lại hình khuôn đối thoại cũ
   visual: story
 
+# Kênh Telegram công khai (Trọng 14/12: kênh "Smart Penguin Insights"). Bản tin nóng và tập podcast sáng
+# tự đăng lên đây. Để trống = không đăng kênh, chỉ gửi chat riêng của Trọng. Bot phải là admin kênh.
+telegram_channel: ""
+
 # ---------------------------------------------------------------------
 #  BẢN TIN NÓNG TELEGRAM (Trọng 13/12, news_brief.py + .github/workflows/news-brief.yml)
 #  Thay cho bot lọc tin nóng làm video: 3 lần/ngày gom tin, Gemini chọn vài tin nóng nhất,
@@ -128,7 +132,7 @@ news_flash:
 # ---------------------------------------------------------------------
 news_brief:
   enabled: true
-  post_to: ""                 # TRỐNG = chỉ gửi bản xem trước vào chat riêng của Trọng. Điền "@ten_kenh" hoặc "-100xxx" để đăng thật (bot phải là admin kênh)
+  post_to: ""                 # trống = dùng telegram_channel ở trên. Cả hai trống = chỉ gửi bản xem trước cho Trọng
   title: "CRYPTO UPDATE"      # dòng đầu bản tin
   max_items: 5                # tối đa bao nhiêu tin mỗi bản tin
   min_items: 1                # ít hơn số này thì lần đó không đăng

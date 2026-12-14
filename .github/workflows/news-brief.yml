@@ -11,7 +11,15 @@ on:
   workflow_dispatch:
     inputs:
       preview:
-        description: "1 = chỉ gửi bản xem trước cho Trọng (không đăng kênh dù đã cấu hình post_to)"
+        description: "1 = chỉ gửi bản xem trước cho Trọng (không đăng kênh dù đã cấu hình kênh)"
+        required: false
+        default: ""
+      find:
+        description: "chỉ đọc: tìm id kênh Telegram, ghi username gợi ý cách nhau dấu cách (vd @ten_kenh)"
+        required: false
+        default: ""
+      post_file:
+        description: "đăng nguyên văn 1 bản tin soạn sẵn trong repo (đường dẫn file HTML) lên kênh"
         required: false
         default: ""
 
@@ -62,7 +70,17 @@ jobs:
         run: pip install -q requests feedparser pyyaml beautifulsoup4 telethon
 
       - name: Gom tin và viết bản tin
-        run: python news_brief.py --out public
+        env:
+          IN_FIND: ${{ github.event.inputs.find }}
+          IN_POST_FILE: ${{ github.event.inputs.post_file }}
+        run: |
+          if [ -n "$IN_FIND" ]; then
+            python news_brief.py --find-chat $IN_FIND
+          elif [ -n "$IN_POST_FILE" ]; then
+            python news_brief.py --post-file "$IN_POST_FILE"
+          else
+            python news_brief.py --out public
+          fi
 
       - name: Báo lỗi vào Telegram
         if: failure()

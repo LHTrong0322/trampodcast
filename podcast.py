@@ -796,7 +796,18 @@ def write_feed(out: Path, cfg: dict, episodes: list[dict], site_url: str):
 
 
 def send_telegram(mp3: Path, ep: dict, cfg: dict, site_url: str):
-    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    """Gửi tập podcast vào chat riêng của Trọng, rồi đăng thêm lên kênh Telegram công khai (Trọng 14/12) nếu đã cấu hình.
+    Kênh lỗi thì chỉ ghi log, không làm hỏng lượt podcast."""
+    chats = [os.getenv("TELEGRAM_CHAT_ID", "")]
+    channel = str(os.getenv("TELEGRAM_NEWS_CHAT") or cfg.get("telegram_channel") or "").strip()
+    if channel and (cfg.get("podcast") or {}).get("post_to_channel", True):
+        chats.append(channel)
+    for chat in dict.fromkeys(c for c in chats if c):
+        send_telegram_to(chat, mp3, ep, cfg, site_url)
+
+
+def send_telegram_to(chat: str, mp3: Path, ep: dict, cfg: dict, site_url: str):
+    token = os.getenv("TELEGRAM_BOT_TOKEN")
     if not token or not chat:
         return
     esc = html.escape
@@ -830,9 +841,9 @@ def send_telegram(mp3: Path, ep: dict, cfg: dict, site_url: str):
             requests.post(f"{api}/sendMessage", timeout=60, data={
                 "chat_id": chat, "text": part, "parse_mode": "HTML",
                 "disable_web_page_preview": "true"}).raise_for_status()
-        log("   ✓ Đã gửi Telegram")
+        log(f"   ✓ Đã gửi Telegram ({'chat riêng' if chat == os.getenv('TELEGRAM_CHAT_ID') else 'kênh'})")
     except Exception as ex:
-        log(f"   ! Gửi Telegram lỗi: {ex}")
+        log(f"   ! Gửi Telegram lỗi: {str(ex).replace(token, '***')}")
 
 
 def publish_static(out: Path):
