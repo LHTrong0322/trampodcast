@@ -18,11 +18,13 @@ export type Thing = {src: string; x: number; y: number; h: number; t?: number; o
 export type LabelStyle = 'clean' | 'sticker';
 export type Label = {text: string; x: number; y: number; t?: number; color?: string; size?: number; rot?: number; style?: LabelStyle};
 export type SceneSpec = {set?: string; tint?: string; things?: Thing[]; labels?: Label[]; zoom?: 'in' | 'out' | 'none'; focus?: [number, number]};
-export type Item = {t: number; icon?: string; big?: string; text?: string; count?: boolean; color?: string};
+export type Item = {t: number; icon?: string; big?: string; text?: string; count?: boolean; color?: string;
+  state?: 'done' | 'now' | 'new' | 'locked'; num?: number};   // Trọng 14/12: ô tổng hợp (story_recap.py)
 export type Chip = {text: string; t: number};
 export type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'split' | 'subscribe'} & SceneSpec & {
   title?: string; items?: Item[]; layout?: 'single' | 'row' | 'list' | 'steps'; source?: string; accent?: string;
   top?: HalfSpec; bottom?: HalfSpec; titleT?: number;
+  bg?: string; kicker?: string;   // bảng: phông mờ của phần + nhãn nhỏ phía trên tiêu đề (story_recap.py)
   chips?: Chip[]; likeT?: number; subT?: number; note?: string;   // subscribe: cảnh kết kêu gọi đăng ký
 };
 export type Cameo = {t: number; dur: number; src: string; side: 'left' | 'right'; flip?: boolean; small?: boolean};
@@ -282,6 +284,49 @@ const ItemView: React.FC<{it: Item; size: 'xl' | 'md' | 'sm'; accent: string; di
   );
 };
 
+// Trọng 14/12 ("phần tổng hợp từng phần đang nhạt"): ô bài học kiểu thẻ sưu tập. done: đã học, dấu ✓ xanh.
+// now: phần sắp kể, ảnh sáng + dấu ? vàng. new: vừa học xong, viền vàng sáng + dấu ✓ bật ra. locked: còn bóng đen + "?".
+// Chỉ phóng to thu nhỏ, không xoay ảnh phẳng (Trọng 14/12 ghét kiểu tờ giấy lắc).
+const RecapCard: React.FC<{it: Item; accent: string; w: number}> = ({it, accent, w}) => {
+  const {f, fps} = useT();
+  const {k, o, on} = appear(f, fps, it.t);
+  if (!on) return null;
+  const st = it.state ?? 'done';
+  const hot = st === 'new' || st === 'now';
+  const tick = st === 'new' ? spring({frame: f - Math.round((it.t + 0.35) * fps), fps, config: {damping: 9, stiffness: 190, mass: 0.6}}) : 1;
+  const glow = hot ? 0.5 + 0.5 * Math.sin((f / fps) * 3.2) : 0;
+  const ic = Math.round(w * 0.62);
+  const dim = st === 'locked';
+  return (
+    <div style={{width: w, opacity: o * (dim ? 0.82 : 1), transform: `scale(${(0.72 + 0.28 * k) * (hot ? 1.06 : 0.96)})`,
+      background: '#FFFFFF', border: `6px solid ${st === 'new' ? GOLD : INK}`, borderRadius: 34, padding: '26px 22px 30px',
+      boxShadow: hot ? `0 0 ${24 + 22 * glow}px rgba(255, 201, 60, ${0.55 + 0.3 * glow}), 0 10px 0 ${INK}` : `0 10px 0 ${INK}`,
+      display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative'}}>
+      {it.num != null ? (
+        <div style={{position: 'absolute', top: -30, left: -22, width: 74, height: 74, borderRadius: 999, background: dim ? '#CFC9BA' : accent,
+          border: `5px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: DISPLAY_FONT.barlow, fontWeight: 900, fontSize: 44, color: '#FFFFFF'}}>{it.num}</div>
+      ) : null}
+      <div style={{height: ic, width: ic, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        {it.icon ? <Img src={staticFile(it.icon)} style={{height: ic, width: ic, objectFit: 'contain',
+          filter: dim ? 'brightness(0) opacity(0.22)' : 'drop-shadow(0 14px 20px rgba(15, 20, 40, 0.22))'}} /> : null}
+        {dim || st === 'now' ? (
+          <div style={{position: 'absolute', fontFamily: DISPLAY_FONT.barlow, fontWeight: 900, fontSize: ic * 0.55, lineHeight: 1,
+            color: dim ? INK : GOLD, WebkitTextStroke: dim ? undefined : `6px ${INK}`, paintOrder: 'stroke',
+            right: dim ? undefined : -6, top: dim ? undefined : -10, transform: `scale(${dim ? 1 : 0.6 + 0.08 * glow})`}}>?</div>
+        ) : null}
+        {st === 'done' || st === 'new' ? (
+          <div style={{position: 'absolute', right: -8, top: -8, width: 92, height: 92, borderRadius: 999, background: '#2E9D5B',
+            border: `5px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF',
+            fontFamily: FONT, fontWeight: 900, fontSize: 58, transform: `scale(${st === 'new' ? tick : 0.8})`}}>✓</div>
+        ) : null}
+      </div>
+      <div style={{fontFamily: FONT, fontWeight: 800, fontSize: Math.round(w * 0.088), lineHeight: 1.14, color: dim ? '#8A8577' : INK,
+        textAlign: 'center', marginTop: 16, minHeight: Math.round(w * 0.2)}}>{it.text}</div>
+    </div>
+  );
+};
+
 const Board: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
   const {f, fps} = useT();
   const items = s.items ?? [];
@@ -292,8 +337,22 @@ const Board: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
   const bp = Math.min(1, f / Math.max(1, s.dur * fps));
   return (
     <AbsoluteFill style={{background: PAPER, ...(MOTION3D ? {transform: `scale(${1.02 + 0.03 * bp})`} : {})}}>
-      {/* lưới chấm mờ như giấy kẻ */}
+      {s.bg ? (<>
+        {/* phông của chính phần đang kể, làm mờ, phủ lớp giấy mờ để chữ và thẻ vẫn đọc rõ */}
+        <Img src={staticFile(s.bg)} style={{position: 'absolute', inset: -40, width: W + 80, height: H + 80, objectFit: 'cover',
+          filter: 'blur(14px) saturate(1.1)', transform: `scale(${1.04 + 0.04 * bp})`}} />
+        <AbsoluteFill style={{background: 'rgba(251, 248, 241, 0.62)'}} />
+      </>) : (
+      /* lưới chấm mờ như giấy kẻ */
       <AbsoluteFill style={{backgroundImage: 'radial-gradient(#E4DDCB 2.4px, transparent 2.6px)', backgroundSize: '44px 44px', opacity: 0.8}} />
+      )}
+      {s.kicker ? (
+        <div style={{position: 'absolute', top: (WIDE ? 70 : 210) - 58, left: 0, right: 0, display: 'flex', justifyContent: 'center',
+          opacity: Math.min(1, tk * 1.5), transform: `scale(${0.8 + 0.2 * Math.min(1, tk)})`}}>
+          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 34, letterSpacing: '0.06em', color: '#FFFFFF', background: INK,
+            padding: '6px 22px', borderRadius: 999, textTransform: 'uppercase'}}>{s.kicker}</span>
+        </div>
+      ) : null}
       {s.title ? (
         <div style={{position: 'absolute', top: WIDE ? 70 : 210, left: 60, right: SAFE_R, textAlign: 'center', opacity: Math.min(1, tk * 1.5),
           transform: `translateY(${(1 - tk) * -40}px)`}}>
@@ -310,8 +369,9 @@ const Board: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
             {lay === 'steps' && i > 0 && f >= Math.round(it.t * fps) ? (
               <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, color: INK, marginLeft: 90, marginTop: -30, marginBottom: -30}}>↓</div>
             ) : null}
-            <ItemView it={it} accent={accent} size={lay === 'single' ? 'xl' : lay === 'row' ? 'md' : 'sm'}
-              dir={lay === 'row' || lay === 'single' || (WIDE && lay === 'list') ? 'col' : 'row'} />
+            {it.state ? <RecapCard it={it} accent={accent} w={Math.min(WIDE ? 470 : 300, Math.floor((W - 260) / Math.max(1, items.length)) - 40)} />
+              : <ItemView it={it} accent={accent} size={lay === 'single' ? 'xl' : lay === 'row' ? 'md' : 'sm'}
+              dir={lay === 'row' || lay === 'single' || (WIDE && lay === 'list') ? 'col' : 'row'} />}
           </React.Fragment>
         ))}
       </div>

@@ -109,6 +109,69 @@ def used_note(lines: list[dict]) -> str:
     return out
 
 
+SCRIPT_PLAN_PROMPT = """Bạn là ĐẠO DIỄN HÌNH của một video dài 16:9 trên kênh Smart Penguin Insights (nhân vật vector kiểu Pudgy Penguin).
+TRƯỚC KHI dựng từng đoạn, bạn ĐỌC TRỌN kịch bản từ câu đầu tới câu cuối dưới đây và lên KẾ HOẠCH HÌNH CHUNG cho cả video,
+để các đoạn sau nối mạch với đoạn trước (cùng nhân vật đúng tuổi đúng thời kỳ, hình ảnh ẩn dụ lặp lại có chủ đích, phần tổng hợp
+nhắc lại đúng hình đã gieo). Chưa dựng từng câu, chỉ lên kế hoạch.
+
+KHO ĐỒ NGHỀ (chỉ chọn tên có trong kho; thiếu thì ghi "cần vẽ: mô tả"):
+{kit}
+
+KỊCH BẢN ĐẦY ĐỦ:
+{script}
+
+Trả JSON đúng dạng:
+{{"through_line": "1 câu: mạch hình xuyên suốt video",
+ "characters": [{{"who": "tên nhân vật", "looks": "ngoại hình/tuổi theo từng giai đoạn, phần nào dùng bản nào (vd bản nhí CHỈ ở tuổi thơ)"}}],
+ "motifs": ["hình ẩn dụ lặp lại và ý nghĩa, vd: lâu đài có hào nước = lợi thế cạnh tranh, mỗi lần nhắc con hào thì quay lại hình này"],
+ "sections": [{{"chapter": "tên phần đúng như kịch bản", "arc": "mở bằng hình gì, cao trào ở câu nào, kết bằng hình gì",
+               "hero_set": "phông chủ đạo trong kho", "hero_things": ["món chủ đạo trong kho"], "avoid": "điều cần tránh"}}],
+ "callbacks": ["câu ở phần sau nhắc lại hình nào đã gieo ở phần trước"]}}"""
+
+
+def script_plan(plan: dict, ask=None) -> dict:
+    """Trọng 14/12 ("bot đạo diễn đọc kịch bản full từ đầu đến cuối trước khi dựng"): 1 lượt đạo diễn đọc trọn kịch bản,
+    lên kế hoạch hình chung. Kế hoạch được dặn vào từng khối (direct_long) và vòng sửa của bot chấm (story_review._redo).
+    Tắt: STORY_SCRIPT_PLAN=0. Lỗi thì dựng như cũ (từng khối), không dừng lượt dựng."""
+    if os.environ.get("STORY_SCRIPT_PLAN", "1") == "0":
+        return {}
+    bl = blocks(plan)
+    script = "\n\n".join(f"[{b['chapter']}]\n{_say(b['text'])}\nGợi ý hình của kịch bản:\n{b['hints']}" for b in bl)
+    try:
+        res = (ask or SB.ask_director)(SCRIPT_PLAN_PROMPT.format(kit=SB.kit_catalog(script), script=script))
+    except Exception as ex:
+        print(f"   ! đạo diễn chưa lên được kế hoạch chung ({str(ex)[:120]}), dựng từng khối như cũ", flush=True)
+        return {}
+    if not isinstance(res, dict) or not (res.get("sections") or res.get("through_line")):
+        return {}
+    print(f"Đạo diễn đã đọc trọn kịch bản, kế hoạch chung: {str(res.get('through_line', ''))[:160]}", flush=True)
+    return res
+
+
+def plan_note(sp: dict | None, chapter: str | None = None) -> str:
+    """Kế hoạch chung -> lời dặn cho 1 khối (chapter) hoặc cả video (None, dùng ở vòng sửa)."""
+    if not sp:
+        return ""
+    out = ["\nKẾ HOẠCH HÌNH CHUNG (đạo diễn đã đọc trọn kịch bản, PHẢI theo để các đoạn nối mạch):"]
+    if sp.get("through_line"):
+        out.append(f"- Mạch xuyên suốt: {sp['through_line']}")
+    for c in sp.get("characters") or []:
+        if isinstance(c, dict):
+            out.append(f"- Nhân vật {c.get('who', '')}: {c.get('looks', '')}")
+    for m in sp.get("motifs") or []:
+        out.append(f"- Hình lặp có chủ đích: {m}")
+    for sec in sp.get("sections") or []:
+        if not isinstance(sec, dict) or (chapter is not None and sec.get("chapter", "").strip().lower() != chapter.strip().lower()):
+            continue
+        things = ", ".join(str(x) for x in sec.get("hero_things") or [])
+        out.append(f"- Phần \"{sec.get('chapter', '')}\": {sec.get('arc', '')}"
+                   + (f" Phông chủ đạo: {sec['hero_set']}." if sec.get("hero_set") else "")
+                   + (f" Món chủ đạo: {things}." if things else "") + (f" Tránh: {sec['avoid']}." if sec.get("avoid") else ""))
+    for cb in sp.get("callbacks") or []:
+        out.append(f"- Nhắc lại hình: {cb}")
+    return "\n".join(out)[:2500] if len(out) > 1 else ""
+
+
 def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
     """Kịch bản hình cả video dài + [(chỉ số câu bắt đầu, tên chương)]."""
     lines, marks, wish, dropped = [], [], [], []
@@ -116,9 +179,11 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
         os.environ["KIT_ART_STYLE"] = str(plan["art_style"])
     secs = plan.get("sections") or []
     bl = blocks(plan)
+    sp = script_plan(plan, ask)   # Trọng 14/12: đọc trọn kịch bản trước, rồi mới dựng từng khối
     for b in bl:
         story = SB.direct(plan, text=_say(b["text"]), ask=ask, wide=True, hints=b["hints"], title=b["chapter"],
-                          cta=b is bl[-1], extra=b["extra"] + used_note(lines), open_block=b is bl[0])   # khối cuối kết bằng màn like + đăng ký kênh
+                          cta=b is bl[-1], extra=b["extra"] + plan_note(sp, b["chapter"]) + used_note(lines),
+                          open_block=b is bl[0])   # khối cuối kết bằng màn like + đăng ký kênh
         if b["section"] is not None and story["lines"]:
             # Trọng 09/12: bảng mở chương phải hiện đủ lâu (~2.5-3s) để người xem kịp đọc, không lướt qua dưới 1s
             ch_line = {"text": f"{b['chapter']}.", "pause": 1.4, "shots": [chapter_board(b["section"], len(secs), b["chapter"])]}
@@ -127,11 +192,26 @@ def direct_long(plan: dict, ask=None) -> tuple[dict, list[tuple[int, str]]]:
         lines += story["lines"]
         wish += story.get("wish") or []
         dropped += story.get("dropped") or []
-    return {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped,
+    out = {"kind": "story", "title": plan.get("title", ""), "lines": lines, "wish": wish, "dropped": dropped,
             "label_style": plan.get("label_style") or "clean",
             # Trọng 12/12: "motion": "3d" -> Story.tsx dựng chuyển động 3D đầy đủ (chỉ video ghi cờ này)
             "motion": plan.get("motion") or "", "art_style": plan.get("art_style") or "",
-            "timeline": plan.get("timeline") or []}, marks
+            "timeline": plan.get("timeline") or []}
+    if sp:
+        out["script_plan"] = sp
+    recap(plan, out, marks)
+    return out, marks
+
+
+def recap(plan: dict, story: dict, marks: list[tuple[int, str]]) -> None:
+    """Trọng 14/12: mạch tổng hợp từng phần (dải ô bài học lật dần), máy làm, không tốn lượt bot. Xem story_recap.py."""
+    try:
+        import story_recap as RC
+        put = RC.apply(plan, story, marks)
+        if put:
+            print(f"   + máy dựng mạch tổng hợp (thẻ chương, ô bài học, tóm lại): {put} cú hình", flush=True)
+    except Exception as ex:
+        print(f"   ! không dựng được mạch tổng hợp ({str(ex)[:120]})", flush=True)
 
 
 def free_voice(voice: str) -> bool:
@@ -190,6 +270,7 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
                 if plan.get(k):
                     story[k] = plan[k]
             print(f"Dựng nối tiếp khung lượt trước ({len(story['lines'])} câu), chỉ chấm và sửa câu chưa đạt", flush=True)
+            recap(plan, story, marks)   # 14/12: khung lượt trước cũng có mạch tổng hợp mới
             try:   # luật máy mới (logo, người, nhóm người) áp luôn lên khung cũ, không cần đạo diễn lại
                 put = SB.ensure_people(story) + SB.ensure_groups(story, plan.get("title", "")) + SB.ensure_logos(story)
                 if put:

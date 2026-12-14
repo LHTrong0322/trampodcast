@@ -464,9 +464,12 @@ def build_props(plan: dict, durs: list[float] | None = None, heard: list | None 
                     x["icon"] = D._public(f, pub)
                 items.append({**x, "t": round(rel, 3)})
             o["items"] = items
-            for k in ("layout", "source", "accent"):
+            for k in ("layout", "source", "accent", "kicker"):
                 if k in sp:
                     o[k] = sp[k]
+            if sp.get("set") and set_file(kit, sp["set"], wide):   # Trọng 14/12: bảng tổng hợp lấy phông mờ của phần đang kể
+                sf = set_file(kit, sp["set"], wide)
+                o["bg"] = D._public(sf, f"kit/{sf.parent.name}/{sf.name}")
         out_shots.append(o)
     logos = project_logos(lines, durs, heard, out_shots)
     for c in cameos:   # thò vào lúc đang là bảng trắng: nhỏ lại, nép sát đáy để không che ô số

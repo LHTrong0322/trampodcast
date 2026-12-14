@@ -543,6 +543,11 @@ def _redo(plan: dict, story: dict, bad: list[int], items: list[dict], need: list
                   "phông bối cảnh đời thực có chiều sâu. CẤM phông studio/bảng trống, CẤM logo đứng một mình, CẤM cảnh không có người. "
                   "Câu dưới 8 điểm: làm cảnh mới, không dùng lại cú hình cũ. Câu đã từ 8 điểm: giữ khung cũ, chỉ thêm đúng món thiếu. "
                   "Câu mở màn video (3 giây đầu): 1 cảnh rõ, 1 con số hoặc chữ to, nhân vật chính và logo, không nhồi nhiều nhãn chữ nhỏ.")
+    try:   # Trọng 14/12: vòng sửa cũng theo kế hoạch hình chung đạo diễn đã lên khi đọc trọn kịch bản
+        from story_long import plan_note
+        extra += plan_note(story.get("script_plan"))
+    except Exception as ex:
+        log(f"   ! không đọc được kế hoạch hình chung ({str(ex)[:120]})")
     said = [f'Câu {n} đọc: "{story["lines"][li]["text"]}"' for n, li in enumerate(bad, 1)]
     extra += council(plan, said + notes, wide)   # Trọng 13/12: đạo diễn và bot chấm họp, chốt kế hoạch trước khi dựng lại
     new = SB.direct(plan, lines=[story["lines"][li]["text"] for li in bad], wide=wide, cta=False, extra=extra,
