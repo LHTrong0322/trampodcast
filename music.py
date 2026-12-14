@@ -95,7 +95,7 @@ def make_music(seconds: float, seed: int = 0) -> bytes:
             out[s0:s0 + L] += 0.22 * np.exp(-tq * 14) * np.sin(2 * np.pi * np.cumsum(f) / SR)
         h0 = s0 + int(beat / 2 * SR)
         L = min(max(0, n - h0), int(0.05 * SR))
-        if L > 0:
+        if L > 3:   # ngắn hơn 4 mẫu thì np.convolve(mode="same") trả sai độ dài, làm hỏng lượt dựng
             noise = rnd.standard_normal(L)
             noise = noise - np.convolve(noise, np.ones(4) / 4, mode="same")
             out[h0:h0 + L] += 0.02 * np.exp(-np.arange(L) / SR * 60) * noise
