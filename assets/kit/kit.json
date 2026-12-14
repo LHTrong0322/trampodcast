@@ -1070,10 +1070,6 @@
       "vi": "ngọn lửa",
       "en": "a cartoon flame"
     },
-    "bubble": {
-      "vi": "bong bóng",
-      "en": "a big shiny soap bubble about to pop"
-    },
     "bomb": {
       "vi": "quả bom",
       "en": "a round black cartoon bomb with a lit fuse"
@@ -1317,10 +1313,6 @@
       "en": "A compact group of three friendly Pudgy-style penguin stock analysts in business casual clothing, seated together at a desk comparing company reports and stock charts. Keep the group and desk within o",
       "person": true
     },
-    "index_fund": {
-      "vi": "quỹ chỉ số",
-      "en": "A friendly cartoon index fund share card backed by a fan of stock holdings, with two matching small line charts showing the fund tracking its benchmark, labeled Quỹ chỉ số in Vietnamese, with clean bo"
-    },
     "hose_exchange": {
       "vi": "Sở Giao dịch Chứng khoán TP.HCM",
       "en": "A friendly illustrated Ho Chi Minh Stock Exchange building with the plain text sign HOSE on its facade, using no invented logo."
@@ -1449,11 +1441,6 @@
     "alex_krizhevsky": {
       "vi": "Alex Krizhevsky",
       "en": "a young researcher penguin with a hoodie and laptop",
-      "person": true
-    },
-    "ilya_sutskever": {
-      "vi": "Ilya Sutskever",
-      "en": "a young researcher penguin with short dark hair and a thoughtful look",
       "person": true
     },
     "geoffrey_hinton": {
@@ -1598,10 +1585,6 @@
       "vi": "Đòn bẩy",
       "en": "A simple rigid beam balanced on a triangular fulcrum, with a small weight on the long arm lifting a large load on the short arm, clean educational cartoon, no lettering."
     },
-    "online_learners": {
-      "vi": "Nhóm học viên online",
-      "en": "A compact arrangement of multiple friendly Pudgy-style penguin students each watching an individual lesson screen, legible as remote learners at icon size, no text or numbers."
-    },
     "video_production_kit": {
       "vi": "Bộ dụng cụ quay bài giảng",
       "en": "A compact tripod camera and a small clip-on microphone for recording an online lesson, grouped as one isolated cartoon prop."
@@ -1621,10 +1604,6 @@
     "savings_book": {
       "vi": "cuốn sổ tiết kiệm",
       "en": "a small bank savings passbook with a red cover and a coin icon"
-    },
-    "parents_memorial_photo": {
-      "vi": "Ảnh thờ nhỏ của ba má Minh và Phúc đặt trong nhà lá",
-      "en": "Small memorial portrait of Minh and Phuc's parents for the riverside thatched home"
     },
     "riverside_night": {
       "vi": "Phông xóm ven sông miền Tây ban đêm, có đèn bên kia bờ",
@@ -2085,11 +2064,6 @@
       "en": "Childhood Minh and Phuc standing together, with distinct identifying features that carry through later life stages.",
       "person": true
     },
-    "hungry_brothers_on_mat_at_night": {
-      "vi": "Hai anh em trên chiếu ban đêm, Phúc ôm bụng quay sang hỏi, M",
-      "en": "Two hungry brothers on a sleeping mat at night, with Phuc holding his stomach and turning to Minh, who leans in to reassure him.",
-      "person": true
-    },
     "brothers_cooking_meager_meal": {
       "vi": "Minh nhóm bếp, Phúc đặt hai bát xuống chiếu cạnh nồi cơm gần",
       "en": "Minh lighting a simple stove while Phuc sets down two bowls beside a nearly empty rice pot.",
@@ -2176,10 +2150,6 @@
       "vi": "Minh rủ Phúc rời quê kiếm việc",
       "en": "Two full-body penguin characters WITH HEAD, flippers and feet, matching established teal Minh and orange Phuc. Minh has risen at the river landing and reaches down with an open flipper toward Phuc, wh",
       "person": true
-    },
-    "cloth_travel_bundle": {
-      "vi": "Bọc quần áo cũ mang lên thành phố",
-      "en": "A small worn cloth travel bundle with folded faded shirts visible at the knot, modest belongings tied for departure. Isolated transparent background."
     },
     "brothers_job_search_rejected": {
       "vi": "Hai anh em đi bộ xin việc và cầm hồ sơ bị trả",
@@ -2611,10 +2581,6 @@
       "vi": "Cận màn hình xem thị trường",
       "en": "Close-up phone display for a stock-market check before breakfast, with a compact exchange ticker strip and green and red direction markers, no written figures or brand logos."
     },
-    "bacon_egg_cheese_sandwich": {
-      "vi": "Bánh mì kẹp thịt xông khói, trứng và phô mai",
-      "en": "An American breakfast biscuit sandwich on deli paper, cut open so crisp bacon strips, folded egg and melted cheese are clearly distinguishable."
-    },
     "two_sausage_patties": {
       "vi": "Hai miếng xúc xích ăn sáng",
       "en": "Exactly two separate round American breakfast sausage patties, browned on the flat top and served in an open plain paper tray. No bread, egg or cheese."
@@ -2697,10 +2663,6 @@
       "vi": "Warren nhỏ mua lốc Coca",
       "en": "Full-body penguin character WITH HEAD, flippers, and feet, friendly Pudgy style, with the same face and palette as the existing young Warren Buffett asset. At age six, hands payment across a grocery c",
       "person": true
-    },
-    "coca_six_bottle_carrier": {
-      "vi": "Lốc sáu chai Coca-Cola",
-      "en": "A period Coca-Cola carrier holding exactly six glass contour bottles in two rows, with the authentic Coca-Cola script visible on its face. Isolated transparent cutout without added numbers."
     },
     "ernest_buffett_grocer": {
       "vi": "Ông nội Warren ở quầy tạp hóa",
@@ -2834,14 +2796,6 @@
     "shuttered_shopfront_insert": {
       "vi": "Cửa tiệm đóng ván",
       "en": "A close-up of a boarded brick shop window with a padlocked door, arranged as a narrow foreground cutout, no lettering."
-    },
-    "coca_glass_bottle": {
-      "vi": "Một chai Coca-Cola thủy tinh",
-      "en": "One vintage Coca-Cola contour glass bottle with authentic Coca-Cola script, isolated and clearly legible at small size."
-    },
-    "coca_bottle_profit_nickel": {
-      "vi": "Chai Coca-Cola và đồng nickel tiền lời",
-      "en": "One authentic vintage Coca-Cola contour bottle with a single distinctly silver American nickel leaning against it, compact infographic cutout."
     },
     "buffett_boy_buying_shares": {
       "vi": "Buffett nhỏ tuổi nhận cổ phiếu",
