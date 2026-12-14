@@ -460,11 +460,20 @@ def replace(plan_path: Path):
                             headers={"Authorization": f"Bearer {tok}"}, timeout=60).json().get("items") or []
         if info and info[0]["status"].get("privacyStatus") != "private":
             raise RuntimeError(f"YouTube {st['yt_id']} đã công khai, không xoá")
-        r = requests.delete("https://www.googleapis.com/youtube/v3/videos", params={"id": st["yt_id"]},
-                            headers={"Authorization": f"Bearer {tok}"}, timeout=60)
-        if not (r.ok or r.status_code == 404):
-            raise RuntimeError(f"YouTube xoá bản cũ lỗi ({r.status_code}): {r.text[:300]}")
-        report.append(f"YouTube: đã xoá bản cũ đang hẹn giờ {st['yt_id']}")
+        if y.get("replace_keep_old"):   # Trọng 15/12: không xoá bản cũ, chỉ gỡ giờ hẹn (để riêng tư), Trọng duyệt rồi mới xoá
+            r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=status", headers={"Authorization": f"Bearer {tok}"},
+                             json={"id": st["yt_id"], "status": {"privacyStatus": "private", **SU.YT_STATUS_BASE}}, timeout=60)
+            if not r.ok:
+                raise RuntimeError(f"YouTube gỡ giờ hẹn bản cũ lỗi ({r.status_code}): {r.text[:300]}")
+            if r.json().get("status", {}).get("publishAt"):
+                raise RuntimeError(f"YouTube {st['yt_id']} vẫn còn giờ hẹn, dừng để không đăng trùng")
+            report.append(f"YouTube: bản cũ {st['yt_id']} đã gỡ giờ hẹn, để riêng tư (KHÔNG xoá, chờ Trọng duyệt xoá)")
+        else:
+            r = requests.delete("https://www.googleapis.com/youtube/v3/videos", params={"id": st["yt_id"]},
+                                headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+            if not (r.ok or r.status_code == 404):
+                raise RuntimeError(f"YouTube xoá bản cũ lỗi ({r.status_code}): {r.text[:300]}")
+            report.append(f"YouTube: đã xoá bản cũ đang hẹn giờ {st['yt_id']}")
         st.setdefault("replaced_yt", []).append(st.pop("yt_id"))
         for k in ("thumb_ok", "asr_removed"):
             st.pop(k, None)

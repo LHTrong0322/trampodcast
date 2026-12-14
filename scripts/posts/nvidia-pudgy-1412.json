@@ -28,7 +28,13 @@
   "comment_at": "2026-12-19T05:05:00Z",
   "comment": "Nvidia lúc này là đáy hay bẫy? Comment 1 là đáy, 2 là bẫy nhé.\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
   "update_seo": true,
-  "thumb": "scripts/posts/thumbs/nvidia-pudgy-1412.jpg"
+  "thumb": "scripts/posts/thumbs/nvidia-pudgy-1412.jpg",
+  "replace_keep_old": true
  },
- "tiktok_caption": "Tóm tắt đế chế chip Nvidia trong 10 phút: 33 năm từ 40 nghìn đô ở quán Denny's đến đế chế chip AI khoảng 3 nghìn tỷ đô 🐧 3 nước đi đã kéo Nvidia sống dậy sau mỗi cú sập.\n\nNvidia lúc này là đáy hay bẫy? Comment 1 là đáy, 2 là bẫy nhé 👇\n\nXem thêm trên YouTube: Smart Penguin Insights\n\nKhông phải lời khuyên đầu tư.\n#nvidia #jensenhuang #dautu #chungkhoan #smartpenguininsights"
+ "tiktok_caption": "Tóm tắt đế chế chip Nvidia trong 10 phút: 33 năm từ 40 nghìn đô ở quán Denny's đến đế chế chip AI khoảng 3 nghìn tỷ đô 🐧 3 nước đi đã kéo Nvidia sống dậy sau mỗi cú sập.\n\nNvidia lúc này là đáy hay bẫy? Comment 1 là đáy, 2 là bẫy nhé 👇\n\nXem thêm trên YouTube: Smart Penguin Insights\n\nKhông phải lời khuyên đầu tư.\n#nvidia #jensenhuang #dautu #chungkhoan #smartpenguininsights",
+ "artifact": {
+  "run_id": 49353259279,
+  "name": "nvda-full-rig"
+ },
+ "replaced_note": "Trọng 15/12 01:38 (VN): thay video YouTube và TikTok bằng bản full dựng theo bản thử 1 (run 49353259279), giữ tiêu đề, bìa, mô tả, giờ 12:00 thứ Bảy 19/12"
 }
