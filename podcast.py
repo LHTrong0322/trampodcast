@@ -806,13 +806,19 @@ def send_telegram(mp3: Path, ep: dict, cfg: dict, site_url: str):
         send_telegram_to(chat, mp3, ep, cfg, site_url)
 
 
+def no_nfa(text: str) -> str:
+    """Trọng 14/12: post Telegram chỉ là update tin, bỏ câu "không phải lời khuyên đầu tư"."""
+    parts = re.split(r"(?<=[.!?])\s+", str(text or ""))
+    return " ".join(x for x in parts if not re.search(r"lời khuyên đầu tư", x, re.I)).strip()
+
+
 def send_telegram_to(chat: str, mp3: Path, ep: dict, cfg: dict, site_url: str):
     token = os.getenv("TELEGRAM_BOT_TOKEN")
     if not token or not chat:
         return
     esc = html.escape
     api = f"https://api.telegram.org/bot{token}"
-    caption = f"🎙️ <b>{esc(ep['title'])}</b>\n{esc(ep['summary'])}"
+    caption = f"🎙️ <b>{esc(ep['title'])}</b>\n{esc(no_nfa(ep['summary']))}"
     try:
         with open(mp3, "rb") as f:
             r = requests.post(f"{api}/sendAudio", timeout=120, data={
@@ -824,7 +830,7 @@ def send_telegram_to(chat: str, mp3: Path, ep: dict, cfg: dict, site_url: str):
         lines = []
         for n, s in enumerate(ep["stories"], 1):
             src = " · ".join(f'<a href="{esc(x["url"])}">{esc(x["name"])}</a>' for x in s["sources"][:2])
-            lines.append(f"<b>{n}. {esc(s['headline'])}</b>\n{esc(s.get('why_it_matters', ''))}\n{src}")
+            lines.append(f"<b>{n}. {esc(s['headline'])}</b>\n{esc(no_nfa(s.get('why_it_matters', '')))}\n{src}")
         msg = "\n\n".join(lines)
         if site_url:
             msg += f'\n\n🎧 <a href="{esc(site_url)}">Nghe trên web</a>'

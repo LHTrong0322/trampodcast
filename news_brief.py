@@ -172,7 +172,7 @@ def render(picks: list[dict], when: datetime, cfg: dict) -> str:
     lines = [f"⚡ <b>{esc(bc.get('title', 'CRYPTO UPDATE'))}</b> · {when:%H:%M %d/%m}"]
     for p in picks:
         src = " · ".join(f'<a href="{esc(s["url"])}">{esc(s["name"])}</a>' for s in p.get("sources") or [])
-        block = f"{p['emoji']} <b>{esc(p['headline'])}</b>\n{esc(p['body'])}"
+        block = f"{p['emoji']} <b>{esc(p['headline'])}</b>\n{esc(P.no_nfa(p['body']))}"
         if src and bc.get("show_sources", True):
             block += f"\n<i>Nguồn: {src}</i>"
         lines.append(block)

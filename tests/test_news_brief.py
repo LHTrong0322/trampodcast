@@ -55,3 +55,7 @@ def test_target_falls_back_to_shared_channel(monkeypatch):
     monkeypatch.delenv("TELEGRAM_NEWS_CHAT", raising=False)
     monkeypatch.delenv("BRIEF_PREVIEW", raising=False)
     assert NB.target({"telegram_channel": "-100123", "news_brief": {"post_to": ""}}) == ("-100123", True)
+
+
+def test_no_investment_advice_line():
+    assert NB.P.no_nfa("Giá tăng 8%. Đây không phải lời khuyên đầu tư.") == "Giá tăng 8%."

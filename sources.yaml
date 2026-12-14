@@ -123,7 +123,7 @@ news_flash:
 
 # Kênh Telegram công khai (Trọng 14/12: kênh "Smart Penguin Insights"). Bản tin nóng và tập podcast sáng
 # tự đăng lên đây. Để trống = không đăng kênh, chỉ gửi chat riêng của Trọng. Bot phải là admin kênh.
-telegram_channel: ""
+telegram_channel: "-1002117409612"   # kênh Smart Penguin Insights, t.me/SmartPanda0322 (bot @trampodcastbot là admin)
 
 # ---------------------------------------------------------------------
 #  BẢN TIN NÓNG TELEGRAM (Trọng 13/12, news_brief.py + .github/workflows/news-brief.yml)
@@ -139,7 +139,7 @@ news_brief:
   min_importance: 6           # điểm quan trọng tối thiểu (thang 10) để được vào bản tin
   lookback_hours: 9           # xem tin trong bao nhiêu giờ gần nhất (chạy 8 tiếng/lần, dư 1 tiếng)
   show_sources: true          # hiện link nguồn dưới mỗi tin
-  footer: "🐧 Smart Penguin Insights · Không phải lời khuyên đầu tư"
+  footer: "🐧 Smart Penguin Insights"   # Trọng 14/12: bỏ dòng "không phải lời khuyên đầu tư", post chỉ là update tin
 
 # ---------------------------------------------------------------------
 #  TRẠM INSIGHT, link bài X → video chia sẻ insight
