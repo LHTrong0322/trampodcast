@@ -961,6 +961,30 @@
       "vi": "bàn đọc từ điển cổ",
       "en": "empty old wooden study desk in a warm library corner with bookshelves, no people, no text, no logos",
       "vector": true
+    },
+    "okinawa_village_garden": {
+      "vi": "vườn rau làng quê Okinawa, nhà mái ngói đỏ, biển xa",
+      "en": "Okinawa village vegetable garden, red tile roof house, sea",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "saigon_sidewalk_coffee": {
+      "vi": "quán cà phê vỉa hè Sài Gòn buổi tối, ghế nhựa, xe máy",
+      "en": "Saigon sidewalk coffee at evening, plastic stools, motorbikes",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "sushi_counter": {
+      "vi": "quầy sushi kiểu Nhật, đèn lồng",
+      "en": "Japanese sushi counter with lanterns",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "zen_temple_room": {
+      "vi": "phòng chùa Thiền Nhật, chiếu tatami, vườn đá",
+      "en": "Japanese zen temple room, tatami, rock garden",
+      "vector": true,
+      "src": "google_flow_1512"
     }
   },
   "props": {
@@ -3884,6 +3908,132 @@
       "en": "three golden skeleton keys on a ring",
       "vector": true,
       "src": "google_flow_1312"
+    },
+    "khoa_office_blue": {
+      "vi": "Khoa, nhân vật nhân viên văn phòng chăm để dành (penguin thân xanh bạc hà, áo sơ mi xanh nhạt, thẻ nhân viên), đứng bình thường. dùng khi nói Khoa, người biết để dành, câu chuyện hai người cùng lương",
+      "en": "mint green body penguin office worker, light blue shirt, lanyard ID badge, standing",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "khoa",
+      "body": "soft mint green"
+    },
+    "khoa_40_relaxed_coffee": {
+      "vi": "Khoa, nhân vật nhân viên văn phòng chăm để dành (penguin thân xanh bạc hà, áo sơ mi xanh nhạt, thẻ nhân viên) lúc 40 tuổi, kính tròn, áo len, cầm ly cà phê, thảnh thơi. dùng khi nói 15 năm sau, tự do tài chính, nghỉ hưu sớm",
+      "en": "mint green body penguin age 40, round glasses, cardigan over blue shirt, holding coffee, relaxed",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "khoa",
+      "body": "soft mint green"
+    },
+    "khoa_study_night_laptop": {
+      "vi": "Khoa, nhân vật nhân viên văn phòng chăm để dành (penguin thân xanh bạc hà, áo sơ mi xanh nhạt, thẻ nhân viên) ngồi học buổi tối bên laptop, đèn bàn. dùng khi nói tự học, học đầu tư, nâng tay nghề",
+      "en": "mint green body penguin studying at night at a desk with laptop and lamp",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "khoa",
+      "body": "soft mint green"
+    },
+    "khoa_calm_arms_crossed": {
+      "vi": "Khoa, nhân vật nhân viên văn phòng chăm để dành (penguin thân xanh bạc hà, áo sơ mi xanh nhạt, thẻ nhân viên) khoanh tay bình tĩnh. dùng khi nói kiên nhẫn, ngồi yên, không hoảng, quyết định chắc chắn",
+      "en": "mint green body penguin, arms crossed, calm confident",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "khoa",
+      "body": "soft mint green"
+    },
+    "khoa_phone_thumbs_up": {
+      "vi": "Khoa, nhân vật nhân viên văn phòng chăm để dành (penguin thân xanh bạc hà, áo sơ mi xanh nhạt, thẻ nhân viên) cầm điện thoại, giơ ngón cái. dùng khi nói chuyển tiền tiết kiệm, tăng lương, việc làm thành công",
+      "en": "mint green body penguin holding phone, thumbs up",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "khoa",
+      "body": "soft mint green"
+    },
+    "khoa_writing_notebook": {
+      "vi": "Khoa, nhân vật nhân viên văn phòng chăm để dành (penguin thân xanh bạc hà, áo sơ mi xanh nhạt, thẻ nhân viên) ghi chép vào sổ tay. dùng khi nói ghi chi tiêu, Kakeibo, lập kế hoạch tiền",
+      "en": "mint green body penguin writing in a notebook with a pen",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "khoa",
+      "body": "soft mint green"
+    },
+    "tung_office_orange": {
+      "vi": "Tùng, nhân vật nhân viên văn phòng tiêu trước để dành sau (penguin thân tím nhạt, áo polo cam, đồng hồ đeo tay), cầm điện thoại cười. dùng khi nói Tùng, tiêu xài, mua sắm qua app",
+      "en": "lilac purple body penguin, orange polo shirt, wristwatch, holding phone, smiling",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tung",
+      "body": "soft lilac purple"
+    },
+    "tung_40_tired_bills": {
+      "vi": "Tùng, nhân vật nhân viên văn phòng tiêu trước để dành sau (penguin thân tím nhạt, áo polo cam, đồng hồ đeo tay) lúc 40 tuổi, mệt mỏi cầm xấp hoá đơn. dùng khi nói nợ nần, vay nữa, làm mãi không đủ",
+      "en": "lilac purple body penguin age 40, tired eyes, holding bills, worn orange polo",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tung",
+      "body": "soft lilac purple"
+    },
+    "tung_signing_contract": {
+      "vi": "Tùng, nhân vật nhân viên văn phòng tiêu trước để dành sau (penguin thân tím nhạt, áo polo cam, đồng hồ đeo tay) ký hợp đồng trả góp. dùng khi nói trả góp, vay tiêu dùng, mua chịu",
+      "en": "lilac purple body penguin signing an installment contract with a pen",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tung",
+      "body": "soft lilac purple"
+    },
+    "tung_panic_head": {
+      "vi": "Tùng, nhân vật nhân viên văn phòng tiêu trước để dành sau (penguin thân tím nhạt, áo polo cam, đồng hồ đeo tay) ôm đầu hoảng loạn, đổ mồ hôi. dùng khi nói mất tiền, thị trường sập, bán tháo, hoảng",
+      "en": "lilac purple body penguin panicking, hands on head, sweat drops",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tung",
+      "body": "soft lilac purple"
+    },
+    "hani_motoko_1904": {
+      "vi": "bà Hani Motoko, nhà báo Nhật năm 1904 (penguin thân hồng, búi tóc, kimono xanh đậm, cầm sổ bút). chỉ dùng khi nói Hani Motoko, người nghĩ ra Kakeibo",
+      "en": "pastel pink body penguin, Japanese woman journalist 1904, hair bun, dark kimono, writing in a ledger",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "hani",
+      "body": "soft pastel pink"
+    },
+    "okinawa_elder_farmer": {
+      "vi": "cụ già Okinawa (penguin thân xám ấm, nón rơm, khăn quàng, giỏ rau củ). dùng khi nói Okinawa, sống thọ, Hara hachi bu, ăn no 80%",
+      "en": "warm light grey body elderly Okinawa farmer penguin, straw hat, towel, basket of vegetables",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "okinawa",
+      "body": "warm light grey"
+    },
+    "kakeibo_notebook": {
+      "vi": "sổ Kakeibo mở, có bút (sổ ghi chi tiêu kiểu Nhật). dùng khi nói Kakeibo, ghi chép chi tiêu, sổ tay tài chính",
+      "en": "open Japanese household budget notebook with pen",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "cracked_phone": {
+      "vi": "điện thoại vỡ màn hình. dùng khi nói hỏng điện thoại, sửa thay vì mua mới",
+      "en": "smartphone with cracked shattered screen",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "kintsugi_bowl": {
+      "vi": "bát gốm Kintsugi vá vàng. dùng khi nói Mottainai, sửa đồ cũ, không lãng phí",
+      "en": "Japanese kintsugi ceramic bowl repaired with gold lines",
+      "vector": true,
+      "src": "google_flow_1512"
     }
   },
   "cameos": {
