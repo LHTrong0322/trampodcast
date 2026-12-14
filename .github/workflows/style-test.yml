@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       which:
-        description: "rig = bản thử 1, blender = bản thử 2 (gõ rig,blender để chạy cả hai; thêm nosend1 để không gửi lại bản 1)"
+        description: "rig = bản thử 1, blender = bản thử 2, align = mốc chữ cả video, full = dựng full theo bản 1 (gõ nhiều cái cách nhau dấu phẩy; thêm nosend1 để không gửi lại bản 1)"
         required: false
         default: "rig"
 
@@ -86,6 +86,32 @@ jobs:
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ Bản thử phong cách (con rối 2D) bị lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+
+  align:
+    # Trọng 15/12: nghe lại giọng cả video lượt 9 (Whisper) để lấy mốc giây từng chữ cho bảng phân cảnh full.
+    if: contains(github.event.inputs.which, 'align')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài thư viện
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy faster-whisper
+      - name: Lấy giọng cả video lượt 9
+        run: |
+          mkdir -p work out
+          gh release download "$SRC_TAG" -p "$SRC_ASSET" -D work
+          ffmpeg -y -loglevel error -i "work/$SRC_ASSET" -vn -ac 1 -ar 16000 work/voice.wav
+      - name: Nghe lại, ghi mốc từng chữ
+        run: python -u hybrid-test/align_words.py work/voice.wav out/nvda-words.json
+      - name: Lưu vào bản phát hành thử
+        run: gh release upload "$TEST_TAG" out/nvda-words.json --clobber
 
   prep:
     if: contains(github.event.inputs.which, 'blender')
