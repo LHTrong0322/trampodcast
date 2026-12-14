@@ -260,11 +260,12 @@ def draw_new(items: list[dict], wide: bool = False) -> list[str]:
         vec = vector_mode()
         if vec:   # Trọng 12/12: nét vector như dàn pudgy_v_*; người là penguin Pudgy bán thân như dàn đó
             what = (f"ONE character: a chubby Pudgy penguin caricature with the SAME head shape, eyes, blush cheeks, beak and outline "
-                    f"as the penguins on the sheet, dressed and styled as: {en}. Upper body, 3/4 front view, expressive pose"
+                    f"as the penguins on the sheet, BODY FEATHER COLOR {it.get('body') or DC.body_color(it.get('who') or name)} "
+                    f"(not black, not navy; white face), dressed and styled as: {en}. Upper body, 3/4 front view, expressive pose"
                     if person else f"ONE single object only: {en}. Centered, filling about 80% of the frame, slight 3/4 view so it reads as 3D")
             ref, prompt = VSHEET, VSTYLE + f"Draw {what}. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT
         elif person and DC.PUDGY_SHEET.exists():   # Trọng 05/12: người vẽ theo dàn Pudgy đã duyệt, không theo tờ mẫu nét chung
-            ref, prompt = DC.PUDGY_SHEET, (DC.PUDGY.replace("{color}", __import__("random").choice(DC.PUDGY_COLORS)) + f"The ONE detail that tells who it is: {en}. Full body, "
+            ref, prompt = DC.PUDGY_SHEET, (DC.PUDGY.replace("{color}", it.get("body") or DC.body_color(it.get("who") or name)) + f"The ONE detail that tells who it is: {en}. Full body, "
                                            "standing, facing the viewer. TRANSPARENT background, no ground shadow, no scene." + NO_TEXT)
         else:
             what = (f"ONE character: a chubby Pudgy-style penguin with the SAME body shape, eyes and outline as the penguins on the sheet, "
@@ -274,6 +275,7 @@ def draw_new(items: list[dict], wide: bool = False) -> list[str]:
         todo.append({"id": f"prop/{name}", "key": name, "kind": "props", "ref": ref, "dst": KIT / "props" / f"{name}.png",
                      "size": "1024x1024", "prompt": prompt,
                      "entry": {"vi": str(it.get("vi") or name)[:60], "en": en[:200], **({"person": True} if person else {}),
+                               **({"body": it.get("body") or DC.body_color(it.get("who") or name)} if person else {}),
                                **({"vector": True} if vec else {})}})
     if not todo:
         return []

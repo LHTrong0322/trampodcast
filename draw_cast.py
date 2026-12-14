@@ -32,6 +32,18 @@ STYLE = ("Pudgy Penguins art style: chubby round penguin body, thick black outli
 # Trọng 05/12: màu thân ngẫu nhiên như bộ NFT, không đồng bộ 1 màu. Nhân vật ghi "color" trong cast.json thì dùng màu đó.
 PUDGY_COLORS = ["classic black", "soft light sky blue", "soft pastel pink", "warm light grey", "chocolate brown",
                 "deep navy blue", "soft lilac purple", "mint green"]
+# Trọng 15/12: "vẽ penguin vector thì nhiều màu đa dạng lên nhé, sao cứ 1 màu mãi thế". Nhân vật MỚI lấy màu thân
+# trong dải nhiều màu dưới đây (không đen, không xanh đen), cố định theo tên nhân vật để mọi dáng của 1 người cùng màu.
+# Ghi màu vào "body" của kit.json để board_long.py check soát được (mỗi video tối đa 1 con thân đen).
+PUDGY_BODY_COLORS = ["soft mint green", "soft lilac purple", "soft pastel pink", "warm light grey", "soft light sky blue",
+                     "chocolate brown", "butter yellow", "soft coral red", "teal", "peach"]
+
+
+def body_color(who: str) -> str:
+    """Màu thân cố định cho 1 nhân vật (theo tên, bỏ phần dáng sau dấu _), không bao giờ đen."""
+    import hashlib
+    key = (who or "").split("_")[0].lower()
+    return PUDGY_BODY_COLORS[int(hashlib.md5(key.encode()).hexdigest(), 16) % len(PUDGY_BODY_COLORS)]
 PUDGY_SHEET = CAST / "pudgy_nft_ref.png"   # 10 ô NFT Pudgy Penguins thật (OpenSea), Trọng 05/12: "tham khảo bộ NFT y hệt"
 PUDGY = ("The attached sheet shows real Pudgy Penguins NFTs. Draw ONE new Pudgy Penguin in EXACTLY that NFT art style, "
          "as if it were one more NFT from the collection: same framing (portrait from the chest up, character facing "
@@ -57,7 +69,7 @@ def jobs(cast: dict, only: set[str] | None = None, redo: set[str] | None = None)
         d = ROOT / c["dir"]
         if not (d / "reference.png").exists() and c.get("desc"):   # nhân vật mới: vẽ mẫu gốc trước, tư thế vẽ ở lượt sau
             out.append({"id": f"{cid}/reference", "dst": d / "reference.png", "ref": PUDGY_SHEET, "size": "1024x1024",
-                        "prompt": (PUDGY.replace("{color}", c.get("color") or __import__("random").choice(PUDGY_COLORS))
+                        "prompt": (PUDGY.replace("{color}", c.get("color") or body_color(cid))
                                    + f"The ONE trait: {c['desc']}. Friendly expression.")})
             continue
         for pose, how in c["poses"].items():

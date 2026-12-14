@@ -125,9 +125,74 @@ def _files(sh: dict) -> list[str]:
     return [x for x in out if x]
 
 
-def check(plan: dict, board: list[dict]) -> list[str]:
-    """Lỗi chặn dựng: file ảnh thiếu, cụm chữ "from" không tìm thấy (theo thứ tự), cụm "at" không có trong cảnh."""
+# Trọng 15/12: "vẽ penguin vector thì nhiều màu đa dạng lên nhé, sao cứ 1 màu mãi thế". Mỗi nhân vật penguin một màu thân
+# riêng như bộ NFT Pudgy (bạc hà, tím nhạt, hồng, xám, nâu, xanh trời, vàng...). Màu thân lấy từ "body" trong kit.json,
+# không có thì đọc cụm "<màu> body" trong mô tả "en". Linh vật Smart Penguin (M) giữ màu thương hiệu, không tính.
+BODY_BUCKETS = [("đen", ("black", "navy", "dark", "charcoal")), ("xám", ("grey", "gray", "silver")),
+                ("hồng", ("pink", "rose", "peach")), ("tím", ("purple", "lilac", "lavender", "violet")),
+                ("xanh lá", ("mint", "green", "teal", "sage", "jade")), ("xanh trời", ("blue", "sky", "cyan", "aqua")),
+                ("nâu", ("brown", "chocolate", "tan", "caramel")), ("vàng", ("yellow", "gold", "lemon", "cream")),
+                ("đỏ", ("red", "crimson", "coral")), ("cam", ("orange",)), ("trắng", ("white", "snow"))]
+
+
+def _kit_props() -> dict:
+    try:
+        return json.loads((ROOT / "assets" / "kit" / "kit.json").read_text(encoding="utf-8")).get("props", {})
+    except Exception:
+        return {}
+
+
+def body_bucket(entry: dict) -> str | None:
+    """Nhóm màu thân của 1 penguin trong kit.json ("body" trước, rồi "<màu> body" trong "en")."""
+    txt = str(entry.get("body") or "").lower()
+    if not txt:
+        m = re.search(r"((?:[a-z]+[ -]){0,2}[a-z]+) body", str(entry.get("en") or "").lower())
+        txt = m.group(1) if m else ""
+    for name, words in BODY_BUCKETS:
+        if any(re.search(rf"\b{w}", txt) for w in words):
+            return name
+    return None
+
+
+def _who(name: str, entry: dict) -> str:
+    if entry.get("who"):
+        return str(entry["who"])
+    base = re.sub(r"^pudgy_(v_|nft_|rivals_)?", "", name)
+    return base.split("_")[0] or name
+
+
+def body_colors(board: list[dict]) -> tuple[list[str], list[str]]:
+    """(lỗi, cảnh báo) về màu thân penguin trong cả video: tối đa 1 nhân vật thân đen/xanh đen,
+    các nhân vật khác nhau nên khác màu thân, nhân vật chưa ghi màu thân thì cảnh báo."""
+    kit, who_col, warn = _kit_props(), {}, []
+    for sh in board:
+        for c in sh.get("chars", []):
+            name = Path(str(c.get("src") or "")).stem
+            e = kit.get(name)
+            if not e or not e.get("person"):
+                continue
+            col = body_bucket(e)
+            if col is None:
+                warn.append(f"{name}: kit.json chưa ghi màu thân (\"body\")")
+                continue
+            who_col.setdefault(_who(name, e), set()).add(col)
     err = []
+    dark = sorted(w for w, cs in who_col.items() if "đen" in cs)
+    if len(dark) > 1:
+        err.append(f"penguin thân đen/xanh đen quá nhiều ({', '.join(dark)}): mỗi video tối đa 1, vẽ lại các con khác màu thân khác (Trọng 15/12)")
+    seen: dict[str, str] = {}
+    for w, cs in sorted(who_col.items()):
+        for col in cs:
+            if col != "đen" and col in seen:
+                warn.append(f"{seen[col]} và {w} cùng màu thân {col}: nên đổi 1 con cho dễ phân biệt")
+            seen.setdefault(col, w)
+    return err, sorted(set(warn))
+
+
+def check(plan: dict, board: list[dict]) -> list[str]:
+    """Lỗi chặn dựng: file ảnh thiếu, cụm chữ "from" không tìm thấy (theo thứ tự), cụm "at" không có trong cảnh,
+    quá 1 nhân vật penguin thân đen (body_colors)."""
+    err = list(body_colors(board)[0])
     for k, sh in enumerate(board, 1):
         for f in _files(sh):
             if not (ROOT / f).exists():
@@ -552,6 +617,8 @@ def main(argv: list[str]) -> int:
     err = check(plan, board)
     for e in err:
         print("LỖI:", e)
+    for w in body_colors(board)[1]:
+        print("CẢNH BÁO:", w)
     if argv[0] == "check":
         print(f"{len(board)} cảnh, {len(err)} lỗi")
         return 1 if err else 0

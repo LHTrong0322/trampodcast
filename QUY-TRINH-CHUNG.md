@@ -105,6 +105,12 @@ VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản th
 - Hình phải đúng người, vật, LOGO được nhắc. Món thiếu thì vẽ thêm (`draw_kit.py`), không dùng món na ná.
 - Mọi nhân vật (kể cả người thật như Buffett) vẽ thành penguin kiểu Pudgy NFT: đầu vòm tròn, mặt trắng,
   mắt chấm xa nhau, má hồng, mỏ cam nhỏ, viền đen dày, mỗi con 1 màu thân + 1 món đặc trưng. Trọng có giấy phép Pudgy.
+- PENGUIN NHIỀU MÀU (Trọng chốt 15/12: "vẽ penguin vector thì nhiều màu đa dạng lên nhé, sao cứ 1 màu mãi thế"):
+  mỗi nhân vật MỚI một màu thân riêng như bộ NFT (bạc hà, tím nhạt, hồng, xám ấm, xanh trời, nâu, vàng bơ, đỏ san hô, teal, đào).
+  KHÔNG vẽ thân đen hay xanh đen cho nhân vật mới. Mọi dáng của cùng 1 người giữ đúng 1 màu. Prompt vẽ (Flow hay code) luôn ghi rõ
+  "BODY FEATHER COLOR <màu> (not black, not navy)"; code lấy màu từ `draw_cast.body_color(tên)`. Ghi màu vào `"body"` của mục đó
+  trong `kit.json` (và `"who"` nếu tên file không bắt đầu bằng tên người). `board_long.py check` báo LỖI khi 1 video có hơn 1 nhân vật
+  thân đen/xanh đen, báo cảnh báo khi 2 nhân vật khác nhau trùng màu thân hoặc chưa ghi màu. Linh vật Smart Penguin giữ màu thương hiệu.
 - NGUỒN VẼ (Trọng chốt 11/12): phiên có người trên Mac vẽ bằng GOOGLE FLOW trước (flow.google.com, đăng nhập sẵn trong Browser pane,
   Nano Banana 3, kèm ảnh `assets/cast/pudgy_nft_ref.png` làm tham chiếu, free theo credit tháng của Flow). Flow hết credit mới đến
   Codex (gói Plus), rồi Cloudflare/Vercel/Gemini theo `ai_image.py`. Flow không có API nên bot trên GitHub Actions vẫn đi theo chuỗi cũ.
@@ -183,6 +189,8 @@ SHOTS = [
   (`board_long.with_outro`, nút like bấm đúng chữ "like", nút đăng ký bấm đúng chữ "đăng ký"). Cảnh cuối của bảng là câu hỏi bình luận.
   Tắt cho một video: kịch bản ghi `"outro_cta": false`. Làm lại đoạn kết: `python branding/make_outro_dang_ky.py 16x9`.
 - Ảnh: bối cảnh ở `assets/kit/sets_wide/`, nhân vật và đồ vật ở `assets/kit/props/`, linh vật `assets/mascot/`, logo `assets/logos/`.
+- Màu nhân vật (Trọng 15/12): dàn nhân vật của video phải nhiều màu thân, tối đa 1 con thân đen. Thiếu con đúng màu thì vẽ lại
+  trên Flow với màu thân mới (mục 4, PENGUIN NHIỀU MÀU), không để cả bảng toàn penguin đen. `check` phải 0 lỗi màu mới gửi Trọng.
   Thiếu ảnh thì vẽ thêm theo mục 4 (nguồn vẽ, kiểu Pudgy) TRƯỚC khi viết cảnh dùng nó.
 - Viết JSON cũng được: `boards/<tên>.json` = `{"shots": [...]}`, mỗi cảnh là dict giống hàm `sc`/`bd` trả ra.
 
