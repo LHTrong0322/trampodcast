@@ -8,6 +8,7 @@ import {Insight, InsightProps} from './Insight';
 import {InsightShort} from './InsightShort';
 import {Thumb} from './Thumb';
 import {Dialogue} from './Dialogue';
+import {RigTest} from './RigTest';
 
 const empty: InsightProps = {fps: 30, width: 1920, height: 1080, audio: '', duration: 10, scenes: [], post: null, brand: {}};
 
@@ -52,6 +53,22 @@ export const Root: React.FC = () => (
       fps={30}
       durationInFrames={300}
       defaultProps={{fps: 30, width: 1080, height: 1920, duration: 10, scenes: []}}
+      calculateMetadata={({props}: any) => ({
+        durationInFrames: Math.max(30, Math.round(props.duration * props.fps)),
+        fps: props.fps,
+        width: props.width,
+        height: props.height,
+      })}
+    />
+    {/* Trọng 14/12: bản thử 60 giây con rối 2D, props từ rig_test.py, không dùng cho video thật */}
+    <Composition
+      id="RigTest"
+      component={RigTest as any}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={300}
+      defaultProps={{fps: 30, width: 1920, height: 1080, duration: 10, shots: []}}
       calculateMetadata={({props}: any) => ({
         durationInFrames: Math.max(30, Math.round(props.duration * props.fps)),
         fps: props.fps,

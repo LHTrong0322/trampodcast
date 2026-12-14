@@ -1,0 +1,79 @@
+name: Thử phong cách dựng (60 giây NVDA)
+
+# Trọng 14/12: so sánh bước nhảy hình ảnh trên 60 giây đầu video NVDA lượt 9.
+# Bản thử 1: Remotion, con rối 2D (đầu nghiêng mềm, mắt chớp, linh vật mở mỏ theo giọng) + đồ hoạ số liệu.
+# Workflow này CHỈ chạy tay, tách hẳn khỏi podcast 5:00 sáng, insight, lịch đăng; không đăng gì lên mạng xã hội,
+# không đụng video đã hẹn giờ. Chỉ gửi bản xem thử về Telegram và lưu Artifacts 14 ngày.
+# Rủi ro: gần như không (chỉ thêm file mới). Quay lại: xoá file này cùng rig_test.py, rig_detect.py, remotion/src/RigTest.tsx
+# và dòng RigTest trong remotion/src/Root.tsx.
+on:
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "rig = bản thử 1"
+        required: false
+        default: "rig"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: style-test
+  cancel-in-progress: false
+
+env:
+  SRC_TAG: insight-nvidia-pudgy-1412
+  SRC_ASSET: nvidia-pudgy-1412-16x9.mp4
+
+jobs:
+  rig:
+    if: contains(github.event.inputs.which, 'rig')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cài thư viện
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy scipy pillow requests
+      - name: Cài Remotion
+        working-directory: remotion
+        run: |
+          npm ci --silent
+          npx remotion browser ensure
+      - name: Lấy giọng 60 giây đầu của video lượt 9
+        run: |
+          mkdir -p work out
+          gh release download "$SRC_TAG" -p "$SRC_ASSET" -D work
+          ffmpeg -y -loglevel error -i "work/$SRC_ASSET" -t 58.3 -vn -ac 1 -ar 24000 work/voice.wav
+          ffmpeg -y -loglevel error -i "work/$SRC_ASSET" -t 58.3 -c copy out/pass9-60s.mp4
+      - name: Dò mắt, đầu nhân vật, trộn nhạc nền, ghi props
+        run: python -u rig_test.py --voice work/voice.wav
+      - name: Dựng bản thử 1 bằng Remotion
+        working-directory: remotion
+        run: npx remotion render src/index.ts RigTest ../out/thu1-con-roi-2d.mp4 --props=public/rigtest/props.json --concurrency=4 --crf=20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thu1-con-roi-2d
+          path: |
+            out/thu1-con-roi-2d.mp4
+            out/pass9-60s.mp4
+          retention-days: 14
+      - name: Gửi Telegram
+        run: python -u hybrid-test/send_tg.py out/thu1-con-roi-2d.mp4 "Bản thử 1 (60 giây đầu NVDA): con rối 2D, đầu nghiêng mềm, mắt chớp, linh vật mở mỏ theo giọng, đồ hoạ số liệu động, nhạc nền nhỏ dưới giọng. So với lượt 9 cùng đoạn."
+      - name: Báo lỗi Telegram
+        if: failure()
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Bản thử phong cách (con rối 2D) bị lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
