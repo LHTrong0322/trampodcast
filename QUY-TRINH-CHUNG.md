@@ -8,7 +8,7 @@
 |---|---|
 | Đầu MỌI phiên | Mục 1, 2, 11 của file này + các dòng `ĐANG LÀM` / `CHỜ TRỌNG` / `CẦN ...` trong `PHOI-HOP.md` (bỏ qua dòng `XONG`) |
 | Viết kịch bản | Mục 3 + Bước 0 đến 2 (mục 5) + `qc/qc_script.md` |
-| Dựng hình, nháp, bản chính | Mục 4 + Bước 2b đến 6 + `qc/qc_hinh.md` + `qc/kho_loi.md` |
+| Dựng hình, nháp, bản chính | Mục 4 + Bước 2b đến 6 (video dài: bảng phân cảnh tay, Bước 2b) + `qc/qc_hinh.md` + `qc/kho_loi.md` |
 | SEO, đặt lịch | Bước 7 |
 | Sửa code | Mục 6, 12 |
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
@@ -48,7 +48,8 @@ mà không phải giải thích lại gì.
 8. Không chờ lệnh chạy lâu. Lệnh nào quá vài chục giây thì chạy nền rồi kiểm lại sau.
 9. Video dài (Trọng chốt 14/12, "cho anh duyệt bảng phân cảnh trước khi dựng ... hãy áp dụng nhé"): Trọng duyệt
    BẢNG PHÂN CẢNH trước MỌI lượt dựng (nháp hay bản chính). Workflow tự chặn lượt dựng `"visual": "long"` thiếu
-   `"storyboard_ok"`. Cách làm: Bước 2b.
+   `"storyboard_ok"`. Cách làm: Bước 2b. Từ 15/12 bảng phân cảnh do AI tự tay viết theo vibe bản thử 1 (không để bot
+   chọn cảnh), dựng khuôn RigTest.
 
 ## 3. Luật nội dung kịch bản
 
@@ -98,6 +99,8 @@ mà không phải giải thích lại gì.
 
 Khuôn kể chuyện kiểu Lóng (`docs/khuon-ke-chuyen.md`): giọng kể ngoài khung, câu nào cũng có hình riêng,
 món bật ra đúng lúc nói tới. Đạo diễn: `story_bot.py`. Chấm khung: `story_review.py` (chấm TRƯỚC khi đọc giọng).
+VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản thử 1 (Bước 2b), dựng khuôn RigTest; bot đạo diễn
+`story_bot.py` chỉ còn cho Short và đường cũ dự phòng.
 
 - Hình phải đúng người, vật, LOGO được nhắc. Món thiếu thì vẽ thêm (`draw_kit.py`), không dùng món na ná.
 - Mọi nhân vật (kể cả người thật như Buffett) vẽ thành penguin kiểu Pudgy NFT: đầu vòm tròn, mặt trắng,
@@ -147,7 +150,66 @@ python3 -c "import sys; t=open(sys.argv[1]).read(); print('CÓ gạch dài, sử
 ```
 Sửa lỗi lint; lỗi chạm tới lời đã duyệt thì hỏi Trọng. Kéo lại số liệu; số đổi thì báo Trọng.
 
-### Bước 2b: Bảng phân cảnh, gửi Trọng duyệt (BẮT BUỘC với video dài, Trọng chốt 14/12)
+### Bước 2b: Bảng phân cảnh TAY, gửi Trọng duyệt (BẮT BUỘC với video dài; cách bản thử 1, Trọng chốt 15/12)
+Trọng 15/12: "tôi muốn quy trình mới sẽ giống hệt quy trình bạn làm đoạn đầu" (60 giây đầu bản thử 1 video NVDA) và
+"vibe bản 1 oke chứ k phải sách giáo khoa 100%, hãy linh hoạt miễn là nó đẹp như vibe bản 1".
+Từ 15/12 video dài KHÔNG để bot đạo diễn chọn cảnh nữa. AI đang làm việc với Trọng (Claude, Antigravity, AI nào cũng được)
+đọc TRỌN kịch bản đã duyệt rồi tự tay viết bảng phân cảnh. Trọng không cần ngồi online: chỉ cần duyệt tờ bảng phân cảnh gửi về Telegram.
+
+**1. Viết file `boards/<tên kịch bản>.py`** (cùng tên với `scripts/<tên>-approved.json`, vd `boards/nvidia-pudgy-approved.py`).
+Dùng hàm trong `board_kit.py` (đọc docstring từng hàm). Mẫu thật đã được Trọng khen: `hybrid-test/rig-nvda60.json` (60 giây đầu,
+ghi giây tay) và `hybrid-test/nvda_full_board.py` (phần còn lại, 122 cảnh, neo theo câu chữ). Khung file:
+```python
+from board_kit import *
+TOTAL = 5   # số phần
+SHOTS = [
+    sc("Nvidia là công ty", "set_data_center", [C("pudgy_v_nv_ceo_stage", 0.72, 0.92, anim="right")],
+       mg=[logo("NVDA", 0.27, 0.25, 0.15), chip("Phần lớn chip AI thế giới", 0.27, 0.43, at="phần lớn chip AI"),
+           num(3000, 0.27, 0.66, at="3 nghìn tỷ đô", prefix="$", suffix=" tỷ", size=150, panel=True, kicker="VỐN HOÁ")]),
+    bd("Với một hãng chip, 40 nghìn đô", [M("money")], props=[P("founders_seed_cash", 0.22, 0.62, 0.34)],
+       mg=[num(40000, 0.22, 0.24, at="40 nghìn đô", prefix="$", size=110, panel=True)]),
+    chapter(2, "Nước đi số 1, giết thật nhanh con chip tồi", "Nước đi số 1", total=TOTAL),
+    sc("Nhưng chỉ 2 năm sau", "set_startup_cash_crisis", [C("pudgy_v_jensen_anxious", 0.6, 0.88)],
+       mg=[chip("Chỉ 2 năm sau", 0.24, 0.18, d=0.4)], **grey("suýt mất tất cả")),
+    ...
+]
+```
+- Mỗi cảnh có `from` = vài chữ ĐẦU câu nói mở cảnh, chép NGUYÊN VĂN kịch bản, theo đúng thứ tự đọc. Món nào bật giữa cảnh thì `at` =
+  cụm chữ nguyên văn lúc nói tới nó (`d` = giây cộng thêm). Không ghi giây: máy đo giọng thật rồi tự khớp.
+- Tên phần cũng được đọc thành tiếng, nên mỗi phần mở bằng `chapter(i, tên phần, cụm chữ đầu tên phần, total)`.
+- Câu chào kênh có intro thương hiệu: `vid("Chào mừng mọi người", "assets/brand/intro-<tên>-16x9.mp4")`.
+- Ảnh: bối cảnh ở `assets/kit/sets_wide/`, nhân vật và đồ vật ở `assets/kit/props/`, linh vật `assets/mascot/`, logo `assets/logos/`.
+  Thiếu ảnh thì vẽ thêm theo mục 4 (nguồn vẽ, kiểu Pudgy) TRƯỚC khi viết cảnh dùng nó.
+- Viết JSON cũng được: `boards/<tên>.json` = `{"shots": [...]}`, mỗi cảnh là dict giống hàm `sc`/`bd` trả ra.
+
+**2. Vibe bản 1 (cảm giác cần giữ, KHÔNG phải luật cứng; linh hoạt miễn là đẹp như bản 1):**
+- Đọc cả đoạn rồi mới chọn cảnh; đúng người, đúng vật, đúng logo câu đang nói (người thật vẽ kiểu Pudgy, đúng tuổi, đúng đặc điểm).
+- Nhân vật TO, rõ mặt (thường cao từ 0,6 khung, được cắt mép dưới), có hồn: đầu nghiêng, mắt chớp tự có.
+- Mỗi cảnh ít chữ: thường 1 nhãn ngắn ghim vào chỗ hoặc sát mép, không chồng nhãn to giữa khung.
+- Con số đặt trên bảng giấy sạch (`bd`, `panel=True`), số đếm chạy, kèm 1 hình đúng nghĩa; không đè số lên cảnh rối.
+- Mỗi nhịp thêm 1 thứ mới (món bật, ghim, mũi tên, con dấu); giữ 1 bối cảnh vài câu, máy quay tự đẩy vào chậm.
+- Bối cảnh mới hợp từng đoạn, không lặp phông quen của video trước; tin xấu thì cho màu nhạt dần (`grey`).
+- Linh vật Smart Penguin dẫn chuyện ở các bảng giải thích, mở mỏ theo giọng.
+
+**3. Soát trên máy (không cần key), sửa đến khi 0 lỗi, xem tờ ảnh trước khi gửi:**
+```bash
+python3 board_long.py check  scripts/<ten>-approved.json boards/<ten>-approved.py      # thiếu ảnh, sai cụm chữ
+python3 board_long.py sheets scripts/<ten>-approved.json boards/<ten>-approved.py out/sb  # tờ bảng phân cảnh xem trước
+```
+
+**4. Gửi Trọng duyệt:** ghi đè `render-requests/dung.json`, commit cả file bảng phân cảnh, push:
+```json
+{"script": "scripts/<ten>-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH: <mô tả>, ngày <dd/mm>"}
+```
+Workflow `dialogue-render.yml` soát lại, gửi Telegram các tờ (mỗi ô 1 cảnh: ảnh ghép thô, số #, câu nói nó phủ) và bản chữ
+`storyboard.md`, rồi ghi dấu bảng đã gửi vào `drafts/<ten>-approved/board-storyboard.json`. Không đọc giọng, không tốn lượt.
+- Trọng sửa (vd "#12 đổi sang phông văn phòng"): sửa đúng cảnh đó trong file bảng phân cảnh, chạy lại, gửi lại.
+- Trọng nhắn "duyệt phân cảnh" (hoặc ý tương đương rõ ràng): từ Bước 3 trở đi thêm `"storyboard_ok": "<dd/mm>"` (giữ `"board": true`).
+- Workflow tự DỪNG lượt dựng khi thiếu `storyboard_ok`, hoặc file bảng phân cảnh hay kịch bản đã sửa sau lần gửi duyệt.
+- Ngoại lệ đã có: video NVDA 15/12 Trọng uỷ quyền dựng không cần duyệt (chỉ lần đó).
+
+Đường cũ (dự phòng, bot đạo diễn + khuôn `Story.tsx`): bỏ `"board"` khỏi dung.json là chạy y như trước 15/12, chỉ dùng khi Trọng bảo.
+Chi tiết đường cũ (khi Trọng bảo dùng lại bot đạo diễn):
 Sửa trên giấy nhanh hơn sửa video nhiều. Ghi đè `render-requests/dung.json`:
 ```json
 {"script": "scripts/<ten>-approved.json", "visual": "long", "storyboard": true, "note": "BẢNG PHÂN CẢNH: <mô tả>, ngày <dd/mm>"}
@@ -166,7 +228,7 @@ chuyển động) và bản chữ `storyboard.md`; khung được lưu vào `dra
 ### Bước 3: Bản nháp giọng free (VieNeu Hải Đăng, không tốn lượt Gemini)
 Ghi đè `render-requests/dung.json` (1 dòng):
 ```json
-{"script": "scripts/<ten>-approved.json", "visual": "long", "draft": true, "storyboard_ok": "<dd/mm>", "note": "NHÁP giọng free: <mô tả>, ngày <dd/mm>"}
+{"script": "scripts/<ten>-approved.json", "visual": "long", "board": true, "draft": true, "storyboard_ok": "<dd/mm>", "note": "NHÁP giọng free: <mô tả>, ngày <dd/mm>"}
 ```
 Video dài: `storyboard_ok` = ngày Trọng duyệt bảng phân cảnh (Bước 2b); thiếu là workflow dừng ngay, không tốn lượt nào.
 `visual`: `long` (16:9), `shorts` (9:16 cắt từ `shorts`), `story`, hoặc bỏ trống (khuôn đối thoại).
@@ -181,8 +243,10 @@ git add scripts/<ten>-draft.md scripts/<ten>-approved.json render-requests/dung.
 git commit -m "[AG] Nháp giọng free: <tên video>"      # Claude dùng tiền tố [Claude]
 git push origin main
 ```
-Workflow `dialogue-render.yml` tự chạy: đọc giọng, bot đạo diễn, bot chấm khung, vẽ món thiếu, dựng, gửi Telegram
-nhãn "BẢN NHÁP", lưu khung vào `drafts/<ten>-approved/`. Mất 30 đến 90 phút.
+Workflow `dialogue-render.yml` tự chạy. Có `"board"` (video dài từ 15/12): đọc giọng, Whisper nghe lại cả file lấy mốc từng chữ,
+khớp bảng phân cảnh ra giây (`out/rig-spec.json`), dựng khuôn RigTest (`remotion/src/RigTest.tsx`) với nhạc nền nhỏ dưới giọng,
+ghi mốc chương `out/chapters.txt`, gửi Telegram nhãn "BẢN NHÁP". Không có `"board"`: đường cũ (bot đạo diễn, chấm khung, Story.tsx).
+Mất 30 đến 90 phút.
 
 ### Bước 4: Theo dõi (không cần đăng nhập)
 ```bash
@@ -204,7 +268,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 1. Kiểm key trước: chạy workflow `key-check.yml` (báo Telegram key nào còn lượt TTS + text).
 2. Khung `drafts/<ten>-approved/` phải GIỮ NGUYÊN như bản nháp Trọng đã xem. Muốn sửa khung thì chạy NHÁP lại,
    Trọng xem lại, rồi mới chạy bản chính.
-3. Bỏ `"draft"` trong dung.json, đổi note: `"BẢN CHÍNH giọng Ludo: <mô tả>, Trọng duyệt nháp <dd/mm>"`. Commit, push, theo dõi.
+3. Bỏ `"draft"` trong dung.json (giữ `"board": true` và `"storyboard_ok"`), đổi note: `"BẢN CHÍNH giọng Ludo: <mô tả>, Trọng duyệt nháp <dd/mm>"`. Commit, push, theo dõi.
 4. Máy tự: gộp tối đa 3 câu / 1 lượt gọi TTS (`TTS_BATCH`), cache câu đã đọc qua các lần chạy, xoay 10 key
    (`_SKIP_KEYS` bỏ key hết lượt), báo trước số lượt cần dùng (trần khoảng 40 lượt/ngày, reset 15:00 giờ VN).
    Cụm 3 câu mà mốc chữ nghe lại không khớp thì tự đọc lẻ từng câu (không cắt mò). Câu từ 5 chữ trở xuống được kiểm
@@ -218,6 +282,8 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 - Thumbnail 16:9: `viral_thumbs.py`, `thumb_preview.py`, `rethumb.py`. Chữ to, không dòng phụ rườm rà,
   tránh góc dưới phải (YouTube hiện thời lượng ở đó).
 - Gói SEO + lịch: `python publish_plan.py --tag <tag> --script scripts/<file>.json --when "YYYY-MM-DD HH:MM" --thumb ... --hinh out/hinh-long.json`
+  Video dựng theo bảng phân cảnh tay: thay `--hinh ...` bằng `--chapters out/chapters.txt` (lấy trong Artifacts `dialogue-video` của run),
+  mốc chương đo theo giọng thật.
   Máy tự: cảnh báo lịch trùng trong 2 tiếng, tính Chapters, ghi `scripts/posts/<tag>.json`, bình luận ghim sau giờ công khai 5 phút.
   Trước khi chạy, thêm vào kịch bản đã duyệt (chỉ trường SEO, không đụng lời đọc): `seo_tags` (3 đến 5 thẻ RIÊNG đúng chủ đề),
   `seo_description` (đoạn mở mô tả có từ khoá chính), `seo_takeaways`, `hashtags`. Mô tả viết riêng cho TỪNG video, đạt vidIQ trên 90.
@@ -286,7 +352,8 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Không có dấu gạch dài trong mọi file đã sửa.
 - [ ] Short: hook_screen tối đa 8 từ; câu đầu không phải lời chào/tên tác giả; có vòng lặp 0 giây; trọn 1 bài học.
 - [ ] Video dài: lời hứa trong 15 giây đầu, lời chào 1 câu sau lời hứa.
-- [ ] Video dài: Trọng đã duyệt bảng phân cảnh (Bước 2b) trước lượt dựng đầu tiên; dựng đúng khung đã duyệt.
+- [ ] Video dài: bảng phân cảnh TAY `boards/<tên>.py` qua `board_long.py check` 0 lỗi, Trọng đã duyệt (Bước 2b) trước lượt dựng đầu tiên,
+      dựng đúng bảng đã duyệt (`"board": true`).
 - [ ] Không đọc câu "không phải lời khuyên đầu tư".
 - [ ] Mọi số liệu có nguồn + ngày kéo, đã kéo lại trước khi dựng.
 - [ ] Lời đọc trong JSON khớp từng chữ bản Trọng duyệt; khung bản chính khớp bản nháp Trọng đã xem.
@@ -305,6 +372,15 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
   `anim`: pop/left/right/up/drop/none. `idle`: breathe/bounce/shake/float/none (bỏ nhảy mạnh từ 09/12).
   Vùng an toàn: Short `SAFE_R = 130`, `SAFE_B = 380`; video dài 60 và 110. Lớp phủ: `cameos`, `logos` (`"id": "logo/SPX"`).
 - Trường `"at"` của món/nhãn phải là cụm chữ NGUYÊN VĂN trong câu; Whisper đo giây thật của cụm đó để bật món đúng lúc.
+
+### Video dài theo bảng phân cảnh tay (cách bản thử 1, từ 15/12)
+- `board_kit.py`: hàm viết bảng (C nhân vật, M linh vật, P đồ vật, chip, num, stamp, pin, logo, arrow, cards, lower, tl, chapter, sc, bd, vid, grey).
+- `board_long.py`: soát bảng (`check`), tờ xem trước (`sheets`), đọc giọng cả video, Whisper nghe lại, khớp cụm chữ ra giây, gọi
+  `rig_test.build` rồi `npx remotion render ... RigTest`. Hàm `render` được `dialogue-render.yml` gọi khi dung.json có `"board"`.
+- `rig_test.py`: chép ảnh vào `remotion/public/rigtest/`, dò mặt nhân vật (`rig_detect.py`) cho đầu nghiêng, mắt chớp; trộn giọng với
+  nhạc nền (`music.py`, nhạc tự nhỏ khi có giọng, -14 LUFS, KHÔNG tiếng vút, tiếng bụp); ghi props.
+- `remotion/src/RigTest.tsx`: khuôn dựng. Cảnh `scene`/`board`/`video`; đồ hoạ `chip`, `counter`, `timeline`, `cards`, `arrow`, `pin`,
+  `lower`, `chapter`, `stamp`, `logo`; `grade` (đổi màu), `push` (máy quay đẩy vào). `Story.tsx` để nguyên cho đường cũ.
 
 ### Kho tài nguyên
 - `assets/kit/kit.json` (danh mục), `props/` (khoảng 545 đạo cụ), `sets/` (khoảng 155 phông 9:16), `sets_wide/` (khoảng 156 phông 16:9),

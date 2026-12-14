@@ -123,6 +123,7 @@ def main() -> int:
     ap.add_argument("--when", required=True, help="Giờ VN dạng YYYY-MM-DD HH:MM")
     ap.add_argument("--thumb", default="")
     ap.add_argument("--hinh", default="")
+    ap.add_argument("--chapters", default="", help="15/12: file chapters.txt của video dựng theo bảng phân cảnh tay (board_long.py)")
     args = ap.parse_args()
 
     vn = timezone(timedelta(hours=7))
@@ -135,6 +136,8 @@ def main() -> int:
 
     plan = json.loads(Path(args.script).read_text(encoding="utf-8"))
     chapters = build_chapters(Path(args.hinh)) if args.hinh else []
+    if args.chapters:   # mốc chương đo theo giọng thật (chính xác hơn ước theo độ dài chữ)
+        chapters = [x.strip() for x in Path(args.chapters).read_text(encoding="utf-8").splitlines() if x.strip()]
 
     pub_utc = when_vn.astimezone(timezone.utc)
     cmt_utc = pub_utc + timedelta(minutes=5)

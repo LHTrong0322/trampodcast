@@ -73,7 +73,7 @@ jobs:
           python - <<'EOF'
           import json, os
           from pathlib import Path
-          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": "", "clone_url": "", "resume_run": "", "storyboard": "", "storyboard_ok": ""}
+          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": "", "clone_url": "", "resume_run": "", "storyboard": "", "storyboard_ok": "", "board": ""}
           if not req["script"]:
               req.update(json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8")))
           assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
@@ -89,7 +89,27 @@ jobs:
           is_long = str(req.get("visual") or "").strip() == "long"
           if req["storyboard"] and not is_long:
               raise SystemExit('"storyboard": true chỉ dùng cho video dài ("visual": "long")')
-          if is_long and not req["storyboard"]:
+          # Trọng 15/12 ("tôi muốn quy trình mới sẽ giống hệt quy trình bạn làm đoạn đầu"): "board" = bảng phân cảnh TAY
+          # (boards/<tên>.py hoặc .json, xem board_long.py), dựng khuôn RigTest như bản thử 1. Không có "board" thì chạy đường cũ.
+          if req.get("board") in (True, "true", "1", "yes"):
+              import board_long
+              req["board"] = str(board_long.board_path(req["script"]).relative_to(Path.cwd()))
+          req["board"] = str(req.get("board") or "").strip()
+          if req["board"]:
+              assert is_long, '"board" chỉ dùng cho video dài ("visual": "long")'
+              assert Path(req["board"]).exists(), f"không thấy bảng phân cảnh {req['board']}"
+          if is_long and req["board"] and not req["storyboard"]:
+              import board_long, nhap
+              if not str(req.get("storyboard_ok") or "").strip():
+                  raise SystemExit('DỪNG: video dài phải có bảng phân cảnh Trọng duyệt trước khi dựng (luật 14/12). '
+                                   'Chạy {"visual": "long", "board": ..., "storyboard": true} trước, gửi Trọng duyệt, rồi mới ghi '
+                                   '"storyboard_ok": "<dd/mm>" để dựng.')
+              okf = nhap.folder(req["script"]) / "board-storyboard.json"
+              ok = json.loads(okf.read_text(encoding="utf-8")) if okf.exists() else {}
+              if ok.get("board_hash") != board_long.board_hash(req["board"]) or ok.get("fingerprint") != nhap.fingerprint(req["script"]):
+                  raise SystemExit("DỪNG: bảng phân cảnh hoặc kịch bản đã sửa sau lần gửi Trọng duyệt (khác bản đã duyệt). "
+                                   'Chạy lại "storyboard": true cho Trọng duyệt bản mới.')
+          elif is_long and not req["storyboard"]:
               import nhap
               if not str(req.get("storyboard_ok") or "").strip():
                   raise SystemExit('DỪNG: video dài phải có bảng phân cảnh Trọng duyệt trước khi dựng (luật 14/12). '
@@ -106,7 +126,7 @@ jobs:
               import nhap
               req["voice"] = nhap.DRAFT_VOICE
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url", "resume_run", "storyboard"):
+              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url", "resume_run", "storyboard", "board"):
                   v = str(req.get(k) or "").replace("\n", " ")
                   f.write(f"REQ_{k.upper()}={v}\n")
           print("Dựng:", req)
@@ -119,6 +139,7 @@ jobs:
           npm i -g --silent @anthropic-ai/claude-code   # đạo diễn hình kiểu Lóng chọn cảnh cho kịch bản khuôn cũ
           if [ -n "$CODEX_AUTH_JSON" ]; then npm i -g --silent @openai/codex || echo "Không cài được Codex, bỏ qua"; fi   # vẽ món mới cho bộ đồ nghề
           if [ "$REQ_DRAFT" = "1" ] || echo "$REQ_VOICE" | grep -q "^vieneu_clone:"; then pip install -q vieneu yt-dlp; fi   # giọng free hoặc clone từ YouTube
+          if [ -n "$REQ_BOARD" ]; then pip install -q scipy; fi   # 15/12: khuôn bản thử 1 (rig_test.py trộn nhạc, dò mặt nhân vật)
 
       - name: Tách mẫu giọng sạch từ YouTube (nếu có clone_url và chưa có file mẫu)
         if: env.REQ_CLONE_URL != ''
@@ -187,6 +208,28 @@ jobs:
                   shutil.copy(x["path"], f"out/short{k}.mp4")
                   print(f"Short {k}: {x['title']}")
               shutil.copy(res[0]["path"], "out/video.mp4")
+              raise SystemExit(0)
+          if plan.get("sections") and os.environ.get("IN_VISUAL", "").strip() == "long" and os.environ.get("REQ_BOARD"):
+              # Trọng 15/12: video dài theo cách bản thử 1, bảng phân cảnh tay + khuôn RigTest (board_long.py)
+              import shutil
+              import board_long as BL
+              import nhap
+              cta = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
+              if cta not in plan.get("outro", ""):
+                  plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
+              sb_only = os.environ.get("REQ_STORYBOARD") == "1"
+              res = BL.render(plan, os.environ["IN_SCRIPT"], os.environ["REQ_BOARD"], Path("out"),
+                              voice=os.environ.get("IN_VOICE", "").strip(), storyboard_only=sb_only)
+              if sb_only:   # ghi dấu bảng đã gửi duyệt: lượt dựng sau chỉ chạy khi bảng và kịch bản giữ nguyên
+                  d = nhap.folder(os.environ["IN_SCRIPT"])
+                  d.mkdir(parents=True, exist_ok=True)
+                  (d / "board-storyboard.json").write_text(json.dumps({"board": os.environ["REQ_BOARD"], "board_hash": res["board_hash"],
+                      "fingerprint": nhap.fingerprint(os.environ["IN_SCRIPT"])}, ensure_ascii=False, indent=1), encoding="utf-8")
+                  print("Bảng phân cảnh:", [str(x) for x in res["storyboard"]])
+                  raise SystemExit(0)
+              shutil.copy(res["long"], "out/video.mp4")
+              print("Chương:", res["chapters"])
+              print("Xong", res["duration"])
               raise SystemExit(0)
           if plan.get("sections") and os.environ.get("IN_VISUAL", "").strip() == "long":
               import shutil
@@ -300,6 +343,8 @@ jobs:
             out/storyboard/*.jpg
             out/storyboard/storyboard.md
             out/can-ve-flow.json
+            out/rig-spec.json
+            out/chapters.txt
             out/render.log
           retention-days: 14
 
