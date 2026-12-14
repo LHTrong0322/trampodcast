@@ -289,6 +289,51 @@
      1
     ]
    ]
+  },
+  {
+   "id": "49243227112",
+   "ngay": "14/12/2026",
+   "video": "Tóm tắt Nvidia trong 10 phút: Từ quán Denny's đến đế chế chip AI nghìn tỷ",
+   "tb_vong0": 8.3,
+   "khung_duoi_chuan_vong0": 10,
+   "hook_3s": 4.0,
+   "giu_15s": 6.0,
+   "loi_khung": [
+    [
+     "Dùng 1 ảnh/phông quá 3 lần trong video",
+     3
+    ],
+    [
+     "Khung nhạt, lặp lại ý chỉ có 1 nhãn chữ lơ lửng",
+     1
+    ],
+    [
+     "Khung nhạt, lặp lại ý rủi ro ở",
+     1
+    ]
+   ],
+   "khan_gia_che": [
+    [
+     "Bang trang chu nhieu lam giam nhip do dang nhanh cua lich su",
+     1
+    ],
+    [
+     "Canh bao tang qua tinh va kho khan",
+     1
+    ],
+    [
+     "Hinh anh dot tien va hieu ung bang trang lap lai gay buon ngu",
+     1
+    ],
+    [
+     "Hinh anh rocket va vi rong khong dac sac cho khai niem Ray Tracing",
+     1
+    ],
+    [
+     "Liet ke 3 rui ro bang chu tren bang trang qua giong slide thuyet trinh",
+     1
+    ]
+   ]
   }
  ]
 }
