@@ -113,6 +113,64 @@ jobs:
       - name: Lưu vào bản phát hành thử
         run: gh release upload "$TEST_TAG" out/nvda-words.json --clobber
 
+  full:
+    # Trọng 15/12: dựng lại FULL video NVDA (687 giây) theo đúng cách bản thử 1: bảng phân cảnh tự tay
+    # (hybrid-test/nvda_full_board.py, ghép mốc chữ thành hybrid-test/rig-nvda-full.json), khuôn RigTest, giọng lượt 9.
+    # Chỉ gửi Telegram để Trọng xem và lưu bản thử; KHÔNG thay video đã hẹn giờ 19/12, không đăng gì.
+    if: contains(github.event.inputs.which, 'full')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cài thư viện
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy scipy pillow requests
+      - name: Cài Remotion
+        working-directory: remotion
+        run: |
+          npm ci --silent
+          npx remotion browser ensure
+      - name: Lấy giọng cả video lượt 9
+        run: |
+          mkdir -p work out
+          gh release download "$SRC_TAG" -p "$SRC_ASSET" -D work
+          ffmpeg -y -loglevel error -i "work/$SRC_ASSET" -vn -ac 1 -ar 24000 work/voice.wav
+      - name: Dò mắt, đầu nhân vật, trộn nhạc nền, ghi props
+        run: python -u rig_test.py --voice work/voice.wav --spec hybrid-test/rig-nvda-full.json
+      - name: Dựng full bằng Remotion
+        working-directory: remotion
+        run: npx remotion render src/index.ts RigTest ../out/nvda-full-rig.mp4 --props=public/rigtest/props.json --concurrency=4 --crf=20 --timeout=120000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nvda-full-rig
+          path: out/nvda-full-rig.mp4
+          retention-days: 14
+      - name: Lưu vào bản phát hành thử
+        env:
+          SHEET_FPS: "1/12"
+          SHEET_TILE: "6x10"
+        run: bash hybrid-test/to_release.sh out/nvda-full-rig.mp4
+      - name: Gửi Telegram
+        run: |
+          python -u hybrid-test/send_tg.py out/nvda-full-rig.mp4 "Full video NVDA dựng lại theo cách bản thử 1 (cảnh chọn tay, con rối 2D, đồ hoạ số liệu), giọng lượt 9. Bản xem thử, chưa đăng. Video đã hẹn giờ 19/12 giữ nguyên. Bản nét đầy đủ: ${{ github.server_url }}/${{ github.repository }}/releases/download/${{ env.TEST_TAG }}/nvda-full-rig.mp4"
+      - name: Báo lỗi Telegram
+        if: failure()
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Dựng full NVDA theo bản thử 1 bị lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+
   prep:
     if: contains(github.event.inputs.which, 'blender')
     runs-on: ubuntu-latest
