@@ -178,6 +178,10 @@ SHOTS = [
   cụm chữ nguyên văn lúc nói tới nó (`d` = giây cộng thêm). Không ghi giây: máy đo giọng thật rồi tự khớp.
 - Tên phần cũng được đọc thành tiếng, nên mỗi phần mở bằng `chapter(i, tên phần, cụm chữ đầu tên phần, total)`.
 - Câu chào kênh có intro thương hiệu: `vid("Chào mừng mọi người", "assets/brand/intro-<tên>-16x9.mp4")`.
+- Đoạn kết like + đăng ký (avatar phù thuỷ, Trọng duyệt 15/12): KHÔNG cần viết vào bảng. Máy tự nối câu "Nếu bạn thấy video này hữu ích,
+  đừng quên nhấn like và đăng ký kênh..." vào cuối Tóm lại và tự phủ `assets/brand/outro-dang-ky-16x9.mp4` từ câu đó tới hết
+  (`board_long.with_outro`, nút like bấm đúng chữ "like", nút đăng ký bấm đúng chữ "đăng ký"). Cảnh cuối của bảng là câu hỏi bình luận.
+  Tắt cho một video: kịch bản ghi `"outro_cta": false`. Làm lại đoạn kết: `python branding/make_outro_dang_ky.py 16x9`.
 - Ảnh: bối cảnh ở `assets/kit/sets_wide/`, nhân vật và đồ vật ở `assets/kit/props/`, linh vật `assets/mascot/`, logo `assets/logos/`.
   Thiếu ảnh thì vẽ thêm theo mục 4 (nguồn vẽ, kiểu Pudgy) TRƯỚC khi viết cảnh dùng nó.
 - Viết JSON cũng được: `boards/<tên>.json` = `{"shots": [...]}`, mỗi cảnh là dict giống hàm `sc`/`bd` trả ra.

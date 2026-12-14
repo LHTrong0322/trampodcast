@@ -28,6 +28,33 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "remotion" / "public"
 CTA = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
+# Trọng 15/12 duyệt: đoạn kết like + đăng ký với avatar phù thuỷ (branding/make_outro_dang_ky.py), tự phủ từ câu CTA tới hết video.
+# Mốc bấm nút trong file khớp nhịp câu CTA ở trên (like 2,9 giây, đăng ký 3,55 giây tính từ chữ "Nếu"). Tắt: kịch bản ghi "outro_cta": false.
+OUTRO = "assets/brand/outro-dang-ky-16x9.mp4"
+OUTRO_FROM = "Nếu bạn thấy video này"
+
+
+def with_outro(plan: dict, board: list[dict]) -> list[dict]:
+    """Thêm cảnh cuối là đoạn kết like + đăng ký nếu bảng chưa có, kịch bản có câu CTA và file đoạn kết có sẵn."""
+    if plan.get("outro_cta") is False or not (ROOT / OUTRO).exists():
+        return board
+    if any(sh.get("video") == OUTRO for sh in board):
+        return board
+    words = script_words(plan)
+    F = Finder(words)
+    i = F.find(OUTRO_FROM, 0)
+    if i is None:
+        print("Không thấy câu kêu gọi đăng ký trong kịch bản, không thêm đoạn kết like + đăng ký", flush=True)
+        return board
+    j = 0
+    for sh in board:   # đoạn kết phải nằm sau mọi cảnh viết tay
+        k = F.find(sh["from"], j)
+        if k is not None:
+            j = k + 1
+    if i < j - 1:
+        print("Câu kêu gọi đăng ký nằm trước cảnh cuối của bảng, không thêm đoạn kết", flush=True)
+        return board
+    return board + [{"from": OUTRO_FROM, "kind": "video", "video": OUTRO}]
 PUNCT = re.compile(r"[.,?!:;“”\"'()…]+")
 FPS, W, H = 30, 1920, 1080
 
@@ -347,8 +374,8 @@ def frame(sh: dict, w: int = 640) -> "Image.Image":
     if sh.get("kind") == "video" and sh.get("video"):
         im = Image.new("RGB", (w, h), "#20232E")
         try:
-            tmp = Path("/tmp") / f"bl_{hashlib.sha1(sh['video'].encode()).hexdigest()[:8]}.jpg"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(ROOT / sh["video"]), "-frames:v", "1",
+            tmp = Path("/tmp") / f"bl2_{hashlib.sha1(sh['video'].encode()).hexdigest()[:8]}.jpg"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "6" if sh["video"] == OUTRO else "1", "-i", str(ROOT / sh["video"]), "-frames:v", "1",
                             str(tmp)], check=True, timeout=60)
             im = Image.open(tmp).convert("RGB").resize((w, h))
         except Exception:
@@ -476,7 +503,7 @@ def sheets(plan: dict, board: list[dict], out_dir: Path, per: int = 12) -> tuple
 
 def render(plan: dict, script: str, board_file: str | Path, out_dir: Path, voice: str = "", storyboard_only: bool = False) -> dict:
     """Đường video dài bản thử 1. storyboard_only: chỉ soát + xuất tờ bảng phân cảnh cho Trọng duyệt (không giọng, không dựng)."""
-    board = load_board(board_file)
+    board = with_outro(plan, load_board(board_file))
     err = check(plan, board)
     if err:
         raise RuntimeError("Bảng phân cảnh chưa dựng được:\n" + "\n".join(err[:30]))
@@ -519,7 +546,9 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     plan = json.loads((ROOT / argv[1]).read_text(encoding="utf-8"))
-    board = load_board(argv[2])
+    if CTA.split(",")[0] not in plan.get("outro", ""):   # máy tự nối câu kêu gọi đăng ký vào cuối lúc dựng, soát giống vậy
+        plan["outro"] = (plan.get("outro", "").rstrip() + " " + CTA).strip()
+    board = with_outro(plan, load_board(argv[2]))
     err = check(plan, board)
     for e in err:
         print("LỖI:", e)
