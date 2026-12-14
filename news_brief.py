@@ -272,8 +272,9 @@ def find_chat(candidates: list[str]):
         else:
             log(f"   {name}: không tìm thấy (kênh private hoặc sai tên)")
     for cid, c in chats.items():
-        st = ((tg_get("getChatMember", chat_id=cid, user_id=bot_id).get("result") or {}).get("status")) if bot_id else "?"
-        log(f"   KÊNH id={cid} · tên={c.get('title', '')} · @{c.get('username', '')} · loại={c.get('type')} · bot={st}")
+        m = (tg_get("getChatMember", chat_id=cid, user_id=bot_id).get("result") or {}) if bot_id else {}
+        log(f"   KÊNH id={cid} · tên={c.get('title', '')} · @{c.get('username', '')} · loại={c.get('type')} · "
+            f"bot={m.get('status', '?')} · được đăng bài={m.get('can_post_messages', '?')}")
 
 
 def post_file(cfg: dict, path: Path):
