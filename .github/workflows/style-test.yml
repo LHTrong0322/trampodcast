@@ -70,7 +70,8 @@ jobs:
             out/pass9-60s.mp4
           retention-days: 14
       - name: Gửi Telegram
-        run: python -u hybrid-test/send_tg.py out/thu1-con-roi-2d.mp4 "Bản thử 1 (60 giây đầu NVDA): con rối 2D, đầu nghiêng mềm, mắt chớp, linh vật mở mỏ theo giọng, đồ hoạ số liệu động, nhạc nền nhỏ dưới giọng. So với lượt 9 cùng đoạn."
+        run: |
+          python -u hybrid-test/send_tg.py out/thu1-con-roi-2d.mp4 "Bản thử 1 (60 giây đầu NVDA): con rối 2D, đầu nghiêng mềm, mắt chớp, linh vật mở mỏ theo giọng, đồ hoạ số liệu động, nhạc nền nhỏ dưới giọng. So với lượt 9 cùng đoạn."
       - name: Báo lỗi Telegram
         if: failure()
         run: |
