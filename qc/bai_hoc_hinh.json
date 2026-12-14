@@ -334,6 +334,71 @@
      1
     ]
    ]
+  },
+  {
+   "id": "49273729849",
+   "ngay": "14/12/2026",
+   "video": "Tóm tắt Nvidia trong 10 phút: Từ quán Denny's đến đế chế chip AI nghìn tỷ",
+   "tb_vong0": 7.87,
+   "khung_duoi_chuan_vong0": 17,
+   "hook_3s": 6.0,
+   "giu_15s": 7.0,
+   "loi_khung": [
+    [
+     "Hình penguin/think quá chung chung, không bật lên được sự 'nhàm chán' của đồ hoạ thời đó",
+     1
+    ],
+    [
+     "Chỉ có penguin/rekt và màn hình code không lột tả được sự 'khổ sở' khi phải nguỵ trang phép toán",
+     1
+    ],
+    [
+     "Khung chỉ có penguin chỉ tay, không có giá trị thông tin",
+     1
+    ],
+    [
+     "Đạo cụ đám mây sấm sét không liên quan đến con số 100 triệu người dùng",
+     1
+    ],
+    [
+     "Thiếu đám đông vây quanh như kịch bản mô tả (ngôi sao nhạc rock)",
+     1
+    ],
+    [
+     "Khung hình nhạt, hơn nửa là nền trắng trống trơn, chỉ có logo và biểu đồ lơ lửng",
+     1
+    ],
+    [
+     "Khung hình nhạt, nền trắng trống trải không có nhân vật minh hoạ",
+     1
+    ],
+    [
+     "Các logo đối thủ (AMD, Google) đang bay lơ lửng vô hồn, rời rạc",
+     1
+    ]
+   ],
+   "khan_gia_che": [
+    [
+     "Hình penguin suy nghĩ với biểu đồ dotcom quá chung chung, không cho thấy sự 'tệ' của đồ hoạ thời đó",
+     1
+    ],
+    [
+     "Cảnh tra từ điển Latinh quá tĩnh và giống sách giáo khoa, dễ làm gãy nhịp phim",
+     1
+    ],
+    [
+     "Lại dùng bảng trắng để giải thích định nghĩa, tạo cảm giác đi học, rất dễ lướt",
+     1
+    ],
+    [
+     "Hình ảnh 'nguỵ trang phép toán' mô tả chưa đủ độ khó chịu của lập trình viên",
+     1
+    ],
+    [
+     "Cảnh đổ tiền vào CUDA lặp lại mô típ cũ, chưa tạo ra sự tò mò về 'con hào'",
+     1
+    ]
+   ]
   }
  ]
 }
