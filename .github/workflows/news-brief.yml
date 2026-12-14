@@ -7,9 +7,15 @@ name: Bản tin nóng Telegram 8 tiếng (gom tin → Gemini viết news ngắn)
 on:
   schedule:
     # 07:17, 15:17, 23:17 giờ VN (giữ giờ cũ của bot tin nóng, tránh podcast 05:02)
+    # Trọng 15/12: cron GitHub bỏ gần hết lượt, nên lượt chính do social-schedule.yml bấm (Worker Cloudflare gọi mỗi 15 phút).
+    # Cron này chỉ còn dự phòng: trễ quá 2 tiếng hoặc lượt đã chạy thì news_brief.py tự bỏ, không đăng lệch giờ.
     - cron: "17 0,8,16 * * *"
   workflow_dispatch:
     inputs:
+      auto:
+        description: "1 = lượt theo lịch (social-schedule.yml tự bấm), lượt đã chạy thì bỏ. Bấm tay để trống"
+        required: false
+        default: ""
       preview:
         description: "1 = chỉ gửi bản xem trước cho Trọng (không đăng kênh dù đã cấu hình kênh)"
         required: false
@@ -53,6 +59,7 @@ jobs:
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       TG_SESSION: ${{ secrets.TG_SESSION }}
       BRIEF_PREVIEW: ${{ github.event.inputs.preview }}
+      BRIEF_MODE: ${{ github.event_name == 'schedule' && 'schedule' || (github.event.inputs.auto == '1' && 'auto' || '') }}
     steps:
       - uses: actions/checkout@v4
 

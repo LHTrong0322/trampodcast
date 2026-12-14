@@ -24,7 +24,7 @@ on:
 
 permissions:
   contents: write
-  actions: read   # 12/12: tải video từ Artifacts của run dựng (plan có "artifact")
+  actions: write  # 12/12: tải video từ Artifacts của run dựng (plan có "artifact"); 15/12: bấm news-brief.yml
 
 concurrency:
   group: social-schedule
@@ -41,6 +41,28 @@ jobs:
       - run: pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
       - name: Cài ffmpeg (ghép thẻ cuối)
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Bấm bản tin Telegram khi tới giờ (07:17, 15:17, 23:17 VN)
+        # Trọng 15/12: cron GitHub của news-brief.yml bỏ gần hết lượt. Workflow này được Worker Cloudflare
+        # bấm đúng giờ mỗi 15 phút, nên mượn nó bấm bản tin. Quay lại: xoá bước này.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SLOT=$(python3 -c "
+          from datetime import datetime, timedelta, timezone
+          vn = timezone(timedelta(hours=7)); now = datetime.now(vn)
+          c = [datetime(d.year, d.month, d.day, h, 17, tzinfo=vn) for d in (now.date(), (now - timedelta(days=1)).date()) for h in (7, 15, 23)]
+          s = max(t for t in c if t <= now)
+          print(s.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if now - s <= timedelta(minutes=100) else '')
+          ")
+          [ -z "$SLOT" ] && { echo "Chưa tới giờ bản tin"; exit 0; }
+          N=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/news-brief.yml/runs?created=%3E%3D${SLOT}&per_page=1" -q .total_count)
+          if [ "$N" = "0" ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/news-brief.yml/dispatches" -f ref=main -f "inputs[auto]=1"
+            echo "Đã bấm bản tin lượt $SLOT"
+          else
+            echo "Lượt $SLOT đã có ($N lần chạy)"
+          fi
       - name: Chạy
         env:
           GH_TOKEN: ${{ github.token }}

@@ -59,3 +59,19 @@ def test_target_falls_back_to_shared_channel(monkeypatch):
 
 def test_no_investment_advice_line():
     assert NB.P.no_nfa("Giá tăng 8%. Đây không phải lời khuyên đầu tư.") == "Giá tăng 8%."
+
+
+def test_slot_and_skip_rules():
+    vn = NB.P.VN_TZ
+    cfg = {}
+    assert NB.current_slot(cfg, datetime(2026, 12, 15, 3, 0, tzinfo=vn)) == datetime(2026, 12, 14, 23, 17, tzinfo=vn)
+    assert NB.current_slot(cfg, datetime(2026, 12, 15, 7, 20, tzinfo=vn)) == datetime(2026, 12, 15, 7, 17, tzinfo=vn)
+    at = datetime(2026, 12, 15, 7, 20, tzinfo=vn)
+    assert NB.skip_reason(cfg, {}, "auto", at) == ""
+    assert NB.skip_reason(cfg, {}, "", at) == ""
+    done = {"last_slot": datetime(2026, 12, 15, 7, 17, tzinfo=vn).isoformat()}
+    assert "đã chạy" in NB.skip_reason(cfg, done, "auto", at)
+    assert NB.skip_reason(cfg, done, "", at) == ""          # bấm tay luôn chạy
+    late = datetime(2026, 12, 15, 13, 30, tzinfo=vn)        # cron GitHub trễ 6 tiếng
+    assert "trễ" in NB.skip_reason(cfg, {}, "schedule", late)
+    assert NB.skip_reason(cfg, {}, "auto", late) == ""      # Worker bấm (kể cả chờ hàng đợi lâu) vẫn chạy

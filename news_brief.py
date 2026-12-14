@@ -116,6 +116,39 @@ def save_state(out: Path, st: dict):
     p.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+# Giờ chạy (giờ VN). Trọng 15/12: cron GitHub bỏ gần hết lượt (13/12 đến 15/12 chỉ chạy 1 lần, trễ 6 tiếng),
+# nên lượt chính do Worker Cloudflare bấm qua social-schedule.yml (BRIEF_MODE=auto), cron GitHub chỉ còn dự phòng.
+SLOTS_DEFAULT = ["07:17", "15:17", "23:17"]
+
+
+def current_slot(cfg: dict, now: datetime | None = None) -> datetime:
+    """Giờ chạy gần nhất đã tới (giờ VN)."""
+    now = now or now_vn()
+    cands = []
+    for d in (0, 1):
+        day = (now - timedelta(days=d)).date()
+        for s in bcfg(cfg).get("slots") or SLOTS_DEFAULT:
+            h, m = (int(x) for x in str(s).split(":"))
+            t = datetime(day.year, day.month, day.day, h, m, tzinfo=P.VN_TZ)
+            if t <= now:
+                cands.append(t)
+    return max(cands)
+
+
+def skip_reason(cfg: dict, st: dict, mode: str, now: datetime | None = None) -> str:
+    """Lý do bỏ lượt này ("" = chạy). mode: schedule (cron GitHub), auto (Worker bấm), "" (bấm tay: luôn chạy)."""
+    if mode not in ("schedule", "auto"):
+        return ""
+    now = now or now_vn()
+    slot = current_slot(cfg, now)
+    if st.get("last_slot") == slot.isoformat():
+        return f"lượt {slot:%H:%M %d/%m} đã chạy rồi"
+    late = timedelta(minutes=int(bcfg(cfg).get("late_minutes", 120)))
+    if mode == "schedule" and now - slot > late:
+        return f"cron GitHub chạy trễ (lượt {slot:%H:%M %d/%m}), bỏ để không đăng lệch giờ"
+    return ""
+
+
 def done_list(st: dict, hours: float = 48) -> str:
     cut = (now_vn() - timedelta(hours=hours)).isoformat()
     rows = [s for s in st["sent"] if s.get("time", "") >= cut]
@@ -212,6 +245,13 @@ def run(out: Path, cfg: dict):
         log("Bản tin Telegram đang tắt (sources.yaml news_brief.enabled)")
         return
     st = load_state(out)
+    mode = os.getenv("BRIEF_MODE", "").strip()
+    why = skip_reason(cfg, st, mode)
+    if why:
+        log(f"Bỏ lượt này: {why}")
+        return
+    if mode in ("schedule", "auto"):
+        st["last_slot"] = current_slot(cfg).isoformat()
     now = datetime.now(timezone.utc)
     since = now - timedelta(hours=float(bc.get("lookback_hours", 9)))
     if st.get("last_run"):
