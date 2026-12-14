@@ -637,11 +637,6 @@
       "en": "A futuristic lobby with green glowing accents and geometric patterns, vector style",
       "vector": true
     },
-    "set_history_chart": {
-      "vi": "Phông biểu đồ lịch sử",
-      "en": "A background with subtle grey historical stock price lines and dates, vector style",
-      "vector": true
-    },
     "set_design_lab": {
       "vi": "Phòng thiết kế chip",
       "en": "A lab with holograms of chip architectures and blue screens, vector style",
@@ -850,11 +845,6 @@
     "set_deal_signing_room": {
       "vi": "phòng ký thương vụ",
       "en": "a glass corporate boardroom with a long table and a city view, empty floor, no people, no text, no logos",
-      "vector": true
-    },
-    "set_regulator_hearing_room": {
-      "vi": "phòng điều trần của cơ quan quản lý",
-      "en": "a government hearing room with a long wooden bench and flags, empty floor, no people, no text, no logos",
       "vector": true
     },
     "set_busy_city_square": {
@@ -1238,10 +1228,6 @@
       "vi": "trái tim",
       "en": "a big red heart"
     },
-    "handshake": {
-      "vi": "bắt tay (thoả thuận)",
-      "en": "two penguin flippers shaking hands"
-    },
     "chess_king": {
       "vi": "quân vua cờ (chiến lược)",
       "en": "a black chess king piece"
@@ -1287,19 +1273,6 @@
       "vi": "bảng mã và phiếu lệnh",
       "en": "A clean Vietnamese brokerage trading screen in the Smart Penguin flat cartoon style. On the left, a grid of multiple fictional stock ticker rows with one single ticker circled in bright yellow. In the"
     },
-    "foreign_room_bar": {
-      "vi": "thanh room ngoại gần đầy",
-      "en": "A clean horizontal capacity gauge for a Vietnamese stock index, labeled Room ngoại. A nearly full teal segment and a small but clearly visible pale gap at the right. No numerical values, lock icons, a"
-    },
-    "stock_holding_card": {
-      "vi": "Thẻ cổ phiếu trung tính có ô tên hoặc mã, dùng để minh họa n",
-      "en": "Neutral stock holding card with a name or ticker field, used to show multiple stocks in a basket"
-    },
-    "fund_unit_card": {
-      "vi": "Thẻ chứng chỉ quỹ có dòng «1 phần quỹ»",
-      "en": "Fund unit card labeled “1 phần quỹ”",
-      "hide": true
-    },
     "vietnam_map": {
       "vi": "Bản đồ Việt Nam dạng biểu tượng nhỏ dùng cạnh rổ ETF",
       "en": "Small Vietnam map icon to place beside the ETF basket"
@@ -1338,10 +1311,6 @@
     "coin_fee_small": {
       "vi": "đồng tiền phí nhỏ",
       "en": "single small coin"
-    },
-    "bankrupt_company_cross": {
-      "vi": "Biển hoặc dấu X đỏ gạch chéo lên logo công ty phá sản",
-      "en": "Red cross-out X stamp over a company logo, bankrupt"
     },
     "falling_price_dominoes": {
       "vi": "Các quân domino đổ theo bậc giá",
@@ -1464,14 +1433,6 @@
       "vi": "Cửa sổ trình soạn mã, dùng cho các cảnh lập trình CUDA và ph",
       "en": "Code editor window for CUDA programming and lab software scenes"
     },
-    "regulatory_case_document": {
-      "vi": "Hồ sơ hoặc trang công bố của cơ quan quản lý, có vùng ghi tê",
-      "en": "Regulatory filing or announcement sheet with space for the agency name, date, and finding"
-    },
-    "margin_position_ticket": {
-      "vi": "Phiếu vị thế ký quỹ có các dòng vốn tự có, tiền vay và giá t",
-      "en": "Margin position ticket with fields for equity, borrowed funds, and position value"
-    },
     "luxury_car": {
       "vi": "xe sang",
       "en": "luxury car"
@@ -1479,10 +1440,6 @@
     "layoff_box": {
       "vi": "hộp đồ cá nhân khi bị cắt giảm",
       "en": "cardboard box of personal belongings"
-    },
-    "coin_shadow_growth": {
-      "vi": "Đồng xu nhỏ đổ bóng thành núi tiền",
-      "en": "A tiny coin in the foreground casting a huge clearly recognizable shadow shaped like a mountain of stacked coins, clean friendly cartoon linework, transparent background, no text"
     },
     "impulse_gadgets": {
       "vi": "Mớ đồ điện tử mua theo hứng",
@@ -1552,10 +1509,6 @@
     "video_camera": {
       "vi": "Máy quay bài giảng",
       "en": "A compact video camera on a tabletop tripod with a small red recording light."
-    },
-    "support_headset": {
-      "vi": "Tai nghe hỗ trợ học viên",
-      "en": "A customer support headset with a boom microphone resting against a small support ticket card."
     },
     "software_app": {
       "vi": "Ứng dụng phần mềm",
@@ -1656,10 +1609,6 @@
       "en": "Adult Vietnamese Pudgy-style penguin Phuc with soft lilac headwear, work shirt and employee badge, seated at a compact work desk, no executive suit.",
       "person": true
     },
-    "empty_hands_badge": {
-      "vi": "Biểu tượng hai bàn tay trắng",
-      "en": "Small paired open empty penguin flippers and an empty coin purse in one icon."
-    },
     "brothers_at_fork": {
       "vi": "Minh và Phúc trước ngã rẽ",
       "en": "Paired pose of teal Minh and lilac-hatted Phuc standing together at a decision point, both looking toward diverging paths.",
@@ -1685,11 +1634,6 @@
     "minh_waking_hungry": {
       "vi": "Minh vừa thức dậy ôm bụng",
       "en": "Young teal Pudgy-style Minh sitting up on a woven mat, sleepy eyes open and flippers holding his hungry stomach.",
-      "person": true
-    },
-    "brothers_on_sleeping_mat": {
-      "vi": "Hai anh em nằm trên chiếu",
-      "en": "Teal young Minh and younger lilac-hatted Phuc lying alongside each other on a woven mat, Phuc turning his head toward Minh to ask a worried question.",
       "person": true
     },
     "minh_carrying_rice": {
@@ -1755,14 +1699,6 @@
     "reinvestment_loop": {
       "vi": "Vòng lặp lãi nhập vốn",
       "en": "A clear circular arrow routing a small stack of profit coins back into a larger pile of invested capital, with no text or numerals."
-    },
-    "ten_year_chart_covered": {
-      "vi": "Bảng biểu đồ đang phủ",
-      "en": "A wide rectangular investment chart easel covered with an opaque pale sheet, designed to be fully covered by a revealed chart overlay, no markings or text."
-    },
-    "savings_vs_reinvestment_chart": {
-      "vi": "Biểu đồ Phúc và Minh",
-      "en": "A wide opaque chart panel with unlabeled numerical axes and no ticks or printed numbers. Show a gray straight contribution-principal baseline tagged Phúc and a green gently convex path tagged Minh, th"
     },
     "equal_monthly_deposits": {
       "vi": "Hai phần tiền góp tháng bằng nhau",
@@ -2069,16 +2005,6 @@
       "en": "Minh lighting a simple stove while Phuc sets down two bowls beside a nearly empty rice pot.",
       "person": true
     },
-    "brothers_dusk_river_conversation": {
-      "vi": "Hai anh em ngồi cạnh nhau trên bến sông tối, có góc sau lưng",
-      "en": "The brothers sitting on a dark river landing, with a rear view toward lights on the opposite bank and a close view of Minh answering Phuc.",
-      "person": true
-    },
-    "brothers_packing_and_boarding_coach": {
-      "vi": "Minh và Phúc gấp quần áo cũ vào túi, ngoái nhìn nhà lá rồi b",
-      "en": "Minh and Phuc packing worn clothes into a bag, looking back at their thatched home, and boarding a coach to Saigon.",
-      "person": true
-    },
     "brothers_factory_hiring_interaction": {
       "vi": "Minh và Phúc cùng cầm hồ sơ xin việc, với biến thể quản đốc ",
       "en": "Minh and Phuc holding job applications, with a variant showing a foreman handing worker badges to both brothers.",
@@ -2089,11 +2015,6 @@
       "en": "Adult Phuc in his work uniform opening the door to a two-bed rental room and smiling at Minh.",
       "person": true
     },
-    "brothers_after_shift_spending": {
-      "vi": "Hai anh em trưởng thành tan ca, với các tư thế ngồi ăn cùng ",
-      "en": "The adult brothers after a shift, with poses for eating with coworkers, buying new clothes, and socializing with a group of friends.",
-      "person": true
-    },
     "near_empty_bank_app": {
       "vi": "Màn hình ứng dụng ngân hàng hiện số dư gần cạn và các mục ch",
       "en": "A bank app screen showing a nearly depleted balance and Vietnamese transaction labels for meals and clothing."
@@ -2101,11 +2022,6 @@
     "phuc_sitting_on_bed_with_phone": {
       "vi": "Phúc ngồi sụp trên mép giường ban đêm, cầm điện thoại xem tà",
       "en": "Phuc slumped on the edge of his bed at night, holding his phone and checking his bank balance.",
-      "person": true
-    },
-    "brothers_budgeting_and_disagreeing": {
-      "vi": "Minh và Phúc trưởng thành ngồi cùng bàn trọ rà sổ chi, với b",
-      "en": "Adult Minh and Phuc reviewing expenses at their rental-room table, with a variant where Phuc shakes his head and holds his envelope while Minh points out a small investment allocation.",
       "person": true
     },
     "phuc_moving_to_single_bed_room": {
@@ -2120,11 +2036,6 @@
     "minh_shaking_hands_on_land": {
       "vi": "Minh trưởng thành bắt tay một đối tác trên mảnh đất có cọc r",
       "en": "Adult Minh shaking hands with a business partner on a full-scale plot marked by boundary stakes.",
-      "person": true
-    },
-    "factory_layoff_manager_meeting": {
-      "vi": "Quản lý ngồi đối diện Phúc tại bàn nhân sự và trực tiếp trao",
-      "en": "A factory manager seated opposite Phuc at an HR desk and handing him a layoff notice.",
       "person": true
     },
     "brothers_at_riverside_home": {
@@ -2240,10 +2151,6 @@
       "en": "Full-body penguin characters WITH HEAD, adult Phuc in a neat jacket seated opposite his female penguin date at a small candlelit table with dinner and a bill folder, natural three-quarter back view wi",
       "person": true
     },
-    "late_night_group_selfie": {
-      "vi": "Ảnh nhóm Phúc đi chơi khuya",
-      "en": "A close-up of a phone tilted as if held out during a night out, showing a group selfie of adult Phuc and the friends mentioned in the narration against warm city lights, no captions, transparent backg"
-    },
     "phuc_checking_balance": {
       "vi": "Phúc mở ứng dụng ngân hàng",
       "en": "A full-body penguin character WITH HEAD matching adult Phuc, leaning on a small rental-room table and unlocking his phone to check his bank balance, tense face and screen glow on his eyes, both feet a",
@@ -2263,14 +2170,6 @@
       "vi": "Smart Penguin chuẩn bị chi thêm",
       "en": "A full-body penguin character WITH HEAD matching Smart Penguin, tapping a payment card against a portable terminal while holding a new shopping bag, feet and flippers visible, transparent background.",
       "person": true
-    },
-    "payroll_ledger_comparison": {
-      "vi": "Bảng đối chiếu lương và chi",
-      "en": "Dark financial exhibit graphic with two aligned horizontal lanes. The upper lane has a paycheck pictogram and stacks of Vietnamese banknotes growing from left to right. The lower lane starts with a sh"
-    },
-    "expense_ledger_overlay": {
-      "vi": "Lớp chi tiêu đuổi kịp tiền lương",
-      "en": "Transparent overlay registered to the exact canvas and lower lane of payroll_ledger_comparison. Add a sequence of meal, shopping bag and outing receipts that rises to meet the final height of the inco"
     },
     "unlit_rental_bed": {
       "vi": "Mép giường trọ trong đêm",
@@ -2598,10 +2497,6 @@
       "vi": "Bản vẽ phát minh điện thoại bị gạch",
       "en": "A recognizable early telephone invention blueprint with a clean red diagonal strike, no text."
     },
-    "crossed_out_code_line": {
-      "vi": "Dòng mã bị gạch",
-      "en": "A code editor showing one distinct short syntax-colored line marked with a crisp red diagonal strike, no line number."
-    },
     "crossed_out_oil_rig": {
       "vi": "Giàn khoan dầu bị gạch",
       "en": "Recognizable oil drilling derrick with drill assembly and a clean red diagonal strike, no text."
@@ -2704,11 +2599,6 @@
       "vi": "Phiếu bán cổ phiếu Cities Service",
       "en": "An early 1940s executed brokerage sell slip with a distinctly visible sell stamp on top of a certificate bearing the authentic historical Cities Service masthead. Leave the numeric fields blank."
     },
-    "buffett_boy_watching_rally": {
-      "vi": "Warren nhìn giá tăng sau khi đã bán",
-      "en": "Full-body penguin character WITH HEAD, flippers, and feet, the same eleven-year-old Warren Buffett, standing still with his executed paper sale slip lowered in one flipper, looking up toward the risin",
-      "person": true
-    },
     "cities_service_rally_board": {
       "vi": "Bảng giá Cities Service bật tăng",
       "en": "A period wooden brokerage quotation panel with the authentic historical Cities Service masthead and a bold green rising price trace without axes or digits. Leave space above the end of the trace for a"
@@ -2810,10 +2700,6 @@
       "vi": "Logo lịch sử Cities Service",
       "en": "The authentic period Cities Service corporate emblem from an archival reference, isolated in high contrast. Preserve the historical lettering and geometry."
     },
-    "cities_service_quote_strip": {
-      "vi": "Dải báo giá Cities Service",
-      "en": "A period paper share quote strip with the authentic historical Cities Service emblem and a clear blank price area for an overlay, isolated cutout."
-    },
     "buffett_boy_startled_by_quote": {
       "vi": "Buffett nhỏ tuổi hoảng khi giá rớt",
       "en": "Full-body penguin character WITH HEAD, matching the eleven-year-old Buffett design, recoiling slightly with raised brows and clutching his stock certificates while looking right at the falling quote.",
@@ -2835,10 +2721,6 @@
     "cities_service_realized_gain": {
       "vi": "Lệnh bán Cities Service và tiền lời",
       "en": "A small stack of coins resting on a completed period Cities Service stock sale receipt with the authentic historical company emblem, compact infographic cutout."
-    },
-    "cities_service_missed_gain": {
-      "vi": "Phần giá tăng sau khi bán Cities Service",
-      "en": "One period Cities Service quote strip bearing the authentic historical company emblem, with a sell mark low on a rising line and the unearned stretch above it highlighted as a distinct segment. No pri"
     },
     "buffett_boy_seated_with_shares": {
       "vi": "Buffett nhỏ tuổi ngồi yên giữ cổ phiếu",
@@ -2988,10 +2870,6 @@
       "vi": "Hồ sơ luận điểm đầu tư",
       "en": "An open investment thesis folio with one central boxed hypothesis linked to supporting evidence tabs by thin pencil lines, no legible writing or figures."
     },
-    "moat_water_highlight": {
-      "vi": "Vệt sáng nhấn hào nước",
-      "en": "Transparent foreground overlay of a thin cyan ripple and glow tracing the front curved water channel of the Nvidia castle moat asset, no land, castle, text or logo."
-    },
     "penguin_using_crypto_product": {
       "vi": "Smart Penguin dùng ứng dụng để thanh toán",
       "en": "Full-body penguin character WITH HEAD, both flippers and both feet, the Smart Penguin mascot with sunglasses and a white coat, naturally tapping a phone against a payment terminal at a small checkout ",
@@ -3010,18 +2888,10 @@
       "vi": "Biểu đồ doanh thu theo khách hàng",
       "en": "A presentation chart comparing revenue shares from anonymous customers, with one clearly dominant bar and several shorter bars, each linked to a matching plain customer folder tab. No figures, readabl"
     },
-    "dennys_founders_at_table": {
-      "vi": "Cụm bàn ăn với ba vị trí ngồi, chồng tiền trên bàn và vùng đ",
-      "en": "Diner table setup with three seated positions, seed money on the tabletop, and space for Denny’s branding, fitted to the existing founder characters."
-    },
     "ethereum_gpu_miner": {
       "vi": "Thợ đào Ethereum dạng penguin vận hành dàn nhiều GPU, trang ",
       "en": "Ethereum miner penguin operating a multi-GPU rig, in simple workwear with room for a role label.",
       "person": true
-    },
-    "verified_source_financial_notice": {
-      "vi": "Khung hồ sơ tài chính phẳng có vùng đọc rõ cho tổ chức phát ",
-      "en": "Flat financial notice layout with readable fields for issuer, date, filing identifier, and a one-line summary."
     },
     "shutdown_deadline_calendar": {
       "vi": "Lịch đếm ngược tới hạn đóng cửa",
@@ -3292,11 +3162,6 @@
       "en": "A high-back black leather executive chair, empty, vector style",
       "vector": true
     },
-    "prop_castle_moat": {
-      "vi": "Mô hình hào nước",
-      "en": "A circular water moat prop with a tiny stone wall, vector style",
-      "vector": true
-    },
     "prop_island": {
       "vi": "Mô hình hòn đảo",
       "en": "A small 3D island with palm trees and a factory building, vector style",
@@ -3551,11 +3416,6 @@
       "person": true,
       "vector": true
     },
-    "bankruptcy_countdown_clock": {
-      "vi": "Đồng hồ đếm ngược đỏ cảnh báo phá sản",
-      "en": "Large red mechanical countdown clock with a nearly exhausted red circular time segment, urgent clock hands and a small torn calendar attached to its base, bold clean financial emergency vector illustr",
-      "vector": true
-    },
     "wall_street_critic": {
       "vi": "Chuyên gia Phố Wall cười khẩy chỉ vào khoản chi",
       "en": "A skeptical Wall Street financial analyst represented as a friendly Pudgy full-body penguin character WITH HEAD, complete flippers and feet, charcoal business suit, burgundy tie, holding an open resea",
@@ -3797,11 +3657,6 @@
       "en": "a neat stack of paper stock share certificates with gold seals, held together with a ribbon",
       "vector": true
     },
-    "prop_triangle_vs_curve": {
-      "vi": "Khối tam giác và mặt cong đồ hoạ",
-      "en": "3D triangle mesh versus curved surface",
-      "vector": true
-    },
     "jensen_boy": {
       "vi": "Cậu bé Jensen",
       "en": "young Jensen boy penguin",
@@ -3811,11 +3666,6 @@
     "geforce256_box": {
       "vi": "Hộp GeForce 256",
       "en": "GeForce 256 box",
-      "vector": true
-    },
-    "dennys_sign": {
-      "vi": "Biển Denny's",
-      "en": "Denny's diner sign",
       "vector": true
     },
     "stopwatch_ten_min": {
@@ -3846,11 +3696,6 @@
     "nvidia_3t_pillar": {
       "vi": "Cột hoặc tháp tiền khổng lồ ghi 3 nghìn tỷ đô, minh hoạ vốn ",
       "en": "giant stack or tower of money labeled 3 trillion dollars, representing market cap",
-      "vector": true
-    },
-    "three_milestones_signs": {
-      "vi": "Ba cột mốc phát sáng đánh số 1, 2, 3 trong đường hầm thời gi",
-      "en": "three glowing numbered milestone markers 1, 2, 3 in a time tunnel, representing three moves",
       "vector": true
     },
     "chris_malachowsky": {
@@ -3912,30 +3757,15 @@
       "person": true,
       "vector": true
     },
-    "nvidia_founders_named_labels": {
-      "vi": "Bảng tên Chris Malachowsky và Curtis Priem",
-      "en": "name tags for Chris Malachowsky and Curtis Priem",
-      "vector": true
-    },
     "jensen_enter_boardroom": {
       "vi": "Jensen Huang bước vào phòng họp Nvidia, được mời quay lại",
       "en": "Jensen Huang walking into the Nvidia boardroom, welcomed back",
       "person": true,
       "vector": true
     },
-    "market_cap_5_8t_pillar": {
-      "vi": "Cột vốn hoá 5,8 nghìn tỷ đô cao vút với logo Nvidia",
-      "en": "tall $5.8T market cap pillar with Nvidia logo",
-      "vector": true
-    },
     "three_moves_whiteboard": {
       "vi": "Bảng trắng liệt kê 3 nước đi của Nvidia",
       "en": "whiteboard listing Nvidia's three strategic moves",
-      "vector": true
-    },
-    "nvidia_arm_handshake": {
-      "vi": "Jensen bắt tay đại diện Arm, hai logo lớn",
-      "en": "Jensen shaking hands with an Arm representative, two large logos",
       "vector": true
     },
     "prop_two_boys_gate": {
@@ -3958,11 +3788,6 @@
     "nvidia_1993_company_sign": {
       "vi": "bảng tên NVIDIA 1993",
       "en": "a small company sign reading NVIDIA 1993 with a green eye icon",
-      "vector": true
-    },
-    "boring_2d_screen_flat": {
-      "vi": "màn hình 2D nhàm chán",
-      "en": "an old computer monitor showing dull flat grey 2D graphics",
       "vector": true
     },
     "prop_rocket_lunchbox": {
@@ -3999,11 +3824,6 @@
     "prop_plug_mismatch": {
       "vi": "phích cắm không khớp ổ",
       "en": "a plug that does not fit a wall socket with a red X",
-      "vector": true
-    },
-    "prop_directx_triangle": {
-      "vi": "chữ DirectX và khối tam giác",
-      "en": "a sign reading DirectX next to a glowing triangle block",
       "vector": true
     },
     "prop_nv1_unsold_pile": {
