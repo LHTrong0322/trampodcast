@@ -244,9 +244,11 @@ def usable_resume(plan: dict, resume: dict | None) -> bool:
 
 
 def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=None, preset: dict | None = None,
-           resume: dict | None = None) -> dict:
+           resume: dict | None = None, storyboard_only: bool = False) -> dict:
     """preset (Trọng 07/12): khung hình của bản nháp giọng free đã duyệt (nhap.py). Có thì dựng đúng khung đó,
-    không đạo diễn hay chấm lại, để bản giọng chính giống hệt bản nháp Trọng đã xem."""
+    không đạo diễn hay chấm lại, để bản giọng chính giống hệt bản nháp Trọng đã xem.
+    storyboard_only (Trọng 14/12): chỉ đạo diễn + chấm khung + xuất bảng phân cảnh (storyboard.py) để Trọng duyệt,
+    KHÔNG đọc giọng, KHÔNG dựng video. Duyệt xong mới chạy nháp/bản chính trên đúng khung này (drafts/<tên>/)."""
     plan = json.loads((lab / "plan.json").read_text(encoding="utf-8"))
     data = json.loads((lab / "data.json").read_text(encoding="utf-8")) if (lab / "data.json").exists() else {}
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -290,7 +292,8 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
         except Exception as ex:
             print(f"   ! không chỉnh được nhãn tên/vùng an toàn ({str(ex)[:120]})", flush=True)
         voice_err = ""
-        if os.environ.get("STORY_PREVOICE", "1") != "0" and not voice.startswith(("vieneu", "elevenlabs")):
+        if (os.environ.get("STORY_PREVOICE", "1") != "0" and not voice.startswith(("vieneu", "elevenlabs"))
+                and not storyboard_only):
             # Trọng 13/12 (lượt 7 chấm khung 2 tiếng rồi mới hết lượt giọng ở câu 123/125): đọc giọng TRƯỚC, vào kho tts-cache
             try:
                 print("Đọc giọng trước khi chấm khung (lời không đổi khi chấm, dựng thật dùng lại kho, không tốn thêm lượt)", flush=True)
@@ -317,6 +320,13 @@ def render(lab: Path, out_dir: Path, voice: str = "", shorts: bool = True, ask=N
                 ln["pause"] = max(float(ln.get("pause") or 0), 2.2)
                 break
     (out_dir / "hinh-long.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
+    if storyboard_only:
+        import storyboard as SBD
+        story.setdefault("marks", [[k, n] for k, n in marks])
+        sheets = SBD.make(story, out_dir / "storyboard", WIDE, marks=story["marks"], title=plan.get("title", ""))
+        print(f"Bảng phân cảnh: {len(sheets)} tờ, {sum(len(ln.get('shots') or []) for ln in story['lines'])} cú hình, "
+              "CHƯA đọc giọng, CHƯA dựng video. Chờ Trọng duyệt.", flush=True)
+        return {"storyboard": sheets, "story": story, "chapters": [(0.0, n) for _, n in marks], "plan": plan}
     long_path = out_dir / f"smart-penguin-{tag}-16x9.mp4"
     patch_file = Path("patch_cut_url.txt")
     if patch_file.exists():

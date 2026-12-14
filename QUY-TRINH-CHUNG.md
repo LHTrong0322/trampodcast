@@ -8,7 +8,7 @@
 |---|---|
 | Đầu MỌI phiên | Mục 1, 2, 11 của file này + các dòng `ĐANG LÀM` / `CHỜ TRỌNG` / `CẦN ...` trong `PHOI-HOP.md` (bỏ qua dòng `XONG`) |
 | Viết kịch bản | Mục 3 + Bước 0 đến 2 (mục 5) + `qc/qc_script.md` |
-| Dựng hình, nháp, bản chính | Mục 4 + Bước 3 đến 6 + `qc/qc_hinh.md` + `qc/kho_loi.md` |
+| Dựng hình, nháp, bản chính | Mục 4 + Bước 2b đến 6 + `qc/qc_hinh.md` + `qc/kho_loi.md` |
 | SEO, đặt lịch | Bước 7 |
 | Sửa code | Mục 6, 12 |
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
@@ -46,6 +46,9 @@ mà không phải giải thích lại gì.
 7. Code ngoài vùng đỏ: AI nào cũng được sửa khi cần cho video, nhưng sửa nhỏ, đúng chỗ, ghi vào PHOI-HOP.md
    kèm `CẦN SOÁT`. Không `git add -A` / `git add .`, chỉ add đúng file mình sửa.
 8. Không chờ lệnh chạy lâu. Lệnh nào quá vài chục giây thì chạy nền rồi kiểm lại sau.
+9. Video dài (Trọng chốt 14/12, "cho anh duyệt bảng phân cảnh trước khi dựng ... hãy áp dụng nhé"): Trọng duyệt
+   BẢNG PHÂN CẢNH trước MỌI lượt dựng (nháp hay bản chính). Workflow tự chặn lượt dựng `"visual": "long"` thiếu
+   `"storyboard_ok"`. Cách làm: Bước 2b.
 
 ## 3. Luật nội dung kịch bản
 
@@ -144,11 +147,28 @@ python3 -c "import sys; t=open(sys.argv[1]).read(); print('CÓ gạch dài, sử
 ```
 Sửa lỗi lint; lỗi chạm tới lời đã duyệt thì hỏi Trọng. Kéo lại số liệu; số đổi thì báo Trọng.
 
+### Bước 2b: Bảng phân cảnh, gửi Trọng duyệt (BẮT BUỘC với video dài, Trọng chốt 14/12)
+Sửa trên giấy nhanh hơn sửa video nhiều. Ghi đè `render-requests/dung.json`:
+```json
+{"script": "scripts/<ten>-approved.json", "visual": "long", "storyboard": true, "note": "BẢNG PHÂN CẢNH: <mô tả>, ngày <dd/mm>"}
+```
+Workflow `dialogue-render.yml` chỉ đạo diễn + chấm khung (không đọc giọng, không dựng video), rồi gửi Telegram các tờ
+bảng phân cảnh (mỗi ô 1 cú hình: ảnh khung tham chiếu, câu lời đọc nó phủ, phông + nhân vật + chữ + bảng số liệu,
+chuyển động) và bản chữ `storyboard.md`; khung được lưu vào `drafts/<ten>-approved/` (có cả `storyboard.md`).
+- Trọng sửa (vd "#12 đổi sang phông văn phòng"): sửa đúng cú hình đó trong `drafts/<ten>-approved/hinh-long.json`,
+  chạy lại `"storyboard": true` (không có `fresh` thì máy dùng lại khung đã lưu, chỉ xuất lại tờ), gửi lại.
+  Muốn đạo diễn lại toàn bộ: `"storyboard": true, "fresh": true`.
+- Trọng nhắn "duyệt phân cảnh" (hoặc ý tương đương rõ ràng): từ Bước 3 trở đi thêm `"storyboard_ok": "<dd/mm>"` vào dung.json.
+- Workflow tự DỪNG lượt dựng video dài khi: thiếu `storyboard_ok`, có `fresh` (đạo diễn lại = bỏ bảng đã duyệt),
+  hoặc kịch bản bị sửa sau khi duyệt (khung đã lưu không còn khớp). Khi đó làm lại Bước 2b.
+- Xem trước trên Mac (chỉ bản chữ, không ảnh): `python3 storyboard.py drafts/<ten>-approved/hinh-long.json out/sb --no-stills`.
+
 ### Bước 3: Bản nháp giọng free (VieNeu Hải Đăng, không tốn lượt Gemini)
 Ghi đè `render-requests/dung.json` (1 dòng):
 ```json
-{"script": "scripts/<ten>-approved.json", "visual": "long", "draft": true, "note": "NHÁP giọng free: <mô tả>, ngày <dd/mm>"}
+{"script": "scripts/<ten>-approved.json", "visual": "long", "draft": true, "storyboard_ok": "<dd/mm>", "note": "NHÁP giọng free: <mô tả>, ngày <dd/mm>"}
 ```
+Video dài: `storyboard_ok` = ngày Trọng duyệt bảng phân cảnh (Bước 2b); thiếu là workflow dừng ngay, không tốn lượt nào.
 `visual`: `long` (16:9), `shorts` (9:16 cắt từ `shorts`), `story`, hoặc bỏ trống (khuôn đối thoại).
 Dài + short: chạy dài trước, xong mới chạy shorts. Chạy lại cùng kịch bản: đổi chữ trong `note`.
 Short do BOT chọn: thêm `"highlight": true` vào kịch bản (lúc ghi JSON ở Bước 2), rồi chạy `"visual": "shorts"`. Bot khán giả khó tính
@@ -266,6 +286,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Không có dấu gạch dài trong mọi file đã sửa.
 - [ ] Short: hook_screen tối đa 8 từ; câu đầu không phải lời chào/tên tác giả; có vòng lặp 0 giây; trọn 1 bài học.
 - [ ] Video dài: lời hứa trong 15 giây đầu, lời chào 1 câu sau lời hứa.
+- [ ] Video dài: Trọng đã duyệt bảng phân cảnh (Bước 2b) trước lượt dựng đầu tiên; dựng đúng khung đã duyệt.
 - [ ] Không đọc câu "không phải lời khuyên đầu tư".
 - [ ] Mọi số liệu có nguồn + ngày kéo, đã kéo lại trước khi dựng.
 - [ ] Lời đọc trong JSON khớp từng chữ bản Trọng duyệt; khung bản chính khớp bản nháp Trọng đã xem.

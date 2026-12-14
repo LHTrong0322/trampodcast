@@ -73,7 +73,7 @@ jobs:
           python - <<'EOF'
           import json, os
           from pathlib import Path
-          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": "", "clone_url": "", "resume_run": ""}
+          req = {"script": os.environ.get("IN_SCRIPT", ""), "note": os.environ.get("IN_NOTE", ""), "voice": os.environ.get("IN_VOICE", ""), "visual": "", "draft": "", "fresh": "", "clone_url": "", "resume_run": "", "storyboard": "", "storyboard_ok": ""}
           if not req["script"]:
               req.update(json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8")))
           assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
@@ -82,11 +82,31 @@ jobs:
           req["fresh"] = "1" if str(req.get("fresh")).lower() in ("1", "true", "yes") else ""
           # 13/12: "resume_run": <id run trước bị cổng chặn> = lấy khung đã chấm của run đó, chỉ chấm và sửa tiếp chỗ hỏng
           req["resume_run"] = "".join(ch for ch in str(req.get("resume_run") or "") if ch.isdigit())
+          # Trọng 14/12 ("cho anh duyệt bảng phân cảnh trước khi dựng ... cái này okay hãy áp dụng nhé"):
+          # video dài: "storyboard": true = chỉ đạo diễn + chấm khung + gửi bảng phân cảnh, không đọc giọng, không dựng.
+          # Mọi lượt dựng video dài (nháp hay bản chính) phải có "storyboard_ok": "<dd/mm Trọng duyệt>" và dựng đúng khung đã duyệt.
+          req["storyboard"] = "1" if str(req.get("storyboard")).lower() in ("1", "true", "yes") else ""
+          is_long = str(req.get("visual") or "").strip() == "long"
+          if req["storyboard"] and not is_long:
+              raise SystemExit('"storyboard": true chỉ dùng cho video dài ("visual": "long")')
+          if is_long and not req["storyboard"]:
+              import nhap
+              if not str(req.get("storyboard_ok") or "").strip():
+                  raise SystemExit('DỪNG: video dài phải có bảng phân cảnh Trọng duyệt trước khi dựng (luật 14/12). '
+                                   'Chạy {"visual": "long", "storyboard": true} trước, gửi Trọng duyệt, rồi mới ghi '
+                                   '"storyboard_ok": "<dd/mm>" để dựng.')
+              if req["fresh"]:
+                  raise SystemExit('DỪNG: "fresh" sẽ đạo diễn lại và bỏ bảng phân cảnh đã duyệt. Muốn đạo diễn lại: '
+                                   'chạy "storyboard": true + "fresh": true, Trọng duyệt lại.')
+              pre, why = nhap.load(req["script"])
+              if not pre or not pre.get("lines"):
+                  raise SystemExit(f"DỪNG: không thấy khung của bảng phân cảnh đã duyệt ({why}). Kịch bản sửa sau khi duyệt "
+                                   "thì chạy lại bảng phân cảnh cho Trọng duyệt.")
           if req["draft"]:
               import nhap
               req["voice"] = nhap.DRAFT_VOICE
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url", "resume_run"):
+              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url", "resume_run", "storyboard"):
                   v = str(req.get(k) or "").replace("\n", " ")
                   f.write(f"REQ_{k.upper()}={v}\n")
           print("Dựng:", req)
@@ -182,7 +202,12 @@ jobs:
                   got = sorted(Path("resume_in").rglob("hinh-long.json"))
                   resume = json.loads(got[0].read_text(encoding="utf-8")) if got else None
                   print("Khung lượt trước:", f"{len(resume['lines'])} câu từ run {os.environ['REQ_RESUME_RUN']}" if resume else "không thấy, đạo diễn lại")
-              res = SL.render(lab, Path("out"), voice=os.environ.get("IN_VOICE", "").strip(), shorts=False, preset=preset, resume=resume)
+              sb_only = os.environ.get("REQ_STORYBOARD") == "1"
+              res = SL.render(lab, Path("out"), voice=os.environ.get("IN_VOICE", "").strip(), shorts=False, preset=preset, resume=resume,
+                              storyboard_only=sb_only)
+              if sb_only:   # Trọng 14/12: chỉ bảng phân cảnh, chờ Trọng duyệt rồi mới dựng
+                  print("Bảng phân cảnh:", [str(x) for x in res["storyboard"]])
+                  raise SystemExit(0)
               shutil.copy(res["long"], "out/video.mp4")
               shutil.copy("out/hinh-long.json", "out/hinh.json")
               print("Chương:", res["chapters"])
@@ -202,13 +227,15 @@ jobs:
           print("Xong", res)
           EOF
 
-      - name: Lưu khung hình bản nháp (bản giọng chính dùng lại)
-        if: success() && env.REQ_DRAFT == '1'
+      - name: Lưu khung hình bản nháp / bảng phân cảnh (lượt dựng sau dùng lại đúng khung này)
+        if: success() && (env.REQ_DRAFT == '1' || env.REQ_STORYBOARD == '1')
         run: |
-          python -c "import nhap; print('Lưu nháp vào', nhap.save('$REQ_SCRIPT', __import__('pathlib').Path('out'), '$REQ_VISUAL'))"
+          python -c "import nhap; print('Lưu khung vào', nhap.save('$REQ_SCRIPT', __import__('pathlib').Path('out'), '$REQ_VISUAL'))"
+          N=$(basename "$REQ_SCRIPT" .json)
+          [ -f out/storyboard/storyboard.md ] && cp out/storyboard/storyboard.md "drafts/$N/storyboard.md" || true
           W="${RUNNER_TEMP}/draftmain"
           git fetch -q origin main && git worktree add -q --detach "$W" origin/main
-          N=$(basename "$REQ_SCRIPT" .json); mkdir -p "$W/drafts" && rm -rf "$W/drafts/$N" && cp -r "drafts/$N" "$W/drafts/$N"
+          mkdir -p "$W/drafts" && rm -rf "$W/drafts/$N" && cp -r "drafts/$N" "$W/drafts/$N"
           cd "$W" && git add drafts
           git diff --cached --quiet && exit 0
           git -c user.name="tram-podcast-bot" -c user.email="bot@users.noreply.github.com" commit -q -m "Nháp giọng free: lưu khung hình $(basename "$REQ_SCRIPT" .json)"
@@ -245,6 +272,14 @@ jobs:
                   cap = ("\n".join(v[:200] for v in verdicts[:2]) + "\n" + cap)[:900]   # Telegram giới hạn chú thích video 1024 ký tự
           except Exception as ex:
               print("không đọc được kết quả chấm khung:", ex)
+          if os.environ.get("REQ_STORYBOARD") == "1":   # Trọng 14/12: bảng phân cảnh chờ duyệt, chưa có video
+              import storyboard as SBD
+              sheets = sorted(Path("out/storyboard").glob("storyboard-*.jpg"))
+              cap = ("🗂 BẢNG PHÂN CẢNH chờ Trọng duyệt (CHƯA đọc giọng, CHƯA dựng video).\n"
+                     f"{len(sheets)} tờ, mỗi ô = 1 cú hình: khung tham chiếu, câu lời đọc, hình, chuyển động.\n"
+                     "Sửa: nhắn Claude số cú hình (#) + điều muốn đổi. Ổn thì nhắn 'duyệt phân cảnh'.\n") + cap
+              SBD.send_telegram(sheets, Path("out/storyboard/storyboard.md"), cap)
+              raise SystemExit(0)
           shorts = sorted(Path("out").glob("short*.mp4"))
           if shorts:   # chế độ "shorts": gửi từng short
               for k, f in enumerate(shorts, 1):
@@ -262,6 +297,8 @@ jobs:
             out/short*.mp4
             out/hinh-short*.json
             out/hinh-long.json
+            out/storyboard/*.jpg
+            out/storyboard/storyboard.md
             out/can-ve-flow.json
             out/render.log
           retention-days: 14
