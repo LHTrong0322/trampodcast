@@ -91,3 +91,15 @@ def test_board_lines():
     st = {"lines": [{"text": "a", "shots": [{"kind": "board"}]}, {"text": "b", "shots": [{"kind": "scene"}, {"kind": "board"}]},
                     {"text": "c", "shots": [{"kind": "board", "_fixed": True}]}]}
     assert RV.board_lines(st) == [0]
+
+
+def test_audience_review_passes_skips_to_fix_loop(monkeypatch):
+    """Lượt 9: audience_review in câu bị chê ra log nhưng không trả về, vòng sửa chỉ thấy câu 1."""
+    monkeypatch.setattr(RV, "audience_pass", lambda plan, story: {
+        "hook_3s": 6, "giu_15s": 7, "lien_quan": 6, "nhip": 6, "nhan_xet": "x",
+        "luot_qua": [{"n": 8, "why": "jensen_kid lạc tuổi", "fix": "Jensen trưởng thành"}, {"n": 3, "why": "a", "fix": "b"}]})
+    st = {"lines": [{"text": f"câu {i}", "shots": [{"kind": "scene", "things": [{"id": "x"}]}]} for i in range(10)]}
+    ar = RV.audience_review({}, st)
+    assert [f["n"] for f in ar["luot_qua"]] == [8, 3]
+    lq = RV.aud_fixes(st, ar, {i: 8.5 for i in range(10)}, ["hook_3s"])
+    assert {f["n"] for f in lq} >= {1, 3, 8}

@@ -895,6 +895,11 @@ def audience_review(plan: dict, story: dict) -> dict:
                 log(f"     · khán giả chê câu {f.get('n')}: {str(f.get('why') or '')[:160]} | nên: {str(f.get('fix') or '')[:120]}")
         if aud.get("nhan_xet"):
             log(f"     · khán giả nhận xét: {str(aud['nhan_xet'])[:200]}")
+        # 14/12 (lượt 9): trước đây chỉ in ra log mà không trả về, nên vòng sửa theo khán giả không thấy câu nào bị chê
+        # ngoài câu mở màn (lượt 8, 9 đều chỉ sửa câu 1). Trả nguyên danh sách để aud_fixes đưa vào vòng sửa.
+        out["luot_qua"] = [f for f in aud.get("luot_qua") or [] if isinstance(f, dict)]
+        if aud.get("nhan_xet"):
+            out["nhan_xet"] = str(aud["nhan_xet"])[:300]
         if lq:
             issues.append(f"Muốn lướt qua ở câu {', '.join(map(str, lq[:12]))}")
         for k, nm in (("hook_3s", "hook 3 giây"), ("giu_15s", "giữ chân 15 giây")):
