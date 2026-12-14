@@ -425,6 +425,18 @@ def comments():
                     st["asr_removed"] = st.get("asr_removed") or "het_han"
             except Exception as ex:
                 print("PHỤ ĐỀ TỰ ĐỘNG lỗi:", str(ex)[:150])
+        # Trọng 14/12: ảnh bìa duyệt sau khi video đã đặt lịch. youtube.thumb_late = ảnh trong repo; đổi sang file khác thì máy gắn lại.
+        yl = (plan.get("youtube") or {}).get("thumb_late")
+        if st.get("yt_id") and yl and st.get("thumb_late_done") != yl and Path(yl).exists() and st.get("thumb_late_tries", 0) < 3:
+            try:
+                st["thumb_late_tries"] = st.get("thumb_late_tries", 0) + 1
+                if SU.yt_thumb(SU._yt_token(), st["yt_id"], Path(yl)):
+                    st["thumb_late_done"], st["thumb_late_tries"] = yl, 0
+                    print("YOUTUBE ẢNH BÌA MỚI: đã gắn", st["yt_id"], yl)
+                elif st["thumb_late_tries"] >= 3:
+                    _tg(f"🖼 Máy không gắn được ảnh bìa mới cho https://youtu.be/{st['yt_id']} sau 3 lần, đổi tay trong YouTube Studio nhé")
+            except Exception as ex:
+                print("YOUTUBE ẢNH BÌA lỗi:", str(ex)[:150])
         sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
