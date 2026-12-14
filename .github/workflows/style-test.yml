@@ -2,6 +2,9 @@ name: Thử phong cách dựng (60 giây NVDA)
 
 # Trọng 14/12: so sánh bước nhảy hình ảnh trên 60 giây đầu video NVDA lượt 9.
 # Bản thử 1: Remotion, con rối 2D (đầu nghiêng mềm, mắt chớp, linh vật mở mỏ theo giọng) + đồ hoạ số liệu.
+# Bản thử 2: Blender 2.5D (ảnh vẽ đặt trên các tấm phẳng trong không gian 3D, máy quay thật, mờ hậu cảnh, đèn)
+#            + Manim (đồ hoạ số liệu), toàn công cụ miễn phí. Blender dựng bằng CPU nên chia 20 máy chạy song song.
+# Kết quả cũng được tải lên bản phát hành thử (prerelease) style-test-1412 để xem lại, không đụng bản phát hành video thật.
 # Workflow này CHỈ chạy tay, tách hẳn khỏi podcast 5:00 sáng, insight, lịch đăng; không đăng gì lên mạng xã hội,
 # không đụng video đã hẹn giờ. Chỉ gửi bản xem thử về Telegram và lưu Artifacts 14 ngày.
 # Rủi ro: gần như không (chỉ thêm file mới). Quay lại: xoá file này cùng rig_test.py, rig_detect.py, remotion/src/RigTest.tsx
@@ -10,12 +13,12 @@ on:
   workflow_dispatch:
     inputs:
       which:
-        description: "rig = bản thử 1"
+        description: "rig = bản thử 1, blender = bản thử 2 (gõ rig,blender để chạy cả hai; thêm nosend1 để không gửi lại bản 1)"
         required: false
         default: "rig"
 
 permissions:
-  contents: read
+  contents: write   # chỉ để tải video thử lên bản phát hành thử style-test-1412
 
 concurrency:
   group: style-test
@@ -24,6 +27,8 @@ concurrency:
 env:
   SRC_TAG: insight-nvidia-pudgy-1412
   SRC_ASSET: nvidia-pudgy-1412-16x9.mp4
+  TEST_TAG: style-test-1412
+  PARTS: "20"
 
 jobs:
   rig:
@@ -69,7 +74,10 @@ jobs:
             out/thu1-con-roi-2d.mp4
             out/pass9-60s.mp4
           retention-days: 14
+      - name: Lưu vào bản phát hành thử
+        run: bash hybrid-test/to_release.sh out/thu1-con-roi-2d.mp4 out/pass9-60s.mp4
       - name: Gửi Telegram
+        if: ${{ !contains(github.event.inputs.which, 'nosend1') }}
         run: |
           python -u hybrid-test/send_tg.py out/thu1-con-roi-2d.mp4 "Bản thử 1 (60 giây đầu NVDA): con rối 2D, đầu nghiêng mềm, mắt chớp, linh vật mở mỏ theo giọng, đồ hoạ số liệu động, nhạc nền nhỏ dưới giọng. So với lượt 9 cùng đoạn."
       - name: Báo lỗi Telegram
@@ -78,3 +86,132 @@ jobs:
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ Bản thử phong cách (con rối 2D) bị lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+
+  prep:
+    if: contains(github.event.inputs.which, 'blender')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài thư viện
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy scipy pillow requests
+      - name: Giọng 60 giây đầu lượt 9, nhạc nền, độ to giọng từng khung
+        run: |
+          mkdir -p work out
+          gh release download "$SRC_TAG" -p "$SRC_ASSET" -D work
+          ffmpeg -y -loglevel error -i "work/$SRC_ASSET" -t 58.3 -vn -ac 1 -ar 24000 work/voice.wav
+          ffmpeg -y -loglevel error -i "work/$SRC_ASSET" -t 58.3 -c copy out/pass9-60s.mp4
+          python -u rig_test.py --voice work/voice.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: |
+            remotion/public/rigtest/props.json
+            remotion/public/rigtest/mix.wav
+            out/pass9-60s.mp4
+          retention-days: 3
+
+  blender:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Cài Blender (bpy) và thư viện
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+          pip install -q bpy numpy scipy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+      - name: Dựng phần khung hình của máy này
+        run: python -u blender_25d.py --amp prep/remotion/public/rigtest/props.json --out out/frames --samples 12 --part ${{ matrix.part }}/$PARTS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: out/frames
+          retention-days: 3
+
+  manim:
+    if: contains(github.event.inputs.which, 'blender')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài Manim
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libpango1.0-dev libcairo2-dev pkg-config > /dev/null
+          pip install -q manim
+      - name: Dựng lớp đồ hoạ trong suốt
+        run: python -u manim_mg.py --out out/mg --quality 1080
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mg
+          path: out/mg/mg.mov
+          retention-days: 3
+
+  combine:
+    needs: [prep, blender, manim]
+    if: always() && needs.prep.result == 'success' && needs.manim.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài thư viện
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q requests pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+      - uses: actions/download-artifact@v4
+        with:
+          name: mg
+          path: mg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: out/frames
+          merge-multiple: true
+      - name: Ghép bản thử 2
+        run: python -u style2_combine.py --frames out/frames --mg mg/mg.mov --mix prep/remotion/public/rigtest/mix.wav --out out/thu2-blender-manim.mp4
+      - name: Lưu vào bản phát hành thử
+        run: bash hybrid-test/to_release.sh out/thu2-blender-manim.mp4 prep/out/pass9-60s.mp4
+      - name: Gửi Telegram
+        run: |
+          python -u hybrid-test/send_tg.py prep/out/pass9-60s.mp4 "Đối chứng: 60 giây đầu video NVDA lượt 9 (bản hiện tại)."
+          python -u hybrid-test/send_tg.py out/thu2-blender-manim.mp4 "Bản thử 2 (60 giây đầu NVDA): Blender 2.5D (máy quay thật, mờ hậu cảnh, đèn, bóng đổ) + đồ hoạ số liệu Manim, cùng giọng và nhạc nền. So với lượt 9 và bản thử 1."
+      - name: Báo lỗi Telegram
+        if: failure()
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Bản thử phong cách 2 (Blender + Manim) bị lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
