@@ -1,0 +1,40 @@
+{
+ "tag": "nvidia-1412-s02",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 02 ngày 31/12",
+ "release": "shorts-nvidia-pudgy-1412",
+ "file": "nvda-short-02-02-con-hao-cuda-10-nam-9x16.mp4",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2026-12-31T11:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Bị chê đốt tiền 10 năm cho CUDA, Nvidia tạo moat AI nghìn tỷ #Shorts",
+  "description": "Năm 2007, Nvidia tung CUDA và nhét phần cứng vào cả card game giá rẻ khiến margin mỏng đi, bị Phố Wall chê đốt tiền vào dự án sở thích. Nhưng Jensen Huang đang đào một con hào (moat): mọi lập trình viên và trường đại học gắn chặt vào CUDA. Năm 2012, AlexNet dùng 2 card game Nvidia thắng áp đảo ImageNet và mở ra kỷ nguyên AI.\n\n▶ Xem trọn đế chế Nvidia trong 10 phút: https://youtu.be/h6yhkb-05O4\n💬 Telegram: https://t.me/SmartPanda0322\n\n🐧 Smart Penguin Insights · @Trong0322\n\n#Shorts #nvidia #cuda #smartpenguininsights\n\nNội dung chia sẻ kiến thức, không phải lời khuyên đầu tư.",
+  "tags": [
+   "cuda nvidia",
+   "moat nvidia",
+   "alexnet nvidia",
+   "nvidia",
+   "jensen huang",
+   "cổ phiếu nvidia",
+   "nvda",
+   "chip ai",
+   "đầu tư chứng khoán",
+   "tư duy làm giàu",
+   "bài học đầu tư",
+   "kiến thức tài chính"
+  ],
+  "comment": "Theo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
+  "comment_at": "2026-12-31T11:05:00Z",
+  "thumb_late": "scripts/posts/thumbs/nvidia-1412-s02.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1798714800,
+  "caption": "Bị Phố Wall chê đốt tiền suốt 10 năm cho CUDA, nhưng chính thứ đó đã tạo nên moat AI không đối thủ của Nvidia 🐧 Đôi khi lợi thế lớn nhất nằm ở thứ người khác chê hôm nay.\n\nTheo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n\nKhông phải lời khuyên đầu tư.\n#nvidia #cuda #taichinhcanhan #smartpenguininsights",
+  "comment": "Theo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
+  "comment_at": "2026-12-31T11:05:00Z"
+ },
+ "tiktok": {
+  "caption": "Bị chê đốt tiền 10 năm cho CUDA, Nvidia tạo moat AI nghìn tỷ\n\nBị Phố Wall chê đốt tiền suốt 10 năm cho CUDA, nhưng chính thứ đó đã tạo nên moat AI không đối thủ của Nvidia 🐧 Đôi khi lợi thế lớn nhất nằm ở thứ người khác chê hôm nay.\n\nTheo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\nKhông phải lời khuyên đầu tư.\n#nvidia #cuda #taichinhcanhan #smartpenguininsights"
+ }
+}
