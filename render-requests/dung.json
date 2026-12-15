@@ -2,6 +2,7 @@
   "script": "scripts/kinh-doanh-nho-vs-luong-approved.json",
   "visual": "long",
   "board": true,
-  "storyboard": true,
-  "note": "BẢNG PHÂN CẢNH: Kinh doanh nhỏ (vốn ít) so với làm thuê, 104 cảnh viết tay kiểu bản thử 1, chờ Trọng duyệt trước khi dựng, ngày 15/12"
+  "voice": "gemini:Ludo@kol",
+  "storyboard_ok": "15/12",
+  "note": "BẢN CHÍNH giọng Ludo lượt 1: Kinh doanh nhỏ (vốn ít) so với làm thuê, Trọng duyệt phân cảnh 15/12"
 }
