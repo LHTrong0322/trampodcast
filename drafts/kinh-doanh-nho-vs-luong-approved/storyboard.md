@@ -2,7 +2,7 @@
 
 104 cảnh. Mỗi cảnh: câu nói nó phủ, bối cảnh, nhân vật, chữ.
 
-**#1** (board, bảng giấy): Cùng lương 14 triệu. 10 năm sau, Phúc có 730 triệu, Quân có 1 tỷ 680.
+**#1** (board, bảng giấy): Cùng lương 14 triệu. 10 năm sau, Hiếu có 730 triệu, Quân có 1 tỷ 680.
 - nhân vật: accountant_calculator_sky, aircon_tech_wave_yellow · đồ vật: không · chữ: Cùng lương 14 triệu | 730 triệu | 1.680 triệu
 
 **#2** (scene, home): Khác nhau ở một nghề tay trái cuối tuần.
@@ -121,16 +121,16 @@
 **#40** (board, bảng giấy): Luật chung: nhận cọc của khách trước, mua đồ nghề sau.
 - nhân vật: idea · đồ vật: không · chữ: NHẬN CỌC TRƯỚC | Mua đồ nghề sau
 
-**#41** (board, bảng giấy): Bằng chứng bằng con số: Phúc và Quân
-- nhân vật: không · đồ vật: không · chữ: PHẦN 3/5: Bằng chứng bằng con số: Phúc và Quân
+**#41** (board, bảng giấy): Bằng chứng bằng con số: Hiếu và Quân
+- nhân vật: không · đồ vật: không · chữ: PHẦN 3/5: Bằng chứng bằng con số: Hiếu và Quân
 
-**#42** (scene, set_library): Phúc và Quân học chung lớp đại học.
+**#42** (scene, set_library): Hiếu và Quân học chung lớp đại học.
 - nhân vật: accountant_calculator_sky, aircon_tech_yellow · đồ vật: không · chữ: không
 
-**#43** (scene, office): Ra trường, Phúc làm kế toán, Quân làm kỹ thuật điện lạnh, hai công ty, lương đều 14 triệu.
+**#43** (scene, office): Ra trường, Hiếu làm kế toán, Quân làm kỹ thuật điện lạnh, hai công ty, lương đều 14 triệu.
 - nhân vật: accountant_calculator_sky, aircon_tech_yellow · đồ vật: không · chữ: Kế toán | Điện lạnh | Đều 14 triệu
 
-**#44** (board, bảng giấy): Phúc để dành 4 triệu mỗi tháng, DCA đều vào quỹ ETF. 10 năm sau, khoảng 730 triệu.
+**#44** (board, bảng giấy): Hiếu để dành 4 triệu mỗi tháng, DCA đều vào quỹ ETF. 10 năm sau, khoảng 730 triệu.
 - nhân vật: accountant_calculator_sky · đồ vật: seedling · chữ: 730 triệu
 
 **#45** (scene, home): Quân cũng để dành 4 triệu. Nhưng thứ Bảy, Chủ nhật, cậu nhận vệ sinh máy lạnh cho các căn hộ quanh nhà,
@@ -145,10 +145,10 @@
 **#48** (board, bảng giấy): Quân không đổi xe, không đổi nhà. 6 triệu đi thẳng vào quỹ.
 - nhân vật: point · đồ vật: seedling · chữ: 6 triệu đi thẳng vào quỹ
 
-**#49** (board, bảng giấy): 10 năm, Quân có 1 tỷ 680 triệu, gấp hơn 2 lần Phúc.
+**#49** (board, bảng giấy): 10 năm, Quân có 1 tỷ 680 triệu, gấp hơn 2 lần Hiếu.
 - nhân vật: aircon_tech_wave_yellow · đồ vật: không · chữ: 730 triệu | 1.680 triệu | x2
 
-**#50** (scene, layoff_hallway): Năm thứ 6, công ty Phúc cắt giảm. Phúc có quỹ dự phòng và một bộ hồ sơ xin việc.
+**#50** (scene, layoff_hallway): Năm thứ 6, công ty Hiếu cắt giảm. Hiếu có quỹ dự phòng và một bộ hồ sơ xin việc.
 - nhân vật: accountant_layoff_box_sky · đồ vật: không · chữ: NĂM 6
 
 **#51** (scene, home): Năm đó Quân cũng nghỉ việc, nhưng là tự nộp đơn, vì lịch vệ sinh máy lạnh đã kín cả tuần.
@@ -184,7 +184,7 @@
 **#61** (board, bảng giấy): Cái giá phải trả và 3 cái bẫy
 - nhân vật: không · đồ vật: không · chữ: PHẦN 4/5: Cái giá phải trả và 3 cái bẫy
 
-**#62** (scene, small_business_workshop): Anh Tùng từng làm sales bất động sản, giờ mở một xưởng in áo thun nhỏ.
+**#62** (scene, small_business_workshop): Anh Thịnh từng làm sales bất động sản, giờ mở một xưởng in áo thun nhỏ.
 - nhân vật: print_shop_owner_lime · đồ vật: không · chữ: Xưởng in áo thun
 
 **#63** (board, bảng giấy): Thu nhập thấp hơn hồi trước. Nhưng năm nay, lần đầu tiên anh dự được buổi họp phụ huynh của con vào sáng thứ Tư. Không cần xin phép ai.
