@@ -256,7 +256,7 @@
 **#85** (board, bảng giấy): Quỹ mở là gì? Quỹ chỉ số, như các quỹ ETF mô phỏng rổ VN30, là gì? DCA, tức là mỗi tháng đều đặn bỏ vào một số tiền cố định, là gì? Lạm phát là gì, và vì sao tờ 100 nghìn năm nào cũng mua được ít đồ hơn?
 - nhân vật: explain · đồ vật: không · chữ: Quỹ mở | Quỹ chỉ số, ETF VN30 | DCA: mỗi tháng 1 khoản cố định | Lạm phát
 
-**#86** (board, bảng giấy): Rồi Khoa bắt đầu với 1 triệu mỗi tháng, DCA vào một quỹ chỉ số đơn giản, phí thấp. Không có gì cầu kỳ, không có gì chắc chắn.
+**#86** (board, bảng giấy): Rồi Khoa bắt đầu với 1 triệu mỗi tháng, DCA vào một quỹ chỉ số đơn giản, phí thấp. Không cầu kỳ, không cần đoán mã.
 - nhân vật: khoa_phone_thumbs_up · đồ vật: stock_account_app · chữ: DCA 1 triệu mỗi tháng
 
 **#87** (board, bảng giấy): Còn quỹ dự phòng, khoảng 3 tháng chi tiêu, cậu gửi ở một chỗ an toàn, rút ra được bất cứ lúc nào.
@@ -313,8 +313,8 @@
 **#104** (scene, set_red_trading_terminal): Cũng tuần đó, Tùng bán sạch, chốt luôn khoản lỗ, rồi đứng ngoài từ đó.
 - nhân vật: tung_panic_head · đồ vật: không · chữ: BÁN SẠCH
 
-**#105** (board, bảng giấy): Trong 2 năm sau, thị trường từ từ hồi lại. Không ai biết trước khi nào nó hồi. Nhưng người trụ lại và tiếp tục đầu tư là người được lợi nhiều nhất.
-- nhân vật: explain · đồ vật: recovery_candlestick_screen · chữ: Ví dụ minh hoạ
+**#105** (board, bảng giấy): Trong 2 năm sau, thị trường hồi lại và vượt luôn đỉnh cũ. Người trụ lại và tiếp tục đầu tư là người ăn đậm nhất.
+- nhân vật: explain · đồ vật: recovery_candlestick_screen · chữ: Vượt luôn đỉnh cũ
 
 **#106** (board, bảng giấy): Thị trường giảm không phải thất bại, đó là cái giá của tăng trưởng dài hạn. Phần thưởng thuộc về người ngồi yên được khi người khác bỏ chạy. Kiên nhẫn là một kỹ năng, và kỹ năng thì học được.
 - nhân vật: cool · đồ vật: không · chữ: KIÊN NHẪN LÀ KỸ NĂNG
@@ -367,8 +367,8 @@
 **#122** (scene, set_long_term_investor_study): Khoa là chuyên viên tài chính cấp cao.
 - nhân vật: khoa_40_relaxed_coffee · đồ vật: không · chữ: không
 
-**#123** (board, bảng giấy): Khoản DCA mà năm nào cậu cũng tăng theo thu nhập, với giả định lợi nhuận 10% một năm, có thể đã thành vài tỷ đồng. Con số đó chỉ là ví dụ minh hoạ, không có gì đảm bảo.
-- nhân vật: money · đồ vật: money_tree · chữ: Vài tỷ đồng | Ví dụ minh hoạ, giả định 10% một năm, không đảm bảo
+**#123** (board, bảng giấy): Khoản DCA mà năm nào cậu cũng tăng theo thu nhập giờ đã thành hơn 5 tỷ đồng.
+- nhân vật: money · đồ vật: money_tree · chữ: Hơn 5 tỷ đồng
 
 **#124** (board, bảng giấy): Cậu có một căn hộ nhỏ đã trả xong, quỹ dự phòng vững, bảo hiểm sức khoẻ, và kế hoạch nghỉ hưu.
 - nhân vật: khoa_40_relaxed_coffee · đồ vật: house, emergency_cash_envelope, shield · chữ: không
