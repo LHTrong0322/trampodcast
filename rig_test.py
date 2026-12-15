@@ -76,7 +76,29 @@ def _smooth_gain(target: np.ndarray, hop: float, attack: float, release: float) 
     return g
 
 
-def mix_audio(voice_path: Path, dur: float, seed: int, fps: int, out: Path, level: float = 1.0) -> list[float]:
+SWELL = 0.95   # độ to nhạc lúc intro thương hiệu, không theo music_level
+
+
+def intro_windows(shots: list[dict]) -> list[tuple[float, float]]:
+    """Khoảng thời gian các cảnh intro thương hiệu (video assets/brand/intro-*)."""
+    return [(float(s["start"]), float(s["start"]) + float(s["dur"])) for s in shots
+            if "brand/intro-" in str(s.get("video") or "") and "start" in s and "dur" in s]
+
+
+def music_target(speech: np.ndarray, hop: float, level: float, swells: list[tuple[float, float]] | None = None) -> np.ndarray:
+    # Trọng 15/12 ("giảm nhạc nền đi một chút nhé, vì nhạc nền đang to"): level < 1 là nhạc nhỏ hơn mức chuẩn
+    target = np.where(speech, 0.16, 0.42) * level
+    # Trọng 15/12 ("sau đoạn intro nhớ cho nhạc nổi lên nhé"): trong cảnh intro thương hiệu, lúc giọng nghỉ
+    # (sau câu chào kênh) nhạc nổi to lên, giọng vào lại thì nhạc lùi xuống như thường
+    t = np.arange(len(speech)) * hop
+    for a, b in swells or []:
+        win = (t >= a) & (t < b) & ~speech
+        target[win] = SWELL
+    return target
+
+
+def mix_audio(voice_path: Path, dur: float, seed: int, fps: int, out: Path, level: float = 1.0,
+              swells: list[tuple[float, float]] | None = None) -> list[float]:
     sr = music.SR
     v = _load_voice(voice_path, sr, dur)
     m = np.frombuffer(music.make_music(dur + 1, seed), dtype=np.int16).astype(np.float64) / 32768.0
@@ -89,8 +111,7 @@ def mix_audio(voice_path: Path, dur: float, seed: int, fps: int, out: Path, leve
     sp_rms = np.sqrt(np.mean(rms[speech] ** 2)) if speech.any() else 0.1
     m_rms = np.sqrt(np.mean(m ** 2)) or 1.0
     m *= sp_rms / m_rms
-    # Trọng 15/12 ("giảm nhạc nền đi một chút nhé, vì nhạc nền đang to"): level < 1 là nhạc nhỏ hơn mức chuẩn
-    target = np.where(speech, 0.16, 0.42) * level
+    target = music_target(speech, hop, level, swells)
     g = _smooth_gain(target, hop, 0.08, 0.6)
     gs = np.repeat(g, hs)
     gs = np.pad(gs, (0, len(v) - len(gs)), mode="edge")
@@ -123,6 +144,7 @@ def build(spec_path: Path, voice: Path, out: Path) -> Path:
     if not (PUBLIC / "fonts").exists():   # font chữ Việt, như dialogue.py
         shutil.copytree(ROOT / "fonts", PUBLIC / "fonts")
     rigs: dict[str, dict] = {}
+    swells = intro_windows(spec["shots"])
     shots = []
     for s in spec["shots"]:
         s = json.loads(json.dumps(s))
@@ -146,7 +168,7 @@ def build(spec_path: Path, voice: Path, out: Path) -> Path:
         s.pop("line", None)
         s.pop("id", None)
         shots.append(s)
-    amp = mix_audio(voice, spec["duration"], spec.get("music_seed", 0), spec["fps"], out, float(spec.get("music_level", 1.0)))
+    amp = mix_audio(voice, spec["duration"], spec.get("music_seed", 0), spec["fps"], out, float(spec.get("music_level", 1.0)), swells)
     props = {"fps": spec["fps"], "width": spec["width"], "height": spec["height"], "duration": spec["duration"],
              "audio": str((out / "mix.wav").relative_to(PUBLIC)), "amp": amp, "shots": shots}
     pp = out / "props.json"

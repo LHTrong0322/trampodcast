@@ -262,6 +262,8 @@ git push origin main
 ```
 Workflow `dialogue-render.yml` tự chạy. Có `"board"` (video dài từ 15/12): đọc giọng, Whisper nghe lại cả file lấy mốc từng chữ,
 khớp bảng phân cảnh ra giây (`out/rig-spec.json`), dựng khuôn RigTest (`remotion/src/RigTest.tsx`) với nhạc nền nhỏ dưới giọng,
+tới cảnh intro thương hiệu (video `assets/brand/intro-*`) thì nhạc tự nổi to lên lúc giọng nghỉ sau câu chào kênh (Trọng chốt 15/12:
+"sau đoạn intro nhớ cho nhạc nổi lên nhé", code `rig_test.intro_windows`, mọi video dài tự có, không cần ghi gì thêm),
 ghi mốc chương `out/chapters.txt`, gửi Telegram nhãn "BẢN NHÁP". Không có `"board"`: đường cũ (bot đạo diễn, chấm khung, Story.tsx).
 Mất 30 đến 90 phút.
 
