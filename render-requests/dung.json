@@ -2,7 +2,6 @@
   "script": "scripts/kinh-doanh-nho-vs-luong-approved.json",
   "visual": "long",
   "board": true,
-  "voice": "gemini:Ludo@kol",
-  "storyboard_ok": "15/12",
-  "note": "BẢN CHÍNH giọng Ludo lượt 1: Kinh doanh nhỏ (vốn ít) so với làm thuê, Trọng duyệt phân cảnh 15/12, tên Hiếu và Quân"
+  "storyboard": true,
+  "note": "BẢNG PHÂN CẢNH Bản 5: Kinh doanh nhỏ (vốn ít) so với làm thuê, cả video quanh bà Ba bán cơm sườn, 89 cảnh viết tay kiểu bản thử 1, chờ Trọng duyệt trước khi dựng, ngày 15/12"
 }
