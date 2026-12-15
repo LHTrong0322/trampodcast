@@ -325,12 +325,26 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   chỉ được dừng ở chỗ gay cấn khi Short sau là phần tiếp (`PHẦN 1/2/3` + dòng "XEM PHẦN 2: ..." 3,5 giây cuối).
   Khung: hình 4:3 sắc nét giữa nền mờ, tiêu đề trên, phụ đề 1 hàng, logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên
   khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo. Mẫu đầy đủ: 15 Short Buffett, `scripts/short-cuts/warren-buffett-1212.json`.
-  1. Lấy video dài (Release của video, hoặc Artifacts `dialogue-video`) và lời đã duyệt (`drafts/<ten>-approved/hinh-long.json`,
-     hoặc danh sách câu đúng thứ tự đọc).
-  2. Dò mốc từng câu: `python short_cut.py align --video long.mp4 --lines drafts/<ten>-approved/hinh-long.json --out work/align.json`
-     Máy in tỉ lệ thời lượng thật / ước; câu nào lệch thì ép bằng `--anchor <số câu>=<giây>` hoặc đổi `--rate` (3.5 đến 4.2).
-  3. Viết `scripts/short-cuts/<tag>.json`: mỗi Short có `slug`, `title` (xuống dòng bằng `\\N`), `lines` (khoảng câu, đếm từ 0, ghép
-     được nhiều khoảng), `part`, `next`, `cover`. `trim`: câu mở bỏ chữ đầu cho hook gọn (`"37": [giây bắt đầu mới, số chữ bỏ]`,
+  0. Cài đặt 1 lần trên Mac (máy nào chạy `short_cut.py` cũng cần): `brew install ffmpeg` (có sẵn ffprobe và libass để in phụ đề;
+     chưa có Homebrew thì cài theo brew.sh trước), rồi `python3 -m pip install Pillow pytest`. Kiểm: `ffmpeg -version`, `ffprobe -version`,
+     `ffmpeg -hide_banner -filters | grep " ass "` (phải ra 1 dòng), `python3 -m pytest -q tests/test_short_cut.py` (đạt hết).
+  1. Lấy ĐÚNG bản video dài đã duyệt, bản đang hẹn giờ đăng (không lấy bản nháp hay lượt cũ). Tra run trong `scripts/posts/<tag>.json`
+     (khối `"artifact"`: run_id + tên) và dòng PHOI-HOP. Video dựng theo bảng tay: `gh run download <run_id> -n dialogue-video -D work/`
+     lấy `video.mp4` + `rig-spec.json` (Artifacts chỉ giữ 14 ngày: cắt Short sớm). Video kiểu cũ: file mp4 trong Release của video
+     + `drafts/<ten>-approved/hinh-long.json`.
+     NVDA (hẹn 12:00 19/12, YouTube h6yhkb-05O4): run 49353259279, video `nvda-full-rig.mp4` trong prerelease `style-test-1412`
+     (`gh release download style-test-1412 -p nvda-full-rig.mp4 -D work/`), mốc cảnh `hybrid-test/rig-nvda-full.json`.
+     KHÔNG dùng `drafts/nvidia-pudgy-approved/hinh-long.json` cho NVDA: đó là lời bản cũ, đoạn mở đầu khác bản đã đăng.
+  2. Dò mốc từng câu:
+     Video dựng theo bảng tay (ưu tiên): `python short_cut.py align --video work/video.mp4 --spec work/rig-spec.json --out work/align.json`
+     (lấy mốc cảnh theo giọng thật, máy tự nâng ngưỡng im lặng vì có nhạc nền).
+     Video kiểu cũ: `python short_cut.py align --video long.mp4 --lines drafts/<ten>-approved/hinh-long.json --out work/align.json`
+     (máy in tỉ lệ thời lượng thật / ước; câu nào lệch thì ép bằng `--anchor <số câu>=<giây>` hoặc đổi `--rate` 3.5 đến 4.2).
+  3. Đọc TRỌN kịch bản đánh số: `python short_cut.py list --align work/align.json`. Chọn mọi đoạn có value thật: mở bằng câu hook
+     mạnh (con số, nghịch lý, câu hỏi), có trọn 1 thông điệp, dừng ở câu có dấu chấm (dòng ghi "câu chưa hết" thì không dừng ở đó).
+     Bỏ câu chào kênh, thẻ tên phần, câu kêu gọi đăng ký. Chuyện dài thì chia P1, P2, P3 nối nhau.
+     Viết `scripts/short-cuts/<tag>.json`: mỗi Short có `slug`, `title` (2 dòng, xuống dòng bằng `\\N`), `lines` (khoảng câu theo số ở
+     bước list, ghép được nhiều khoảng), `part`, `next`, `cover`. `trim`: câu mở bỏ chữ đầu cho hook gọn (`"37": [giây bắt đầu mới, số chữ bỏ]`,
      đo chỗ nghỉ giọng). `video_from`: câu đọc trùng thẻ chương thì lấy hình chỗ khác (`"55": giây`).
   4. Cắt: `python short_cut.py cut --video long.mp4 --align work/align.json --plan scripts/short-cuts/<tag>.json --brand work/brand.png --out out/shorts`
      (`--only 1,3` để cắt lại vài Short; `brand.png` tự tạo nếu chưa có). XEM LẠI khung đầu và cuối từng Short trước khi gửi Trọng.
@@ -338,6 +352,10 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
      `python short_cut.py cover --plan ... --shorts out/shorts --brand work/brand.png --video long.mp4 --out out/covers`.
      Khối `cover`: `frame` (số k từ 0.5 đến 6.5, hoặc `"L<giây>:<x>"` lấy thẳng từ video dài), `white`, `yellow`, `label`.
      Chọn k: `python short_cut.py sheet --shorts out/shorts --prefix <prefix> --n 3 --out out/sheet03.jpg`. Gửi Trọng duyệt TỪNG ảnh.
+  Gửi Trọng duyệt (Short và ảnh bìa): gửi bản nào xong là gửi ngay, kèm link xem thẳng trên trình duyệt (luật 15/12).
+     Cách dễ: `gh release create shorts-<tag> --prerelease --title "Short <tag> chờ duyệt" --notes "Không đăng"` rồi
+     `gh release upload shorts-<tag> out/shorts/*.mp4 out/covers/*.jpg --clobber`, gửi Trọng link trang release + đường dẫn thư mục trên Mac.
+     Trọng chê đoạn nào thì sửa `lines`/`trim` rồi `--only <số>` cắt lại đúng Short đó. Chỉ đặt lịch khi Trọng nhắn rõ giờ đăng.
   6. Lịch đăng: mẫu `scripts/buffett_shorts_plans.py` (mỗi Short có Related video, bình luận Telegram). Đăng là việc của Trọng duyệt (luật 2).
   Ảnh bìa Short kiểu cũ trong pipeline: `short_covers.py` (ghi `PHẦN 1/2/3`).
 - Thumbnail 16:9: `viral_thumbs.py`, `thumb_preview.py`, `rethumb.py`. Chữ to, không dòng phụ rườm rà,

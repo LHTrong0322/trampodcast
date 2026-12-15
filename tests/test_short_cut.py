@@ -29,3 +29,15 @@ def test_chunks_moi_cum_mot_hang():
 
 def test_ts():
     assert SC.ts(65.5) == "0:01:05.50"
+
+
+def test_from_spec_lay_moc_bang_phan_canh():
+    shots = [{"start": 0.0, "dur": 3.0, "line": "Câu một."},
+             {"start": 3.0, "dur": 2.0, "line": ""},   # cảnh không lời (thẻ, video chèn) bị bỏ
+             {"start": 5.0, "dur": 4.0, "line": "Câu hai dài,"},
+             {"start": 9.0, "dur": 3.0, "line": "và hết."}]
+    sil = [(2.6, 3.1), (6.0, 6.3), (8.7, 9.05)]   # (6.0, 6.3) là chỗ lấy hơi giữa câu hai, không được cắt ở đó
+    res = SC.from_spec(shots, sil, audio_end=12.0)
+    assert [r["text"] for r in res] == ["Câu một.", "Câu hai dài,", "và hết."]
+    assert res[1]["end"] == 8.7 and res[2]["start"] == 9.05
+    assert res[0]["end"] == 2.6   # hết ở chỗ nghỉ cuối cảnh của nó, không kéo sang cảnh thẻ không lời

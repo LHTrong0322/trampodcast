@@ -145,10 +145,46 @@ def align(lines: list[str], silences: list[tuple[float, float]], cuts: list[floa
     return out
 
 
+def from_spec(shots: list[dict], silences: list[tuple[float, float]], audio_end: float) -> list[dict]:
+    """Video dài dựng theo bảng phân cảnh tay (board_long, khuôn RigTest): rig-spec.json đã có mốc từng cảnh theo
+    giọng thật (Whisper nghe lại), mỗi cảnh 1 đoạn lời. Lấy thẳng mốc đó, rồi khớp mép vào chỗ nghỉ giọng gần nhất
+    để không cắt dính chữ. Một câu dài có thể nằm ở 2 cảnh: chọn khoảng sao cho cảnh cuối kết thúc bằng dấu câu."""
+    units = [s for s in shots if str(s.get("line", "")).strip()]
+    out = []
+    for i, s in enumerate(units):
+        st = float(s["start"])
+        nxt = min(audio_end, st + float(s["dur"]))   # hết cảnh này (cảnh sau có thể là thẻ không lời)
+        # đầu: chỗ hết nghỉ gần mốc cảnh (giọng bắt đầu); cuối: chỗ bắt đầu nghỉ NGAY trước đoạn sau.
+        # Không lấy chỗ nghỉ xa hơn 1,2 giây trước đoạn sau: đó thường là chỗ lấy hơi giữa câu, cắt ở đó sẽ mất chữ.
+        b = [e for _a, e in silences if st - 0.4 <= e <= st + 0.3]
+        if b:
+            st = min(b, key=lambda e: abs(e - st))
+        a_ = [a for a, _e in silences if max(st + 0.3, nxt - 1.2) < a <= nxt + 0.15]
+        en = max(a_) if a_ else nxt
+        out.append({"i": i, "start": round(st, 2), "end": round(en, 2), "text": " ".join(str(s["line"]).split())})
+    return out
+
+
 def cmd_align(a):
-    lines = load_lines(Path(a.lines))
     video = Path(a.video)
-    sil = _silences(video, a.noise, a.min_silence)
+    if a.spec:
+        shots = json.loads(Path(a.spec).read_text(encoding="utf-8"))["shots"]
+        need = 0.8 * sum(1 for s in shots if str(s.get("line", "")).strip())
+        # video kiểu mới có nhạc nền dưới giọng: chỗ nghỉ không im hẳn, nên nâng ngưỡng dần tới khi thấy đủ chỗ nghỉ
+        for noise in ([a.noise] if a.noise else ["-35dB", "-30dB", "-26dB", "-23dB", "-21dB", "-19dB"]):
+            sil = _silences(video, noise, a.min_silence)
+            if len(sil) >= need:
+                break
+        print(f"ngưỡng im lặng {noise}: {len(sil)} chỗ nghỉ")
+        res = from_spec(shots, sil, _media_dur(video))
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=0), encoding="utf-8")
+        print(f"{len(res)} đoạn lời lấy từ bảng phân cảnh, {len(sil)} chỗ nghỉ, ghi {a.out}")
+        return
+    if not a.lines:
+        raise SystemExit("Cần --spec (video dựng theo bảng phân cảnh tay) hoặc --lines (lời đã duyệt)")
+    lines = load_lines(Path(a.lines))
+    sil = _silences(video, a.noise or "-35dB", a.min_silence)
     cuts = [] if a.no_cuts else _scene_cuts(video, a.scene)
     anchors = {int(k): float(v) for k, v in (x.split("=") for x in a.anchor)} if a.anchor else {}
     res = align(lines, sil, cuts, _media_dur(video), a.rate, anchors)
@@ -481,6 +517,15 @@ def cmd_cover(a):
             print(make_cover(n, cv, art, brand, Path(a.out) / f"{prefix}-{n:02d}-thumb.jpg"))
 
 
+def cmd_list(a):
+    """In danh sách câu đánh số kèm phút:giây, để đọc trọn kịch bản và chọn khoảng câu cho từng Short."""
+    A = json.loads(Path(a.align).read_text(encoding="utf-8"))
+    for x in A:
+        t = x["start"]
+        end = "" if re.search(r"[.!?…:\"”]$", x["text"].strip()) else "   (câu chưa hết, đừng dừng Short ở đây)"
+        print(f"{x['i']:>4}  {int(t) // 60:02d}:{t % 60:05.2f}  {x['text']}{end}")
+
+
 def cmd_sheet(a):
     """Tờ 24 khung nhỏ của 1 Short, ghi số k dưới mỗi khung, để chọn "frame" cho ảnh bìa."""
     f = _short_file(Path(a.shorts), a.prefix, a.n)
@@ -502,12 +547,17 @@ def main(argv=None):
     avatar = str(ROOT / "assets/kit/props/pudgy_v_wizard.png")
 
     x = sp.add_parser("align", help="dò giây bắt đầu, kết thúc của từng câu trong video dài")
-    x.add_argument("--video", required=True); x.add_argument("--lines", required=True); x.add_argument("--out", required=True)
+    x.add_argument("--video", required=True); x.add_argument("--out", required=True)
+    x.add_argument("--spec", help="rig-spec.json của video dài dựng theo bảng tay (ưu tiên, chính xác hơn)")
+    x.add_argument("--lines", help="lời đã duyệt (hinh-long.json hoặc danh sách câu) cho video dựng kiểu cũ")
     x.add_argument("--rate", type=float, default=3.75, help="tốc độ đọc ước lượng, chữ mỗi giây")
-    x.add_argument("--noise", default="-35dB"); x.add_argument("--min-silence", type=float, default=0.12)
+    x.add_argument("--noise", help="ngưỡng im lặng, mặc định -35dB (--spec: tự dò)"); x.add_argument("--min-silence", type=float, default=0.12)
     x.add_argument("--scene", type=float, default=0.3); x.add_argument("--no-cuts", action="store_true")
     x.add_argument("--anchor", action="append", help="ép câu N bắt đầu gần giây T: --anchor N=T (dùng nhiều lần được)")
     x.set_defaults(fn=cmd_align)
+
+    x = sp.add_parser("list", help="in câu đánh số + phút:giây để chọn đoạn cho Short")
+    x.add_argument("--align", required=True); x.set_defaults(fn=cmd_list)
 
     x = sp.add_parser("brand", help="thanh logo kênh cho Short")
     x.add_argument("--out", required=True); x.add_argument("--avatar", default=avatar)
