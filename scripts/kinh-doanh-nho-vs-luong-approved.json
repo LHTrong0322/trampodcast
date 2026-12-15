@@ -1,0 +1,123 @@
+{
+  "title": "Bài Toán Tài Chính: Kinh Doanh Nhỏ (vốn ít) So Với làm thuê (nhận lương)",
+  "video_series": "Tư duy làm giàu",
+  "theme": "Nghề tay trái",
+  "description": "Hai người cùng lương 14 triệu. 10 năm sau, người để dành đều có 730 triệu, người thêm một nghề tay trái cuối tuần có 1 tỷ 680. Lộ trình 12 tuần từ vài triệu vốn tới tự do thật sự.",
+  "own_source": false,
+  "source_note": "Chuyển thể ý từ video Chú Béo Tài Chính (youtube HCi9mQpNY6o, 30/10/2026); mọi nhân vật, nghề, cảnh, số liệu viết mới, trùng chữ 0,3%. Trọng duyệt bản cuối 15/12/2026.",
+  "hook_screen": "CÙNG LƯƠNG: 730 TRIỆU VS 1,68 TỶ",
+  "hook_stat": "1,68 tỷ",
+  "hook_label": "cùng lương 14 triệu, khác một nghề tay trái",
+  "hook": "Cùng lương 14 triệu. 10 năm sau, Phúc có 730 triệu, Quân có 1 tỷ 680. Khác nhau ở một nghề tay trái cuối tuần. Hết video bạn sẽ có lộ trình từ vài triệu vốn tới tự do thật sự.",
+  "intro": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.\n\nTrước cổng khu công nghiệp có một bà bán cơm sườn. 5 giờ sáng đã nướng sườn, áo dính mỡ, tay đầy vết bỏng. Nhưng 1 giờ trưa bà dọn hàng, chiều ra công viên tập thể dục với hội chị em. Và mỗi tháng bà cất đi nhiều hơn lương cô công chức phường đi ngang mua cơm. Còn cậu kỹ sư phần mềm khách quen của bà, lương 25 triệu, đang góp căn chung cư 12 triệu một tháng. Mất việc hôm nay, cậu trụ được đúng 6 tuần.\n\nHết video bạn sẽ hiểu vì sao. Và có hai thứ mình để dành cho bạn: cái bẫy thứ ba, lý do phần lớn nghề tay trái chết đúng lúc sắp có lãi, và một sự thật khó nghe ở gần cuối.",
+  "agenda_label": "TỪ GHẾ MỘT CHÂN TỚI TỰ DO THẬT SỰ",
+  "sections": [
+    {
+      "heading": "Thực trạng: cả nhà đứng trên một cái ghế một chân",
+      "narration": "Làm phép tính này ngay: số dư tài khoản chia cho tiền sống mỗi tháng. Ra mấy? Phần lớn người đi làm ra con số dưới 3. Nghĩa là cả nhà đang đứng trên một cái ghế chỉ có một chân, và cái chân đó là phiếu lương.\n\nMở bảng chi tiêu của người lương 14 triệu. Tiền nhà 3 triệu rưỡi. Ăn uống 4 triệu. Xăng, điện thoại, điện nước 1 triệu rưỡi. Hiếu hỉ, gửi về quê 1 triệu. Dư 4 triệu, với điều kiện tháng đó không ai ốm, xe không hỏng.\n\nRồi 5 giờ chiều thứ Sáu, email từ HR: công ty tái cấu trúc. Tuần đầu, bạn sửa CV. Tuần thứ tư, gửi 30 chỗ, 2 chỗ hẹn phỏng vấn, chưa ai trả lời. Tuần thứ tám, quỹ dự phòng cạn, tiền nhà tới hạn, bạn mở app vay tiêu dùng. Bạn không lười. Bạn chỉ có đúng một chân ghế.\n\nCòn nếu không bị cắt? Lương tăng 8 đến 10% một năm là đẹp, thêm hơn 1 triệu. Tiền nhà, học phí, giá chợ còn chạy nhanh hơn. Cày thêm giờ, lương nhích lên, tiêu cũng nhích theo. Như chạy trên máy chạy bộ: mồ hôi ướt áo mà vẫn đứng yên chỗ cũ.\n\nNgười kỷ luật nhất, để dành đều 4 triệu mỗi tháng suốt 10 năm, cuối cùng có khoảng 730 triệu. Đáng nể. Nhưng mọi đồng vẫn đến từ một nguồn: 10 giờ mỗi ngày bạn bán cho công ty. Bà bán cơm sườn thì khác: bà có chân ghế thứ hai.",
+      "bullets": [
+        "Thẻ phép tính: SỐ DƯ / TIỀN SỐNG MỖI THÁNG = ? · Thẻ số: DƯỚI 3",
+        "Hình: gia đình penguin đứng chông chênh trên ghế một chân, chân ghế ghi PHIẾU LƯƠNG",
+        "Bảng chi tiêu chạy dần: LƯƠNG 14 TR · NHÀ 3,5 · ĂN 4 · ĐI LẠI, ĐIỆN NƯỚC 1,5 · HIẾU HỈ, GỬI QUÊ 1 · DƯ 4 TR",
+        "Email: 17:00 THỨ SÁU · TÁI CẤU TRÚC",
+        "Dòng thời gian đỏ dần: TUẦN 1 SỬA CV · TUẦN 4: 30 CV, 0 TRẢ LỜI · TUẦN 8: APP VAY TIÊU DÙNG",
+        "Biểu đồ 2 đường: LƯƠNG +8 ĐẾN 10%/NĂM · NHÀ, HỌC PHÍ, CHỢ dốc hơn",
+        "Penguin chạy trên máy chạy bộ, đồng hồ quãng đường đứng ở 0",
+        "Thẻ: 10 NĂM ĐỂ DÀNH ĐỀU = 730 TR · VẪN 1 CHÂN GHẾ"
+      ],
+      "quote": ""
+    },
+    {
+      "heading": "Lối ra: chân ghế thứ hai bằng một nghề tay trái",
+      "narration": "Bạn đang nghĩ: kinh doanh thì cần vốn, cần ý tưởng lớn. Sai. Đây không phải Shark Tank. Chân ghế thứ hai là một nghề tay trái nhỏ, vốn vài triệu, khách là người quanh bạn. Làm hỏng mất 8 triệu tiền đồ nghề là học phí. Vay 1 tỷ mở quán cà phê mà hỏng là mất nhà. Nhỏ chính là lớp áo giáp.\n\n4 kiểu nghề tay trái dễ vào nhất. Một, sửa và vệ sinh: máy lạnh, máy giặt, xe đạp điện, vốn 5 đến 10 triệu. Hai, làm online: thiết kế Canva cho shop, chỉnh ảnh, quản lý fanpage, vốn là cái laptop bạn đang có. Ba, dạy: gia sư, dạy bơi hè, dạy đàn, vốn gần bằng 0. Bốn, cho thuê theo giờ: máy chiếu, lều cắm trại, đồ chụp kỷ yếu, vốn vài triệu. Luật chung: nhận cọc của khách trước, mua đồ nghề sau.",
+      "bullets": [
+        "Gạch chéo: SHARK TANK · GỌI VỐN TRIỆU ĐÔ",
+        "Hai bên cân: HỎNG 8 TR ĐỒ NGHỀ = HỌC PHÍ · VAY 1 TỶ MỞ QUÁN = MẤT NHÀ",
+        "Lưới 4 ô kèm vốn: SỬA, VỆ SINH 5 ĐẾN 10 TR · ONLINE: LAPTOP SẴN CÓ · DẠY ~0Đ · CHO THUÊ THEO GIỜ VÀI TRIỆU",
+        "Thẻ luật: NHẬN CỌC TRƯỚC, MUA ĐỒ NGHỀ SAU"
+      ],
+      "quote": ""
+    },
+    {
+      "heading": "Bằng chứng bằng con số: Phúc và Quân",
+      "narration": "Phúc và Quân học chung lớp đại học. Ra trường, Phúc làm kế toán, Quân làm kỹ thuật điện lạnh, hai công ty, lương đều 14 triệu.\n\nPhúc để dành 4 triệu mỗi tháng, DCA đều vào quỹ ETF. 10 năm sau, khoảng 730 triệu.\n\nQuân cũng để dành 4 triệu. Nhưng thứ Bảy, Chủ nhật, cậu nhận vệ sinh máy lạnh cho các căn hộ quanh nhà, vốn 6 triệu: máy xịt rửa, bạt hứng nước, thang, hoá chất. Năm đầu gần như hoà vốn, vì cậu đang học cách báo giá và giữ khách. Từ năm thứ hai, mỗi tháng lãi ròng 6 triệu. Quân không đổi xe, không đổi nhà. 6 triệu đi thẳng vào quỹ. 10 năm, Quân có 1 tỷ 680 triệu, gấp hơn 2 lần Phúc.\n\nNăm thứ 6, công ty Phúc cắt giảm. Phúc có quỹ dự phòng và một bộ hồ sơ xin việc. Năm đó Quân cũng nghỉ việc, nhưng là tự nộp đơn, vì lịch vệ sinh máy lạnh đã kín cả tuần. Cậu có thứ không ai cắt giảm được: biết chốt khách, báo giá, xếp lịch, dạy thợ.\n\nCông thức của Quân là phép nhân: nguồn thu thứ hai nhân với mức sống đứng yên. Một vế bằng 0 là cả phép tính bằng 0. Kiếm thêm 6 triệu mà tiêu thêm 6 triệu, 10 năm sau vẫn trắng tay.\n\nThu nhập dừng khi bạn dừng. Tài sản chạy cả khi bạn vắng. Lương trưởng phòng 35 triệu mà nghỉ việc là về 0, đó vẫn chỉ là thu nhập. Tiệm photo trước cổng trường có 2 nhân viên, chủ đi du lịch một tuần tiệm vẫn in, đó là tài sản.\n\nSao không dồn hết vào chứng khoán? 5 triệu nằm trong quỹ, một năm lãi khoảng 400 nghìn. 5 triệu mua máy xịt và hoá chất, một tháng Quân đã thu lại vốn. Nghề tay trái đẻ ra vốn nhanh, rồi vốn đó mới chảy vào quỹ cho lãi kép làm việc.\n\nPhần đo được bằng tiền là vậy. Còn thứ không con số nào đo nổi, ngay sau đây.",
+      "bullets": [
+        "Nhãn nhân vật xuyên suốt: Phúc (penguin xanh trời, kế toán) · Quân (penguin vàng bơ, áo kỹ thuật điện lạnh)",
+        "Thẻ: CÙNG LỚP ĐẠI HỌC · CÙNG LƯƠNG 14 TRIỆU",
+        "Bảng so sánh chạy dần theo lời (điểm dừng để người xem ngẫm):",
+        "Biểu đồ 2 đường tài sản 10 năm: đường Quân bẻ lên từ năm 2, chốt 1,68 TỶ vs 730 TRIỆU, chip \"GẤP HƠN 2 LẦN\"",
+        "Thẻ: VỐN 6 TR · NĂM 1 HOÀ VỐN · NĂM 2: LÃI RÒNG 6 TR/THÁNG",
+        "Cảnh năm 6: Phúc ôm hộp đồ rời công ty · Quân tự nộp đơn, lịch vệ sinh kín tuần",
+        "Công thức: NGUỒN THU THỨ 2 x MỨC SỐNG ĐỨNG YÊN (1 vế = 0 thì cả phép = 0)",
+        "Hai cột: THU NHẬP: DỪNG KHI BẠN DỪNG · TÀI SẢN: CHẠY KHI BẠN VẮNG",
+        "Thẻ: 5 TR TRONG QUỸ: ~400 NGHÌN/NĂM · 5 TR ĐỒ NGHỀ: 1 THÁNG THU LẠI VỐN",
+        "Thẻ chuyển phần: THỨ KHÔNG CON SỐ NÀO ĐO NỔI"
+      ],
+      "quote": ""
+    },
+    {
+      "heading": "Cái giá phải trả và 3 cái bẫy",
+      "narration": "Anh Tùng từng làm sales bất động sản, giờ mở một xưởng in áo thun nhỏ. Thu nhập thấp hơn hồi trước. Nhưng năm nay, lần đầu tiên anh dự được buổi họp phụ huynh của con vào sáng thứ Tư. Không cần xin phép ai.\n\nQuyền đó có giá. Bạn trả nó bằng mấy năm đầu chông chênh, và đó là chỗ phần lớn người ta gãy, vì 3 cái bẫy.\n\nBẫy 1: định giá bằng cảm tính. Thấy người ta lấy 150 nghìn thì mình lấy 120 cho dễ bán, quên tính công của chính mình. Cách tránh: chia lãi cho số giờ làm. Thấp hơn lương giờ ở công ty là đang lỗ công.\n\nBẫy 2: tiền nhà, tiền nghề chung một túi. Chẳng ai biết lời thật hay lỗ thật. Cách tránh: tài khoản riêng cho nghề từ ngày đầu, mọi đồng ghi vào sổ.\n\nBẫy 3, bẫy đắt nhất: dừng ở tháng thứ 6. Tháng thứ 6 là lúc mệt nhất, lãi thấp nhất, và cũng là lúc khách cũ bắt đầu giới thiệu khách mới. Cách tránh: không phán xét trước tháng 12, và giữ việc chính cho tới khi nghề tay trái mang về 70% lương. Lương 14 triệu thì mốc là 10 triệu.\n\nCòn sự thật khó nghe, nó đây. Mấy năm đầu bạn sẽ cày nhiều hơn hồi chỉ đi làm. Tết về quê, bác hỏi: học đại học xong đi rửa máy lạnh à? Nhóm bạn đại học đăng ảnh Phú Quốc, bạn đang đứng trên thang ở tầng 12. Người ta tưởng bạn tụt lại, vì họ không thấy cuốn sổ của bạn. Đặt lên bàn cân: 3 năm bị hỏi khó, hay 30 năm sống theo phiếu lương?",
+      "bullets": [
+        "Cảnh: anh Tùng trong xưởng in áo, lịch ghi \"THỨ TƯ 9:00 HỌP PHỤ HUYNH\"",
+        "Thẻ: TỰ QUYẾT = TRẢ BẰNG VÀI NĂM CHÔNG CHÊNH",
+        "3 thẻ bẫy, mỗi thẻ lật ra mặt sau là cách tránh:",
+        "BẪY 1 ĐỊNH GIÁ CẢM TÍNH -> LÃI / GIỜ LÀM ≥ LƯƠNG GIỜ",
+        "BẪY 2 TIỀN NHÀ = TIỀN NGHỀ -> TÀI KHOẢN RIÊNG + SỔ",
+        "BẪY 3 DỪNG Ở THÁNG 6 -> KHÔNG PHÁN XÉT TRƯỚC THÁNG 12 · GIỮ VIỆC TỚI 70% LƯƠNG = 10 TR",
+        "Biểu đồ đường lãi nghề tay trái: đáy ở tháng 6, cờ \"DỪNG\" cắm ngay trước khúc bẻ lên (emphasis: BẪY ĐẮT NHẤT)",
+        "Cảnh Tết: bác hỏi \"HỌC ĐẠI HỌC XONG ĐI RỬA MÁY LẠNH À?\"; điện thoại hiện ảnh Phú Quốc, penguin đứng trên thang tầng 12",
+        "Hai bên cân: 3 NĂM BỊ HỎI KHÓ · 30 NĂM SỐNG THEO PHIẾU LƯƠNG"
+      ],
+      "quote": ""
+    },
+    {
+      "heading": "Hành động: 12 tuần đầu tới tự do thật sự",
+      "narration": "Giờ làm theo Quân, từng tuần, từng con số.\n\nTuần 1 và 2: tính vạch sống. Nhà 3 triệu rưỡi, ăn 4 triệu, đi lại điện nước 1 triệu rưỡi: 9 triệu một tháng. Quỹ dự phòng 3 tháng là 27 triệu. Chưa đủ thì chưa bỏ vốn.\n\nTuần 3: bán trước khi mua. Quân đăng vào nhóm Zalo chung cư: vệ sinh máy lạnh 150 nghìn một máy. Có 5 nhà đặt cọc. Lúc đó cậu mới đi mua máy xịt.\n\nTuần 4 tới 8: làm 20 máy đầu tiên. Thu 3 triệu, trừ hoá chất, xăng, khấu hao còn 2 triệu 400. Tính cả giờ đi lại, chờ khách, mất 40 giờ: 60 nghìn một giờ, trong khi giờ làm ở công ty đáng 80 nghìn. Đang lỗ công. Ghi vào sổ, không tự an ủi.\n\nTuần 9 tới 12: nhìn đúng một con số, bao nhiêu khách đặt lại hoặc giới thiệu người khác. Của Quân là 6 trên 10. Cậu sửa cách làm: bán gói vệ sinh 3 tháng một lần, nhận nhà có 2 máy trở lên trước. Số giờ giảm, lãi mỗi giờ tăng. Nếu con số đó là 1 trên 10, đổi nghề khác, mất 6 triệu và 12 tuần. Học phí rẻ nhất đời.\n\nTừ đây là chặng giàu bền vững. Luật của Quân: lương lo sống, lãi nghề tay trái đi thẳng vào quỹ, đồ nghề hỏng thì trích từ doanh thu, không đụng tới quỹ.\n\nCuối năm 2, Quân có khoảng 178 triệu. Năm 5, khoảng 630 triệu. Năm 10, 1 tỷ 680 triệu, và cậu đã có thợ phụ chạy lịch, chủ không đi vẫn mang về 4 triệu mỗi tháng.\n\nGiờ là phép tính tự do. Mỗi năm Quân chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 67 triệu một năm, khoảng 5 triệu 6 mỗi tháng. Cộng 4 triệu từ nghề tay trái, ra 9 triệu 6, vượt vạch sống 9 triệu.\n\nĐó là tự do thật sự. Không phải nghỉ việc ngồi chơi. Là ngày tài sản tự trả được tiền sống, còn đi làm trở thành lựa chọn. Email 5 giờ chiều thứ Sáu có tới, bạn vẫn ngủ ngon.",
+      "bullets": [
+        "Thanh 12 tuần chia 4 chặng, sáng dần, kèm sổ tay của Quân:",
+        "TUẦN 1 ĐẾN 2: VẠCH SỐNG 9 TR · QUỸ DỰ PHÒNG 27 TR",
+        "TUẦN 3: ĐĂNG ZALO CHUNG CƯ · 5 NHÀ ĐẶT CỌC · RỒI MỚI MUA MÁY",
+        "TUẦN 4 ĐẾN 8: 20 MÁY x 150K · LÃI 2,4 TR / 40 GIỜ = 60K < LƯƠNG 80K/GIỜ",
+        "TUẦN 9 ĐẾN 12: 6/10 KHÁCH ĐẶT LẠI -> GÓI 3 THÁNG, ƯU TIÊN NHÀ 2 MÁY",
+        "Thẻ luật: LƯƠNG LO SỐNG · LÃI NGHỀ TAY TRÁI -> QUỸ · ĐỒ NGHỀ TRÍCH DOANH THU",
+        "Biểu đồ cột tài sản của Quân: NĂM 2: 178 TR · NĂM 5: 630 TR · NĂM 10: 1,68 TỶ",
+        "Phép tính tự do, hiện từng dòng: 1,68 TỶ x 4% = 67 TR/NĂM ≈ 5,6 TR/THÁNG · + NGHỀ TAY TRÁI CÓ THỢ PHỤ 4 TR · = 9,6 TR > VẠCH SỐNG 9 TR",
+        "Thẻ lớn: TỰ DO THẬT SỰ = TÀI SẢN TỰ TRẢ TIỀN SỐNG",
+        "Cảnh: chiều thứ Sáu, email HR hiện trên điện thoại, Quân vẫn thong thả"
+      ],
+      "quote": ""
+    }
+  ],
+  "outro": "Góc nhìn của Smart Penguin: tiết kiệm chỉ giúp bạn sống sót qua biến cố. Chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn. Nghề tay trái không làm Quân giàu. Thứ làm Quân giàu là 6 triệu mỗi tháng được đem đi làm việc, thay vì bị tiêu mất.\n\nTóm lại 5 việc. Một, tính vạch sống và gom quỹ dự phòng 3 tháng. Hai, nhận cọc trước, mua đồ nghề sau. Ba, chia lãi cho giờ làm, ghi sổ từng đồng. Bốn, lãi nghề tay trái đi thẳng vào quỹ, mức sống đứng yên. Năm, đích đến: tài sản tự trả được tiền sống.\n\nBà bán cơm sườn trước cổng khu công nghiệp chưa từng đọc sách tài chính. Bà chỉ làm một việc giản dị mỗi ngày, có nguồn thu của riêng mình, và chiều nào cũng có mặt ở công viên.\n\nGiờ làm lại phép tính đầu video: số dư chia cho tiền sống mỗi tháng, ra mấy? Và cái chân ghế thứ hai của bạn sẽ là gì? Viết nó xuống phần bình luận. Tuần này, đăng thử một bài nhận khách. Vậy thôi.",
+  "outro_points": [
+    "Tính vạch sống, quỹ dự phòng 3 tháng",
+    "Nhận cọc trước, mua đồ nghề sau",
+    "Chia lãi cho giờ làm, ghi sổ",
+    "Lãi nghề tay trái vào quỹ",
+    "Tài sản tự trả tiền sống"
+  ],
+  "pinned_comment": "Nếu có 5 triệu để mở nghề tay trái, bạn sẽ chọn nghề gì? Viết bên dưới nhé.",
+  "shorts": [
+    0,
+    2,
+    3
+  ],
+  "short_hooks": {
+    "0": "Số dư chia tiền sống mỗi tháng, ra mấy?",
+    "2": "Cùng lương 14 triệu: 730 triệu hay 1 tỷ 680?",
+    "3": "3 cái bẫy giết nghề tay trái lúc sắp có lãi"
+  },
+  "thumb_stat": "730TR VS 1,68 TỶ",
+  "thumb_text": "Cùng lương 14 triệu",
+  "thumb_tag": "NGHỀ TAY TRÁI",
+  "thumb_kicker": "Kinh doanh nhỏ hay làm thuê?",
+  "thumb_points": [],
+  "thumb_vs": [],
+  "thumb_before": null,
+  "thumb_after": null,
+  "label_style": "clean",
+  "art_style": "vector",
+  "brand_intro": "phu-thuy-B",
+  "music_level": 0.6
+}

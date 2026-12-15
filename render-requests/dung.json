@@ -1,8 +1,7 @@
 {
-  "script": "scripts/7-bi-quyet-nguoi-nhat-approved.json",
+  "script": "scripts/kinh-doanh-nho-vs-luong-approved.json",
   "visual": "long",
   "board": true,
-  "voice": "gemini:Ludo@kol",
-  "storyboard_ok": "15/12",
-  "note": "BẢN CHÍNH giọng Ludo lượt 3: 7 bí quyết, Trọng duyệt 15/12, thêm nhạc nổi lên sau intro (giọng giữ nguyên, lấy từ kho)"
+  "storyboard": true,
+  "note": "BẢNG PHÂN CẢNH: Kinh doanh nhỏ (vốn ít) so với làm thuê, 104 cảnh viết tay kiểu bản thử 1, chờ Trọng duyệt trước khi dựng, ngày 15/12"
 }
