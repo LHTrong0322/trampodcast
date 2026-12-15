@@ -60,6 +60,11 @@ mà không phải giải thích lại gì.
 - Viết tắt phổ thông dùng nguyên, không giải thích: FDV, DCA, TVL, VC, ETF, ATH, APY, TGE, DEX, CEX, KOL.
 - Cấm từ mồi scam: x100 chắc chắn, giveaway, gửi coin nhận lại, airdrop miễn phí, lãi đảm bảo.
 - Không hô hào mua bán.
+- KHÔNG GIỌNG PHÒNG THỦ (Trọng chốt 15/12: "lần sau các video cũng không được phòng thủ nữa nhé, cứ tự tin bung lụa";
+  "bỏ ví dụ minh hoạ mà nói luôn con số", "không cần phòng thủ quá, cứ tự tin mà chém gió + cook"). Lời đọc và chữ trên hình
+  nói thẳng, chắc giọng: "giờ đã thành hơn 5 tỷ đồng", không "giả định... có thể... ví dụ minh hoạ, không đảm bảo".
+  Bỏ cả kiểu "nếu lãi 10% một năm" (Trọng: "Bỏ hẳn"). `video_lint.py` và `board_long.py check` báo lỗi khi gặp cụm rào đón.
+  Từ cấm mồi scam ở trên vẫn giữ.
 - Câu "không phải lời khuyên đầu tư": KHÔNG đọc lên. Chỉ hiện chữ trên màn kết like + đăng ký (Trọng chốt lại 10/12).
   `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc. Mô tả YouTube: 1 dòng NHỎ ở cuối
   "Nội dung chia sẻ kiến thức, không phải lời khuyên đầu tư." (Trọng chốt lại 10/12 sau phản biện của AG; `publish_plan.py` tự thêm).
@@ -367,6 +372,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Video dài: bảng phân cảnh TAY `boards/<tên>.py` qua `board_long.py check` 0 lỗi, Trọng đã duyệt (Bước 2b) trước lượt dựng đầu tiên,
       dựng đúng bảng đã duyệt (`"board": true`).
 - [ ] Không đọc câu "không phải lời khuyên đầu tư".
+- [ ] Không giọng phòng thủ (ví dụ minh hoạ, giả định, không đảm bảo...): nói thẳng con số (Trọng 15/12).
 - [ ] Mọi số liệu có nguồn + ngày kéo, đã kéo lại trước khi dựng.
 - [ ] Lời đọc trong JSON khớp từng chữ bản Trọng duyệt; khung bản chính khớp bản nháp Trọng đã xem.
 - [ ] Chỉ commit file của việc này, có tiền tố [Claude]/[AG]; PHOI-HOP.md đã ghi kết quả thật.

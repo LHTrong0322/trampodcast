@@ -208,6 +208,29 @@ def hook_screen_issues(plan: dict) -> list[str]:
     return bad
 
 
+# Trọng 15/12 ("lần sau các video cũng không được phòng thủ nữa nhé, cứ tự tin bung lụa"):
+# không rào đón trong lời đọc và chữ trên hình, nói thẳng con số.
+HEDGE = re.compile(r"ví dụ minh h[oọ]ạ?|minh hoạ|minh họa|không (có gì )?đảm bảo|giả định|giả sử|chỉ mang tính|"
+                   r"chỉ là ví dụ|không ai biết trước|mang tính tham khảo", re.I)
+
+
+def hedge_issues(texts: list[str], where: str = "") -> list[str]:
+    """Câu rào đón (ví dụ minh hoạ, giả định, không đảm bảo...) trong lời đọc hoặc chữ trên hình."""
+    bad = []
+    for t in texts:
+        m = HEDGE.search(t or "")
+        if m:
+            bad.append(f"{where}giọng phòng thủ '{m.group(0)}' trong: {t[:80]!r}. Trọng 15/12: nói thẳng, tự tin, bỏ rào đón.")
+    return bad
+
+
+def plan_texts(plan: dict) -> list[str]:
+    out = [plan.get("hook", ""), plan.get("intro", ""), plan.get("outro", ""), plan.get("hook_screen", "")]
+    for s in plan.get("sections") or []:
+        out += [s.get("heading", ""), s.get("narration", "")] + [str(b.get("text", "")) for b in s.get("beats") or []]
+    return [t for t in out if t]
+
+
 def lint(plan: dict) -> list[str]:
     bad: list[str] = []
     secs = plan.get("sections") or []
@@ -251,6 +274,7 @@ def lint(plan: dict) -> list[str]:
     if not any(b.get("type") in ("chart", "race", "wma", "trend", "dow") for b in all_beats):
         bad.append("Cả video chưa có biểu đồ giá nào. Thêm ít nhất 1 hình 'race' hoặc 'chart' (giá thật của coin đang nói tới).")
     bad += layout_issues(all_beats)
+    bad += hedge_issues(plan_texts(plan))
     bad += variety_issues(plan)
     hook = plan.get("hook", "")
     m = re.search(r"\b(hai|ba|bốn|năm|sáu|[2-6])\s+câu hỏi", hook.lower())

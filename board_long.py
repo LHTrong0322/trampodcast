@@ -193,7 +193,10 @@ def check(plan: dict, board: list[dict]) -> list[str]:
     """Lỗi chặn dựng: file ảnh thiếu, cụm chữ "from" không tìm thấy (theo thứ tự), cụm "at" không có trong cảnh,
     quá 1 nhân vật penguin thân đen (body_colors)."""
     err = list(body_colors(board)[0])
+    import video_lint   # Trọng 15/12: không giọng phòng thủ trong lời đọc và chữ trên hình
+    err += video_lint.hedge_issues(video_lint.plan_texts(plan))
     for k, sh in enumerate(board, 1):
+        err += video_lint.hedge_issues([str(m.get("text", "")) for m in sh.get("mg", [])], f"cảnh {k}: ")
         for f in _files(sh):
             if not (ROOT / f).exists():
                 err.append(f"cảnh {k}: thiếu file {f}")

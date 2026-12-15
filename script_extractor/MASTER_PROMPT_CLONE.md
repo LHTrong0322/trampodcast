@@ -37,6 +37,8 @@ Trọng chốt 06/12/2026: video tiếng Anh được clone 100% sang tiếng Vi
    Số trong video gốc chỉ là gợi ý chủ đề, không dùng lại khi chưa kiểm.
 4. Theo đủ quy tắc kênh trong skill smart-penguin-video (thuật ngữ: insider, retail, unlock, revenue; giữ tiếng Anh
    cho từ chuyên ngành; không từ mồi scam; có câu "không phải lời khuyên đầu tư"; không dấu gạch dài).
+   KHÔNG giọng phòng thủ (Trọng 15/12): bỏ "ví dụ minh hoạ", "giả định", "không đảm bảo", "có thể đã",
+   nói thẳng con số và kết quả một cách tự tin.
 5. Short: giây 0 là highlight đắt nhất (số sốc, nghịch lý, kết luận bất ngờ), chữ trên hình tối đa 8 từ có số hoặc tên lớn,
    CẤM mở bằng tên tác giả hay lời chào, câu cuối nối về câu mở để loop, 20 đến 50 giây.
    Video dài: 15 giây đầu = hook + lời hứa cụ thể, lời chào 1 câu đặt SAU lời hứa, đổi hình mỗi 20 đến 30 giây.
