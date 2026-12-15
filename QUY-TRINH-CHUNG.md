@@ -27,6 +27,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
 7. Sửa lỗi nét đen lơ lửng trên đầu penguin khi đầu nghiêng (bản đồ méo hình phủ rộng hơn ảnh 10%). Test `tests/test_rig_head_edge.py`.
 8. Lịch: NVDA dài 12:00 T7 19/12 (YouTube + TikTok), Short Buffett 1 đến 15 mỗi ngày 18:00 từ 15/12. Xem `scripts/posts/`.
 9. Short cắt thẳng từ video dài: `short_cut.py` (dò mốc câu, cắt, logo, ảnh bìa) + kế hoạch `scripts/short-cuts/<tag>.json`. Xem Bước 7.
+10. Đồng bộ tiêu đề TikTok và YouTube (luật 15/12): tiêu đề / dòng đầu caption TikTok trên vidIQ phải giống hệt `youtube.title`, đổi tiêu đề YouTube phải cập nhật lại TikTok. Xem Bước 7.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -352,7 +353,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm.
 - Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
-- Đồng bộ TikTok (luật 12/12 Trọng chốt): LUÔN LUÔN đồng bộ TikTok (qua vidIQ, tài khoản `_000rBMsglcGS3J4706N717ICAW4au_F7cIu`, mã bài lưu vào `tiktok_vidiq_post` trong `scripts/posts/<tag>.state.json`) với MỌI thay đổi của YouTube (lên lịch mới cho cả video dài và Short, dời giờ, thay bản mới, xoá bài). AI nào không có kết nối vidIQ thì ghi ngay `CẦN CLAUDE` vào `PHOI-HOP.md` kèm mã bài + giờ mới và báo rõ cho Trọng.
+- Đồng bộ TikTok (luật 12/12, bổ sung đồng bộ tiêu đề 15/12 Trọng chốt): LUÔN LUÔN đồng bộ TikTok (qua vidIQ, tài khoản `_000rBMsglcGS3J4706N717ICAW4au_F7cIu`, mã bài lưu vào `tiktok_vidiq_post` trong `scripts/posts/<tag>.state.json`) với MỌI thay đổi của YouTube (lên lịch mới cho cả video dài và Short, đổi tiêu đề, dời giờ, thay bản mới, xoá bài). Tiêu đề (title) trên TikTok (dòng đầu tiên của `tiktok_caption` / tiêu đề bài đăng trên vidIQ) PHẢI giống hệt `youtube.title` đã chốt; khi sửa tiêu đề YouTube (`update_seo`), phải đồng bộ lại tiêu đề bên TikTok. AI nào không có kết nối vidIQ thì ghi ngay `CẦN CLAUDE` vào `PHOI-HOP.md` kèm mã bài + giờ mới / tiêu đề mới và báo rõ cho Trọng.
 - Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).
 
 CỬA KHUNG (10/12, Trọng siết lại chiều 10/12 sau bản nháp NVIDIA "quá tệ"): tin Telegram bản nháp ghi kết quả bot chấm khung. Mở đầu bằng
@@ -420,6 +421,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Lời đọc trong JSON khớp từng chữ bản Trọng duyệt; khung bản chính khớp bản nháp Trọng đã xem.
 - [ ] Chỉ commit file của việc này, có tiền tố [Claude]/[AG]; PHOI-HOP.md đã ghi kết quả thật.
 - [ ] Không đăng gì lên mạng xã hội khi chưa có lệnh.
+- [ ] Nếu có đặt lịch / sửa bài đăng: TikTok (vidIQ) đã đồng bộ giờ, video và tiêu đề (`youtube.title`) giống hệt YouTube (hoặc đã ghi `CẦN CLAUDE` vào `PHOI-HOP.md`).
 
 ## 12. Phụ lục kỹ thuật (Antigravity soạn 10/12, Claude đã đối chiếu code)
 
