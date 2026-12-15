@@ -117,3 +117,21 @@ def test_nhap_fingerprint_ignores_seo_fields(tmp_path):
     assert nhap.fingerprint(script) == fp
     script.write_text(json.dumps({"title": "y", "sections": [{"narration": "b"}]}), encoding="utf-8")
     assert nhap.fingerprint(script) != fp
+
+
+def test_assemble_rejects_weak_fluff_opener():
+    plan = {"title": "Thử", "hook": "Hôm nay chúng ta cùng tìm hiểu về tiết kiệm nhé bạn ơi.",
+            "sections": [{"heading": "Phần 1", "narration": " ".join([LONG_SENT] * 10)}]}
+    sents = HB.sentences(plan)
+    assert HB.assemble(sents, _item([[1, 8]])) is None
+    assert HB.assemble(sents, _item([[2, 8]])) is not None
+
+
+def test_filter_prefers_higher_hook_and_value_on_tie():
+    sents = HB.sentences(_plan())
+    c1 = {"headline": "Thấp", "ranges": [[2, 8]],
+          "scores": {"hook_3s": 8, "de_hieu": 9, "gia_tri": 8, "giu_chan": 9}}
+    c2 = {"headline": "Cao", "ranges": [[2, 8]], "gia_tri_mang_lai": "Công thức 50/30/20",
+          "scores": {"hook_3s": 9.5, "de_hieu": 8, "gia_tri": 9.5, "giu_chan": 9}}
+    kept = HB.filter_approved(sents, [c1, c2])
+    assert len(kept) == 1 and kept[0]["title"] == "Cao" and kept[0]["value"] == "Công thức 50/30/20"

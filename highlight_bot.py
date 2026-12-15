@@ -35,11 +35,17 @@ Hãy chọn tối đa {max_shorts} Short ĐÁNG XEM NHẤT. Mỗi Short là 1 ho
 ghép theo thứ tự tăng dần, tổng dài khoảng {min_sec:.0f} đến {max_sec:.0f} giây (mỗi câu khoảng 3 đến 6 giây).
 KHÔNG được viết chữ mới: chỉ chọn số câu.
 LUẬT BẮT BUỘC:
-1. Câu ĐẦU TIÊN của Short là hook mạnh (nỗi đau tiền bạc, nghịch lý, con số cụ thể, câu hỏi đánh thẳng vào người xem).
-   Cấm mở bằng lời chào, tên tác giả, câu dẫn kiểu "phần tiếp theo".
-2. Trọn vẹn 1 bài học hoặc 1 công thức áp dụng được ngay. Không nhảy cóc làm người xem ngơ ngác, không ngắt khi ý chưa xong.
-3. VÒNG LẶP: câu cuối nên nối được tự nhiên về câu mở để người xem xem lặp.
-4. Các Short không trùng câu với nhau.
+1. HOOK 3 GIÂY ĐẦU, ĐI THẲNG VÀO VẤN ĐỀ:
+   Câu ĐẦU TIÊN của Short phải đánh thẳng vào vấn đề (nỗi đau tiền bạc, nghịch lý, con số gây sốc, hoặc câu hỏi gắt đánh thẳng vào người xem).
+   Cấm mở bằng lời chào, tên tác giả, câu dẫn vòng vo ("hôm nay chúng ta...", "trong video này...", "như phần trước...").
+   Nếu đoạn gốc mở đầu vòng vo, HÃY BỎ QUA các câu dẫn thừa và bắt đầu cắt thẳng từ câu đắt nhất.
+2. KHÔNG VÒNG VO, GIỮ CHÂN TỚI CUỐI:
+   Loại bỏ câu đệm, câu chuyển ý dài dòng; mỗi câu nối tiếp phải đẩy mạch nội dung tiến lên, không nhảy cóc làm người xem ngơ ngác, không ngắt khi ý chưa xong.
+3. MANG LẠI GIÁ TRỊ RÕ RÀNG:
+   Xem hết Short, người xem PHẢI rút ra được ít nhất 1 giá trị cụ thể (1 bài học, 1 công thức hoặc quy tắc áp dụng được ngay, 1 con số đối chiếu, hoặc 1 sai lầm cần tránh).
+   Không chọn đoạn chỉ kể chuyện chung chung mà không có kết luận hoặc bài học rõ ràng.
+4. VÒNG LẶP: câu cuối nên nối được tự nhiên về câu mở để người xem xem lặp.
+5. Các Short không trùng câu với nhau.
 Trả JSON:
 {{
   "shorts": [
@@ -48,7 +54,8 @@ Trả JSON:
       "headline": "TIÊU ĐỀ HOOK TRÊN KHUNG (tối đa 8 từ)",
       "ranges": [[12, 18], [21, 23]],
       "scores": {{"hook_3s": 9, "de_hieu": 9, "gia_tri": 9, "giu_chan": 8.5}},
-      "ly_do_giu_chan": "Vì sao người xem lần đầu sẽ xem hết và thấy có giá trị"
+      "gia_tri_mang_lai": "1 câu ngắn: người xem nhận được bài học / công thức gì sau khi xem hết",
+      "ly_do_giu_chan": "Vì sao câu mở hút ngay 3 giây đầu và người xem lần đầu sẽ xem hết"
     }}
   ]
 }}"""
@@ -76,9 +83,26 @@ def est_seconds(text: str) -> float:
     return len(re.findall(r"\w+", text)) / WORDS_PER_SEC
 
 
+_WEAK_OPEN_RE = re.compile(
+    r"^\s*(chào\s+mừng|xin\s+chào|hôm\s+nay\s+chúng\s+ta|trong\s+video\s+này|ở\s+phần\s+này|"
+    r"như\s+(?:đã\s+)?nói\s+ở\s+phần\s+trước|tiếp\s+theo\s+là|phần\s+tiếp\s+theo)\b",
+    re.IGNORECASE,
+)
+
+
+def _has_weak_opener(first_sentence: str) -> bool:
+    return bool(_WEAK_OPEN_RE.search(first_sentence or ""))
+
+
 def _min_score(scores: dict) -> float:
     vals = [float(scores.get(k, 0) or 0) for k in ("hook_3s", "de_hieu", "gia_tri", "giu_chan")]
     return min(vals) if vals else 0.0
+
+
+def _rank_key(item: dict) -> tuple[float, float]:
+    scores = item.get("scores") or {}
+    hv = float(scores.get("hook_3s", 0) or 0) + float(scores.get("gia_tri", 0) or 0)
+    return (-_min_score(scores), -hv)
 
 
 def assemble(sents: list[dict], item: dict) -> dict | None:
@@ -95,7 +119,7 @@ def assemble(sents: list[dict], item: dict) -> dict | None:
             return None
         picked += [by_id[k] for k in range(a, b + 1)]
         last = b
-    if not picked:
+    if not picked or _has_weak_opener(picked[0]["text"]):
         return None
     text = " ".join(s["text"] for s in picked)
     dur = round(sum(est_seconds(s["text"]) for s in picked), 1)
@@ -103,13 +127,14 @@ def assemble(sents: list[dict], item: dict) -> dict | None:
         return None
     return {"text": text, "section": picked[0]["section"], "ids": [s["id"] for s in picked], "duration": dur,
             "title": str(item.get("headline") or picked[0]["heading"]).strip(), "slug": item.get("slug", ""),
-            "scores": item.get("scores") or {}, "why": item.get("ly_do_giu_chan", "")}
+            "scores": item.get("scores") or {}, "value": item.get("gia_tri_mang_lai", ""),
+            "why": item.get("ly_do_giu_chan", "")}
 
 
 def filter_approved(sents: list[dict], candidates: list[dict]) -> list[dict]:
-    """Chỉ giữ Short qua cửa từ 8 điểm ở cả 4 tiêu chí, đúng độ dài, không trùng câu với Short đã giữ."""
+    """Chỉ giữ Short qua cửa từ 8 điểm ở cả 4 tiêu chí, đúng độ dài, không mở vòng vo, không trùng câu với Short đã giữ."""
     kept, used = [], set()
-    ranked = sorted((c for c in candidates if isinstance(c, dict)), key=lambda c: -_min_score(c.get("scores") or {}))
+    ranked = sorted((c for c in candidates if isinstance(c, dict)), key=_rank_key)
     for item in ranked:
         if _min_score(item.get("scores") or {}) < PASS_SCORE:
             continue
