@@ -1,0 +1,99 @@
+{
+ "_ghi_chu": "6 Short Nvidia 15/12, cắt thẳng từ video dài full (run 49353259279 / prerelease style-test-1412). Số câu đếm từ 0 theo work/nvda-align.json (--spec hybrid-test/rig-nvda-full.json).",
+ "prefix": "nvda-short",
+ "shorts": [
+  {
+   "slug": "con-30-ngay-pha-san",
+   "title": "CÒN 30 NGÀY PHÁ SẢN\\NNVIDIA LÀM GÌ?",
+   "lines": [
+    [29, 36],
+    [47, 47]
+   ],
+   "part": "PHẦN 1",
+   "next": "",
+   "cover": {
+    "frame": 1,
+    "white": "30 NGÀY PHÁ SẢN",
+    "yellow": "NVIDIA LÀM GÌ?",
+    "label": "BÀI HỌC JENSEN HUANG"
+   }
+  },
+  {
+   "slug": "con-hao-cuda-10-nam",
+   "title": "BỊ CHÊ ĐỐT TIỀN 10 NĂM\\NTẠO ĐẾ CHẾ NGHÌN TỶ",
+   "lines": [
+    [54, 71],
+    [75, 75]
+   ],
+   "part": "PHẦN 2",
+   "next": "",
+   "cover": {
+    "frame": 2.1,
+    "white": "BỊ CHÊ ĐỐT TIỀN",
+    "yellow": "THÀNH CON HÀO AI",
+    "label": "BÍ MẬT CỦA NVIDIA"
+   }
+  },
+  {
+   "slug": "cu-sap-3-rui-ro-that",
+   "title": "NVIDIA MẤT 2,7 NGHÌN TỶ\\N3 RỦI RO PHẢI SOI",
+   "lines": [
+    [108, 124]
+   ],
+   "part": "PHẦN 3",
+   "next": "",
+   "cover": {
+    "frame": 0.6,
+    "white": "NVIDIA MẤT $2.7T",
+    "yellow": "3 RỦI RO PHẢI SOI",
+    "label": "CHECKLIST CỔ ĐÔNG"
+   }
+  },
+  {
+   "slug": "tu-co-toilet-den-nvidia",
+   "title": "TỪ CẬU BÉ CỌ TOILET\\NĐẾN ĐẾ CHẾ NVIDIA",
+   "lines": [
+    [2, 4],
+    [7, 20]
+   ],
+   "part": "PHẦN 4",
+   "next": "",
+   "cover": {
+    "frame": 2.85,
+    "white": "CẬU BÉ CỌ TOILET",
+    "yellow": "LẬP ĐẾ CHẾ NVIDIA",
+    "label": "KHỞI NGHIỆP TỪ $40K"
+   }
+  },
+  {
+   "slug": "dat-ten-gpu-ha-guc-3dfx",
+   "title": "ĐẶT TÊN CHO CẢ NGÀNH\\NHẠ GỤC ĐỐI THỦ SỐ 1",
+   "lines": [
+    [37, 46]
+   ],
+   "part": "PHẦN 5",
+   "next": "",
+   "cover": {
+    "frame": 1.6,
+    "white": "ĐẶT TÊN CHO NGÀNH",
+    "yellow": "HẠ GỤC ĐỐI THỦ",
+    "label": "CHIẾN LƯỢC GPU"
+   }
+  },
+  {
+   "slug": "hai-lan-sap-50-song-chatgpt",
+   "title": "2 LẦN SẬP HƠN 50%\\NTRƯỚC KHI LÊN 5,8 NGHÌN TỶ",
+   "lines": [
+    [77, 105]
+   ],
+   "part": "PHẦN 6",
+   "next": "",
+   "cover": {
+    "frame": 6.1,
+    "white": "2 LẦN CHIA ĐÔI",
+    "yellow": "ĂN TRỌN SÓNG AI",
+    "label": "BÀI HỌC SỐNG SÓT"
+   }
+  }
+ ]
+}
