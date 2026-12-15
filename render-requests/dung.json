@@ -1,1 +1,1 @@
-{"script": "scripts/7-bi-quyet-nguoi-nhat-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH sửa 15/12: 7 bí quyết, bỏ chỗ phòng thủ, nói thẳng hơn 5 tỷ đồng, cảnh 104 và 123 đổi chữ. Chờ Trọng duyệt rồi dựng giọng Ludo."}
+{"script": "scripts/7-bi-quyet-nguoi-nhat-approved.json", "visual": "long", "board": true, "voice": "gemini:Ludo@kol", "storyboard_ok": "15/12", "note": "BẢN CHÍNH giọng Ludo lượt 2: 7 bí quyết, bảng Trọng duyệt lại 15/12 (bỏ giọng phòng thủ), nhạc nền nhỏ hơn, sửa nét đầu penguin"}
