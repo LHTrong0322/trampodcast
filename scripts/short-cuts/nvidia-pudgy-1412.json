@@ -1,6 +1,7 @@
 {
  "_ghi_chu": "6 Short Nvidia 15/12, cắt thẳng từ video dài full (run 49353259279 / prerelease style-test-1412). Số câu đếm từ 0 theo work/nvda-align.json (--spec hybrid-test/rig-nvda-full.json).",
  "prefix": "nvda-short",
+ "aspect": "16:9",
  "shorts": [
   {
    "slug": "con-30-ngay-pha-san",

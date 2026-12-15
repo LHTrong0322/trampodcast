@@ -24,7 +24,9 @@ type Mg = {type: string; t: number; out?: number; [k: string]: any};
 type Grade = {t: number; sat: number; bright: number};
 type Shot = {start: number; dur: number; kind: 'scene' | 'board' | 'video'; set?: string; bg?: string; video?: string;
   push?: {x: number; y: number; z: number}; grade?: Grade[]; flash?: number[]; chars?: Char[]; props?: Prop[]; mg?: Mg[]};
-export type RigTestProps = {fps: number; width: number; height: number; duration: number; audio?: string; amp?: number[]; shots: Shot[]};
+type SubCue = {start: number; end: number; text: string};
+export type RigTestProps = {fps: number; width: number; height: number; duration: number; audio?: string; amp?: number[];
+  shots: Shot[]; subtitles?: SubCue[]};
 
 const useT = () => {
   const f = useCurrentFrame();
@@ -390,7 +392,10 @@ const ShotView: React.FC<{s: Shot; W: number; H: number; amp: number[]; idx: num
 export const RigTest: React.FC<RigTestProps> = (p) => {
   useFonts();
   const {width: W, height: H} = useVideoConfig();
+  const f = useCurrentFrame();
+  const t = f / p.fps;
   const amp = p.amp ?? [];
+  const sub = p.subtitles?.find((c) => t >= c.start && t < c.end);
   return (
     <AbsoluteFill style={{background: PAPER}}>
       {p.shots.map((s, i) => (
@@ -398,6 +403,13 @@ export const RigTest: React.FC<RigTestProps> = (p) => {
           <ShotView s={s} W={W} H={H} amp={amp} idx={i} />
         </Sequence>
       ))}
+      {sub ? (
+        <div style={{position: 'absolute', left: 80, right: 80, bottom: 44, textAlign: 'center', pointerEvents: 'none'}}>
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 48, lineHeight: 1.2, color: '#FFFFFF',
+            WebkitTextStroke: '10px #000000', paintOrder: 'stroke fill',
+            textShadow: '0 3px 6px rgba(0,0,0,0.85)'}}>{sub.text}</span>
+        </div>
+      ) : null}
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
     </AbsoluteFill>
   );

@@ -328,8 +328,32 @@ def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn
     if plan.get("music_level") is not None:   # Trọng 15/12: chỉnh độ to nhạc nền (1 = chuẩn, 0.6 = nhỏ hơn)
         base["music_level"] = float(plan["music_level"])
     base.update({k: v for k, v in (head or {}).items() if k != "shots"})
-    base.update({"duration": round(duration, 2), "shots": head_shots + out_shots})
+    all_shots = head_shots + out_shots
+    base.update({"duration": round(duration, 2), "shots": all_shots})
+    if plan.get("subtitles", True):
+        base["subtitles"] = _build_subtitles(all_shots)
     return base
+
+
+def _build_subtitles(shots: list[dict]) -> list[dict]:
+    """Tạo phụ đề từng cụm ngắn (kiểu Short Be Vietnam Pro ExtraBold) theo mốc từng cảnh."""
+    import short_cut as SC
+    cues: list[dict] = []
+    for sh in shots:
+        if sh.get("kind") == "video":
+            continue
+        line = " ".join(str(sh.get("line") or "").split())
+        if not line:
+            continue
+        cs = SC.chunks(line)
+        tot = sum(len(c.split()) for c in cs) or 1
+        t = float(sh["start"])
+        dur = float(sh["dur"])
+        for c in cs:
+            d = dur * len(c.split()) / tot
+            cues.append({"start": round(t, 3), "end": round(t + d, 3), "text": c})
+            t += d
+    return cues
 
 
 def chapters(plan: dict, heard: list, duration: float) -> list[tuple[float, str]]:

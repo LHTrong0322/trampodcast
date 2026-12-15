@@ -40,7 +40,14 @@ SUB_MARGIN_V = 1430   # mép trên dòng phụ đề (phụ đề ép 1 dòng, k
 BRAND_Y = 1528        # mép trên thanh logo
 NEXT_MARGIN_V = 200   # dòng "XEM PHẦN 2" ở đáy, 3,5 giây cuối
 FG_Y = 560            # khung hình 4:3 sắc nét đặt giữa, cao 810
+FG_169_H = 608        # khung hình 16:9 đủ chiều ngang (không cắt hai mép), cao 608
+FG_169_Y = 661        # đặt giữa khoảng trống (Title ~450, Sub 1430)
 PRE, POST = 0.12, 0.30   # lấy hụt trước câu đầu và dư sau câu cuối (giây)
+
+
+def _fg_geom(aspect: str = "4:3") -> tuple[int, int]:
+    """Trả về (y, h) của khung hình sắc nét trên nền 1080x1920."""
+    return (FG_169_Y, FG_169_H) if aspect == "16:9" else (FG_Y, 810)
 
 
 # ---------------------------------------------------------------- 1) dò mốc câu
@@ -283,6 +290,7 @@ class Cutter:
         # câu đọc trùng màn chuyển chương của video dài: lấy hình từ chỗ khác (câu -> giây bắt đầu hình)
         self.vid = {int(k): float(v) for k, v in plan.get("video_from", {}).items()}
         self.prefix = plan.get("prefix", "short")
+        self.aspect = plan.get("aspect", "4:3")
         out.mkdir(parents=True, exist_ok=True)
 
     def text_of(self, i: int) -> str:
@@ -348,8 +356,10 @@ class Cutter:
                    f"afade=t=out:st={d - 0.12:.3f}:d=0.12[a{n}];")
         fc += "".join(f"[v{n}][a{n}]" for n in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[cv][ca];"
         # nền: chính hình đó phóng to, làm mờ, tối đi; giữa: khung 4:3 sắc nét; rồi chữ (ass) và logo kênh
+        fg_y, fg_h = _fg_geom(self.aspect)
+        fg_f = f"scale=1080:{fg_h}:flags=lanczos" if self.aspect == "16:9" else f"crop=ih*4/3:ih,scale=1080:{fg_h}:flags=lanczos"
         fc += ("[cv]split[x][y];[x]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.28:saturation=0.8[bg];"
-               f"[y]crop=ih*4/3:ih,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:{FG_Y},"
+               f"[y]{fg_f}[fg];[bg][fg]overlay=0:{fg_y},"
                f"ass={ass}:fontsdir={FONTS}[t];[t][{bi}:v]overlay={(1080 - bw) // 2}:{BRAND_Y}:shortest=1,format=yuv420p[ov]")
         out = self.out / f"{self.prefix}-{k:02d}-{slug}-9x16.mp4"
         cmd += ["-filter_complex", fc, "-map", "[ov]", "-map", "[ca]", "-r", "30", "-c:v", "libx264", "-preset", "medium",
@@ -421,35 +431,40 @@ def _short_file(shorts: Path, prefix: str, n: int) -> Path:
     return next(shorts.glob(f"{prefix}-{n:02d}-*-9x16.mp4"))
 
 
-def cover_frame(frame, n: int, shorts: Path, prefix: str, video: Path | None, tmp: Path) -> Image.Image:
-    """frame là số k (có thể lẻ, ví dụ 2.35): chia Short thành 6 khúc, lấy hình giữa khúc k, cắt vùng 4:3 sắc nét.
+def cover_frame(frame, n: int, shorts: Path, prefix: str, video: Path | None, tmp: Path, aspect: str = "4:3") -> Image.Image:
+    """frame là số k (có thể lẻ, ví dụ 2.35): chia Short thành 6 khúc, lấy hình giữa khúc k, cắt vùng sắc nét.
     Hoặc "L<giây>:<x>": lấy thẳng từ video dài ở giây đó, cắt 4:3 rộng bằng chiều cao từ toạ độ x."""
+    fg_y, fg_h = _fg_geom(aspect)
     if isinstance(frame, str) and frame.startswith("L"):
         if not video:
             raise SystemExit(f"Short {n}: khung {frame} lấy từ video dài, cần --video")
         t, x = frame[1:].split(":")
-        im = _grab(video, float(t), tmp); x = int(x); h = im.height; w = h * 4 // 3
-        return im.crop((x, 0, x + w, h)).resize((1080, 810), Image.LANCZOS)
+        im = _grab(video, float(t), tmp); x = int(x); h = im.height
+        if aspect == "16:9":
+            return im.resize((1080, fg_h), Image.LANCZOS)
+        w = h * 4 // 3
+        return im.crop((x, 0, x + w, h)).resize((1080, fg_h), Image.LANCZOS)
     f = _short_file(shorts, prefix, n)
-    return _grab(f, _media_dur(f) * (float(frame) - 0.5) / 6, tmp).crop((0, FG_Y, 1080, FG_Y + 810))
+    return _grab(f, _media_dur(f) * (float(frame) - 0.5) / 6, tmp).crop((0, fg_y, 1080, fg_y + fg_h))
 
 
 def make_cover(n: int, cv: dict, art: Image.Image, brand: Path, out: Path) -> Path:
     """cv: {"frame", "white" (dòng trắng, có thể rỗng), "yellow" (dòng vàng hook), "label" (nhãn đỏ)}; xuống dòng bằng \\n."""
     l1, l2, tag = cv.get("white", ""), cv["yellow"], cv["label"]
+    ah = art.height
     bg = art.resize((2560, 1920), Image.LANCZOS)
     bg = bg.crop(((2560 - W) // 2, 0, (2560 - W) // 2 + W, H)).filter(ImageFilter.GaussianBlur(30))
     bg = Image.blend(bg, Image.new("RGB", (W, H), (8, 6, 20)), 0.55).convert("RGBA")
-    z = art.resize((int(1080 * 1.08), int(810 * 1.08)), Image.LANCZOS)   # phóng nhẹ 8% vào giữa
-    z = z.crop(((z.width - 1080) // 2, (z.height - 810) // 2, (z.width - 1080) // 2 + 1080, (z.height - 810) // 2 + 810))
-    PY = 700
+    z = art.resize((int(1080 * 1.08), int(ah * 1.08)), Image.LANCZOS)   # phóng nhẹ 8% vào giữa
+    z = z.crop(((z.width - 1080) // 2, (z.height - ah) // 2, (z.width - 1080) // 2 + 1080, (z.height - ah) // 2 + ah))
+    PY = 700 + (810 - ah) // 2
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).rectangle((0, PY - 10, W, PY + 820), fill=YELLOW + (150,))
+    ImageDraw.Draw(glow).rectangle((0, PY - 10, W, PY + ah + 10), fill=YELLOW + (150,))
     bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(26)))
     bg.paste(z, (0, PY))
     d = ImageDraw.Draw(bg)
     d.rectangle((0, PY - 8, W, PY), fill=YELLOW)
-    d.rectangle((0, PY + 810, W, PY + 818), fill=YELLOW)
+    d.rectangle((0, PY + ah, W, PY + ah + 8), fill=YELLOW)
     top = Image.new("RGBA", (W, PY), (0, 0, 0, 0))   # vùng chữ trên: tối thêm cho dễ đọc
     td = ImageDraw.Draw(top)
     for y in range(PY):
@@ -505,6 +520,7 @@ def make_cover(n: int, cv: dict, art: Image.Image, brand: Path, out: Path) -> Pa
 def cmd_cover(a):
     plan = json.loads(Path(a.plan).read_text(encoding="utf-8"))
     prefix, only = plan.get("prefix", "short"), _only(a.only)
+    aspect = plan.get("aspect", "4:3")
     brand = Path(a.brand)
     if not brand.exists():
         make_brand(brand, Path(a.avatar))
@@ -513,7 +529,7 @@ def cmd_cover(a):
             cv = sh.get("cover")
             if not cv or (only and n not in only):
                 continue
-            art = cover_frame(cv.get("frame", 3), n, Path(a.shorts), prefix, Path(a.video) if a.video else None, Path(td))
+            art = cover_frame(cv.get("frame", 3), n, Path(a.shorts), prefix, Path(a.video) if a.video else None, Path(td), aspect=aspect)
             print(make_cover(n, cv, art, brand, Path(a.out) / f"{prefix}-{n:02d}-thumb.jpg"))
 
 

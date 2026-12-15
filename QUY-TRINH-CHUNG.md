@@ -28,6 +28,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
 8. Lịch: NVDA dài 12:00 T7 19/12 (YouTube + TikTok), Short Buffett 1 đến 15 mỗi ngày 18:00 từ 15/12. Xem `scripts/posts/`.
 9. Short cắt thẳng từ video dài: `short_cut.py` (dò mốc câu, cắt, logo, ảnh bìa) + kế hoạch `scripts/short-cuts/<tag>.json`. Xem Bước 7.
 10. Đồng bộ tiêu đề TikTok và YouTube (luật 15/12): tiêu đề / dòng đầu caption TikTok trên vidIQ phải giống hệt `youtube.title`, đổi tiêu đề YouTube phải cập nhật lại TikTok. Xem Bước 7.
+11. Vietsub video dài (Trọng chốt 15/12): `board_long.py` + `RigTest.tsx` tự gắn phụ đề phong cách Short (`Be Vietnam Pro ExtraBold`, chữ trắng viền đen, chia cụm ngắn 1 dòng ở cạnh dưới) cho mọi video dài mới (tắt bằng `"subtitles": false`). Short cắt từ video dài có thể bật `"aspect": "16:9"` trong plan để giữ 100% chiều ngang.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
