@@ -1,313 +1,268 @@
 # Bảng phân cảnh: Bài Toán Tài Chính: Kinh Doanh Nhỏ (vốn ít) So Với làm thuê (nhận lương)
 
-104 cảnh. Mỗi cảnh: câu nói nó phủ, bối cảnh, nhân vật, chữ.
+89 cảnh. Mỗi cảnh: câu nói nó phủ, bối cảnh, nhân vật, chữ.
 
-**#1** (board, bảng giấy): Cùng lương 14 triệu. 10 năm sau, Hiếu có 730 triệu, Quân có 1 tỷ 680.
-- nhân vật: accountant_calculator_sky, aircon_tech_wave_yellow · đồ vật: không · chữ: Cùng lương 14 triệu | 730 triệu | 1.680 triệu
+**#1** (scene, factory_gate): Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 31 triệu/tháng
 
-**#2** (scene, home): Khác nhau ở một nghề tay trái cuối tuần.
-- nhân vật: aircon_tech_ladder_yellow · đồ vật: prop_ac_cleaning_kit · chữ: không
+**#2** (board, bảng giấy): Cậu kỹ sư ăn cơm của bà mỗi sáng lương 25 triệu, mất việc là trụ được đúng 6 tuần.
+- nhân vật: grandma_rice_ribs_peach, engineer_laptop_silver · đồ vật: không · chữ: 31 triệu | 25 triệu | MẤT VIỆC: 6 TUẦN
 
-**#3** (board, bảng giấy): Hết video bạn sẽ có lộ trình từ vài triệu vốn tới tự do thật sự.
-- nhân vật: point · đồ vật: không · chữ: Vài triệu vốn | TỰ DO THẬT SỰ
+**#3** (board, bảng giấy): Bà làm được một phép tính mà người làm công không bao giờ làm được.
+- nhân vật: calculator · đồ vật: không · chữ: PHÉP TÍNH | Người làm công không làm được
 
-**#4** (video, intro-phu-thuy-B-16x9): Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.
+**#4** (board, bảng giấy): Hết video bạn sẽ có phép tính đó, và lộ trình từ một xe cơm tới tự do thật sự.
+- nhân vật: point · đồ vật: không · chữ: Một xe cơm | TỰ DO THẬT SỰ
 
-**#5** (scene, factory_gate): Trước cổng khu công nghiệp có một bà bán cơm sườn.
-- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: không
+**#5** (video, intro-phu-thuy-B-16x9): Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.
 
-**#6** (scene, factory_gate): 5 giờ sáng đã nướng sườn, áo dính mỡ, tay đầy vết bỏng.
-- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 5:00
+**#6** (scene, factory_gate): 5 giờ sáng, bà Ba đã nướng sườn. Áo dính mỡ, tay đầy vết bỏng.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 5:00 | Áo dính mỡ, tay bỏng
 
-**#7** (scene, park): Nhưng 1 giờ trưa bà dọn hàng, chiều ra công viên tập thể dục với hội chị em.
+**#7** (scene, factory_shift_entrance): Công nhân đi ca ngang qua, ai cũng nghĩ bà vất vả.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Ai cũng nghĩ bà vất vả
+
+**#8** (scene, park): Họ không biết 1 giờ trưa bà dọn hàng, chiều ra công viên tập thể dục với hội chị em,
 - nhân vật: grandma_exercise_peach · đồ vật: không · chữ: 13:00
 
-**#8** (board, bảng giấy): Và mỗi tháng bà cất đi nhiều hơn lương cô công chức phường đi ngang mua cơm.
-- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Bà cơm sườn | Lương công chức phường | >
+**#9** (board, bảng giấy): và trong cuốn sổ của bà là một con số cả khu trọ chưa ai đoán được.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: kakeibo_notebook · chữ: ?
 
-**#9** (scene, office): Còn cậu kỹ sư phần mềm khách quen của bà, lương 25 triệu,
-- nhân vật: engineer_laptop_silver · đồ vật: không · chữ: Lương 25 triệu
+**#10** (scene, set_factory_floor): Năm năm trước, bà Ba còn là công nhân may trong chính khu công nghiệp đó, lương 7 triệu.
+- nhân vật: không · đồ vật: time_clock · chữ: Công nhân may | Lương 7 triệu
 
-**#10** (board, bảng giấy): đang góp căn chung cư 12 triệu một tháng.
-- nhân vật: engineer_laptop_silver · đồ vật: house · chữ: Góp nhà 12 triệu/tháng
+**#11** (board, bảng giấy): Giờ bà kiếm hơn cả cậu kỹ sư lương 25 triệu.
+- nhân vật: grandma_rice_ribs_peach, engineer_laptop_silver · đồ vật: không · chữ: 7 triệu | 31 triệu | Hơn lương kỹ sư 25 triệu
 
-**#11** (board, bảng giấy): Mất việc hôm nay, cậu trụ được đúng 6 tuần.
-- nhân vật: engineer_laptop_silver · đồ vật: calendar · chữ: 6 TUẦN
+**#12** (board, bảng giấy): Và có một sự thật khó nghe mình để dành cho bạn: lý do phần lớn người mở hàng như bà dẹp xe trước tháng thứ 6.
+- nhân vật: think · đồ vật: không · chữ: SỰ THẬT KHÓ NGHE | Dẹp xe trước tháng 6
 
-**#12** (board, bảng giấy): Hết video bạn sẽ hiểu vì sao. Và có hai thứ mình để dành cho bạn:
-- nhân vật: explain · đồ vật: không · chữ: 2 thẻ: thứ để dành cho bạn
-
-**#13** (board, bảng giấy): cái bẫy thứ ba, lý do phần lớn nghề tay trái chết đúng lúc sắp có lãi,
-- nhân vật: warn · đồ vật: warning_sign · chữ: Bẫy thứ 3
-
-**#14** (board, bảng giấy): và một sự thật khó nghe ở gần cuối.
-- nhân vật: think · đồ vật: không · chữ: SỰ THẬT KHÓ NGHE
-
-**#15** (board, bảng giấy): Thực trạng: cả nhà đứng trên một cái ghế một chân
+**#13** (board, bảng giấy): Thực trạng: cả nhà đứng trên một cái ghế một chân
 - nhân vật: không · đồ vật: không · chữ: PHẦN 1/5: Thực trạng: cả nhà đứng trên một cái ghế một chân
 
-**#16** (board, bảng giấy): Làm phép tính này ngay: số dư tài khoản chia cho tiền sống mỗi tháng.
-- nhân vật: calculator · đồ vật: không · chữ: Số dư tài khoản | ÷ tiền sống mỗi tháng
+**#14** (scene, office): Bắt đầu với cậu kỹ sư. Lương 25 triệu, nghe là mơ ước.
+- nhân vật: engineer_laptop_silver · đồ vật: không · chữ: Lương 25 triệu
 
-**#17** (board, bảng giấy): Ra mấy? Phần lớn người đi làm ra con số dưới 3.
-- nhân vật: think · đồ vật: không · chữ: < 3
+**#15** (board, bảng giấy): Góp căn chung cư 12 triệu. Ăn uống, xăng xe, tiền học của con 11 triệu. Cuối tháng còn đúng 2 triệu, với điều kiện không ai ốm, xe không hỏng.
+- nhân vật: engineer_laptop_silver · đồ vật: không · chữ: Góp nhà 12 triệu | Ăn, xăng, học phí con 11 triệu | 2 triệu
 
-**#18** (board, bảng giấy): Nghĩa là cả nhà đang đứng trên một cái ghế chỉ có một chân, và cái chân đó là phiếu lương.
+**#16** (board, bảng giấy): Cả nhà đang đứng trên một cái ghế chỉ có một chân, và cái chân đó là phiếu lương.
 - nhân vật: point · đồ vật: prop_family_one_leg_chair · chữ: Chân ghế = phiếu lương
 
-**#19** (board, bảng giấy): Mở bảng chi tiêu của người lương 14 triệu. Tiền nhà 3 triệu rưỡi. Ăn uống 4 triệu. Xăng, điện thoại, điện nước 1 triệu rưỡi. Hiếu hỉ, gửi về quê 1 triệu.
-- nhân vật: clipboard · đồ vật: không · chữ: Tiền nhà 3,5 triệu | Ăn uống 4 triệu | Xăng, điện thoại, điện nước 1,5 triệu | Hiếu hỉ, gửi quê 1 triệu
+**#17** (board, bảng giấy): Rồi 5 giờ chiều thứ Sáu, email từ HR: công ty tái cấu trúc.
+- nhân vật: engineer_laptop_silver · đồ vật: prop_phone_friday_layoff_email · chữ: Công ty tái cấu trúc
 
-**#20** (board, bảng giấy): Dư 4 triệu, với điều kiện tháng đó không ai ốm, xe không hỏng.
-- nhân vật: sweat · đồ vật: không · chữ: 4 triệu
+**#18** (scene, home): Tuần đầu, cậu sửa CV. Tuần thứ tư, gửi 30 chỗ, chưa ai trả lời.
+- nhân vật: engineer_laptop_silver · đồ vật: job_application_stack · chữ: Tuần 1 | Tuần 4: 30 hồ sơ, 0 trả lời
 
-**#21** (board, bảng giấy): Rồi 5 giờ chiều thứ Sáu, email từ HR: công ty tái cấu trúc.
-- nhân vật: accountant_calculator_sky · đồ vật: prop_phone_friday_layoff_email · chữ: Công ty tái cấu trúc
+**#19** (board, bảng giấy): Tuần thứ sáu, tiền góp nhà tới hạn, cậu mở app vay tiêu dùng.
+- nhân vật: engineer_laptop_silver · đồ vật: rent_envelope · chữ: Mở app vay tiêu dùng
 
-**#22** (scene, home): Tuần đầu, bạn sửa CV. Tuần thứ tư, gửi 30 chỗ, 2 chỗ hẹn phỏng vấn, chưa ai trả lời.
-- nhân vật: accountant_layoff_box_sky · đồ vật: job_application_stack · chữ: Tuần 1 | Tuần 4: 30 hồ sơ, 2 hẹn
-
-**#23** (board, bảng giấy): Tuần thứ tám, quỹ dự phòng cạn, tiền nhà tới hạn, bạn mở app vay tiêu dùng.
-- nhân vật: accountant_layoff_box_sky · đồ vật: wallet_empty, rent_envelope · chữ: Mở app vay tiêu dùng
-
-**#24** (board, bảng giấy): Bạn không lười. Bạn chỉ có đúng một chân ghế.
+**#20** (board, bảng giấy): Cậu không lười. Cậu chỉ có đúng một chân ghế.
 - nhân vật: sad · đồ vật: prop_family_one_leg_chair · chữ: Chỉ có một chân ghế
 
-**#25** (board, bảng giấy): Còn nếu không bị cắt? Lương tăng 8 đến 10% một năm là đẹp, thêm hơn 1 triệu.
+**#21** (board, bảng giấy): Còn nếu không bị cắt? Lương tăng 8 đến 10% một năm là đẹp.
 - nhân vật: chart_up · đồ vật: không · chữ: +8 đến 10%
 
-**#26** (board, bảng giấy): Tiền nhà, học phí, giá chợ còn chạy nhanh hơn. Cày thêm giờ, lương nhích lên, tiêu cũng nhích theo.
-- nhân vật: chart_down · đồ vật: house, calendar · chữ: Chi phí chạy nhanh hơn
+**#22** (board, bảng giấy): Giá nhà, học phí, giá chợ còn chạy nhanh hơn.
+- nhân vật: chart_down · đồ vật: house, rising_grocery_prices · chữ: Chi phí chạy nhanh hơn
 
-**#27** (board, bảng giấy): Như chạy trên máy chạy bộ: mồ hôi ướt áo mà vẫn đứng yên chỗ cũ.
+**#23** (board, bảng giấy): Cày thêm giờ, lương nhích lên, tiêu cũng nhích theo.
+- nhân vật: sweat · đồ vật: pay_and_spend_rising_together · chữ: Tiêu cũng nhích theo
+
+**#24** (board, bảng giấy): Như chạy trên máy chạy bộ: mồ hôi ướt áo mà vẫn đứng yên chỗ cũ.
 - nhân vật: facepalm · đồ vật: prop_treadmill_office_penguin · chữ: không
 
-**#28** (board, bảng giấy): Người kỷ luật nhất, để dành đều 4 triệu mỗi tháng suốt 10 năm, cuối cùng có khoảng 730 triệu.
-- nhân vật: accountant_calculator_sky · đồ vật: savings_book · chữ: 730 triệu
+**#25** (board, bảng giấy): Và cái trần đó do người khác đặt. Lương bao nhiêu, nghỉ ngày nào, con ốm có được ở nhà không, sếp quyết.
+- nhân vật: engineer_laptop_silver · đồ vật: employer_controlled_paycheck · chữ: Lương, ngày nghỉ, con ốm | SẾP QUYẾT
 
-**#29** (board, bảng giấy): Đáng nể. Nhưng mọi đồng vẫn đến từ một nguồn: 10 giờ mỗi ngày bạn bán cho công ty.
-- nhân vật: explain · đồ vật: clock · chữ: 10 giờ mỗi ngày bán cho công ty
+**#26** (scene, factory_gate): Bà Ba thì khác. Bà tự đặt trần cho mình.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Bà tự đặt trần
 
-**#30** (scene, factory_gate): Bà bán cơm sườn thì khác: bà có chân ghế thứ hai.
-- nhân vật: grandma_rice_ribs_peach · đồ vật: prop_family_two_leg_chair · chữ: không
+**#27** (board, bảng giấy): Lối ra: bài toán của bà Ba
+- nhân vật: không · đồ vật: không · chữ: PHẦN 2/5: Lối ra: bài toán của bà Ba
 
-**#31** (board, bảng giấy): Lối ra: chân ghế thứ hai bằng một nghề tay trái
-- nhân vật: không · đồ vật: không · chữ: PHẦN 2/5: Lối ra: chân ghế thứ hai bằng một nghề tay trái
+**#28** (board, bảng giấy): Mở cuốn sổ của bà Ba ra. Vốn ban đầu 15 triệu:
+- nhân vật: grandma_rice_ribs_peach · đồ vật: kakeibo_notebook · chữ: 15 triệu vốn
 
-**#32** (board, bảng giấy): Bạn đang nghĩ: kinh doanh thì cần vốn, cần ý tưởng lớn. Sai.
-- nhân vật: think · đồ vật: không · chữ: Cần vốn, cần ý tưởng lớn? | SAI
+**#29** (board, bảng giấy): xe đẩy, bếp than, nồi cơm lớn, 30 cái ghế nhựa.
+- nhân vật: clipboard · đồ vật: không · chữ: Xe đẩy | Bếp than | Nồi cơm lớn | 30 ghế nhựa
 
-**#33** (board, bảng giấy): Đây không phải Shark Tank. Chân ghế thứ hai là một nghề tay trái nhỏ, vốn vài triệu, khách là người quanh bạn.
-- nhân vật: point · đồ vật: prop_family_two_leg_chair · chữ: Vốn vài triệu, khách quanh bạn
+**#30** (board, bảng giấy): Không mặt bằng, không bảng hiệu, không vay ai đồng nào.
+- nhân vật: cool · đồ vật: không · chữ: Không mặt bằng, không bảng hiệu | 0Đ VAY
 
-**#34** (board, bảng giấy): Làm hỏng mất 8 triệu tiền đồ nghề là học phí. Vay 1 tỷ mở quán cà phê mà hỏng là mất nhà. Nhỏ chính là lớp áo giáp.
-- nhân vật: explain · đồ vật: maintenance_tools, house · chữ: NHỎ = ÁO GIÁP
+**#31** (scene, factory_gate): Mỗi sáng bà bán 120 phần, 30 nghìn một phần: 3 triệu 6.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 120 phần x 30K | = 3,6 triệu
 
-**#35** (board, bảng giấy): 4 kiểu nghề tay trái dễ vào nhất.
-- nhân vật: clipboard · đồ vật: không · chữ: 4 thẻ: kiểu nghề tay trái
+**#32** (board, bảng giấy): Trừ sườn, gạo, rau, nước mắm 2 triệu. Trừ than, ga, hộp xốp 150 nghìn. Trả cô phụ 250 nghìn. Còn 1 triệu 2 mỗi ngày.
+- nhân vật: calculator · đồ vật: không · chữ: Nguyên liệu: 2 triệu | Than, ga, hộp: 150K | Cô phụ: 250K | 1.2 triệu/ngày
 
-**#36** (scene, home): Một, sửa và vệ sinh: máy lạnh, máy giặt, xe đạp điện, vốn 5 đến 10 triệu.
-- nhân vật: aircon_tech_ladder_yellow · đồ vật: không · chữ: 1. Sửa, vệ sinh: vốn 5 đến 10 triệu
+**#33** (board, bảng giấy): Bán 26 ngày, bà lãi 31 triệu một tháng.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 31 triệu/tháng
 
-**#37** (board, bảng giấy): Hai, làm online: thiết kế Canva cho shop, chỉnh ảnh, quản lý fanpage, vốn là cái laptop bạn đang có.
-- nhân vật: engineer_laptop_silver · đồ vật: laptop_chart · chữ: 2. Online: vốn là laptop
+**#34** (scene, saigon_busy_street): Giờ đặt cạnh cậu kỹ sư. Cậu ngồi văn phòng 8 tiếng, cộng 2 tiếng kẹt xe.
+- nhân vật: engineer_laptop_silver · đồ vật: không · chữ: 8 tiếng văn phòng | + 2 tiếng kẹt xe
 
-**#38** (scene, tutoring_room): Ba, dạy: gia sư, dạy bơi hè, dạy đàn, vốn gần bằng 0.
-- nhân vật: board · đồ vật: không · chữ: 3. Dạy: vốn gần bằng 0
+**#35** (scene, park): Bà Ba đứng bếp 8 tiếng, chiều là của bà.
+- nhân vật: grandma_exercise_peach · đồ vật: không · chữ: Chiều là của bà
 
-**#39** (board, bảng giấy): Bốn, cho thuê theo giờ: máy chiếu, lều cắm trại, đồ chụp kỷ yếu, vốn vài triệu.
-- nhân vật: money · đồ vật: clock · chữ: 4. Cho thuê: vốn vài triệu
+**#36** (board, bảng giấy): Tính theo giờ, một giờ của bà đáng 150 nghìn. Một giờ của cậu, tính cả kẹt xe, chưa tới 115 nghìn.
+- nhân vật: calculator · đồ vật: không · chữ: 150K/giờ | < 115K/giờ
 
-**#40** (board, bảng giấy): Luật chung: nhận cọc của khách trước, mua đồ nghề sau.
-- nhân vật: idea · đồ vật: không · chữ: NHẬN CỌC TRƯỚC | Mua đồ nghề sau
+**#37** (board, bảng giấy): Còn đây là phép tính người làm công không làm được.
+- nhân vật: idea · đồ vật: không · chữ: PHÉP TÍNH
 
-**#41** (board, bảng giấy): Bằng chứng bằng con số: Hiếu và Quân
-- nhân vật: không · đồ vật: không · chữ: PHẦN 3/5: Bằng chứng bằng con số: Hiếu và Quân
+**#38** (board, bảng giấy): Bà Ba muốn thu nhập tăng thì bán thêm 20 phần mỗi sáng, thêm gần 7 triệu một tháng.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: +20 phần mỗi sáng | +7 triệu/tháng
 
-**#42** (scene, set_library): Hiếu và Quân học chung lớp đại học.
-- nhân vật: accountant_calculator_sky, aircon_tech_yellow · đồ vật: không · chữ: không
+**#39** (board, bảng giấy): Cậu kỹ sư muốn thêm 7 triệu thì chờ khoảng 3 năm tăng lương, nếu công ty còn giữ cậu.
+- nhân vật: engineer_laptop_silver · đồ vật: hourglass · chữ: Chờ 3 năm tăng lương
 
-**#43** (scene, office): Ra trường, Hiếu làm kế toán, Quân làm kỹ thuật điện lạnh, hai công ty, lương đều 14 triệu.
-- nhân vật: accountant_calculator_sky, aircon_tech_yellow · đồ vật: không · chữ: Kế toán | Điện lạnh | Đều 14 triệu
+**#40** (board, bảng giấy): Giá bao nhiêu, bán mấy giờ, nghỉ ngày nào, bà quyết.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Giá | Giờ bán | Ngày nghỉ | BÀ QUYẾT
 
-**#44** (board, bảng giấy): Hiếu để dành 4 triệu mỗi tháng, DCA đều vào quỹ ETF. 10 năm sau, khoảng 730 triệu.
-- nhân vật: accountant_calculator_sky · đồ vật: seedling · chữ: 730 triệu
+**#41** (board, bảng giấy): Mất 15 triệu xe cơm là học phí. Vay 1 tỷ mở nhà hàng mà hỏng là mất nhà. Nhỏ chính là lớp áo giáp.
+- nhân vật: explain · đồ vật: money_stack_small_vnd, house · chữ: NHỎ = ÁO GIÁP
 
-**#45** (scene, home): Quân cũng để dành 4 triệu. Nhưng thứ Bảy, Chủ nhật, cậu nhận vệ sinh máy lạnh cho các căn hộ quanh nhà,
-- nhân vật: aircon_tech_ladder_yellow · đồ vật: không · chữ: Thứ Bảy, Chủ nhật
+**#42** (board, bảng giấy): Nhưng con đường này có giá, và đây là chỗ phần lớn người ta gãy.
+- nhân vật: warn · đồ vật: warning_sign · chữ: Chỗ phần lớn người ta gãy
 
-**#46** (board, bảng giấy): vốn 6 triệu: máy xịt rửa, bạt hứng nước, thang, hoá chất.
-- nhân vật: aircon_tech_yellow · đồ vật: prop_ac_cleaning_kit · chữ: Vốn 6 triệu
+**#43** (board, bảng giấy): Cái giá phải trả và 3 cái bẫy
+- nhân vật: không · đồ vật: không · chữ: PHẦN 3/5: Cái giá phải trả và 3 cái bẫy
 
-**#47** (board, bảng giấy): Năm đầu gần như hoà vốn, vì cậu đang học cách báo giá và giữ khách. Từ năm thứ hai, mỗi tháng lãi ròng 6 triệu.
-- nhân vật: aircon_tech_yellow · đồ vật: không · chữ: NĂM 1: HOÀ VỐN | +6 triệu/tháng
+**#44** (scene, factory_gate): Tháng đầu tiên, bà Ba bán được 30 phần một ngày. Không lời.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Tháng 1: 30 phần/ngày | 0 lời
 
-**#48** (board, bảng giấy): Quân không đổi xe, không đổi nhà. 6 triệu đi thẳng vào quỹ.
-- nhân vật: point · đồ vật: seedling · chữ: 6 triệu đi thẳng vào quỹ
+**#45** (board, bảng giấy): Tháng thứ ba, có hôm mưa, bà đổ nửa nồi cơm. Ba cái bẫy suýt làm bà dẹp xe.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: empty_rice_pot · chữ: Đổ nửa nồi cơm | 3 thẻ: cái bẫy
 
-**#49** (board, bảng giấy): 10 năm, Quân có 1 tỷ 680 triệu, gấp hơn 2 lần Hiếu.
-- nhân vật: aircon_tech_wave_yellow · đồ vật: không · chữ: 730 triệu | 1.680 triệu | x2
+**#46** (board, bảng giấy): Bẫy 1: định giá bằng cảm tính. Hàng bên cạnh bán 30 nghìn, bà bán 25 cho dễ bán, quên tính công 8 tiếng của chính mình.
+- nhân vật: facepalm · đồ vật: không · chữ: Hàng bên: 30K | Bà: 25K | Quên tính công 8 tiếng
 
-**#50** (scene, layoff_hallway): Năm thứ 6, công ty Hiếu cắt giảm. Hiếu có quỹ dự phòng và một bộ hồ sơ xin việc.
-- nhân vật: accountant_layoff_box_sky · đồ vật: không · chữ: NĂM 6
+**#47** (board, bảng giấy): Cách tránh: lấy lãi chia cho số giờ đứng bếp. Thấp hơn lương giờ hồi đi làm là đang lỗ công.
+- nhân vật: calculator · đồ vật: không · chữ: Lãi ÷ giờ đứng bếp | Thấp hơn lương giờ cũ = lỗ công
 
-**#51** (scene, home): Năm đó Quân cũng nghỉ việc, nhưng là tự nộp đơn, vì lịch vệ sinh máy lạnh đã kín cả tuần.
-- nhân vật: aircon_tech_phone_relax_yellow · đồ vật: calendar · chữ: Tự nộp đơn
+**#48** (board, bảng giấy): Bẫy 2: tiền nhà, tiền hàng chung một túi. Tiền chợ, tiền học của cháu, tiền sườn trộn vào nhau. Chẳng ai biết lời thật hay lỗ thật.
+- nhân vật: shrug · đồ vật: wallet · chữ: Lời thật hay lỗ thật?
 
-**#52** (board, bảng giấy): Cậu có thứ không ai cắt giảm được: biết chốt khách, báo giá, xếp lịch, dạy thợ.
-- nhân vật: aircon_tech_phone_relax_yellow · đồ vật: không · chữ: Chốt khách | Báo giá | Xếp lịch | Dạy thợ
+**#49** (board, bảng giấy): Cách tránh: hộp tiền riêng cho xe cơm, đồng nào cũng ghi sổ.
+- nhân vật: point · đồ vật: safe, kakeibo_notebook · chữ: Hộp tiền riêng, đồng nào cũng ghi
 
-**#53** (board, bảng giấy): Công thức của Quân là phép nhân: nguồn thu thứ hai nhân với mức sống đứng yên.
-- nhân vật: calculator · đồ vật: không · chữ: Nguồn thu thứ hai | x | Mức sống đứng yên
-
-**#54** (board, bảng giấy): Một vế bằng 0 là cả phép tính bằng 0. Kiếm thêm 6 triệu mà tiêu thêm 6 triệu, 10 năm sau vẫn trắng tay.
-- nhân vật: warn · đồ vật: không · chữ: +6 triệu kiếm thêm | -6 triệu tiêu thêm | = TRẮNG TAY
-
-**#55** (board, bảng giấy): Thu nhập dừng khi bạn dừng. Tài sản chạy cả khi bạn vắng.
-- nhân vật: explain · đồ vật: không · chữ: Thu nhập: bạn dừng, nó dừng | Tài sản: bạn vắng, nó vẫn chạy
-
-**#56** (board, bảng giấy): Lương trưởng phòng 35 triệu mà nghỉ việc là về 0, đó vẫn chỉ là thu nhập.
-- nhân vật: point · đồ vật: wallet_empty · chữ: 35 triệu, nghỉ việc là về 0
-
-**#57** (scene, street): Tiệm photo trước cổng trường có 2 nhân viên, chủ đi du lịch một tuần tiệm vẫn in, đó là tài sản.
-- nhân vật: không · đồ vật: prop_photocopy_shop_front · chữ: Chủ đi du lịch, tiệm vẫn in
-
-**#58** (board, bảng giấy): Sao không dồn hết vào chứng khoán? 5 triệu nằm trong quỹ, một năm lãi khoảng 400 nghìn. 5 triệu mua máy xịt và hoá chất, một tháng Quân đã thu lại vốn.
-- nhân vật: think · đồ vật: seedling, prop_ac_cleaning_kit · chữ: không
-
-**#59** (board, bảng giấy): Nghề tay trái đẻ ra vốn nhanh, rồi vốn đó mới chảy vào quỹ cho lãi kép làm việc.
-- nhân vật: idea · đồ vật: snowball · chữ: Vốn chảy vào quỹ, lãi kép làm việc
-
-**#60** (board, bảng giấy): Phần đo được bằng tiền là vậy. Còn thứ không con số nào đo nổi, ngay sau đây.
-- nhân vật: peek · đồ vật: không · chữ: Thứ không con số nào đo nổi
-
-**#61** (board, bảng giấy): Cái giá phải trả và 3 cái bẫy
-- nhân vật: không · đồ vật: không · chữ: PHẦN 4/5: Cái giá phải trả và 3 cái bẫy
-
-**#62** (scene, small_business_workshop): Anh Thịnh từng làm sales bất động sản, giờ mở một xưởng in áo thun nhỏ.
-- nhân vật: print_shop_owner_lime · đồ vật: không · chữ: Xưởng in áo thun
-
-**#63** (board, bảng giấy): Thu nhập thấp hơn hồi trước. Nhưng năm nay, lần đầu tiên anh dự được buổi họp phụ huynh của con vào sáng thứ Tư. Không cần xin phép ai.
-- nhân vật: print_shop_owner_lime · đồ vật: calendar · chữ: Sáng thứ Tư: họp phụ huynh | KHÔNG XIN PHÉP AI
-
-**#64** (board, bảng giấy): Quyền đó có giá. Bạn trả nó bằng mấy năm đầu chông chênh, và đó là chỗ phần lớn người ta gãy, vì 3 cái bẫy.
-- nhân vật: sweat · đồ vật: không · chữ: Mấy năm đầu chông chênh | 3 thẻ: cái bẫy
-
-**#65** (board, bảng giấy): Bẫy 1: định giá bằng cảm tính. Thấy người ta lấy 150 nghìn thì mình lấy 120 cho dễ bán, quên tính công của chính mình.
-- nhân vật: facepalm · đồ vật: không · chữ: Họ 150K | Mình 120K
-
-**#66** (board, bảng giấy): Cách tránh: chia lãi cho số giờ làm. Thấp hơn lương giờ ở công ty là đang lỗ công.
-- nhân vật: calculator · đồ vật: không · chữ: Lãi ÷ số giờ | Thấp hơn lương giờ công ty = lỗ công
-
-**#67** (board, bảng giấy): Bẫy 2: tiền nhà, tiền nghề chung một túi. Chẳng ai biết lời thật hay lỗ thật.
-- nhân vật: shrug · đồ vật: wallet_empty · chữ: không
-
-**#68** (board, bảng giấy): Cách tránh: tài khoản riêng cho nghề từ ngày đầu, mọi đồng ghi vào sổ.
-- nhân vật: point · đồ vật: savings_book · chữ: Tài khoản riêng từ ngày đầu
-
-**#69** (board, bảng giấy): Bẫy 3, bẫy đắt nhất: dừng ở tháng thứ 6. Tháng thứ 6 là lúc mệt nhất, lãi thấp nhất,
+**#50** (board, bảng giấy): Bẫy 3, bẫy đắt nhất: dừng ở tháng thứ 6. Tháng thứ 6 là lúc mệt nhất, lãi thấp nhất,
 - nhân vật: warn · đồ vật: không · chữ: THÁNG 6 | Mệt nhất, lãi thấp nhất
 
-**#70** (board, bảng giấy): và cũng là lúc khách cũ bắt đầu giới thiệu khách mới.
-- nhân vật: aircon_tech_phone_relax_yellow · đồ vật: không · chữ: Khách cũ giới thiệu khách mới
+**#51** (scene, factory_gate): và cũng là lúc cả tổ may bắt đầu rủ nhau ra ăn. Cách tránh: không phán xét trước tháng 12.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Cả tổ may rủ nhau ra ăn | Không phán xét trước tháng 12
 
-**#71** (board, bảng giấy): Cách tránh: không phán xét trước tháng 12, và giữ việc chính cho tới khi nghề tay trái mang về 70% lương.
-- nhân vật: explain · đồ vật: không · chữ: Không phán xét trước tháng 12 | 70% lương
+**#52** (board, bảng giấy): Còn sự thật khó nghe, nó đây. Mấy năm đầu bà Ba cày nhiều hơn hồi đi may.
+- nhân vật: sad · đồ vật: không · chữ: SỰ THẬT KHÓ NGHE | Mấy năm đầu cày nhiều hơn
 
-**#72** (board, bảng giấy): Lương 14 triệu thì mốc là 10 triệu.
-- nhân vật: money · đồ vật: không · chữ: 10 triệu
+**#53** (scene, mekong_tet_road): 4 giờ sáng dậy ướp sườn, Tết người ta nghỉ thì bà bán.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 4:00 | Tết vẫn bán
 
-**#73** (board, bảng giấy): Còn sự thật khó nghe, nó đây. Mấy năm đầu bạn sẽ cày nhiều hơn hồi chỉ đi làm.
-- nhân vật: sad · đồ vật: không · chữ: Mấy năm đầu cày nhiều hơn
+**#54** (scene, street): Hàng xóm nói sau lưng: đang làm công ty đàng hoàng, ra vỉa hè bán cơm.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Đang làm công ty, ra vỉa hè bán cơm
 
-**#74** (scene, mekong_tet_road): Tết về quê, bác hỏi: học đại học xong đi rửa máy lạnh à?
-- nhân vật: aircon_tech_yellow · đồ vật: không · chữ: Học đại học xong đi rửa máy lạnh à?
+**#55** (board, bảng giấy): Người ta tưởng bà tụt lại, vì họ không thấy cuốn sổ của bà.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: kakeibo_notebook · chữ: Họ không thấy cuốn sổ
 
-**#75** (scene, set_rooftop_city_dusk): Nhóm bạn đại học đăng ảnh Phú Quốc, bạn đang đứng trên thang ở tầng 12.
-- nhân vật: aircon_tech_ladder_yellow · đồ vật: không · chữ: Bạn bè: Phú Quốc | Bạn: tầng 12
+**#56** (board, bảng giấy): Đặt lên bàn cân: 3 năm bị coi thường, hay 30 năm sống theo phiếu lương?
+- nhân vật: think · đồ vật: scale · chữ: 3 năm bị coi thường | 30 năm theo phiếu lương
 
-**#76** (board, bảng giấy): Người ta tưởng bạn tụt lại, vì họ không thấy cuốn sổ của bạn.
-- nhân vật: aircon_tech_yellow · đồ vật: savings_book · chữ: không
+**#57** (board, bảng giấy): Hành động: bà Ba bắt đầu thế nào trong 12 tuần
+- nhân vật: không · đồ vật: không · chữ: PHẦN 4/5: Hành động: bà Ba bắt đầu thế nào trong 12 tuần
 
-**#77** (board, bảng giấy): Đặt lên bàn cân: 3 năm bị hỏi khó, hay 30 năm sống theo phiếu lương?
-- nhân vật: think · đồ vật: scale · chữ: 3 năm bị hỏi khó | 30 năm theo phiếu lương
+**#58** (scene, factory_shift_entrance): Bà Ba không bỏ xưởng ngay. Đây là cách bà làm, từng bước, từng con số.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 12 tuần, từng con số
 
-**#78** (board, bảng giấy): Hành động: 12 tuần đầu tới tự do thật sự
-- nhân vật: không · đồ vật: không · chữ: PHẦN 5/5: Hành động: 12 tuần đầu tới tự do thật sự
+**#59** (board, bảng giấy): Tuần 1 và 2: tính vạch sống. Tiền trọ, ăn uống, gửi về quê: 7 triệu một tháng.
+- nhân vật: calculator · đồ vật: không · chữ: Trọ + ăn + gửi quê | 7 triệu/tháng
 
-**#79** (board, bảng giấy): Giờ làm theo Quân, từng tuần, từng con số.
-- nhân vật: clipboard · đồ vật: calendar · chữ: 12 tuần
+**#60** (board, bảng giấy): Bà gom đủ 3 tháng, 21 triệu, rồi mới bỏ vốn.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: emergency_cash_envelope · chữ: 21 triệu | Rồi mới bỏ vốn
 
-**#80** (board, bảng giấy): Tuần 1 và 2: tính vạch sống. Nhà 3 triệu rưỡi, ăn 4 triệu, đi lại điện nước 1 triệu rưỡi: 9 triệu một tháng.
-- nhân vật: calculator · đồ vật: không · chữ: Nhà 3,5 + ăn 4 + đi lại 1,5 | 9 triệu/tháng
+**#61** (scene, factory_break_room): Tuần 3: bán trước khi sắm. Bà nấu 30 phần ở nhà, mang vào tổ may bán giờ nghỉ trưa. Hết sạch.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 30 phần bán thử ở tổ may | HẾT SẠCH
 
-**#81** (board, bảng giấy): Quỹ dự phòng 3 tháng là 27 triệu. Chưa đủ thì chưa bỏ vốn.
-- nhân vật: point · đồ vật: emergency_cash_envelope · chữ: 27 triệu | Chưa đủ thì chưa bỏ vốn
+**#62** (board, bảng giấy): Hôm sau tổ bên cạnh đặt thêm. Lúc đó bà mới đi mua xe đẩy.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 3 thẻ: tổ đặt thêm | Rồi mới mua xe đẩy
 
-**#82** (scene, home): Tuần 3: bán trước khi mua. Quân đăng vào nhóm Zalo chung cư: vệ sinh máy lạnh 150 nghìn một máy.
-- nhân vật: aircon_tech_phone_relax_yellow · đồ vật: không · chữ: 150K một máy
+**#63** (scene, factory_gate): Tuần 4 tới 8: bán ở cổng từ 5 tới 7 giờ sáng, rồi vào ca như thường.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 5 đến 7 giờ sáng | Rồi vào ca
 
-**#83** (board, bảng giấy): Có 5 nhà đặt cọc. Lúc đó cậu mới đi mua máy xịt.
-- nhân vật: aircon_tech_phone_relax_yellow · đồ vật: prop_ac_cleaning_kit · chữ: 5 thẻ: nhà đặt cọc
+**#64** (board, bảng giấy): Tối nào cũng ghi sổ: bán mấy phần, lãi bao nhiêu, mất mấy giờ.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: kakeibo_notebook · chữ: Mấy phần · lãi · mấy giờ
 
-**#84** (scene, home): Tuần 4 tới 8: làm 20 máy đầu tiên. Thu 3 triệu, trừ hoá chất, xăng, khấu hao còn 2 triệu 400.
-- nhân vật: aircon_tech_ladder_yellow · đồ vật: không · chữ: Thu 3 triệu, còn 2,4 triệu
+**#65** (board, bảng giấy): Tuần 9 tới 12: nhìn đúng một con số, bao nhiêu khách hôm qua hôm nay quay lại. Của bà Ba là 7 trên 10.
+- nhân vật: magnifier · đồ vật: không · chữ: Khách quay lại | 7/10
 
-**#85** (board, bảng giấy): Tính cả giờ đi lại, chờ khách, mất 40 giờ: 60 nghìn một giờ, trong khi giờ làm ở công ty đáng 80 nghìn.
-- nhân vật: calculator · đồ vật: không · chữ: 60K/giờ | 80K/giờ
+**#66** (board, bảng giấy): Nếu chỉ 1 trên 10, đổi món, mất vài triệu và 12 tuần, học phí rẻ nhất đời.
+- nhân vật: shrug · đồ vật: không · chữ: Đổi món: mất vài triệu, 12 tuần | HỌC PHÍ RẺ NHẤT
 
-**#86** (board, bảng giấy): Đang lỗ công. Ghi vào sổ, không tự an ủi.
-- nhân vật: facepalm · đồ vật: savings_book · chữ: Ghi vào sổ, không tự an ủi
+**#67** (board, bảng giấy): Bà chỉ nghỉ xưởng khi lãi xe cơm vượt lương may 2 tháng liền.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Lãi > lương may | 2 tháng liền
 
-**#87** (board, bảng giấy): Tuần 9 tới 12: nhìn đúng một con số, bao nhiêu khách đặt lại hoặc giới thiệu người khác. Của Quân là 6 trên 10.
-- nhân vật: magnifier · đồ vật: không · chữ: Khách đặt lại hoặc giới thiệu | 6/10
+**#68** (board, bảng giấy): Còn con số trong cuốn sổ của bà sau 10 năm, ngay sau đây.
+- nhân vật: peek · đồ vật: kakeibo_notebook · chữ: ?
 
-**#88** (board, bảng giấy): Cậu sửa cách làm: bán gói vệ sinh 3 tháng một lần, nhận nhà có 2 máy trở lên trước. Số giờ giảm, lãi mỗi giờ tăng.
-- nhân vật: aircon_tech_yellow · đồ vật: không · chữ: Gói vệ sinh 3 tháng/lần | Ưu tiên nhà 2 máy trở lên | Lãi mỗi giờ tăng
+**#69** (board, bảng giấy): Từ xe cơm tới tự do thật sự
+- nhân vật: không · đồ vật: không · chữ: PHẦN 5/5: Từ xe cơm tới tự do thật sự
 
-**#89** (board, bảng giấy): Nếu con số đó là 1 trên 10, đổi nghề khác, mất 6 triệu và 12 tuần. Học phí rẻ nhất đời.
-- nhân vật: shrug · đồ vật: không · chữ: Đổi nghề: mất 6 triệu, 12 tuần | HỌC PHÍ RẺ NHẤT
+**#70** (board, bảng giấy): Giờ tới chặng giàu bền vững. Luật của bà Ba: mỗi tháng tự trả lương cho mình 10 triệu. 21 triệu còn lại đi thẳng vào quỹ đầu tư, đều như nướng sườn mỗi sáng.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Tự trả lương 10 triệu | 21 triệu vào quỹ đầu tư
 
-**#90** (board, bảng giấy): Từ đây là chặng giàu bền vững. Luật của Quân: lương lo sống, lãi nghề tay trái đi thẳng vào quỹ, đồ nghề hỏng thì trích từ doanh thu, không đụng tới quỹ.
-- nhân vật: explain · đồ vật: không · chữ: Lương lo sống | Lãi nghề tay trái vào quỹ | Đồ nghề hỏng: trích doanh thu
+**#71** (board, bảng giấy): Không đổi xe, không đổi nhà. Nồi hỏng, bếp hỏng thì trích từ doanh thu, không đụng tới quỹ.
+- nhân vật: point · đồ vật: seedling · chữ: Đồ hỏng: trích doanh thu, không đụng quỹ
 
-**#91** (board, bảng giấy): Cuối năm 2, Quân có khoảng 178 triệu. Năm 5, khoảng 630 triệu.
-- nhân vật: aircon_tech_wave_yellow · đồ vật: không · chữ: 178 triệu | 630 triệu
+**#72** (board, bảng giấy): Năm 3, quỹ của bà khoảng 850 triệu. Năm 5, 1 tỷ 540.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 850 triệu | 1.54 tỷ
 
-**#92** (board, bảng giấy): Năm 10, 1 tỷ 680 triệu, và cậu đã có thợ phụ chạy lịch, chủ không đi vẫn mang về 4 triệu mỗi tháng.
-- nhân vật: aircon_tech_phone_relax_yellow · đồ vật: không · chữ: 1.680 triệu | Thợ phụ chạy lịch: 4 triệu/tháng
+**#73** (board, bảng giấy): Năm 10, 3 tỷ 840 triệu. Đó là con số trong cuốn sổ.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: kakeibo_notebook · chữ: 3.84 tỷ
 
-**#93** (board, bảng giấy): Giờ là phép tính tự do. Mỗi năm Quân chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 67 triệu một năm, khoảng 5 triệu 6 mỗi tháng.
-- nhân vật: calculator · đồ vật: không · chữ: Rút 4% mỗi năm | 5.6 triệu/tháng
+**#74** (board, bảng giấy): Trong 10 năm đó, bà dạy cô phụ ướp sườn đúng công thức, giữ mối sườn quen, giữ 300 khách quen.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: Công thức ướp sườn | Mối sườn quen | 300 khách quen
 
-**#94** (board, bảng giấy): Cộng 4 triệu từ nghề tay trái, ra 9 triệu 6, vượt vạch sống 9 triệu.
-- nhân vật: money · đồ vật: không · chữ: 9.6 triệu | 9 triệu
+**#75** (scene, park): Giờ có hôm bà ở nhà, xe cơm vẫn mở, vẫn lãi.
+- nhân vật: grandma_exercise_peach · đồ vật: không · chữ: Xe cơm vẫn mở, vẫn lãi
 
-**#95** (board, bảng giấy): Đó là tự do thật sự. Không phải nghỉ việc ngồi chơi. Là ngày tài sản tự trả được tiền sống, còn đi làm trở thành lựa chọn.
-- nhân vật: cool · đồ vật: không · chữ: TỰ DO THẬT SỰ | Tài sản tự trả tiền sống
+**#76** (board, bảng giấy): Đó là lúc xe cơm thôi là thu nhập và thành tài sản. Thu nhập dừng khi bạn dừng. Tài sản chạy cả khi bạn vắng.
+- nhân vật: explain · đồ vật: không · chữ: THÀNH TÀI SẢN | Thu nhập: bạn dừng, nó dừng | Tài sản: bạn vắng, nó vẫn chạy
 
-**#96** (scene, home): Email 5 giờ chiều thứ Sáu có tới, bạn vẫn ngủ ngon.
-- nhân vật: aircon_tech_phone_relax_yellow · đồ vật: prop_phone_friday_layoff_email · chữ: Vẫn ngủ ngon
+**#77** (board, bảng giấy): Cậu kỹ sư 10 năm sau lương có thể lên 50 triệu, nhưng nghỉ việc một tháng là về 0.
+- nhân vật: engineer_laptop_silver · đồ vật: wallet_empty · chữ: Lương 50 triệu | Nghỉ 1 tháng là về 0
 
-**#97** (board, bảng giấy): Góc nhìn của Smart Penguin: tiết kiệm chỉ giúp bạn sống sót qua biến cố. Chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.
+**#78** (board, bảng giấy): Giờ là phép tính tự do. Mỗi năm bà chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 153 triệu một năm, gần 13 triệu một tháng.
+- nhân vật: calculator · đồ vật: không · chữ: Rút 4% mỗi năm | 12.8 triệu/tháng
+
+**#79** (board, bảng giấy): Tiền sống của bà 10 triệu. Không bán thêm phần cơm nào, bà vẫn sống được.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 12.8 triệu | 10 triệu | Không bán thêm phần nào vẫn sống
+
+**#80** (board, bảng giấy): Đó là tự do thật sự. Không phải nghỉ hưu ngồi chơi. Là ngày tài sản tự trả tiền sống, còn đứng bếp trở thành lựa chọn.
+- nhân vật: cool · đồ vật: không · chữ: TỰ DO THẬT SỰ | Tài sản tự trả tiền sống | Đứng bếp là lựa chọn
+
+**#81** (scene, park): Email 5 giờ chiều thứ Sáu chẳng bao giờ gửi tới bà.
+- nhân vật: grandma_exercise_peach · đồ vật: prop_phone_friday_layoff_email · chữ: Không ai cắt giảm được bà
+
+**#82** (board, bảng giấy): Góc nhìn của Smart Penguin: tiết kiệm chỉ giúp bạn sống sót qua biến cố. Chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.
 - nhân vật: explain · đồ vật: emergency_cash_envelope, seedling · chữ: không
 
-**#98** (board, bảng giấy): Nghề tay trái không làm Quân giàu. Thứ làm Quân giàu là 6 triệu mỗi tháng được đem đi làm việc, thay vì bị tiêu mất.
-- nhân vật: aircon_tech_wave_yellow · đồ vật: không · chữ: 6 triệu/tháng đi làm việc | thay vì bị tiêu mất
+**#83** (board, bảng giấy): Xe cơm không làm bà Ba giàu. Thứ làm bà giàu là 21 triệu mỗi tháng được đem đi làm việc, thay vì bị tiêu mất.
+- nhân vật: grandma_rice_ribs_peach · đồ vật: không · chữ: 21 triệu/tháng đi làm việc | thay vì bị tiêu mất
 
-**#99** (board, bảng giấy): Tóm lại 5 việc. Một, tính vạch sống và gom quỹ dự phòng 3 tháng. Hai, nhận cọc trước, mua đồ nghề sau.
-- nhân vật: clipboard · đồ vật: không · chữ: 1. Vạch sống + quỹ dự phòng 3 tháng | 2. Nhận cọc trước, mua đồ nghề sau
+**#84** (board, bảng giấy): Tóm lại 5 việc. Một, tính vạch sống và gom quỹ dự phòng 3 tháng. Hai, bán thử trước, sắm đồ sau.
+- nhân vật: clipboard · đồ vật: không · chữ: 1. Vạch sống + quỹ 3 tháng | 2. Bán thử trước, sắm đồ sau
 
-**#100** (board, bảng giấy): Ba, chia lãi cho giờ làm, ghi sổ từng đồng. Bốn, lãi nghề tay trái đi thẳng vào quỹ, mức sống đứng yên. Năm, đích đến: tài sản tự trả được tiền sống.
-- nhân vật: point · đồ vật: không · chữ: 3. Chia lãi cho giờ, ghi sổ | 4. Lãi vào quỹ, mức sống đứng yên | 5. Tài sản tự trả tiền sống
+**#85** (board, bảng giấy): Ba, chia lãi cho giờ làm, ghi sổ từng đồng. Bốn, tự trả lương cố định, phần lãi còn lại đi thẳng vào quỹ. Năm, đích đến: tài sản tự trả được tiền sống.
+- nhân vật: point · đồ vật: không · chữ: 3. Chia lãi cho giờ, ghi sổ | 4. Tự trả lương, lãi vào quỹ | 5. Tài sản tự trả tiền sống
 
-**#101** (scene, park): Bà bán cơm sườn trước cổng khu công nghiệp chưa từng đọc sách tài chính. Bà chỉ làm một việc giản dị mỗi ngày, có nguồn thu của riêng mình, và chiều nào cũng có mặt ở công viên.
-- nhân vật: grandma_exercise_peach · đồ vật: không · chữ: Có nguồn thu của riêng mình
+**#86** (scene, park): Bà Ba chưa từng đọc sách tài chính. Bà chỉ làm một việc giản dị mỗi ngày, giá do bà đặt, giờ do bà chọn, và chiều nào cũng có mặt ở công viên.
+- nhân vật: grandma_exercise_peach · đồ vật: không · chữ: Giá bà đặt, giờ bà chọn
 
-**#102** (board, bảng giấy): Giờ làm lại phép tính đầu video: số dư chia cho tiền sống mỗi tháng, ra mấy?
-- nhân vật: calculator · đồ vật: không · chữ: Số dư ÷ tiền sống mỗi tháng = ?
+**#87** (board, bảng giấy): Giờ tới lượt bạn. Nếu mai lương dừng, bạn trụ được mấy tuần?
+- nhân vật: think · đồ vật: không · chữ: Mai lương dừng, trụ mấy tuần?
 
-**#103** (board, bảng giấy): Và cái chân ghế thứ hai của bạn sẽ là gì? Viết nó xuống phần bình luận. Tuần này, đăng thử một bài nhận khách. Vậy thôi.
-- nhân vật: point · đồ vật: prop_family_two_leg_chair · chữ: Viết xuống phần bình luận
+**#88** (board, bảng giấy): Và xe cơm của bạn sẽ là gì? Viết nó xuống phần bình luận. Tuần này, bán thử cho 10 người quanh bạn. Vậy thôi.
+- nhân vật: point · đồ vật: không · chữ: Xe cơm của bạn là gì? | Viết xuống phần bình luận | Tuần này: bán thử cho 10 người
 
-**#104** (video, outro-dang-ky-16x9): Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!
+**#89** (video, outro-dang-ky-16x9): Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!
