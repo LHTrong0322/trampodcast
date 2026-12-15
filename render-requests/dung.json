@@ -2,7 +2,6 @@
   "script": "scripts/kinh-doanh-nho-vs-luong-approved.json",
   "visual": "long",
   "board": true,
-  "voice": "gemini:Ludo@kol",
-  "storyboard_ok": "15/12",
-  "note": "BẢN CHÍNH giọng Ludo lượt 1: Kinh doanh nhỏ (vốn ít) so với làm thuê, Trọng duyệt phân cảnh 15/12"
+  "storyboard": true,
+  "note": "BẢNG PHÂN CẢNH (gửi lại sau khi đổi tên): Kinh doanh nhỏ (vốn ít) so với làm thuê, Trọng duyệt phân cảnh và chọn đổi tên Phúc thành Hiếu, Tùng thành Thịnh, ngày 15/12. Hình giữ nguyên."
 }

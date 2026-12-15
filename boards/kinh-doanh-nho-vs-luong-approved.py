@@ -1,8 +1,8 @@
 """Bảng phân cảnh tay: "Bài Toán Tài Chính: Kinh Doanh Nhỏ (vốn ít) So Với làm thuê (nhận lương)" (Trọng duyệt kịch bản 15/12).
 
 Viết theo vibe bản thử 1 (QUY-TRINH-CHUNG Bước 2b): nhân vật to, ít nhãn, số trên bảng giấy sạch, mỗi nhịp 1 thứ mới.
-Nhân vật vẽ mới bằng Google Flow 15/12: Quân (thợ điện lạnh, vàng bơ), Phúc (kế toán, xanh da trời),
-bà bán cơm sườn (hồng đào), cậu kỹ sư (xám bạc), anh Tùng (chủ xưởng in, xanh cốm).
+Nhân vật vẽ mới bằng Google Flow 15/12: Quân (thợ điện lạnh, vàng bơ), Hiếu (kế toán, xanh da trời),
+bà bán cơm sườn (hồng đào), cậu kỹ sư (xám bạc), anh Thịnh (chủ xưởng in, xanh cốm).
 Cảnh nhắm tối thiểu khoảng 3 giây (rút kinh nghiệm bản nháp 7 bí quyết bị cắt dày).
 Đoạn kết like + đăng ký do board_long tự thêm từ câu CTA.
 """
@@ -21,7 +21,7 @@ SHOTS = [
     # ===== HOOK =====
     bd("Cùng lương 14 triệu", [C(PHUC, 0.18, 0.6), C(QUAN_WAVE, 0.84, 0.64, at="Quân có")],
        mg=[chip("Cùng lương 14 triệu", 0.5, 0.14, size=54),
-           num(730, 0.36, 0.42, suffix=" triệu", label="Phúc", panel=True, size=90),
+           num(730, 0.36, 0.42, suffix=" triệu", label="Hiếu", panel=True, size=90),
            num(1680, 0.64, 0.42, suffix=" triệu", label="Quân", panel=True, size=90, color=GREEN, at="1 tỷ 680")]),
     sc("Khác nhau ở một nghề tay trái cuối tuần", "home", [C(QUAN_LADDER, 0.6, 0.94)],
        props=[P("prop_ac_cleaning_kit", 0.22, 0.7, 0.3)]),
@@ -118,12 +118,12 @@ SHOTS = [
            chip("Mua đồ nghề sau", 0.38, 0.6, at="mua đồ nghề sau", size=56)]),
 
     # ===== PHẦN 3 =====
-    chapter(3, "Bằng chứng bằng con số: Phúc và Quân", "Bằng chứng bằng con số", total=TOTAL),
-    sc("Phúc và Quân học chung lớp đại học", "set_library", [C(PHUC, 0.3, 0.82), C(QUAN, 0.72, 0.82, flip=True)]),
-    sc("Ra trường, Phúc làm kế toán", "office", [C(PHUC, 0.3, 0.82), C(QUAN, 0.72, 0.82, at="Quân làm kỹ thuật", flip=True)],
+    chapter(3, "Bằng chứng bằng con số: Hiếu và Quân", "Bằng chứng bằng con số", total=TOTAL),
+    sc("Hiếu và Quân học chung lớp đại học", "set_library", [C(PHUC, 0.3, 0.82), C(QUAN, 0.72, 0.82, flip=True)]),
+    sc("Ra trường, Hiếu làm kế toán", "office", [C(PHUC, 0.3, 0.82), C(QUAN, 0.72, 0.82, at="Quân làm kỹ thuật", flip=True)],
        mg=[chip("Kế toán", 0.3, 0.14, size=46), chip("Điện lạnh", 0.72, 0.14, at="Quân làm kỹ thuật", size=46),
            chip("Đều 14 triệu", 0.5, 0.28, at="lương đều 14", color=GREEN)]),
-    bd("Phúc để dành 4 triệu mỗi tháng", [C(PHUC, 0.8, 0.74)], props=[P("seedling", 0.24, 0.6, 0.3, at="quỹ ETF")],
+    bd("Hiếu để dành 4 triệu mỗi tháng", [C(PHUC, 0.8, 0.74)], props=[P("seedling", 0.24, 0.6, 0.3, at="quỹ ETF")],
        mg=[num(730, 0.48, 0.44, suffix=" triệu", label="10 năm DCA", panel=True, size=100, at="khoảng 730")]),
     sc("Quân cũng để dành 4 triệu", "home", [C(QUAN_LADDER, 0.62, 0.94, at="vệ sinh máy lạnh")],
        mg=[chip("Thứ Bảy, Chủ nhật", 0.24, 0.14, at="thứ Bảy")]),
@@ -135,10 +135,10 @@ SHOTS = [
     bd("Quân không đổi xe, không đổi nhà", [M("point")], props=[P("seedling", 0.36, 0.56, 0.4)],
        mg=[chip("6 triệu đi thẳng vào quỹ", 0.36, 0.1, at="đi thẳng vào quỹ", color=GREEN)]),
     bd("10 năm, Quân có 1 tỷ 680 triệu", [C(QUAN_WAVE, 0.82, 0.74)],
-       mg=[num(730, 0.3, 0.46, suffix=" triệu", label="Phúc", panel=True, size=80),
+       mg=[num(730, 0.3, 0.46, suffix=" triệu", label="Hiếu", panel=True, size=80),
            num(1680, 0.58, 0.46, suffix=" triệu", label="Quân", panel=True, size=80, color=GREEN),
            stamp("x2", 0.44, 0.2, at="gấp hơn 2 lần", color=GREEN, size=90)]),
-    sc("Năm thứ 6, công ty Phúc cắt giảm", "layoff_hallway", [C(PHUC_BOX, 0.62, 0.9)],
+    sc("Năm thứ 6, công ty Hiếu cắt giảm", "layoff_hallway", [C(PHUC_BOX, 0.62, 0.9)],
        mg=[stamp("NĂM 6", 0.2, 0.18, size=90)], **grey("cắt giảm")),
     sc("Năm đó Quân cũng nghỉ việc", "home", [C(QUAN_PHONE, 0.62, 0.9)],
        props=[P("calendar", 0.22, 0.6, 0.3, at="kín cả tuần")],
@@ -171,7 +171,7 @@ SHOTS = [
 
     # ===== PHẦN 4 =====
     chapter(4, "Cái giá phải trả và 3 cái bẫy", "Cái giá phải trả", total=TOTAL),
-    sc("Anh Tùng từng làm sales bất động sản", "small_business_workshop", [C(TUNG, 0.62, 0.9)],
+    sc("Anh Thịnh từng làm sales bất động sản", "small_business_workshop", [C(TUNG, 0.62, 0.9)],
        mg=[chip("Xưởng in áo thun", 0.24, 0.14, at="xưởng in")]),
     bd("Thu nhập thấp hơn hồi trước", [C(TUNG, 0.8, 0.76)], props=[P("calendar", 0.36, 0.56, 0.38, at="họp phụ huynh")],
        mg=[chip("Sáng thứ Tư: họp phụ huynh", 0.36, 0.1, at="sáng thứ Tư", color=GREEN),
