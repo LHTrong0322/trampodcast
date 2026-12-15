@@ -82,17 +82,32 @@
    }
   },
   {
-   "slug": "hai-lan-sap-50-song-chatgpt",
-   "title": "2 LẦN SẬP HƠN 50%\\NTRƯỚC KHI LÊN 5,8 NGHÌN TỶ",
+   "slug": "hai-lan-sap-hon-50",
+   "title": "TRƯỚC KHI LÊN 5,8 NGHÌN TỶ\\NNVIDIA TỪNG 2 LẦN CHIA ĐÔI",
    "lines": [
-    [77, 105]
+    [77, 87]
    ],
    "part": "PHẦN 6",
+   "next": "XEM PHẦN 7: CƠN SÓNG CHATGPT",
+   "cover": {
+    "frame": 0.7,
+    "white": "2 LẦN CHIA ĐÔI",
+    "yellow": "CÚ NGÃ CỦA NVIDIA",
+    "label": "TRƯỚC KỶ NGUYÊN AI"
+   }
+  },
+  {
+   "slug": "con-song-chatgpt-5800-ty",
+   "title": "CƠN SÓNG CHATGPT\\NĐƯA NVIDIA LÊN 5,8 NGHÌN TỶ",
+   "lines": [
+    [88, 105]
+   ],
+   "part": "PHẦN 7",
    "next": "",
    "cover": {
-    "frame": 6.1,
-    "white": "2 LẦN CHIA ĐÔI",
-    "yellow": "ĂN TRỌN SÓNG AI",
+    "frame": 5.8,
+    "white": "CƠN SÓNG CHATGPT",
+    "yellow": "ĐƯA NVIDIA LÊN $5.8T",
     "label": "BÀI HỌC SỐNG SÓT"
    }
   }
