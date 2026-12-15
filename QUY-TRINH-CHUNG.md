@@ -26,6 +26,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
    sau câu chào kênh. Xem Bước 3 và mục 12.
 7. Sửa lỗi nét đen lơ lửng trên đầu penguin khi đầu nghiêng (bản đồ méo hình phủ rộng hơn ảnh 10%). Test `tests/test_rig_head_edge.py`.
 8. Lịch: NVDA dài 12:00 T7 19/12 (YouTube + TikTok), Short Buffett 1 đến 15 mỗi ngày 18:00 từ 15/12. Xem `scripts/posts/`.
+9. Short cắt thẳng từ video dài: `short_cut.py` (dò mốc câu, cắt, logo, ảnh bìa) + kế hoạch `scripts/short-cuts/<tag>.json`. Xem Bước 7.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -317,7 +318,27 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
    báo Trọng; chỉ chạy lại khi đã sửa nguyên nhân hoặc sang ngày mới còn lượt. Hết lượt thì báo, không tự đổi giọng.
 
 ### Bước 7: Hậu kì (CHỈ sau khi Trọng duyệt bản chính)
-- Short 9:16: `"visual": "shorts"`. Ảnh bìa Short: `short_covers.py` (ghi `PHẦN 1/2/3`).
+- Short 9:16 (luật Trọng 12/12): CẮT THẲNG từ video dài đã duyệt bằng `short_cut.py`, không đọc giọng lại, không dựng lại
+  (`"visual": "shorts"` và `highlight_bot.py` đọc giọng lại: KHÔNG dùng cho Short kênh nữa). Số Short không cố định: cắt mọi đoạn
+  có value thật. Không giới hạn thời lượng, nhưng 3 giây đầu phải hook, Short mang trọn 1 thông điệp, không hết giữa câu;
+  chỉ được dừng ở chỗ gay cấn khi Short sau là phần tiếp (`PHẦN 1/2/3` + dòng "XEM PHẦN 2: ..." 3,5 giây cuối).
+  Khung: hình 4:3 sắc nét giữa nền mờ, tiêu đề trên, phụ đề 1 hàng, logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên
+  khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo. Mẫu đầy đủ: 15 Short Buffett, `scripts/short-cuts/warren-buffett-1212.json`.
+  1. Lấy video dài (Release của video, hoặc Artifacts `dialogue-video`) và lời đã duyệt (`drafts/<ten>-approved/hinh-long.json`,
+     hoặc danh sách câu đúng thứ tự đọc).
+  2. Dò mốc từng câu: `python short_cut.py align --video long.mp4 --lines drafts/<ten>-approved/hinh-long.json --out work/align.json`
+     Máy in tỉ lệ thời lượng thật / ước; câu nào lệch thì ép bằng `--anchor <số câu>=<giây>` hoặc đổi `--rate` (3.5 đến 4.2).
+  3. Viết `scripts/short-cuts/<tag>.json`: mỗi Short có `slug`, `title` (xuống dòng bằng `\\N`), `lines` (khoảng câu, đếm từ 0, ghép
+     được nhiều khoảng), `part`, `next`, `cover`. `trim`: câu mở bỏ chữ đầu cho hook gọn (`"37": [giây bắt đầu mới, số chữ bỏ]`,
+     đo chỗ nghỉ giọng). `video_from`: câu đọc trùng thẻ chương thì lấy hình chỗ khác (`"55": giây`).
+  4. Cắt: `python short_cut.py cut --video long.mp4 --align work/align.json --plan scripts/short-cuts/<tag>.json --brand work/brand.png --out out/shorts`
+     (`--only 1,3` để cắt lại vài Short; `brand.png` tự tạo nếu chưa có). XEM LẠI khung đầu và cuối từng Short trước khi gửi Trọng.
+  5. Ảnh bìa (kiểu Trọng duyệt 14/12: chữ hook trên, khung hình giữa, nhãn đỏ có tên Warren Buffett/nhân vật, logo dưới):
+     `python short_cut.py cover --plan ... --shorts out/shorts --brand work/brand.png --video long.mp4 --out out/covers`.
+     Khối `cover`: `frame` (số k từ 0.5 đến 6.5, hoặc `"L<giây>:<x>"` lấy thẳng từ video dài), `white`, `yellow`, `label`.
+     Chọn k: `python short_cut.py sheet --shorts out/shorts --prefix <prefix> --n 3 --out out/sheet03.jpg`. Gửi Trọng duyệt TỪNG ảnh.
+  6. Lịch đăng: mẫu `scripts/buffett_shorts_plans.py` (mỗi Short có Related video, bình luận Telegram). Đăng là việc của Trọng duyệt (luật 2).
+  Ảnh bìa Short kiểu cũ trong pipeline: `short_covers.py` (ghi `PHẦN 1/2/3`).
 - Thumbnail 16:9: `viral_thumbs.py`, `thumb_preview.py`, `rethumb.py`. Chữ to, không dòng phụ rườm rà,
   tránh góc dưới phải (YouTube hiện thời lượng ở đó).
 - Gói SEO + lịch: `python publish_plan.py --tag <tag> --script scripts/<file>.json --when "YYYY-MM-DD HH:MM" --thumb ... --hinh out/hinh-long.json`

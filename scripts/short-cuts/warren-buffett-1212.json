@@ -1,0 +1,309 @@
+{
+ "_ghi_chu": "15 Short Buffett 12/12, cắt từ video dài warren-buffett-1212 (Release insight-warren-buffett-1212). Số câu đếm từ 0 theo align của drafts/warren-buffett-approved/hinh-long.json (--rate 3.7). Bìa Short 1 đến 15 Trọng đã duyệt 14 và 15/12.",
+ "prefix": "buffett-short",
+ "trim": {
+  "37": [
+   227.775,
+   1
+  ],
+  "139": [
+   834.66,
+   2
+  ],
+  "145": [
+   874.4,
+   2
+  ],
+  "151": [
+   912.15,
+   2
+  ]
+ },
+ "video_from": {
+  "55": 326.94
+ },
+ "shorts": [
+  {
+   "slug": "bua-sang-3-17-do",
+   "title": "BỮA SÁNG 3,17 ĐÔ\\NCỦA TỶ PHÚ 150 TỶ",
+   "lines": [
+    [
+     0,
+     6
+    ]
+   ],
+   "part": "PHẦN 1",
+   "next": "XEM PHẦN 2: SỰ THẬT ÍT AI KỂ",
+   "cover": {
+    "frame": 1,
+    "white": "TỶ PHÚ 150 TỶ",
+    "yellow": "ĂN SÁNG 3$?",
+    "label": "SỰ THẬT ÍT AI KỂ"
+   }
+  },
+  {
+   "slug": "khong-chi-ngoi-yen",
+   "title": "BUFFETT KHÔNG HỀ\\NCHỈ NGỒI YÊN",
+   "lines": [
+    [
+     139,
+     144
+    ]
+   ],
+   "part": "PHẦN 2",
+   "next": "",
+   "cover": {
+    "frame": 2,
+    "white": "BUFFETT",
+    "yellow": "BÁN SẠCH?",
+    "label": "KHÔNG HỀ NGỒI YÊN"
+   }
+  },
+  {
+   "slug": "bai-hoc-160-do",
+   "title": "BUFFETT 11 TUỔI\\NMẤT 160 ĐÔ VÌ BÁN SỚM",
+   "lines": [
+    [
+     11,
+     18
+    ]
+   ],
+   "part": "PHẦN 1",
+   "next": "XEM PHẦN 2: HAI CHỮ ĐÁNG GIÁ BAO NHIÊU?",
+   "cover": {
+    "frame": 3,
+    "white": "BÀI HỌC ĐẦU TIÊN",
+    "yellow": "CỦA WARREN BUFFETT",
+    "label": "11 TUỔI MẤT 160$"
+   }
+  },
+  {
+   "slug": "1000-do-ngoi-yen",
+   "title": "1.000 ĐÔ NGỒI YÊN\\NTHÀNH 61 TRIỆU ĐÔ",
+   "lines": [
+    [
+     129,
+     134
+    ]
+   ],
+   "part": "PHẦN 2",
+   "next": "",
+   "cover": {
+    "frame": 4,
+    "white": "1000$ NGỒI YÊN",
+    "yellow": "THÀNH $61M",
+    "label": "THIÊN TÀI BUFFETT"
+   }
+  },
+  {
+   "slug": "quy-100-do-xi-ga",
+   "title": "BUFFETT LẬP QUỸ\\NVỚI ĐÚNG 100 ĐÔ",
+   "lines": [
+    [
+     46,
+     53
+    ],
+    [
+     55,
+     55
+    ]
+   ],
+   "part": "PHẦN 1",
+   "next": "XEM PHẦN 2: MẨU XÌ GÀ KHÔNG CHỊU TẮT",
+   "cover": {
+    "frame": 4,
+    "white": "100$ VÀ MẨU XÌ GÀ",
+    "yellow": "THÀNH ĐẾ CHẾ?",
+    "label": "BUFFETT 25 TUỔI"
+   }
+  },
+  {
+   "slug": "moi-han-12-5-xu",
+   "title": "MỐI HẬN 12,5 XU\\NTỐN 200 TỶ ĐÔ",
+   "lines": [
+    [
+     56,
+     65
+    ]
+   ],
+   "part": "PHẦN 2",
+   "next": "PHẦN 3: NGƯỜI ĐỔI ĐỜI BUFFETT",
+   "cover": {
+    "frame": 1,
+    "white": "",
+    "yellow": "MẤT $200B",
+    "label": "SAI LẦM ĐẮT NHẤT\nCỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "mua-dat-gap-3",
+   "title": "VÌ SAO BUFFETT\\NMUA ĐẮT GẤP 3 LẦN?",
+   "lines": [
+    [
+     66,
+     71
+    ]
+   ],
+   "part": "PHẦN 3",
+   "next": "",
+   "cover": {
+    "frame": 5,
+    "white": "MUA ĐẮT GẤP 3",
+    "yellow": "VẪN LÃI TO",
+    "label": "BÀI HỌC SEE'S CANDIES\nCỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "cua-khoa-geico",
+   "title": "GÕ CỬA KHOÁ GEICO\\NRỒI MUA CẢ CÔNG TY",
+   "lines": [
+    [
+     31,
+     36
+    ],
+    [
+     92,
+     92
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 2.35,
+    "white": "",
+    "yellow": "MUA CẢ GEICO",
+    "label": "BÀI HỌC CỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "tam-bang-100-do",
+   "title": "TẤM BẰNG DUY NHẤT\\NBUFFETT TREO TƯỜNG",
+   "lines": [
+    [
+     37,
+     43
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.85,
+    "white": "TẤM BẰNG DUY NHẤT",
+    "yellow": "CHỈ 100$",
+    "label": "BÀI HỌC CỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "co-may-float",
+   "title": "CỖ MÁY FLOAT\\NVŨ KHÍ BÍ MẬT CỦA BUFFETT",
+   "lines": [
+    [
+     77,
+     83
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 4.35,
+    "white": "",
+    "yellow": "VŨ KHÍ BÍ MẬT",
+    "label": "CỖ MÁY FLOAT CỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "coca-va-dexter",
+   "title": "THẮNG LỚN COCA-COLA\\NTHUA ĐAU VÌ DEXTER",
+   "lines": [
+    [
+     85,
+     91
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 2.6,
+    "white": "THẮNG COCA-COLA",
+    "yellow": "MẤT $433M",
+    "label": "VÌ HÃNG GIÀY DEXTER\nBÀI HỌC CỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "bi-che-nam-1999",
+   "title": "CẢ THẾ GIỚI CHÊ\\NBUFFETT NĂM 1999",
+   "lines": [
+    [
+     100,
+     103
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 3.85,
+    "white": "CẢ THẾ GIỚI CHÊ",
+    "yellow": "BUFFETT LỖI THỜI",
+    "label": "NĂM 1999 RỒI DOT-COM NỔ\nBÀI HỌC CỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "cau-noi-2008",
+   "title": "CÂU NÓI NĂM 2008\\NĐỪNG BẮT CHƯỚC BUFFETT",
+   "lines": [
+    [
+     110,
+     112
+    ],
+    [
+     145,
+     150
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 2.35,
+    "white": "HÃY THAM LAM KHI\nNGƯỜI KHÁC SỢ HÃI",
+    "yellow": "CÚ BẮT ĐÁY $5B",
+    "label": "BÀI HỌC CỦA WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "dung-lam-buffett",
+   "title": "BUFFETT KHUYÊN BẠN\\NĐỪNG LÀM BUFFETT",
+   "lines": [
+    [
+     151,
+     154
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.6,
+    "white": "DI CHÚC CỦA BUFFETT",
+    "yellow": "BẢO VỢ ĐẦU TƯ 90%\nVÀO CỔ PHIẾU NÀY...",
+    "label": "ĐỪNG CỐ LÀM WARREN BUFFETT"
+   }
+  },
+  {
+   "slug": "bitcoin-thuoc-chuot",
+   "title": "BUFFETT GỌI BITCOIN\\NLÀ THUỐC CHUỘT",
+   "lines": [
+    [
+     155,
+     158
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L944.5:150",
+    "white": "",
+    "yellow": "HÃY HIỂU THỨ\nBẠN ĐANG HOLD",
+    "label": "BÀI HỌC CỦA WARREN BUFFETT"
+   }
+  }
+ ]
+}
