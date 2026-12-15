@@ -1,1 +1,8 @@
-{"script": "scripts/7-bi-quyet-nguoi-nhat-approved.json", "visual": "long", "board": true, "voice": "gemini:Ludo@kol", "storyboard_ok": "15/12", "note": "BẢN CHÍNH giọng Ludo lượt 2: 7 bí quyết, bảng Trọng duyệt lại 15/12 (bỏ giọng phòng thủ), nhạc nền nhỏ hơn, sửa nét đầu penguin"}
+{
+  "script": "scripts/7-bi-quyet-nguoi-nhat-approved.json",
+  "visual": "long",
+  "board": true,
+  "voice": "gemini:Ludo@kol",
+  "storyboard_ok": "15/12",
+  "note": "BẢN CHÍNH giọng Ludo lượt 3: 7 bí quyết, Trọng duyệt 15/12, thêm nhạc nổi lên sau intro (giọng giữ nguyên, lấy từ kho)"
+}
