@@ -4034,6 +4034,132 @@
       "en": "Japanese kintsugi ceramic bowl repaired with gold lines",
       "vector": true,
       "src": "google_flow_1512"
+    },
+    "aircon_tech_yellow": {
+      "vi": "Quân, thợ điện lạnh làm thêm (penguin thân vàng bơ, áo công nhân xanh đậm, thắt lưng đồ nghề, cầm bình xịt), đứng bình thường. dùng khi nói Quân, thợ sửa máy lạnh, nghề tay trái, kỹ năng có người trả tiền",
+      "en": "butter yellow body penguin AC technician, navy work shirt, tool belt, spray bottle, standing",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tho_dien_lanh",
+      "body": "butter yellow"
+    },
+    "aircon_tech_wave_yellow": {
+      "vi": "Quân thợ điện lạnh (thân vàng bơ) mở mỏ cười, giơ cánh chào/giải thích. dùng khi nói Quân kể, nhận khách, chào khách, bắt đầu nghề tay trái",
+      "en": "butter yellow penguin AC technician waving and talking",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tho_dien_lanh",
+      "body": "butter yellow"
+    },
+    "aircon_tech_phone_relax_yellow": {
+      "vi": "Quân (thân vàng bơ) mặc áo thun cam, thư thái nhìn điện thoại có tin nhắn khách và lịch kín. dùng khi nói chiều thứ Sáu thảnh thơi, khách nhắn đặt lịch, nhóm Zalo chung cư, đăng bài nhận khách",
+      "en": "butter yellow penguin in orange t-shirt relaxed looking at phone with chat bubbles and booked calendar",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tho_dien_lanh",
+      "body": "butter yellow"
+    },
+    "aircon_tech_ladder_yellow": {
+      "vi": "Quân (thân vàng bơ) đứng thang vệ sinh máy lạnh treo tường, túi hứng nước xanh. dùng khi nói vệ sinh máy lạnh, làm cuối tuần, nhận việc, mỗi máy bao nhiêu tiền",
+      "en": "butter yellow penguin technician on step ladder cleaning wall split air conditioner with cleaning bag",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "tho_dien_lanh",
+      "body": "butter yellow"
+    },
+    "accountant_calculator_sky": {
+      "vi": "nhân viên kế toán làm thuê (penguin thân xanh trời, kính tròn, sơ mi trắng cà vạt đen, cầm máy tính bỏ túi), điềm tĩnh. dùng khi nói người kế toán chỉ sống bằng lương, tiết kiệm đều, cùng lương 14 triệu",
+      "en": "sky blue body penguin accountant, round glasses, white shirt, dark tie, calculator",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "ke_toan",
+      "body": "sky blue"
+    },
+    "accountant_layoff_box_sky": {
+      "vi": "nhân viên kế toán (thân xanh trời, kính tròn) ôm thùng đồ cá nhân, buồn lo, vừa bị cho nghỉ. dùng khi nói mất việc, cắt giảm, email nhân sự, năm thứ 6, công ty tái cấu trúc",
+      "en": "sky blue penguin accountant holding cardboard box of desk items after layoff, sad",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "ke_toan",
+      "body": "sky blue"
+    },
+    "grandma_rice_ribs_peach": {
+      "vi": "bà bán cơm sườn ở cổng khu công nghiệp (penguin thân hồng đào, nón lá, kính tròn, áo hoa, tạp dề, kẹp sườn nướng bốc khói), cười hiền. dùng khi nói bà bán cơm sườn, quán nhỏ, buôn bán vỉa hè, tiệm ăn",
+      "en": "peach pink grandma penguin with conical hat, glasses, floral blouse, apron, tongs with grilled pork rib",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "ba_com_suon",
+      "body": "peach pink"
+    },
+    "grandma_exercise_peach": {
+      "vi": "bà bán cơm sườn (thân hồng đào, kính tròn) mặc áo khoác thể thao, giơ hai tay tập thể dục buổi sáng, mắt cười. dùng khi nói nghỉ ngơi, tập thể dục ở công viên, sống thong thả, tự do",
+      "en": "peach pink grandma penguin in tracksuit doing morning stretch, arms up, happy",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "ba_com_suon",
+      "body": "peach pink"
+    },
+    "engineer_laptop_silver": {
+      "vi": "kỹ sư phần mềm lương cao (penguin thân xám bạc, áo hoodie xanh lá đậm, thẻ nhân viên, ôm laptop), mệt mỏi, quầng thâm, đổ mồ hôi. dùng khi nói kỹ sư lương 25 triệu, nợ nhà, chỉ trụ được 6 tuần, áp lực",
+      "en": "silver grey body penguin software engineer in dark green hoodie with laptop, tired, dark circles, sweating",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "ky_su",
+      "body": "silver grey"
+    },
+    "print_shop_owner_lime": {
+      "vi": "chủ xưởng in áo nhỏ (penguin thân xanh lá mạ, tạp dề xám dính mực, giơ áo thun in ngôi sao), cười tự tin. dùng khi nói xưởng in áo, anh chủ xưởng, làm ăn nhỏ, họp phụ huynh, kinh doanh gia đình",
+      "en": "lime green body penguin print workshop owner, ink stained apron, holding printed t-shirt with orange star",
+      "vector": true,
+      "src": "google_flow_1512",
+      "person": true,
+      "who": "chu_xuong_in",
+      "body": "lime green"
+    },
+    "prop_family_one_leg_chair": {
+      "vi": "gia đình penguin 3 người ôm nhau trên cái ghế chỉ có một chân, rung lắc sợ hãi. dùng khi nói ghế một chân, chỉ một nguồn thu nhập, cả nhà sống bằng một đồng lương, rủi ro",
+      "en": "penguin family of three scared on a wobbly one-legged chair",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "prop_family_two_leg_chair": {
+      "vi": "cùng gia đình penguin ngồi vững trên ghế có thêm chân thứ hai sơn xanh lá, vui vẻ. dùng khi nói chân ghế thứ hai, nguồn thu thứ hai, nghề tay trái giúp vững",
+      "en": "same penguin family relaxed on a stable chair with a second green leg added",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "prop_treadmill_office_penguin": {
+      "vi": "penguin văn phòng (thân xanh trời, sơ mi cà vạt) chạy mệt trên máy chạy bộ, ví tiền bay phía trước không với tới. dùng khi nói máy chạy bộ, chạy mãi không tới, làm thuê cả đời, lương đuổi theo chi tiêu",
+      "en": "sky blue office penguin exhausted on treadmill chasing a floating wallet",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "prop_phone_friday_layoff_email": {
+      "vi": "điện thoại rung, màn hình có phong bì đỏ dấu chấm than và đồng hồ 5 giờ. dùng khi nói email nhân sự 5 giờ chiều thứ Sáu, tin xấu, thông báo nghỉ việc",
+      "en": "vibrating smartphone with red email envelope, exclamation mark, 5 o clock clock icon",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "prop_photocopy_shop_front": {
+      "vi": "mặt tiền tiệm photo nhỏ (máy photo, kệ giấy, quầy, ghế nhựa xanh, chậu cây), biển trống. dùng khi nói tiệm photo, tài sản tạo thu nhập, cửa tiệm nhỏ",
+      "en": "tiny Vietnamese photocopy shop front with copier and paper shelves, blank sign",
+      "vector": true,
+      "src": "google_flow_1512"
+    },
+    "prop_ac_cleaning_kit": {
+      "vi": "bộ đồ nghề vệ sinh máy lạnh (túi hứng nước xanh, bình xịt áp lực, bàn chải, tua vít, khăn, hộp đồ nghề xanh). dùng khi nói 5 triệu mua đồ nghề, đầu tư vào đồ nghề, bắt đầu nghề vệ sinh máy lạnh",
+      "en": "air conditioner cleaning tool kit: cover bag with hose, pressure sprayer, brushes, screwdrivers, towel, green toolbox",
+      "vector": true,
+      "src": "google_flow_1512"
     }
   },
   "cameos": {
