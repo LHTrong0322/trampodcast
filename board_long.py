@@ -322,6 +322,8 @@ def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn
         out_shots.append(s)
     base = {"fps": FPS, "width": W, "height": H,
             "music_seed": int(plan.get("music_seed") or int(hashlib.sha1(str(plan.get("title", "")).encode()).hexdigest(), 16) % 97)}
+    if plan.get("music_level") is not None:   # Trọng 15/12: chỉnh độ to nhạc nền (1 = chuẩn, 0.6 = nhỏ hơn)
+        base["music_level"] = float(plan["music_level"])
     base.update({k: v for k, v in (head or {}).items() if k != "shots"})
     base.update({"duration": round(duration, 2), "shots": head_shots + out_shots})
     return base

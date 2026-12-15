@@ -72,7 +72,7 @@ def _smooth_gain(target: np.ndarray, hop: float, attack: float, release: float) 
     return g
 
 
-def mix_audio(voice_path: Path, dur: float, seed: int, fps: int, out: Path) -> list[float]:
+def mix_audio(voice_path: Path, dur: float, seed: int, fps: int, out: Path, level: float = 1.0) -> list[float]:
     sr = music.SR
     v = _load_voice(voice_path, sr, dur)
     m = np.frombuffer(music.make_music(dur + 1, seed), dtype=np.int16).astype(np.float64) / 32768.0
@@ -85,7 +85,8 @@ def mix_audio(voice_path: Path, dur: float, seed: int, fps: int, out: Path) -> l
     sp_rms = np.sqrt(np.mean(rms[speech] ** 2)) if speech.any() else 0.1
     m_rms = np.sqrt(np.mean(m ** 2)) or 1.0
     m *= sp_rms / m_rms
-    target = np.where(speech, 0.16, 0.42)
+    # Trọng 15/12 ("giảm nhạc nền đi một chút nhé, vì nhạc nền đang to"): level < 1 là nhạc nhỏ hơn mức chuẩn
+    target = np.where(speech, 0.16, 0.42) * level
     g = _smooth_gain(target, hop, 0.08, 0.6)
     gs = np.repeat(g, hs)
     gs = np.pad(gs, (0, len(v) - len(gs)), mode="edge")
@@ -141,7 +142,7 @@ def build(spec_path: Path, voice: Path, out: Path) -> Path:
         s.pop("line", None)
         s.pop("id", None)
         shots.append(s)
-    amp = mix_audio(voice, spec["duration"], spec.get("music_seed", 0), spec["fps"], out)
+    amp = mix_audio(voice, spec["duration"], spec.get("music_seed", 0), spec["fps"], out, float(spec.get("music_level", 1.0)))
     props = {"fps": spec["fps"], "width": spec["width"], "height": spec["height"], "duration": spec["duration"],
              "audio": str((out / "mix.wav").relative_to(PUBLIC)), "amp": amp, "shots": shots}
     pp = out / "props.json"
