@@ -16,7 +16,7 @@ const GREEN = '#2E9D5B';
 const RED = '#E2504C';
 
 type Eye = {x: number; y: number; w: number; h: number; lid: string};
-type Rig = {eyes?: Eye[]; map?: string; M?: number; iw: number; ih: number};
+type Rig = {eyes?: Eye[]; map?: string; M?: number; pad?: number; iw: number; ih: number};
 type Char = {src: string; x: number; y: number; h: number; t?: number; out?: number; anim?: 'up' | 'left' | 'right' | 'pop' | 'none';
   flip?: boolean; rig?: Rig; talk?: string; seed?: number; z?: number; tilt?: number};
 type Prop = {src: string; x: number; y: number; h: number; t?: number; out?: number; anim?: 'up' | 'pop' | 'drop' | 'none'; label?: string; float?: boolean};
@@ -88,7 +88,8 @@ const Puppet: React.FC<{c: Char; W: number; H: number; amp: number[]; id: string
           {rig?.map ? (
             <filter id={`w${id}`} x={-w * 0.1} y={-h * 0.1} width={w * 1.2} height={h * 1.2} filterUnits="userSpaceOnUse"
               primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-              <feImage href={staticFile(rig.map)} x={0} y={0} width={w} height={h} preserveAspectRatio="none" result="m" />
+              <feImage href={staticFile(rig.map)} x={-w * (rig.pad ?? 0)} y={-h * (rig.pad ?? 0)} width={w * (1 + 2 * (rig.pad ?? 0))}
+                height={h * (1 + 2 * (rig.pad ?? 0))} preserveAspectRatio="none" result="m" />
               <feDisplacementMap in="SourceGraphic" in2="m" scale={scale} xChannelSelector="R" yChannelSelector="G" />
             </filter>
           ) : null}

@@ -36,6 +36,9 @@ def _copy(rel: str, out: Path) -> str:
     return str(dst.relative_to(PUBLIC))
 
 
+MAP_PAD = 0.1   # bằng lề vùng lọc của khuôn RigTest (x = -10%, rộng 120%)
+
+
 def _rig(rel: str, out: Path) -> dict:
     src = ROOT / rel
     r = rig_detect.rig(src)
@@ -43,7 +46,8 @@ def _rig(rel: str, out: Path) -> dict:
     res = {"iw": r["w"], "ih": r["h"], "eyes": eyes}
     if r["head"]:
         mp = out / "maps" / (Path(rel).stem + ".png")
-        res["M"] = rig_detect.warp_map(r["head"], r["w"], r["h"], mp)
+        res["M"] = rig_detect.warp_map(r["head"], r["w"], r["h"], mp, pad=MAP_PAD)
+        res["pad"] = MAP_PAD   # Trọng 15/12: ảnh dịch chuyển phủ cả lề vùng lọc, hết nét đen lơ lửng trên đầu
         res["map"] = str(mp.relative_to(PUBLIC))
     print(f"  rig {Path(rel).name}: {len(r['faces'])} mặt, {len(eyes)} mắt, đầu nghiêng={'có' if r['head'] else 'không'}")
     return res

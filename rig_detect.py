@@ -139,14 +139,17 @@ def head_from_eyes(cx: float, ey: float, d: float, W: int, H: int) -> dict:
             "px": cx / W, "py": min(0.98, (ey + 1.3 * d) / H), "feather": 0.35 * d / H}
 
 
-def warp_map(head: dict, W: int, H: int, out: Path, size: int = 256) -> float:
+def warp_map(head: dict, W: int, H: int, out: Path, size: int = 256, pad: float = 0.0) -> float:
     """Ảnh dịch chuyển cho bộ lọc SVG feDisplacementMap: xoay đầu quanh cổ một góc nhỏ, phần thân đứng yên,
     vùng giữa chuyển mềm (như khung biến dạng của Live2D), nên không có đường cắt, không có viền ma.
     Kênh R = 0.5 + w*vy/(2M), G = 0.5 - w*vx/(2M), v là toạ độ so với điểm xoay (đơn vị pixel ảnh gốc).
-    Trả M (pixel ảnh gốc): khuôn tính scale = 2*M*tỉ_lệ_hiển_thị*góc_radian."""
-    sx, sy = W / size, H / size
+    Trả M (pixel ảnh gốc): khuôn tính scale = 2*M*tỉ_lệ_hiển_thị*góc_radian.
+    pad (Trọng 15/12, lỗi nét đen lơ lửng trên đầu): ảnh dịch chuyển phủ thêm lề pad mỗi phía, khớp vùng lọc của khuôn.
+    Không có lề thì vùng lọc ngoài ảnh đọc màu đen trong suốt (R=G=0) = dịch chuyển nửa scale, chép viền đầu sát mép ảnh
+    ra ngoài thành một nét đen tách rời phía trên đầu."""
+    sx, sy = W * (1 + 2 * pad) / size, H * (1 + 2 * pad) / size
     yy, xx = np.mgrid[0:size, 0:size].astype(float)
-    X, Y = (xx + 0.5) * sx, (yy + 0.5) * sy
+    X, Y = (xx + 0.5) * sx - pad * W, (yy + 0.5) * sy - pad * H
     cx, cy = head["cx"] * W, head["cy"] * H
     rx = head["rx"] * W
     up, down = head["up"] * H, head["down"] * H
