@@ -498,7 +498,7 @@ def make_cover(n: int, cv: dict, art: Image.Image, brand: Path, out: Path) -> Pa
     tw = max(int(ft.getlength(x)) for x in lines)
     lh = int(ft.size * 1.34)
     bh = 128 if len(lines) == 1 else 44 + lh * len(lines)
-    bx0, by0 = (W - tw) // 2 - 44, PY + 810 + 60
+    bx0, by0 = (W - tw) // 2 - 44, PY + ah + 60
     box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(box).rounded_rectangle((bx0 + 8, by0 + 12, bx0 + tw + 96, by0 + bh + 12), 26, fill=(0, 0, 0, 170))
     bg.alpha_composite(box.filter(ImageFilter.GaussianBlur(8)))
