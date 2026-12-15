@@ -2,9 +2,11 @@
  "yt_id": "qWZ8U5zpTf8",
  "via": "vidiq",
  "comments_done": [
-  "facebook"
+  "facebook",
+  "youtube"
  ],
  "tiktok_vidiq_post": "1e118961-0c23-412e-8276-083f704d69ce",
  "thumb_late_tries": 0,
- "thumb_late_done": "scripts/posts/thumbs/buffett-1212-s01.jpg"
+ "thumb_late_done": "scripts/posts/thumbs/buffett-1212-s01.jpg",
+ "asr_removed": true
 }
