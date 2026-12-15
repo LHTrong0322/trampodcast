@@ -237,6 +237,13 @@ Workflow `dialogue-render.yml` soát lại, gửi Telegram các tờ (mỗi ô 1
 - Trọng nhắn "duyệt phân cảnh" (hoặc ý tương đương rõ ràng): từ Bước 3 trở đi thêm `"storyboard_ok": "<dd/mm>"` (giữ `"board": true`).
 - Workflow tự DỪNG lượt dựng khi thiếu `storyboard_ok`, hoặc file bảng phân cảnh hay kịch bản đã sửa sau lần gửi duyệt.
 - Ngoại lệ đã có: video NVDA 15/12 Trọng uỷ quyền dựng không cần duyệt (chỉ lần đó).
+- LINK XEM NHANH (Trọng chốt 15/12: "tạo link nào kiểu tôi không cần tải về như trên telegram mà có thể xem nhanh"):
+  mỗi lượt gửi Trọng xem (tờ bảng phân cảnh, bản nháp, bản chính) ngoài Telegram còn kèm 1 link xem thẳng trên trình duyệt.
+  Link là trang RIÊNG trong tài khoản Claude của Trọng (chỉ Trọng mở được), Claude làm bằng công cụ artifact:
+  tờ bảng phân cảnh xếp dọc; video thì bản 720p (dưới 32 MB) phát ngay trên trang. Mỗi video 1 trang, lượt sau cập nhật
+  đúng trang đó (cùng link). KHÔNG dùng GitHub Pages/Release (repo công khai) và KHÔNG đăng YouTube ẩn/không công khai
+  (là đăng bài, phải hỏi Trọng). AI nào không làm được trang này (vd AG) thì vẫn gửi Telegram như cũ và ghi ngay
+  `CẦN CLAUDE` vào `PHOI-HOP.md` kèm tên video + lượt, để Claude làm link.
 
 Đường cũ (dự phòng, bot đạo diễn + khuôn `Story.tsx`): bỏ `"board"` khỏi dung.json là chạy y như trước 15/12, chỉ dùng khi Trọng bảo.
 Chi tiết đường cũ (khi Trọng bảo dùng lại bot đạo diễn):
