@@ -597,6 +597,75 @@ def segment_ok(seg: bytes, sr: int, text: str) -> tuple[bool, str]:
         return True, f"không nghe lại được ({str(ex)[:60]})"
 
 
+def _frame_rms(pcm: bytes, sr: int, frame: float = 0.02):
+    import numpy as np
+    a = np.frombuffer(pcm[: len(pcm) // 2 * 2], np.int16).astype(np.float32)
+    n = max(1, int(sr * frame))
+    m = len(a) // n
+    if m < 10:
+        return None, n
+    return np.sqrt((a[: m * n].reshape(m, n) ** 2).mean(axis=1)), n
+
+
+def squeeze_gaps(pcm: bytes, sr: int, max_gap: float = 1.2, keep: float = 0.45,
+                 frame: float = 0.02) -> tuple[bytes, list[float]]:
+    """Trọng 15/12 (kinh doanh nhỏ lượt 1, giây 00:51 "phần này bị lỗi mất tiếng"): Gemini đôi khi chèn một khoảng
+    im vài giây giữa câu. Đo theo chữ (tts_qa) vẫn "ổn" vì không thiếu chữ, và ngưỡng "dài bất thường" x1,35 không bắt được.
+    Khoảng im nằm GIỮA đoạn đọc dài hơn max_gap giây thì rút còn keep giây (không tốn lượt đọc). Trả (pcm, các khoảng đã rút)."""
+    try:
+        rms, n = _frame_rms(pcm, sr, frame)
+    except Exception:
+        return pcm, []
+    if rms is None:
+        return pcm, []
+    import numpy as np
+    loud = float(np.percentile(rms, 95)) or 1.0
+    quiet = rms <= loud * 0.06
+    voiced = np.flatnonzero(~quiet)
+    if len(voiced) < 2:
+        return pcm, []
+    first, last = int(voiced[0]), int(voiced[-1])
+    out, removed, pos, k = [], [], 0, first
+    half = int(keep / 2 / frame)
+    while k <= last:
+        if quiet[k]:
+            j = k
+            while j <= last and quiet[j]:
+                j += 1
+            if (j - k) * frame > max_gap:
+                a0, a1 = (k + half) * n * 2, (j - half) * n * 2
+                out.append(pcm[pos:a0])
+                pos = a1
+                removed.append(round((j - k) * frame, 2))
+            k = j
+        else:
+            k += 1
+    if not removed:
+        return pcm, []
+    out.append(pcm[pos:])
+    return b"".join(out), removed
+
+
+def segment_suspect(seg: bytes, sr: int, n_words: int) -> str | None:
+    """Đoạn của 1 câu cắt từ cụm đã khớp chữ: khớp chữ chỉ cần nghe ra 50% (chữ còn lại nội suy), nên 1 câu mất tiếng
+    vẫn lọt. Bắt bằng đo tiếng, không gọi Whisper: quá ngắn so với số chữ hoặc phần có tiếng nói quá ít."""
+    dur = len(seg) / 2 / sr
+    if n_words >= 6 and dur < n_words / 6.0:
+        return f"quá ngắn ({dur:.1f}s cho {n_words} chữ)"
+    if dur >= 1.0:
+        try:
+            rms, _ = _frame_rms(seg, sr)
+        except Exception:
+            return None
+        if rms is not None:
+            import numpy as np
+            loud = float(np.percentile(rms, 95)) or 1.0
+            ratio = float((rms > loud * 0.06).mean())
+            if ratio < 0.35:
+                return f"gần như im lặng (tiếng nói {ratio:.0%})"
+    return None
+
+
 def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 natural: bool = False) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại (gộp tối đa TTS_BATCH câu cùng giọng Gemini thành 1 lượt gọi), ghép thành 1 file.
@@ -618,6 +687,12 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
             sr = w.getframerate()
             pcm = w.readframes(w.getnframes())
         pcm = trim_breath(pcm, sr)   # bỏ tiếng hít/thở ở đầu, cuối câu (nghe "huỵt" mỗi lần đổi hình)
+        pcm, gaps = squeeze_gaps(pcm, sr)
+        if gaps:
+            print(f"   câu {i + 1}: rút khoảng im giữa câu {gaps} giây", flush=True)
+        bad = segment_suspect(pcm, sr, len(words_of(ln["text"])))
+        if bad:
+            print(f"   ! câu {i + 1}: giọng nghi lỗi ({bad}), soát kỹ đoạn này khi xem", flush=True)
         speech = round(len(pcm) / 2 / sr, 3)
         if natural and i + 1 < len(lines):   # nghỉ thêm sau câu (phần ngoài gap chung), tính vào độ dài câu để hình khớp giọng
             pcm += b"\x00\x00" * int(sr * max(0.0, natural_pause(ln) - gap))
@@ -642,6 +717,9 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
             sr = w.getframerate()
             pcm_batch = w.readframes(w.getnframes())
         pcm_batch = trim_breath(pcm_batch, sr)
+        pcm_batch, gaps = squeeze_gaps(pcm_batch, sr)
+        if gaps:
+            print(f"   cụm câu {group[0][0] + 1}-{group[-1][0] + 1}: rút khoảng im giữa câu {gaps} giây", flush=True)
         total_sec = len(pcm_batch) / 2 / sr
         hw_all = heard_times(joined, pcm_batch, sr, total_sec)
         wcs = [len(words_of(ln["text"])) for _, ln in group]
@@ -674,6 +752,12 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
             b1 = min(len(pcm_batch), int(t1 * sr) * 2)
             seg = _fade_pcm(pcm_batch[b0:b1], sr) if b1 > b0 else b""
             if aligned:
+                bad = segment_suspect(seg, sr, wc)
+                if bad:
+                    print(f"   câu {i + 1}: đoạn cắt từ cụm lỗi ({bad}), đọc lẻ riêng câu này", flush=True)
+                    off += wc
+                    _one(voice, i, ln)
+                    continue
                 sub_hw = [{"t": w["t"], "s": round(max(0.0, w["s"] - t0), 3), "e": round(max(0.0, w["e"] - t0), 3)}
                           for w in hw_all[off:off + wc]]
             else:
