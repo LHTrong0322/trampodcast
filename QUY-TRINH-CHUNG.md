@@ -14,6 +14,19 @@
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
 
+THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi đọc mục này trước, chi tiết ở các mục được nhắc):
+1. Video dài làm theo "bản thử 1" (Trọng chốt 15/12, bản Blender 2.5D bị loại): đọc trọn kịch bản, viết TAY bảng phân cảnh
+   `boards/<tên>.py` bằng `board_kit.py`, dựng qua `board_long.py` + khuôn `RigTest`. Xem Bước 2b và mục 12.
+2. Duyệt bảng phân cảnh trước khi dựng (luật 14/12): `dung.json` có `"storyboard": true` gửi tờ xem trước; Trọng duyệt thì ghi
+   `"storyboard_ok"`. Workflow chặn nếu bảng hoặc kịch bản đổi sau khi duyệt (board_hash, fingerprint). Xem Bước 2b.
+3. Đoạn kết like + đăng ký với avatar phù thuỷ: `board_long.with_outro` tự gắn từ câu CTA. Xem Bước 2b.
+4. Penguin nhiều màu thân, tối đa 1 con thân đen; `board_long check` tự chặn. Xem mục 4.
+5. KHÔNG giọng phòng thủ ("ví dụ minh hoạ", "không đảm bảo"...): nói thẳng con số. `video_lint` và `board_long check` tự báo. Xem mục 3.
+6. Nhạc nền: `"music_level"` trong kịch bản (0.6 = nhỏ hơn mức chuẩn); cảnh intro thương hiệu thì nhạc tự nổi lên lúc giọng nghỉ
+   sau câu chào kênh. Xem Bước 3 và mục 12.
+7. Sửa lỗi nét đen lơ lửng trên đầu penguin khi đầu nghiêng (bản đồ méo hình phủ rộng hơn ảnh 10%). Test `tests/test_rig_head_edge.py`.
+8. Lịch: NVDA dài 12:00 T7 19/12 (YouTube + TikTok), Short Buffett 1 đến 15 mỗi ngày 18:00 từ 15/12. Xem `scripts/posts/`.
+
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
 
@@ -397,8 +410,8 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - `board_kit.py`: hàm viết bảng (C nhân vật, M linh vật, P đồ vật, chip, num, stamp, pin, logo, arrow, cards, lower, tl, chapter, sc, bd, vid, grey).
 - `board_long.py`: soát bảng (`check`), tờ xem trước (`sheets`), đọc giọng cả video, Whisper nghe lại, khớp cụm chữ ra giây, gọi
   `rig_test.build` rồi `npx remotion render ... RigTest`. Hàm `render` được `dialogue-render.yml` gọi khi dung.json có `"board"`.
-- `rig_test.py`: chép ảnh vào `remotion/public/rigtest/`, dò mặt nhân vật (`rig_detect.py`) cho đầu nghiêng, mắt chớp; trộn giọng với
-  nhạc nền (`music.py`, nhạc tự nhỏ khi có giọng, -14 LUFS, KHÔNG tiếng vút, tiếng bụp); ghi props.
+- `rig_test.py`: chép ảnh vào `remotion/public/rigtest/`, dò mặt nhân vật (`rig_detect.py`) cho đầu nghiêng (bản đồ méo hình `warp_map` phủ rộng hơn ảnh `MAP_PAD` = 10%, nếu không sẽ in nét đen trên đầu; test `tests/test_rig_head_edge.py`), mắt chớp; trộn giọng với
+  nhạc nền (`music.py`, nhạc tự nhỏ khi có giọng, `music_level` chỉnh to nhỏ, nổi lên ở cảnh intro thương hiệu `intro_windows`, -14 LUFS, KHÔNG tiếng vút, tiếng bụp); ghi props.
 - `remotion/src/RigTest.tsx`: khuôn dựng. Cảnh `scene`/`board`/`video`; đồ hoạ `chip`, `counter`, `timeline`, `cards`, `arrow`, `pin`,
   `lower`, `chapter`, `stamp`, `logo`; `grade` (đổi màu), `push` (máy quay đẩy vào). `Story.tsx` để nguyên cho đường cũ.
 
