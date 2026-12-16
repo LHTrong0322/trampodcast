@@ -367,7 +367,10 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Trước khi chạy, thêm vào kịch bản đã duyệt (chỉ trường SEO, không đụng lời đọc): `seo_tags` (3 đến 5 thẻ RIÊNG đúng chủ đề),
   `seo_description` (đoạn mở mô tả có từ khoá chính), `seo_takeaways`, `hashtags`. Mô tả viết riêng cho TỪNG video, đạt vidIQ trên 90.
   Luật mô tả YouTube (Trọng 16/12, áp dụng cho CẢ video dài lẫn Short): viết như đang train cho Gemini bên YouTube hiểu rõ ngữ cảnh để phân phối tới càng nhiều người xem càng tốt (không nhồi từ khoá rời rạc): nêu rõ chủ đề, thực thể/nhân vật, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học áp dụng và tệp khán giả phù hợp (người mới đầu tư, chứng khoán, crypto, kinh doanh). Với video dài, viết kỹ ngay trong `seo_description` và `seo_takeaways` của kịch bản trước khi chạy `publish_plan.py`.
-  Quy trình 2 vòng bắt buộc khi viết mô tả: (1) Viết bản 1 đủ ngữ cảnh, (2) Tự đóng vai thuật toán YouTube chấm điểm (thang 10) và chỉ ra điểm trừ về độ mở rộng tệp khán giả / từ khoá cầu nối / độ khớp hook, rồi sửa triệt để thêm 1 lần nữa để tăng điểm lên tối đa trước khi gửi Trọng hoặc lên lịch.
+  Quy trình 3 bước bắt buộc khi viết mô tả (cả video dài và Short):
+  (1) **Quét nhu cầu tìm kiếm thật**: dùng `search_web` hoặc gọi YouTube Autocomplete (`https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&hl=vi&gl=VN&q=<từ_khoá>`) để nhặt 5 đến 10 cụm từ/câu hỏi người Việt đang tìm nhiều nhất quanh chủ đề video.
+  (2) **Viết bản 1**: lồng tự nhiên các cụm từ vừa quét vào `seo_description` / mô tả Short theo chuẩn train Gemini bên YouTube.
+  (3) **Tự review nâng điểm**: đóng vai thuật toán YouTube chấm điểm (thang 10), chỉ ra điểm trừ về độ mở rộng tệp khán giả / từ khoá cầu nối / độ khớp hook, rồi sửa triệt để thêm 1 lần nữa để tối đa điểm trước khi gửi Trọng hoặc lên lịch.
   Thẻ 3 lớp (luật 07/12): thẻ riêng chi tiết đứng đầu, rồi lớp chung của mảng, rồi lớp thông dụng (bộ 13 tag xanh).
   MỌI thẻ, kể cả thẻ riêng, phải từ 60 điểm vidIQ; tag đã đo dưới 60 (`WEAK_TAGS` trong publish_plan.py) máy tự loại.
   Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm.
