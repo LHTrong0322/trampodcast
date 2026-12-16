@@ -30,6 +30,10 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
 10. Đồng bộ tiêu đề TikTok và YouTube (luật 15/12): tiêu đề / dòng đầu caption TikTok trên vidIQ phải giống hệt `youtube.title`, đổi tiêu đề YouTube phải cập nhật lại TikTok. Xem Bước 7.
 11. Vietsub video dài (Trọng chốt 15/12): `board_long.py` + `RigTest.tsx` tự gắn phụ đề phong cách Short (`Be Vietnam Pro ExtraBold`, chữ trắng viền đen, chia cụm ngắn 1 dòng ở cạnh dưới) cho mọi video dài mới (tắt bằng `"subtitles": false`). Short cắt từ video dài có thể bật `"aspect": "16:9"` trong plan để giữ 100% chiều ngang.
 12. Mô tả YouTube chuẩn Gemini (Trọng chốt 16/12, cho CẢ video dài lẫn Short): viết `seo_description` và mô tả Short như đang train cho Gemini bên YouTube hiểu sâu ngữ cảnh để phân phối rộng nhất (chủ đề, thực thể, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học và tệp khán giả phù hợp), rồi **bắt buộc tự review, chấm điểm và nâng cấp thêm 1 vòng nữa** để tối đa điểm phân phối trước khi chốt. Bỏ dòng "Nguồn:" và bỏ câu "không phải lời khuyên đầu tư" khỏi mô tả. Xem Bước 7.
+13. Đồng bộ trọn quy trình cho AG (Trọng 16/12: "tôi cần đồng bộ quy trình dựng video hiện tại cho AG"): luật trong repo THẮNG mặc định
+    riêng của từng AI (công cụ vẽ có sẵn, cách dựng quen tay). Bổ sung: mục 4 thêm luật ẢNH THẬT trước, không ảnh stock, và thứ tự nguồn vẽ
+    ghi rõ cho mọi AI (Google Flow trên Chrome của Trọng trước, công cụ vẽ có sẵn trong app AI KHÔNG nằm trong chuỗi); Bước 7 thêm
+    "Luật đăng bài" (bình luận Telegram, caption không link...). Phiên chat nào chưa đọc repo (vd chat clone kịch bản) thì chưa được làm video.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -77,6 +81,7 @@ mà không phải giải thích lại gì.
 - Viết tắt phổ thông dùng nguyên, không giải thích: FDV, DCA, TVL, VC, ETF, ATH, APY, TGE, DEX, CEX, KOL.
 - Cấm từ mồi scam: x100 chắc chắn, giveaway, gửi coin nhận lại, airdrop miễn phí, lãi đảm bảo.
 - Không hô hào mua bán.
+- Không nhắc, không chia sẻ bot trading riêng của Trọng trong video; số backtest của bot chỉ được dùng làm dữ liệu thô để vẽ biểu đồ.
 - KHÔNG GIỌNG PHÒNG THỦ (Trọng chốt 15/12: "lần sau các video cũng không được phòng thủ nữa nhé, cứ tự tin bung lụa";
   "bỏ ví dụ minh hoạ mà nói luôn con số", "không cần phòng thủ quá, cứ tự tin mà chém gió + cook"). Lời đọc và chữ trên hình
   nói thẳng, chắc giọng: "giờ đã thành hơn 5 tỷ đồng", không "giả định... có thể... ví dụ minh hoạ, không đảm bảo".
@@ -131,9 +136,16 @@ VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản th
   "BODY FEATHER COLOR <màu> (not black, not navy)"; code lấy màu từ `draw_cast.body_color(tên)`. Ghi màu vào `"body"` của mục đó
   trong `kit.json` (và `"who"` nếu tên file không bắt đầu bằng tên người). `board_long.py check` báo LỖI khi 1 video có hơn 1 nhân vật
   thân đen/xanh đen, báo cảnh báo khi 2 nhân vật khác nhau trùng màu thân hoặc chưa ghi màu. Linh vật Smart Penguin giữ màu thương hiệu.
-- NGUỒN VẼ (Trọng chốt 11/12): phiên có người trên Mac vẽ bằng GOOGLE FLOW trước (flow.google.com, đăng nhập sẵn trong Browser pane,
-  Nano Banana 3, kèm ảnh `assets/cast/pudgy_nft_ref.png` làm tham chiếu, free theo credit tháng của Flow). Flow hết credit mới đến
-  Codex (gói Plus), rồi Cloudflare/Vercel/Gemini theo `ai_image.py`. Flow không có API nên bot trên GitHub Actions vẫn đi theo chuỗi cũ.
+- ẢNH THẬT TRƯỚC, KHÔNG ẢNH STOCK (Trọng chốt, ảnh stock "quá tệ"): logo, sản phẩm, người, biểu đồ, sự kiện thật thì tìm ảnh thật đúng chủ đề
+  (trang chính thức, thông cáo, Wikimedia...) hoặc vẽ lại số liệu thật thành biểu đồ. Không dùng ảnh stock kiểu Shutterstock/Pexels/Unsplash
+  minh hoạ chung chung. Chỉ khi không có ảnh thật nào hợp (và với cảnh kể chuyện có linh vật) mới vẽ bằng AI (Trọng OK từ 02/12).
+  Món đã có trong `assets/kit/` + `assets/cast/` thì dùng lại trước (bot có giới hạn số lần lặp), thiếu mới vẽ thêm.
+- NGUỒN VẼ (Trọng chốt 11/12, nhắc lại 16/12 cho mọi AI): hình còn thiếu vẽ bằng GOOGLE FLOW TRƯỚC (flow.google.com, trên Chrome của Trọng
+  đã đăng nhập sẵn: Claude dùng Browser pane / Chrome của Trọng, AG dùng trình duyệt của AG trên Mac nếu có, không có thì ghi `CẦN CLAUDE`
+  vào PHOI-HOP kèm danh sách món cần vẽ + prompt), Nano Banana 3, kèm ảnh `assets/cast/pudgy_nft_ref.png` làm tham chiếu, free theo credit
+  tháng của Flow. Flow hết credit mới đến Codex (gói Plus), rồi Cloudflare/Vercel/Gemini theo `ai_image.py`. Flow không có API nên bot
+  trên GitHub Actions vẫn đi theo chuỗi cũ. Công cụ vẽ có sẵn trong app AI (vd `image-generator` của Antigravity) KHÔNG nằm trong chuỗi:
+  chỉ dùng khi Trọng nhắn OK cho lần đó.
   Ảnh Flow rộng 512, có dấu sao Google ở góc dưới phải: phải xoá dấu sao, tách nền trong suốt, resize 768 rồi mới vào `assets/kit/props/`.
   Không dùng vidIQ để gen ảnh (tốn credit riêng của Trọng).
 - Bộ `pudgy_*` (38 penguin vector kiểu NFT, cờ `person` trong `kit.json`): bot đạo diễn thấy mô tả có câu "dùng khi nói ..." để chọn đúng con
@@ -382,6 +394,13 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 - Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
 - Đồng bộ TikTok (luật 12/12, bổ sung đồng bộ tiêu đề 15/12 Trọng chốt): LUÔN LUÔN đồng bộ TikTok (qua vidIQ, tài khoản `_000rBMsglcGS3J4706N717ICAW4au_F7cIu`, mã bài lưu vào `tiktok_vidiq_post` trong `scripts/posts/<tag>.state.json`) với MỌI thay đổi của YouTube (lên lịch mới cho cả video dài và Short, đổi tiêu đề, dời giờ, thay bản mới, xoá bài). Tiêu đề (title) trên TikTok (dòng đầu tiên của `tiktok_caption` / tiêu đề bài đăng trên vidIQ) PHẢI giống hệt `youtube.title` đã chốt; khi sửa tiêu đề YouTube (`update_seo`), phải đồng bộ lại tiêu đề bên TikTok. AI nào không có kết nối vidIQ thì ghi ngay `CẦN CLAUDE` vào `PHOI-HOP.md` kèm mã bài + giờ mới / tiêu đề mới và báo rõ cho Trọng.
+- LUẬT ĐĂNG BÀI (mọi video dài + Short, YouTube / Facebook / TikTok; đăng hay đặt lịch vẫn chỉ khi Trọng nhắn rõ giờ):
+  - Mỗi video có 1 bình luận kêu gọi kèm link Telegram `https://t.me/SmartPanda0322` (không phải link YouTube). YouTube: bình luận ghim
+    (`comment` + `comment_at` trong `scripts/posts/<tag>.json`); TikTok qua vidIQ không tự bình luận được thì đưa Trọng câu để dán.
+  - Facebook: KHÔNG để link trong caption (bị bóp reach); link để ở bình luận đầu, không bình luận được thì đăng không link.
+  - TikTok: caption không có link, chỉ nhắc tên kênh YouTube; giữ nhãn nội dung AI. Caption giống caption YouTube Short / Facebook Reel
+    đã duyệt thì coi như Trọng đã duyệt. Điều khoản nhạc của TikTok Trọng luôn đồng ý, không cần hỏi lại.
+  - Short YouTube nào cũng có Related video (về video dài, hoặc Short phần sau P2, P3...); video dài nối sang video dài khác khi YouTube cho.
 - Related video từ mỗi Short trỏ về video dài: làm trong YouTube Studio qua trình duyệt (Claude làm được; AI không có trình duyệt thì nhắc Trọng).
 
 CỬA KHUNG (10/12, Trọng siết lại chiều 10/12 sau bản nháp NVIDIA "quá tệ"): tin Telegram bản nháp ghi kết quả bot chấm khung. Mở đầu bằng
@@ -429,6 +448,7 @@ phụ đề mềm `.srt`, âm lượng chuẩn -16 LUFS). Là PHÒNG THÍ NGHI�
 ```
 Bạn làm video cho kênh Smart Penguin Insights của tôi (Trọng). Repo: LHTrong0322/trampodcast.
 Trước khi làm: git pull, đọc QUY-TRINH-CHUNG.md theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file (không cần đọc hết) và làm đúng luật.
+Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (vd công cụ vẽ có sẵn): làm đúng thứ tự trong file.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
