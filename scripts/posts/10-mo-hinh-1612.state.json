@@ -2,9 +2,11 @@
  "yt_id": "JOp52WKwA90",
  "thumb_ok": true,
  "comments_done": [
-  "youtube"
+  "youtube",
+  "facebook"
  ],
  "fb_id": "1503850176147009",
  "fb_caption_clean": true,
- "fb_thumb_ok": true
+ "fb_thumb_ok": true,
+ "asr_removed": true
 }
