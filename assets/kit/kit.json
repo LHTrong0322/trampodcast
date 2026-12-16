@@ -4160,6 +4160,53 @@
       "en": "air conditioner cleaning tool kit: cover bag with hose, pressure sprayer, brushes, screwdrivers, towel, green toolbox",
       "vector": true,
       "src": "google_flow_1512"
+    },
+    "pudgy_v_dario_mint": {
+      "vi": "Dario Amodei (thân xanh bạc hà, tóc xoăn nâu, kính tròn xanh, áo cardigan navy). chỉ dùng khi nói Dario Amodei, Anthropic",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, mint green body, curly dark brown hair, blue round glasses, navy cardigan over white tee: Dario Amodei",
+      "person": true,
+      "body": "xanh lá",
+      "who": "Dario Amodei",
+      "src": "google_flow_1712"
+    },
+    "pudgy_v_daniela_lavender": {
+      "vi": "Daniela Amodei (thân tím nhạt, tóc nâu ngang vai, áo blazer). chỉ dùng khi nói Daniela Amodei, Anthropic",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, soft lavender purple body, shoulder-length brown hair, smart blazer: Daniela Amodei",
+      "person": true,
+      "body": "tím",
+      "who": "Daniela Amodei",
+      "src": "google_flow_1712"
+    },
+    "pudgy_v_sam_altman_sky": {
+      "vi": "Sam Altman (thân xanh trời, tóc nâu ngắn, áo thun xám). chỉ dùng khi nói Sam Altman, OpenAI",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, sky blue body, short brown hair, casual grey t-shirt: Sam Altman",
+      "person": true,
+      "body": "xanh trời",
+      "who": "Sam Altman",
+      "src": "google_flow_1712"
+    },
+    "pudgy_v_boris_coral": {
+      "vi": "Boris Cherny (thân đỏ san hô, kính, áo hoodie tối, cầm laptop). chỉ dùng khi nói Boris Cherny, Claude Code",
+      "en": "a flat vector NFT-style Pudgy penguin portrait, coral red body, glasses, dark hoodie, holding laptop: Boris Cherny",
+      "person": true,
+      "body": "đỏ",
+      "who": "Boris Cherny",
+      "src": "google_flow_1712"
+    },
+    "prop_constitution_scroll": {
+      "vi": "cuộn hiến pháp viền vàng tượng trưng cho Constitutional AI",
+      "en": "2D vector illustration of golden-trimmed Constitution scroll: Constitutional AI",
+      "src": "google_flow_1712"
+    },
+    "prop_claude_terminal": {
+      "vi": "cửa sổ terminal tối chạy code và kiểm thử",
+      "en": "2D vector illustration of dark computer terminal window with code and green checkmark",
+      "src": "google_flow_1712"
+    },
+    "prop_pentagon_shield": {
+      "vi": "toà nhà Lầu Năm Góc và khiên quốc phòng",
+      "en": "2D vector illustration of the Pentagon building with defense shield icon",
+      "src": "google_flow_1712"
     }
   },
   "cameos": {
