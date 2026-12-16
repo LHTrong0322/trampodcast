@@ -103,7 +103,7 @@ def build_description(plan: dict, chapters: list[str]) -> str:
     takeaways = [_clean(x) for x in (plan.get("seo_takeaways") or []) if _clean(x)] or \
         [_clean(s.get("heading")) for s in plan.get("sections") or [] if isinstance(s, dict) and _clean(s.get("heading"))]
     tags = [h if str(h).startswith("#") else "#" + str(h) for h in (plan.get("hashtags") or [])] or \
-        ["#taichinhcanhan", "#kienthuctaichinh", "#smartpenguin"]
+        ["#taichinhcanhan", "#dautu", "#tuduylamgiau"]
     parts = [lead]
     if takeaways:
         parts.append("📌 BẠN SẼ HỌC ĐƯỢC GÌ TRONG VIDEO NÀY?\n" + "\n".join(f"- {x}" for x in takeaways[:6]))
@@ -111,7 +111,7 @@ def build_description(plan: dict, chapters: list[str]) -> str:
         parts.append("⏱ MỤC LỤC VIDEO:\n" + "\n".join(chapters))
     parts.append("🔔 ĐĂNG KÝ kênh Smart Penguin Insights để nhận thêm kiến thức đầu tư dễ hiểu mỗi tuần.\n"
                  "🐧 Smart Penguin Insights · @Trong0322")
-    parts.append(" ".join(tags[:5]))
+    parts.append(" ".join(tags[:3]))
     body = "\n\n".join(p for p in parts if p)
     return body[:4900]
 

@@ -78,13 +78,13 @@ def plans():
             if t.lower() not in seen and sum(len(x) + 1 for x in tg_list) + len(t) <= 460 and len(tg_list) < 15:
                 seen.add(t.lower())
                 tg_list.append(t)
-        hashtags = " ".join(["#Shorts"] + hs + ["#smartpenguininsights"])
+        hashtags = " ".join(["#Shorts"] + hs[:2])
         ydesc = (
             desc + "\n\n" + (PART[k] + "\n" if k in PART else "")
             + f"▶ Xem trọn đế chế Nvidia trong 10 phút: {LONG}\n"
             + f"💬 Telegram: {TG}\n\n🐧 Smart Penguin Insights · @Trong0322\n\n{hashtags}"
         )
-        fht = " ".join(hs + ["#taichinhcanhan", "#smartpenguininsights"])
+        fht = " ".join(hs[:2] + ["#taichinhcanhan"])
         cap = f"{fbcap}\n\n{q}\n\n{fht}"
         tt_title = title.replace(" #Shorts", "").strip()
         tt = f"{tt_title}\n\n{fbcap}\n\n{q}\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n{fht}"
