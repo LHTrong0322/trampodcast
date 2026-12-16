@@ -374,7 +374,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   (3) **Tự review nâng điểm**: đóng vai thuật toán YouTube chấm điểm (thang 10), chỉ ra điểm trừ về độ mở rộng tệp khán giả / từ khoá cầu nối / độ khớp hook, rồi sửa triệt để thêm 1 lần nữa để tối đa điểm trước khi gửi Trọng hoặc lên lịch.
   Thẻ 3 lớp (luật 07/12): thẻ riêng chi tiết đứng đầu, rồi lớp chung của mảng, rồi lớp thông dụng (bộ 13 tag xanh).
   MỌI thẻ, kể cả thẻ riêng, phải từ 60 điểm vidIQ; tag đã đo dưới 60 (`WEAK_TAGS` trong publish_plan.py) máy tự loại.
-  Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm.
+  Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm. `publish_plan.py` tự chèn thêm tối đa 3 cụm `tripled keywords` (xuất hiện ở cả Tiêu đề + Mô tả + Tags) để tối ưu điểm Search và vidIQ.
   Luật 3 hashtag (Trọng 16/12, áp dụng cho CẢ video dài lẫn Short):
   - **Video dài**: 1 Chủ đề/Thực thể lớn (ưu tiên cụm có trong YouTube Suggest) + 2 Ô chuyên môn sạch (`#taichinhcanhan`, `#dautuchungkhoan`, `#kinhdoanh`, `#tietkiem`, `#dautu`).
   - **Short**: `#Shorts` + 1 tag siêu rộng để thuật toán đẩy tệp lớn (`#kinhdoanh`, `#dautuchungkhoan`, `#taichinhcanhan`) + 1 tag đúng ngách của tập đó (`#nvidia`, `#warrenbuffett`, `#ai`).

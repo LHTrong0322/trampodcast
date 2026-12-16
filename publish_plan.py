@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -107,10 +108,30 @@ def suggest_tags(plan: dict, fetch=yt_suggest) -> list[str]:
     return out
 
 
+def _tripled_from_title(plan: dict) -> list[str]:
+    """Lấy tối đa 3 cụm từ nằm trên Tiêu đề và có mặt trong Mô tả (tripled keywords cho Search & vidIQ)."""
+    title = _clean(plan.get("title")).lower()
+    desc = " ".join(str(plan.get(k) or "") for k in ("seo_description", "description", "hook")).lower()
+    if not title or not desc:
+        return []
+    out, seen = [], set()
+    for part in re.split(r"[:|,()\-–—]+", title):
+        ws = [w for w in part.split() if len(w) > 1]
+        for size in (3, 2):
+            for i in range(max(0, len(ws) - size + 1)):
+                cand = " ".join(ws[i:i + size])
+                if cand in desc and cand not in seen and cand not in WEAK_TAGS and not any(n in cand for n in NOISE_WORDS):
+                    seen.add(cand); out.append(cand)
+                    if len(out) >= 3:
+                        return out
+    return out
+
+
 def build_tags(plan: dict, suggest: bool = False, fetch=yt_suggest) -> list[str]:
     """Thẻ 3 lớp (Trọng 07/12 + DIEM-CAN-REVIEW B1, 10/12): lớp 1 thẻ riêng đúng chủ đề video (seo_tags trong kịch bản,
-    tùy chọn quét thêm YouTube Suggest khi suggest=True), lớp 2 và 3 lấy từ bộ tag xanh. Tag yếu bị loại ở mọi lớp."""
+    tự bổ sung tripled keywords từ Tiêu đề + Mô tả, tùy chọn quét YouTube Suggest khi suggest=True), lớp 2 và 3 lấy từ bộ tag xanh."""
     own = [str(t).strip() for t in (plan.get("seo_tags") or []) if str(t).strip()]
+    own = own + _tripled_from_title(plan)
     if suggest:
         own = own + suggest_tags(plan, fetch=fetch)
     seen, out, total = set(), [], 0
