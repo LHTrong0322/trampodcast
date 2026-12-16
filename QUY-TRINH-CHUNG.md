@@ -29,7 +29,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
 9. Short cắt thẳng từ video dài: `short_cut.py` (dò mốc câu, cắt, logo, ảnh bìa) + kế hoạch `scripts/short-cuts/<tag>.json`. Xem Bước 7.
 10. Đồng bộ tiêu đề TikTok và YouTube (luật 15/12): tiêu đề / dòng đầu caption TikTok trên vidIQ phải giống hệt `youtube.title`, đổi tiêu đề YouTube phải cập nhật lại TikTok. Xem Bước 7.
 11. Vietsub video dài (Trọng chốt 15/12): `board_long.py` + `RigTest.tsx` tự gắn phụ đề phong cách Short (`Be Vietnam Pro ExtraBold`, chữ trắng viền đen, chia cụm ngắn 1 dòng ở cạnh dưới) cho mọi video dài mới (tắt bằng `"subtitles": false`). Short cắt từ video dài có thể bật `"aspect": "16:9"` trong plan để giữ 100% chiều ngang.
-12. Mô tả YouTube chuẩn Gemini (Trọng chốt 16/12, cho CẢ video dài lẫn Short): viết `seo_description` và mô tả Short như đang train cho Gemini bên YouTube hiểu sâu ngữ cảnh để phân phối rộng nhất (chủ đề, thực thể, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học và tệp khán giả phù hợp). Bỏ dòng "Nguồn:" và bỏ câu "không phải lời khuyên đầu tư" khỏi mô tả. Xem Bước 7.
+12. Mô tả YouTube chuẩn Gemini (Trọng chốt 16/12, cho CẢ video dài lẫn Short): viết `seo_description` và mô tả Short như đang train cho Gemini bên YouTube hiểu sâu ngữ cảnh để phân phối rộng nhất (chủ đề, thực thể, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học và tệp khán giả phù hợp), rồi **bắt buộc tự review, chấm điểm và nâng cấp thêm 1 vòng nữa** để tối đa điểm phân phối trước khi chốt. Bỏ dòng "Nguồn:" và bỏ câu "không phải lời khuyên đầu tư" khỏi mô tả. Xem Bước 7.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -367,6 +367,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Trước khi chạy, thêm vào kịch bản đã duyệt (chỉ trường SEO, không đụng lời đọc): `seo_tags` (3 đến 5 thẻ RIÊNG đúng chủ đề),
   `seo_description` (đoạn mở mô tả có từ khoá chính), `seo_takeaways`, `hashtags`. Mô tả viết riêng cho TỪNG video, đạt vidIQ trên 90.
   Luật mô tả YouTube (Trọng 16/12, áp dụng cho CẢ video dài lẫn Short): viết như đang train cho Gemini bên YouTube hiểu rõ ngữ cảnh để phân phối tới càng nhiều người xem càng tốt (không nhồi từ khoá rời rạc): nêu rõ chủ đề, thực thể/nhân vật, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học áp dụng và tệp khán giả phù hợp (người mới đầu tư, chứng khoán, crypto, kinh doanh). Với video dài, viết kỹ ngay trong `seo_description` và `seo_takeaways` của kịch bản trước khi chạy `publish_plan.py`.
+  Quy trình 2 vòng bắt buộc khi viết mô tả: (1) Viết bản 1 đủ ngữ cảnh, (2) Tự đóng vai thuật toán YouTube chấm điểm (thang 10) và chỉ ra điểm trừ về độ mở rộng tệp khán giả / từ khoá cầu nối / độ khớp hook, rồi sửa triệt để thêm 1 lần nữa để tăng điểm lên tối đa trước khi gửi Trọng hoặc lên lịch.
   Thẻ 3 lớp (luật 07/12): thẻ riêng chi tiết đứng đầu, rồi lớp chung của mảng, rồi lớp thông dụng (bộ 13 tag xanh).
   MỌI thẻ, kể cả thẻ riêng, phải từ 60 điểm vidIQ; tag đã đo dưới 60 (`WEAK_TAGS` trong publish_plan.py) máy tự loại.
   Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm.
