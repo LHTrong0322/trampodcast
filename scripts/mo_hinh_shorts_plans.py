@@ -96,6 +96,7 @@ def plans():
     start_day = datetime(2027, 1, 6, 0, 0, tzinfo=VN)
     slots = [(11, 0), (18, 0)]
     for k, (slug, title, desc, tags, hs, fbcap, q) in enumerate(S):
+        title = title.split(": ", 1)[0] + " #Shorts"   # Trọng 17/12: tiêu đề giống chữ trên ảnh bìa, bỏ phần gợi ý sau dấu hai chấm
         n = k + 1
         tag = f"mo-hinh-1612-s{n:02d}"
         day = start_day + timedelta(days=k // 2)
