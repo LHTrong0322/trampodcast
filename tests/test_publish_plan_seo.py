@@ -36,7 +36,9 @@ def test_description_is_per_video_and_ends_with_small_disclaimer():
 
 
 def test_suggest_tags_filters_noise():
-    fake = lambda q: ["tiết kiệm tiền hiệu quả", "tiết kiệm pin cho iphone", "người đi làm tim em buồn remix"]
+    fake = lambda q: ["tiết kiệm tiền lẻ", "tiết kiệm pin cho iphone", "người đi làm tim em buồn remix",
+                      "cách tiết kiệm tiền hiệu quả nhất năm 2026"]
     tags = PP.build_tags({"seo_tags": ["tiết kiệm"]}, suggest=True, fetch=fake)
-    assert "tiết kiệm tiền hiệu quả" in tags
+    assert "tiết kiệm tiền lẻ" in tags
     assert not any("iphone" in t or "remix" in t for t in tags)
+    assert "cách tiết kiệm tiền hiệu quả nhất năm 2026" not in tags

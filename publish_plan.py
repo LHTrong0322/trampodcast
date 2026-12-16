@@ -91,7 +91,8 @@ def yt_suggest(query: str, limit: int = 6) -> list[str]:
 
 
 def suggest_tags(plan: dict, fetch=yt_suggest) -> list[str]:
-    """Quét YouTube Suggest từ seo_tags/title, tự lọc cụm nhiễu (nhạc, game, điện thoại) và WEAK_TAGS."""
+    """Quét YouTube Suggest từ seo_tags/title, chỉ giữ cụm ngắn (2 đến 4 chữ, <= 28 ký tự) có lượng tìm cao,
+    tự lọc cụm nhiễu và WEAK_TAGS."""
     seeds = [str(t).strip() for t in (plan.get("seo_tags") or [])[:3] if str(t).strip()]
     if not seeds and plan.get("title"):
         seeds = [" ".join(str(plan["title"]).split()[:4])]
@@ -99,7 +100,7 @@ def suggest_tags(plan: dict, fetch=yt_suggest) -> list[str]:
     for seed in seeds:
         for cand in fetch(seed):
             lo = cand.lower()
-            if lo in seen or lo in WEAK_TAGS or len(cand) > 45:
+            if lo in seen or lo in WEAK_TAGS or len(cand) > 28 or len(cand.split()) > 4:
                 continue
             if any(w in lo for w in NOISE_WORDS):
                 continue
@@ -109,7 +110,7 @@ def suggest_tags(plan: dict, fetch=yt_suggest) -> list[str]:
 
 
 def _tripled_from_title(plan: dict) -> list[str]:
-    """Lấy tối đa 3 cụm từ nằm trên Tiêu đề và có mặt trong Mô tả (tripled keywords cho Search & vidIQ)."""
+    """Lấy tối đa 3 cụm ngắn (2 đến 3 chữ, <= 26 ký tự) nằm trên Tiêu đề và Mô tả để tránh tag dài điểm thấp."""
     title = _clean(plan.get("title")).lower()
     desc = " ".join(str(plan.get(k) or "") for k in ("seo_description", "description", "hook")).lower()
     if not title or not desc:
@@ -120,7 +121,7 @@ def _tripled_from_title(plan: dict) -> list[str]:
         for size in (3, 2):
             for i in range(max(0, len(ws) - size + 1)):
                 cand = " ".join(ws[i:i + size])
-                if cand in desc and cand not in seen and cand not in WEAK_TAGS and not any(n in cand for n in NOISE_WORDS):
+                if len(cand) <= 26 and cand in desc and cand not in seen and cand not in WEAK_TAGS and not any(n in cand for n in NOISE_WORDS):
                     seen.add(cand); out.append(cand)
                     if len(out) >= 3:
                         return out
