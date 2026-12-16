@@ -98,6 +98,7 @@ DISCLAIMER_LINE = "Nội dung chia sẻ kiến thức, không phải lời khuy�
 def build_description(plan: dict, chapters: list[str]) -> str:
     """Mô tả YouTube theo TỪNG video (trước 10/12 bị viết cứng nội dung video tiết kiệm cho mọi video).
     Kịch bản có seo_description / seo_takeaways / hashtags thì dùng; thiếu thì lấy hook, mô tả, tiêu đề các phần.
+    Luật 16/12: seo_description viết giàu ngữ cảnh tự nhiên như train cho Gemini bên YouTube phân phối rộng nhất.
     Cuối mô tả có 1 dòng miễn trừ nhỏ (DISCLAIMER_LINE), không đọc lên trong video."""
     lead = _clean(plan.get("seo_description")) or " ".join(x for x in (_clean(plan.get("hook")), _clean(plan.get("description"))) if x)
     takeaways = [_clean(x) for x in (plan.get("seo_takeaways") or []) if _clean(x)] or \
