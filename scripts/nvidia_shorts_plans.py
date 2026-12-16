@@ -82,13 +82,12 @@ def plans():
         ydesc = (
             desc + "\n\n" + (PART[k] + "\n" if k in PART else "")
             + f"▶ Xem trọn đế chế Nvidia trong 10 phút: {LONG}\n"
-            + f"💬 Telegram: {TG}\n\n🐧 Smart Penguin Insights · @Trong0322\n\n{hashtags}\n\n"
-            + "Nội dung chia sẻ kiến thức, không phải lời khuyên đầu tư."
+            + f"💬 Telegram: {TG}\n\n🐧 Smart Penguin Insights · @Trong0322\n\n{hashtags}"
         )
         fht = " ".join(hs + ["#taichinhcanhan", "#smartpenguininsights"])
-        cap = f"{fbcap}\n\n{q}\n\nKhông phải lời khuyên đầu tư.\n{fht}"
+        cap = f"{fbcap}\n\n{q}\n\n{fht}"
         tt_title = title.replace(" #Shorts", "").strip()
-        tt = f"{tt_title}\n\n{fbcap}\n\n{q}\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\nKhông phải lời khuyên đầu tư.\n{fht}"
+        tt = f"{tt_title}\n\n{fbcap}\n\n{q}\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n{fht}"
         cmt = f"{q}\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 {TG}"
         plan = {
             "tag": tag,

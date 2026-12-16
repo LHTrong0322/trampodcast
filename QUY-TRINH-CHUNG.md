@@ -29,7 +29,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
 9. Short cắt thẳng từ video dài: `short_cut.py` (dò mốc câu, cắt, logo, ảnh bìa) + kế hoạch `scripts/short-cuts/<tag>.json`. Xem Bước 7.
 10. Đồng bộ tiêu đề TikTok và YouTube (luật 15/12): tiêu đề / dòng đầu caption TikTok trên vidIQ phải giống hệt `youtube.title`, đổi tiêu đề YouTube phải cập nhật lại TikTok. Xem Bước 7.
 11. Vietsub video dài (Trọng chốt 15/12): `board_long.py` + `RigTest.tsx` tự gắn phụ đề phong cách Short (`Be Vietnam Pro ExtraBold`, chữ trắng viền đen, chia cụm ngắn 1 dòng ở cạnh dưới) cho mọi video dài mới (tắt bằng `"subtitles": false`). Short cắt từ video dài có thể bật `"aspect": "16:9"` trong plan để giữ 100% chiều ngang.
-12. Mô tả YouTube chuẩn Gemini (Trọng chốt 16/12, cho CẢ video dài lẫn Short): viết `seo_description` và mô tả Short như đang train cho Gemini bên YouTube hiểu sâu ngữ cảnh để phân phối rộng nhất (chủ đề, thực thể, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học và tệp khán giả phù hợp). Xem Bước 7.
+12. Mô tả YouTube chuẩn Gemini (Trọng chốt 16/12, cho CẢ video dài lẫn Short): viết `seo_description` và mô tả Short như đang train cho Gemini bên YouTube hiểu sâu ngữ cảnh để phân phối rộng nhất (chủ đề, thực thể, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học và tệp khán giả phù hợp). Bỏ dòng "Nguồn:" và bỏ câu "không phải lời khuyên đầu tư" khỏi mô tả. Xem Bước 7.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -82,9 +82,7 @@ mà không phải giải thích lại gì.
   nói thẳng, chắc giọng: "giờ đã thành hơn 5 tỷ đồng", không "giả định... có thể... ví dụ minh hoạ, không đảm bảo".
   Bỏ cả kiểu "nếu lãi 10% một năm" (Trọng: "Bỏ hẳn"). `video_lint.py` và `board_long.py check` báo lỗi khi gặp cụm rào đón.
   Từ cấm mồi scam ở trên vẫn giữ.
-- Câu "không phải lời khuyên đầu tư": KHÔNG đọc lên. Chỉ hiện chữ trên màn kết like + đăng ký (Trọng chốt lại 10/12).
-  `script_bot.py` và `script_review.py` đã chặn câu này trong lời đọc. Mô tả YouTube: 1 dòng NHỎ ở cuối
-  "Nội dung chia sẻ kiến thức, không phải lời khuyên đầu tư." (Trọng chốt lại 10/12 sau phản biện của AG; `publish_plan.py` tự thêm).
+- Câu "không phải lời khuyên đầu tư" và dòng "Nguồn:": KHÔNG đọc lên và KHÔNG ghi vào mô tả video (Trọng chốt 16/12: bỏ khỏi mô tả cả video dài lẫn Short; `publish_plan.py` đã bỏ). `script_bot.py` và `script_review.py` chặn câu này trong lời đọc.
 - Kịch bản viết chữ số (phụ đề hiện `9`), máy đọc tự chuyển số sang chữ (`vi_num.py`).
 - Câu ngắn, ví dụ đời thường, câu hỏi bắc cầu giữa các phần. Mỗi câu mang 1 điều mới, câu lặp/đệm thì bỏ.
 

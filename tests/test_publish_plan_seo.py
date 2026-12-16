@@ -30,6 +30,6 @@ def test_description_is_per_video_and_ends_with_small_disclaimer():
     assert "- Insider bán bao nhiêu" in d
     assert "01:10 Revenue tăng nhờ AI" in d
     assert "#nvidia #cophieu" in d
-    assert d.endswith(PP.DISCLAIMER_LINE) and d.lower().count("lời khuyên đầu tư") == 1   # Trọng chốt lại 10/12: 1 dòng nhỏ cuối
+    assert "lời khuyên đầu tư" not in d.lower()   # Trọng chốt 16/12: bỏ khỏi mô tả video
     assert "quỹ dự phòng" not in d   # không còn nội dung video tiết kiệm viết cứng
     assert chr(8212) not in d and chr(8211) not in d

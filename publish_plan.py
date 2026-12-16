@@ -91,15 +91,14 @@ def _clean(t: str) -> str:
     return str(t or "").replace("\u2014", ",").replace("\u2013", ",").strip()
 
 
-# Trọng chốt lại 10/12 (sau phản biện của AG): thêm 1 dòng miễn trừ NHỎ ở cuối mô tả. Vẫn KHÔNG đọc lên trong video.
-DISCLAIMER_LINE = "Nội dung chia sẻ kiến thức, không phải lời khuyên đầu tư."
+# Trọng 16/12: bỏ dòng "không phải lời khuyên đầu tư" và bỏ dòng "Nguồn:" khỏi mô tả video.
+DISCLAIMER_LINE = ""
 
 
 def build_description(plan: dict, chapters: list[str]) -> str:
     """Mô tả YouTube theo TỪNG video (trước 10/12 bị viết cứng nội dung video tiết kiệm cho mọi video).
     Kịch bản có seo_description / seo_takeaways / hashtags thì dùng; thiếu thì lấy hook, mô tả, tiêu đề các phần.
-    Luật 16/12: seo_description viết giàu ngữ cảnh tự nhiên như train cho Gemini bên YouTube phân phối rộng nhất.
-    Cuối mô tả có 1 dòng miễn trừ nhỏ (DISCLAIMER_LINE), không đọc lên trong video."""
+    Luật 16/12: seo_description viết giàu ngữ cảnh tự nhiên như train cho Gemini bên YouTube phân phối rộng nhất."""
     lead = _clean(plan.get("seo_description")) or " ".join(x for x in (_clean(plan.get("hook")), _clean(plan.get("description"))) if x)
     takeaways = [_clean(x) for x in (plan.get("seo_takeaways") or []) if _clean(x)] or \
         [_clean(s.get("heading")) for s in plan.get("sections") or [] if isinstance(s, dict) and _clean(s.get("heading"))]
@@ -114,7 +113,7 @@ def build_description(plan: dict, chapters: list[str]) -> str:
                  "🐧 Smart Penguin Insights · @Trong0322")
     parts.append(" ".join(tags[:5]))
     body = "\n\n".join(p for p in parts if p)
-    return body[:4900 - len(DISCLAIMER_LINE) - 2] + "\n\n" + DISCLAIMER_LINE
+    return body[:4900]
 
 
 def main() -> int:
