@@ -15,7 +15,7 @@ def test_own_tags_first_then_green():
     tags = PP.build_tags(NVIDIA)
     assert tags[:2] == ["nvidia", "cổ phiếu nvidia"]   # thẻ riêng đứng đầu
     assert "lãi suất kép" not in tags   # luật 07/12: thẻ dưới 60 điểm bị loại cả ở lớp riêng
-    assert "làm giàu" in tags
+    assert "tài chính cá nhân" in tags
     assert len(tags) <= PP.MAX_TAGS and sum(len(t) + 1 for t in tags) <= PP.TAG_CHARS
 
 
@@ -33,3 +33,10 @@ def test_description_is_per_video_and_ends_with_small_disclaimer():
     assert "lời khuyên đầu tư" not in d.lower()   # Trọng chốt 16/12: bỏ khỏi mô tả video
     assert "quỹ dự phòng" not in d   # không còn nội dung video tiết kiệm viết cứng
     assert chr(8212) not in d and chr(8211) not in d
+
+
+def test_suggest_tags_filters_noise():
+    fake = lambda q: ["tiết kiệm tiền hiệu quả", "tiết kiệm pin cho iphone", "người đi làm tim em buồn remix"]
+    tags = PP.build_tags({"seo_tags": ["tiết kiệm"]}, suggest=True, fetch=fake)
+    assert "tiết kiệm tiền hiệu quả" in tags
+    assert not any("iphone" in t or "remix" in t for t in tags)

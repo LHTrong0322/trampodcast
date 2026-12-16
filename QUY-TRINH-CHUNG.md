@@ -360,7 +360,8 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Ảnh bìa Short kiểu cũ trong pipeline: `short_covers.py` (ghi `PHẦN 1/2/3`).
 - Thumbnail 16:9: `viral_thumbs.py`, `thumb_preview.py`, `rethumb.py`. Chữ to, không dòng phụ rườm rà,
   tránh góc dưới phải (YouTube hiện thời lượng ở đó).
-- Gói SEO + lịch: `python publish_plan.py --tag <tag> --script scripts/<file>.json --when "YYYY-MM-DD HH:MM" --thumb ... --hinh out/hinh-long.json`
+- Gói SEO + lịch: `python publish_plan.py --tag <tag> --script scripts/<file>.json --when "YYYY-MM-DD HH:MM" --thumb ... --hinh out/hinh-long.json --suggest`
+  (`--suggest` tự quét thêm cụm từ YouTube Suggest VN vào lớp thẻ riêng và tự lọc nhiễu).
   Video dựng theo bảng phân cảnh tay: thay `--hinh ...` bằng `--chapters out/chapters.txt` (lấy trong Artifacts `dialogue-video` của run),
   mốc chương đo theo giọng thật.
   Máy tự: cảnh báo lịch trùng trong 2 tiếng, tính Chapters, ghi `scripts/posts/<tag>.json`, bình luận ghim sau giờ công khai 5 phút.

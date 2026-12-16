@@ -57,23 +57,62 @@ def build_chapters(hinh_long: Path | None, duration_sec: float | None = None) ->
 
 # Bộ tag "xanh" vidIQ >= 62 điểm cho kênh mới (AG kiểm 10/12). Dùng làm LỚP CHUNG, đứng SAU thẻ riêng của video.
 GREEN_TAGS = [
-    "làm giàu", "đầu tư tài chính", "tài chính cá nhân", "tiết kiệm tiền", "tư duy làm giàu", "tư duy tài chính",
-    "tự do tài chính", "kiến thức tài chính", "bí quyết thành công", "thu nhập thụ động", "tư duy đầu tư",
-    "quỹ dự phòng", "quản lý tài chính cá nhân",
+    "tài chính cá nhân", "tiết kiệm tiền", "quản lý chi tiêu cá nhân", "quản lý chi tiêu", "đầu tư tài chính",
+    "tư duy làm giàu", "tư duy tài chính", "tự do tài chính", "kiến thức tài chính", "bí quyết thành công",
+    "thu nhập thụ động", "tư duy đầu tư", "quỹ dự phòng", "quản lý tài chính cá nhân", "làm giàu",
 ]
 # Tag điểm thấp (< 60) đã đo: luật Trọng 07/12 "mọi thẻ, kể cả lớp 1, phải từ 60 điểm", nên loại ở MỌI lớp.
 WEAK_TAGS = {
     "smart penguin insights", "làm giàu thông minh", "tiết kiệm hay đầu tư", "đầu tư cho người mới", "lãi suất kép",
     "cách quản lý tiền bạc", "bài học tài chính", "tái đầu tư",
 }
+NOISE_WORDS = {"remix", "karaoke", "fo4", "fifa", "iphone", "pin", "trái tim", "bánh hoa cuốn"}
 TAG_CHARS = 460
 MAX_TAGS = 15
 
 
-def build_tags(plan: dict) -> list[str]:
+def yt_suggest(query: str, limit: int = 6) -> list[str]:
+    """Quét gợi ý tìm kiếm YouTube VN (hl=vi&gl=VN) để lấy cụm từ thật người dùng đang gõ."""
+    import urllib.parse, urllib.request
+    q = str(query or "").strip()
+    if not q:
+        return []
+    url = "https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&hl=vi&gl=VN&q=" + urllib.parse.quote(q)
+    try:
+        raw = urllib.request.urlopen(url, timeout=6).read().decode("utf-8", "ignore")
+        m = re.search(r"\[.*\]", raw)
+        if not m:
+            return []
+        data = json.loads(m.group(0))
+        return [str(x[0]).strip() for x in data[1][:limit] if x and str(x[0]).strip()] if len(data) > 1 else []
+    except Exception:
+        return []
+
+
+def suggest_tags(plan: dict, fetch=yt_suggest) -> list[str]:
+    """Quét YouTube Suggest từ seo_tags/title, tự lọc cụm nhiễu (nhạc, game, điện thoại) và WEAK_TAGS."""
+    seeds = [str(t).strip() for t in (plan.get("seo_tags") or [])[:3] if str(t).strip()]
+    if not seeds and plan.get("title"):
+        seeds = [" ".join(str(plan["title"]).split()[:4])]
+    out, seen = [], set()
+    for seed in seeds:
+        for cand in fetch(seed):
+            lo = cand.lower()
+            if lo in seen or lo in WEAK_TAGS or len(cand) > 45:
+                continue
+            if any(w in lo for w in NOISE_WORDS):
+                continue
+            seen.add(lo)
+            out.append(cand)
+    return out
+
+
+def build_tags(plan: dict, suggest: bool = False, fetch=yt_suggest) -> list[str]:
     """Thẻ 3 lớp (Trọng 07/12 + DIEM-CAN-REVIEW B1, 10/12): lớp 1 thẻ riêng đúng chủ đề video (seo_tags trong kịch bản,
-    AI đóng gói SEO tự kiểm từ 60 điểm vidIQ), lớp 2 và 3 lấy từ bộ tag xanh. Tag đã đo dưới 60 bị loại ở mọi lớp."""
+    tùy chọn quét thêm YouTube Suggest khi suggest=True), lớp 2 và 3 lấy từ bộ tag xanh. Tag yếu bị loại ở mọi lớp."""
     own = [str(t).strip() for t in (plan.get("seo_tags") or []) if str(t).strip()]
+    if suggest:
+        own = own + suggest_tags(plan, fetch=fetch)
     seen, out, total = set(), [], 0
     for tg, layer in [(t, "own") for t in own] + [(t, "green") for t in GREEN_TAGS]:
         lo = tg.lower()
@@ -124,6 +163,7 @@ def main() -> int:
     ap.add_argument("--thumb", default="")
     ap.add_argument("--hinh", default="")
     ap.add_argument("--chapters", default="", help="15/12: file chapters.txt của video dựng theo bảng phân cảnh tay (board_long.py)")
+    ap.add_argument("--suggest", action="store_true", help="Quét thêm cụm từ YouTube Suggest VN vào lớp thẻ riêng")
     args = ap.parse_args()
 
     vn = timezone(timedelta(hours=7))
@@ -144,7 +184,7 @@ def main() -> int:
     title = _clean(plan.get("title"))[:100]
     series = str(plan.get("video_series") or "Tư duy làm giàu")
 
-    clean_tags = build_tags(plan)
+    clean_tags = build_tags(plan, suggest=args.suggest)
     if not plan.get("seo_tags"):
         print("NHẮC: kịch bản chưa có seo_tags (3 đến 5 thẻ riêng đúng chủ đề), thẻ chỉ còn lớp chung.")
 
