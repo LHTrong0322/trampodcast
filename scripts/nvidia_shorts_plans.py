@@ -93,7 +93,7 @@ def plans():
             "tag": tag,
             "approved_by": f"Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short {n:02d} ngày {when:%d/%m}",
             "release": "shorts-nvidia-pudgy-1412",
-            "file": f"nvda-short-{n:02d}-{slug}-9x16.mp4",
+            "file": f"nvda-short-{slug}-9x16.mp4" if slug.startswith(f"{n:02d}-") else f"nvda-short-{n:02d}-{slug}-9x16.mp4",
             "youtube": {
                 "item": "short1",
                 "publish_at": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
