@@ -249,6 +249,7 @@ Workflow `dialogue-render.yml` soát lại, gửi Telegram các tờ (mỗi ô 1
 `storyboard.md`, rồi ghi dấu bảng đã gửi vào `drafts/<ten>-approved/board-storyboard.json`. Không đọc giọng, không tốn lượt.
 - Trọng sửa (vd "#12 đổi sang phông văn phòng"): sửa đúng cảnh đó trong file bảng phân cảnh, chạy lại, gửi lại.
 - Trọng nhắn "duyệt phân cảnh" (hoặc ý tương đương rõ ràng): từ Bước 3 trở đi thêm `"storyboard_ok": "<dd/mm>"` (giữ `"board": true`).
+- Lưu ý: kể cả khi Trọng uỷ quyền duyệt bảng phân cảnh trước, AI vẫn BẮT BUỘC chạy `"storyboard": true` một nhịp (~1 đến 2 phút, không tốn lượt AI) để sinh file dấu `board-storyboard.json` trước khi đẩy lượt dựng có `"storyboard_ok"`.
 - Workflow tự DỪNG lượt dựng khi thiếu `storyboard_ok`, hoặc file bảng phân cảnh hay kịch bản đã sửa sau lần gửi duyệt.
 - Ngoại lệ đã có: video NVDA 15/12 Trọng uỷ quyền dựng không cần duyệt (chỉ lần đó).
 - LINK XEM NHANH (Trọng chốt 15/12: "tạo link nào kiểu tôi không cần tải về như trên telegram mà có thể xem nhanh"):
