@@ -51,7 +51,7 @@ S = [
     ("06-hai-lan-sap-hon-50",
      "Trước khi lên 5,8 nghìn tỷ, Nvidia từng 2 lần chia đôi cổ phiếu #Shorts",
      "Video nhìn lại hai cú sập hơn 50% giá trị cổ phiếu Nvidia ngay cả khi công ty đã sở hữu công nghệ lõi và moat CUDA. Năm 2018, cơn sốt đào coin sụp đổ khiến Nvidia ôm lượng lớn card đồ hoạ tồn kho và cổ phiếu mất hơn một nửa giá trị; năm 2022, thương vụ mua lại Arm trị giá 40 tỷ đô bị cơ quan quản lý toàn cầu chặn đứng khiến cổ phiếu Nvidia tiếp tục chia đôi. Câu chuyện giúp nhà đầu tư chứng khoán và crypto hiểu rằng cổ phiếu tăng trưởng mạnh nhất thập kỷ vẫn trải qua những nhịp giảm sâu trước khi bước vào chu kỳ bùng nổ mới.",
-     ["nvidia sập 50%", "nvidia arm 40 tỷ", "lịch sử cổ phiếu nvidia"], ["#nvidia", "#chungkhoan"],
+     ["nvidia sập 50%", "nvidia arm 40 tỷ", "cổ phiếu nvidia"], ["#nvidia", "#chungkhoan"],
      "Trước khi chạm đỉnh 5,8 nghìn tỷ đô, cổ phiếu Nvidia từng 2 lần sập hơn một nửa vào năm 2018 và 2022 🐧 Xem Phần 7: cơn sóng ChatGPT biến đổi công ty này ra sao.",
      "Bạn có đủ lì để giữ một cổ phiếu tăng trưởng qua 2 lần chia đôi không? Comment cho mình biết nhé 👇"),
     ("07-con-song-chatgpt-5800-ty",
