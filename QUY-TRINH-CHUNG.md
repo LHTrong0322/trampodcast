@@ -374,7 +374,10 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Thẻ 3 lớp (luật 07/12): thẻ riêng chi tiết đứng đầu, rồi lớp chung của mảng, rồi lớp thông dụng (bộ 13 tag xanh).
   MỌI thẻ, kể cả thẻ riêng, phải từ 60 điểm vidIQ; tag đã đo dưới 60 (`WEAK_TAGS` trong publish_plan.py) máy tự loại.
   Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả trên 90 điểm, hashtag từ 80 điểm.
-  Luật 3 hashtag (Trọng 16/12, áp dụng cho CẢ video dài lẫn Short): chọn đúng 3 hashtag (1 Chủ đề/Thực thể lớn + 1 Ngách/Nỗi đau phổ thông + 1 Ô lớn của kênh như `#taichinhcanhan`, `#dautuchungkhoan`, `#kinhdoanh`, `#tietkiem`, `#dautu`). Không dùng hashtag tên kênh (`#smartpenguininsights`) hay từ ghép quá hẹp ở 3 vị trí đầu; với Short giữ `#Shorts` + 2 tag lớn.
+  Luật 3 hashtag (Trọng 16/12, áp dụng cho CẢ video dài lẫn Short):
+  - **Video dài**: 1 Chủ đề/Thực thể lớn (ưu tiên cụm có trong YouTube Suggest) + 2 Ô chuyên môn sạch (`#taichinhcanhan`, `#dautuchungkhoan`, `#kinhdoanh`, `#tietkiem`, `#dautu`).
+  - **Short**: `#Shorts` + 1 tag siêu rộng để thuật toán đẩy tệp lớn (`#kinhdoanh`, `#dautuchungkhoan`, `#taichinhcanhan`) + 1 tag đúng ngách của tập đó (`#nvidia`, `#warrenbuffett`, `#ai`).
+  - **Tránh tag nhiễu / tag tên kênh**: không dùng `#smartpenguininsights`, từ ghép quá hẹp, hoặc tag dễ dính nội dung rác (`#lamgiau`, `#kiemtien`). Sau 7 đến 14 ngày xem lại YouTube Studio (Phạm vi tiếp cận / Reach) để giữ bộ hashtag kéo view thật tốt nhất.
 - Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
 - Đồng bộ TikTok (luật 12/12, bổ sung đồng bộ tiêu đề 15/12 Trọng chốt): LUÔN LUÔN đồng bộ TikTok (qua vidIQ, tài khoản `_000rBMsglcGS3J4706N717ICAW4au_F7cIu`, mã bài lưu vào `tiktok_vidiq_post` trong `scripts/posts/<tag>.state.json`) với MỌI thay đổi của YouTube (lên lịch mới cho cả video dài và Short, đổi tiêu đề, dời giờ, thay bản mới, xoá bài). Tiêu đề (title) trên TikTok (dòng đầu tiên của `tiktok_caption` / tiêu đề bài đăng trên vidIQ) PHẢI giống hệt `youtube.title` đã chốt; khi sửa tiêu đề YouTube (`update_seo`), phải đồng bộ lại tiêu đề bên TikTok. AI nào không có kết nối vidIQ thì ghi ngay `CẦN CLAUDE` vào `PHOI-HOP.md` kèm mã bài + giờ mới / tiêu đề mới và báo rõ cho Trọng.
