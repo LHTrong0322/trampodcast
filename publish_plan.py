@@ -103,7 +103,7 @@ def build_description(plan: dict, chapters: list[str]) -> str:
     takeaways = [_clean(x) for x in (plan.get("seo_takeaways") or []) if _clean(x)] or \
         [_clean(s.get("heading")) for s in plan.get("sections") or [] if isinstance(s, dict) and _clean(s.get("heading"))]
     tags = [h if str(h).startswith("#") else "#" + str(h) for h in (plan.get("hashtags") or [])] or \
-        ["#taichinhcanhan", "#dautu", "#tuduylamgiau"]
+        ["#taichinhcanhan", "#daututaichinh", "#tuduylamgiau"]
     parts = [lead]
     if takeaways:
         parts.append("📌 BẠN SẼ HỌC ĐƯỢC GÌ TRONG VIDEO NÀY?\n" + "\n".join(f"- {x}" for x in takeaways[:6]))
