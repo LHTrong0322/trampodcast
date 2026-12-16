@@ -31,12 +31,14 @@
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1797505200,
+  "publish_unix": 1797656400,
   "caption": "11 tuổi, Buffett mua cổ phiếu đầu tiên, hoảng bán ở 40 đô rồi đứng nhìn nó leo lên gần 200 đô 🐧 Bài học đắt giá gói gọn trong hai chữ. Xem Phần 2: hai chữ đó đáng giá bao nhiêu?\n\nBạn từng bán quá sớm mã nào rồi tiếc chưa? Comment cho mình biết nhé 👇\n\nKhông phải lời khuyên đầu tư.\n#warrenbuffett #daututaichinh #taichinhcanhan #smartpenguininsights",
   "comment": "Bạn từng bán quá sớm mã nào rồi tiếc chưa? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2026-12-17T11:05:00Z"
+  "comment_at": "2026-12-19T05:05:00Z",
+  "thumb": "scripts/posts/thumbs/buffett-1212-s03.jpg"
  },
  "tiktok": {
   "caption": "Sự thật về Warren Buffett (P3): 11 tuổi mất 160 đô vì bán quá sớm\n\n11 tuổi, Buffett mua cổ phiếu đầu tiên, hoảng bán ở 40 đô rồi đứng nhìn nó leo lên gần 200 đô 🐧 Bài học đắt giá gói gọn trong hai chữ. Xem Phần 2: hai chữ đó đáng giá bao nhiêu?\n\nBạn từng bán quá sớm mã nào rồi tiếc chưa? Comment cho mình biết nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\nKhông phải lời khuyên đầu tư.\n#warrenbuffett #daututaichinh #taichinhcanhan #smartpenguininsights"
- }
+ },
+ "release": "shorts-buffett-1212"
 }
