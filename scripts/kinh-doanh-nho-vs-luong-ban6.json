@@ -4,7 +4,7 @@
   "theme": "Tự kinh doanh vs làm thuê",
   "description": "Bà Ba bán cơm sườn trước cổng khu công nghiệp lãi 31 triệu một tháng, hơn cả cậu kỹ sư lương 25 triệu. Bài toán người buôn bán vs người làm công ăn lương, 3 đòn bẩy chỉ người buôn bán mới có, và phép tính từ một xe cơm tới tự do thật sự.",
   "own_source": false,
-  "source_note": "Chuyển thể ý từ video Chú Béo Tài Chính (youtube HCi9mQpNY6o, 30/10/2026); nhân vật, cảnh, số liệu viết mới, trùng chữ 0%. Bản 6 (17/12/2026): Trọng góp ý xoáy vào người buôn bán và người làm công ăn lương, nâng tầm buôn bán hướng tới tự do, thu nhỏ phần rủi ro.",
+  "source_note": "Chuyển thể ý từ video Chú Béo Tài Chính (youtube HCi9mQpNY6o, 30/10/2026); nhân vật, cảnh, số liệu viết mới, trùng chữ 0%. Bản 6 (17/12/2026): Trọng góp ý xoáy vào người buôn bán và người làm công ăn lương, nâng tầm buôn bán hướng tới tự do, thu nhỏ phần rủi ro. Thêm 3 ý Trọng chọn từ video gốc (17/12): cân 3 năm và 30 năm, 3 ngăn tiền, tự mở cửa hàng.",
   "hook_screen": "XE CƠM 31 TRIỆU VS LƯƠNG 25 TRIỆU",
   "hook_stat": "31 triệu",
   "hook_label": "bà bán cơm sườn lãi hơn lương kỹ sư",
@@ -48,10 +48,11 @@
         "ĐÒN BẨY 2 KHÁCH QUEN LÀ TÀI SẢN: 300 khách quen · nhóm Zalo đặt trước · 9 GIỜ TỐI BIẾT MAI NẤU BAO NHIÊU",
         "ĐÒN BẨY 3 SUẤT ĂN CA CHO CẢ XƯỞNG: 80 suất trưa giao tận tổ may · tiền về đều mỗi tuần",
         "Hai cột: KỸ SƯ: 1 NGƯỜI MUA SỨC LAO ĐỘNG · BÀ BA: 300 KHÁCH + 1 XƯỞNG",
-        "Cảnh: hàng xóm từng xì xào, giờ xếp hàng hỏi bà cách mở xe"
+        "Cảnh: hàng xóm từng xì xào, giờ xếp hàng hỏi bà cách mở xe",
+        "Cân hai đĩa: 3 NĂM BỊ COI THƯỜNG · 30 NĂM TỰ CHỦ"
       ],
       "quote": "",
-      "narration": "Người làm công có đúng một người mua sức lao động của mình: công ty. Người buôn bán có cả trăm người mua. Bà Ba có 3 đòn bẩy, và cậu kỹ sư không có cái nào.\n\nĐòn bẩy 1: giá trị do bà đặt. Cùng đĩa cơm 30 nghìn, bà tặng thêm chén canh xương, cơm thêm không lấy tiền. Khách hàng bên cạnh dần sang ăn của bà. Muốn tăng thu nhập, bà tự quyết, không cần xin ai, không cần chờ đánh giá cuối năm.\n\nĐòn bẩy 2: khách quen là tài sản. 300 người ăn của bà mỗi tuần. Bà lập nhóm Zalo, tối nào cũng nhận đặt trước. 9 giờ tối bà đã biết mai nấu bao nhiêu phần, không dư phần nào.\n\nĐòn bẩy 3: bán cho cả xưởng. Tổ may cũ của bà giờ đặt 80 suất cơm trưa mỗi ngày, giao tận nơi, tiền về đều mỗi tuần. Từ một xe cơm vỉa hè, bà thành nhà cung cấp suất ăn ca. Phần lãi suất ăn ca bà cũng bỏ thẳng vào quỹ, nên con số thật còn lớn hơn phép tính mình sắp cho bạn xem.\n\nHồi mới ra bán, hàng xóm xì xào: đang làm công ty đàng hoàng, ra vỉa hè bán cơm. Giờ chính họ xếp hàng hỏi bà cách mở một xe như vậy."
+      "narration": "Người làm công có đúng một người mua sức lao động của mình: công ty. Người buôn bán có cả trăm người mua. Bà Ba có 3 đòn bẩy, và cậu kỹ sư không có cái nào.\n\nĐòn bẩy 1: giá trị do bà đặt. Cùng đĩa cơm 30 nghìn, bà tặng thêm chén canh xương, cơm thêm không lấy tiền. Khách hàng bên cạnh dần sang ăn của bà. Muốn tăng thu nhập, bà tự quyết, không cần xin ai, không cần chờ đánh giá cuối năm.\n\nĐòn bẩy 2: khách quen là tài sản. 300 người ăn của bà mỗi tuần. Bà lập nhóm Zalo, tối nào cũng nhận đặt trước. 9 giờ tối bà đã biết mai nấu bao nhiêu phần, không dư phần nào.\n\nĐòn bẩy 3: bán cho cả xưởng. Tổ may cũ của bà giờ đặt 80 suất cơm trưa mỗi ngày, giao tận nơi, tiền về đều mỗi tuần. Từ một xe cơm vỉa hè, bà thành nhà cung cấp suất ăn ca. Phần lãi suất ăn ca bà cũng bỏ thẳng vào quỹ, nên con số thật còn lớn hơn phép tính mình sắp cho bạn xem.\n\nHồi mới ra bán, hàng xóm xì xào: đang làm công ty đàng hoàng, ra vỉa hè bán cơm. Giờ chính họ xếp hàng hỏi bà cách mở một xe như vậy. Đặt lên bàn cân: 3 năm bị coi thường, đổi lấy 30 năm tự chủ, không phải sống theo phiếu lương của ai."
     },
     {
       "heading": "Hành động: bà Ba bắt đầu thế nào trong 12 tuần",
@@ -69,16 +70,17 @@
     },
     {
       "heading": "Từ xe cơm tới tự do thật sự",
-      "narration": "Giờ tới chặng giàu bền vững. Luật của bà Ba: mỗi tháng tự trả lương cho mình 10 triệu. 21 triệu còn lại đi thẳng vào quỹ đầu tư, đều như nướng sườn mỗi sáng. Không đổi xe, không đổi nhà. Nồi hỏng, bếp hỏng thì trích từ doanh thu, không đụng tới quỹ.\n\nNăm 3, quỹ của bà khoảng 850 triệu. Năm 5, 1 tỷ 540. Năm 10, 3 tỷ 840 triệu. Đó là con số trong cuốn sổ.\n\nTrong 10 năm đó, bà dạy cô phụ ướp sườn đúng công thức, giữ mối sườn quen, giữ 300 khách quen. Giờ có hôm bà ở nhà, xe cơm vẫn mở, vẫn lãi. Đó là lúc xe cơm thôi là thu nhập và thành tài sản. Thu nhập dừng khi bạn dừng. Tài sản chạy cả khi bạn vắng. Cậu kỹ sư 10 năm sau lương có thể lên 50 triệu, nhưng nghỉ việc một tháng là về 0.\n\nGiờ là phép tính tự do. Mỗi năm bà chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 153 triệu một năm, gần 13 triệu một tháng. Tiền sống của bà 10 triệu. Không bán thêm phần cơm nào, bà vẫn sống được.\n\nĐó là tự do thật sự. Không phải nghỉ hưu ngồi chơi. Là ngày tài sản tự trả tiền sống, còn đứng bếp trở thành lựa chọn. Email 5 giờ chiều thứ Sáu chẳng bao giờ gửi tới bà.",
+      "narration": "Giờ tới chặng giàu bền vững. Tiền của bà Ba chia 3 ngăn, không bao giờ lẫn. Ngăn 1 là tiền xe cơm: tiền chợ, tiền cô phụ, nồi hỏng bếp hỏng đều trích từ đây. Ngăn 2 là lương của bà, mỗi tháng tự trả cho mình 10 triệu. Ngăn 3 là quỹ tự do: 21 triệu còn lại đi thẳng vào đầu tư, đều như nướng sườn mỗi sáng. Không đổi xe, không đổi nhà, không đụng tới ngăn 3.\n\nNăm 3, quỹ của bà khoảng 850 triệu. Năm 5, 1 tỷ 540. Năm 10, 3 tỷ 840 triệu. Đó là con số trong cuốn sổ.\n\nTrong 10 năm đó, bà dạy cô phụ ướp sườn đúng công thức, giữ mối sườn quen, giữ 300 khách quen. Giờ có hôm bà ở nhà, xe cơm vẫn mở, vẫn lãi. Đó là lúc xe cơm thôi là thu nhập và thành tài sản. Thu nhập dừng khi bạn dừng. Tài sản chạy cả khi bạn vắng. Cậu kỹ sư 10 năm sau lương có thể lên 50 triệu, nhưng nghỉ việc một tháng là về 0.\n\nGiờ là phép tính tự do. Mỗi năm bà chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 153 triệu một năm, gần 13 triệu một tháng. Tiền sống của bà 10 triệu. Không bán thêm phần cơm nào, bà vẫn sống được.\n\nĐó là tự do thật sự. Không phải nghỉ hưu ngồi chơi. Là ngày tài sản tự trả tiền sống, còn đứng bếp trở thành lựa chọn. Email 5 giờ chiều thứ Sáu chẳng bao giờ gửi tới bà. Sáng nào bà cũng tự mở xe cơm của mình. Không ai mở cửa cho bà, và cũng không ai đóng cửa được bà.",
       "bullets": [
-        "Thẻ luật: TỰ TRẢ LƯƠNG 10 TR · 21 TR -> QUỸ · ĐỒ HỎNG TRÍCH DOANH THU",
+        "Ba ngăn tiền: NGĂN 1 TIỀN XE CƠM · NGĂN 2 LƯƠNG BÀ 10 TR · NGĂN 3 QUỸ TỰ DO 21 TR",
         "Biểu đồ cột quỹ của bà Ba: NĂM 3: 850 TR · NĂM 5: 1,54 TỶ · NĂM 10: 3,84 TỶ",
         "Cuốn sổ mở ra: 3,84 TỶ (khép vòng câu hỏi mở đầu)",
         "Cảnh: cô phụ đứng bếp, bà Ba ở nhà, xe cơm vẫn đông khách",
         "Hai cột: THU NHẬP: DỪNG KHI BẠN DỪNG · TÀI SẢN: CHẠY KHI BẠN VẮNG",
         "Thẻ: KỸ SƯ LƯƠNG 50 TR · NGHỈ 1 THÁNG = 0",
         "Phép tính tự do, hiện từng dòng: 3,84 TỶ x 4% = 153 TR/NĂM ≈ 12,8 TR/THÁNG · > TIỀN SỐNG 10 TR",
-        "Thẻ lớn: TỰ DO THẬT SỰ = TÀI SẢN TỰ TRẢ TIỀN SỐNG"
+        "Thẻ lớn: TỰ DO THẬT SỰ = TÀI SẢN TỰ TRẢ TIỀN SỐNG",
+        "Thẻ chốt: KHÔNG AI MỞ CỬA CHO BÀ · KHÔNG AI ĐÓNG CỬA ĐƯỢC BÀ"
       ],
       "quote": ""
     }
