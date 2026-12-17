@@ -1,1 +1,8 @@
-{"script": "scripts/kinh-doanh-nho-vs-luong-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH chờ Trọng duyệt: Kinh doanh nhỏ vs làm thuê Bản 5 (bà Ba), toàn bộ 10 phông + 4 dáng nhân vật + 21 đồ vật vẽ mới bằng Google Flow 17/12"}
+{
+  "script": "scripts/kinh-doanh-nho-vs-luong-approved.json",
+  "visual": "long",
+  "board": true,
+  "voice": "gemini:Ludo@kol",
+  "storyboard_ok": "17/12",
+  "note": "BẢN CHÍNH giọng Ludo Bản 5 (bà Ba bán cơm sườn), bộ đồ nghề Google Flow mới 17/12, Trọng duyệt phân cảnh 17/12"
+}
