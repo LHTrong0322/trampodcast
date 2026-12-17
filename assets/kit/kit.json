@@ -4225,5 +4225,31 @@
     "_note": "Người thật vẽ thành penguin kiểu Pudgy (bản biếm hoạ thân thiện), vẽ 1 lần rồi dùng lại. Thêm người mới thì thêm vào đây.",
     "buffett": "assets/cast/buffett",
     "y100": "assets/cast/y100"
+  },
+  "sets_wide": {
+    "set_anthropic_modern_office": {
+      "vi": "văn phòng công nghệ hiện đại của Anthropic tại San Francisco",
+      "src": "google_flow_1712"
+    },
+    "set_openai_lab_2020": {
+      "vi": "phòng lab nghiên cứu AI với tủ server và bảng trắng",
+      "src": "google_flow_1712"
+    },
+    "set_ftx_crisis_night": {
+      "vi": "khu tài chính về đêm với màn hình chứng khoán đỏ rực khủng hoảng",
+      "src": "google_flow_1712"
+    },
+    "set_pentagon_briefing": {
+      "vi": "phòng họp quốc phòng Lầu Năm Góc",
+      "src": "google_flow_1712"
+    },
+    "set_nasdaq_ipo_stage": {
+      "vi": "sân khấu đánh chuông IPO sàn Nasdaq",
+      "src": "google_flow_1712"
+    },
+    "set_wall_street_boardroom": {
+      "vi": "phòng họp điều hành nhìn ra Phố Wall lúc hoàng hôn",
+      "src": "google_flow_1712"
+    }
   }
 }
