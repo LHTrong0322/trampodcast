@@ -154,6 +154,7 @@ VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản th
 - Số liệu luôn kèm 1 hình minh hoạ đúng nghĩa. Số trống trơn là tệ.
 - Chỉ vẽ món hợp chủ đề kênh (không xe cộ, thể thao, nấu ăn).
 - Mỗi video có phông/cảnh MỚI hợp nội dung; 2 video đăng liền nhau không lặp phông quen.
+- Mọi video mới (Trọng chốt 17/12): các phông cảnh, nhân vật, đạo cụ mới đều phải vẽ bằng **Google Flow** để đảm bảo prompt và hình ảnh phù hợp sát bối cảnh của video đó; không dùng lại bộ phông/đồ cũ trước video NVIDIA (12/12).
 - KIỂU NHÃN CHỮ linh hoạt theo nội dung (Trọng chốt 10/12), chọn ở trường `label_style` trong kịch bản, ghi trong nháp cho Trọng thấy:
   `clean` (mặc định: nền tối, chữ sạch, hợp nội dung nghiêm túc, số liệu, nhân vật lớn) hoặc `sticker` (vàng viền đen kiểu Lóng,
   hợp nội dung đời thường, vui). Từng nhãn có thể đặt `"style"` riêng để trộn. Font chỉ cần sạch, đẹp, đủ dấu tiếng Việt.
