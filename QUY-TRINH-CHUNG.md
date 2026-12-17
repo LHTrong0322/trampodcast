@@ -130,6 +130,7 @@ VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản th
 - Hình phải đúng người, vật, LOGO được nhắc. Món thiếu thì vẽ thêm (`draw_kit.py`), không dùng món na ná.
 - Mọi nhân vật (kể cả người thật như Buffett) vẽ thành penguin kiểu Pudgy NFT: đầu vòm tròn, mặt trắng,
   mắt chấm xa nhau, má hồng, mỏ cam nhỏ, viền đen dày, mỗi con 1 màu thân + 1 món đặc trưng. Trọng có giấy phép Pudgy.
+  Tất cả nhân vật trong video phải chuẩn vector penguin 2D phẳng sắc nét, viền đen đều, đúng tỉ lệ Pudgy, tuyệt đối không làm ẩu (Trọng chốt 17/12).
 - PENGUIN NHIỀU MÀU (Trọng chốt 15/12: "vẽ penguin vector thì nhiều màu đa dạng lên nhé, sao cứ 1 màu mãi thế"):
   mỗi nhân vật MỚI một màu thân riêng như bộ NFT (bạc hà, tím nhạt, hồng, xám ấm, xanh trời, nâu, vàng bơ, đỏ san hô, teal, đào).
   KHÔNG vẽ thân đen hay xanh đen cho nhân vật mới. Mọi dáng của cùng 1 người giữ đúng 1 màu. Prompt vẽ (Flow hay code) luôn ghi rõ
