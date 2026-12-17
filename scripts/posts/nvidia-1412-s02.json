@@ -8,7 +8,7 @@
   "publish_at": "2026-12-31T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Bị chê đốt tiền 10 năm cho CUDA, Nvidia tạo moat AI nghìn tỷ #Shorts",
-  "description": "Video phân tích chiến lược xây dựng con hào kinh tế (economic moat) mang tên CUDA giúp Nvidia thống trị kỷ nguyên trí tuệ nhân tạo. Năm 2007, Nvidia đưa phần cứng hỗ trợ tính toán song song vào mọi GPU kể cả card chơi game giá rẻ, khiến biên lợi nhuận giảm và bị giới phân tích Phố Wall chỉ trích đốt tiền sau khủng hoảng 2008. Nhưng việc hàng triệu lập trình viên, trường đại học và phòng thí nghiệm viết phần mềm trên CUDA đã tạo ra hệ sinh thái không thể thay thế, bùng nổ khi AlexNet dùng 2 card game Nvidia thắng cuộc thi ImageNet 2012. Phù hợp cho nhà đầu tư tìm hiểu lợi thế cạnh tranh dài hạn của cổ phiếu công nghệ và NVDA.\n\n▶ Xem trọn đế chế Nvidia trong 10 phút: https://youtu.be/h6yhkb-05O4\n💬 Telegram: https://t.me/SmartPanda0322\n\n🐧 Smart Penguin Insights · @Trong0322\n\n#Shorts #nvidia #cuda",
+  "description": "CUDA Nvidia từng bị chê là đốt tiền, nay là moat Nvidia trong chip AI. Jensen Huang xây con hào này thế nào và nó nói gì về cổ phiếu Nvidia (NVDA)?\n\nCUDA là gì? Là nền tảng phần mềm giúp lập trình viên dùng GPU để tính toán. Năm 2007, Nvidia đưa khả năng tính toán song song vào mọi GPU, kể cả card chơi game giá rẻ. Lợi nhuận bị bào mòn, Phố Wall chỉ trích. Nhưng lập trình viên, trường đại học và phòng thí nghiệm cứ viết phần mềm trên CUDA. Đến 2012, AlexNet dùng 2 card game Nvidia thắng cuộc thi ImageNet và mọi thứ bùng nổ.\n\nDành cho nhà đầu tư muốn hiểu lợi thế cạnh tranh dài hạn của cổ phiếu công nghệ.\n\n▶ Xem trọn đế chế Nvidia trong 10 phút: https://youtu.be/h6yhkb-05O4\n💬 Telegram: https://t.me/SmartPanda0322\n\n🐧 Smart Penguin Insights · @Trong0322\n\n#Shorts #dautuchungkhoan #nvidia",
   "tags": [
    "cuda nvidia",
    "moat nvidia",
@@ -25,7 +25,8 @@
   ],
   "comment": "Theo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
   "comment_at": "2026-12-31T11:05:00Z",
-  "thumb_late": "scripts/posts/thumbs/nvidia-1412-s02.jpg"
+  "thumb_late": "scripts/posts/thumbs/nvidia-1412-s02.jpg",
+  "update_seo": true
  },
  "facebook": {
   "item": "short1",
