@@ -8,5 +8,6 @@
  "thumb_late_tries": 0,
  "thumb_late_done": "scripts/posts/thumbs/buffett-1212-s03.jpg",
  "fb_id": "1122345514183229",
- "fb_caption_clean": true
+ "fb_caption_clean": true,
+ "asr_removed": true
 }
