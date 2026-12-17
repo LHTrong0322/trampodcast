@@ -4212,6 +4212,168 @@
       "vi": "cú bắt tay thương vụ IPO lịch sử",
       "en": "2D vector cartoon hands shaking with celebratory green-and-gold highlight: IPO deal",
       "src": "google_flow_1712"
+    },
+    "ba_ba_rice_seller_peach": {
+      "vi": "bà Ba bán cơm sườn (penguin thân hồng đào, nón lá, kính tròn, áo hoa, tạp dề xanh lá, kẹp sườn nướng), cười hiền. dùng khi nói bà Ba, quán cơm sườn, buôn bán nhỏ, tự làm chủ",
+      "en": "peach pink body penguin grandma with conical hat, round glasses, floral blouse, green apron, tongs with grilled pork rib",
+      "vector": true,
+      "src": "google_flow_1712",
+      "person": true,
+      "who": "ba_ba",
+      "body": "peach pink"
+    },
+    "ba_ba_exercise_peach": {
+      "vi": "bà Ba tập thể dục buổi chiều (penguin thân hồng đào, kính tròn, đồ thể thao tím nhạt, giơ hai tay). dùng khi nói bà Ba rảnh buổi chiều, sức khỏe, nhịp sống tự do",
+      "en": "peach pink body penguin grandma in lilac tracksuit, round glasses, arms raised, exercising",
+      "vector": true,
+      "src": "google_flow_1712",
+      "person": true,
+      "who": "ba_ba",
+      "body": "peach pink"
+    },
+    "ba_ba_notebook_peach": {
+      "vi": "bà Ba ghi sổ thu chi (penguin thân hồng đào, nón lá, kính tròn, áo hoa, tạp dề, cầm cuốn sổ và bút). dùng khi nói ghi sổ, tính lời lãi, quản lý tiền quán",
+      "en": "peach pink body penguin grandma with conical hat writing in a small notebook",
+      "vector": true,
+      "src": "google_flow_1712",
+      "person": true,
+      "who": "ba_ba",
+      "body": "peach pink"
+    },
+    "ky_su_laptop_silver": {
+      "vi": "anh kỹ sư phần mềm lương cao (penguin thân xám bạc, hoodie xanh lá đậm, thẻ nhân viên, ôm laptop), mệt mỏi, đổ mồ hôi. dùng khi nói làm công ăn lương, kỹ sư, nợ nhà, áp lực mất việc",
+      "en": "silver grey body penguin software engineer in dark green hoodie with ID badge and laptop, tired, sweating",
+      "vector": true,
+      "src": "google_flow_1712",
+      "person": true,
+      "who": "ky_su_kdn",
+      "body": "silver grey"
+    },
+    "prop_kdn_ba_notebook": {
+      "vi": "cuốn sổ thu chi của bà Ba",
+      "en": "2D vector cartoon: ba notebook",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_punch_time_clock": {
+      "vi": "máy chấm công quẹt thẻ",
+      "en": "2D vector cartoon: punch time clock",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_family_one_leg_chair": {
+      "vi": "gia đình kỹ sư ngồi trên chiếc ghế một chân (một nguồn thu)",
+      "en": "2D vector cartoon: family one leg chair",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_phone_layoff_email": {
+      "vi": "điện thoại báo email cắt giảm nhân sự",
+      "en": "2D vector cartoon: phone layoff email",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_cv_stack": {
+      "vi": "chồng hồ sơ xin việc",
+      "en": "2D vector cartoon: cv stack",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_house_loan_envelope": {
+      "vi": "phong bì trả góp nhà, tiền bên trong",
+      "en": "2D vector cartoon: house loan envelope",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_rising_groceries": {
+      "vi": "giỏ đồ chợ giá tăng",
+      "en": "2D vector cartoon: rising groceries",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_tube_house": {
+      "vi": "nhà ống phố",
+      "en": "2D vector cartoon: tube house",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_pay_and_spend_rising": {
+      "vi": "lương tăng thì chi tiêu tăng theo",
+      "en": "2D vector cartoon: pay and spend rising",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_treadmill_engineer": {
+      "vi": "kỹ sư chạy trên máy chạy bộ không tới đâu",
+      "en": "2D vector cartoon: treadmill engineer",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_boss_puppet_paycheck": {
+      "vi": "bàn tay ông chủ giật dây phiếu lương",
+      "en": "2D vector cartoon: boss puppet paycheck",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_money_stack": {
+      "vi": "xấp tiền giấy nhỏ",
+      "en": "2D vector cartoon: money stack",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_warning_sign": {
+      "vi": "biển cảnh báo",
+      "en": "2D vector cartoon: warning sign",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_empty_rice_pot": {
+      "vi": "nồi cơm trống",
+      "en": "2D vector cartoon: empty rice pot",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_mixed_wallet": {
+      "vi": "ví tiền với nhiều nguồn tiền",
+      "en": "2D vector cartoon: mixed wallet",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_cash_box": {
+      "vi": "hộp đựng tiền của quán",
+      "en": "2D vector cartoon: cash box",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_scale_job_vs_cart": {
+      "vi": "cân so sánh công việc và xe đẩy quán",
+      "en": "2D vector cartoon: scale job vs cart",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_emergency_envelope": {
+      "vi": "phong bì quỹ khẩn cấp",
+      "en": "2D vector cartoon: emergency envelope",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_hourglass": {
+      "vi": "đồng hồ cát",
+      "en": "2D vector cartoon: hourglass",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_seedling_coins": {
+      "vi": "cây non mọc từ đồng xu",
+      "en": "2D vector cartoon: seedling coins",
+      "vector": true,
+      "src": "google_flow_1712"
+    },
+    "prop_kdn_empty_wallet_moth": {
+      "vi": "ví rỗng có con bướm bay ra",
+      "en": "2D vector cartoon: empty wallet moth",
+      "vector": true,
+      "src": "google_flow_1712"
     }
   },
   "cameos": {
@@ -4254,6 +4416,46 @@
     },
     "set_wall_street_boardroom": {
       "vi": "phòng họp điều hành nhìn ra Phố Wall lúc hoàng hôn",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_rice_stall_gate": {
+      "vi": "quán cơm sườn vỉa hè của bà Ba trước cổng khu công nghiệp, khói bếp than",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_factory_shift_entrance": {
+      "vi": "cổng xưởng lúc đổi ca, công nhân xếp hàng quẹt thẻ",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_garment_factory_floor": {
+      "vi": "xưởng may, hàng dài máy may và vải",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_factory_break_room": {
+      "vi": "phòng nghỉ giữa ca trong xưởng, bàn ghế nhựa, hộp cơm",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_park_afternoon": {
+      "vi": "công viên chiều, đường đi bộ, cây xanh, người tập thể dục",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_tech_office": {
+      "vi": "văn phòng công ty công nghệ, bàn máy tính, màn hình code",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_rented_room_night": {
+      "vi": "phòng trọ nhỏ ban đêm, đèn bàn, giấy tờ hóa đơn",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_saigon_rush_hour": {
+      "vi": "đường Sài Gòn giờ cao điểm, xe máy kẹt cứng",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_tet_kitchen_4am": {
+      "vi": "bếp quán lúc 4 giờ sáng, nồi cơm, sườn ướp, đèn vàng",
+      "src": "google_flow_1712"
+    },
+    "set_kdn_neighborhood_alley": {
+      "vi": "hẻm khu dân cư, nhà ống, quán nhỏ hai bên",
       "src": "google_flow_1712"
     }
   }
