@@ -31,11 +31,12 @@ SHOTS = [
     bd(
         "Thế nhưng ngày 19 tháng 11 năm 2026",
         [M("cool", x=0.86, h=0.58)],
+        props=[P("prop_ipo_handshake", 0.35, 0.22, 0.18)],
         mg=[
-            logo("ANTHROPIC", 0.18, 0.22, 0.14),
-            logo("NASDAQ", 0.34, 0.22, 0.12),
-            stamp("IPO $81B", 0.26, 0.42, at="81 tỷ đô la", color=GREEN, size=95),
-            num(2.3, 0.56, 0.62, at="2,3 nghìn tỷ đô la", prefix="$", suffix="T", dec=1, size=140, color=GREEN, panel=True, kicker="ĐỊNH GIÁ PHA LOÃNG"),
+            logo("ANTHROPIC", 0.16, 0.22, 0.16),
+            logo("NASDAQ", 0.54, 0.22, 0.15),
+            stamp("IPO $81B", 0.35, 0.44, at="81 tỷ đô la", color=GREEN, size=92),
+            num(2.3, 0.42, 0.68, at="2,3 nghìn tỷ đô la", prefix="$", suffix="T", dec=1, size=130, color=GREEN, panel=True, kicker="ĐỊNH GIÁ PHA LOÃNG"),
         ],
         bg="set_nasdaq_ipo_stage",
     ),
@@ -59,12 +60,12 @@ SHOTS = [
     sc(
         "Để hiểu tại sao Claude thắng",
         "set_openai_lab_2020",
-        [C("pudgy_v_dario_mint", 0.66, 0.86, anim="right")],
+        [C("pudgy_v_dario_mint", 0.68, 0.86, anim="right")],
         mg=[
             tl(["2020", "2021", "2024", "2026"], at="Năm 2020"),
-            logo("OPENAI", 0.22, 0.26, 0.14),
-            chip("GPT-3 x100 GPT-2", 0.26, 0.44, at="100 lần", color=GREEN),
-            lower("Dario Amodei", "AI Safety Lead tại OpenAI", at="Dario Amodei"),
+            logo("OPENAI", 0.18, 0.26, 0.13),
+            chip("GPT-3 x100 GPT-2", 0.24, 0.42, at="100 lần", color=GREEN),
+            chip("Dario Amodei - AI Safety Lead", 0.26, 0.62, at="Dario Amodei", color=INK),
         ],
     ),
     sc(
@@ -75,21 +76,21 @@ SHOTS = [
             C("pudgy_v_dario_mint", 0.70, 0.86, anim="right"),
         ],
         mg=[
-            lower("Sam Altman", "CEO OpenAI", at="Sam Altman"),
-            chip("TỐC ĐỘ vs AN TOÀN", 0.50, 0.18, at="Dario chọn ngược lại", light=True),
+            chip("TỐC ĐỘ vs AN TOÀN", 0.50, 0.16, at="Dario chọn ngược lại", light=True),
+            chip("Sam Altman - CEO OpenAI", 0.30, 0.88, at="Sam Altman", color=INK),
         ],
     ),
     sc(
         "anh rủ em gái mình là Daniela",
         "set_anthropic_modern_office",
         [
-            C("pudgy_v_dario_mint", 0.38, 0.84, anim="left"),
+            C("pudgy_v_dario_mint", 0.36, 0.84, anim="left"),
             C("pudgy_v_daniela_lavender", 0.68, 0.84, anim="right"),
         ],
         mg=[
-            lower("Daniela Amodei", "VP of Safety & Policy", at="Daniela"),
-            stamp("2021", 0.20, 0.22, at="2021", color=INK),
-            logo("ANTHROPIC", 0.52, 0.24, 0.14, at="Anthropic"),
+            stamp("2021", 0.18, 0.20, at="2021", color=INK),
+            logo("ANTHROPIC", 0.50, 0.20, 0.13, at="Anthropic"),
+            chip("Daniela Amodei - VP Safety", 0.52, 0.88, at="Daniela", color=INK),
         ],
     ),
     bd(
@@ -131,10 +132,10 @@ SHOTS = [
         "Lần đầu tiên, người ta có thể ném",
         "set_anthropic_modern_office",
         [M("think", x=0.85, h=0.56)],
-        props=[P("prop_claude_terminal", 0.34, 0.56, 0.44)],
+        props=[P("prop_claude_terminal", 0.34, 0.58, 0.42)],
         mg=[
-            chip("Hợp đồng 80 trang", 0.22, 0.20, at="80 trang", light=True),
-            chip("Báo cáo tài chính + Code", 0.52, 0.20, at="kho code khổng lồ", color=GREEN),
+            chip("Hợp đồng 80 trang", 0.24, 0.15, at="80 trang", light=True),
+            chip("Báo cáo tài chính + Code", 0.28, 0.26, at="kho code khổng lồ", color=GREEN),
         ],
     ),
 
@@ -168,11 +169,11 @@ SHOTS = [
     sc(
         "Đánh bại GPT-4 về điểm số",
         "set_code_room",
-        [C("pudgy_v_boris_coral", 0.68, 0.86, anim="right")],
-        props=[P("prop_claude_terminal", 0.28, 0.56, 0.42)],
+        [C("pudgy_v_boris_coral", 0.70, 0.86, anim="right")],
+        props=[P("prop_claude_terminal", 0.28, 0.52, 0.40)],
         mg=[
-            lower("Boris Cherny", "Cựu Principal Engineer tại Meta", at="Boris Cherny"),
-            chip("Labs @ Anthropic", 0.24, 0.20, at="Labs", color=INK),
+            chip("Labs @ Anthropic", 0.24, 0.18, at="Labs", color=INK),
+            chip("Boris Cherny - Principal Engineer", 0.30, 0.86, at="Boris Cherny", color=INK),
         ],
     ),
     sc(
@@ -202,10 +203,10 @@ SHOTS = [
         "Khi Claude ngày càng mạnh",
         "set_pentagon_briefing",
         [C("pudgy_v_dario_mint", 0.68, 0.86, anim="up")],
-        props=[P("prop_pentagon_shield", 0.26, 0.56, 0.40)],
+        props=[P("prop_pentagon_shield", 0.26, 0.54, 0.38)],
         mg=[
-            num(200, 0.26, 0.24, at="200 triệu đô", prefix="$", suffix="M", size=100, panel=True, kicker="HỢP ĐỒNG LẦU NĂM GÓC"),
-            stamp("TỪ CHỐI", 0.52, 0.48, at="Dario lắc đầu", color=RED, size=92),
+            num(200, 0.26, 0.22, at="200 triệu đô", prefix="$", suffix="M", size=100, panel=True, kicker="HỢP ĐỒNG LẦU NĂM GÓC"),
+            stamp("TỪ CHỐI", 0.26, 0.78, at="Dario lắc đầu", color=RED, size=88),
         ],
         **grey("hủy hợp đồng"),
     ),
