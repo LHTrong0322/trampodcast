@@ -40,9 +40,19 @@ def _faces(rgb: np.ndarray, alpha: np.ndarray) -> list[np.ndarray]:
 
 def _eyes_in(face: np.ndarray, rgb: np.ndarray, alpha: np.ndarray) -> list[dict]:
     lum = rgb.astype(int).mean(-1)
+    dark = face & (lum < 95) & (alpha > 200)
+    eyes = _eye_pair(face, dark)
+    if not eyes:
+        # 17/12 (bà Ba bán cơm sườn): kính tròn gọng dày dính liền vào mắt thành 1 mảng thưa, lượt đầu bỏ sót.
+        # Gọt nét mảnh (gọng kính, nét viền) bằng mở hình đĩa bán kính 3 px rồi dò lại. Nhân vật đã dò được ở lượt đầu không đổi.
+        yy, xx = np.ogrid[-3:4, -3:4]
+        eyes = _eye_pair(face, ndi.binary_opening(dark, structure=(xx * xx + yy * yy) <= 9))
+    return eyes
+
+
+def _eye_pair(face: np.ndarray, dark: np.ndarray) -> list[dict]:
     ys, xs = np.nonzero(face)
     fh = ys.max() - ys.min() + 1
-    dark = face & (lum < 95) & (alpha > 200)
     lab, n = ndi.label(dark)
     cands = []
     for i, sl in enumerate(ndi.find_objects(lab), start=1):
