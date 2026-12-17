@@ -1,0 +1,112 @@
+{
+ "_ghi_chu": "7 Short 7 bí quyết làm giàu của người Nhật (15/12), cắt thẳng từ video dài (run 49494071222, dialogue-video). Số câu đếm từ 0 theo scripts/short-cuts/7-bi-quyet-1512-align.json (--spec rig-spec.json).",
+ "prefix": "bi-quyet-nhat",
+ "aspect": "16:9",
+ "shorts": [
+  {
+   "slug": "kakeibo-ghi-tay-de-thay-dau",
+   "title": "7 BÍ QUYẾT LÀM GIÀU\\NCỦA NGƯỜI NHẬT P1",
+   "lines": [
+    [17, 28]
+   ],
+   "part": "PHẦN 1",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "7 BÍ QUYẾT LÀM GIÀU\nCỦA NGƯỜI NHẬT",
+    "yellow": "P1",
+    "label": "KAKEIBO: GHI TAY ĐỂ THẤY ĐAU"
+   }
+  },
+  {
+   "slug": "hara-hachi-bu-chi-tieu-80",
+   "title": "7 BÍ QUYẾT LÀM GIÀU\\NCỦA NGƯỜI NHẬT P2",
+   "lines": [
+    [33, 47]
+   ],
+   "part": "PHẦN 2",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "7 BÍ QUYẾT LÀM GIÀU\nCỦA NGƯỜI NHẬT",
+    "yellow": "P2",
+    "label": "HARA HACHI BU: CHỈ TIÊU 80%"
+   }
+  },
+  {
+   "slug": "kaizen-moi-thang-tot-len",
+   "title": "7 BÍ QUYẾT LÀM GIÀU\\NCỦA NGƯỜI NHẬT P3",
+   "lines": [
+    [51, 59]
+   ],
+   "part": "PHẦN 3",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "7 BÍ QUYẾT LÀM GIÀU\nCỦA NGƯỜI NHẬT",
+    "yellow": "P3",
+    "label": "KAIZEN: TỐT LÊN MỖI THÁNG"
+   }
+  },
+  {
+   "slug": "mottainai-dung-phi-thu-dang-co",
+   "title": "7 BÍ QUYẾT LÀM GIÀU\\NCỦA NGƯỜI NHẬT P4",
+   "lines": [
+    [64, 73]
+   ],
+   "part": "PHẦN 4",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "7 BÍ QUYẾT LÀM GIÀU\nCỦA NGƯỜI NHẬT",
+    "yellow": "P4",
+    "label": "MOTTAINAI: ĐỪNG PHÍ ĐỒ CŨ"
+   }
+  },
+  {
+   "slug": "shoshin-tam-nguoi-moi-bat-dau",
+   "title": "7 BÍ QUYẾT LÀM GIÀU\\NCỦA NGƯỜI NHẬT P5",
+   "lines": [
+    [77, 88]
+   ],
+   "part": "PHẦN 5",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "7 BÍ QUYẾT LÀM GIÀU\nCỦA NGƯỜI NHẬT",
+    "yellow": "P5",
+    "label": "SHOSHIN: TÂM NGƯỜI MỚI"
+   }
+  },
+  {
+   "slug": "gaman-ngoi-yen-khi-thi-truong-sap",
+   "title": "7 BÍ QUYẾT LÀM GIÀU\\NCỦA NGƯỜI NHẬT P6",
+   "lines": [
+    [92, 105]
+   ],
+   "part": "PHẦN 6",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "7 BÍ QUYẾT LÀM GIÀU\nCỦA NGƯỜI NHẬT",
+    "yellow": "P6",
+    "label": "GAMAN: TÂM BẤT BIẾN"
+   }
+  },
+  {
+   "slug": "shokunin-gioi-nghe-tang-thu-nhap",
+   "title": "7 BÍ QUYẾT LÀM GIÀU\\NCỦA NGƯỜI NHẬT P7",
+   "lines": [
+    [108, 118]
+   ],
+   "part": "PHẦN 7",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "7 BÍ QUYẾT LÀM GIÀU\nCỦA NGƯỜI NHẬT",
+    "yellow": "P7",
+    "label": "SHOKUNIN: GIỎI NGHỀ TĂNG LƯƠNG"
+   }
+  }
+ ]
+}
