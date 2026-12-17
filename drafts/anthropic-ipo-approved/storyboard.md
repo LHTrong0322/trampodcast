@@ -9,7 +9,7 @@
 - nhân vật: pudgy_v_dario_mint · đồ vật: prop_burning_money · chữ: $500M
 
 **#3** (board, set_nasdaq_ipo_stage): Thế nhưng ngày 19 tháng 11 năm 2026, chính Anthropic lại tạo ra thương vụ IPO lớn nhất lịch sử nhân loại trên sàn Nasdaq với mã ANT, huy động 81 tỷ đô la và chỉ một tháng sau đã chạm định giá pha loãng hơn 2,3 nghìn tỷ đô la.
-- nhân vật: cool · đồ vật: không · chữ: IPO $81B | $2.3T
+- nhân vật: cool · đồ vật: prop_ipo_handshake · chữ: IPO $81B | $2.3T
 
 **#4** (board, set_anthropic_modern_office): Hết video này, bạn sẽ biết 4 bước ngoặt giúp Claude vượt mặt ChatGPT để trở thành bộ não AI dẫn đầu thế giới.
 - nhân vật: point_right · đồ vật: không · chữ: 4 thẻ: 4 BƯỚC NGOẶT LỊCH SỬ
@@ -20,13 +20,13 @@
 - nhân vật: không · đồ vật: không · chữ: PHẦN 1/5: Cú tách đàn khỏi OpenAI và canh bạc Hiến pháp AI
 
 **#7** (scene, set_openai_lab_2020): Để hiểu tại sao Claude thắng, phải quay lại lý do Anthropic ra đời. Năm 2020, khi OpenAI ra mắt GPT-3, cả phòng lab ăn mừng vì mô hình mới thông minh gấp 100 lần GPT-2. Nhưng Dario Amodei, AI Safety Lead của OpenAI lúc đó, lại thấy lạnh sống lưng: AI càng mạnh, chính những người tạo ra nó lại càng không hiểu chuyện gì đang chạy bên trong.
-- nhân vật: pudgy_v_dario_mint · đồ vật: không · chữ: 2020 > 2021 > 2024 > 2026 | GPT-3 x100 GPT-2 | Dario Amodei, AI Safety Lead tại OpenAI
+- nhân vật: pudgy_v_dario_mint · đồ vật: không · chữ: 2020 > 2021 > 2024 > 2026 | GPT-3 x100 GPT-2 | Dario Amodei - AI Safety Lead
 
 **#8** (scene, set_boardroom): Sam Altman chọn tốc độ: AI không dừng lại nếu chúng ta chậm lại, kẻ kém cẩn trọng hơn sẽ về đích trước thôi. Dario chọn ngược lại:
-- nhân vật: pudgy_v_sam_altman_sky, pudgy_v_dario_mint · đồ vật: không · chữ: Sam Altman, CEO OpenAI | TỐC ĐỘ vs AN TOÀN
+- nhân vật: pudgy_v_sam_altman_sky, pudgy_v_dario_mint · đồ vật: không · chữ: TỐC ĐỘ vs AN TOÀN | Sam Altman - CEO OpenAI
 
 **#9** (scene, set_anthropic_modern_office): anh rủ em gái mình là Daniela, lúc đó là VP of Safety & Policy, cùng dàn researcher cốt cán dứt áo ra đi, lập nên Anthropic vào năm 2021.
-- nhân vật: pudgy_v_dario_mint, pudgy_v_daniela_lavender · đồ vật: không · chữ: Daniela Amodei, VP of Safety & Policy | 2021
+- nhân vật: pudgy_v_dario_mint, pudgy_v_daniela_lavender · đồ vật: không · chữ: 2021 | Daniela Amodei - VP Safety
 
 **#10** (board, set_anthropic_modern_office): Thay vì dùng sức người để vá lỗi từng câu trả lời của AI theo kiểu sai đâu sửa đó, Anthropic tạo ra Constitutional AI, hay AI theo Hiến pháp: viết sẵn cho AI một bộ nguyên tắc cốt lõi để nó tự kiểm tra mình ngay từ trong trứng nước. Nghe thì có vẻ hơi cứng nhắc và mất thời gian lúc đầu, nhưng chính sự kỹ tính này lại giúp Claude giải quyết thứ mà ai dùng AI cũng cần nhất: sự tin cậy.
 - nhân vật: explain · đồ vật: prop_constitution_scroll · chữ: Constitutional AI | Tự kiểm tra theo Hiến pháp | SỰ TIN CẬY
@@ -56,7 +56,7 @@
 - nhân vật: không · đồ vật: không · chữ: PHẦN 4/5: Bước ngoặt Claude Code, biến AI thành người làm việc thật
 
 **#19** (scene, set_code_room): Đánh bại GPT-4 về điểm số vẫn chưa đủ để thay đổi thói quen của hàng trăm triệu người dùng ChatGPT. Thứ thực sự giúp Claude bỏ xa đối thủ nằm ở một thí nghiệm cực kỳ ngẫu hứng. Tháng 9 năm 2024, Boris Cherny, cựu Principal Engineer tại Meta, gia nhập nhóm thử nghiệm Labs ở Anthropic. Thay vì dùng AI để hỏi đáp trên web, anh nối thẳng Claude vào terminal máy tính và gõ hỏi: Tôi đang nghe bài hát nào vậy? Claude tự viết một đoạn code ngắn, tự mở trình phát nhạc lên xem rồi trả lời chính xác tên bài hát. Từ chuyện nhỏ xíu đó, Anthropic nhận ra một hướng đi hoàn toàn mới: đừng bắt con người copy paste từng đoạn code từ chatbot nữa, hãy để AI tự làm hết mọi thứ.
-- nhân vật: pudgy_v_boris_coral · đồ vật: prop_claude_terminal · chữ: Boris Cherny, Cựu Principal Engineer tại Meta | Labs @ Anthropic
+- nhân vật: pudgy_v_boris_coral · đồ vật: prop_claude_terminal · chữ: Labs @ Anthropic | Boris Cherny - Principal Engineer
 
 **#20** (scene, set_anthropic_modern_office): Tháng 2 năm 2025, Claude Code ra đời. Nó tự chui vào kho mã nguồn, tự tìm lỗi, tự sửa, tự chạy test rồi tự sửa lại nếu chưa ổn. Một công việc từng cần 3 kỹ sư làm trong 2 tuần, nay chỉ cần 1 kỹ sư ngồi cùng Claude Code trong 2 ngày. Các CEO nhìn vào bảng chi phí là gật đầu ngay lập tức.
 - nhân vật: pudgy_v_coder · đồ vật: prop_claude_terminal · chữ: CLAUDE CODE | 3 kỹ sư 2 tuần -> 1 kỹ sư 2 ngày
