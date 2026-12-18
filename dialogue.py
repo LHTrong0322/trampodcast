@@ -668,7 +668,9 @@ def segment_suspect(seg: bytes, sr: int, n_words: int) -> str | None:
 
 TTS_CAP_X = 3.0        # lượt gọi giọng dài tối đa gấp 3 lần độ dài đọc ước tính
 TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt nghỉ)
-TTS_RESERVE_KEYS = 2  # key Gemini cuối danh sách để dành cho podcast 5:00, lượt dựng video không đụng tới
+# key Gemini cuối danh sách để dành cho podcast 5:00, lượt dựng video không đụng tới.
+# Trọng 18/12 ("vẫn dựng tối nay"): yêu cầu dựng ghi "reserve_keys": "0" thì dùng cả 2 key này.
+TTS_RESERVE_KEYS = int(__import__("os").environ.get("REQ_RESERVE_KEYS", "2") or 2)
 TTS_TOK_PER_SEC = 25   # đo 18/12 trên probe: 1850 token ra 73,8 giây, tức khoảng 25 token mỗi giây
 
 
