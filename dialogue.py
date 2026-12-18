@@ -671,6 +671,36 @@ TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt ngh
 TTS_TOK_PER_SEC = 25   # đo 18/12 trên probe: 1850 token ra 73,8 giây, tức khoảng 25 token mỗi giây
 
 
+def _trim_babble(data: dict, text: str) -> dict:
+    """18/12 (lượt 7 dừng ở tên chương "3 đòn bẩy..."): Gemini có lúc nói lan man TRƯỚC khi đọc câu, rồi nói tiếp sau câu.
+    Bước soát cũ chỉ cắt được đuôi nên bỏ cả lượt. Ngay khi Gemini trả giọng, nghe từng chữ, tìm đúng 1 lần đọc kịch bản
+    và chỉ giữ đoạn đó (bỏ cả lan man đầu lẫn cuối). Lượt đọc gọn sẵn thì để nguyên, không nghe lại."""
+    import base64
+    import numpy as np
+    import podcast as P
+    import tts_qa
+    parts = data["candidates"][0]["content"]["parts"]
+    pcm = b"".join(P.decode_audio(base64.b64decode(x["inlineData"]["data"]), x["inlineData"].get("mimeType", ""))
+                   for x in parts if "inlineData" in x)
+    sr = P.SAMPLE_RATE
+    dur = len(pcm) / 2 / sr
+    n = len(tts_qa.words(text))
+    if not n or dur <= n * 0.3 * 1.3 + 1.5:   # đọc khoảng 200 chữ/phút: không dài bất thường thì khỏi nghe lại
+        return data
+    a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    m = int(len(a) * 16000 / sr)
+    a16 = np.interp(np.linspace(0, len(a) - 1, m), np.arange(len(a)), a).astype(np.float32)
+    span = tts_qa.script_span(a16, text)
+    if not span:
+        return data
+    s0, s1 = span
+    cut = pcm[int(s0 * sr) * 2:int(s1 * sr) * 2]
+    print(f"   ✂ giữ đúng lần đọc câu ở giây {s0} đến {s1} (lượt dài {dur:.1f} giây, bỏ phần lan man)", flush=True)
+    data["candidates"][0]["content"]["parts"] = [
+        {"inlineData": {"mimeType": f"audio/L16;codec=pcm;rate={sr}", "data": base64.b64encode(cut).decode()}}]
+    return data
+
+
 def _cap_tts_runaway() -> None:
     """Trọng 18/12 ("đừng lười, tìm nguyên nhân"): Gemini đọc xong câu không chịu dừng, đọc lại 3 lần hoặc nói lan man
     tới 3 phút một lượt (log: tên chương 12 chữ thành 350 chữ nghe được, mỗi lượt gọi 3 phút), mỗi lượt nuốt rất nhiều
@@ -687,7 +717,8 @@ def _cap_tts_runaway() -> None:
         if "AUDIO" not in (gc.get("responseModalities") or []) or "maxOutputTokens" in gc:
             return orig(self, model, body, timeout)
         prompt = body["contents"][0]["parts"][0]["text"]
-        n = len(words_of(prompt.split("# TRANSCRIPT", 1)[-1].split("Transcript:", 1)[-1]))
+        transcript = prompt.split("# TRANSCRIPT", 1)[-1].split("Transcript:", 1)[-1].strip()
+        n = len(words_of(transcript))
         sec = max(TTS_CAP_FLOOR, n / 165 * 60 * TTS_CAP_X)
         capped = dict(body, generationConfig=dict(gc, maxOutputTokens=int(sec * TTS_TOK_PER_SEC)))
         data = orig(self, model, capped, timeout)
@@ -702,6 +733,10 @@ def _cap_tts_runaway() -> None:
                 return orig(self, model, body, timeout)
         except Exception:
             pass
+        try:
+            data = _trim_babble(data, transcript)
+        except Exception as ex:
+            print(f"   ! không gọt được phần lan man ({str(ex)[:80]})", flush=True)
         return data
     _post._tts_cap = True
     P.Gemini._post = _post

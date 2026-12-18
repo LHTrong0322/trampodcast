@@ -74,3 +74,17 @@ def test_giu_lan_doc_dau_khi_gemini_doc_3_lan():
     assert tts_qa.first_read_end(s[:5] + s[:5] + s[:5], s) is None
     # đọc đúng 1 lần thì không có gì để cắt
     assert tts_qa.first_read_end(s, s) is None
+
+
+def test_bo_lan_man_truoc_va_sau():
+    # 18/12 probe: "Chà mẹ ơi, mọi người thấy thế nào về thị trường..." rồi mới đọc, sau đó nói tiếp cả phút
+    s = tts_qa.words("Cày thêm giờ, lương nhích lên, tiêu cũng nhích theo. Và cái trần đó do người khác đặt.")
+    truoc = tts_qa.words("chà mẹ ơi mọi người thấy thế nào về thị trường tài chính bây giờ")
+    sau = tts_qa.words("tích tóc cũng vài chục đô là cùng nhiều nhà đầu tư nói rằng")
+    assert tts_qa.best_window(truoc + s + sau, s) == (len(truoc), len(truoc) + len(s))
+    nghe = list(s); nghe[0] = "cảy"; nghe[-6] = "chân"   # Whisper nghe sai vài chữ vẫn nhận
+    assert tts_qa.best_window(truoc + nghe + sau, s) == (len(truoc), len(truoc) + len(s))
+    assert tts_qa.best_window(truoc + sau, s) is None
+    h = tts_qa.words("ba đòn bẩy chỉ người kinh doanh mới có")
+    t = tts_qa.words("mới nghi ngờ thật sự")
+    assert tts_qa.best_window(t + h + h, h) == (len(t), len(t) + len(h))

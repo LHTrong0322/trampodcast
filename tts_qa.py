@@ -186,6 +186,56 @@ def first_read_end(heard: list[str], script: list[str]) -> int | None:
     return best_e
 
 
+def best_window(heard: list[str], script: list[str]) -> tuple[int, int] | None:
+    """Đoạn liền trong bản nghe khớp kịch bản nhất (chỉ số chữ đầu, chữ cuối + 1), hoặc None nếu không đoạn nào đủ giống.
+    Gemini 18/12 có lúc nói lan man TRƯỚC rồi mới đọc ("Chà mẹ ơi, mọi người thấy thế nào..."), nên không thể chỉ cắt đuôi."""
+    L = len(script)
+    if L < 2 or not heard:
+        return None
+    fs = [fold(w) for w in script]
+    fh = [fold(w) for w in heard]
+    starts = {0} | {i for i, w in enumerate(fh) if w in fs[:3]}
+    best, best_se = 0.0, None
+    for a in sorted(starts):
+        for b in range(a + max(1, int(L * 0.7)), min(len(fh), a + int(L * 1.3) + 2) + 1):
+            r = difflib.SequenceMatcher(None, fh[a:b], fs, autojunk=False).ratio()
+            if r > best + 1e-9:
+                best, best_se = r, (a, b)
+    if best_se is None or best < 0.8:
+        return None
+    a, b = best_se
+    if fs[-1] not in fh[max(a, b - 3):b]:
+        return None   # chữ cuối kịch bản phải có ở cuối đoạn giữ lại
+    return best_se
+
+
+def heard_tokens(pcm16k) -> list[tuple[str, float, float]]:
+    """Từng chữ nghe được kèm giây bắt đầu, giây kết thúc (đã chuẩn hoá như words())."""
+    segs, _ = _model().transcribe(pcm16k, language="vi", vad_filter=True, beam_size=1, word_timestamps=True)
+    out = []
+    for s in segs:
+        for w in (s.words or []):
+            for t in words(w.word):
+                out.append((t, float(w.start), float(w.end)))
+    return out
+
+
+def script_span(pcm16k, text: str) -> tuple[float, float] | None:
+    """Giây bắt đầu và kết thúc của đúng 1 lần đọc kịch bản trong file (bỏ lan man trước và sau). None nếu không thấy
+    hoặc file đã gọn sẵn."""
+    toks = heard_tokens(pcm16k)
+    win = best_window([t for t, _, _ in toks], words(text))
+    if win is None:
+        return None
+    a, b = win
+    if a == 0 and b == len(toks):
+        return None
+    dur = len(pcm16k) / 16000
+    start = 0.0 if a == 0 else max(toks[a - 1][2], toks[a][1] - 0.15)
+    end = dur if b == len(toks) else min(toks[b - 1][2] + 0.35, max(toks[b - 1][2] + 0.05, toks[b][1] - 0.05))
+    return round(start, 2), round(min(end, dur), 2)
+
+
 def first_read_cut(path: str, text: str) -> float | None:
     """Giây nên cắt để giữ đúng lần đọc đầu (nghe từng chữ có mốc giờ). Không thấy thì None."""
     import numpy as np
