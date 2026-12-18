@@ -20,7 +20,7 @@
 - nhân vật: không · đồ vật: không · chữ: PHẦN 1/5: Cú tách đàn khỏi OpenAI và canh bạc Hiến pháp AI
 
 **#7** (scene, set_openai_lab_2020): Để hiểu tại sao Claude thắng, phải quay lại lý do Anthropic ra đời. Năm 2020, khi OpenAI ra mắt GPT-3, cả phòng lab ăn mừng vì mô hình mới thông minh gấp 100 lần GPT-2. Nhưng Dario Amodei, AI Safety Lead của OpenAI lúc đó, lại thấy lạnh sống lưng: AI càng mạnh, chính những người tạo ra nó lại càng không hiểu chuyện gì đang chạy bên trong.
-- nhân vật: pudgy_v_dario_mint · đồ vật: không · chữ: 2020 > 2021 > 2024 > 2026 | GPT-3 x100 GPT-2 | Dario Amodei - AI Safety Lead
+- nhân vật: pudgy_v_dario_mint · đồ vật: không · chữ: 2020  |  2021  |  2024  |  2026 | GPT-3 x100 GPT-2 | Dario Amodei - AI Safety Lead
 
 **#8** (scene, set_boardroom): Sam Altman chọn tốc độ: AI không dừng lại nếu chúng ta chậm lại, kẻ kém cẩn trọng hơn sẽ về đích trước thôi. Dario chọn ngược lại:
 - nhân vật: pudgy_v_sam_altman_sky, pudgy_v_dario_mint · đồ vật: không · chữ: TỐC ĐỘ vs AN TOÀN | Sam Altman - CEO OpenAI
