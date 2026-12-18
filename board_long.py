@@ -402,7 +402,10 @@ def spoken_lines(plan: dict) -> list[dict]:
     for s in plan.get("sections", []):
         if lines:
             lines[-1]["pause"] = max(float(lines[-1].get("pause") or 0), 1.1)
-        lines.append({"text": _say(f"{s['heading'].rstrip('.')}."), "pause": 1.4})
+        head = {"text": _say(f"{s['heading'].rstrip('.')}."), "pause": 1.4}
+        if plan.get("group_headings"):   # Trọng duyệt 18/12 (video Trump): tên phần đọc một mình thì Gemini đọc loạn,
+            head["keep_with_next"] = True   # nên gửi chung lượt với câu đầu của phần; khoảng nghỉ 1,4 giây vẫn giữ sau khi cắt
+        lines.append(head)
         lines += [{"text": _say(x)} for x in sentences(s.get("narration", ""))]
     lines += [{"text": _say(x)} for x in sentences(plan.get("outro", ""))]
     return lines

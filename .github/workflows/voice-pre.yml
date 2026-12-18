@@ -14,6 +14,14 @@ on:
         description: "để trống = giọng mặc định của kênh (giống lượt dựng thật không ghi voice)"
         required: false
         default: ""
+      lines:
+        description: "thử nhỏ: chỉ đọc các cụm này, số thứ tự câu đếm từ 0, vd 6-8,15-17 (để trống = cả bài)"
+        required: false
+        default: ""
+      reserve_keys:
+        description: "số key Gemini cuối để dành cho podcast 5:00, không đụng tới"
+        required: false
+        default: "2"
 
 permissions:
   contents: read
@@ -62,6 +70,8 @@ jobs:
         env:
           IN_SCRIPT: ${{ github.event.inputs.script }}
           IN_VOICE: ${{ github.event.inputs.voice }}
+          IN_LINES: ${{ github.event.inputs.lines }}
+          TTS_RESERVE_KEYS: ${{ github.event.inputs.reserve_keys }}
         run: |
           mkdir -p out
           set -o pipefail
@@ -69,27 +79,45 @@ jobs:
           import json, os, subprocess
           from pathlib import Path
           import board_long as BL
+          import dialogue as D
+          import insight_lab as L
+          import story as S
           cache = Path("public/insight/tts-cache")
           before = {p for p in cache.rglob("*") if p.is_file()} if cache.exists() else set()
           plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
           cta = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
           if cta not in plan.get("outro", ""):   # giống hệt lượt dựng thật trong dialogue-render.yml
               plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
-          n = len(BL.spoken_lines(plan))
-          # Gemini thỉnh thoảng đọc lặp/thừa ở câu ngắn (tên phần). Câu đạt đã vào kho nên chạy lại chỉ đọc tiếp câu hỏng.
-          for lan in range(1, 4):
-              try:
-                  wav, dur = BL.make_voice(plan, os.environ.get("IN_VOICE", "").strip(), Path("board_long_voice"))
-                  break
-              except RuntimeError as ex:
-                  print(f"LƯỢT {lan} DỪNG: {ex}", flush=True)
-                  if lan == 3 or "hết lượt" in str(ex).lower():
-                      raise
+          voice = os.environ.get("IN_VOICE", "").strip()
+          spoken, cast = S._spoken({"lines": BL.spoken_lines(plan)}, D.load_cast(), voice)
+          n = len(spoken["lines"])
+          batches = D._plan_batches(spoken["lines"], cast, L)
+          print(f"Chia cụm: {len(batches)} lượt gọi cho {n} câu (key để dành cho podcast: {D.TTS_RESERVE_KEYS})", flush=True)
+          for v, g in batches:
+              print(f"   cụm câu {g[0][0]}-{g[-1][0]}: {' | '.join(str(ln['text'])[:45] for _, ln in g)}", flush=True)
+          # Trọng duyệt 18/12: không tự chạy lại cả bài nhiều vòng nữa (dialogue.py đã tự đọc lại câu hỏng ở cuối bài).
+          ranges = [r.strip() for r in os.environ.get("IN_LINES", "").split(",") if r.strip()]
+          if ranges:
+              starts = {g[0][0]: g[-1][0] for _, g in batches}
+              wavs = []
+              for k, r in enumerate(ranges):
+                  a, b = (int(x) for x in r.split("-"))
+                  if a not in starts or b < starts[a]:
+                      raise SystemExit(f"Cụm {r} không khớp ranh giới cụm của cả bài (xem danh sách cụm ở trên), dừng để không đọc phí")
+                  part = {"lines": spoken["lines"][a:b + 1]}
+                  wav, *_ = D.speak_lines(part, cast, Path(f"probe_{k}"), gap=S.GAP, natural=True)
+                  wavs.append(str(wav))
+              Path("out/list.txt").write_text("".join(f"file '{os.path.abspath(w)}'\n" for w in wavs), encoding="utf-8")
+              subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "out/list.txt", "out/voice.wav"], check=True)
+              wav, dur, label = Path("out/voice.wav"), 0, f"THỬ NHỎ {','.join(ranges)}"
+          else:
+              wav, dur = BL.make_voice(plan, voice, Path("board_long_voice"))
+              label = f"{n} câu, {dur} giây"
           after = {p for p in cache.rglob("*") if p.is_file()} if cache.exists() else set()
           new = len(after - before)
-          print(f"GIỌNG XONG: {n} câu, {dur} giây. File mới vào kho tts-cache: {new} (câu đã có sẵn trong kho không đọc lại).", flush=True)
+          print(f"GIỌNG XONG: {label}. File mới vào kho tts-cache: {new} (câu đã có sẵn trong kho không đọc lại).", flush=True)
           subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "128k", "out/giong.mp3"], check=True)
-          Path("out/summary.txt").write_text(f"{n} câu, {dur} giây, {new} file mới vào kho", encoding="utf-8")
+          Path("out/summary.txt").write_text(f"{label}, {new} file mới vào kho", encoding="utf-8")
           EOF
 
       - uses: actions/cache/save@v4

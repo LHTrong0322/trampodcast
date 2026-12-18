@@ -478,7 +478,7 @@ def _plan_batches(lines: list[dict], cast: dict, L) -> list[tuple[str, list[tupl
         cur_voice = voice
         cur_group.append((i, ln))
         cur_chars += len(txt) + 1
-        if ln.get("pause"):   # hết chương: ngắt cụm để không dính qua chương sau
+        if ln.get("pause") and not ln.get("keep_with_next"):   # hết chương: ngắt cụm để không dính qua chương sau
             flush()
     flush()
     return batches
@@ -673,6 +673,9 @@ TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt ngh
 def _reserve_keys() -> int:
     """Số key cuối để dành cho podcast. Workflow chỉ chuyển một số trường của dung.json thành biến môi trường,
     nên đọc thẳng trường "reserve_keys" trong yêu cầu dựng (đúng bản của commit đang chạy)."""
+    env = __import__("os").getenv("TTS_RESERVE_KEYS", "").strip()
+    if env.isdigit():
+        return int(env)
     try:
         req = json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8"))
         if str(req.get("reserve_keys", "")).strip() != "":

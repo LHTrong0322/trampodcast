@@ -599,7 +599,8 @@ def _spoken(plan: dict, cast: dict, voice: str = "") -> tuple[dict, dict]:
     # câu có "speaker" (vd "fomo") đọc bằng giọng của nhân vật đó trong cast.json, mặc định là Smart Penguin
     override_free = bool(voice and voice.startswith(("vieneu:", "elevenlabs:", "vieneu_clone:")))
     spoken = {"lines": [{"speaker": ln.get("speaker", "penguin"), "text": ln["text"], "pause": ln.get("pause"),
-                         **({"voice": ln["voice"]} if ln.get("voice") and not override_free else {})}
+                         **({"voice": ln["voice"]} if ln.get("voice") and not override_free else {}),
+                         **({"keep_with_next": True} if ln.get("keep_with_next") else {})}
                         for ln in plan["lines"]]}
     return spoken, cast
 
