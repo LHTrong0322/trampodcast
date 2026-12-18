@@ -668,6 +668,7 @@ def segment_suspect(seg: bytes, sr: int, n_words: int) -> str | None:
 
 TTS_CAP_X = 3.0        # lượt gọi giọng dài tối đa gấp 3 lần độ dài đọc ước tính
 TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt nghỉ)
+TTS_RESERVE_KEYS = 2  # key Gemini cuối danh sách để dành cho podcast 5:00, lượt dựng video không đụng tới
 TTS_TOK_PER_SEC = 25   # đo 18/12 trên probe: 1850 token ra 73,8 giây, tức khoảng 25 token mỗi giây
 
 
@@ -740,6 +741,14 @@ def _cap_tts_runaway() -> None:
 
     def _post(self, model, body, timeout=240):
         gc = body.get("generationConfig") or {}
+        if "AUDIO" in (gc.get("responseModalities") or []) and not getattr(self, "_reserved", False):
+            # Trọng 18/12 ("dựng tối nay", nhớ giữ key cho podcast 5:00): lượt dựng video không dùng 2 key cuối,
+            # để podcast sáng hôm sau còn lượt đọc giọng. Hết các key còn lại thì dừng, câu đã đọc vẫn nằm trong kho.
+            self._reserved = True
+            keep = [k for k in self.keys[-TTS_RESERVE_KEYS:]] if len(self.keys) > TTS_RESERVE_KEYS else []
+            P._SKIP_KEYS.update(keep)
+            if keep:
+                print(f"   🔒 giữ riêng {len(keep)} key Gemini cuối cho podcast, lượt dựng này không dùng", flush=True)
         if "AUDIO" not in (gc.get("responseModalities") or []) or "maxOutputTokens" in gc:
             return orig(self, model, body, timeout)
         prompt = body["contents"][0]["parts"][0]["text"]
