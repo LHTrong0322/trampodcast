@@ -524,6 +524,8 @@ def frame(sh: dict, w: int = 640) -> "Image.Image":
             d.text((w / 2, h * 0.56), ttl, font=_font(fs), fill="#FFFFFF", anchor="mm")
             continue
         size = {"counter": 30, "bignum": 30, "stamp": 30}.get(m.get("type"), 16)
+        if m.get("type") in ("stamp", "chip") and m.get("size"):
+            size = max(12, round(m["size"] * w / 1920))  # theo đúng cỡ chữ trên khung 1920
         f = _font(size)
         x, y = m.get("x", 0.5) * w, m.get("y", 0.5) * h
         bb = d.textbbox((x, y), txt, font=f, anchor="mm")

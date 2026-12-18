@@ -260,7 +260,7 @@ SHOTS = [
        mg=[chip("Không ai cắt giảm được bà", 0.28, 0.14, color=GREEN, size=50)]),
     sc("Sáng nào bà cũng tự mở xe cơm của mình", "set_kdn_rice_stall_gate", [C(BA, 0.64, 0.9)],
        mg=[chip("Không ai mở cửa cho bà", 0.28, 0.14, at="Không ai mở cửa", size=50),
-           stamp("KHÔNG AI ĐÓNG CỬA ĐƯỢC BÀ", 0.3, 0.32, at="không ai đóng cửa", color=GREEN, size=52)]),
+           stamp("KHÔNG AI ĐÓNG CỬA ĐƯỢC BÀ", 0.3, 0.3, at="không ai đóng cửa", color=GREEN, size=46)]),
 
     # ===== TÓM LẠI =====
     bd("Góc nhìn của Smart Penguin", [M("explain")],
