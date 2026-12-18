@@ -668,7 +668,7 @@ def segment_suspect(seg: bytes, sr: int, n_words: int) -> str | None:
 
 TTS_CAP_X = 3.0        # lượt gọi giọng dài tối đa gấp 3 lần độ dài đọc ước tính
 TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt nghỉ)
-TTS_TOK_PER_SEC = 50   # đặt cao để nếu máy tính ít token/giây hơn thì trần càng rộng, không cắt cụt câu thật
+TTS_TOK_PER_SEC = 25   # đo 18/12 trên probe: 1850 token ra 73,8 giây, tức khoảng 25 token mỗi giây
 
 
 def _cap_tts_runaway() -> None:
