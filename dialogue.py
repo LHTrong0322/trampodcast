@@ -478,8 +478,8 @@ def _plan_batches(lines: list[dict], cast: dict, L) -> list[tuple[str, list[tupl
         cur_voice = voice
         cur_group.append((i, ln))
         cur_chars += len(txt) + 1
-        if ln.get("pause"):   # hết chương: ngắt cụm để không dính qua chương sau
-            flush()
+        if ln.get("pause") and not ln.get("join"):   # hết chương: ngắt cụm để không dính qua chương sau
+            flush()   # "join": tên chương đọc chung cụm với câu sau (đọc lẻ 1 mình Gemini hay đọc lan man)
     flush()
     return batches
 

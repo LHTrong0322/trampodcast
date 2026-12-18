@@ -430,6 +430,18 @@ def _heading_comma(lines: list, src: list, cast: dict, voice: str) -> None:
             pass
         ln["text"] = txt.replace(": ", ", ", 1)
 
+    # Lượt 4 (18/12) vẫn hỏng: câu tên chương đọc lẻ 1 mình mới là lỗi. Tên chương nào chưa có trong kho thì đọc chung
+    # cụm với 1 đến 2 câu ngay sau (cụm vẫn giữ khoảng nghỉ sau tên chương), như 83 câu khác đọc ổn.
+    for ln, s in zip(lines, src):
+        if isinstance(ln, dict) and s.get("heading"):
+            try:
+                v = ln.get("voice") or (cast.get("characters", {}).get(ln.get("speaker"), {}) or {}).get("voice") or voice
+                if L.gemini_cached(v, str(ln.get("text") or "")):
+                    continue
+            except Exception:
+                pass
+            ln["join"] = True
+
 
 def make_voice(plan: dict, voice: str, workdir: Path) -> tuple[Path, float]:
     """Đọc giọng cả video (kho tts-cache, xoay key như đường cũ), trả (file wav, độ dài giây)."""
