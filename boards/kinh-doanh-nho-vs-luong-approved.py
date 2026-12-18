@@ -52,7 +52,7 @@ SHOTS = [
            chip("Người làm thuê không chạm tới được", 0.38, 0.72, at="không chạm tới", color=GREEN, size=46)]),
 
     # ===== PHẦN 1 =====
-    chapter(1, "Thực trạng: cả nhà sống bằng đúng 1 nguồn thu nhập", "Thực trạng: cả nhà sống", total=TOTAL),
+    chapter(1, "Thực trạng: cả nhà sống bằng đúng 1 nguồn thu nhập", "Thực trạng: cả nhà đang", total=TOTAL),
     sc("Bắt đầu với cậu kỹ sư", "set_kdn_tech_office", [C(KYSU, 0.62, 0.9)],
        mg=[chip("Lương 20 triệu", 0.24, 0.16, at="Lương 20 triệu", color=GREEN, size=54)]),
     bd("Góp căn chung cư 9 triệu", [C(KYSU, 0.8, 0.74)],
