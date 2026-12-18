@@ -56,7 +56,7 @@ SHOTS = [
     vid("Chào mừng mọi người", "assets/brand/intro-phu-thuy-B-16x9.mp4"),
 
     # --- PHẦN 1 ---
-    chapter(1, "Cú tách đàn khỏi OpenAI và canh bạc Hiến pháp AI", "Phần 1:", total=TOTAL),
+    chapter(1, "Cú tách đàn khỏi OpenAI", "Phần 1:", total=TOTAL),
     sc(
         "Để hiểu tại sao Claude thắng",
         "set_openai_lab_2020",
@@ -106,7 +106,7 @@ SHOTS = [
     ),
 
     # --- PHẦN 2 ---
-    chapter(2, "Né đòn trực diện và đánh vào trí nhớ ngắn của ChatGPT", "Phần 2:", total=TOTAL),
+    chapter(2, "Đánh thẳng điểm mù ChatGPT", "Phần 2:", total=TOTAL),
     sc(
         "Cuối năm 2022, Anthropic dính cú đấm kép",
         "set_ftx_crisis_night",
@@ -140,14 +140,14 @@ SHOTS = [
     ),
 
     # --- PHẦN 3 ---
-    chapter(3, "Cái bắt tay với Amazon, Google và ngày Claude 3 lật kèo", "Phần 3:", total=TOTAL),
+    chapter(3, "Cú bắt tay với Amazon và Google", "Phần 3:", total=TOTAL),
     bd(
         "Thấy Claude làm được việc thật",
         [M("money", x=0.86, h=0.46)],
         props=[P("prop_chip_google", 0.24, 0.64, 0.32)],
         mg=[
             logo("AMZN", 0.20, 0.22, 0.14),
-            num(4, 0.42, 0.26, at="4 tỷ đô la", prefix="$", suffix=" tỷ", size=115, color=GREEN, panel=True, kicker="AMAZON RÓT VỐN"),
+            num(4, 0.42, 0.26, at="4 tỷ đô la", prefix="$", suffix="B", size=115, color=GREEN, panel=True, kicker="AMAZON RÓT VỐN"),
             logo("GOOGL", 0.20, 0.52, 0.14, at="Google"),
             chip("Chip AI riêng + Hàng tỷ đô", 0.52, 0.54, at="chip AI riêng", color=GREEN),
         ],
@@ -165,7 +165,7 @@ SHOTS = [
     ),
 
     # --- PHẦN 4 ---
-    chapter(4, "Bước ngoặt Claude Code, biến AI thành người làm việc thật", "Phần 4:", total=TOTAL),
+    chapter(4, "Vũ khí bí mật Claude Code", "Phần 4:", total=TOTAL),
     sc(
         "Đánh bại GPT-4 về điểm số",
         "set_code_room",
@@ -198,7 +198,7 @@ SHOTS = [
     ),
 
     # --- PHẦN 5 ---
-    chapter(5, "Lằn ranh đỏ với Lầu Năm Góc và thương vụ IPO 2,3 nghìn tỷ đô", "Phần 5:", total=TOTAL),
+    chapter(5, "Lằn ranh đỏ và cú IPO 2,3 nghìn tỷ", "Phần 5:", total=TOTAL),
     sc(
         "Khi Claude ngày càng mạnh",
         "set_pentagon_briefing",
