@@ -1,0 +1,119 @@
+name: "Thu giọng trước cho video dài (chưa dựng hình)"
+
+# Trọng 18/12 ("dựng trước giọng xịn nhé, chờ xong bà Ba thì vẽ sau, dựng trước giọng để 3h hồi tối ưu credit"):
+# đọc giọng cả kịch bản đã duyệt bằng đúng hàm của board_long (make_voice), lưu vào kho tts-cache chung với
+# dialogue-render.yml. Lượt dựng thật sau đó (bảng tay + RigTest) dùng lại câu đã đọc, không tốn thêm lượt Gemini.
+# Không đạo diễn, không vẽ, không dựng video, không đăng gì. Chỉ chạy tay.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "kịch bản đã duyệt, vd scripts/trump-ty-phu-approved.json"
+        required: true
+      voice:
+        description: "để trống = giọng mặc định của kênh (giống lượt dựng thật không ghi voice)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dialogue-render   # chung hàng với lượt dựng để kho giọng không bị 2 lượt ghi đè lẫn nhau
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+      GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+      GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+      GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+      GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+      GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+      GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+      GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+      GEMINI_API_KEY9: ${{ secrets.GEMINI_API_KEY9 }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cài thư viện + ffmpeg
+        run: |
+          pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy faster-whisper scipy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: public/insight/tts-cache
+          key: dialogue-tts-${{ github.run_id }}
+          restore-keys: dialogue-tts-
+
+      - name: Đọc giọng cả kịch bản
+        env:
+          IN_SCRIPT: ${{ github.event.inputs.script }}
+          IN_VOICE: ${{ github.event.inputs.voice }}
+        run: |
+          mkdir -p out
+          set -o pipefail
+          python -u - 2>&1 <<'EOF' | tee out/voice.log
+          import json, os, subprocess
+          from pathlib import Path
+          import board_long as BL
+          cache = Path("public/insight/tts-cache")
+          before = {p for p in cache.rglob("*") if p.is_file()} if cache.exists() else set()
+          plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
+          cta = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
+          if cta not in plan.get("outro", ""):   # giống hệt lượt dựng thật trong dialogue-render.yml
+              plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
+          n = len(BL.spoken_lines(plan))
+          wav, dur = BL.make_voice(plan, os.environ.get("IN_VOICE", "").strip(), Path("board_long_voice"))
+          after = {p for p in cache.rglob("*") if p.is_file()} if cache.exists() else set()
+          new = len(after - before)
+          print(f"GIỌNG XONG: {n} câu, {dur} giây. File mới vào kho tts-cache: {new} (câu đã có sẵn trong kho không đọc lại).", flush=True)
+          subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "128k", "out/giong.mp3"], check=True)
+          Path("out/summary.txt").write_text(f"{n} câu, {dur} giây, {new} file mới vào kho", encoding="utf-8")
+          EOF
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: public/insight/tts-cache
+          key: dialogue-tts-${{ github.run_id }}
+
+      - name: Gửi Telegram file giọng để nghe thử
+        if: success()
+        env:
+          IN_SCRIPT: ${{ github.event.inputs.script }}
+        run: |
+          python - <<'EOF'
+          import os, requests
+          from pathlib import Path
+          t, c = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+          if not (t and c):
+              raise SystemExit(0)
+          cap = (f"🎙 GIỌNG THU TRƯỚC (chưa có hình): {os.environ['IN_SCRIPT']}\n"
+                 f"{Path('out/summary.txt').read_text(encoding='utf-8')}\n"
+                 "Lượt dựng thật sau khi duyệt bảng phân cảnh sẽ dùng lại giọng này.")
+          with open("out/giong.mp3", "rb") as f:
+              r = requests.post(f"https://api.telegram.org/bot{t}/sendAudio", timeout=600,
+                                data={"chat_id": c, "caption": cap[:1000]}, files={"audio": ("giong.mp3", f, "audio/mpeg")})
+          print("Telegram:", r.status_code, r.text[:200])
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-pre
+          path: |
+            out/giong.mp3
+            out/voice.log
