@@ -20,7 +20,7 @@ Chữ trên hình (hook_screen): 298 CĂN BÁN HẾT TRONG 1 NGÀY
 Hình: ảnh thật dự án Trump Residences Gurugram; bộ đếm 298 chạy về 0 trong 1 ngày; bản đồ chấm các tòa tháp mang tên Trump: Mumbai, Pune, New York, Thổ Nhĩ Kỳ, Dubai, Canada.
 
 ## Mở đầu (1 câu chào sau lời hứa)
-Lời đọc: Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Ai cũng biết Donald Trump là chính trị gia, nhưng rất ít người biết ông là một doanh nhân cực kỳ khôn: người kiếm tiền từ chính cái tên của mình.
+Lời đọc: Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Ai cũng biết Donald Trump là chính trị gia. Nhưng rất ít người biết ông là một doanh nhân cực kỳ khôn, người kiếm tiền từ chính cái tên của mình.
 Chữ trên hình: CHÍNH TRỊ GIA? HAY DOANH NHÂN?
 Hình: penguin MC cầm 2 tấm thẻ, lật thẻ "doanh nhân"; ghép nhanh các dòng tít báo cũ: casino phá sản, "tên ông là sức mạnh", "tổng thống giàu nhất lịch sử Mỹ".
 
