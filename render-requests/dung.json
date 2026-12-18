@@ -1,1 +1,1 @@
-{"script": "scripts/kinh-doanh-nho-vs-luong-approved.json", "visual": "long", "board": true, "voice": "gemini:Ludo@kol", "storyboard_ok": "18/12", "note": "BẢN CHÍNH giọng Ludo Bản 7 lượt 2 (câu mở chương 1 viết dài hơn cho máy đọc khỏi vấp), Trọng duyệt phân cảnh 18/12"}
+{"script": "scripts/kinh-doanh-nho-vs-luong-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH Bản 7 gửi lại: chỉ đổi 1 câu đọc mở chương 1 thành 'cả nhà đang sống bằng đúng 1 nguồn thu nhập duy nhất' (máy đọc vấp câu cũ), hình giữ nguyên, ngày 18/12"}
