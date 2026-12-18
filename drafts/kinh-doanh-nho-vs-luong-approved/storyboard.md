@@ -37,7 +37,7 @@
 **#12** (board, bảng giấy): Bà làm được nhờ 3 đòn bẩy mà người đi làm thuê cả đời không chạm tới được.
 - nhân vật: explain · đồ vật: không · chữ: 3 thẻ: đòn bẩy | Người làm thuê không chạm tới được
 
-**#13** (board, bảng giấy): Thực trạng: cả nhà sống bằng đúng 1 nguồn thu nhập
+**#13** (board, bảng giấy): Thực trạng: cả nhà đang sống bằng đúng 1 nguồn thu nhập duy nhất
 - nhân vật: không · đồ vật: không · chữ: PHẦN 1/5: Thực trạng: cả nhà sống bằng đúng 1 nguồn thu nhập
 
 **#14** (scene, set_kdn_tech_office): Bắt đầu với cậu kỹ sư. Lương 20 triệu, nghe cũng ổn.
