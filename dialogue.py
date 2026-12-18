@@ -671,10 +671,11 @@ TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt ngh
 TTS_TOK_PER_SEC = 25   # đo 18/12 trên probe: 1850 token ra 73,8 giây, tức khoảng 25 token mỗi giây
 
 
-def _trim_babble(data: dict, text: str) -> dict:
+def _trim_babble(data: dict, text: str):
     """18/12 (lượt 7 dừng ở tên chương "3 đòn bẩy..."): Gemini có lúc nói lan man TRƯỚC khi đọc câu, rồi nói tiếp sau câu.
     Bước soát cũ chỉ cắt được đuôi nên bỏ cả lượt. Ngay khi Gemini trả giọng, nghe từng chữ, tìm đúng 1 lần đọc kịch bản
-    và chỉ giữ đoạn đó (bỏ cả lan man đầu lẫn cuối). Lượt đọc gọn sẵn thì để nguyên, không nghe lại."""
+    và chỉ giữ đoạn đó (bỏ cả lan man đầu lẫn cuối). Lượt đọc gọn sẵn thì để nguyên, không nghe lại.
+    Trả (data, kết quả): None là không cần nghe lại, True là đã gọt, False là nghe cả lượt không thấy câu nào."""
     import base64
     import numpy as np
     import podcast as P
@@ -686,19 +687,26 @@ def _trim_babble(data: dict, text: str) -> dict:
     dur = len(pcm) / 2 / sr
     n = len(tts_qa.words(text))
     if not n or dur <= n * 0.3 * 1.3 + 1.5:   # đọc khoảng 200 chữ/phút: không dài bất thường thì khỏi nghe lại
-        return data
+        return data, None
     a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
     m = int(len(a) * 16000 / sr)
     a16 = np.interp(np.linspace(0, len(a) - 1, m), np.arange(len(a)), a).astype(np.float32)
     span = tts_qa.script_span(a16, text)
     if not span:
-        return data
+        return data, False
     s0, s1 = span
     cut = pcm[int(s0 * sr) * 2:int(s1 * sr) * 2]
     print(f"   ✂ giữ đúng lần đọc câu ở giây {s0} đến {s1} (lượt dài {dur:.1f} giây, bỏ phần lan man)", flush=True)
     data["candidates"][0]["content"]["parts"] = [
         {"inlineData": {"mimeType": f"audio/L16;codec=pcm;rate={sr}", "data": base64.b64encode(cut).decode()}}]
-    return data
+    return data, True
+
+
+# 18/12 probe: Gemini đọc to cả phần mô tả giọng ("audio profile, Ludo, ... salesy, Hanoi") rồi nói lời vô nghĩa,
+# không có câu kịch bản nào. Lượt như vậy gọi lại 1 lần với lời dặn ngắn kiểu Google gợi ý ("Say ...: <câu>"),
+# vẫn giọng Ludo, chỉ bỏ đoạn mô tả dài mà Gemini đang đọc nhầm.
+TTS_SHORT_PROMPT = ("Read aloud in Vietnamese, in a warm, confident, expressive Northern (Hanoi) storyteller voice, "
+                    "word for word, exactly once:\n")
 
 
 def _cap_tts_runaway() -> None:
@@ -734,7 +742,13 @@ def _cap_tts_runaway() -> None:
         except Exception:
             pass
         try:
-            data = _trim_babble(data, transcript)
+            data, found = _trim_babble(data, transcript)
+            if found is False and "# AUDIO PROFILE" in prompt:
+                print("   ! Gemini đọc nhầm phần mô tả giọng, không có câu kịch bản; gọi lại 1 lần với lời dặn ngắn", flush=True)
+                short = dict(capped, contents=[{"role": "user", "parts": [{"text": TTS_SHORT_PROMPT + transcript}]}])
+                data2, found2 = _trim_babble(orig(self, model, short, timeout), transcript)
+                if found2 is not False:
+                    return data2
         except Exception as ex:
             print(f"   ! không gọt được phần lan man ({str(ex)[:80]})", flush=True)
         return data
