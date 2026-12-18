@@ -753,7 +753,18 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
         # Cụm nhiều câu (2-3 câu cùng giọng Gemini): gọi TTS 1 lần, dùng Whisper cắt mốc từng câu
         joined = " ".join(str(ln["text"]).strip() for _, ln in group)
         d = outdir / f"b{group[0][0]:03d}"
-        if not L.speak(cfg, voice, [joined], d):
+        try:
+            spoke = L.speak(cfg, voice, [joined], d)
+        except RuntimeError as ex:
+            if "đọc lỗi" not in str(ex):
+                raise
+            # Trọng 18/12 (lượt 6 dừng ở cụm câu 25): cụm 3 câu dài Gemini hay đọc lan man, câu lẻ thì qua tốt.
+            # Cụm hỏng 4 lần thì đọc lẻ từng câu thay vì dừng cả bài.
+            print(f"   ! cụm câu {group[0][0] + 1}-{group[-1][0] + 1} đọc hỏng ({str(ex)[:80]}), đọc lẻ từng câu", flush=True)
+            for i, ln in group:
+                _one(voice, i, ln)
+            continue
+        if not spoke:
             raise RuntimeError(f"không đọc được giọng {voice} cho cụm câu {group[0][0] + 1}-{group[-1][0] + 1}")
         with wave.open(str(d / "00.wav")) as w:
             sr = w.getframerate()
