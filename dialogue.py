@@ -702,11 +702,29 @@ def _trim_babble(data: dict, text: str):
     return data, True
 
 
-# 18/12 probe: Gemini đọc to cả phần mô tả giọng ("audio profile, Ludo, ... salesy, Hanoi") rồi nói lời vô nghĩa,
-# không có câu kịch bản nào. Lượt như vậy gọi lại 1 lần với lời dặn ngắn kiểu Google gợi ý ("Say ...: <câu>"),
-# vẫn giọng Ludo, chỉ bỏ đoạn mô tả dài mà Gemini đang đọc nhầm.
-TTS_SHORT_PROMPT = ("Read aloud in Vietnamese, in a warm, confident, expressive Northern (Hanoi) storyteller voice, "
-                    "word for word, exactly once:\n")
+# Gốc lỗi 18/12 (tài liệu Google cho Gemini 3.8 Flash TTS): trường "text" được đọc NGUYÊN VĂN như lời thoại.
+# Lời dặn giọng (AUDIO PROFILE, DIRECTOR'S NOTES) nhét chung vào text nên Gemini đọc to cả phần dặn rồi nói lan man.
+# Cách đúng: text chỉ có câu cần đọc, phong cách giọng để ở parts[].speechMetadata.style.
+_TTS_META = {"ok": True}
+
+
+def _split_tts_prompt(prompt: str) -> tuple[str, str]:
+    """Tách prompt kiểu cũ của podcast.Gemini.tts thành (lời dặn phong cách, câu cần đọc)."""
+    if "# TRANSCRIPT" in prompt:
+        head, _, transcript = prompt.partition("# TRANSCRIPT")
+        style = head.split("# AUDIO PROFILE", 1)[-1].split("# DIRECTOR'S NOTES", 1)[0].strip()
+        return style, transcript.strip()
+    if prompt.lstrip().startswith("## Transcript:"):
+        return "", prompt.split("## Transcript:", 1)[1].strip()
+    return "", prompt.strip()
+
+
+def _tts_body(body: dict, style: str, transcript: str, meta: bool) -> dict:
+    part = {"text": transcript}
+    if meta and style:
+        part["speechMetadata"] = {"style": style}
+    return dict(body, contents=[{"role": "user", "parts": [part]}])
+
 
 
 def _cap_tts_runaway() -> None:
@@ -725,11 +743,23 @@ def _cap_tts_runaway() -> None:
         if "AUDIO" not in (gc.get("responseModalities") or []) or "maxOutputTokens" in gc:
             return orig(self, model, body, timeout)
         prompt = body["contents"][0]["parts"][0]["text"]
-        transcript = prompt.split("# TRANSCRIPT", 1)[-1].split("Transcript:", 1)[-1].strip()
+        style, transcript = _split_tts_prompt(prompt)
         n = len(words_of(transcript))
         sec = max(TTS_CAP_FLOOR, n / 165 * 60 * TTS_CAP_X)
         capped = dict(body, generationConfig=dict(gc, maxOutputTokens=int(sec * TTS_TOK_PER_SEC)))
-        data = orig(self, model, capped, timeout)
+        body = _tts_body(body, style, transcript, _TTS_META["ok"])
+        capped = _tts_body(capped, style, transcript, _TTS_META["ok"])
+        try:
+            data = orig(self, model, capped, timeout)
+        except RuntimeError as ex:
+            if "HTTP 400" not in str(ex) or not (_TTS_META["ok"] and style):
+                raise
+            # API chưa nhận speechMetadata: vẫn chỉ gửi câu cần đọc (giọng Ludo), bỏ lời dặn phong cách
+            print(f"   ! Gemini không nhận lời dặn phong cách tách riêng ({str(ex)[:120]}), đọc chỉ với câu kịch bản", flush=True)
+            _TTS_META["ok"] = False
+            body = _tts_body(body, style, transcript, False)
+            capped = _tts_body(capped, style, transcript, False)
+            data = orig(self, model, capped, timeout)
         try:
             cand = data["candidates"][0]
             has_audio = any("inlineData" in x for x in cand.get("content", {}).get("parts", []))
@@ -742,13 +772,7 @@ def _cap_tts_runaway() -> None:
         except Exception:
             pass
         try:
-            data, found = _trim_babble(data, transcript)
-            if found is False and "# AUDIO PROFILE" in prompt:
-                print("   ! Gemini đọc nhầm phần mô tả giọng, không có câu kịch bản; gọi lại 1 lần với lời dặn ngắn", flush=True)
-                short = dict(capped, contents=[{"role": "user", "parts": [{"text": TTS_SHORT_PROMPT + transcript}]}])
-                data2, found2 = _trim_babble(orig(self, model, short, timeout), transcript)
-                if found2 is not False:
-                    return data2
+            data, _ = _trim_babble(data, transcript)
         except Exception as ex:
             print(f"   ! không gọt được phần lan man ({str(ex)[:80]})", flush=True)
         return data
@@ -769,8 +793,10 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
     gemini_budget_note(plan, cast)
     lines = plan["lines"]
     batches = _plan_batches(lines, cast, L)
+    res, failed = {}, []   # câu số i -> (giọng kèm khoảng nghỉ, độ dài, độ mở miệng, mốc chữ)
+
     def _one(voice, i, ln):
-        nonlocal pcm_all, sr
+        nonlocal sr
         d = outdir / f"{i:02d}"
         if not L.speak(cfg, voice, [ln["text"]], d):
             raise RuntimeError(f"không đọc được giọng {voice} cho câu {i + 1}")
@@ -787,16 +813,24 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
         speech = round(len(pcm) / 2 / sr, 3)
         if natural and i + 1 < len(lines):   # nghỉ thêm sau câu (phần ngoài gap chung), tính vào độ dài câu để hình khớp giọng
             pcm += b"\x00\x00" * int(sr * max(0.0, natural_pause(ln) - gap))
-        durs.append(round(len(pcm) / 2 / sr, 3))
-        mouths.append(mouth_track(pcm, sr))
         hw = heard_times(ln["text"], pcm, sr, speech)
-        heard.append(hw)
         print(f"   câu {i + 1}: mốc chữ {'theo giọng thật' if hw else 'ước theo độ dài chữ'}", flush=True)
-        pcm_all += pcm + b"\x00\x00" * int(sr * gap)
+        res[i] = (pcm + b"\x00\x00" * int(sr * gap), round(len(pcm) / 2 / sr, 3), mouth_track(pcm, sr), hw)
+
+    def _try_one(voice, i, ln):
+        # Trọng 18/12 ("sao cứ dừng liên tục, fix triệt để"): 1 câu hỏng không dừng cả bài nữa.
+        # Để câu đó lại, đọc tiếp các câu sau (câu đạt vào kho giọng), cuối bài đọc lại riêng các câu hỏng.
+        try:
+            _one(voice, i, ln)
+        except RuntimeError as ex:
+            if "đọc lỗi" not in str(ex):
+                raise
+            print(f"   ! câu {i + 1} đọc hỏng, để lại đọc lại ở cuối bài: {str(ex)[:120]}", flush=True)
+            failed.append((voice, i, ln))
 
     for voice, group in batches:
         if len(group) == 1:
-            _one(voice, *group[0])
+            _try_one(voice, *group[0])
             continue
 
         # Cụm nhiều câu (2-3 câu cùng giọng Gemini): gọi TTS 1 lần, dùng Whisper cắt mốc từng câu
@@ -811,7 +845,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
             # Cụm hỏng 4 lần thì đọc lẻ từng câu thay vì dừng cả bài.
             print(f"   ! cụm câu {group[0][0] + 1}-{group[-1][0] + 1} đọc hỏng ({str(ex)[:80]}), đọc lẻ từng câu", flush=True)
             for i, ln in group:
-                _one(voice, i, ln)
+                _try_one(voice, i, ln)
             continue
         if not spoke:
             raise RuntimeError(f"không đọc được giọng {voice} cho cụm câu {group[0][0] + 1}-{group[-1][0] + 1}")
@@ -858,7 +892,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 if bad:
                     print(f"   câu {i + 1}: đoạn cắt từ cụm lỗi ({bad}), đọc lẻ riêng câu này", flush=True)
                     off += wc
-                    _one(voice, i, ln)
+                    _try_one(voice, i, ln)
                     continue
                 sub_hw = [{"t": w["t"], "s": round(max(0.0, w["s"] - t0), 3), "e": round(max(0.0, w["e"] - t0), 3)}
                           for w in hw_all[off:off + wc]]
@@ -867,7 +901,7 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 if not ok:
                     print(f"   câu {i + 1}: đoạn cắt từ cụm lỗi ({why}), đọc lẻ riêng câu này", flush=True)
                     off += wc
-                    _one(voice, i, ln)
+                    _try_one(voice, i, ln)
                     continue
                 sub_hw = heard_times(ln["text"], seg, sr, len(seg) / 2 / sr)
             off += wc
@@ -876,11 +910,27 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 extra_p = natural_pause(ln) - gap if (ln.get("pause") or str(ln["text"]).rstrip().endswith("?")) else 0.0
                 if extra_p > 0:
                     seg += b"\x00\x00" * int(sr * extra_p)
-            durs.append(round(len(seg) / 2 / sr, 3))
-            mouths.append(mouth_track(seg, sr))
-            heard.append(sub_hw)
             print(f"   câu {i + 1} (cụm {len(group)}): mốc chữ {'theo giọng thật' if sub_hw else 'ước theo độ dài chữ'}", flush=True)
-            pcm_all += seg + b"\x00\x00" * int(sr * gap)
+            res[i] = (seg + b"\x00\x00" * int(sr * gap), round(len(seg) / 2 / sr, 3), mouth_track(seg, sr), sub_hw)
+    if failed:
+        print(f"   ↻ đọc lại {len(failed)} câu hỏng ở lượt đầu: {', '.join(str(i + 1) for _, i, _ in failed)}", flush=True)
+        still = []
+        for voice, i, ln in failed:
+            try:
+                _one(voice, i, ln)
+            except RuntimeError as ex:
+                if "đọc lỗi" not in str(ex):
+                    raise
+                still.append(f"câu {i + 1}: \"{str(ln['text'])[:70]}\"")
+        if still:
+            raise RuntimeError(f"{len(still)} câu đọc lỗi 4 lần sau khi đọc lại ở cuối bài ({len(lines) - len(still)}/{len(lines)} câu đã vào kho giọng): "
+                               + "; ".join(still))
+    for i in range(len(lines)):
+        seg, d_i, m_i, h_i = res[i]
+        pcm_all += seg
+        durs.append(d_i)
+        mouths.append(m_i)
+        heard.append(h_i)
     out = outdir / "voice.wav"
     with wave.open(str(out), "wb") as w:
         w.setnchannels(1)
