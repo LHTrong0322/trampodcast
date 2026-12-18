@@ -759,7 +759,8 @@ def _cap_tts_runaway() -> None:
             # Trọng 18/12 ("dựng tối nay", nhớ giữ key cho podcast 5:00): lượt dựng video không dùng 2 key cuối,
             # để podcast sáng hôm sau còn lượt đọc giọng. Hết các key còn lại thì dừng, câu đã đọc vẫn nằm trong kho.
             self._reserved = True
-            keep = [k for k in self.keys[-TTS_RESERVE_KEYS:]] if len(self.keys) > TTS_RESERVE_KEYS else []
+            n_keep = TTS_RESERVE_KEYS if 0 < TTS_RESERVE_KEYS < len(self.keys) else 0   # cẩn thận: keys[-0:] là cả danh sách
+            keep = list(self.keys[-n_keep:]) if n_keep else []
             P._SKIP_KEYS.update(keep)
             if keep:
                 print(f"   🔒 giữ riêng {len(keep)} key Gemini cuối cho podcast, lượt dựng này không dùng", flush=True)
