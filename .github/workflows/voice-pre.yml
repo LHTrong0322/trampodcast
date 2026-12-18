@@ -76,7 +76,15 @@ jobs:
           if cta not in plan.get("outro", ""):   # giống hệt lượt dựng thật trong dialogue-render.yml
               plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
           n = len(BL.spoken_lines(plan))
-          wav, dur = BL.make_voice(plan, os.environ.get("IN_VOICE", "").strip(), Path("board_long_voice"))
+          # Gemini thỉnh thoảng đọc lặp/thừa ở câu ngắn (tên phần). Câu đạt đã vào kho nên chạy lại chỉ đọc tiếp câu hỏng.
+          for lan in range(1, 4):
+              try:
+                  wav, dur = BL.make_voice(plan, os.environ.get("IN_VOICE", "").strip(), Path("board_long_voice"))
+                  break
+              except RuntimeError as ex:
+                  print(f"LƯỢT {lan} DỪNG: {ex}", flush=True)
+                  if lan == 3 or "hết lượt" in str(ex).lower():
+                      raise
           after = {p for p in cache.rglob("*") if p.is_file()} if cache.exists() else set()
           new = len(after - before)
           print(f"GIỌNG XONG: {n} câu, {dur} giây. File mới vào kho tts-cache: {new} (câu đã có sẵn trong kho không đọc lại).", flush=True)
