@@ -15,6 +15,14 @@ import sys
 from collections import Counter
 
 _MODEL = None
+_LAST_TEXT: dict[str, str] = {}   # file vừa nghe lại -> kịch bản của nó, để double_cut biết câu gốc (18/12)
+
+
+def fold(w: str) -> str:
+    """Bỏ dấu thanh và dấu chữ: "bà" và "Ba" thành cùng "ba". Whisper hay nghe "bà Ba" thành "bà bà" (log 17/12, 18/12)."""
+    import unicodedata
+    w = unicodedata.normalize("NFD", w.replace("đ", "d").replace("Đ", "D"))
+    return "".join(c for c in w if unicodedata.category(c) != "Mn").lower()
 
 
 def _model():
@@ -74,6 +82,11 @@ def stutters(heard: list[str], script: list[str]) -> list[str]:
                     continue
                 # 12/12: kịch bản "Ting ting", Whisper ghi "tinh tinh": từ láy có sẵn trong kịch bản, không phải đọc vấp
                 if any(difflib.SequenceMatcher(None, phrase, sp).ratio() >= 0.75 for sp in script_dbl[k]):
+                    continue
+                # 18/12 (bà Ba, 4 lượt gọi bị bỏ oan): kịch bản "bà Ba", Whisper ghi "bà bà". Hai chữ chỉ khác dấu thanh
+                # liền nhau trong kịch bản thì không phải đọc vấp.
+                pair = " ".join(fold(w) for w in a + a)
+                if any(" ".join(fold(w) for w in script[j:j + 2 * k]) == pair for j in range(max(0, len(script) - 2 * k + 1))):
                     continue
                 out.append(phrase)
     return out
@@ -144,15 +157,68 @@ def judge(heard_t: str, text: str) -> tuple[bool, str]:
 
 
 def check(path: str, text: str) -> tuple[bool, str]:
+    _LAST_TEXT[str(path)] = text
     glitch = leading_glitch(path)
     if glitch:
         return False, glitch
     return judge(" ".join(t for _, _, t in transcribe(path)), text)
 
 
-def double_cut(path: str) -> float | None:
+def first_read_end(heard: list[str], script: list[str]) -> int | None:
+    """Số chữ nghe được tính tới hết LẦN ĐỌC ĐẦU của kịch bản, hoặc None nếu lần đọc đầu chưa đủ.
+    Gemini 18/12 không chịu dừng: đọc xong câu rồi đọc lại 2, 3 lần hoặc nói lan man thêm cả phút. Phần đầu vẫn đúng,
+    nên tìm chỗ phần đầu khớp kịch bản nhất rồi cắt, khỏi tốn lượt gọi mới."""
+    if len(script) < 2 or len(heard) <= len(script):
+        return None
+    fs = [fold(w) for w in script]
+    fh = [fold(w) for w in heard]
+    best, best_e = 0.0, None
+    lo = max(1, int(len(script) * 0.7))
+    hi = min(len(heard), int(len(script) * 1.3) + 2)
+    for e in range(lo, hi + 1):
+        r = difflib.SequenceMatcher(None, fh[:e], fs, autojunk=False).ratio()
+        if r > best + 1e-9:
+            best, best_e = r, e
+    if best_e is None or best < 0.8 or best_e >= len(heard):
+        return None
+    if fh[best_e - 1] != fs[-1] and fs[-1] not in fh[max(0, best_e - 3):best_e]:
+        return None   # chữ cuối kịch bản phải nằm ở cuối phần giữ lại: không cắt cụt giữa câu
+    return best_e
+
+
+def first_read_cut(path: str, text: str) -> float | None:
+    """Giây nên cắt để giữ đúng lần đọc đầu (nghe từng chữ có mốc giờ). Không thấy thì None."""
+    import numpy as np
+    script = words(text)
+    a = _pcm16k(path)
+    segs, _ = _model().transcribe(a, language="vi", vad_filter=True, beam_size=1, word_timestamps=True)
+    toks = []   # (chữ đã chuẩn hoá, giây kết thúc, giây bắt đầu)
+    for s in segs:
+        for w in (s.words or []):
+            for t in words(w.word):
+                toks.append((t, float(w.end), float(w.start)))
+    e = first_read_end([t for t, _, _ in toks], script)
+    if e is None:
+        return None
+    end = toks[e - 1][1]
+    nxt = toks[e][2] if e < len(toks) else end + 1.0
+    cut = min(end + 0.35, max(end + 0.05, nxt - 0.05))
+    return round(cut, 2) if cut < len(a) / 16000 - 0.3 else None
+
+
+def double_cut(path: str, text: str | None = None) -> float | None:
     """Gemini đôi khi đọc CẢ đoạn 2 lần liền (đo 23/11: hook 8s thành 16s, nửa sau giống hệt nửa đầu).
-    Tìm chỗ bản nghe bắt đầu lại từ đầu, trả về giây nên cắt (giữa 2 lần đọc). Không thấy thì None."""
+    Tìm chỗ bản nghe bắt đầu lại từ đầu, trả về giây nên cắt (giữa 2 lần đọc). Không thấy thì None.
+    18/12: Gemini đọc 3 lần trở lên hoặc nói lan man sau câu. Nếu có kịch bản (từ lần check gần nhất của file này)
+    thì cắt theo chữ: giữ đúng lần đọc đầu."""
+    text = text or _LAST_TEXT.get(str(path))
+    if text:
+        try:
+            cut = first_read_cut(path, text)
+            if cut:
+                return cut
+        except Exception as ex:
+            print(f"   ! cắt theo chữ không được ({str(ex)[:80]}), thử cách cũ", flush=True)
     segs = transcribe(path)
     if len(segs) < 2:
         return None

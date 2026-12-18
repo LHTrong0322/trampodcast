@@ -55,3 +55,22 @@ def test_scripted_reduplication_spelled_differently_passes():
 def test_real_stutter_still_caught():
     assert tts_qa.stutters(["thông", "báo", "báo", "tiền"], ["thông", "báo", "tiền"]) == ["báo"]
     assert tts_qa.stutters(["áp", "lực", "áp", "lực"], ["ting", "ting", "áp", "lực"]) == ["áp lực"]
+
+
+def test_ba_ba_khong_phai_doc_vap():
+    # 18/12: kịch bản "bà Ba", Whisper ghi "bà bà", 4 lượt gọi bị bỏ oan
+    assert tts_qa.stutters(["bà", "bà", "bán", "cơm"], ["bà", "ba", "bán", "cơm"]) == []
+    assert tts_qa.stutters(["ba", "ba", "bán"], ["bà", "ba", "bán"]) == []
+    assert tts_qa.stutters(["bán", "bán", "cơm"], ["bà", "ba", "bán", "cơm"]) == ["bán"]
+
+
+def test_giu_lan_doc_dau_khi_gemini_doc_3_lan():
+    s = tts_qa.words("Thực trạng: cả nhà đang sống bằng đúng một nguồn thu nhập duy nhất.")
+    h = s + s + s
+    assert tts_qa.first_read_end(h, s) == len(s)
+    lan_man = s + tts_qa.words("vĩnh vĩnh bộ học nhạc nhạc học hãng phát triển phát triển hãng")
+    assert tts_qa.first_read_end(lan_man, s) == len(s)
+    # đọc thiếu nửa sau thì không cắt (không cứu được, phải đọc lại)
+    assert tts_qa.first_read_end(s[:5] + s[:5] + s[:5], s) is None
+    # đọc đúng 1 lần thì không có gì để cắt
+    assert tts_qa.first_read_end(s, s) is None

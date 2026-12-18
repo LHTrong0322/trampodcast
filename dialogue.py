@@ -478,8 +478,8 @@ def _plan_batches(lines: list[dict], cast: dict, L) -> list[tuple[str, list[tupl
         cur_voice = voice
         cur_group.append((i, ln))
         cur_chars += len(txt) + 1
-        if ln.get("pause") and not ln.get("join"):   # hết chương: ngắt cụm để không dính qua chương sau
-            flush()   # "join": tên chương đọc chung cụm với câu sau (đọc lẻ 1 mình Gemini hay đọc lan man)
+        if ln.get("pause"):   # hết chương: ngắt cụm để không dính qua chương sau
+            flush()
     flush()
     return batches
 
@@ -666,12 +666,54 @@ def segment_suspect(seg: bytes, sr: int, n_words: int) -> str | None:
     return None
 
 
+TTS_CAP_X = 3.0        # lượt gọi giọng dài tối đa gấp 3 lần độ dài đọc ước tính
+TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt nghỉ)
+TTS_TOK_PER_SEC = 50   # đặt cao để nếu máy tính ít token/giây hơn thì trần càng rộng, không cắt cụt câu thật
+
+
+def _cap_tts_runaway() -> None:
+    """Trọng 18/12 ("đừng lười, tìm nguyên nhân"): Gemini đọc xong câu không chịu dừng, đọc lại 3 lần hoặc nói lan man
+    tới 3 phút một lượt (log: tên chương 12 chữ thành 350 chữ nghe được, mỗi lượt gọi 3 phút), mỗi lượt nuốt rất nhiều
+    token nên key hết lượt ngày sau vài câu. Lượt gọi giọng không có trần độ dài (maxOutputTokens).
+    Chỉ cho lượt dựng video (file này): đặt trần theo độ dài câu, podcast.py giữ nguyên. Trần chặn trả về rỗng
+    thì gọi lại 1 lần không trần, để không bao giờ làm hỏng câu đọc đúng."""
+    import podcast as P
+    if getattr(P.Gemini._post, "_tts_cap", False):
+        return
+    orig = P.Gemini._post
+
+    def _post(self, model, body, timeout=240):
+        gc = body.get("generationConfig") or {}
+        if "AUDIO" not in (gc.get("responseModalities") or []) or "maxOutputTokens" in gc:
+            return orig(self, model, body, timeout)
+        prompt = body["contents"][0]["parts"][0]["text"]
+        n = len(words_of(prompt.split("# TRANSCRIPT", 1)[-1].split("Transcript:", 1)[-1]))
+        sec = max(TTS_CAP_FLOOR, n / 165 * 60 * TTS_CAP_X)
+        capped = dict(body, generationConfig=dict(gc, maxOutputTokens=int(sec * TTS_TOK_PER_SEC)))
+        data = orig(self, model, capped, timeout)
+        try:
+            cand = data["candidates"][0]
+            has_audio = any("inlineData" in x for x in cand.get("content", {}).get("parts", []))
+            used = (data.get("usageMetadata") or {}).get("candidatesTokenCount")
+            if cand.get("finishReason") == "MAX_TOKENS":
+                print(f"   ✂ Gemini đọc quá dài, chặn ở trần {int(sec)} giây ({used} token) thay vì để chạy vài phút", flush=True)
+            if not has_audio:
+                print("   ! lượt có trần không trả giọng, gọi lại 1 lần không trần", flush=True)
+                return orig(self, model, body, timeout)
+        except Exception:
+            pass
+        return data
+    _post._tts_cap = True
+    P.Gemini._post = _post
+
+
 def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 natural: bool = False) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại (gộp tối đa TTS_BATCH câu cùng giọng Gemini thành 1 lượt gọi), ghép thành 1 file.
     Trả (file wav, độ dài từng câu, độ mở miệng từng khung của từng câu, mốc chữ thật từng câu hoặc None)."""
     import insight_lab as L
     import video as V
+    _cap_tts_runaway()
     cfg = V.load_cfg()
     outdir.mkdir(parents=True, exist_ok=True)
     pcm_all, durs, mouths, heard, sr = b"", [], [], [], V.SR

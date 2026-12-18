@@ -402,54 +402,17 @@ def spoken_lines(plan: dict) -> list[dict]:
     for s in plan.get("sections", []):
         if lines:
             lines[-1]["pause"] = max(float(lines[-1].get("pause") or 0), 1.1)
-        lines.append({"text": _say(f"{s['heading'].rstrip('.')}."), "pause": 1.4, "heading": True})
+        lines.append({"text": _say(f"{s['heading'].rstrip('.')}."), "pause": 1.4})
         lines += [{"text": _say(x)} for x in sentences(s.get("narration", ""))]
     lines += [{"text": _say(x)} for x in sentences(plan.get("outro", ""))]
     return lines
-
-
-def _heading_comma(lines: list, src: list, cast: dict, voice: str) -> None:
-    """Trọng 18/12: câu tên chương đọc lẻ 1 mình kiểu "Thực trạng: cả nhà..." làm Gemini đọc lan man (đọc thừa 2000%,
-    vấp lặp chữ), hỏng 8 lần liền. Dấu hai chấm ở đầu câu dễ bị hiểu thành lệnh. Câu tên chương nào CHƯA có trong kho giọng
-    thì đọc dấu phẩy thay dấu hai chấm (chữ giữ nguyên); câu đã có trong kho giữ nguyên để không tốn lượt đọc lại."""
-    try:
-        import insight_lab as L
-    except Exception:
-        return
-    for ln, s in zip(lines, src):
-        if not isinstance(ln, dict) or not s.get("heading"):
-            continue
-        txt = str(ln.get("text") or "")
-        if ": " not in txt:
-            continue
-        v = ln.get("voice") or (cast.get("characters", {}).get(ln.get("speaker"), {}) or {}).get("voice") or voice
-        try:
-            if L.gemini_cached(v, txt):
-                continue
-        except Exception:
-            pass
-        ln["text"] = txt.replace(": ", ", ", 1)
-
-    # Lượt 4 (18/12) vẫn hỏng: câu tên chương đọc lẻ 1 mình mới là lỗi. Tên chương nào chưa có trong kho thì đọc chung
-    # cụm với 1 đến 2 câu ngay sau (cụm vẫn giữ khoảng nghỉ sau tên chương), như 83 câu khác đọc ổn.
-    for ln, s in zip(lines, src):
-        if isinstance(ln, dict) and s.get("heading"):
-            try:
-                v = ln.get("voice") or (cast.get("characters", {}).get(ln.get("speaker"), {}) or {}).get("voice") or voice
-                if L.gemini_cached(v, str(ln.get("text") or "")):
-                    continue
-            except Exception:
-                pass
-            ln["join"] = True
 
 
 def make_voice(plan: dict, voice: str, workdir: Path) -> tuple[Path, float]:
     """Đọc giọng cả video (kho tts-cache, xoay key như đường cũ), trả (file wav, độ dài giây)."""
     import dialogue as D
     import story as S
-    src = spoken_lines(plan)
-    spoken, cast = S._spoken({"lines": src}, D.load_cast(), voice)
-    _heading_comma(spoken["lines"] if isinstance(spoken, dict) else spoken, src, cast, voice)
+    spoken, cast = S._spoken({"lines": spoken_lines(plan)}, D.load_cast(), voice)
     wav, _durs, _mouths, _heard = D.speak_lines(spoken, cast, workdir, gap=S.GAP, natural=True)
     with wave.open(str(wav)) as w:
         dur = w.getnframes() / w.getframerate()
