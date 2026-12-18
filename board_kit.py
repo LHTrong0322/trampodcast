@@ -37,8 +37,8 @@ def C(name, x=0.62, h=0.86, y=1.03, at=None, **kw):
 
 def M(pose, x=0.87, h=0.56, at=None, **kw):
     """Linh vật dẫn chuyện Smart Penguin (assets/mascot/<pose>.png), mở mỏ theo giọng nếu tư thế có ảnh mỏ."""
-    d = {"src": f"assets/mascot/{pose}.png", "x": x, "y": 1.04, "h": h, "anim": kw.pop("anim", "right" if x > 0.5 else "left"),
-         "z": 5, "tilt": 0, "at": at, **kw}
+    d = {"src": f"assets/mascot/{pose}.png", "x": x, "y": 1.04, "h": h, "rig": kw.pop("rig", True),
+         "anim": kw.pop("anim", "right" if x > 0.5 else "left"), "z": 5, "tilt": kw.pop("tilt", 0.8), "at": at, **kw}
     if pose in TALK:
         d["talk"] = f"assets/mascot/talk/{pose}_mouth.png"
     return d
