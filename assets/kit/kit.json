@@ -4374,6 +4374,18 @@
       "en": "2D vector cartoon: empty wallet moth",
       "vector": true,
       "src": "google_flow_1712"
+    },
+    "prop_kdn_stomping_in_place": {
+      "vi": "kỹ sư penguin xám bạc giậm chân tại chỗ, mệt mỏi, đổ mồ hôi",
+      "en": "2D vector cartoon: tired silver penguin engineer stomping in place",
+      "vector": true,
+      "src": "google_flow_1812"
+    },
+    "prop_kdn_three_jars_stock_gold_btc": {
+      "vi": "3 hũ thủy tinh: cổ phiếu, vàng, bitcoin, tiền rơi đều vào 3 hũ",
+      "en": "2D vector cartoon: three glass jars with stock certificates, gold bars, bitcoin coins",
+      "vector": true,
+      "src": "google_flow_1812"
     }
   },
   "cameos": {
