@@ -10,7 +10,7 @@ SHOTS = [
     sc(
         "Năm 2022, cả thế giới",
         "set_code_room",
-        [M("explain", x=0.84, h=0.58)],
+        [M("explain", x=0.84, h=0.46)],
         props=[P("chatgpt_chat_window", 0.34, 0.56, 0.44)],
         mg=[
             logo("OPENAI", 0.16, 0.22, 0.14),
@@ -30,7 +30,7 @@ SHOTS = [
     ),
     bd(
         "Thế nhưng ngày 19 tháng 11 năm 2026",
-        [M("cool", x=0.86, h=0.58)],
+        [M("cool", x=0.86, h=0.46)],
         props=[P("prop_ipo_handshake", 0.35, 0.22, 0.18)],
         mg=[
             logo("ANTHROPIC", 0.16, 0.22, 0.16),
@@ -42,7 +42,7 @@ SHOTS = [
     ),
     bd(
         "Hết video này, bạn sẽ biết",
-        [M("point_right", x=0.84, h=0.60)],
+        [M("point_right", x=0.84, h=0.46)],
         mg=[
             logo("CLAUDE", 0.22, 0.26, 0.16),
             arrow([0.30, 0.26], [0.46, 0.26], at="vượt mặt"),
@@ -62,10 +62,10 @@ SHOTS = [
         "set_openai_lab_2020",
         [C("pudgy_v_dario_mint", 0.68, 0.86, anim="right")],
         mg=[
-            tl(["2020", "2021", "2024", "2026"], at="Năm 2020"),
-            logo("OPENAI", 0.18, 0.26, 0.13),
-            chip("GPT-3 x100 GPT-2", 0.24, 0.42, at="100 lần", color=GREEN),
-            chip("Dario Amodei - AI Safety Lead", 0.26, 0.62, at="Dario Amodei", color=INK),
+            chip("2020  |  2021  |  2024  |  2026", 0.30, 0.14, at="Năm 2020", light=True),
+            logo("OPENAI", 0.18, 0.32, 0.13),
+            chip("GPT-3 x100 GPT-2", 0.24, 0.48, at="100 lần", color=GREEN),
+            chip("Dario Amodei - AI Safety Lead", 0.26, 0.66, at="Dario Amodei", color=INK),
         ],
     ),
     sc(
@@ -95,7 +95,7 @@ SHOTS = [
     ),
     bd(
         "Thay vì dùng sức người",
-        [M("explain", x=0.85, h=0.58)],
+        [M("explain", x=0.85, h=0.46)],
         props=[P("prop_constitution_scroll", 0.26, 0.56, 0.42)],
         mg=[
             chip("Constitutional AI", 0.52, 0.26, at="Constitutional AI", color=GREEN),
@@ -121,7 +121,7 @@ SHOTS = [
     ),
     bd(
         "Thế là họ né đối đầu trực diện",
-        [M("point", x=0.86, h=0.58)],
+        [M("point", x=0.86, h=0.46)],
         mg=[
             num(100000, 0.36, 0.36, at="100.000 token", suffix=" token", size=120, color=GREEN, panel=True, kicker="BỘ NHỚ CLAUDE"),
             num(75000, 0.36, 0.64, at="75.000 từ", suffix=" từ", size=95, panel=True, kicker="GẤP 3 LẦN CHATGPT"),
@@ -131,7 +131,7 @@ SHOTS = [
     sc(
         "Lần đầu tiên, người ta có thể ném",
         "set_anthropic_modern_office",
-        [M("think", x=0.85, h=0.56)],
+        [M("think", x=0.85, h=0.46)],
         props=[P("prop_claude_terminal", 0.34, 0.58, 0.42)],
         mg=[
             chip("Hợp đồng 80 trang", 0.24, 0.15, at="80 trang", light=True),
@@ -143,7 +143,7 @@ SHOTS = [
     chapter(3, "Cái bắt tay với Amazon, Google và ngày Claude 3 lật kèo", "Phần 3:", total=TOTAL),
     bd(
         "Thấy Claude làm được việc thật",
-        [M("money", x=0.86, h=0.58)],
+        [M("money", x=0.86, h=0.46)],
         props=[P("prop_chip_google", 0.24, 0.64, 0.32)],
         mg=[
             logo("AMZN", 0.20, 0.22, 0.14),
@@ -188,7 +188,7 @@ SHOTS = [
     ),
     bd(
         "Chỉ đến tháng 2 năm 2026",
-        [M("cool", x=0.86, h=0.58)],
+        [M("cool", x=0.86, h=0.46)],
         mg=[
             num(2.5, 0.28, 0.28, at="2,5 tỷ đô la", prefix="$", suffix="B ARR", dec=1, size=105, color=GREEN, panel=True, kicker="CLAUDE CODE (02/2026)"),
             num(39, 0.62, 0.28, at="39%", suffix="%", size=105, panel=True, kicker="DEV DÙNG MỖI NGÀY"),
@@ -213,7 +213,7 @@ SHOTS = [
     sc(
         "Tưởng là mất trắng, ai ngờ",
         "set_ai_campus_night",
-        [M("cool", x=0.85, h=0.58)],
+        [M("cool", x=0.85, h=0.46)],
         mg=[
             logo("CLAUDE", 0.28, 0.28, 0.16),
             stamp("#1 APP STORE", 0.34, 0.52, at="Top 1 App Store", color=GREEN, size=95),
@@ -222,7 +222,7 @@ SHOTS = [
     ),
     bd(
         "Đến ngày 19 tháng 11 năm 2026",
-        [M("money", x=0.86, h=0.58)],
+        [M("money", x=0.86, h=0.46)],
         mg=[
             logo("NASDAQ", 0.18, 0.20, 0.12),
             chip("NASDAQ: ANT", 0.36, 0.20, at="mã ANT", color=INK),
@@ -236,7 +236,7 @@ SHOTS = [
     # --- TÓM LẠI + CÂU HỎI BÌNH LUẬN ---
     bd(
         "Tóm lại, Anthropic thắng không phải",
-        [M("explain", x=0.86, h=0.58)],
+        [M("explain", x=0.86, h=0.46)],
         mg=[
             cards(4, "1. Hiến pháp AI | 2. 100K token | 3. Claude Code | 4. Giữ nguyên tắc", 0.40, 0.44, at="4 nước đi"),
         ],
@@ -253,7 +253,7 @@ SHOTS = [
     ),
     bd(
         "Theo bạn, Anthropic có giữ được",
-        [M("point_right", x=0.84, h=0.60)],
+        [M("point_right", x=0.84, h=0.46)],
         mg=[
             chip("BÌNH LUẬN BÊN DƯỚI NHÉ!", 0.38, 0.46, color=INK, size=34),
         ],

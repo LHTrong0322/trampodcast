@@ -66,11 +66,11 @@ const Puppet: React.FC<{c: Char; W: number; H: number; amp: number[]; id: string
   const g = t - t0;
   const a = amp[f] ?? 0;
   const talking = !!c.talk;
-  // nghiêng đầu: dao động chậm, lệch pha theo nhân vật; khi nói thì gật theo giọng
-  let deg = (c.tilt ?? 1.6) * Math.sin(g * 1.35 + seed) + 0.7 * Math.sin(g * 0.57 + seed * 2.1);
-  if (talking) deg += 2.2 * a * Math.sin(g * 6.2 + seed);
+  // nghiêng đầu: dao động chậm, lệch pha theo nhân vật; giữ mượt, không giật theo từng âm tiết
+  let deg = (c.tilt ?? 1.6) * Math.sin(g * 1.15 + seed) + 0.5 * Math.sin(g * 0.5 + seed * 2.1);
+  if (talking) deg += 0.5 * Math.sin(g * 1.6 + seed);
   const scale = rig?.map && rig.M ? 2 * rig.M * (h / rig.ih) * (deg * Math.PI) / 180 : 0;
-  const bob = Math.sin(g * 2.1 + seed) * 2 - (talking ? a * 3 : 0);   // cả khối nhích nhẹ, không co giãn
+  const bob = Math.sin(g * 1.3 + seed) * 1.0;   // nhích thở cực nhẹ và mượt, bỏ nhảy tưng tưng theo âm lượng
   const an = c.anim ?? 'up';
   let tx = 0, ty = 0, sc = 1;
   if (an === 'up') ty = (1 - k) * H * 0.35;
