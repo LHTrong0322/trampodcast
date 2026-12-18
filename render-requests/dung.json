@@ -1,1 +1,1 @@
-{"script": "scripts/kinh-doanh-nho-vs-luong-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH: Bản 7 bà Ba (lương 20 triệu, bán 4 tiếng, ngăn 3 chia cổ phiếu, vàng, bitcoin), ngày 18/12"}
+{"script": "scripts/kinh-doanh-nho-vs-luong-approved.json", "visual": "long", "board": true, "voice": "gemini:Ludo@kol", "storyboard_ok": "18/12", "note": "BẢN CHÍNH giọng Ludo Bản 7 (lương 20 triệu, bán 4 tiếng, ngăn 3 chia cổ phiếu, vàng, bitcoin), Trọng duyệt phân cảnh 18/12"}
