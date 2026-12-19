@@ -1,0 +1,165 @@
+{
+ "title": "Trump Media dùng Bitcoin xóa sạch 883 triệu đô nợ trái phiếu",
+ "description": "Phân tích chiến lược của Trump Media khi dùng Bitcoin làm tài sản đảm bảo để tất toán nợ trước hạn. Hiểu cách các công ty đại chúng tận dụng Bitcoin cho cấu trúc tài chính.",
+ "theme": "Bitcoin làm tài sản dự trữ doanh nghiệp",
+ "hook": "Trump Media vừa dùng Bitcoin để xóa sạch khoản nợ gần 900 triệu đô la.",
+ "hook_stat": "$883.5M",
+ "hook_label": "Khoản nợ được xóa sạch",
+ "intro": "Chào mọi người, mình là Smart Penguin. Hôm nay chúng ta sẽ nói về một bước đi tài chính rất đáng chú ý của Trump Media liên quan đến Bitcoin.",
+ "sections": [
+  {
+   "heading": "Chiến lược vay Bitcoin tất toán nợ của Trump Media",
+   "key_stat": "15,649 BTC",
+   "key_label": "Số Bitcoin công ty nắm giữ",
+   "narration": "Trump Media, đơn vị vận hành Truth Social, vừa công bố tất toán toàn bộ 883.5 triệu đô tiền nợ trái phiếu chuyển đổi, một loại nợ có thể chuyển thành cổ phiếu, dù chưa đến hạn vào năm 2028. Theo báo cáo từ The Block, để xóa nợ, họ đã dùng tiền mặt và khoản vay mới 450 triệu đô được thế chấp bằng chính Bitcoin của mình. Tính đến cuối tháng 9, công ty sở hữu khoảng 15,649 Bitcoin, với hơn 4,260 đồng làm tài sản đảm bảo cho khoản vay và phần còn lại phục vụ chiến lược quyền chọn. Đây là bước đi đưa Bitcoin trở thành tài sản dự trữ chiến lược của doanh nghiệp, tương tự mô hình của MicroStrategy nhưng ở quy mô khác. Dù tin tức này khẳng định vị thế của Bitcoin, các token cộng đồng như WLFI hay TRUMP lại có xu hướng giảm nhẹ, cho thấy sự tách biệt giữa tài chính doanh nghiệp và thị trường retail. Mọi người nghĩ sao về việc các công ty đại chúng dùng Bitcoin làm đòn bẩy để tái cấu trúc nợ như thế này?",
+   "visual_queries": [
+    "corporate office building",
+    "bitcoin gold coin",
+    "financial debt chart",
+    "business meeting boardroom"
+   ],
+   "source_ids": [
+    0,
+    1
+   ],
+   "bullets": [
+    "Xóa nợ 883.5 triệu đô",
+    "Vay 450 triệu đô bằng BTC",
+    "Nắm giữ 15,649 Bitcoin"
+   ],
+   "quote": "Trump Media dùng Bitcoin làm tài sản đảm bảo để xóa nợ trái phiếu.",
+   "data": {
+    "type": "stat_compare",
+    "tickers": [
+     "BTC"
+    ],
+    "items": [
+     {
+      "label": "Tổng BTC nắm giữ",
+      "value": "15,649"
+     },
+     {
+      "label": "BTC thế chấp vay",
+      "value": "4,260"
+     }
+    ],
+    "title": "Dự trữ Bitcoin của Trump Media"
+   },
+   "project": {
+    "name": "Trump Media and Technology Group",
+    "ticker": "DJT"
+   },
+   "edu": "true",
+   "emphasis": "Chiến lược dự trữ",
+   "beats": [
+    {
+     "at": "tất toán toàn bộ",
+     "type": "bignum",
+     "value": "$883.5M",
+     "label": "Nợ trái phiếu chuyển đổi"
+    },
+    {
+     "at": "loại nợ có thể",
+     "type": "photo",
+     "query": "corporate bond contract",
+     "label": "Trái phiếu chuyển đổi"
+    },
+    {
+     "at": "khoản vay mới",
+     "type": "bignum",
+     "value": "$450M",
+     "label": "Vay thế chấp Bitcoin"
+    },
+    {
+     "at": "chính Bitcoin của",
+     "type": "photo",
+     "query": "bitcoin collateral loan",
+     "label": "BTC làm tài sản đảm bảo"
+    },
+    {
+     "at": "sở hữu khoảng",
+     "type": "chart",
+     "ticker": "BTC",
+     "label": "Quy mô nắm giữ Bitcoin"
+    },
+    {
+     "at": "phần còn lại phục",
+     "type": "photo",
+     "query": "ledger digital wallet",
+     "label": "Quản lý tài sản số"
+    },
+    {
+     "at": "hơn 4,260 đồng",
+     "type": "flow",
+     "steps": [
+      "4,260 BTC làm tài sản đảm bảo",
+      "11,385 BTC cho quyền chọn"
+     ],
+     "label": "Cấu trúc sử dụng Bitcoin"
+    },
+    {
+     "at": "tương tự mô hình",
+     "type": "versus",
+     "left": {
+      "label": "Trump Media",
+      "value": "15K BTC",
+      "logo": "DJT",
+      "tone": "up"
+     },
+     "right": {
+      "label": "MicroStrategy",
+      "value": "331K BTC",
+      "logo": "MSTR",
+      "tone": "up"
+     }
+    },
+    {
+     "at": "xu hướng giảm",
+     "type": "race",
+     "tickers": [
+      "WLFI",
+      "TRUMP"
+     ],
+     "days": "1",
+     "label": "Phản ứng giá token"
+    },
+    {
+     "at": "Mọi người nghĩ sao",
+     "type": "statement",
+     "text": "Bitcoin là đòn bẩy nợ hiệu quả?",
+     "label": "Thảo luận"
+    }
+   ]
+  }
+ ],
+ "outro": "Bước đi này cho thấy Bitcoin đang đi sâu vào cấu trúc tài chính của các công ty đại chúng. Đây không phải lời khuyên đầu tư, hãy đăng ký kênh để cùng mình cập nhật tin tức crypto mỗi ngày nhé.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "Trump Media dùng Bitcoin xóa sạch khoản nợ 883 triệu đô."
+ },
+ "thumb_stat": "$883.5M",
+ "thumb_text": "bitcoin giúp xóa nợ?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "Chiến lược của Trump Media",
+ "short_title": "Trump Media xóa nợ 883 triệu đô nhờ Bitcoin",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Theo dõi Smart Penguin Insights để không lỡ tin nóng nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "The Defiant, Telegram @wublockchainenglish, The Block",
+  "handle": "",
+  "url": "https://thedefiant.io/converge/tradfi-and-fintech/trump-media-borrows-against-bitcoin-to-retire-2028-notes",
+  "title": "Trump Media Borrows Against Bitcoin to Retire 2028 Notes",
+  "text": "Nguồn: The Defiant (06:36 01/12 giờ VN)\nTrump Media Borrows Against Bitcoin to Retire 2028 Notes\nTrump Media Borrows Against Bitcoin to Retire 2028 Notes. The Truth Social operator says it used cash on hand and the net proceeds of about $450 million in new financing to retire $883.5 million in notes. It will seek to sell unpledged bitcoin to fund the planned combined business with TAE Technologies.\n\nNguồn: Telegram @wublockchainenglish (05:29 01/12 giờ VN)\nTrump Media Raises $450M Against Bitcoin to Repay Debt, Plans to Sell Unencumbered BTC\nTrump Media Raises $450M Against Bitcoin to Repay Debt, Plans to Sell Unencumbered BTC\n\nTrump Media & Technology Group (TMTG) announced that it has repurchased all $883.5 million of its outstanding zero-coupon convertible senior secured notes, originally due in May 2028. The repurchase was funded by approximately $450 million in new Bitcoin-backed financing and cash on hand. Interim CEO Kevin McGurn said the company would actively seek to sell unencumbered Bitcoin to fund business operations following its planned merger with TAE Technologies.\n\nAccording to its latest quarterly filing, TMTG held approximately 15,649 BTC as of September 30, including 4,260.73 BTC pledged as collateral for convertible notes and 11,385.20 BTC pledged for its options strategy. — link\n\nNguồn: The Block (05:02 01/12 giờ VN)\nTrump Media clears $883.5 million debt with bitcoin-backed loan as WLFI and TRUMP tokens slide\nTrump Media clears $883.5 million debt with bitcoin-backed loan as WLFI and TRUMP tokens slide. Trump Media repurchased $883.5M in convertible notes with cash and about $450M in bitcoin-backed financing, leaving none outstanding."
+ }
+}
