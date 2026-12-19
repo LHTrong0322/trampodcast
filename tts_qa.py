@@ -161,7 +161,63 @@ def check(path: str, text: str) -> tuple[bool, str]:
     glitch = leading_glitch(path)
     if glitch:
         return False, glitch
-    return judge(" ".join(t for _, _, t in transcribe(path)), text)
+    heard_t = " ".join(t for _, _, t in transcribe(path))
+    ok, why = judge(heard_t, text)
+    if ok:   # Trọng 19/12 ("sao tự nhiên đọc tiếng anh? ... phân biệt được đâu là prompt đâu là nội dung")
+        bad = prompt_leak(heard_t, text)
+        if not bad:
+            try:
+                bad = foreign_speech(_pcm16k(path), text)
+            except Exception as ex:
+                print(f"   ! không soát được tiếng nước ngoài ({str(ex)[:80]})", flush=True)
+        if bad:
+            return False, bad
+    return ok, why
+
+
+# Chữ của lời dặn giọng (voice_ludo2.STYLE) mà kịch bản tiếng Việt không bao giờ có. Nghe thấy là Gemini đọc cả lời dặn.
+PROMPT_WORDS = {"profile", "transcript", "director", "directors", "accent", "northern", "southern", "vietnamese",
+                "crisp", "polish", "polished", "speaker", "narrator", "tone", "pacing", "delivery", "notes", "style",
+                "audio", "voice", "absolutely", "standard", "hanoi", "scene"}
+
+
+def prompt_leak(heard_t: str, text: str) -> str | None:
+    """Bản nghe có chữ của lời dặn giọng (tiếng Anh) mà kịch bản không có: Gemini đọc nhầm lời dặn thành nội dung."""
+    script = {fold(w) for w in words(text)}
+    leak = [w for w in words(heard_t) if fold(w) in PROMPT_WORDS and fold(w) not in script]
+    if len(leak) >= 2:
+        return f"đọc cả lời dặn giọng ({' '.join(leak[:6])})"
+    return None
+
+
+def foreign_speech(audio, text: str, win: float = 3.0, hop: float = 1.5, min_prob: float = 0.6) -> str | None:
+    """Trọng 19/12 (bà Ba Bản 7, câu "3 đòn bẩy" tự nhiên đọc tiếng Anh): nghe từng khúc 3 giây, khúc nào máy nhận là
+    tiếng nước ngoài VÀ chữ nghe được không có trong kịch bản thì là đọc lạc (tiếng Anh, lời dặn). Tên riêng tiếng Anh
+    có trong kịch bản (Smart Penguin Insights, Bitcoin) khớp chữ kịch bản nên không bị loại."""
+    import numpy as np
+    script = {fold(w) for w in words(text)}
+    sr, n = 16000, len(audio)
+    step, size = int(hop * sr), int(win * sr)
+    starts = list(range(0, max(1, n - size + 1), step))
+    if n > size and starts[-1] + size < n:
+        starts.append(n - size)
+    m = _model()
+    for st in starts:
+        chunk = audio[st:st + size]
+        if len(chunk) < sr or float(np.sqrt(np.mean(chunk ** 2))) < 0.01:
+            continue
+        _, info = m.transcribe(chunk, language=None, beam_size=1, without_timestamps=True)
+        lang, prob = info.language, float(info.language_probability or 0)
+        if lang == "vi" or prob < min_prob:
+            continue
+        segs, _ = m.transcribe(chunk, language="vi", beam_size=1, without_timestamps=True)
+        toks = words(" ".join(s.text for s in segs))
+        segs_l, _ = m.transcribe(chunk, language=lang, beam_size=1, without_timestamps=True)
+        said = " ".join(s.text.strip() for s in segs_l)[:80]
+        hit = sum(1 for t in toks if fold(t) in script)
+        if len(toks) >= 2 and hit / len(toks) < 0.5:
+            return f"đọc tiếng nước ngoài ({lang} {prob:.0%}) ở giây {st / sr:.1f}: \"{said}\""
+    return None
 
 
 def first_read_end(heard: list[str], script: list[str]) -> int | None:

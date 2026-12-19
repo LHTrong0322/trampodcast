@@ -807,6 +807,74 @@ def _cap_tts_runaway() -> None:
     P.Gemini._post = _post
 
 
+def _render_req() -> dict:
+    """Yêu cầu dựng đang chạy (render-requests/dung.json), đọc thẳng vì workflow chỉ chuyển vài trường thành biến môi trường."""
+    try:
+        return json.loads(Path("render-requests/dung.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _cache_file(L, voice: str, text: str) -> tuple[Path | None, str]:
+    """File giọng trong kho cho đúng đoạn chữ này (cùng cách tìm với insight_lab.speak), kèm chữ đã chuẩn hoá để đọc."""
+    prov, name = voice.split(":", 1)
+    if prov != "gemini":
+        return None, text
+    if name == "Ludo":
+        name = "Ludo@kol"
+    name, _, style = name.partition("@")
+    if not style:
+        return None, text
+    import voice_ab as VA
+    import voice_ludo2 as VL
+    import os
+    txt = VA.speakable(text) if len(text.split()) < 60 else VL.lines(VA.speakable(text))
+    cache = Path(os.getenv("TTS_CACHE", "public/insight/tts-cache"))
+    return L._find_tts_cache(cache, name, style, VL.STYLE[style], txt), txt
+
+
+def audit_voice_cache(lines: list[dict], batches, L, reread=None) -> list[str]:
+    """Trọng 19/12 ("đoạn này sao tự nhiên đọc tiếng anh? ... phân biệt được đâu là prompt đâu là nội dung"):
+    nghe lại mọi câu đã lưu trong kho của video này bằng bộ soát mới (lời dặn bị đọc, tiếng nước ngoài, lặp, thừa, thiếu).
+    Câu hỏng thì xoá khỏi kho để lượt dựng đọc lại; reread là các câu Trọng chỉ ra (số thứ tự hoặc 1 cụm chữ trong câu),
+    xoá bất kể bộ soát nói gì. Không gọi Gemini, không tốn lượt."""
+    import tts_qa
+    reread = reread or []
+
+    def asked(i, ln):
+        return any((isinstance(r, int) and r == i) or (isinstance(r, str) and r and r in str(ln["text"])) for r in reread)
+
+    bad, seen = [], set()
+    units = list(batches)
+    # mọi câu lẻ đã có trong kho cũng soát (lượt sau có thể chia cụm khác và dùng lại chúng)
+    for i, ln in enumerate(lines):
+        voice = ln.get("voice") or "gemini:Ludo@kol"
+        if all(i != g[0][0] or len(g) != 1 for _, g in batches):
+            units.append((voice, [(i, ln)]))
+    for voice, group in units:
+        text = " ".join(str(ln["text"]).strip() for _, ln in group)
+        f, txt = _cache_file(L, voice, text)
+        if f is None or not f.exists() or f in seen:
+            continue
+        seen.add(f)
+        tag = f"câu {group[0][0] + 1}" + (f"-{group[-1][0] + 1}" if len(group) > 1 else "")
+        if any(asked(i, ln) for i, ln in group):
+            why = "Trọng chỉ ra, đọc lại"
+        else:
+            try:
+                ok, why = tts_qa.check(str(f), txt)
+            except Exception as ex:
+                print(f"   ? {tag}: không nghe lại được ({str(ex)[:80]})", flush=True)
+                continue
+            if ok:
+                print(f"   ✓ {tag}: {why}", flush=True)
+                continue
+        print(f"   ✗ {tag}: {why} | \"{text[:90]}\"", flush=True)
+        bad.append(f"{tag} ({why}): \"{text[:70]}\"")
+        f.unlink()
+    return bad
+
+
 def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
                 natural: bool = False) -> tuple[Path, list[float], list[list[float]], list]:
     """Đọc giọng từng câu thoại (gộp tối đa TTS_BATCH câu cùng giọng Gemini thành 1 lượt gọi), ghép thành 1 file.
@@ -820,6 +888,14 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
     gemini_budget_note(plan, cast)
     lines = plan["lines"]
     batches = _plan_batches(lines, cast, L)
+    req = _render_req()
+    if req.get("voice_audit") or req.get("reread"):
+        print(f"🔎 Soát kho giọng ({len(lines)} câu, {len(batches)} cụm)...", flush=True)
+        bad = audit_voice_cache(lines, batches, L, reread=req.get("reread"))
+        print(f"🔎 SOÁT KHO XONG: {len(bad)} file giọng hỏng đã bỏ khỏi kho" + "".join(f"\n   - {b}" for b in bad), flush=True)
+        if req.get("voice_audit"):
+            raise SystemExit(f"SOÁT KHO GIỌNG (chưa dựng, không tốn lượt Gemini): {len(bad)} chỗ hỏng: " + "; ".join(bad)[:1500])
+        batches = _plan_batches(lines, cast, L)   # câu vừa bỏ khỏi kho thì chia cụm lại như câu chưa đọc
     res, failed = {}, []   # câu số i -> (giọng kèm khoảng nghỉ, độ dài, độ mở miệng, mốc chữ)
 
     def _one(voice, i, ln):

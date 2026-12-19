@@ -88,3 +88,11 @@ def test_bo_lan_man_truoc_va_sau():
     h = tts_qa.words("ba đòn bẩy chỉ người kinh doanh mới có")
     t = tts_qa.words("mới nghi ngờ thật sự")
     assert tts_qa.best_window(t + h + h, h) == (len(t), len(t) + len(h))
+
+
+def test_bat_doc_ca_loi_dan_giong():
+    # 19/12: Trọng nghe câu "3 đòn bẩy" bị đọc tiếng Anh. Lời dặn giọng lọt vào bản nghe thì loại.
+    assert tts_qa.prompt_leak("audio profile ludo standard northern vietnamese bà làm được nhờ 3 đòn bẩy",
+                              "Bà làm được nhờ 3 đòn bẩy")
+    assert tts_qa.prompt_leak("chào mừng mọi người quay lại với smart penguin insights",
+                              "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.") is None
