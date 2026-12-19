@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
       - name: Cài thư viện + ffmpeg
         run: |
-          pip install -q requests feedparser pyyaml beautifulsoup4
+          pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Lấy video từ artifact
         env:
