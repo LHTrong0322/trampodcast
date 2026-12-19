@@ -4280,10 +4280,10 @@
       "src": "google_flow_1712"
     },
     "prop_kdn_house_loan_envelope": {
-      "vi": "phong bì trả góp nhà, tiền bên trong",
+      "vi": "phong bì trả góp nhà, tiền Việt (tờ 500 nghìn) bên trong",
       "en": "2D vector cartoon: house loan envelope",
       "vector": true,
-      "src": "google_flow_1712"
+      "src": "google_flow_1912"
     },
     "prop_kdn_rising_groceries": {
       "vi": "giỏ đồ chợ giá tăng",
@@ -4298,10 +4298,10 @@
       "src": "google_flow_1712"
     },
     "prop_kdn_pay_and_spend_rising": {
-      "vi": "lương tăng thì chi tiêu tăng theo",
+      "vi": "lương (phong bì tiền Việt) tăng thì chi tiêu (túi đi chợ) tăng theo",
       "en": "2D vector cartoon: pay and spend rising",
       "vector": true,
-      "src": "google_flow_1712"
+      "src": "google_flow_1912"
     },
     "prop_kdn_treadmill_engineer": {
       "vi": "kỹ sư chạy trên máy chạy bộ không tới đâu",
@@ -4340,10 +4340,10 @@
       "src": "google_flow_1712"
     },
     "prop_kdn_cash_box": {
-      "vi": "hộp đựng tiền của quán",
+      "vi": "hộp sắt đựng tiền, các cọc tiền Việt 500, 200, 100 nghìn",
       "en": "2D vector cartoon: cash box",
       "vector": true,
-      "src": "google_flow_1712"
+      "src": "google_flow_1912"
     },
     "prop_kdn_scale_job_vs_cart": {
       "vi": "cân so sánh công việc và xe đẩy quán",
@@ -4352,10 +4352,10 @@
       "src": "google_flow_1712"
     },
     "prop_kdn_emergency_envelope": {
-      "vi": "phong bì quỹ khẩn cấp",
+      "vi": "túi giấy quỹ dự phòng chữ thập đỏ, đầy tiền Việt",
       "en": "2D vector cartoon: emergency envelope",
       "vector": true,
-      "src": "google_flow_1712"
+      "src": "google_flow_1912"
     },
     "prop_kdn_hourglass": {
       "vi": "đồng hồ cát",
@@ -4382,10 +4382,10 @@
       "src": "google_flow_1812"
     },
     "prop_kdn_three_jars_stock_gold_btc": {
-      "vi": "3 hũ thủy tinh: cổ phiếu, vàng, bitcoin, tiền rơi đều vào 3 hũ",
+      "vi": "3 hũ cổ phiếu, vàng, bitcoin, tờ 500 nghìn bay vào",
       "en": "2D vector cartoon: three glass jars with stock certificates, gold bars, bitcoin coins",
       "vector": true,
-      "src": "google_flow_1812"
+      "src": "google_flow_1912"
     }
   },
   "cameos": {
