@@ -16,6 +16,7 @@ Các mục dưới đây chỉ áp dụng cho phiên code có Trọng (sửa cod
   Đầu mỗi phiên làm video: đọc theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file đó (không đọc hết mọi file). Luật mới Trọng chốt thì sửa ngay file đó.
 - Mọi prompt (vẽ hình Flow/Codex, câu gửi đọc giọng, prompt sinh khác) viết xong phải tự soát và nâng cấp rồi mới gửi
   (Trọng 19/12): `QUY-TRINH-CHUNG.md` mục 4 "TỰ SOÁT PROMPT", lệnh `python3 prompt_review.py`.
+  Google Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải deep thinking nâng cấp (mục 4 bước 2) rồi mới vẽ.
   Nâng cấp ở prompt, không ở số lần vẽ: Flow mỗi prompt vẽ đúng 1 ảnh (số ảnh mỗi lượt = 1).
 - Lịch sử quyết định cũ nằm ở `HANDOFF.md`: đọc khi cần bối cảnh.
 

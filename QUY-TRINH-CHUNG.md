@@ -36,7 +36,8 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
     "Luật đăng bài" (bình luận Telegram, caption không link...). Phiên chat nào chưa đọc repo (vd chat clone kịch bản) thì chưa được làm video.
 14. TỰ SOÁT VÀ NÂNG CẤP PROMPT TRƯỚC KHI GỬI (Trọng chốt 19/12: "nghĩ xong promt thì thêm bước review kĩ để tìm cách nâng cấp
     nó lên rồi mới gửi"): MỌI prompt (vẽ hình Flow/Codex/ai_image, câu gửi đọc giọng, prompt sinh khác) viết xong phải đọc lại theo
-    checklist, viết lại cho tốt hơn, chạy `prompt_review.py`, rồi mới gửi. Code vẽ tự soát sẵn. Mỗi prompt chỉ vẽ ĐÚNG 1 ảnh trên Flow
+    checklist, viết lại cho tốt hơn, chạy `prompt_review.py`, rồi mới gửi. Riêng Google Flow: MỌI prompt (không riêng penguin) phải qua
+    bước DEEP THINKING nâng cấp (mục 4, bước 2: chủ thể, biểu cảm, bố cục, ánh sáng, phong cách, chi tiết, bối cảnh, loại bỏ) rồi mới vẽ. Code vẽ tự soát sẵn. Mỗi prompt chỉ vẽ ĐÚNG 1 ảnh trên Flow
     (chỉnh số ảnh mỗi lượt về 1, không vẽ đôi để so) để không hết credit Flow. Xem mục 4 "TỰ SOÁT PROMPT" và mục 12.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
@@ -156,11 +157,22 @@ VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản th
   Không dùng vidIQ để gen ảnh (tốn credit riêng của Trọng).
 - TỰ SOÁT PROMPT TRƯỚC KHI GỬI (Trọng chốt 19/12, cho Claude Code, Claude app, AG như nhau; không tốn lượt Gemini):
   1. Viết nháp prompt.
-  2. Đọc lại theo checklist (in đầy đủ khi chạy lệnh ở bước 3): đúng cảnh kịch bản, đúng style bản thử 1, penguin nhiều màu có ghi
-     `BODY FEATHER COLOR`, nhân vật nhất quán giữa các cảnh (cùng màu, cùng món đặc trưng, kèm ảnh mẫu), tiền đúng bối cảnh (chuyện Việt
-     là tiền polymer VND 500k/200k, chuyện Mỹ là đô), không chữ lạ, 1 chủ thể rõ ở khung nhỏ, không chữ mơ hồ. Tự hỏi "có cách viết nào
-     tốt hơn không" (biểu cảm khớp nghĩa câu, đạo cụ nói lên ý, chi tiết kể chuyện) rồi VIẾT LẠI.
-  3. Chạy `python3 prompt_review.py hinh "<prompt>" --kind prop|person|set --body "<màu>" --currency VND --tool flow --tag <tên video>`
+  2. DEEP THINKING NÂNG CẤP (Trọng chốt 19/12: "lần đầu viết promt xong phải deep thinkink để nâng cấp lên rồi mới push"; áp cho
+     MỌI prompt vẽ trên Google Flow: nhân vật, phông, đạo cụ, ảnh bìa, logo, cảnh không có penguin cũng vậy). Bản viết lần đầu KHÔNG
+     bao giờ là bản gửi. Suy nghĩ kỹ từng mặt rồi viết lại:
+     a. Chủ thể: vẽ cái gì, đúng người, vật, logo, bối cảnh của câu đang đọc chưa (không món na ná).
+     b. Hành động và biểu cảm: đang làm gì, cảm xúc có khớp nghĩa câu không (tin xấu không cười).
+     c. Bố cục và góc nhìn: 1 chủ thể chính, đặt ở đâu, góc nào, nhìn rõ ở khung nhỏ trên điện thoại.
+     d. Ánh sáng và màu: tông màu hợp cảm xúc cảnh, nhân vật nổi khỏi nền.
+     e. Phong cách: đúng style bản thử 1 (vector 2D phẳng, viền đen đều); có penguin thì nét Pudgy, nhiều màu, ghi `BODY FEATHER COLOR`.
+     f. Chi tiết cụ thể: thay chữ mơ hồ (beautiful, nice, something) bằng chất liệu, màu, dáng, đạo cụ nói lên ý câu chuyện.
+     g. Bối cảnh và nhất quán: tiền đúng nước (chuyện Việt là polymer VND 500k/200k, chuyện Mỹ là đô), nhân vật giống các cảnh trước
+        (cùng màu, cùng món đặc trưng, kèm ảnh mẫu), phông hợp nơi chốn.
+     h. Loại bỏ: chữ lạ (No text, no letters, no numbers, no watermark), chi tiết thừa, ý mâu thuẫn nhau.
+     Ghi ra ít nhất 3 điểm nâng cấp cụ thể so với bản đầu, rồi VIẾT LẠI prompt. Đọc lại bản mới một lượt nữa: còn chỗ nào tốt hơn được
+     thì sửa tiếp, hết mới sang bước 3.
+  3. Chạy `python3 prompt_review.py hinh "<prompt đã nâng cấp>" --kind prop|person|set --body "<màu>" --currency VND --tool flow --tag <tên video>
+     --ban-dau "<bản viết lần đầu>" --nang-cap "điểm 1; điểm 2; điểm 3"` (thiếu 3 điểm nâng cấp thì lệnh báo CẦN SỬA TAY)
      (nhiều prompt: `python3 prompt_review.py file prompts.json --tag <tên video>`). Lệnh tự sửa chỗ sửa được (gạch dài, màu thân,
      loại tiền, không chữ, bố cục, nền trắng để tách nền), in "CẦN SỬA TAY" cho chỗ phải nghĩ lại, in BẢN GỬI ĐI và ghi log trước/sau
      vào `qc/prompt-log/<tên video>.jsonl` (commit cùng hình để Trọng xem được). Mã thoát 1 = còn cảnh báo: sửa rồi chạy lại,
@@ -479,7 +491,8 @@ Bạn làm video cho kênh Smart Penguin Insights của tôi (Trọng). Repo: LH
 Trước khi làm: git pull, đọc QUY-TRINH-CHUNG.md theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file (không cần đọc hết) và làm đúng luật.
 Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (vd công cụ vẽ có sẵn): làm đúng thứ tự trong file.
 Mọi prompt (vẽ hình, đọc giọng) viết xong phải tự soát và nâng cấp (mục 4 "TỰ SOÁT PROMPT", prompt_review.py) rồi mới gửi.
-Flow: mỗi prompt chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
+Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải deep thinking nâng cấp (mục 4 bước 2) rồi mới vẽ; mỗi prompt
+chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
@@ -495,6 +508,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Video dài: bảng phân cảnh TAY `boards/<tên>.py` qua `board_long.py check` 0 lỗi, Trọng đã duyệt (Bước 2b) trước lượt dựng đầu tiên,
       dựng đúng bảng đã duyệt (`"board": true`).
 - [ ] Mọi prompt vẽ hình và câu gửi đọc giọng đã qua bước TỰ SOÁT PROMPT (mục 4, `prompt_review.py`), log trước/sau đã commit (Trọng 19/12).
+- [ ] Flow: mọi prompt đã qua deep thinking nâng cấp (mục 4 bước 2, ghi ít nhất 3 điểm nâng cấp vào log) trước khi vẽ (Trọng 19/12).
 - [ ] Flow: mỗi prompt vẽ đúng 1 ảnh (số ảnh mỗi lượt = 1), không vẽ đôi hay vẽ lại chỉ để so (Trọng 19/12).
 - [ ] Không đọc câu "không phải lời khuyên đầu tư".
 - [ ] Không giọng phòng thủ (ví dụ minh hoạ, giả định, không đảm bảo...): nói thẳng con số (Trọng 15/12).

@@ -14,6 +14,8 @@ Hai lớp:
 Lệnh:
   python prompt_review.py hinh "<prompt>" [--kind prop|person|set|thumb] [--body "soft mint green"]
                                           [--currency VND|USD] [--tool flow] [--tag <tên video>]
+                                          [--ban-dau "<bản viết lần đầu>"] [--nang-cap "điểm 1; điểm 2; điểm 3"]
+      Google Flow (--tool flow): <prompt> là bản ĐÃ deep thinking; ghi bản đầu và các điểm nâng cấp để log có trước/sau.
   python prompt_review.py giong "<câu đọc>" [--style "<lời dặn giọng>"] [--tag <tên video>]
   python prompt_review.py file <prompts.json> [--tag <tên video>]
       prompts.json: [{"id": "...", "loai": "hinh"|"giong", "prompt": "...", "kind": "...", "body": "...", ...}]
@@ -36,6 +38,8 @@ LOG_DIR = ROOT / "qc" / "prompt-log"
 # Câu hỏi AI tự hỏi khi đọc lại prompt của mình (in ra cùng kết quả để AG, Claude app, Claude Code cùng một chuẩn).
 CHECKLIST = {
     "hinh": [
+        "DEEP THINKING (mọi prompt Flow, không riêng penguin): bản viết lần đầu không phải bản gửi; đã ghi ít nhất 3 điểm nâng cấp và viết lại chưa?",
+        "Chủ thể, hành động, biểu cảm khớp nghĩa câu chưa; bố cục, góc nhìn, ánh sáng, tông màu đã chọn có chủ ý chưa?",
         "Đúng cảnh trong kịch bản chưa: đúng người, vật, logo, bối cảnh của câu đang đọc (không món na ná)?",
         "Đúng style bản thử 1: vector 2D phẳng, viền đen đều, penguin Pudgy (đầu vòm tròn, mặt trắng, mắt chấm xa nhau, má hồng, mỏ cam)?",
         "Penguin nhiều màu: nhân vật mới có màu thân riêng, ghi rõ 'BODY FEATHER COLOR <màu> (not black, not navy)', mọi dáng của 1 người cùng 1 màu?",
@@ -280,14 +284,15 @@ def review_voice(text: str, style: str | None = None, ctx: dict | None = None) -
     return r
 
 
-def log(reviews: list[Review], tag: str = "", path: Path | None = None) -> Path | None:
+def log(reviews: list[Review], tag: str = "", path: Path | None = None, extra: dict | None = None) -> Path | None:
     """Ghi trước/sau để Trọng xem lại: qc/prompt-log/<tag>.jsonl (mặc định theo ngày)."""
     path = path or LOG_DIR / f"{re.sub(r'[^A-Za-z0-9_.-]+', '-', tag) or time.strftime('%Y-%m-%d')}.jsonl"
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as f:
             for rv in reviews:
-                f.write(json.dumps({"at": time.strftime("%Y-%m-%d %H:%M"), "tag": tag, **rv.as_dict()}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({"at": time.strftime("%Y-%m-%d %H:%M"), "tag": tag, **(extra or {}), **rv.as_dict()},
+                                   ensure_ascii=False) + "\n")
         return path
     except Exception:
         return None
@@ -345,6 +350,7 @@ def main(argv: list[str]) -> int:
             rest.append(argv[i])
             i += 1
     tag = opts.pop("tag", "")
+    extra = {k: opts.pop(k) for k in ("ban_dau", "nang_cap") if k in opts}
     if argv[0] == "file":
         items = json.loads(Path(rest[0]).read_text(encoding="utf-8"))
         revs = []
@@ -363,9 +369,11 @@ def main(argv: list[str]) -> int:
     else:
         text = " ".join(rest)
         rv = review_image(text, opts) if argv[0] == "hinh" else review_voice(text, opts.get("style"), opts)
+        if argv[0] == "hinh" and opts.get("tool") == "flow" and len([x for x in extra.get("nang_cap", "").split(";") if x.strip()]) < 3:
+            rv.warnings.append("Flow: chưa ghi đủ 3 điểm nâng cấp deep thinking (--nang-cap \"điểm 1; điểm 2; điểm 3\", --ban-dau \"<bản đầu>\")")
         _print(rv, True)
         revs = [rv]
-    p = log(revs, tag)
+    p = log(revs, tag, extra=extra)
     if p:
         print("Log trước/sau:", p.relative_to(ROOT) if p.is_relative_to(ROOT) else p)
     return 1 if any(r.warnings for r in revs) else 0

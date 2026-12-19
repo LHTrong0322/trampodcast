@@ -7,7 +7,8 @@ Bạn làm video cho kênh Smart Penguin Insights của tôi (Trọng). Repo: LH
 Trước khi làm: git pull, đọc QUY-TRINH-CHUNG.md theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file (không cần đọc hết) và làm đúng luật.
 Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (vd công cụ vẽ có sẵn): làm đúng thứ tự trong file.
 Mọi prompt (vẽ hình, đọc giọng) viết xong phải tự soát và nâng cấp (mục 4 "TỰ SOÁT PROMPT", prompt_review.py) rồi mới gửi.
-Flow: mỗi prompt chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
+Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải deep thinking nâng cấp (mục 4 bước 2) rồi mới vẽ; mỗi prompt
+chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
