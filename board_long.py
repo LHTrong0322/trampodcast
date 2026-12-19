@@ -330,8 +330,8 @@ def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn
     base.update({k: v for k, v in (head or {}).items() if k != "shots"})
     all_shots = head_shots + out_shots
     base.update({"duration": round(duration, 2), "shots": all_shots})
-    if plan.get("subtitles", True):
-        base["subtitles"] = _build_subtitles(all_shots)
+    # 19/12: phụ đề không đi qua RigTest nữa (rig_test.build vốn làm rơi trường này nên video dài chưa từng có phụ đề);
+    # render() in phụ đề bằng đúng công thức Short (short_cut.burn_long_subs) sau khi dựng xong.
     return base
 
 
@@ -628,11 +628,22 @@ def render(plan: dict, script: str, board_file: str | Path, out_dir: Path, voice
     print(f"Dựng khuôn RigTest: {len(spec['shots'])} cảnh, {dur} giây", flush=True)
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "RigTest", str(long_path), f"--props={props.relative_to(ROOT / 'remotion')}",
                     "--concurrency=4", "--crf=20", "--timeout=120000"], cwd=ROOT / "remotion", check=True)
+    if plan.get("subtitles", True):   # Trọng 19/12: phụ đề y hệt Short, tắt bằng "subtitles": false
+        import short_cut
+        raw = long_path.with_name(long_path.stem + "-nosub.mp4")
+        long_path.rename(raw)
+        short_cut.burn_long_subs(raw, spec_path, long_path)
+        raw.unlink()
     ch = chapters(plan, heard, dur)
     (out_dir / "chapters.txt").write_text("\n".join(f"{int(t) // 60:02d}:{int(t) % 60:02d} {n}" for t, n in ch), encoding="utf-8")
     try:
         import viral_thumbs
-        thumbs = viral_thumbs.make_3_thumbs(plan, out_dir, tag, story=None, video_path=long_path)
+        # 19/12: trước đây story=None nên ảnh bìa lấy 2 phông đầu bảng chữ cái trong kho, không phải phông của video.
+        # Giờ lấy phông và nhân vật theo đúng thứ tự xuất hiện trong bảng phân cảnh (kịch bản có thumb_sets/thumb_chars thì theo đó).
+        story = {"lines": [{"set": Path(sh["set"]).stem if sh.get("set") else None,
+                            "things": [{"id": Path(c["src"]).stem} for c in sh.get("chars", [])
+                                       if "assets/kit/props/" in str(c.get("src", ""))]} for sh in board]}
+        thumbs = viral_thumbs.make_3_thumbs(plan, out_dir, tag, story=story, video_path=long_path)
         if thumbs:
             print(f"Đã dựng {len(thumbs)} mẫu thumbnail: {[t.name for t in thumbs]}", flush=True)
     except Exception as ex:

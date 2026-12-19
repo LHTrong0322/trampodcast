@@ -274,6 +274,24 @@ def chunks(text: str, n: int = 7) -> list[str]:
     return res
 
 
+def sub_style(margin_v: int) -> str:
+    """Kiểu phụ đề Short (Trọng 12/12). Trọng 19/12: video dài dùng ĐÚNG dòng này ("không được khác chút nào"),
+    chỉ khác MarginV vì khung 16:9 thấp hơn khung dọc."""
+    return (f"Style: Sub,Be Vietnam Pro ExtraBold,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,2,8,"
+            f"70,70,{margin_v},1")
+
+
+def line_cues(ls: float, le: float, text: str) -> list[tuple[float, float, str]]:
+    """Chia 1 câu thành các cụm phụ đề 1 hàng, chia thời gian câu theo số chữ mỗi cụm. Short và video dài dùng chung."""
+    cs = chunks(text)
+    tot = sum(len(c.split()) for c in cs) or 1
+    out, t = [], ls
+    for c in cs:
+        d = (le - ls) * len(c.split()) / tot
+        out.append((t, t + d, c)); t += d
+    return out
+
+
 def ts(t: float) -> str:
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
@@ -315,10 +333,7 @@ class Cutter:
         for s, e, a, b in segs:
             for i in range(a, b + 1):
                 ls, le = self.start_of(i) - s + off, A[i]["end"] - s + off
-                cs = chunks(self.text_of(i)); tot = sum(len(c.split()) for c in cs); t = ls
-                for c in cs:
-                    d = (le - ls) * len(c.split()) / tot
-                    ev.append((t, t + d, c)); t += d
+                ev += line_cues(ls, le, self.text_of(i))
             off += e - s
         dur = off
         ass = self.out / f"{slug}.ass"
@@ -326,7 +341,7 @@ class Cutter:
                  "[V4+ Styles]",
                  "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
                  "Style: Title,Anton,96,&H003CC9FF,&H00FFFFFF,&H00261A12,&H80000000,0,0,0,0,100,100,1,0,1,7,3,8,60,60,250,1",
-                 f"Style: Sub,Be Vietnam Pro ExtraBold,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,2,8,70,70,{SUB_MARGIN_V},1",
+                 sub_style(SUB_MARGIN_V),
                  "Style: Part,Be Vietnam Pro ExtraBold,46,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,1,0,3,10,0,8,60,60,150,1",
                  f"Style: Next,Be Vietnam Pro ExtraBold,54,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,0,0,3,14,0,2,70,70,{NEXT_MARGIN_V},1",
                  "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -369,6 +384,42 @@ class Cutter:
                 "src": [[round(s, 2), round(e, 2)] for s, e, *_ in segs], "duration": round(dur, 1),
                 "part": part, "next": nxt,
                 "text": " ".join(self.text_of(i) for a, b in ranges for i in range(a, b + 1))}
+
+
+LONG_SUB_MARGIN_V = 950   # video dài 1920x1080: mép trên dòng phụ đề, sát đáy khung như phụ đề phim
+
+
+def spec_lines(video: Path, spec_path: Path, noise: str = "", min_silence: float = 0.25) -> list[dict]:
+    """Mốc từng đoạn lời của video dựng theo bảng tay: đúng cách cmd_align làm cho Short (nâng ngưỡng im lặng dần)."""
+    shots = json.loads(Path(spec_path).read_text(encoding="utf-8"))["shots"]
+    need = 0.8 * sum(1 for s in shots if str(s.get("line", "")).strip())
+    for nz in ([noise] if noise else ["-35dB", "-30dB", "-26dB", "-23dB", "-21dB", "-19dB"]):
+        sil = _silences(video, nz, min_silence)
+        if len(sil) >= need:
+            break
+    return from_spec(shots, sil, _media_dur(video))
+
+
+def burn_long_subs(video: Path, spec_path: Path, out: Path) -> Path:
+    """Trọng 19/12 (video Anthropic: "thêm sub y hệt sub của short ... bê công thức bạn lấy sub short y hệt vào video dài"):
+    gắn phụ đề cho video dài bằng ĐÚNG công thức phụ đề Short: cùng mốc câu (spec_lines = align của Short), cùng cách chia
+    cụm và chia thời gian (line_cues), cùng kiểu chữ (sub_style), in bằng ffmpeg + libass như Short."""
+    A = spec_lines(Path(video), Path(spec_path))
+    ass = Path(out).with_suffix(".ass")
+    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "WrapStyle: 0", "",
+             "[V4+ Styles]",
+             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+             sub_style(LONG_SUB_MARGIN_V),
+             "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    for r in A:
+        for a, b, c in line_cues(float(r["start"]), float(r["end"]), r["text"]):
+            lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{c}")
+    ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(video), "-vf", f"ass={ass}:fontsdir={FONTS}",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                    "-c:a", "copy", "-movflags", "+faststart", str(out)], check=True)
+    print(f"Phụ đề kiểu Short: {len(A)} đoạn lời, {sum(1 for x in lines if x.startswith('Dialogue'))} cụm, ghi {out}", flush=True)
+    return Path(out)
 
 
 def _only(s: str | None) -> set[int] | None:

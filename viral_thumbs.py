@@ -84,8 +84,14 @@ def _extract_frame(video_path: Path | None, out_jpg: Path) -> Path | None:
 
 def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None,
                   video_path: Path | None = None) -> list[Path]:
-    """Tạo 3 mẫu thumbnail 1920x1080 4:4:4 (2 mẫu split-screen đối lập + 1 mẫu cảnh chính có nhân vật)."""
+    """Tạo 3 mẫu thumbnail 1920x1080 4:4:4 (2 mẫu split-screen đối lập + 1 mẫu cảnh chính có nhân vật),
+    thêm mẫu 4 (2 con số đối đầu) khi kịch bản có thumb_vs."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    # 19/12: kịch bản chỉ định phông và nhân vật cho ảnh bìa (thumb_sets, thumb_chars: bên trái trước, bên phải sau)
+    if plan.get("thumb_sets") or plan.get("thumb_chars"):
+        story = {"lines": [{"set": st, "things": [{"id": ch}] if ch else []}
+                           for st, ch in zip((plan.get("thumb_sets") or [None, None]) + [None],
+                                             (plan.get("thumb_chars") or [None, None]) + [None]) if st or ch]}
     sets, chars = _pick_sets_and_chars(story)
     if not sets:
         return []
@@ -192,6 +198,22 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
     d3.text((int(36 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 230))
     d3.text((int(1110 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 230))
     save_jpg(im3, f"{tag}-thumb-3.jpg")
+
+    # 4. Trọng 19/12 (bà Ba): so sánh 2 con số khổng lồ trên nền split-screen, mỗi bên 1 nhãn (thumb_vs)
+    vs = [x for x in (plan.get("thumb_vs") or []) if isinstance(x, dict) and x.get("value")][:2]
+    if len(vs) == 2:
+        im4 = im1.copy()
+        d4 = ImageDraw.Draw(im4)
+        anton = Path("fonts/Anton-Regular.ttf")
+        f_num = ImageFont.truetype(str(anton), int(H * 0.20)) if anton.exists() else _font(int(H * 0.20))
+        bvp = Path("fonts/BeVietnamPro-ExtraBold.ttf")
+        f_lab = ImageFont.truetype(str(bvp), int(H * 0.045)) if bvp.exists() else _font(int(H * 0.045))
+        for (x, item, col) in ((0.26, vs[0], (255, 255, 255)), (0.75, vs[1], (255, 206, 60))):
+            for txt, fnt, y in ((str(item["value"]).upper()[:8], f_num, 0.80), (str(item.get("label", "")).upper()[:18], f_lab, 0.66)):
+                if txt:
+                    d4.text((int(W * x), int(H * y)), txt, font=fnt, fill=col, anchor="mm",
+                            stroke_width=max(6, fnt.size // 14), stroke_fill=(20, 16, 30))
+        save_jpg(im4, f"{tag}-thumb-4.jpg")
     if mid_jpg and mid_jpg.exists():
         mid_jpg.unlink(missing_ok=True)
     return results

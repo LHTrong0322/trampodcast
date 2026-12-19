@@ -111,7 +111,16 @@
  "thumb_tag": "HƠN LƯƠNG KỸ SƯ",
  "thumb_kicker": "Kinh doanh nhỏ hay làm thuê?",
  "thumb_points": [],
- "thumb_vs": [],
+ "thumb_vs": [
+  {
+   "label": "Lương kỹ sư",
+   "value": "20TR"
+  },
+  {
+   "label": "Lãi mỗi tháng",
+   "value": "31TR"
+  }
+ ],
  "thumb_before": null,
  "thumb_after": null,
  "label_style": "clean",
@@ -137,5 +146,13 @@
   "#kinhdoanhnho",
   "#kinhdoanh",
   "#taichinhcanhan"
+ ],
+ "thumb_sets": [
+  "set_kdn_tech_office",
+  "set_kdn_rice_stall_gate"
+ ],
+ "thumb_chars": [
+  "ky_su_laptop_silver",
+  "ba_ba_rice_seller_peach"
  ]
 }

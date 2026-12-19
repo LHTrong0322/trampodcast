@@ -41,3 +41,12 @@ def test_from_spec_lay_moc_bang_phan_canh():
     assert [r["text"] for r in res] == ["Câu một.", "Câu hai dài,", "và hết."]
     assert res[1]["end"] == 8.7 and res[2]["start"] == 9.05
     assert res[0]["end"] == 2.6   # hết ở chỗ nghỉ cuối cảnh của nó, không kéo sang cảnh thẻ không lời
+
+
+def test_video_dai_dung_dung_cong_thuc_phu_de_short():
+    # Trọng 19/12: phụ đề video dài "y hệt sub của short, không được khác chút nào"
+    import short_cut as S
+    assert S.sub_style(S.SUB_MARGIN_V).replace(str(S.SUB_MARGIN_V), "M") == S.sub_style(S.LONG_SUB_MARGIN_V).replace(str(S.LONG_SUB_MARGIN_V), "M")
+    cues = S.line_cues(2.0, 6.0, "Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu.")
+    assert [c for _, _, c in cues] == S.chunks("Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu.")
+    assert cues[0][0] == 2.0 and abs(cues[-1][1] - 6.0) < 1e-9
