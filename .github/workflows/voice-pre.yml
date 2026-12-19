@@ -88,10 +88,19 @@ jobs:
           cta = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
           if cta not in plan.get("outro", ""):   # giống hệt lượt dựng thật trong dialogue-render.yml
               plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
+          # dialogue.py đọc thêm lệnh (reread, voice_audit) từ render-requests/dung.json của lượt dựng KHÁC.
+          # Lượt thu giọng này không theo lệnh của video khác: ghi đè bản trong máy chạy (không commit).
+          Path("render-requests").mkdir(exist_ok=True)
+          Path("render-requests/dung.json").write_text(json.dumps({"script": os.environ["IN_SCRIPT"]}), encoding="utf-8")
           voice = os.environ.get("IN_VOICE", "").strip()
           spoken, cast = S._spoken({"lines": BL.spoken_lines(plan)}, D.load_cast(), voice)
           n = len(spoken["lines"])
           batches = D._plan_batches(spoken["lines"], cast, L)
+          # Soát lại câu đã có trong kho bằng bộ soát mới 19/12 (đọc lời dặn, tiếng nước ngoài, lặp, thừa). Không gọi Gemini.
+          bad = D.audit_voice_cache(spoken["lines"], batches, L)
+          print(f"🔎 Soát kho: {len(bad)} file giọng hỏng bỏ khỏi kho" + "".join(f"\n   - {x}" for x in bad), flush=True)
+          if bad:
+              batches = D._plan_batches(spoken["lines"], cast, L)
           print(f"Chia cụm: {len(batches)} lượt gọi cho {n} câu (key để dành cho podcast: {D.TTS_RESERVE_KEYS})", flush=True)
           for v, g in batches:
               print(f"   cụm câu {g[0][0]}-{g[-1][0]}: {' | '.join(str(ln['text'])[:45] for _, ln in g)}", flush=True)
