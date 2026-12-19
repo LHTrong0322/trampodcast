@@ -1,10 +1,13 @@
 {
- "comments_done": [],
+ "comments_done": [
+  "youtube"
+ ],
  "tiktok_vidiq_post": "f51b083c-46b2-43d9-a28d-65d9fb585204",
  "tiktok_scheduled_for": "2026-12-19T05:00:00Z",
  "replaced_yt": [
   "260AjC94P9Y"
  ],
  "yt_id": "h6yhkb-05O4",
- "thumb_ok": true
+ "thumb_ok": true,
+ "asr_removed": true
 }
