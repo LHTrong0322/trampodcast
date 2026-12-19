@@ -42,3 +42,13 @@ def test_suggest_tags_filters_noise():
     assert "tiết kiệm tiền lẻ" in tags
     assert not any("iphone" in t or "remix" in t for t in tags)
     assert "cách tiết kiệm tiền hiệu quả nhất năm 2026" not in tags
+
+
+def test_the_tu_tieu_de_khong_ra_manh_cau():
+    # 19/12: tiêu đề bà Ba từng sinh thẻ "làm thuê hay", "thuê hay buôn" (mảnh câu, không ai tìm)
+    import publish_plan as P
+    plan = {"title": "Đi làm thuê hay buôn bán nhỏ (sự thật khó chấp nhận)",
+            "seo_description": "Đi làm thuê hay buôn bán nhỏ, làm thuê hay buôn bán", "seo_tags": ["buôn bán nhỏ"]}
+    got = P._tripled_from_title(plan)
+    assert "làm thuê hay" not in got and "thuê hay buôn" not in got and "buôn bán nhỏ" not in got
+    assert all(not any(x in P.EDGE_WORDS for x in w.split()) for w in got)

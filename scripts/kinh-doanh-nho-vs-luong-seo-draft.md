@@ -1,5 +1,6 @@
 # Gói SEO nháp: Đi làm thuê hay buôn bán nhỏ (sự thật khó chấp nhận)
 
+CẬP NHẬT 19/12: Trọng duyệt video Bản 7 lượt 12 (run 50467688123, 8:52). Trường SEO đã ghi vào approved.json. Chưa đăng, chưa đặt lịch.
 NHÁP, chưa đăng, chưa đặt lịch. Chỉ đưa vào `scripts/kinh-doanh-nho-vs-luong-approved.json` (trường SEO, không đụng lời đọc)
 và chạy `publish_plan.py` SAU KHI Trọng duyệt bản dựng Bản 6 (run 50006540487) và nhắn rõ giờ đăng.
 
@@ -26,14 +27,21 @@ Khi chạy `publish_plan.py --suggest` trên máy có mạng thì máy quét Sug
 - Lộ trình 12 tuần: vạch sống, quỹ dự phòng 3 tháng, bán thử 30 phần rồi mới sắm xe, chỉ nghỉ việc khi lãi vượt lương 2 tháng liền
 - Tự do thật sự: tự trả lương cố định, 21 triệu mỗi tháng chia đều cổ phiếu, vàng, bitcoin, bình quân khoảng 8% một năm, tài sản tự trả tiền sống theo quy tắc 4%
 
-## Mục lục (Bản 7: giờ đo lại theo giọng thật sau bản dựng 18/12)
-00:00 Mở đầu
-?:?? Thực trạng: cả nhà sống bằng đúng 1 nguồn thu nhập
-?:?? Lối ra: bài toán của bà Ba
-?:?? 3 đòn bẩy chỉ người kinh doanh mới có
-?:?? Hành động: bà Ba bắt đầu thế nào trong 12 tuần
-?:?? Từ xe cơm tới tự do thật sự
-?:?? Tóm lại
+## Mục lục (đo theo giọng thật, lượt 12, chapters.txt của run 50467688123)
+0:00 Mở đầu
+0:49 Thực trạng: cả nhà sống bằng đúng 1 nguồn thu nhập
+2:04 Lối ra: bài toán của bà Ba
+3:28 3 đòn bẩy chỉ người kinh doanh mới có
+4:44 Hành động: bà Ba bắt đầu thế nào trong 12 tuần
+5:45 Từ xe cơm tới tự do thật sự
+7:41 Tóm lại
+
+## Mô tả bản 3 (19/12, Trọng: "viết mô tả như đang chain cho AI của youtube đọc")
+Nằm trong `seo_description` của approved.json. Viết theo khối cho máy đọc: định danh video (thể loại, ngôn ngữ, chủ đề, so sánh),
+thực thể và con số cốt lõi (bà Ba, khu công nghiệp, vốn 15 triệu, 31 triệu, kỹ sư 20 triệu, 6 tuần), danh sách câu hỏi người xem tìm
+(làm chủ hay làm thuê, kinh doanh gì với số vốn nhỏ, có nên nghỉ việc để kinh doanh, quỹ dự phòng, tự do tài chính), các khái niệm
+video giải thích, tệp khán giả và chủ đề liên quan. Tự chấm: bản 2 (18/12) 9/10, thiếu dạng câu hỏi tìm kiếm và nhãn thực thể rõ;
+bản 3 9,5/10. Thẻ: máy không còn sinh mảnh câu "làm thuê hay", "thuê hay buôn" (sửa publish_plan 19/12).
 
 ## seo_tags (thẻ riêng đứng đầu; máy nối thêm lớp GREEN_TAGS, tối đa 15 thẻ, 460 ký tự)
 làm thuê, buôn bán nhỏ, làm chủ hay làm thuê, kinh doanh nhỏ, kinh doanh vốn nhỏ

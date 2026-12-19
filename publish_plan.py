@@ -109,6 +109,11 @@ def suggest_tags(plan: dict, fetch=yt_suggest) -> list[str]:
     return out
 
 
+# Hư từ: cụm 2, 3 chữ cắt từ tiêu đề mà chứa chúng là mảnh câu, không phải từ khoá tìm kiếm (19/12)
+EDGE_WORDS = {"hay", "và", "hoặc", "với", "của", "là", "thì", "mà", "cho", "để", "từ", "khi", "trong", "sự", "các",
+              "những", "một", "đã", "đang", "sẽ", "có", "không", "nhưng", "nên", "vì", "bị", "được", "ở", "tới", "đến"}
+
+
 def _tripled_from_title(plan: dict) -> list[str]:
     """Lấy tối đa 3 cụm ngắn (2 đến 3 chữ, <= 26 ký tự) nằm trên Tiêu đề và Mô tả để tránh tag dài điểm thấp."""
     title = _clean(plan.get("title")).lower()
@@ -116,11 +121,16 @@ def _tripled_from_title(plan: dict) -> list[str]:
     if not title or not desc:
         return []
     out, seen = [], set()
+    own = " | ".join(str(t).lower() for t in (plan.get("seo_tags") or []))
     for part in re.split(r"[:|,()\-–—]+", title):
         ws = [w for w in part.split() if len(w) > 1]
         for size in (3, 2):
             for i in range(max(0, len(ws) - size + 1)):
                 cand = " ".join(ws[i:i + size])
+                # 19/12 (bà Ba: máy ra thẻ "làm thuê hay", "thuê hay buôn"): cụm 2, 3 chữ có hư từ là mảnh câu, không phải
+                # từ khoá người ta tìm; cụm đã nằm trong thẻ riêng thì thừa
+                if any(w in EDGE_WORDS for w in cand.split()) or cand in own:
+                    continue
                 if len(cand) <= 26 and cand in desc and cand not in seen and cand not in WEAK_TAGS and not any(n in cand for n in NOISE_WORDS):
                     seen.add(cand); out.append(cand)
                     if len(out) >= 3:
