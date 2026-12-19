@@ -4,6 +4,7 @@ Gọi từ story_long.py sau khi dựng xong video dài:
   paths = viral_thumbs.make_3_thumbs(plan, out_dir, tag, story=story, video_path=long_path)
 """
 from __future__ import annotations
+import re
 
 import subprocess
 from pathlib import Path
@@ -82,6 +83,13 @@ def _extract_frame(video_path: Path | None, out_jpg: Path) -> Path | None:
         return None
 
 
+def vs_number(v) -> str:
+    """Số và đơn vị tách nhau một khoảng (Trọng 19/12: "20 TR" thay vì "20TR" dính quá)."""
+    t = re.sub(r"\s+", " ", str(v).upper()).strip()
+    t = re.sub(r"(\d)([^\d\s.,%])", r"\1 \2", t)
+    return t[:9]
+
+
 def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None,
                   video_path: Path | None = None) -> list[Path]:
     """Tạo 3 mẫu thumbnail 1920x1080 4:4:4 (2 mẫu split-screen đối lập + 1 mẫu cảnh chính có nhân vật),
@@ -142,6 +150,7 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
     d1.line([(int(665 * S), int(165 * S)), (int(615 * S), H)], fill=(255, 255, 255, 255), width=int(6 * S))
     d1.ellipse([(int(598 * S), int(410 * S)), (int(682 * S), int(494 * S))], fill=(239, 68, 68, 255), outline=(255, 255, 255, 255), width=int(5 * S))
     d1.text((int(619 * S), int(435 * S)), "VS", font=f_pill, fill=(255, 255, 255, 255))
+    im1_bare = im1.copy()  # mẫu 4 viết tiêu đề riêng lên nền này
     b1 = d1.textbbox((0, 0), title, font=f_huge)
     d1.text(((W - (b1[2] - b1[0])) // 2, int(22 * S)), title, font=f_huge, fill=(250, 204, 21, 255), stroke_width=8, stroke_fill=(8, 12, 24, 255))
     b1s = d1.textbbox((0, 0), kicker, font=f_sub)
@@ -202,14 +211,27 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
     # 4. Trọng 19/12 (bà Ba): so sánh 2 con số khổng lồ trên nền split-screen, mỗi bên 1 nhãn (thumb_vs)
     vs = [x for x in (plan.get("thumb_vs") or []) if isinstance(x, dict) and x.get("value")][:2]
     if len(vs) == 2:
-        im4 = im1.copy()
+        # Trọng 19/12: mẫu 4 có tiêu đề riêng (thumb_vs_title), thay cho tiêu đề + dòng phụ của mẫu 1
+        head4 = str(plan.get("thumb_vs_title") or "").strip()
+        im4 = (im1_bare if head4 else im1).copy()
         d4 = ImageDraw.Draw(im4)
+        if head4:
+            head4 = head4.upper()[:40]
+            size = int(64 * S)
+            f_h4 = _font(size)
+            while size > 30 and d4.textbbox((0, 0), head4, font=f_h4)[2] > W * 0.92:
+                size -= 2
+                f_h4 = _font(size)
+            d4.text((W // 2, int(62 * S)), head4, font=f_h4, fill=(250, 204, 21, 255), anchor="mm",
+                    stroke_width=8, stroke_fill=(8, 12, 24, 255))
+            d4.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
+            d4.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
         anton = Path("fonts/Anton-Regular.ttf")
         f_num = ImageFont.truetype(str(anton), int(H * 0.20)) if anton.exists() else _font(int(H * 0.20))
         bvp = Path("fonts/BeVietnamPro-ExtraBold.ttf")
         f_lab = ImageFont.truetype(str(bvp), int(H * 0.045)) if bvp.exists() else _font(int(H * 0.045))
         for (x, item, col) in ((0.26, vs[0], (255, 255, 255)), (0.75, vs[1], (255, 206, 60))):
-            for txt, fnt, y in ((str(item["value"]).upper()[:8], f_num, 0.80), (str(item.get("label", "")).upper()[:18], f_lab, 0.66)):
+            for txt, fnt, y in ((vs_number(item["value"]), f_num, 0.80), (str(item.get("label", "")).upper()[:18], f_lab, 0.66)):
                 if txt:
                     d4.text((int(W * x), int(H * y)), txt, font=fnt, fill=col, anchor="mm",
                             stroke_width=max(6, fnt.size // 14), stroke_fill=(20, 16, 30))
