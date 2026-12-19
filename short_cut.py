@@ -253,8 +253,39 @@ def _sub_font():
     return _SF
 
 
+# Trọng 19/12 (video Anthropic: phụ đề "lúc đó là VP of Safety &" bị cắt giữa ý): cụm phụ đề không được kết thúc
+# bằng từ nối / giới từ / ký hiệu treo, vì người xem đọc thấy câu cụt. Từ treo được đẩy sang đầu cụm sau.
+DANGLING = {"&", "+", "-", "=", "và", "của", "là", "thì", "mà", "với", "cho", "để", "những", "các", "một", "hay", "hoặc",
+            "nhưng", "rằng", "nếu", "khi", "từ", "ở", "tại", "vào", "lúc", "về", "theo", "trong", "bởi", "do", "vì",
+            "tới", "đến", "bằng", "như", "giữa", "qua", "sang", "gồm", "trên", "dưới", "sau", "trước",
+            "the", "of", "and", "a", "an", "to", "in", "for", "with", "on", "at", "or", "by", "from"}
+
+
+def _dangles(w: str) -> bool:
+    """Từ cuối cụm còn treo (không có dấu câu khép lại và thuộc nhóm từ nối)."""
+    return not re.search(r"[,.:;?!)\]\"']$", w) and w.lower() in DANGLING
+
+
+def _fix_dangling(out: list[list[str]]) -> list[list[str]]:
+    for i in range(len(out) - 1):
+        while len(out[i]) > 1 and _dangles(out[i][-1]):
+            out[i + 1].insert(0, out[i].pop())
+    return [c for c in out if c]
+
+
+def _split_point(c: list[str]) -> int:
+    """Chỗ tách đôi cụm dài: gần giữa nhất mà nửa trái không kết thúc bằng từ treo."""
+    h = len(c) // 2
+    for d in range(len(c)):
+        for k in (h - d, h + d):
+            if 1 <= k < len(c) and not _dangles(c[k - 1]):
+                return k
+    return h
+
+
 def chunks(text: str, n: int = 7) -> list[str]:
-    """Chia câu thành các cụm phụ đề, mỗi cụm 1 hàng (dài quá thì tách đôi, để phụ đề không đè logo bên dưới)."""
+    """Chia câu thành các cụm phụ đề, mỗi cụm 1 hàng (dài quá thì tách đôi, để phụ đề không đè logo bên dưới).
+    Short và video dài dùng chung. Không cụm nào kết thúc bằng từ treo (DANGLING)."""
     out, cur = [], []
     for w in text.split():
         cur.append(w)
@@ -265,10 +296,11 @@ def chunks(text: str, n: int = 7) -> list[str]:
             out[-1] += cur
         else:
             out.append(cur)
+    out = _fix_dangling(out)
     res = []
     for c in out:
         if len(c) >= 4 and _sub_font().getlength(" ".join(c)) > 1350:
-            h = len(c) // 2; res += [" ".join(c[:h]), " ".join(c[h:])]
+            k = _split_point(c); res += [" ".join(c[:k]), " ".join(c[k:])]
         else:
             res.append(" ".join(c))
     return res
@@ -386,7 +418,138 @@ class Cutter:
                 "text": " ".join(self.text_of(i) for a, b in ranges for i in range(a, b + 1))}
 
 
-LONG_SUB_MARGIN_V = 950   # video dài 1920x1080: mép trên dòng phụ đề, sát đáy khung như phụ đề phim
+# ---------- phụ đề video dài (Trọng 19/12) ----------
+# "thêm sub y hệt sub của short ... không được khác chút nào": phụ đề video dài được dàn trên ĐÚNG khung ngang 1080 của
+# Short (PlayResX 1080, khung 16:9 cao 608, đúng kích thước khung hình 16:9 trong Short), cùng dòng kiểu chữ sub_style,
+# cùng cách chia cụm và chia giờ. libass phóng cả khung lên 1920x1080 nên cỡ chữ, viền, bóng, bề ngang dòng so với
+# khung hình giống hệt Short. Khác duy nhất: Short đặt phụ đề ở dải mờ dưới khung hình, video dài không có dải đó nên
+# phụ đề nằm sát đáy khung và tự né thẻ tên, nhãn, số, dấu, ghim... đang hiện trên hình (Trọng 19/12: phụ đề đè thẻ
+# "Daniela Amodei - VP Safety").
+LONG_CANVAS_W, LONG_CANVAS_H = 1080, 608
+LONG_SUB_BOTTOM = 20      # khoảng cách mép dưới phụ đề tới đáy khung (đơn vị khung 1080x608)
+SUB_LINE_H = 80           # cao 1 dòng chữ 64 kèm viền 6 (đơn vị khung)
+SUB_WRAP_W = 1080 - 140   # bề ngang dòng của Short (MarginL 70 + MarginR 70)
+_OVF: dict = {}
+
+
+def _ovf(size: float) -> ImageFont.FreeTypeFont:
+    k = max(8, int(round(size)))
+    if k not in _OVF:
+        _OVF[k] = ImageFont.truetype(str(FONTS / "BeVietnamPro-ExtraBold.ttf"), k)
+    return _OVF[k]
+
+
+def overlay_boxes(spec: dict) -> list[dict]:
+    """Ước khung chữ/đồ hoạ đang hiện trên hình (toạ độ px của video) từ rig-spec.json: chip, số đếm, dấu, ghim, thẻ tên,
+    thẻ lật, logo, dòng thời gian, mũi tên, thẻ mở phần, nhãn dưới đồ vật. Mỗi khung kèm giờ hiện [t0, t1]."""
+    W, H = float(spec.get("width", 1920)), float(spec.get("height", 1080))
+    out = []
+    for sh in spec.get("shots", []):
+        s0 = float(sh.get("start", 0)); s1 = s0 + float(sh.get("dur", 0))
+        for m in sh.get("mg", []) or []:
+            t0 = float(m.get("t") if m.get("t") is not None else s0)
+            t1 = min(s1, float(m["out"])) if m.get("out") is not None else s1
+            typ = m.get("type"); x, y = float(m.get("x", 0.5)) * W, float(m.get("y", 0.5)) * H
+            box = None
+            if typ == "chip":
+                sz = float(m.get("size") or 46)
+                w = _ovf(sz).getlength(str(m.get("text", ""))) + sz * 1.0
+                h = sz * 1.1 + sz * 0.44
+                box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+            elif typ in ("counter", "bignum"):
+                sz = float(m.get("size") or 190)
+                txt = f"{m.get('prefix', '')}{m.get('to', '')}{m.get('suffix', '')}"
+                w = max(_ovf(sz).getlength(txt), _ovf(float(m.get("labelSize") or 40)).getlength(str(m.get("label", ""))))
+                h = sz + ((float(m.get("labelSize") or 40) + 10) if m.get("label") else 0) + (60 if m.get("kicker") else 0)
+                if m.get("panel"):
+                    w += 80; h += 60
+                box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+            elif typ == "stamp":
+                sz = float(m.get("size") or 130)
+                w = _ovf(sz).getlength(str(m.get("text", ""))) + 80; h = sz * 1.3 + 40
+                box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+            elif typ == "pin":
+                sz = float(m.get("size") or 58)
+                w = max(_ovf(sz).getlength(str(m.get("title", ""))), _ovf(32).getlength(str(m.get("sub", "")))) + 40
+                h = sz * 1.05 + (40 if m.get("sub") else 0) + 70
+                box = (x - w / 2, y - h, x + w / 2, y)
+            elif typ == "lower":
+                w = 18 + 60 + max(_ovf(64).getlength(str(m.get("name", ""))), _ovf(34).getlength(str(m.get("role", ""))))
+                box = (90, H - 110 - 150, 90 + w, H - 110)
+            elif typ == "cards":
+                box = (x - 260, y - 200, x + 260, y + 200)
+            elif typ == "logo":
+                h = float(m.get("h", 0.14)) * H
+                box = (x - h, y - h / 2, x + h, y + h / 2)
+            elif typ == "timeline":
+                box = (float(m.get("x0", 0.08)) * W - 60, float(m.get("y", 0.12)) * H - 60,
+                       float(m.get("x1", 0.72)) * W + 60, float(m.get("y", 0.12)) * H + 60)
+            elif typ == "arrow":
+                (ax, ay), (bx, by) = m.get("a", [0, 0]), m.get("b", [0, 0])
+                box = (min(ax, bx) * W - 20, min(ay, by) * H - 20, max(ax, bx) * W + 20, max(ay, by) * H + 20)
+            elif typ == "chapter":
+                box = (W * 0.1, H * 0.5 - 190, W * 0.9, H * 0.5 + 190)
+            if box:
+                out.append({"t0": t0, "t1": t1, "box": box, "what": str(m.get("text") or m.get("name") or m.get("title") or typ)})
+        for p in sh.get("props", []) or []:   # nhãn chữ dưới đồ vật
+            if p.get("label"):
+                x, y, h = float(p.get("x", 0.45)) * W, float(p.get("y", 0.55)) * H, float(p.get("h", 0.4)) * H
+                w = _ovf(34).getlength(str(p["label"])) + 40
+                t0 = float(p.get("t") if p.get("t") is not None else s0)
+                t1 = min(s1, float(p["out"])) if p.get("out") is not None else s1
+                out.append({"t0": t0, "t1": t1, "box": (x - w / 2, y + h / 2, x + w / 2, y + h / 2 + 60), "what": str(p["label"])})
+    return out
+
+
+def _sub_box(text: str, y_bottom: float) -> tuple[float, float, float, float]:
+    """Khung phụ đề trên khung 1080x608, căn giữa, mép dưới ở y_bottom."""
+    w = _sub_font().getlength(text) + 12
+    n = max(1, math.ceil(w / SUB_WRAP_W))
+    bw = min(w, SUB_WRAP_W)
+    return ((LONG_CANVAS_W - bw) / 2, y_bottom - n * SUB_LINE_H, (LONG_CANVAS_W + bw) / 2, y_bottom)
+
+
+def _hit(a, b, pad: float = 6) -> float:
+    w = min(a[2], b[2]) - max(a[0], b[0]) + pad
+    h = min(a[3], b[3]) - max(a[1], b[1]) + pad
+    return w * h if w > 0 and h > 0 else 0.0
+
+
+def place_cue(text: str, t0: float, t1: float, boxes: list[dict], scale: float) -> tuple[float, list[str]]:
+    """Chọn chỗ đặt phụ đề (mép dưới, đơn vị khung 1080x608) không đè chữ/đồ hoạ đang hiện. Thứ tự thử: sát đáy,
+    ngay trên vật đè, sát đỉnh khung. Trả (y_bottom, các vật vẫn đè nếu không chỗ nào trống)."""
+    live = [dict(b, cb=tuple(v / scale for v in b["box"])) for b in boxes if b["t0"] < t1 - 0.05 and b["t1"] > t0 + 0.05]
+    tries = [LONG_CANVAS_H - LONG_SUB_BOTTOM]
+    for b in sorted(live, key=lambda b: -b["cb"][1]):
+        tries.append(b["cb"][1] - 10)
+    h = _sub_box(text, 0)[3] - _sub_box(text, 0)[1]
+    tries.append(LONG_SUB_BOTTOM + h)
+    best, best_hit = tries[0], None
+    for yb in tries:
+        if yb - h < 8 or yb > LONG_CANVAS_H - 8:
+            continue
+        sb = _sub_box(text, yb)
+        hit = sum(_hit(sb, b["cb"]) for b in live)
+        if hit == 0:
+            return yb, []
+        if best_hit is None or hit < best_hit:
+            best, best_hit = yb, hit
+    sb = _sub_box(text, best)
+    return best, [b["what"] for b in live if _hit(sb, b["cb"]) > 0]
+
+
+def sub_check(cues: list[tuple[float, float, str, float, list[str]]]) -> list[str]:
+    """Tự kiểm phụ đề trước khi gửi: đè chữ trên hình, cụm kết thúc bằng từ treo, cụm quá 2 dòng."""
+    bad = []
+    for a, b, c, _y, hits in cues:
+        if hits:
+            bad.append(f"{ts(a)} phụ đề \"{c}\" vẫn đè: {', '.join(hits)}")
+        ws = c.split()
+        if ws and _dangles(ws[-1]):
+            bad.append(f"{ts(a)} cụm \"{c}\" kết thúc bằng từ treo \"{ws[-1]}\"")
+        if math.ceil((_sub_font().getlength(c) + 12) / SUB_WRAP_W) > 2:
+            bad.append(f"{ts(a)} cụm \"{c}\" dài quá 2 dòng")
+    return bad
 
 
 def spec_lines(video: Path, spec_path: Path, noise: str = "", min_silence: float = 0.25) -> list[dict]:
@@ -400,25 +563,46 @@ def spec_lines(video: Path, spec_path: Path, noise: str = "", min_silence: float
     return from_spec(shots, sil, _media_dur(video))
 
 
+def long_sub_ass(A: list[dict], spec: dict) -> tuple[str, list]:
+    """Tệp ASS phụ đề video dài + danh sách cụm đã đặt chỗ (để tự kiểm)."""
+    scale = float(spec.get("width", 1920)) / LONG_CANVAS_W
+    boxes = overlay_boxes(spec)
+    lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {LONG_CANVAS_W}", f"PlayResY: {LONG_CANVAS_H}", "WrapStyle: 0", "",
+             "[V4+ Styles]",
+             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+             sub_style(SUB_MARGIN_V),
+             "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    placed = []
+    for r in A:
+        for a, b, c in line_cues(float(r["start"]), float(r["end"]), r["text"]):
+            yb, hits = place_cue(c, a, b, boxes, scale)
+            placed.append((a, b, c, yb, hits))
+            # \an2 + \pos: mép dưới phụ đề ở yb, căn giữa ngang, mọi thông số chữ giữ nguyên dòng Sub của Short
+            lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\an2\\pos({LONG_CANVAS_W // 2},{yb:.0f})}}{c}")
+    return "\n".join(lines) + "\n", placed
+
+
 def burn_long_subs(video: Path, spec_path: Path, out: Path) -> Path:
     """Trọng 19/12 (video Anthropic: "thêm sub y hệt sub của short ... bê công thức bạn lấy sub short y hệt vào video dài"):
     gắn phụ đề cho video dài bằng ĐÚNG công thức phụ đề Short: cùng mốc câu (spec_lines = align của Short), cùng cách chia
-    cụm và chia thời gian (line_cues), cùng kiểu chữ (sub_style), in bằng ffmpeg + libass như Short."""
+    cụm và chia thời gian (line_cues), cùng kiểu chữ (sub_style) trên cùng khung ngang 1080, in bằng ffmpeg + libass.
+    Tự né chữ trên hình (place_cue) và tự kiểm (sub_check) trước khi in; lỗi còn lại ghi ra <out>-sub-check.txt."""
     A = spec_lines(Path(video), Path(spec_path))
+    spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
+    text, placed = long_sub_ass(A, spec)
     ass = Path(out).with_suffix(".ass")
-    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "WrapStyle: 0", "",
-             "[V4+ Styles]",
-             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-             sub_style(LONG_SUB_MARGIN_V),
-             "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-    for r in A:
-        for a, b, c in line_cues(float(r["start"]), float(r["end"]), r["text"]):
-            lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{c}")
-    ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ass.write_text(text, encoding="utf-8")
+    bad = sub_check(placed)
+    moved = sum(1 for p in placed if p[3] != LONG_CANVAS_H - LONG_SUB_BOTTOM)
+    rep = Path(out).with_name(Path(out).stem + "-sub-check.txt")
+    rep.write_text("\n".join(bad) + ("\n" if bad else ""), encoding="utf-8")
+    print(f"KIỂM PHỤ ĐỀ: {len(placed)} cụm, {moved} cụm dời chỗ để né chữ trên hình, {len(bad)} lỗi còn lại", flush=True)
+    for x in bad:
+        print("  LỖI PHỤ ĐỀ:", x, flush=True)
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(video), "-vf", f"ass={ass}:fontsdir={FONTS}",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-c:a", "copy", "-movflags", "+faststart", str(out)], check=True)
-    print(f"Phụ đề kiểu Short: {len(A)} đoạn lời, {sum(1 for x in lines if x.startswith('Dialogue'))} cụm, ghi {out}", flush=True)
+    print(f"Phụ đề kiểu Short: {len(A)} đoạn lời, {len(placed)} cụm, ghi {out}", flush=True)
     return Path(out)
 
 

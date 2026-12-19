@@ -46,7 +46,44 @@ def test_from_spec_lay_moc_bang_phan_canh():
 def test_video_dai_dung_dung_cong_thuc_phu_de_short():
     # Trọng 19/12: phụ đề video dài "y hệt sub của short, không được khác chút nào"
     import short_cut as S
-    assert S.sub_style(S.SUB_MARGIN_V).replace(str(S.SUB_MARGIN_V), "M") == S.sub_style(S.LONG_SUB_MARGIN_V).replace(str(S.LONG_SUB_MARGIN_V), "M")
+    text, _ = S.long_sub_ass([{"start": 2.0, "end": 6.0, "text": "Bà Ba bán cơm sườn"}], {"width": 1920, "height": 1080, "shots": []})
+    assert S.sub_style(S.SUB_MARGIN_V) in text and "PlayResX: 1080" in text
     cues = S.line_cues(2.0, 6.0, "Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu.")
     assert [c for _, _, c in cues] == S.chunks("Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu.")
     assert cues[0][0] == 2.0 and abs(cues[-1][1] - 6.0) < 1e-9
+
+
+def test_cum_phu_de_khong_ket_thuc_bang_tu_treo():
+    """Trọng 19/12: phụ đề "lúc đó là VP of Safety &" bị cắt giữa ý. Không cụm nào được kết thúc bằng từ nối/ký hiệu treo."""
+    import short_cut as S
+    for t in ["Daniela, lúc đó là VP of Safety & Policy ở OpenAI, cũng rời đi cùng anh trai.",
+              "Bà Ba bán cơm sườn trước cổng khu công nghiệp từ 5 giờ tới 9 giờ sáng mỗi ngày",
+              "Anh ấy làm việc với những người giỏi nhất của ngành AI và của cả thung lũng Silicon"]:
+        cs = S.chunks(t)
+        assert " ".join(cs).split() == t.split()
+        for c in cs[:-1]:
+            assert not S._dangles(c.split()[-1]), c
+
+
+def test_phu_de_video_dai_ne_the_ten_va_tu_kiem():
+    """Trọng 19/12: phụ đề video dài đè thẻ "Daniela Amodei - VP Safety". Phụ đề phải tự né mọi chữ đang hiện trên hình
+    và bước tự kiểm (sub_check) không còn lỗi."""
+    import short_cut as S
+    spec = {"width": 1920, "height": 1080, "shots": [
+        {"start": 10, "dur": 8, "mg": [{"type": "chip", "text": "Daniela Amodei - VP Safety", "x": 0.52, "y": 0.88, "t": 11}]},
+        {"start": 18, "dur": 5, "mg": [{"type": "lower", "name": "Dario Amodei", "role": "CEO", "t": 18.2}]},
+        {"start": 23, "dur": 5, "mg": [{"type": "counter", "to": 61, "suffix": " tỷ đô", "x": 0.5, "y": 0.5, "t": 23.2}]}]}
+    A = [{"start": 10.5, "end": 15, "text": "Daniela, lúc đó là VP of Safety & Policy ở OpenAI, cũng rời đi cùng anh trai."},
+         {"start": 18.3, "end": 21, "text": "Dario Amodei là người sáng lập Anthropic năm 2021."},
+         {"start": 23.3, "end": 26, "text": "Định giá lúc đó đã lên tới 61 tỷ đô."}]
+    text, placed = S.long_sub_ass(A, spec)
+    assert S.sub_check(placed) == []
+    scale = 1920 / S.LONG_CANVAS_W
+    boxes = S.overlay_boxes(spec)
+    for a, b, c, yb, _ in placed:
+        sb = S._sub_box(c, yb)
+        for o in boxes:
+            if o["t0"] < b and o["t1"] > a:
+                assert S._hit(sb, tuple(v / scale for v in o["box"]), pad=0) == 0, (c, o["what"])
+    # cùng khung ngang 1080 và cùng dòng kiểu chữ của Short
+    assert "PlayResX: 1080" in text and S.sub_style(S.SUB_MARGIN_V) in text
