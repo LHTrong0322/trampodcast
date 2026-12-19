@@ -4316,10 +4316,10 @@
       "src": "google_flow_1712"
     },
     "prop_kdn_money_stack": {
-      "vi": "xấp tiền giấy nhỏ",
-      "en": "2D vector cartoon: money stack",
+      "vi": "xấp tiền Việt Nam (tờ 500 nghìn và 200 nghìn polymer) buộc thun",
+      "en": "2D vector cartoon: stack of Vietnamese dong banknotes",
       "vector": true,
-      "src": "google_flow_1712"
+      "src": "google_flow_1912"
     },
     "prop_kdn_warning_sign": {
       "vi": "biển cảnh báo",
