@@ -7,6 +7,7 @@ Bước này chạy bằng luật trong code + AI đang làm việc tự đọc 
 Hai lớp:
 1. AI (Claude, AG) viết prompt tay (vd prompt Flow): viết nháp, đọc lại theo CHECKLIST bên dưới, viết lại cho tốt hơn,
    rồi chạy lệnh dưới đây. Lệnh tự sửa những chỗ sửa được, in cảnh báo những chỗ phải sửa tay, ghi log trước/sau.
+   Nâng cấp nằm ở prompt, KHÔNG ở số lần vẽ: Flow mỗi prompt vẽ đúng 1 ảnh (Trọng 19/12, tiết kiệm credit Flow).
 2. Code tự sinh prompt (draw_cast.codex_draw, ai_image.generate): gọi upgrade_image() ngay trước khi gửi.
    Tắt khi cần: PROMPT_REVIEW=0.
 
@@ -44,6 +45,7 @@ CHECKLIST = {
         "Bố cục rõ ở khung nhỏ: 1 chủ thể chính, ở giữa, dáng to rõ, nền sạch (đạo cụ, nhân vật: nền trắng trơn hoặc trong suốt)?",
         "Có chữ mơ hồ (beautiful, nice, high quality, something...) thì đổi thành chi tiết cụ thể: chất liệu, màu, dáng, biểu cảm, góc nhìn?",
         "Đã thử nghĩ 1 cách viết tốt hơn chưa (thêm chi tiết kể chuyện, biểu cảm khớp nghĩa câu, đạo cụ nói lên ý) rồi mới chốt?",
+        "Flow: số ảnh mỗi lượt đang là 1 chưa (Outputs per prompt = 1)? Mỗi prompt bấm vẽ đúng 1 lần, không vẽ đôi để so (Trọng 19/12).",
     ],
     "giong": [
         "Lời dặn giọng (phong cách, tốc độ, cảm xúc) nằm ở style, KHÔNG lẫn vào câu đọc (không ngoặc, không 'Director', không 'đọc chậm')?",

@@ -36,7 +36,8 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
     "Luật đăng bài" (bình luận Telegram, caption không link...). Phiên chat nào chưa đọc repo (vd chat clone kịch bản) thì chưa được làm video.
 14. TỰ SOÁT VÀ NÂNG CẤP PROMPT TRƯỚC KHI GỬI (Trọng chốt 19/12: "nghĩ xong promt thì thêm bước review kĩ để tìm cách nâng cấp
     nó lên rồi mới gửi"): MỌI prompt (vẽ hình Flow/Codex/ai_image, câu gửi đọc giọng, prompt sinh khác) viết xong phải đọc lại theo
-    checklist, viết lại cho tốt hơn, chạy `prompt_review.py`, rồi mới gửi. Code vẽ tự soát sẵn. Xem mục 4 "TỰ SOÁT PROMPT" và mục 12.
+    checklist, viết lại cho tốt hơn, chạy `prompt_review.py`, rồi mới gửi. Code vẽ tự soát sẵn. Mỗi prompt chỉ vẽ ĐÚNG 1 ảnh trên Flow
+    (chỉnh số ảnh mỗi lượt về 1, không vẽ đôi để so) để không hết credit Flow. Xem mục 4 "TỰ SOÁT PROMPT" và mục 12.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -164,7 +165,10 @@ VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản th
      loại tiền, không chữ, bố cục, nền trắng để tách nền), in "CẦN SỬA TAY" cho chỗ phải nghĩ lại, in BẢN GỬI ĐI và ghi log trước/sau
      vào `qc/prompt-log/<tên video>.jsonl` (commit cùng hình để Trọng xem được). Mã thoát 1 = còn cảnh báo: sửa rồi chạy lại,
      hoặc ghi lý do giữ nguyên vào PHOI-HOP.
-  4. Dán BẢN GỬI ĐI vào Flow. Hình ra chưa đạt thì sửa prompt và soát lại từ bước 2, không bấm vẽ lại y nguyên.
+  4. Dán BẢN GỬI ĐI vào Flow và vẽ ĐÚNG 1 ẢNH (Trọng chốt 19/12: "chỉ tạo 1 ảnh chứ không phải double ảnh lên làm hết credit
+     ggflow nhanh"). Trước khi bấm vẽ, mở cài đặt của Flow, chỉnh số ảnh mỗi lượt (Outputs per prompt) về 1 nếu đang để 2 hoặc 4.
+     Mỗi prompt bấm vẽ 1 lần. Nâng cấp là ở PROMPT trước khi vẽ, không vẽ 2 bản để so, không vẽ lại chỉ để chọn bản đẹp hơn.
+     Chỉ vẽ lại khi hình hỏng thật (sai người, sai món, sai màu thân, có chữ lạ, méo): sửa prompt, soát lại từ bước 2, rồi vẽ lại 1 ảnh.
   Code tự vẽ (`draw_cast.codex_draw`, `ai_image.generate`) đã tự soát ngay trước khi gửi (log `assets/kit/logs/prompt-review.jsonl`,
   tắt: `PROMPT_REVIEW=0`). Prompt sinh khác (prompt gửi Gemini viết kịch bản, SEO, bot chấm...): cùng tinh thần, viết xong tự hỏi
   "mục tiêu rõ chưa, đủ luật repo chưa, định dạng đầu ra rõ chưa, có ví dụ chưa, cách nào ra kết quả tốt hơn" rồi viết lại mới dùng.
@@ -475,6 +479,7 @@ Bạn làm video cho kênh Smart Penguin Insights của tôi (Trọng). Repo: LH
 Trước khi làm: git pull, đọc QUY-TRINH-CHUNG.md theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file (không cần đọc hết) và làm đúng luật.
 Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (vd công cụ vẽ có sẵn): làm đúng thứ tự trong file.
 Mọi prompt (vẽ hình, đọc giọng) viết xong phải tự soát và nâng cấp (mục 4 "TỰ SOÁT PROMPT", prompt_review.py) rồi mới gửi.
+Flow: mỗi prompt chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
@@ -490,6 +495,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Video dài: bảng phân cảnh TAY `boards/<tên>.py` qua `board_long.py check` 0 lỗi, Trọng đã duyệt (Bước 2b) trước lượt dựng đầu tiên,
       dựng đúng bảng đã duyệt (`"board": true`).
 - [ ] Mọi prompt vẽ hình và câu gửi đọc giọng đã qua bước TỰ SOÁT PROMPT (mục 4, `prompt_review.py`), log trước/sau đã commit (Trọng 19/12).
+- [ ] Flow: mỗi prompt vẽ đúng 1 ảnh (số ảnh mỗi lượt = 1), không vẽ đôi hay vẽ lại chỉ để so (Trọng 19/12).
 - [ ] Không đọc câu "không phải lời khuyên đầu tư".
 - [ ] Không giọng phòng thủ (ví dụ minh hoạ, giả định, không đảm bảo...): nói thẳng con số (Trọng 15/12).
 - [ ] Mọi số liệu có nguồn + ngày kéo, đã kéo lại trước khi dựng.
