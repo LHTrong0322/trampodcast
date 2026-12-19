@@ -664,6 +664,12 @@ def main(argv: list[str]) -> int:
         print("LỖI:", e)
     for w in body_colors(board)[1]:
         print("CẢNH BÁO:", w)
+    try:   # Trọng 19/12: soát câu gửi đọc giọng trước khi thu (prompt_review.py, không tốn Gemini, không chặn dựng)
+        import prompt_review as PR
+        for w in PR.voice_warnings(spoken_lines(plan)):
+            print("CẢNH BÁO giọng:", w)
+    except Exception as ex:
+        print("CẢNH BÁO: soát câu đọc bỏ qua:", str(ex)[:120])
     if argv[0] == "check":
         print(f"{len(board)} cảnh, {len(err)} lỗi")
         return 1 if err else 0

@@ -34,6 +34,9 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
     riêng của từng AI (công cụ vẽ có sẵn, cách dựng quen tay). Bổ sung: mục 4 thêm luật ẢNH THẬT trước, không ảnh stock, và thứ tự nguồn vẽ
     ghi rõ cho mọi AI (Google Flow trên Chrome của Trọng trước, công cụ vẽ có sẵn trong app AI KHÔNG nằm trong chuỗi); Bước 7 thêm
     "Luật đăng bài" (bình luận Telegram, caption không link...). Phiên chat nào chưa đọc repo (vd chat clone kịch bản) thì chưa được làm video.
+14. TỰ SOÁT VÀ NÂNG CẤP PROMPT TRƯỚC KHI GỬI (Trọng chốt 19/12: "nghĩ xong promt thì thêm bước review kĩ để tìm cách nâng cấp
+    nó lên rồi mới gửi"): MỌI prompt (vẽ hình Flow/Codex/ai_image, câu gửi đọc giọng, prompt sinh khác) viết xong phải đọc lại theo
+    checklist, viết lại cho tốt hơn, chạy `prompt_review.py`, rồi mới gửi. Code vẽ tự soát sẵn. Xem mục 4 "TỰ SOÁT PROMPT" và mục 12.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -147,8 +150,24 @@ VIDEO DÀI từ 15/12: AI tự tay viết bảng phân cảnh theo vibe bản th
   tháng của Flow. Flow hết credit mới đến Codex (gói Plus), rồi Cloudflare/Vercel/Gemini theo `ai_image.py`. Flow không có API nên bot
   trên GitHub Actions vẫn đi theo chuỗi cũ. Công cụ vẽ có sẵn trong app AI (vd `image-generator` của Antigravity) KHÔNG nằm trong chuỗi:
   chỉ dùng khi Trọng nhắn OK cho lần đó.
+  Prompt viết xong KHÔNG gửi ngay: làm bước "TỰ SOÁT PROMPT" ngay dưới rồi mới dán vào Flow.
   Ảnh Flow rộng 512, có dấu sao Google ở góc dưới phải: phải xoá dấu sao, tách nền trong suốt, resize 768 rồi mới vào `assets/kit/props/`.
   Không dùng vidIQ để gen ảnh (tốn credit riêng của Trọng).
+- TỰ SOÁT PROMPT TRƯỚC KHI GỬI (Trọng chốt 19/12, cho Claude Code, Claude app, AG như nhau; không tốn lượt Gemini):
+  1. Viết nháp prompt.
+  2. Đọc lại theo checklist (in đầy đủ khi chạy lệnh ở bước 3): đúng cảnh kịch bản, đúng style bản thử 1, penguin nhiều màu có ghi
+     `BODY FEATHER COLOR`, nhân vật nhất quán giữa các cảnh (cùng màu, cùng món đặc trưng, kèm ảnh mẫu), tiền đúng bối cảnh (chuyện Việt
+     là tiền polymer VND 500k/200k, chuyện Mỹ là đô), không chữ lạ, 1 chủ thể rõ ở khung nhỏ, không chữ mơ hồ. Tự hỏi "có cách viết nào
+     tốt hơn không" (biểu cảm khớp nghĩa câu, đạo cụ nói lên ý, chi tiết kể chuyện) rồi VIẾT LẠI.
+  3. Chạy `python3 prompt_review.py hinh "<prompt>" --kind prop|person|set --body "<màu>" --currency VND --tool flow --tag <tên video>`
+     (nhiều prompt: `python3 prompt_review.py file prompts.json --tag <tên video>`). Lệnh tự sửa chỗ sửa được (gạch dài, màu thân,
+     loại tiền, không chữ, bố cục, nền trắng để tách nền), in "CẦN SỬA TAY" cho chỗ phải nghĩ lại, in BẢN GỬI ĐI và ghi log trước/sau
+     vào `qc/prompt-log/<tên video>.jsonl` (commit cùng hình để Trọng xem được). Mã thoát 1 = còn cảnh báo: sửa rồi chạy lại,
+     hoặc ghi lý do giữ nguyên vào PHOI-HOP.
+  4. Dán BẢN GỬI ĐI vào Flow. Hình ra chưa đạt thì sửa prompt và soát lại từ bước 2, không bấm vẽ lại y nguyên.
+  Code tự vẽ (`draw_cast.codex_draw`, `ai_image.generate`) đã tự soát ngay trước khi gửi (log `assets/kit/logs/prompt-review.jsonl`,
+  tắt: `PROMPT_REVIEW=0`). Prompt sinh khác (prompt gửi Gemini viết kịch bản, SEO, bot chấm...): cùng tinh thần, viết xong tự hỏi
+  "mục tiêu rõ chưa, đủ luật repo chưa, định dạng đầu ra rõ chưa, có ví dụ chưa, cách nào ra kết quả tốt hơn" rồi viết lại mới dùng.
 - Bộ `pudgy_*` (38 penguin vector kiểu NFT, cờ `person` trong `kit.json`): bot đạo diễn thấy mô tả có câu "dùng khi nói ..." để chọn đúng con
   theo câu đang đọc (vd thợ lặn cho mua đáy, thẩm phán cho SEC, cướp biển cho hack). Mỗi video tối đa 2 đến 3 con. Con ghi "chỉ dùng khi nói"
   (CEO NVIDIA, Buffett) chỉ dùng khi lời đọc nhắc đúng người đó. Thêm con mới thì viết luôn câu "dùng khi nói ..." vào `vi` trong `kit.json`.
@@ -322,6 +341,9 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 
 ### Bước 6: Bản chính giọng Gemini Ludo (CHỈ khi Trọng nhắn "duyệt nháp")
 1. Kiểm key trước: chạy workflow `key-check.yml` (báo Telegram key nào còn lượt TTS + text).
+   Soát câu gửi đọc giọng trước (Trọng 19/12): `python3 board_long.py check ...` in dòng "CẢNH BÁO giọng" (lời dặn lẫn trong câu đọc,
+   chữ nước ngoài lạ, câu quá 45 từ, tên phần đọc một mình, giọng phòng thủ). Sửa được thì sửa trước khi thu (đổi chữ đã duyệt phải
+   hỏi Trọng); 1 câu lẻ: `python3 prompt_review.py giong "<câu>"`. Lời dặn giọng chỉ nằm ở style (speechMetadata), không nằm trong câu đọc.
 2. Khung `drafts/<ten>-approved/` phải GIỮ NGUYÊN như bản nháp Trọng đã xem. Muốn sửa khung thì chạy NHÁP lại,
    Trọng xem lại, rồi mới chạy bản chính.
 3. Bỏ `"draft"` trong dung.json (giữ `"board": true` và `"storyboard_ok"`), đổi note: `"BẢN CHÍNH giọng Ludo: <mô tả>, Trọng duyệt nháp <dd/mm>"`. Commit, push, theo dõi.
@@ -452,6 +474,7 @@ phụ đề mềm `.srt`, âm lượng chuẩn -16 LUFS). Là PHÒNG THÍ NGHI�
 Bạn làm video cho kênh Smart Penguin Insights của tôi (Trọng). Repo: LHTrong0322/trampodcast.
 Trước khi làm: git pull, đọc QUY-TRINH-CHUNG.md theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file (không cần đọc hết) và làm đúng luật.
 Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (vd công cụ vẽ có sẵn): làm đúng thứ tự trong file.
+Mọi prompt (vẽ hình, đọc giọng) viết xong phải tự soát và nâng cấp (mục 4 "TỰ SOÁT PROMPT", prompt_review.py) rồi mới gửi.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
@@ -466,6 +489,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Video dài: lời hứa trong 15 giây đầu, lời chào 1 câu sau lời hứa.
 - [ ] Video dài: bảng phân cảnh TAY `boards/<tên>.py` qua `board_long.py check` 0 lỗi, Trọng đã duyệt (Bước 2b) trước lượt dựng đầu tiên,
       dựng đúng bảng đã duyệt (`"board": true`).
+- [ ] Mọi prompt vẽ hình và câu gửi đọc giọng đã qua bước TỰ SOÁT PROMPT (mục 4, `prompt_review.py`), log trước/sau đã commit (Trọng 19/12).
 - [ ] Không đọc câu "không phải lời khuyên đầu tư".
 - [ ] Không giọng phòng thủ (ví dụ minh hoạ, giả định, không đảm bảo...): nói thẳng con số (Trọng 15/12).
 - [ ] Mọi số liệu có nguồn + ngày kéo, đã kéo lại trước khi dựng.
@@ -510,6 +534,16 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 3. Kế hoạch đăng: `scripts/posts/<tag>.json` (khối `youtube`: `publish_at` UTC, `playlist`, `title`, `description` có mục lục,
    `tags`, `thumb`, `comment_at`) và `<tag>-s1.json` (thêm khối `facebook`; mô tả YouTube dùng `{LONG_URL}` để tự điền link video dài).
    Trạng thái sau khi đăng: `scripts/posts/<tag>.state.json`.
+
+### Tự soát prompt (`prompt_review.py`, Trọng 19/12)
+- `review_image(prompt, ctx)` và `review_voice(text, style, ctx)`: luật thuần code, không gọi AI. Trả `fixes` (đã tự sửa), `warnings`
+  (phải sửa tay), `after` (bản gửi đi), điểm trước/sau. `CHECKLIST` là bộ câu hỏi AI tự hỏi khi đọc lại.
+- ctx ảnh: `kind` (prop, person, set, thumb, news), `body` (màu thân), `currency` (VND, USD), `tool` ("flow": nền trắng trơn),
+  `locked` (vẽ theo ảnh mẫu nhân vật có sẵn: không chêm màu, nét). Prompt "Keep the character ... EXACTLY the same" tự coi là locked.
+- Gắn sẵn: `draw_cast.codex_draw` (mọi món `draw_kit`/`draw_cast` vẽ qua Codex), `ai_image.generate` (tin nóng, insight, ảnh bìa: chỉ
+  thêm câu không chữ và bỏ gạch dài khi chưa ghi loại), `board_long.py check` (cảnh báo câu đọc, không chặn dựng). Lỗi trong bước soát
+  không bao giờ làm hỏng lượt vẽ: giữ prompt cũ. Tắt: `PROMPT_REVIEW=0`. Test: `tests/test_prompt_review.py`.
+- Chữ nước ngoài được phép đọc: `VOICE_OK` trong file (thêm khi Trọng OK một thuật ngữ mới).
 
 ### Bot chọn highlight cắt Short
 - `highlight_bot.py`: Gemini đóng vai khán giả khó tính, đọc lời đã duyệt đánh số từng câu, chọn tối đa 3 Short (khoảng câu,

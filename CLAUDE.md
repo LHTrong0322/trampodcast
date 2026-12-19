@@ -14,6 +14,8 @@ Các mục dưới đây chỉ áp dụng cho phiên code có Trọng (sửa cod
 - Tuyệt đối không dùng dấu gạch dài (em dash, en dash) ở bất cứ đâu: code, comment, commit message, text video, caption. Dùng dấu phẩy hoặc dấu hai chấm.
 - Luật và quy trình làm video DÙNG CHUNG với Antigravity nằm ở `QUY-TRINH-CHUNG.md` (nguồn luật duy nhất, thắng HANDOFF.md khi lệch).
   Đầu mỗi phiên làm video: đọc theo bảng "ĐỌC GÌ, KHI NÀO" ở đầu file đó (không đọc hết mọi file). Luật mới Trọng chốt thì sửa ngay file đó.
+- Mọi prompt (vẽ hình Flow/Codex, câu gửi đọc giọng, prompt sinh khác) viết xong phải tự soát và nâng cấp rồi mới gửi
+  (Trọng 19/12): `QUY-TRINH-CHUNG.md` mục 4 "TỰ SOÁT PROMPT", lệnh `python3 prompt_review.py`.
 - Lịch sử quyết định cũ nằm ở `HANDOFF.md`: đọc khi cần bối cảnh.
 
 ## 2. Quy trình code: bộ agent-skills (addyosmani/agent-skills)

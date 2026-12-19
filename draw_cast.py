@@ -98,6 +98,14 @@ def codex_draw(job: dict, logdir: Path) -> bool:
     work = Path(tempfile.mkdtemp(prefix="cast-"))
     shutil.copy(job["ref"], work / "ref.png")
     out = work / "out.png"
+    try:   # Trọng 19/12: soát và nâng cấp prompt trước khi gửi (prompt_review.py, không tốn lượt Gemini; tắt: PROMPT_REVIEW=0)
+        import prompt_review as PR
+        entry = job.get("entry") or {}
+        kind = "person" if entry.get("person") or job.get("kind") == "cameos" else job.get("kind")
+        job["prompt"] = PR.upgrade_image(job["prompt"], {"kind": kind, "body": entry.get("body")},
+                                         logdir / "prompt-review.jsonl", job.get("id", ""))
+    except Exception as ex:
+        print("   ! soát prompt bỏ qua:", str(ex)[:120], flush=True)
     ask = (f"Generate ONE image with your image generation tool, size {job['size']}. {job['prompt']}\n"
            f"Save the final image as {out}. Do nothing else.")
     t0 = time.time()

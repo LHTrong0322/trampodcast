@@ -165,6 +165,12 @@ def generate(prompt: str, ref: bytes | None = None, cfg: dict | None = None, gem
         return None
     order = list(ic.get("mascot_providers" if ref is not None else "image_providers")
                  or (DEFAULT_MASCOT_PROVIDERS if ref is not None else DEFAULT_PROVIDERS))
+    try:   # Trọng 19/12: soát và nâng cấp prompt trước khi gửi (prompt_review.py, không gọi AI; tắt: PROMPT_REVIEW=0)
+        import prompt_review as PR
+        prompt = PR.upgrade_image(prompt, {"kind": (cfg or {}).get("prompt_kind"), "locked": ref is not None},
+                                   tag="ai_image")
+    except Exception as ex:
+        _log(f"   ! soát prompt bỏ qua: {str(ex)[:120]}")
     for name in order:
         if name in _DEAD:
             continue
