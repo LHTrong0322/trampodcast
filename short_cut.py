@@ -36,6 +36,7 @@ FONTS = ROOT / "fonts"
 W, H = 1080, 1920
 
 # Bố cục khung Short (Trọng 12/12): phụ đề ở TRÊN, logo kênh ngay DƯỚI phụ đề, cả cụm nhích lên khỏi vùng nút của app.
+SUB_WRAP_W = 1080 - 140   # bề ngang 1 dòng phụ đề của Short (khung 1080, MarginL 70 + MarginR 70)
 SUB_MARGIN_V = 1430   # mép trên dòng phụ đề (phụ đề ép 1 dòng, khoảng 1430 đến 1510)
 BRAND_Y = 1528        # mép trên thanh logo
 NEXT_MARGIN_V = 200   # dòng "XEM PHẦN 2" ở đáy, 3,5 giây cuối
@@ -274,13 +275,16 @@ def _fix_dangling(out: list[list[str]]) -> list[list[str]]:
 
 
 def _split_point(c: list[str]) -> int:
-    """Chỗ tách đôi cụm dài: gần giữa nhất mà nửa trái không kết thúc bằng từ treo."""
-    h = len(c) // 2
-    for d in range(len(c)):
-        for k in (h - d, h + d):
-            if 1 <= k < len(c) and not _dangles(c[k - 1]):
-                return k
-    return h
+    """Chỗ tách cụm dài: 2 nửa cân bề ngang, ưu tiên ngay sau dấu câu, nửa trái không kết thúc bằng từ treo."""
+    best, best_k = None, len(c) // 2
+    for k in range(1, len(c)):
+        if _dangles(c[k - 1]):
+            continue
+        wl = _sub_font().getlength(" ".join(c[:k])); wr = _sub_font().getlength(" ".join(c[k:]))
+        score = abs(wl - wr) - (250 if re.search(r"[,.:;?!]$", c[k - 1]) else 0)
+        if best is None or score < best:
+            best, best_k = score, k
+    return best_k
 
 
 def chunks(text: str, n: int = 7) -> list[str]:
@@ -298,11 +302,16 @@ def chunks(text: str, n: int = 7) -> list[str]:
             out.append(cur)
     out = _fix_dangling(out)
     res = []
-    for c in out:
-        if len(c) >= 4 and _sub_font().getlength(" ".join(c)) > 1350:
-            k = _split_point(c); res += [" ".join(c[:k]), " ".join(c[k:])]
+
+    def fit(c: list[str]):
+        # Trọng 19/12: cụm phải vừa ĐÚNG 1 dòng (bề ngang dòng của Short, 940 trên khung 1080). Trước đây ngưỡng 1350
+        # lớn hơn bề ngang dòng nên libass tự gãy thành 2 dòng: Short đè logo, video dài đè số/nhãn trên hình.
+        if len(c) >= 2 and _sub_font().getlength(" ".join(c)) + 12 > SUB_WRAP_W:
+            k = _split_point(c); fit(c[:k]); fit(c[k:])
         else:
             res.append(" ".join(c))
+    for c in out:
+        fit(c)
     return res
 
 
@@ -428,7 +437,6 @@ class Cutter:
 LONG_CANVAS_W, LONG_CANVAS_H = 1080, 608
 LONG_SUB_BOTTOM = 20      # khoảng cách mép dưới phụ đề tới đáy khung (đơn vị khung 1080x608)
 SUB_LINE_H = 80           # cao 1 dòng chữ 64 kèm viền 6 (đơn vị khung)
-SUB_WRAP_W = 1080 - 140   # bề ngang dòng của Short (MarginL 70 + MarginR 70)
 _OVF: dict = {}
 
 
@@ -520,9 +528,11 @@ def place_cue(text: str, t0: float, t1: float, boxes: list[dict], scale: float) 
     ngay trên vật đè, sát đỉnh khung. Trả (y_bottom, các vật vẫn đè nếu không chỗ nào trống)."""
     live = [dict(b, cb=tuple(v / scale for v in b["box"])) for b in boxes if b["t0"] < t1 - 0.05 and b["t1"] > t0 + 0.05]
     tries = [LONG_CANVAS_H - LONG_SUB_BOTTOM]
-    for b in sorted(live, key=lambda b: -b["cb"][1]):
-        tries.append(b["cb"][1] - 10)
     h = _sub_box(text, 0)[3] - _sub_box(text, 0)[1]
+    for b in sorted(live, key=lambda b: -b["cb"][1]):
+        tries.append(b["cb"][1] - 10)          # ngay trên vật đè
+    for b in sorted(live, key=lambda b: -b["cb"][3]):
+        tries.append(b["cb"][3] + 10 + h)      # ngay dưới vật đè
     tries.append(LONG_SUB_BOTTOM + h)
     best, best_hit = tries[0], None
     for yb in tries:

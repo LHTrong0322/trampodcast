@@ -87,3 +87,12 @@ def test_phu_de_video_dai_ne_the_ten_va_tu_kiem():
                 assert S._hit(sb, tuple(v / scale for v in o["box"]), pad=0) == 0, (c, o["what"])
     # cùng khung ngang 1080 và cùng dòng kiểu chữ của Short
     assert "PlayResX: 1080" in text and S.sub_style(S.SUB_MARGIN_V) in text
+
+
+def test_moi_cum_phu_de_vua_1_dong():
+    """Trọng 19/12: cụm phụ đề gãy 2 dòng thì đè số/nhãn (video dài) và đè logo (Short). Mọi cụm phải vừa 1 dòng."""
+    import short_cut as S
+    for t in ["giá pha loãng hơn 2,3 nghìn tỷ đô la.", "Top 1 App Store, vượt qua cả ChatGPT.",
+              "Phần 2: Đánh thẳng điểm mù ChatGPT", "Daniela, lúc đó là VP of Safety & Policy ở OpenAI, cũng rời đi cùng anh trai."]:
+        for c in S.chunks(t):
+            assert S._sub_font().getlength(c) + 12 <= S.SUB_WRAP_W, c
