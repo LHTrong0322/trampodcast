@@ -1,0 +1,65 @@
+name: "Gửi lại video của một lượt dựng vào Telegram"
+
+# Trọng 19/12 ("oke nếu đã xong sao chưa thấy gửi lên telegram"): lượt dựng xong mà bước gửi Telegram hỏng
+# (vd đứt kết nối) thì video vẫn nằm trong artifact của run đó. Lệnh này lấy lại đúng file đó và gửi vào Telegram,
+# không dựng lại, không tốn lượt Gemini, không đăng gì lên mạng xã hội. Chỉ chạy tay.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "id của run dựng (vd 50464200284)"
+        required: true
+      artifact:
+        description: "tên artifact chứa video"
+        required: false
+        default: "dialogue-video"
+      caption:
+        description: "chú thích gửi kèm"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  resend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài thư viện + ffmpeg
+        run: |
+          pip install -q requests feedparser pyyaml beautifulsoup4
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Lấy video từ artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.inputs.run_id }}
+          ART: ${{ github.event.inputs.artifact }}
+        run: |
+          RUN_ID="$(echo "$RUN_ID" | tr -cd '0-9')"
+          mkdir -p got
+          gh run download "$RUN_ID" -n "$ART" -D got -R "${{ github.repository }}"
+          find got -name '*.mp4' | head -20
+      - name: Gửi Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CAP: ${{ github.event.inputs.caption }}
+          RUN_ID: ${{ github.event.inputs.run_id }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import insight_publish as PB
+          vids = sorted(Path("got").rglob("*.mp4"))
+          if not vids:
+              raise SystemExit("Không thấy file mp4 trong artifact")
+          cap = (os.environ.get("CAP") or "").strip() or f"🎬 Gửi lại video của lượt dựng {os.environ['RUN_ID']}"
+          for k, v in enumerate(vids, 1):
+              PB.tg_video(v, cap if len(vids) == 1 else f"{cap}\n({k}/{len(vids)})")
+          PY
