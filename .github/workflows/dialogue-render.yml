@@ -358,6 +358,12 @@ jobs:
       - name: Báo lỗi vào Telegram
         if: failure()
         run: |
+          # Trọng 19/12: lượt dừng có chủ đích (vd soát kho giọng) báo "xong" kèm kết quả, không báo "bị lỗi"
+          if [ -f out/dung-co-chu-dich.txt ]; then
+            text="$(head -c 3500 out/dung-co-chu-dich.txt)"
+          else
+            text="⚠️ Dựng khuôn đối thoại bị lỗi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⚠️ Dựng khuôn đối thoại bị lỗi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+            --data-urlencode "text=${text}" || true

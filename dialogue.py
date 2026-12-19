@@ -894,6 +894,11 @@ def speak_lines(plan: dict, cast: dict, outdir: Path, gap: float = GAP,
         bad = audit_voice_cache(lines, batches, L, reread=req.get("reread"))
         print(f"🔎 SOÁT KHO XONG: {len(bad)} file giọng hỏng đã bỏ khỏi kho" + "".join(f"\n   - {b}" for b in bad), flush=True)
         if req.get("voice_audit"):
+            # Trọng 19/12: lượt chỉ soát kho dừng có chủ đích, workflow đọc file này để báo "soát xong" thay vì "bị lỗi"
+            Path("out").mkdir(exist_ok=True)
+            Path("out/dung-co-chu-dich.txt").write_text(
+                f"🔎 Soát kho giọng xong (chưa dựng video, không tốn lượt Gemini): {len(bad)} chỗ hỏng đã bỏ khỏi kho để đọc lại"
+                + "".join(f"\n- {b}" for b in bad), encoding="utf-8")
             raise SystemExit(f"SOÁT KHO GIỌNG (chưa dựng, không tốn lượt Gemini): {len(bad)} chỗ hỏng: " + "; ".join(bad)[:1500])
         batches = _plan_batches(lines, cast, L)   # câu vừa bỏ khỏi kho thì chia cụm lại như câu chưa đọc
     res, failed = {}, []   # câu số i -> (giọng kèm khoảng nghỉ, độ dài, độ mở miệng, mốc chữ)

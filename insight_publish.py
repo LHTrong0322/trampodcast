@@ -452,14 +452,25 @@ def tg_text(text: str):
                                                               "disable_web_page_preview": "true"})
 
 
-def _tg_send_video(api: str, chat: str, path: Path, caption: str) -> bool:
-    with open(path, "rb") as f:
-        r = requests.post(f"{api}/sendVideo", timeout=600,
-                          data={"chat_id": chat, "caption": caption[:1000], "supports_streaming": "true"},
-                          files={"video": (path.name, f, "video/mp4")})
-    if not r.ok:
-        log(f"   ! Telegram sendVideo lỗi: {r.text[:200]}")
-    return r.ok
+def _tg_send_video(api: str, chat: str, path: Path, caption: str, tries: int = 3) -> bool:
+    """Trọng 19/12 (bà Ba lượt 11 dựng xong mà báo lỗi): Telegram đứt kết nối giữa lúc tải video lên
+    (RemoteDisconnected), lỗi văng ra làm hỏng cả bước gửi, video không tới và cũng không có tin báo link.
+    Giờ gửi lại tối đa 3 lần, đứt mạng cũng chỉ tính là 1 lần hỏng; hỏng cả 3 thì trả False để tg_video gửi link GitHub."""
+    import time
+    for k in range(tries):
+        try:
+            with open(path, "rb") as f:
+                r = requests.post(f"{api}/sendVideo", timeout=600,
+                                  data={"chat_id": chat, "caption": caption[:1000], "supports_streaming": "true"},
+                                  files={"video": (path.name, f, "video/mp4")})
+            if r.ok:
+                return True
+            log(f"   ! Telegram sendVideo lỗi (lần {k + 1}/{tries}): {r.text[:200]}")
+        except requests.RequestException as e:
+            log(f"   ! Telegram sendVideo đứt kết nối (lần {k + 1}/{tries}): {str(e)[:200]}")
+        if k + 1 < tries:
+            time.sleep(20 * (k + 1))
+    return False
 
 
 def _gh_run_url() -> str:
