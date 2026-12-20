@@ -156,7 +156,6 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
     b1s = d1.textbbox((0, 0), kicker, font=f_sub)
     d1.text(((W - (b1s[2] - b1s[0])) // 2, int(102 * S)), kicker, font=f_sub, fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(8, 12, 24, 255))
     d1.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
-    d1.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
     save_jpg(im1, f"{tag}-thumb-1.jpg")
 
     # 2. Twist + mũi tên tăng trưởng + nhãn stat
@@ -184,7 +183,6 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
     d2.text(((W - (b2[2] - b2[0])) // 2, int(20 * S)), title, font=f_huge, fill=(255, 255, 255, 255), stroke_width=8, stroke_fill=(8, 12, 24, 255))
     d2.text(((W - (b1s[2] - b1s[0])) // 2, int(102 * S)), kicker, font=f_sub, fill=(250, 204, 21, 255), stroke_width=5, stroke_fill=(8, 12, 24, 255))
     d2.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
-    d2.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
     save_jpg(im2, f"{tag}-thumb-2.jpg")
 
     # 3. Khung trích giữa video + 2 nhân vật đứng hai bên
@@ -205,7 +203,6 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
     d3.text((int(38 * S), int(72 * S)), title, font=f_huge, fill=(255, 255, 255, 255), stroke_width=6, stroke_fill=(10, 14, 28, 255))
     d3.text((int(38 * S), int(146 * S)), kicker, font=f_sub, fill=(250, 204, 21, 255), stroke_width=4, stroke_fill=(10, 14, 28, 255))
     d3.text((int(36 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 230))
-    d3.text((int(1110 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 230))
     save_jpg(im3, f"{tag}-thumb-3.jpg")
 
     # 4. Trọng 19/12 (bà Ba): so sánh 2 con số khổng lồ trên nền split-screen, mỗi bên 1 nhãn (thumb_vs)
@@ -225,7 +222,6 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
             d4.text((W // 2, int(62 * S)), head4, font=f_h4, fill=(250, 204, 21, 255), anchor="mm",
                     stroke_width=8, stroke_fill=(8, 12, 24, 255))
             d4.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
-            d4.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
         anton = Path("fonts/Anton-Regular.ttf")
         f_num = ImageFont.truetype(str(anton), int(H * 0.20)) if anton.exists() else _font(int(H * 0.20))
         bvp = Path("fonts/BeVietnamPro-ExtraBold.ttf")
@@ -301,7 +297,6 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
                            stroke_width=8, stroke_fill=(8, 12, 24, 255))
                     y += int(size * 1.12)
                 d.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
-                d.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
                 save_jpg(im, f"{tag}-thumb-{variant}.jpg")
     if mid_jpg and mid_jpg.exists():
         mid_jpg.unlink(missing_ok=True)
