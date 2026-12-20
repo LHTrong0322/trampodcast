@@ -437,6 +437,22 @@ def comments():
                     _tg(f"🖼 Máy không gắn được ảnh bìa mới cho https://youtu.be/{st['yt_id']} sau 3 lần, đổi tay trong YouTube Studio nhé")
             except Exception as ex:
                 print("YOUTUBE ẢNH BÌA lỗi:", str(ex)[:150])
+        # Trọng 20/12: bìa Facebook đồng bộ với bìa YouTube. facebook.thumb_late = ảnh trong repo, đổi sang file khác thì máy gắn lại.
+        fl = (plan.get("facebook") or {}).get("thumb_late")
+        if st.get("fb_id") and fl and st.get("fb_thumb_late_done") != fl and Path(fl).exists() and st.get("fb_thumb_late_tries", 0) < 3:
+            st["fb_thumb_late_tries"] = st.get("fb_thumb_late_tries", 0) + 1
+            try:
+                with open(fl, "rb") as fh:
+                    r = requests.post(f"https://graph.facebook.com/{FB}/{st['fb_id']}/thumbnails",
+                                      params={"access_token": os.environ["FB_PAGE_TOKEN"].strip(), "is_preferred": "true"},
+                                      files={"source": (Path(fl).name, fh, "image/png" if fl.endswith(".png") else "image/jpeg")}, timeout=120)
+                if r.ok:
+                    st["fb_thumb_late_done"], st["fb_thumb_late_tries"] = fl, 0
+                print("FACEBOOK ẢNH BÌA MỚI:", st["fb_id"], fl, "đã gắn" if r.ok else f"LỖI {r.status_code} {r.text[:200]}")
+            except Exception as ex:
+                print("FACEBOOK ẢNH BÌA lỗi:", type(ex).__name__)   # không in ex: có thể kèm token trong URL
+            if st["fb_thumb_late_tries"] >= 3:
+                _tg(f"🖼 Máy không gắn được ảnh bìa Facebook cho {plan.get('tag', '')} sau 3 lần, đổi tay trong Meta Business Suite nhé")
         sp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
