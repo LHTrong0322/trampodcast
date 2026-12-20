@@ -5,5 +5,7 @@
  "fb_caption_clean": true,
  "thumb_late_tries": 0,
  "thumb_late_done": "scripts/posts/thumbs/bi-quyet-1512-s06.jpg",
- "tiktok_vidiq_post": "409a7e97-eca6-4f7e-92b7-4b7bdb1d9133"
+ "tiktok_vidiq_post": "409a7e97-eca6-4f7e-92b7-4b7bdb1d9133",
+ "fb_thumb_late_tries": 0,
+ "fb_thumb_late_done": "scripts/posts/thumbs/bi-quyet-1512-s06.jpg"
 }

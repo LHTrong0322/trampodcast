@@ -7,5 +7,7 @@
   "facebook"
  ],
  "fb_caption_clean": true,
- "asr_removed": true
+ "asr_removed": true,
+ "fb_thumb_late_tries": 0,
+ "fb_thumb_late_done": "assets/posts/20261121-1615/short1-cover.jpg"
 }
