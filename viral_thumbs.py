@@ -236,6 +236,73 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
                     d4.text((int(W * x), int(H * y)), txt, font=fnt, fill=col, anchor="mm",
                             stroke_width=max(6, fnt.size // 14), stroke_fill=(20, 16, 30))
         save_jpg(im4, f"{tag}-thumb-4.jpg")
+    # 5, 6. Trọng 20/12 (Anthropic: "ảnh bìa quá chán, cần 2 logo thay vì nhân vật ... logo phải to hơn"):
+    # 2 logo thật đối đầu chiếm phần lớn khung (thumb_logos: [{logo, label}], bên phải là bên thắng, to hơn, có hào quang),
+    # tiêu đề riêng thumb_logo_title. Mẫu 5 chỉ có logo, mẫu 6 thêm nhân vật nhỏ hơn logo đứng cạnh.
+    lg = [x for x in (plan.get("thumb_logos") or []) if isinstance(x, dict) and x.get("logo")][:2]
+    if len(lg) == 2:
+        paths = [Path("assets/logos/hd") / f"{str(x['logo']).upper()}.png" for x in lg]
+        paths = [p if p.exists() else Path("assets/logos") / p.name for p in paths]
+        if all(p.exists() for p in paths):
+            head = str(plan.get("thumb_logo_title") or plan.get("thumb_vs_title") or title).strip().upper()
+            base = Image.composite(r_im, l_im, mask)
+            base = ImageEnhance.Brightness(base).enhance(0.55)
+            base = _scrim(base)
+            for variant, with_chars in ((5, False), (6, True)):
+                im = base.copy()
+                sizes = (int(H * 0.40), int(H * 0.50))       # bên phải (bên thắng) to hơn
+                centers = ((int(W * 0.27), int(H * 0.60)), (int(W * 0.72), int(H * 0.58)))
+                if with_chars:
+                    for chp, (cx, cy), sz, flip in ((ch_l, centers[0], sizes[0], False), (ch_r, centers[1], sizes[1], True)):
+                        if not chp:
+                            continue
+                        c = Image.open(chp).convert("RGBA")
+                        c.thumbnail((int(sz * 0.62), int(sz * 0.62)), Image.Resampling.LANCZOS)
+                        x = cx + sz // 2 - c.width // 3 if flip else cx - sz // 2 - c.width + c.width // 3
+                        im.alpha_composite(c, (max(0, min(W - c.width, x)), H - c.height - int(H * 0.06)))
+                for k, (pth, (cx, cy), sz) in enumerate(zip(paths, centers, sizes)):
+                    lo = Image.open(pth).convert("RGBA").resize((sz, sz), Image.Resampling.LANCZOS)
+                    if k == 0:
+                        lo = Image.merge("RGBA", (*ImageEnhance.Color(lo.convert("RGB")).enhance(0.55).split(), lo.split()[3]))
+                    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                    gc = (250, 204, 21, 210) if k == 1 else (0, 0, 0, 150)
+                    ImageDraw.Draw(glow).rounded_rectangle((cx - sz // 2 - 26, cy - sz // 2 - 26, cx + sz // 2 + 26, cy + sz // 2 + 26),
+                                                           radius=int(sz * 0.26), fill=gc)
+                    im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(28)))
+                    im.alpha_composite(lo, (cx - sz // 2, cy - sz // 2))
+                    lab = str(lg[k].get("label") or "").upper()
+                    if lab:
+                        d = ImageDraw.Draw(im)
+                        fl = _font(int(30 * S))
+                        d.text((cx, cy + sz // 2 + int(36 * S) // 2 + 8), lab, font=fl, anchor="mm", fill=(255, 255, 255, 255) if k else (203, 213, 225, 255),
+                               stroke_width=6, stroke_fill=(8, 12, 24, 255))
+                d = ImageDraw.Draw(im)
+                vx, vy, vr = int(W * 0.495), int(H * 0.58), int(58 * S)
+                d.ellipse((vx - vr, vy - vr, vx + vr, vy + vr), fill=(239, 68, 68, 255), outline=(255, 255, 255, 255), width=int(5 * S))
+                d.text((vx, vy), "VS", font=_font(int(40 * S)), anchor="mm", fill=(255, 255, 255, 255))
+                # tiêu đề: tối đa 2 dòng, tự thu cỡ cho vừa khung
+                words, size = head.split(), int(60 * S)
+                while True:
+                    f_h = _font(size)
+                    lines, cur = [], ""
+                    for w_ in words:
+                        t = (cur + " " + w_).strip()
+                        if d.textbbox((0, 0), t, font=f_h)[2] <= W * 0.92 or not cur:
+                            cur = t
+                        else:
+                            lines.append(cur); cur = w_
+                    lines.append(cur)
+                    if len(lines) <= 2 or size < 40:
+                        break
+                    size -= 4
+                y = int(24 * S)
+                for i_, ln in enumerate(lines[:2]):
+                    d.text((W // 2, y), ln, font=f_h, anchor="mt", fill=(250, 204, 21, 255) if i_ == 0 else (255, 255, 255, 255),
+                           stroke_width=8, stroke_fill=(8, 12, 24, 255))
+                    y += int(size * 1.12)
+                d.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
+                d.text((int(1115 * S), int(678 * S)), "@Trong0322", font=f_brand, fill=(226, 232, 240, 235))
+                save_jpg(im, f"{tag}-thumb-{variant}.jpg")
     if mid_jpg and mid_jpg.exists():
         mid_jpg.unlink(missing_ok=True)
     return results
