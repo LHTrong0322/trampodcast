@@ -123,7 +123,7 @@ SHOTS = [
         [C("pudgy_v_trump_young", 0.80, 0.80, anim="right")],
         props=[P("prop_trump_handshake_deal", 0.34, 0.30, 0.22)],
         mg=[
-            logo("HYATT", 0.20, 0.22, 0.12),
+            chip("HYATT", 0.20, 0.22, at="Hyatt", color=INK, light=True),
             chip("Mua giá rẻ", 0.24, 0.52, at="mua lại với giá rẻ", color=GREEN),
             chip("Thành phố giảm thuế", 0.44, 0.62, at="giảm thuế", color=GREEN),
             chip("Đập đi làm lại", 0.24, 0.72, at="đập đi làm lại", color=INK),
@@ -269,7 +269,7 @@ SHOTS = [
         mg=[
             chip("Chủ tịch: nhận lương, thưởng", 0.26, 0.20, at="tự ngồi ghế chủ tịch", color=INK),
             chip("Thu phí dùng tên Trump", 0.26, 0.36, at="thu phí", color=GOLD),
-            logo("MCD", 0.24, 0.58, 0.14, at="McDonald's"),
+            chip("McDonald's", 0.24, 0.58, at="McDonald's", color=RED, light=True),
         ],
     ),
     bd(
@@ -408,7 +408,7 @@ SHOTS = [
         "Thứ hai là tiền",
         [M("money", x=0.86, h=0.46)],
         mg=[
-            logo("NYT", 0.22, 0.22, 0.10, at="New York Times"),
+            chip("The New York Times", 0.24, 0.22, at="New York Times", color=INK, light=True),
             num(427, 0.46, 0.46, at="427 triệu đô", prefix="$", suffix="M", size=140, color=GREEN, panel=True, kicker="THE APPRENTICE + CHO THUÊ TÊN"),
         ],
     ),
@@ -477,7 +477,7 @@ SHOTS = [
         "Theo Forbes tháng 9 năm 2026",
         [C("pudgy_v_trump_king", 0.76, 0.86, anim="up")],
         mg=[
-            logo("FORBES", 0.20, 0.20, 0.10),
+            chip("FORBES", 0.20, 0.20, at="Forbes", color=INK, light=True),
             num(7, 0.40, 0.46, at="7 tỷ đô", prefix="$", suffix="B", size=150, color=GREEN, panel=True, kicker="TÀI SẢN 09/2026"),
             chip("Hạng 245 nước Mỹ", 0.40, 0.74, at="thứ 245", color=INK),
         ],

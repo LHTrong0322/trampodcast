@@ -4386,6 +4386,258 @@
       "en": "2D vector cartoon: three glass jars with stock certificates, gold bars, bitcoin coins",
       "vector": true,
       "src": "google_flow_1912"
+    },
+    "pudgy_v_trump_tycoon": {
+      "vi": "Trump tỷ phú (penguin thân vàng bơ, tóc vàng vuốt, vest xanh navy, cà vạt đỏ dài, giơ ngón cái)",
+      "en": "penguin Donald Trump tycoon, butter yellow body, navy suit, long red tie, thumbs up",
+      "vector": true,
+      "src": "google_flow_1912",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "pudgy_v_fred_trump": {
+      "vi": "Fred Trump, bố của Trump (penguin thân xám, mũ phớt, vest xám, cầm bản vẽ nhà)",
+      "en": "penguin Fred Trump, grey body, fedora, grey suit, holding blueprints",
+      "vector": true,
+      "src": "google_flow_1912",
+      "person": true,
+      "who": "fred_trump",
+      "body": "grey"
+    },
+    "pudgy_v_ivana": {
+      "vi": "Ivana, vợ cũ của Trump (penguin thân hồng, tóc vàng búi cao, áo lông trắng)",
+      "en": "penguin Ivana Trump, pink body, blonde bouffant, white fur coat",
+      "vector": true,
+      "src": "google_flow_1912",
+      "person": true,
+      "who": "ivana",
+      "body": "pink"
+    },
+    "pudgy_v_indian_developer": {
+      "vi": "nhà phát triển bất động sản Ấn Độ (penguin thân xanh ngọc, áo kurta trắng, gile vàng, cầm mô hình toà tháp)",
+      "en": "penguin Indian real estate developer, teal body, white kurta, gold vest, tower model",
+      "vector": true,
+      "src": "google_flow_1912",
+      "person": true,
+      "who": "indian_developer",
+      "body": "teal"
+    },
+    "pudgy_v_trump_celebrities": {
+      "vi": "ba người nổi tiếng thập niên 80 (penguin tím host tuxedo, hồng san hô minh tinh, xanh trời đạo diễn)",
+      "en": "three 1980s celebrity penguins: lavender host, coral movie star, sky blue director",
+      "vector": true,
+      "src": "google_flow_1912",
+      "person": true,
+      "who": "celebrities",
+      "body": "lavender, coral, sky blue"
+    },
+    "pudgy_v_trump_kid": {
+      "vi": "Trump lúc nhỏ (penguin vàng bơ nhỏ, áo sơ mi trắng, nơ đỏ, quần short, cầm khối đồ chơi)",
+      "en": "young child Trump penguin, white shirt, red bow tie, shorts, toy blocks",
+      "vector": true,
+      "src": "google_flow_2012",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "pudgy_v_trump_young": {
+      "vi": "Trump thời trẻ thập niên 70 (vest navy ve rộng, cà vạt đỏ, kẹp bản vẽ, chỉ tay về trước)",
+      "en": "young 1970s Trump penguin, wide lapel navy suit, rolled blueprint, pointing",
+      "vector": true,
+      "src": "google_flow_2012",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "pudgy_v_trump_stressed": {
+      "vi": "Trump căng thẳng, đổ mồ hôi, ôm đầu (vest navy, cà vạt lỏng)",
+      "en": "stressed Trump penguin, sweating, holding his head",
+      "vector": true,
+      "src": "google_flow_2012",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "pudgy_v_trump_fired": {
+      "vi": "Trump dẫn chương trình truyền hình, cau mày, chỉ thẳng vào người xem",
+      "en": "TV host Trump penguin, stern frown, pointing at viewer",
+      "vector": true,
+      "src": "google_flow_2012",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "pudgy_v_trump_president": {
+      "vi": "Trump tổng thống, ghim cờ Mỹ trên ve áo, giơ nắm đấm",
+      "en": "president Trump penguin, flag pin, raised fist",
+      "vector": true,
+      "src": "google_flow_2012",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "pudgy_v_trump_king": {
+      "vi": "Trump đội vương miện vàng, áo choàng đỏ viền lông, dang tay tự tin",
+      "en": "Trump penguin wearing gold crown and red royal cape, arms open",
+      "vector": true,
+      "src": "google_flow_2012",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "pudgy_v_trump_celebrate": {
+      "vi": "Trump ăn mừng, hai tay giơ cao, cười lớn",
+      "en": "celebrating Trump penguin, both flippers up, laughing",
+      "vector": true,
+      "src": "google_flow_2012",
+      "person": true,
+      "who": "trump",
+      "body": "butter yellow"
+    },
+    "prop_trump_name_sign": {
+      "vi": "bảng chữ TRUMP vàng trên đá đen",
+      "en": "gold TRUMP letters on black marble plaque",
+      "vector": true,
+      "src": "google_flow_1912"
+    },
+    "prop_trump_sold_out_sign": {
+      "vi": "băng rôn đỏ vàng SOLD OUT, kim tuyến",
+      "en": "red gold SOLD OUT banner with confetti",
+      "vector": true,
+      "src": "google_flow_1912"
+    },
+    "prop_trump_rupee_bundle": {
+      "vi": "xấp tiền rupee Ấn Độ",
+      "en": "stacks of Indian rupee banknotes",
+      "vector": true,
+      "src": "google_flow_1912"
+    },
+    "prop_trump_house_blueprint": {
+      "vi": "bản vẽ thiết kế ngôi nhà, bút chì, thước",
+      "en": "house blueprint with pencil and ruler",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_handshake_deal": {
+      "vi": "hai bàn tay vest navy bắt tay trên hợp đồng đã ký",
+      "en": "handshake over signed contract",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_money_briefcase": {
+      "vi": "vali da đen đầy tiền đô",
+      "en": "black briefcase full of dollars",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_megaproject_model": {
+      "vi": "mô hình siêu dự án ven sông nhiều toà tháp",
+      "en": "riverfront megaproject scale model",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_protest_signs": {
+      "vi": "ba tấm biển phản đối (dấu X, ngón cái xuống, cấm toà nhà)",
+      "en": "three protest signs, X, thumbs down, no building",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_newspaper_front": {
+      "vi": "trang nhất tờ báo có ảnh toà tháp vàng",
+      "en": "newspaper front page with golden skyscraper photo",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_casino_chips": {
+      "vi": "chồng phỉnh casino và xúc xắc",
+      "en": "casino chip stacks with dice",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_debt_bills": {
+      "vi": "chồng hoá đơn nợ cao ngất, mũi tên đỏ đi xuống",
+      "en": "tall pile of unpaid bills, red down arrow",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_divorce_papers": {
+      "vi": "giấy tờ bị xé đôi, nhẫn cưới vàng gãy",
+      "en": "torn document and broken gold wedding ring",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_shuttle_plane": {
+      "vi": "máy bay chở khách trắng sọc đỏ xanh",
+      "en": "white jet airliner with red and blue stripes",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_board_game": {
+      "vi": "bộ cờ tỷ phú hộp vàng navy",
+      "en": "board game in gold and navy box",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_magazine": {
+      "vi": "tạp chí bìa vàng có toà tháp đen và du thuyền",
+      "en": "gold cover magazine with black tower and yacht",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_steaks": {
+      "vi": "hộp quà vàng đựng hai miếng bít tết",
+      "en": "two steaks in a gold gift box",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_university_diploma": {
+      "vi": "mũ tốt nghiệp và bằng cuộn nơ đỏ",
+      "en": "graduation cap and diploma",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_tower_model": {
+      "vi": "mô hình toà tháp kính đen viền vàng",
+      "en": "black glass tower model with gold trim",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_tv_camera": {
+      "vi": "máy quay truyền hình trên chân, đèn đỏ đang quay",
+      "en": "TV studio camera on tripod, red light",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_banned_phone": {
+      "vi": "điện thoại bị khoá, biển cấm đỏ",
+      "en": "smartphone locked with red ban sign",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_truth_phone": {
+      "vi": "điện thoại mở app mạng xã hội mới, cái loa",
+      "en": "phone with new social media app feed, megaphone",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_coin": {
+      "vi": "đồng memecoin vàng mặt penguin nứt đôi, mũi tên đỏ đi xuống",
+      "en": "cracked gold penguin meme coin, red down arrow",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_golf_flag": {
+      "vi": "lỗ golf, cờ đỏ, bóng trắng",
+      "en": "golf green with red flag and ball",
+      "vector": true,
+      "src": "google_flow_2012"
+    },
+    "prop_trump_mar_a_lago": {
+      "vi": "biệt thự kiểu Tây Ban Nha ở Florida, tháp, hàng dừa",
+      "en": "Florida Spanish style mansion with tower and palms",
+      "vector": true,
+      "src": "google_flow_2012"
     }
   },
   "cameos": {
@@ -4469,6 +4721,70 @@
     "set_kdn_neighborhood_alley": {
       "vi": "hẻm khu dân cư, nhà ống, quán nhỏ hai bên",
       "src": "google_flow_1712"
+    },
+    "set_trump_india_tower": {
+      "vi": "toà tháp chọc trời mang tên Trump ở Ấn Độ, phố đông, đường phố Mumbai",
+      "src": "google_flow_1912"
+    },
+    "set_trump_queens_1950s": {
+      "vi": "phố nhà gạch khu Queens New York thập niên 1950",
+      "src": "google_flow_1912"
+    },
+    "set_trump_military_academy": {
+      "vi": "sân trường quân sự nội trú, toà nhà gạch, cột cờ",
+      "src": "google_flow_1912"
+    },
+    "set_trump_commodore_old": {
+      "vi": "khách sạn cũ xuống cấp ở Manhattan thập niên 1970, cửa kính bẩn",
+      "src": "google_flow_1912"
+    },
+    "set_trump_grand_hyatt": {
+      "vi": "khách sạn kính mới bóng loáng cạnh ga tàu ở Manhattan",
+      "src": "google_flow_1912"
+    },
+    "set_trump_hudson_riverfront": {
+      "vi": "bãi đất trống ven sông Hudson, bên kia là toà nhà Manhattan",
+      "src": "google_flow_1912"
+    },
+    "set_trump_tower_atrium": {
+      "vi": "sảnh toà tháp sang trọng, đá hồng, thác nước, thang cuốn vàng",
+      "src": "google_flow_1912"
+    },
+    "set_trump_fifth_avenue": {
+      "vi": "Đại lộ số 5 New York, toà tháp kính đen giữa phố",
+      "src": "google_flow_1912"
+    },
+    "set_trump_atlantic_city": {
+      "vi": "dãy casino rực đèn bên bờ biển Atlantic City ban đêm",
+      "src": "google_flow_1912"
+    },
+    "set_trump_divorce_office": {
+      "vi": "văn phòng luật sư, bàn gỗ, tủ hồ sơ",
+      "src": "google_flow_1912"
+    },
+    "set_trump_party_yacht": {
+      "vi": "du thuyền sang trọng mở tiệc ban đêm",
+      "src": "google_flow_1912"
+    },
+    "set_trump_apprentice_studio": {
+      "vi": "phòng họp trường quay chương trình truyền hình thực tế, đèn sân khấu",
+      "src": "google_flow_1912"
+    },
+    "set_trump_rally_stage": {
+      "vi": "sân khấu vận động tranh cử, cờ Mỹ, đám đông",
+      "src": "google_flow_1912"
+    },
+    "set_trump_white_house": {
+      "vi": "Nhà Trắng, bãi cỏ trước, trời xanh",
+      "src": "google_flow_1912"
+    },
+    "set_trump_media_office": {
+      "vi": "văn phòng công ty mạng xã hội mới, màn hình lớn",
+      "src": "google_flow_1912"
+    },
+    "set_trump_empty_casino": {
+      "vi": "sòng bạc vắng tanh sau khi đóng cửa, máy đánh bạc tắt đèn, tông tím xám u ám",
+      "src": "google_flow_2012"
     }
   }
 }
