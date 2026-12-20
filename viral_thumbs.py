@@ -292,10 +292,23 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
                         break
                     size -= 4
                 y = int(24 * S)
-                for i_, ln in enumerate(lines[:2]):
-                    d.text((W // 2, y), ln, font=f_h, anchor="mt", fill=(250, 204, 21, 255) if i_ == 0 else (255, 255, 255, 255),
-                           stroke_width=8, stroke_fill=(8, 12, 24, 255))
-                    y += int(size * 1.12)
+                if len(lines) == 1 and len(words) <= 5:
+                    # Trọng 20/12: chữ ngắn gây tò mò ("VŨ KHÍ BÍ MẬT?") thì in thật to trên nền đỏ, đọc được cả khi bìa nhỏ
+                    size = int(96 * S)
+                    while size > 40 and d.textbbox((0, 0), head, font=_font(size))[2] > W * 0.78:
+                        size -= 4
+                    f_h = _font(size)
+                    bx = d.textbbox((W // 2, y + int(8 * S)), head, font=f_h, anchor="mt")
+                    pad_x, pad_y = int(34 * S), int(16 * S)
+                    d.rounded_rectangle((bx[0] - pad_x, bx[1] - pad_y, bx[2] + pad_x, bx[3] + pad_y), radius=int((bx[3] - bx[1] + 2 * pad_y) / 2),
+                                        fill=(220, 38, 38, 255), outline=(255, 255, 255, 255), width=int(4 * S))
+                    d.text((W // 2, y + int(8 * S)), head, font=f_h, anchor="mt", fill=(255, 255, 255, 255),
+                           stroke_width=5, stroke_fill=(120, 10, 10, 255))
+                else:
+                    for i_, ln in enumerate(lines[:2]):
+                        d.text((W // 2, y), ln, font=f_h, anchor="mt", fill=(250, 204, 21, 255) if i_ == 0 else (255, 255, 255, 255),
+                               stroke_width=8, stroke_fill=(8, 12, 24, 255))
+                        y += int(size * 1.12)
                 d.text((int(32 * S), int(678 * S)), "SMART PENGUIN INSIGHTS", font=f_brand, fill=(226, 232, 240, 235))
                 save_jpg(im, f"{tag}-thumb-{variant}.jpg")
     if mid_jpg and mid_jpg.exists():
