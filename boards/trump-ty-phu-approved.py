@@ -159,7 +159,7 @@ SHOTS = [
         "Nhưng dự án bị chặn",
         "set_trump_hudson_riverfront",
         [C("pudgy_v_trump_stressed", 0.70, 0.86, anim="left")],
-        props=[P("prop_trump_rich_neighbors", 0.28, 0.70, 0.36, at="Hàng xóm")],
+        props=[P("prop_trump_protest_signs", 0.28, 0.70, 0.36, at="Hàng xóm")],
         mg=[stamp("BỊ CHẶN", 0.30, 0.24, color=RED, size=100)],
         **grey("bị chặn"),
     ),
