@@ -1,11 +1,12 @@
 {
  "yt_id": "jnugt_a-bTg",
- "thumb_ok": true,
+ "thumb_ok": false,
  "comments_done": [],
  "tiktok_vidiq_post": "4e265207-b8b2-4a18-9a6a-6a63fe4eaed4",
  "tiktok_scheduled_for": "2026-12-25T05:00:00Z",
  "fb_id": "1879029666351030",
  "fb_caption_clean": true,
  "fb_thumb_late_tries": 0,
- "fb_thumb_late_done": "scripts/posts/thumbs/kinh-doanh-nho-2312.jpg"
+ "fb_thumb_late_done": "scripts/posts/thumbs/kinh-doanh-nho-2312.jpg",
+ "fb_thumb_ok": false
 }
