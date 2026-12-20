@@ -1,10 +1,14 @@
 {
  "yt_id": "qwCv-0okSjE",
  "via": "vidiq",
- "comments_done": [],
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
  "tiktok_vidiq_post": "4e5f5336-ed07-4001-bb6e-93bb4630cfff",
  "thumb_late_tries": 0,
  "thumb_late_done": "scripts/posts/thumbs/buffett-1212-s10.jpg",
  "fb_id": "1874372866947403",
- "fb_caption_clean": true
+ "fb_caption_clean": true,
+ "asr_removed": true
 }
