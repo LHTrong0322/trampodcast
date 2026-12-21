@@ -460,8 +460,39 @@ def _plan_batches(lines: list[dict], cast: dict, L) -> list[tuple[str, list[tupl
             batches.append((cur_voice, cur_group))
             cur_voice, cur_group, cur_chars = "", [], 0
 
+    def voice_of(ln: dict) -> str:
+        return ln.get("voice") or cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
+
+    def cached_run(i: int) -> int:
+        """Trọng 21/12 ("dùng giọng nếu còn nhé"): kịch bản sửa lại (thêm/bớt câu) làm lệch cách gộp 3 câu, cả kho cũ
+        thành vô dụng. Nên nếu từ câu i có sẵn một cụm 2 đến TTS_BATCH câu đã đọc trong kho thì lấy y nguyên cụm đó."""
+        v = voice_of(lines[i])
+        if not v.startswith("gemini") or TTS_BATCH <= 1:
+            return 0
+        for n in range(min(TTS_BATCH, len(lines) - i), 1, -1):
+            grp = lines[i:i + n]
+            if any(voice_of(x) != v for x in grp) or any(x.get("pause") and not x.get("keep_with_next") for x in grp[:-1]):
+                continue
+            joined = " ".join(str(x.get("text") or "").strip() for x in grp)
+            try:
+                if L.gemini_cached(v, joined):
+                    return n
+            except Exception:
+                return 0
+        return 0
+
+    skip = 0
     for i, ln in enumerate(lines):
-        voice = ln.get("voice") or cast["characters"][ln["speaker"]].get("voice") or "gemini:Ludo@kol"
+        if skip:
+            skip -= 1
+            continue
+        n = cached_run(i)
+        if n:
+            flush()
+            batches.append((voice_of(ln), [(k, lines[k]) for k in range(i, i + n)]))
+            skip = n - 1
+            continue
+        voice = voice_of(ln)
         txt = str(ln.get("text") or "").strip()
         cached_single = False
         if voice.startswith("gemini"):
