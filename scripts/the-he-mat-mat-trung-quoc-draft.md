@@ -1,182 +1,184 @@
-# Kịch bản nháp bản 2 (video dài): Gen Z Trung Quốc đã làm đúng mọi thứ. Vì sao vẫn không có nhà?
+# Kịch bản nháp bản 3 (video dài): Gen Z Trung Quốc làm đúng hết mà vẫn trắng tay. Gen Z Việt có đi vào vết xe đổ?
 
-- Nguồn: youtube.com/watch?v=to3Y7ConpH8, "China's Gen Z Did Everything Right. Why No Home?", kênh GenZ Shark, đăng 08/12/2026, dài 13 phút 52 giây, tiếng Anh. Lời thoại lấy từ transcript YouTube (qua vidIQ) ngày 22/12/2026.
-- Dịch từ (ghi vào mô tả khi đăng): GenZ Shark, youtube.com/watch?v=to3Y7ConpH8
-- Cách clone: dịch sát nghĩa 100% theo lời anh ("tiêu đề + kịch bản y hệt luôn đừng đổi gì cả", "dịch sát nghĩa xíu"). Giữ nguyên tiêu đề, thứ tự, tên 5 chương đọc thành tiếng, mọi con số, nhân vật Kenji, các đoạn đối thoại, câu bài học, câu kết luận và câu kết.
-- Bản 2 so với bản 1: dịch sát câu chữ hơn, bỏ các chữ em giải thích thêm, tiêu đề dịch thẳng từ tiêu đề gốc.
-- Dạng: video dài 16:9 (khoảng 14 phút), Short cắt từ video dài
+- Nguồn gốc: youtube.com/watch?v=to3Y7ConpH8, "China's Gen Z Did Everything Right. Why No Home?", kênh GenZ Shark, đăng 08/12/2026.
+- Ghi vào mô tả khi đăng: Dựa trên video của GenZ Shark, youtube.com/watch?v=to3Y7ConpH8
+- Cách làm (theo lời anh 22/12): đi từ bản dịch sát, bỏ phần giới thiệu kênh, viết lại bằng tiếng Việt dễ hiểu, đào sâu thêm, kể cuốn hơn, tăng đồng cảm, làm thực trạng nhức nhối hơn, kết bằng giải pháp cho Gen Z Việt Nam.
+- Số liệu Trung Quốc và Nhật Bản: giữ theo video gốc (kênh gốc ghi nguồn: Cục Thống kê Trung Quốc, China Index Academy, Bộ Y tế, Lao động và Phúc lợi Nhật, Bộ Dân chính Trung Quốc). Số liệu Việt Nam: em kéo mới ngày 22/12/2026, nguồn ở cuối file.
+- Dạng: video dài 16:9, khoảng 15 phút. Short cắt từ video dài.
+- Series đề xuất: Macro
+- Luật kênh đã áp: hook + lời hứa trong 15 giây, không đọc tên phần, không câu tóm tắt hay câu "bài học", mỗi đoạn kết bằng câu nối sang đoạn sau, nói thẳng con số, không gạch dài.
 - Trạng thái: CHỜ "ok kịch bản". Duyệt xong mới làm bảng phân cảnh để anh duyệt, rồi mới dựng.
 
-Ký hiệu:
-- [Đối thoại]: đoạn 2 nhân vật nói qua lại như bản gốc.
-- [Phục dựng]: chỗ transcript bị hụt, em điền lại theo sự kiện thật có nguồn (xem cuối file).
-- [Hỏi anh]: lời giới thiệu và lời kết của kênh gốc (xem cuối file).
+Ký hiệu: [Đối thoại] là đoạn 2 nhân vật nói qua lại (giữ từ bản gốc). [MỚI] là phần em thêm ngoài video gốc.
 
 ---
 
-## Tiêu đề
-Gen Z Trung Quốc đã làm đúng mọi thứ. Vì sao vẫn không có nhà?
-(Gốc: "China's Gen Z Did Everything Right. Why No Home?")
+## Tiêu đề (2 lựa chọn)
+1. Gen Z Trung Quốc làm đúng hết mà vẫn trắng tay. Gen Z Việt có đi vào vết xe đổ?
+2. 12,7 triệu cử nhân Trung Quốc: học giỏi, có bằng, vẫn không mua nổi nhà
 
-## Hook + lời hứa (0:00)
-Lời đọc: Năm 1993, các cử nhân Nhật Bản bước vào một thị trường việc làm đóng băng, và nhiều người trong số họ không bao giờ hồi phục. Nhật Bản gọi họ là thế hệ mất mát. 30 năm sau, một số cử nhân Trung Quốc đang được chính bố mẹ trả tiền chỉ để ở nhà.
+## Hook + lời hứa (0:00 đến 0:20)
+Lời đọc: Ở Trung Quốc lúc này, có những cử nhân đại học đang được bố mẹ trả lương mỗi tháng. Không phải để đi làm. Mà để ở nhà, nấu cơm, lau nhà và sửa wifi. Họ đã làm đúng mọi điều người lớn dặn: học giỏi, đỗ đại học, cầm tấm bằng. Vậy mà công việc tốt không bao giờ tới. Hết video này, bạn sẽ hiểu vì sao cả một thế hệ đi vào ngõ cụt, Việt Nam đang đứng ở đâu trên con đường đó, và 4 việc Gen Z Việt làm được ngay để không lặp lại vết xe đổ.
+Chữ trên hình (hook_screen): BỐ MẸ TRẢ LƯƠNG ĐỂ CON Ở NHÀ
+Chữ phụ: HỌC GIỎI · CÓ BẰNG · VẪN THẤT NGHIỆP
 
-Họ đã làm đúng như những gì được dặn: học chăm chỉ và lấy tấm bằng. Công việc tốt thì không bao giờ xuất hiện. Tỷ lệ thất nghiệp thanh niên của Trung Quốc giờ vào khoảng 17%, so với khoảng 10% lúc đỉnh điểm của Nhật Bản. Các con số không được đo theo cùng một cách hoàn toàn, nhưng sự tương phản thì rất đáng chú ý.
+## Đoạn 1: Một tấm bằng, bốn ngã rẽ
+Lời đọc: Chuyện này từng xảy ra một lần rồi. Năm 1993, lứa cử nhân Nhật Bản bước ra trường đúng lúc thị trường việc làm đóng băng. Rất nhiều người trong số họ không bao giờ gượng dậy được. Nhật gọi họ là thế hệ mất mát. 30 năm sau, câu chuyện ấy đang lặp lại ở Trung Quốc, và còn nặng hơn.
 
-Hết video này, bạn sẽ thấy vì sao câu chuyện của Trung Quốc trông quen thuộc đến vậy, và con đường nào trong 4 con đường có thể cho người trẻ của nước này cơ hội tốt nhất.
-Chữ trên hình (hook_screen): BỐ MẸ TRẢ TIỀN ĐỂ CON Ở NHÀ
+Tỷ lệ thất nghiệp của người trẻ Trung Quốc giờ ở quanh 17%. Lúc tệ nhất, Nhật chỉ khoảng 10%. Hai nước đo không giống hệt nhau, nhưng khoảng cách thì không thể làm ngơ.
 
-## Giới thiệu kênh (0:44) [Hỏi anh]
-Lời đọc (bản Smart Penguin): Xin chào, xin chào. Đây là Smart Penguin Insights. Mình là một chú cánh cụt tò mò, và gia đình mình bơi khắp các đại dương trên thế giới. Nhà mình có tai mắt ở khắp mọi nơi, mang tới cho bạn những câu chuyện mới nhất, xu hướng toàn cầu và cơ hội đầu tư. Và hôm nay, bản tin của gia đình mình bắt đầu với lứa cử nhân đông kỷ lục của Trung Quốc.
-(Gốc: "Hello, hello. It's Gen Z Shark. I'm a curious shark and my family swims across oceans all around the world...")
+Năm nay, Trung Quốc có 12,7 triệu cử nhân ra trường, kỷ lục từ trước tới nay. Đông hơn cả dân số nước Bỉ. Mà ba ngành từng hút cử nhân nhiều nhất là bất động sản, công nghệ và dạy thêm thì đều đã co lại hoặc bị siết bằng luật mới. Hàng triệu người trẻ đứng trước một ngã tư, và họ chọn 4 lối rẽ rất khác nhau.
 
----
-
-## Chương 1: Bốn cách phản ứng (1:06)
-Lời đọc: Chương một: bốn cách phản ứng.
-
-Năm nay, con số kỷ lục 12,7 triệu cử nhân đại học đã bước vào thị trường việc làm của Trung Quốc. Đông hơn cả toàn bộ dân số nước Bỉ. Nhưng bất động sản, công nghệ và dạy thêm từng tuyển một lượng cử nhân khổng lồ, và cả ba đều đã co lại hoặc bị giáng đòn bởi các quy định mới. Vậy nên các cử nhân trẻ đang phản ứng theo 4 cách. Họ tranh giành công việc an toàn nhất, họ nằm thẳng, họ dọn về nhà, hoặc họ lặng lẽ đổi hướng.
-
-Con đường một: những chiến binh thi cử. Trong đợt tuyển Công chức Quốc gia năm 2026 của Trung Quốc, hơn 3,7 triệu ứng viên đủ điều kiện để cạnh tranh cho chỉ 38.000 vị trí. Tức là khoảng 98 người cho mỗi ghế. Nhiều cử nhân dành một năm hoặc hơn để học toàn thời gian, chỉ để có một cơ hội ngồi vào bàn làm việc nhà nước.
+Lối rẽ đầu tiên: lao vào cuộc thi khốc liệt nhất nước. Kỳ thi công chức quốc gia năm 2026 có hơn 3,7 triệu người đủ điều kiện dự thi, tranh nhau chỉ 38.000 chỗ. Cứ 98 người mới có 1 ghế. Nhiều bạn bỏ ra trọn một năm, có khi hơn, chỉ ngồi ôn thi, đánh đổi tuổi trẻ để mua một tấm vé vào bàn làm việc nhà nước.
 
 [Đối thoại]
-A: 98 người cho một công việc?
-B: Và tất cả đều muốn cùng một khoản lương hưu.
+A: 98 người tranh 1 ghế á?
+B: Ừ, và cả 98 người đều chỉ mong cùng một khoản lương hưu.
 
-Với hàng triệu người trẻ, một khoản lương hưu an toàn giờ có cảm giác đáng giá hơn một giấc mơ lớn.
+Nghe thì buồn cười, nhưng nghĩ kỹ lại thấy đau. Khi một khoản lương hưu chắc chắn được coi trọng hơn mọi giấc mơ lớn, nghĩa là người trẻ đã hết tin vào chuyện mạo hiểm sẽ được đền đáp.
 
-Con đường hai: những người nằm thẳng. [Phục dựng] Tháng 6 năm 2023, tỷ lệ thất nghiệp thanh niên của Trung Quốc lên mức kỷ lục 21,3%. Rồi Trung Quốc ngừng công bố con số này, sau đó quay lại với một cách tính mới loại sinh viên ra ngoài, và nó vẫn ở quanh mức 17%. Vậy nên một số cử nhân quyết định nằm thẳng, làm ở mức tối thiểu và từ chối tham gia cuộc cạnh tranh bất tận.
+Lối rẽ thứ hai: buông xuôi. Tháng 6 năm 2023, thất nghiệp của người trẻ Trung Quốc lên kỷ lục 21,3%. Rồi con số đó biến mất khỏi bảng công bố suốt mấy tháng. Khi quay lại, cách tính đã đổi, loại hẳn sinh viên ra ngoài, và nó vẫn ở quanh 17%. Thế là một làn sóng người trẻ chọn "nằm thẳng": làm vừa đủ sống, không cố, không đua, không mơ.
 
-Những người khác so sánh bản thân với Khổng Ất Kỷ, một nhà nho trong một câu chuyện nổi tiếng 100 năm tuổi, người từ chối cởi chiếc áo dài nhà nho của mình ngay cả khi đã không còn đồng nào. Tấm bằng của họ cũng đã trở thành chiếc áo dài ấy: quá sang cho những công việc đang có, và không đủ cho những công việc họ muốn.
+Có người còn tự ví mình với Khổng Ất Kỷ, nhân vật trong truyện của Lỗ Tấn từ 100 năm trước. Một nhà nho nghèo rớt mồng tơi mà vẫn nhất quyết không chịu cởi chiếc áo dài nhà nho. Tấm bằng đại học của họ bây giờ cũng chính là chiếc áo ấy: quá sang để đi làm những việc đang tuyển, nhưng lại không đủ để chạm tới công việc mơ ước.
 
 [Đối thoại]
-A: Vậy bạn học ngành gì?
+A: Hồi đại học học ngành gì?
 B: Bốn năm tài chính.
-A: Hay đấy. Còn bây giờ?
-B: Mình giao cơm trưa cho mấy anh làm tài chính.
+A: Xịn đấy. Giờ làm gì?
+B: Giao cơm trưa cho mấy anh làm tài chính.
 
-Khi một cuộc đua có cảm giác bị gian lận, có những người đơn giản là ngừng chạy.
+Khi bạn cảm thấy cuộc đua đã bị sắp đặt từ trước, có người chọn dừng chạy. Nhưng còn những người không đủ sức để dừng thì sao?
 
-Con đường ba: những đứa con toàn thời gian. Đây là những cử nhân ở đầu video này, sống ở nhà và được bố mẹ trả tiền để nấu ăn, dọn dẹp và chăm sóc gia đình. Một cô gái trẻ kể bố mẹ trả cô 8.000 nhân dân tệ một tháng. Con số đó thật ra còn ít hơn mức mà nhiều cử nhân ở thành phố của cô có thể kỳ vọng kiếm được.
-
-[Đối thoại]
-A: Việc của con hôm nay: đi chợ, nấu bữa tối và sửa wifi.
-B: Còn lương của con?
-A: Như hôm qua. Chỗ ở, đồ ăn và sự thất vọng của bố mẹ.
-
-Với một số người trong họ, gia đình là nhà tuyển dụng duy nhất vẫn còn đang tuyển.
-
-Con đường bốn: những người đổi hướng. Số người đăng ký kỳ thi tuyển sinh cao học của Trung Quốc đã giảm 3 năm liên tiếp kể từ đỉnh năm 2023. Trong khi đó, một khảo sát tuyển dụng cho thấy lương cổ cồn xanh ở Trung Quốc đã tăng nhanh hơn lương cổ cồn trắng suốt 6 năm liền. Vậy nên một nhóm người ngày càng đông đang cởi chiếc áo dài của Khổng Ất Kỷ theo cách của riêng họ, và tiến về phía những kỹ năng mà các công ty thật sự trả tiền. Họ đang lặng lẽ viết lại thỏa thuận mà bố mẹ họ đã hứa với họ.
-
-Để thấy những con đường này có thể dẫn tới đâu, chúng ta cần gặp một chàng trai ở Tokyo 30 năm trước đó.
-Chữ trên hình: 12,7 TRIỆU CỬ NHÂN / 4 CON ĐƯỜNG / 3,7 TRIỆU vs 38.000 GHẾ / 98 NGƯỜI 1 GHẾ / 21,3% (6/2023) / 8.000 TỆ MỖI THÁNG / CỔ CỒN XANH TĂNG NHANH HƠN 6 NĂM LIỀN
-
-## Chương 2: Gặp Kenji (4:28)
-Lời đọc: Chương hai: gặp Kenji.
-
-Hãy tưởng tượng một sinh viên Nhật Bản tên là Kenji, sinh năm 1971. Khi Kenji học cấp ba, Nhật Bản đang giàu nhất từ trước tới giờ. Lãi suất thấp, ngân hàng cho vay dễ dàng, và giá đất cứ tiếp tục leo thang. Các công ty Nhật Bản mua Trung tâm Rockefeller ở New York và hãng phim Hollywood Columbia Pictures. Cuối năm 1989, khu đất bên dưới một cung điện ở Tokyo được cho là có giá trị hơn toàn bộ bất động sản ở California.
+## Đoạn 2: Những đứa con toàn thời gian
+Lời đọc: Lối rẽ thứ ba là lối rẽ khiến mình chú ý nhất: những đứa con toàn thời gian. Họ là những cử nhân ở đầu video, dọn về sống với bố mẹ và được trả tiền để nấu ăn, dọn dẹp, chăm sóc cả nhà. Một cô gái kể bố mẹ trả cô 8.000 nhân dân tệ mỗi tháng. Trớ trêu ở chỗ, con số đó còn thấp hơn mức lương mà nhiều cử nhân ở thành phố của cô có thể kiếm được ngoài kia.
 
 [Đối thoại]
-A: Làm ơn cho tôi một căn hộ nhỏ ở Tokyo.
-B: Của anh là 5 triệu đô, và giá tăng ngay trong lúc chúng ta nói chuyện, nên ký nhanh lên.
+A: Việc hôm nay của con: đi chợ, nấu cơm tối, sửa wifi.
+B: Thế lương con?
+A: Như hôm qua. Chỗ ở, cơm ăn, và sự thất vọng của bố mẹ.
 
-Kenji nhận được đúng lời hứa mà các cử nhân Trung Quốc đã nhận: học chăm chỉ, và một công ty lớn sẽ thuê bạn trọn đời. Rồi Ngân hàng Trung ương Nhật Bản tăng lãi suất, và bong bóng vỡ.
+Thử đặt mình vào vị trí cô ấy. 4 năm đại học, gia đình gửi gắm bao nhiêu kỳ vọng. Rồi mỗi sáng thức dậy, người duy nhất còn "tuyển dụng" bạn là chính bố mẹ mình. Tiền thì có, nhưng lòng tự trọng thì mòn dần từng ngày.
 
-Tới cuối năm 1992, chỉ số chứng khoán Nikkei đã mất hơn một nửa giá trị, và giá đất tiếp tục giảm suốt hơn một thập kỷ. Kenji tốt nghiệp năm 1993, rơi thẳng vào thời kỳ mà giờ Nhật Bản gọi là kỷ băng hà việc làm. Năm 1991, có gần 3 lời mời làm việc cho mỗi cử nhân đại học. Tới năm 2000, con số đó còn chưa tới 1. Các công ty lớn của Nhật chủ yếu tuyển cử nhân mới ra trường. Vậy nên nếu bạn lỡ cánh cửa đầu tiên đó ở tuổi 22, thì rất khó để quay lại ở tuổi 30.
+Nhưng không phải ai cũng đầu hàng. Lối rẽ cuối cùng là những người lặng lẽ đổi hướng. Số người đăng ký thi cao học ở Trung Quốc đã giảm 3 năm liền kể từ đỉnh năm 2023. Trong khi đó, một khảo sát tuyển dụng cho thấy lương của thợ, của lao động kỹ thuật, cái mà người ta hay gọi là cổ cồn xanh, đã tăng nhanh hơn lương dân văn phòng suốt 6 năm liên tiếp. Ngày càng nhiều người trẻ tự tay cởi chiếc áo dài của Khổng Ất Kỷ, đi học đúng những kỹ năng mà doanh nghiệp chịu trả tiền thật. Họ đang âm thầm xé bỏ bản thỏa thuận mà bố mẹ họ từng tin: học giỏi thì đời sẽ ổn.
 
-Kenji cuối cùng trở thành một freeter, đi từ công việc ngắn hạn này sang công việc ngắn hạn tiếp theo. Anh dọn về sống lại với bố mẹ, và truyền thông Nhật có một cái tên cho những người như anh: độc thân ký sinh. Đó chính là những đứa con toàn thời gian của Trung Quốc, 30 năm về trước.
+Muốn biết 4 lối rẽ này dẫn tới đâu, mình phải quay ngược về Tokyo 30 năm trước, gặp một chàng trai đã đi hết con đường đó.
+Chữ trên hình: 12,7 TRIỆU CỬ NHÂN / 98 NGƯỜI 1 GHẾ / 21,3% (6/2023) / 8.000 TỆ MỖI THÁNG / CỔ CỒN XANH TĂNG NHANH HƠN 6 NĂM LIỀN
 
-Ở đầu tuổi 40, các cử nhân thời kỷ băng hà vẫn kiếm ít hơn khoảng 10% mỗi tháng so với các cử nhân của những năm bong bóng. Tới cuối tuổi 40, phần lớn họ đã bắt kịp về công việc ổn định, nhưng thu nhập của họ thì không bao giờ bắt kịp hoàn toàn.
-
-Vậy điều gì phá vỡ thỏa thuận của cả một thế hệ cùng một lúc? Ở cả hai nước, nó bắt đầu từ nhà cửa.
-Chữ trên hình: KENJI, SINH 1971 / ĐẤT 1 CUNG ĐIỆN > CẢ CALIFORNIA (1989) / NIKKEI MẤT HƠN 1 NỬA (1992) / 1991: GẦN 3 VIỆC MỖI CỬ NHÂN / 2000: CHƯA TỚI 1 / FREETER / ĐỘC THÂN KÝ SINH / ÍT HƠN ~10% Ở ĐẦU TUỔI 40
-
-## Chương 3: Lại là bong bóng (6:31)
-Lời đọc: Chương ba: lại là bong bóng.
-
-Suốt khoảng 20 năm, các gia đình Trung Quốc làm theo một quy tắc tiền bạc đơn giản: mua một căn hộ và nó sẽ tăng giá. Khoảng 70% tài sản hộ gia đình ở Trung Quốc cuối cùng nằm trong bất động sản, và bất động sản lớn lên thành khoảng một phần tư toàn bộ nền kinh tế Trung Quốc. Các nhà phát triển bất động sản vay những khoản khổng lồ và tiếp tục xây. Ông lớn nhất trong số đó, Evergrande, cuối cùng nợ hơn 300 tỷ đô. Một thị trấn gần Hàng Châu thậm chí còn xây bản sao Paris của riêng mình, có cả tháp Eiffel.
+## Đoạn 3: Kenji và kỷ băng hà việc làm
+Lời đọc: Hãy tưởng tượng một chàng trai Nhật tên Kenji, sinh năm 1971. Hồi Kenji học cấp ba, Nhật Bản giàu nhất trong lịch sử của mình. Lãi suất thấp, ngân hàng cho vay dễ dãi, giá đất cứ thế leo thang. Công ty Nhật đi mua cả Trung tâm Rockefeller ở New York lẫn hãng phim Columbia Pictures ở Hollywood. Cuối năm 1989, người ta nói mảnh đất dưới Hoàng cung Tokyo có giá hơn toàn bộ bất động sản của bang California.
 
 [Đối thoại]
-A: Woa, Paris. Mọi người đâu hết rồi?
-B: Chủ yếu là thợ chụp ảnh cưới.
+A: Cho tôi một căn hộ nhỏ ở Tokyo.
+B: 5 triệu đô nhé. Mà giá đang tăng trong lúc mình nói chuyện đấy, ký nhanh lên.
 
-Năm 2020, Bắc Kinh đặt ra các giới hạn mới nghiêm ngặt lên nợ của nhà phát triển, gọi là ba lằn ranh đỏ, và từng nhà phát triển một bắt đầu thất bại. Evergrande vỡ nợ năm 2021, và vào năm 2025, nó bị gỡ khỏi Sở Giao dịch Chứng khoán Hồng Kông. Số liệu chính thức giờ cho thấy nhà mới thấp hơn khoảng 20% so với đỉnh năm 2021.
+Kenji được hứa đúng câu mà cử nhân Trung Quốc sau này được hứa: cứ học giỏi, sẽ có công ty lớn nuôi bạn cả đời. Rồi Ngân hàng Trung ương Nhật tăng lãi suất, và bong bóng vỡ tung.
 
-Các nhà kinh tế có một cái tên cho rủi ro này: Japanification, Nhật Bản hoá. Và Trung Quốc giờ đang cho thấy 4 dấu hiệu cảnh báo trông quen thuộc từ những thập kỷ mất mát của Nhật Bản.
+Tới cuối năm 1992, chỉ số chứng khoán Nikkei mất hơn một nửa giá trị. Giá đất rơi liền hơn 10 năm. Kenji tốt nghiệp năm 1993, rơi thẳng vào thứ mà Nhật gọi là kỷ băng hà việc làm. Năm 1991, mỗi cử nhân có gần 3 lời mời làm việc. Tới năm 2000, chưa tới 1.
 
-Dấu hiệu một: bất động sản sụp đổ. Giá đất của Nhật giảm suốt hơn một thập kỷ. Thị trường nhà ở của Trung Quốc đã ở trong một đợt suy giảm dài kể từ đỉnh năm 2021.
+Và đây là chi tiết đáng sợ nhất. Công ty lớn ở Nhật gần như chỉ tuyển sinh viên mới ra trường. Lỡ cánh cửa đầu tiên năm 22 tuổi, thì tới năm 30 tuổi gần như không còn đường quay lại. Kenji thành một freeter, sống bằng hết việc thời vụ này tới việc thời vụ khác. Anh dọn về nhà bố mẹ, và báo chí Nhật gắn cho những người như anh một cái mác: độc thân ký sinh. Chính là những đứa con toàn thời gian của Trung Quốc, chỉ sớm hơn 30 năm.
 
-Dấu hiệu hai: giá cả giảm. Nhật Bản đã mắc kẹt nhiều năm trong giảm phát. Ở Trung Quốc, giá nhà máy giảm hơn 3 năm, và thước đo giá rộng nhất trên toàn nền kinh tế đã âm 11 quý liên tiếp, cho tới khi chi phí năng lượng cao hơn đẩy nó lên lại trong năm nay.
+Vết thương đó kéo dài cả đời. Tới đầu tuổi 40, lứa cử nhân thời băng hà vẫn kiếm ít hơn khoảng 10% mỗi tháng so với lứa ra trường thời bong bóng. Tới cuối tuổi 40, phần lớn đã có việc ổn định, nhưng thu nhập thì không bao giờ đuổi kịp. Một năm ra trường sai thời điểm, trả giá bằng 20 năm.
 
-Dấu hiệu ba: lợi suất trái phiếu siêu thấp. Cuối năm 2025, lợi suất trái phiếu chính phủ kỳ hạn 10 năm của Trung Quốc lần đầu tiên rơi xuống dưới của Nhật, khi các nhà đầu tư đối mặt với lạm phát yếu, nhu cầu ì ạch và kỳ vọng về lãi suất thấp.
+Vậy cái gì đủ sức đánh sập giấc mơ của cả một thế hệ cùng lúc? Ở cả Nhật lẫn Trung Quốc, câu trả lời giống nhau đến lạnh người: căn nhà.
+Chữ trên hình: KENJI, SINH 1971 / ĐẤT HOÀNG CUNG > CẢ CALIFORNIA / NIKKEI -50% (1992) / 1991: 3 VIỆC MỖI CỬ NHÂN → 2000: < 1 / ĐỘC THÂN KÝ SINH / -10% THU NHẬP Ở TUỔI 40
 
-Dấu hiệu bốn: người trẻ bị khoá ngoài cửa. Thất nghiệp thanh niên của Nhật đạt đỉnh khoảng 10%. Của Trung Quốc vào khoảng 17%, ngay cả khi đã loại sinh viên ra. Hai nước đo hơi khác nhau một chút, nhưng khoảng cách vẫn rất lớn.
+## Đoạn 4: Bong bóng nhà đất lặp lại
+Lời đọc: Suốt khoảng 20 năm, các gia đình Trung Quốc sống theo một luật tiền bạc rất đơn giản: mua nhà đi, nhà chỉ có tăng. Kết quả là khoảng 70% tài sản của các hộ gia đình nằm trong nhà đất, và bất động sản phình to tới khoảng một phần tư cả nền kinh tế. Các ông lớn bất động sản vay nợ khổng lồ và xây không ngừng. Lớn nhất là Evergrande, cuối cùng ôm khoản nợ hơn 300 tỷ đô. Có thị trấn gần Hàng Châu còn xây hẳn một Paris thu nhỏ, có cả tháp Eiffel.
 
-Giờ hãy đặt giá đất của Nhật sau năm 1990 cạnh giá nhà của Trung Quốc sau năm 2021. Hai đường trông gần như y hệt nhau. Khi căn hộ là phần lớn tài sản của bạn và nó cứ tiếp tục mất giá, bạn cảm thấy nghèo hơn, nên bạn tiết kiệm nhiều hơn và chi tiêu ít hơn. Các công ty ngừng tăng trưởng và ngừng tuyển dụng, và những người trẻ đang tìm công việc đầu tiên là những người cảm nhận nó đầu tiên.
-Chữ trên hình: ~70% TÀI SẢN HỘ GIA ĐÌNH / ~1/4 NỀN KINH TẾ / EVERGRANDE NỢ > $300 TỶ / BA LẰN RANH ĐỎ (2020) / NHÀ MỚI -20% SO VỚI ĐỈNH 2021 / 4 DẤU HIỆU CẢNH BÁO / LỢI SUẤT 10 NĂM: TRUNG QUỐC < NHẬT
-Biểu đồ: giá đất Nhật sau 1990 đặt cạnh giá nhà Trung Quốc sau 2021 (dữ liệu thật, em kéo khi làm bảng phân cảnh).
+[Đối thoại]
+A: Woa, Paris kìa. Mà người đâu hết rồi?
+B: Toàn thợ chụp ảnh cưới thôi.
 
-## Chương 4: Nhà, việc làm và phép toán (9:24)
-Lời đọc: Chương bốn: nhà, việc làm và phép toán.
+Năm 2020, Bắc Kinh tung ra luật siết nợ gọi là "ba lằn ranh đỏ", và các ông lớn bắt đầu đổ như domino. Evergrande vỡ nợ năm 2021, tới năm 2025 bị gạch tên khỏi sàn chứng khoán Hồng Kông. Giá nhà mới giờ đã thấp hơn khoảng 20% so với đỉnh năm 2021.
 
-Với một cử nhân trẻ, mọi chuyện quy về nhà, việc làm và một phép toán đơn giản. Trên 100 thành phố lớn của Trung Quốc, giá rao bán trung bình của một căn nhà mới vào khoảng 17.000 nhân dân tệ mỗi mét vuông vào tháng 8 năm 2026. Vậy một căn hộ bình thường 90 mét vuông có giá khoảng 1,5 triệu tệ. Một cử nhân mới ra trường điển hình kiếm khoảng 6.000 tệ một tháng, hay 72.000 tệ một năm. Vậy căn hộ đó tốn hơn 20 năm lương trọn vẹn, mà không tiêu một tệ nào cho đồ ăn hay tiền thuê nhà.
+Giới kinh tế có hẳn một cái tên cho kịch bản này: Japanification, Nhật Bản hoá. Và Trung Quốc đang có đủ 4 dấu hiệu y như Nhật ngày trước. Một: nhà đất sụp, giá đi xuống kéo dài từ đỉnh năm 2021. Hai: giá cả giảm, giá xuất xưởng giảm hơn 3 năm, thước đo giá rộng nhất của cả nền kinh tế âm 11 quý liền, tới năm nay giá năng lượng tăng mới kéo nó lên lại. Ba: lãi suất trái phiếu thấp kỷ lục, cuối năm 2025, lợi suất trái phiếu chính phủ 10 năm của Trung Quốc lần đầu tiên thấp hơn cả Nhật. Bốn: người trẻ bị khoá ngoài cửa.
 
-Các gia đình Trung Quốc cũng có ít tấm đệm hơn so với Nhật ngày đó. Khi bong bóng của Nhật vỡ, Nhật đã là một trong những nền kinh tế giàu nhất thế giới. Trung Quốc vẫn là một nền kinh tế thu nhập trung bình, với GDP bình quân đầu người theo tỷ giá thị trường chưa tới một phần sáu của Mỹ. Và dù Trung Quốc dẫn đầu thế giới về xe điện, pin và tấm pin mặt trời, những nhà máy đầy robot và dây chuyền pin không cần hàng triệu nhân viên văn phòng mới. Một đất nước có thể dẫn đầu thế giới về công nghệ cao mà vẫn chật vật để cho người trẻ của mình một công việc đầu tiên tốt.
+Đặt biểu đồ giá đất Nhật sau năm 1990 cạnh giá nhà Trung Quốc sau năm 2021, hai đường gần như trùng khít. Và cơ chế thì đơn giản đến tàn nhẫn. Khi căn nhà là gần hết tài sản của bạn và nó cứ mất giá, bạn thấy mình nghèo đi. Bạn bóp chi tiêu, tích tiền. Cả triệu gia đình cùng làm thế, doanh nghiệp bán chậm, ngừng mở rộng, ngừng tuyển. Và người hứng đòn đầu tiên luôn là người trẻ đang đi tìm công việc đầu đời.
+Chữ trên hình: 70% TÀI SẢN NẰM Ở NHÀ ĐẤT / EVERGRANDE NỢ > $300 TỶ / GIÁ NHÀ MỚI -20% / 4 DẤU HIỆU NHẬT BẢN HOÁ
+Biểu đồ: giá đất Nhật sau 1990 chồng lên giá nhà Trung Quốc sau 2021 (dữ liệu thật, kéo khi làm bảng phân cảnh).
 
-Khi chuyện này xảy ra với một người, nó có cảm giác như một thất bại cá nhân. Khi nó xảy ra với hàng triệu người trẻ cùng một lúc, ở Nhật Bản 30 năm trước và ở Trung Quốc hôm nay, nó cho bạn biết luật chơi đã thay đổi. Và một thế hệ không đủ tiền mua nhà hay tìm được một công việc ổn định sẽ bắt đầu trì hoãn mọi thứ khác. Năm 2024, số đăng ký kết hôn ở Trung Quốc giảm khoảng 20% so với năm trước, xuống mức thấp kỷ lục. Ít nhà mới hơn, ít gia đình mới hơn và chi tiêu ít hơn khiến nền kinh tế càng yếu hơn.
+## Đoạn 5: Phép tính khiến người trẻ bỏ cuộc
+Lời đọc: Giờ thử làm một phép tính mà mọi cử nhân Trung Quốc đều tự làm trong đầu. Ở 100 thành phố lớn, giá nhà mới trung bình khoảng 17.000 nhân dân tệ mỗi mét vuông, số tháng 8 năm 2026. Một căn hộ 90 mét vuông bình thường rơi vào khoảng 1,5 triệu tệ. Lương khởi điểm của một cử nhân mới ra trường khoảng 6.000 tệ một tháng, tức 72.000 tệ một năm. Nghĩa là để mua căn hộ đó, bạn phải làm hơn 20 năm, không ăn, không thuê nhà, không tiêu một đồng nào.
 
-Vậy con đường nào trong 4 con đường thật sự dẫn tới đâu đó?
-Chữ trên hình: 17.000 TỆ MỖI m² (8/2026) / 90 m² = ~1,5 TRIỆU TỆ / 6.000 TỆ MỖI THÁNG / HƠN 20 NĂM LƯƠNG / GDP ĐẦU NGƯỜI < 1/6 MỸ / KẾT HÔN 2024: -20%
+Mà Trung Quốc còn yếu hơn Nhật ở một điểm. Khi bong bóng Nhật vỡ, Nhật đã là một trong những nước giàu nhất thế giới, các gia đình có của để đỡ. Trung Quốc thì vẫn là nước thu nhập trung bình, GDP bình quân đầu người chưa tới một phần sáu của Mỹ. Và dù Trung Quốc dẫn đầu thế giới về xe điện, pin, điện mặt trời, thì những nhà máy đầy robot ấy đâu cần thêm hàng triệu nhân viên văn phòng. Một đất nước có thể giỏi công nghệ bậc nhất thế giới, mà người trẻ vẫn không tìm nổi công việc đầu tiên tử tế.
 
-## Chương 5: Con đường nào hiệu quả? (11:17)
-Lời đọc: Chương năm: con đường nào hiệu quả?
+Khi chuyện này xảy ra với một người, người ta gọi đó là thất bại cá nhân. Nhưng khi nó xảy ra với hàng triệu người cùng lúc, thì không phải lỗi của họ nữa. Luật chơi đã đổi. Và một thế hệ không mua nổi nhà, không có việc ổn định sẽ bắt đầu hoãn mọi thứ: hoãn yêu, hoãn cưới, hoãn sinh con. Năm 2024, số cặp đăng ký kết hôn ở Trung Quốc giảm khoảng 20%, xuống thấp nhất lịch sử. Ít gia đình mới, ít nhà mua mới, ít chi tiêu, nền kinh tế càng yếu, việc làm càng hiếm. Một vòng xoáy tự kéo nhau xuống.
 
-Câu chuyện của Nhật Bản cho chúng ta một manh mối. Thị trường việc làm của Nhật cuối cùng đã khan người khi dân số trong độ tuổi lao động co lại. Các công ty có ít lao động trẻ hơn để lựa chọn, điều đó cho các cử nhân mới nhiều quyền thương lượng hơn. Tháng 4 năm 2026, 98% sinh viên đại học Nhật Bản được khảo sát đã có việc làm trước khi tốt nghiệp. Và các công đoàn Nhật đã giành được mức tăng lương hơn 5% suốt 3 năm liên tiếp.
+Nghe tới đây, có thể bạn nghĩ đây là chuyện của Trung Quốc. Nhưng thử làm đúng phép tính đó với Việt Nam xem.
+Chữ trên hình: 90 m² = 1,5 TRIỆU TỆ / LƯƠNG 6.000 TỆ / > 20 NĂM KHÔNG ĂN KHÔNG TIÊU / KẾT HÔN 2024: -20%, THẤP KỶ LỤC
 
-Nhưng điều đó chỉ hiệu quả khi các doanh nghiệp vẫn cần tuyển người. Trung Quốc cũng có ít người trẻ bước vào lực lượng lao động hơn, và số đăng ký thi đại học của nước này giảm năm thứ hai liên tiếp vào năm 2026. Ít người tìm việc hơn sẽ không giúp được nhiều, trừ khi các gia đình cảm thấy đủ an toàn để chi tiêu trở lại. Và điều đó phụ thuộc vào việc Bắc Kinh có đưa thêm tiền vào túi họ hay không. Cho tới lúc đó, bằng chứng chỉ về con đường bốn: những người đổi hướng.
+## Đoạn 6: Còn Việt Nam thì sao? [MỚI]
+Lời đọc: Quý 1 năm 2026, giá chung cư thương mại trung bình ở Hà Nội là 128 triệu đồng mỗi mét vuông, TP.HCM là 112 triệu, theo Bộ Xây dựng. Một căn 70 mét vuông ở Hà Nội vậy là gần 9 tỷ đồng. Thu nhập bình quân của người lao động Việt Nam quý 3 năm nay là 9,2 triệu đồng một tháng, tức khoảng 110 triệu một năm. Gần 9 tỷ chia cho 110 triệu: khoảng 81 năm. Gấp 4 lần cái con số 20 năm khiến người trẻ Trung Quốc buông xuôi.
 
-Nhu cầu nằm ở những nơi cụ thể. Tại các căn cứ điện mặt trời và điện gió khổng lồ của Trung Quốc, truyền thông nhà nước nói các kỹ thuật viên có chứng chỉ có thể kiếm 15.000 đến 20.000 tệ một tháng. Còn trong AI, một khảo sát việc làm cho thấy lương trung vị của kỹ sư mô hình ngôn ngữ lớn đã vượt 27.000 tệ một tháng.
+Và nhà không phải nỗi đau duy nhất. Quý 3 năm 2026, tỷ lệ thất nghiệp của người trẻ 15 đến 24 tuổi ở Việt Nam là 9,07%, gấp khoảng 4 lần tỷ lệ chung. Riêng ở thành thị, nơi phần lớn cử nhân đổ về tìm việc, con số là 12,49%. Cao hơn cả mức đỉnh 10% của thế hệ mất mát Nhật Bản. Cả nước có khoảng 1,6 triệu thanh niên "ba không": không đi làm, không đi học, không học nghề. Chỉ trong một quý, con số đó tăng thêm hơn 195.000 người, đúng mùa sinh viên ra trường.
 
-Kenji đã không thể lấy lại tuổi 20 của mình. Nhưng các cử nhân Trung Quốc vẫn còn cơ hội để đưa ra một lựa chọn khác.
+Thêm một chi tiết nữa. Năm 2026, mức sinh của Việt Nam xuống 1,9 con mỗi phụ nữ, thấp nhất từ trước tới nay. Hoãn cưới, hoãn sinh con, đúng cái vòng xoáy vừa xảy ra ở Trung Quốc và Nhật.
 
-Vậy đây là bài học: dù bạn sống ở đâu, đừng xây toàn bộ tương lai của mình quanh một định nghĩa duy nhất về thành công. Một tấm bằng, một công ty danh tiếng hay một sự nghiệp ổn định đều có thể mất giá trị khi nền kinh tế thay đổi. Hãy tiếp tục học những kỹ năng mà người ta thật sự cần, giữ sự linh hoạt, và đừng để một năm tồi tệ quyết định 30 năm tiếp theo.
+Việt Nam chưa phải Trung Quốc. Kinh tế vẫn tăng trưởng, thu nhập vẫn tăng gần 10% một năm. Nhưng những tín hiệu đầu tiên thì đã có mặt đủ cả. Câu hỏi là: Gen Z Việt sẽ đi lối rẽ nào?
+Chữ trên hình: HÀ NỘI 128 TRIỆU/m² · TP.HCM 112 TRIỆU/m² / 70 m² ≈ 9 TỶ / LƯƠNG BÌNH QUÂN 9,2 TRIỆU / ≈ 81 NĂM LƯƠNG / THẤT NGHIỆP TRẺ THÀNH THỊ 12,49% / 1,6 TRIỆU THANH NIÊN BA KHÔNG / MỨC SINH 1,9: THẤP NHẤT LỊCH SỬ
 
-Kết luận của chúng tôi: thế hệ mất mát của Nhật cho thấy một khởi đầu tồi tệ có thể kéo dài bao lâu. Và Nhật Bản hôm nay cho thấy nó không kéo dài mãi mãi. Gen Z của Trung Quốc vẫn còn thời gian để viết nửa sau của câu chuyện.
-Chữ trên hình: 98% CÓ VIỆC TRƯỚC KHI TỐT NGHIỆP / TĂNG LƯƠNG > 5%, 3 NĂM LIỀN / 15.000 ĐẾN 20.000 TỆ / > 27.000 TỆ / CON ĐƯỜNG BỐN
+## Đoạn 7: Con đường nào thật sự dẫn tới đâu đó?
+Lời đọc: Câu chuyện của Nhật cho mình một manh mối. Thị trường việc làm Nhật cuối cùng cũng khan người, khi dân số trong tuổi lao động co lại. Doanh nghiệp không còn nhiều người trẻ để chọn, nên cử nhân mới có quyền mặc cả. Tháng 4 năm 2026, 98% sinh viên Nhật được khảo sát đã có việc trước cả khi tốt nghiệp. Công đoàn Nhật giành được mức tăng lương hơn 5% suốt 3 năm liền. Kenji không lấy lại được tuổi 20 của mình, nhưng thế hệ sau anh thì được.
 
-## Kết (13:18)
-Lời đọc: Giờ hãy nói cho mình biết trong phần bình luận, bạn sẽ là ai: chiến binh thi cử, người nằm thẳng, đứa con toàn thời gian, hay người đổi hướng? Nếu bạn muốn xem vấn đề lớn còn lại của Nhật Bản, chuyện gì xảy ra khi một đất nước cạn kiệt người trẻ, hãy xem tiếp video về Nhật Bản của chúng mình.
+Có điều, vòng quay đó chỉ chạy khi doanh nghiệp còn cần tuyển. Trung Quốc cũng đang có ít người trẻ hơn, số thí sinh thi đại học năm 2026 giảm năm thứ hai liên tiếp. Nhưng người tìm việc ít đi cũng chẳng giúp được mấy, nếu các gia đình chưa dám tiêu tiền trở lại. Và chuyện đó lại phụ thuộc vào việc Bắc Kinh có chịu bơm tiền vào túi dân hay không.
 
-[Hỏi anh] Đây là Smart Penguin Insights: thế giới đang thay đổi như thế nào, người giàu đang làm gì, và làm sao để tự do tài chính. Theo dõi, bấm chuông, và hãy là một Gen Z thông minh.
-(Gốc: "This is Gen Z Shark, how the world is changing, what the rich are doing, and how to get financially free. Follow, hit the bell, and be the smart Gen Z.")
+Trong lúc chờ, mọi bằng chứng đều chỉ về một lối rẽ: những người đổi hướng. Vì nhu cầu thật vẫn còn đó, chỉ là nằm ở những chỗ rất cụ thể. Ở các khu điện mặt trời, điện gió khổng lồ của Trung Quốc, kỹ thuật viên có chứng chỉ kiếm 15.000 tới 20.000 tệ một tháng, gấp ba lương cử nhân mới ra trường. Còn trong AI, lương trung vị của kỹ sư mô hình ngôn ngữ lớn đã vượt 27.000 tệ một tháng. Người thắng không phải người có tấm bằng đẹp nhất, mà là người có đúng kỹ năng thị trường đang thiếu.
+
+Vậy Gen Z Việt làm gì từ hôm nay?
+Chữ trên hình: 98% CÓ VIỆC TRƯỚC KHI TỐT NGHIỆP / TĂNG LƯƠNG > 5%, 3 NĂM LIỀN / KỸ THUẬT VIÊN NĂNG LƯỢNG 15.000 ĐẾN 20.000 TỆ / KỸ SƯ AI > 27.000 TỆ
+
+## Đoạn 8: 4 việc Gen Z Việt làm ngay để không vào ngõ cụt [MỚI]
+Lời đọc: Việc thứ nhất: học thứ thị trường đang khát, không chỉ thứ trường đang dạy. Việt Nam đặt mục tiêu có ít nhất 50.000 kỹ sư bán dẫn vào năm 2030, trong khi năm 2025 mới có khoảng 15.000. Thiếu hơn 3 lần. AI, điện tái tạo, kỹ thuật, logistics cũng đang thiếu người giỏi. Tấm bằng là vé vào cửa, còn kỹ năng mới là thứ người ta trả lương.
+
+Việc thứ hai: đừng để lỡ cánh cửa đầu tiên. Kenji mất cả đời chỉ vì lỡ một năm. Doanh nghiệp Việt bây giờ cũng đòi kinh nghiệm từ người mới. Vậy thì có kinh nghiệm từ khi còn ngồi trên giảng đường: thực tập, làm dự án thật, làm thêm đúng ngành. Ra trường với một hồ sơ có việc thật để kể, bạn đã đứng trước 98 người kia.
+
+Việc thứ ba: đừng để căn nhà quyết định cuộc đời bạn. Gia đình Trung Quốc dồn 70% tài sản vào nhà đất, và khi nhà mất giá, cả thế hệ kẹt lại. Mới ra trường mà vay quá sức để mua nhà là tự khoá mình vào một khoản nợ 20, 30 năm. Ở thuê vài năm, dồn tiền vào chính mình trước: kỹ năng, sức khoẻ, mối quan hệ. Đó là khoản đầu tư sinh lời nhanh nhất ở tuổi 20.
+
+Việc thứ tư: xây tấm đệm riêng của mình. Quỹ dự phòng đủ sống 6 tháng, để một cú sốc không đẩy bạn về nhà làm đứa con toàn thời gian. Rồi tích sản đều đặn mỗi tháng, chia ra nhiều nơi, không dồn hết trứng vào một giỏ. Thêm một nguồn thu nhập thứ hai từ kỹ năng của bạn. Một năm tồi tệ không được phép quyết định 30 năm tiếp theo.
+
+Thế hệ mất mát của Nhật cho thấy một khởi đầu tệ có thể kéo dài bao lâu. Nhưng Nhật Bản hôm nay cũng cho thấy nó không kéo dài mãi mãi. Gen Z Trung Quốc vẫn còn thời gian viết lại nửa sau câu chuyện của mình. Còn Gen Z Việt Nam thì đang có một thứ mà họ không có: được nhìn thấy trước cái kết, khi mình vẫn còn kịp rẽ.
+Chữ trên hình: 1. HỌC THỨ THỊ TRƯỜNG ĐANG KHÁT (50.000 vs 15.000 KỸ SƯ BÁN DẪN) / 2. ĐỪNG LỠ CÁNH CỬA ĐẦU TIÊN / 3. ĐỪNG ĐỂ CĂN NHÀ QUYẾT ĐỊNH ĐỜI BẠN / 4. QUỸ DỰ PHÒNG 6 THÁNG + NGUỒN THU THỨ 2
+
+## Kết
+Lời đọc: Giờ thì nói thật lòng ở phần bình luận nhé: nếu ra trường đúng lúc này, bạn sẽ là ai? Chiến binh thi cử, người nằm thẳng, đứa con toàn thời gian, hay người đổi hướng? Và nếu thấy video có ích, nhớ like và đăng ký kênh để không lỡ những câu chuyện tiền bạc tiếp theo.
 Màn kết: outro like + đăng ký với avatar phù thuỷ (board_long tự gắn).
 
 ---
 
 ## Câu hỏi bình luận ghim
-Bạn sẽ là ai: chiến binh thi cử, người nằm thẳng, đứa con toàn thời gian, hay người đổi hướng?
+Ra trường đúng lúc này, bạn chọn lối rẽ nào: thi công chức, nằm thẳng, ở nhà với bố mẹ, hay đổi nghề học kỹ năng mới?
 
-## Ảnh bìa
-Chờ anh chốt sau bảng phân cảnh (ảnh bìa gốc: em chưa xem được vì máy em bị chặn vào YouTube).
+## Ảnh bìa (kiểu viral sạch)
+- thumb_stat: 81 NĂM
+- thumb_text: mua nổi căn nhà?
+- thumb_tag: GEN Z VIỆT vs TRUNG QUỐC
+- Bố cục: stat. Penguin cử nhân đội mũ tốt nghiệp ngồi trước căn hộ chung cư cao vút.
 
-## Short
-Cắt thẳng từ video dài sau khi dựng.
+## Short (cắt thẳng từ video dài sau khi dựng)
+Các đoạn trọn ý: bố mẹ trả lương để con ở nhà; 98 người tranh 1 ghế; Kenji lỡ một năm trả giá 20 năm; 81 năm lương mới mua được căn hộ Hà Nội; thất nghiệp trẻ thành thị Việt Nam 12,49%; 4 việc Gen Z Việt làm ngay.
 
 ---
 
-## Đối chiếu đủ ý
-Đi lần lượt cả 56 mốc thời gian của transcript gốc: đủ 56/56 ý, không bỏ câu nào, không thêm câu nào.
+## Đã giữ, đã bỏ, đã thêm so với video gốc
+- Giữ: toàn bộ câu chuyện 4 lối rẽ, Kenji, bong bóng nhà đất, 4 dấu hiệu Nhật Bản hoá, phép tính mua nhà, kết hôn giảm, câu chuyện Nhật hồi phục, việc làm điện tái tạo và AI, các đoạn đối thoại hài, câu hỏi cuối "bạn sẽ là ai".
+- Bỏ: phần giới thiệu kênh gốc, tên chương đọc thành tiếng, câu "bài học ở đây là", lời mời xem video Nhật Bản của kênh gốc.
+- Thêm [MỚI]: đoạn 6 (số liệu Việt Nam), đoạn 8 (4 việc Gen Z Việt làm ngay), câu đồng cảm ở đoạn 2 và đoạn 5, câu "một năm ra trường sai thời điểm, trả giá bằng 20 năm".
 
-## Chỗ transcript bị hụt (mốc 2:11 đến 2:27)
-Transcript của YouTube hụt khoảng 15 giây, chỉ còn "In June 2023, ... back with a new method that left students out, and it's still around 17%." Em điền phần thiếu theo sự kiện thật: tháng 6/2023 thất nghiệp thanh niên (16 đến 24 tuổi) lên kỷ lục 21,3%, tháng 8/2023 Trung Quốc ngừng công bố, rồi quay lại với cách tính mới bỏ sinh viên ra ngoài. Nguồn: NBC News (nbcnews.com/news/world/china-suspends-data-youth-unemployment-rcna99929), Bloomberg 15/08/2023. Lời gốc ở đoạn này khác thì em sửa theo.
+## Phép tính em tự làm (từ số có nguồn)
+- 128 triệu/m² x 70 m² = 8,96 tỷ đồng.
+- 9,2 triệu/tháng x 12 = 110,4 triệu/năm.
+- 8,96 tỷ / 110,4 triệu ≈ 81 năm. So với Trung Quốc: 1,5 triệu tệ / 72.000 tệ ≈ 21 năm, nên "gấp 4 lần".
+- Kỹ thuật viên Trung Quốc 15.000 đến 20.000 tệ so với lương cử nhân mới 6.000 tệ: gấp 2,5 đến 3,3 lần, em viết "gấp ba".
+- Kỹ sư bán dẫn: 50.000 mục tiêu so với khoảng 15.000 năm 2025: hơn 3 lần.
 
-## [Hỏi anh] Tên kênh trong lời giới thiệu và lời kết
-Bản gốc nói "It's Gen Z Shark" (chú cá mập). Em đang để "Đây là Smart Penguin Insights" (chú cánh cụt), còn lại dịch y nguyên. Anh muốn giữ tên kênh mình, hay đọc đúng "Gen Z Shark" như gốc?
+## Nguồn số liệu Việt Nam (kéo 22/12/2026)
+- Giá chung cư Hà Nội 128 triệu/m², TP.HCM 112 triệu/m², quý 1/2026: Bộ Xây dựng, qua Tuổi Trẻ (tuoitre.vn/gia-ban-chung-cu-ha-noi-ngay-cang-bo-xa-tp-hcm-20260424184035364.htm)
+- Thu nhập bình quân 9,2 triệu/tháng, thất nghiệp 15 đến 24 tuổi 9,07% (thành thị 12,49%), 1,6 triệu thanh niên ba không (11,2%), thất nghiệp chung 2,22%, quý 3/2026: Cục Thống kê (nso.gov.vn, thông cáo báo chí lao động việc làm quý III/2026)
+- Thanh niên ba không tăng hơn 195.000 người trong quý 3: VnExpress (vnexpress.net/thanh-nien-ba-khong-tang-5128999.html)
+- Mức sinh 1,9 con/phụ nữ năm 2026, thấp nhất từ trước tới nay: Bộ Y tế, Cục Dân số, qua CafeF 17/12/2026
+- Mục tiêu 50.000 kỹ sư bán dẫn năm 2030, khoảng 15.000 kỹ sư năm 2025: VnExpress International (e.vnexpress.net, 12/11/2025)
+- Thu nhập tăng gần 10% một năm: Cục Thống kê, 9 tháng 2025 tăng 10%; VietnamPlus 9 tháng 2026 tăng 9,9%
+- Doanh nghiệp đòi kinh nghiệm từ người mới: VTC News 04/10/2026 (lời một cử nhân Hà Nội tìm việc hơn 3 tháng, kèm nhận định của Cục Việc làm về đào tạo lại)
 
-## Thuật ngữ đã chọn
-- lie flat: nằm thẳng; Kong Yiji: Khổng Ất Kỷ (truyện của Lỗ Tấn)
-- full-time children: những đứa con toàn thời gian; parasite singles: độc thân ký sinh
-- employment ice age: kỷ băng hà việc làm; freeter: giữ nguyên
-- three red lines: ba lằn ranh đỏ; Japanification: giữ nguyên, kèm "Nhật Bản hoá"
-- blue-collar / white-collar: cổ cồn xanh / cổ cồn trắng
-- Tiền: giữ nhân dân tệ (tệ) và đô như bản gốc.
+## Chỗ transcript gốc bị hụt (mốc 2:11)
+Tháng 6/2023 kỷ lục 21,3%, sau đó ngừng công bố rồi đổi cách tính bỏ sinh viên: NBC News, Bloomberg 15/08/2023.
