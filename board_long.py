@@ -408,7 +408,8 @@ def chapters(plan: dict, heard: list, duration: float) -> list[tuple[float, str]
     if plan.get("outro"):
         i = F.find(" ".join(plan["outro"].split()[:6]), cur)
         if i is not None and i < len(times):
-            out.append((round(times[i]["s"], 2), "Tóm lại"))
+            # Trọng 21/12: không "tóm lại"; chương cuối của video kể liền mạch tên là "Kết" (kịch bản cũ đọc tên phần giữ "Tóm lại")
+            out.append((round(times[i]["s"], 2), "Tóm lại" if speak_headings(plan) else "Kết"))
     return out
 
 
