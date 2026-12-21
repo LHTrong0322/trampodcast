@@ -1,0 +1,155 @@
+{
+ "_ghi_chu": "8 Short video Trump bản 2 (Trọng chốt 22/12), cắt thẳng từ video dài run 50709171246. Số câu theo scripts/short-cuts/trump-2212-align.json. Chờ Trọng duyệt, chưa đăng.",
+ "prefix": "trump",
+ "aspect": "16:9",
+ "shorts": [
+  {
+   "slug": "298-can-trump-ban-het-1-ngay",
+   "title": "298 CĂN NHÀ TRUMP\\NBÁN HẾT TRONG 1 NGÀY",
+   "lines": [
+    [
+     0,
+     2
+    ],
+    [
+     44,
+     47
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "298 CĂN NHÀ\nBÁN HẾT 1 NGÀY",
+    "yellow": "KHÔNG PHẢI CỦA TRUMP",
+    "label": "DONALD TRUMP"
+   }
+  },
+  {
+   "slug": "trump-tower-ban-nha-nho-nguoi-noi-tieng",
+   "title": "TRUMP TOWER\\NBÁN NHÀ NHỜ NGƯỜI NỔI TIẾNG",
+   "lines": [
+    [
+     21,
+     26
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "TRUMP TOWER\nBÁN NHÀ NHỜ",
+    "yellow": "NGƯỜI NỔI TIẾNG",
+    "label": "DONALD TRUMP"
+   }
+  },
+  {
+   "slug": "casino-pha-san-trump-van-kiem-tien",
+   "title": "CASINO PHÁ SẢN 4 LẦN\\NTRUMP VẪN KIẾM TIỀN",
+   "lines": [
+    [
+     33,
+     35
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "CASINO PHÁ SẢN\n4 LẦN",
+    "yellow": "TRUMP VẪN CÓ TIỀN",
+    "label": "DONALD TRUMP"
+   }
+  },
+  {
+   "slug": "no-4-ty-do-ngan-hang-phat-luong",
+   "title": "NỢ 4 TỶ ĐÔ\\NNGÂN HÀNG VẪN PHÁT LƯƠNG",
+   "lines": [
+    [
+     40,
+     40
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "NỢ 4 TỶ ĐÔ",
+    "yellow": "NGÂN HÀNG PHÁT LƯƠNG",
+    "label": "DONALD TRUMP"
+   }
+  },
+  {
+   "slug": "the-apprentice-427-trieu-do",
+   "title": "THE APPRENTICE\\NMANG VỀ 427 TRIỆU ĐÔ",
+   "lines": [
+    [
+     50,
+     53
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "THE APPRENTICE\nMỎ VÀNG CỦA TRUMP",
+    "yellow": "427 TRIỆU ĐÔ",
+    "label": "DONALD TRUMP"
+   }
+  },
+  {
+   "slug": "bi-khoa-mang-xa-hoi-lam-truth-social",
+   "title": "BỊ KHÓA MẠNG XÃ HỘI\\NTRUMP LÀM MẠNG RIÊNG",
+   "lines": [
+    [
+     57,
+     60
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "BỊ KHÓA\nMẠNG XÃ HỘI",
+    "yellow": "LÀM LUÔN MẠNG RIÊNG",
+    "label": "DONALD TRUMP"
+   }
+  },
+  {
+   "slug": "memecoin-trump-in-tien-tu-khong-khi",
+   "title": "MEMECOIN TRUMP\\NIN TIỀN TỪ KHÔNG KHÍ",
+   "lines": [
+    [
+     62,
+     68
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "MEMECOIN TRUMP",
+    "yellow": "IN TIỀN TỪ KHÔNG KHÍ",
+    "label": "DONALD TRUMP"
+   }
+  },
+  {
+   "slug": "trump-giau-co-nao-7-ty-do",
+   "title": "TRUMP GIÀU CỠ NÀO?\\N7 TỶ ĐÔ ĐẾN TỪ ĐÂU",
+   "lines": [
+    [
+     69,
+     72
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "TRUMP GIÀU\nCỠ NÀO?",
+    "yellow": "7 TỶ ĐÔ",
+    "label": "DONALD TRUMP"
+   }
+  }
+ ]
+}
