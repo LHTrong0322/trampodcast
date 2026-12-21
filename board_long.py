@@ -32,6 +32,21 @@ CTA = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và �
 # Mốc bấm nút trong file khớp nhịp câu CTA ở trên (like 2,9 giây, đăng ký 3,55 giây tính từ chữ "Nếu"). Tắt: kịch bản ghi "outro_cta": false.
 OUTRO = "assets/brand/outro-dang-ky-16x9.mp4"
 OUTRO_FROM = "Nếu bạn thấy video này"
+# Trọng 22/12: "outro đoạn cuối thêm 1 dòng ngắn. Yêu quý các bạn....", "áp dụng từ video sau": đọc ngay sau câu CTA,
+# nằm trong đoạn kết like + đăng ký. Video đã dựng trước 22/12 ghi "outro_love": false trong kịch bản để giữ nguyên.
+LOVE = "Yêu quý các bạn..."
+
+
+def finish_outro(plan: dict) -> dict:
+    """Nối câu CTA và câu "Yêu quý các bạn..." vào cuối lời kết (nếu thiếu). Dùng chung cho soát, đọc giọng trước và dựng,
+    để giọng đọc trước trúng kho khi dựng thật."""
+    out = plan.get("outro", "")
+    if CTA not in out:
+        out = (out.rstrip() + " " + CTA).strip()
+    if plan.get("outro_love") is not False and LOVE not in out:
+        out = (out.rstrip() + " " + LOVE).strip()
+    plan["outro"] = out
+    return plan
 
 
 def with_outro(plan: dict, board: list[dict]) -> list[dict]:
@@ -675,8 +690,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     plan = json.loads((ROOT / argv[1]).read_text(encoding="utf-8"))
-    if CTA.split(",")[0] not in plan.get("outro", ""):   # máy tự nối câu kêu gọi đăng ký vào cuối lúc dựng, soát giống vậy
-        plan["outro"] = (plan.get("outro", "").rstrip() + " " + CTA).strip()
+    finish_outro(plan)   # máy tự nối câu CTA + "Yêu quý các bạn..." vào cuối lúc dựng, soát giống vậy
     board = with_outro(plan, load_board(argv[2]))
     err = check(plan, board)
     for e in err:

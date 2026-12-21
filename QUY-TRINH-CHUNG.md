@@ -19,7 +19,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
    `boards/<tên>.py` bằng `board_kit.py`, dựng qua `board_long.py` + khuôn `RigTest`. Xem Bước 2b và mục 12.
 2. Duyệt bảng phân cảnh trước khi dựng (luật 14/12): `dung.json` có `"storyboard": true` gửi tờ xem trước; Trọng duyệt thì ghi
    `"storyboard_ok"`. Workflow chặn nếu bảng hoặc kịch bản đổi sau khi duyệt (board_hash, fingerprint). Xem Bước 2b.
-3. Đoạn kết like + đăng ký với avatar phù thuỷ: `board_long.with_outro` tự gắn từ câu CTA. Xem Bước 2b.
+3. Đoạn kết like + đăng ký với avatar phù thuỷ: `board_long.with_outro` tự gắn từ câu CTA, máy tự đọc thêm "Yêu quý các bạn..." sau câu CTA (22/12). Xem Bước 2b.
 4. Penguin nhiều màu thân, tối đa 1 con thân đen; `board_long check` tự chặn. Xem mục 4.
 5. KHÔNG giọng phòng thủ ("ví dụ minh hoạ", "không đảm bảo"...): nói thẳng con số. `video_lint` và `board_long check` tự báo. Xem mục 3.
 6. Nhạc nền: `"music_level"` trong kịch bản (0.6 = nhỏ hơn mức chuẩn); cảnh intro thương hiệu thì nhạc tự nổi lên lúc giọng nghỉ
@@ -266,6 +266,9 @@ SHOTS = [
   đừng quên nhấn like và đăng ký kênh..." vào cuối đoạn Kết và tự phủ `assets/brand/outro-dang-ky-16x9.mp4` từ câu đó tới hết
   (`board_long.with_outro`, nút like bấm đúng chữ "like", nút đăng ký bấm đúng chữ "đăng ký"). Cảnh cuối của bảng là câu hỏi bình luận.
   Tắt cho một video: kịch bản ghi `"outro_cta": false`. Làm lại đoạn kết: `python branding/make_outro_dang_ky.py 16x9`.
+- Câu cuối "Yêu quý các bạn..." (Trọng 22/12, "outro mới áp dụng cho mọi video về sau", "áp dụng từ video sau"): máy tự đọc ngay
+  sau câu CTA, trong đoạn kết like + đăng ký (`board_long.finish_outro`, dùng chung cho soát, voice-pre và dựng). KHÔNG viết vào kịch bản.
+  Video dựng trước 22/12 (Trump bản 2, 7 bí quyết, Anthropic IPO, kinh doanh nhỏ) ghi `"outro_love": false` để giữ nguyên.
 - Ảnh: bối cảnh ở `assets/kit/sets_wide/`, nhân vật và đồ vật ở `assets/kit/props/`, linh vật `assets/mascot/`, logo `assets/logos/`.
 - Màu nhân vật (Trọng 15/12): dàn nhân vật của video phải nhiều màu thân, tối đa 1 con thân đen. Thiếu con đúng màu thì vẽ lại
   trên Flow với màu thân mới (mục 4, PENGUIN NHIỀU MÀU), không để cả bảng toàn penguin đen. `check` phải 0 lỗi màu mới gửi Trọng.

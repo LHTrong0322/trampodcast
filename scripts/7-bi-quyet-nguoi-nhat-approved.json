@@ -180,5 +180,6 @@
     "#lamgiau"
   ],
   "music_level": 0.6,
-  "speak_headings": true
+  "speak_headings": true,
+  "outro_love": false
 }

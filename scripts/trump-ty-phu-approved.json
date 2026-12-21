@@ -130,5 +130,6 @@
     "#TuDuyLamGiau",
     "#SmartPenguinInsights"
   ],
-  "speak_headings": true
+  "speak_headings": true,
+  "outro_love": false
 }

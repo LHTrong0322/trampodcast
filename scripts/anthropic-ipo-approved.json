@@ -143,5 +143,6 @@
     "#Anthropic",
     "#ClaudeAI",
     "#IPO"
-  ]
+  ],
+  "outro_love": false
 }

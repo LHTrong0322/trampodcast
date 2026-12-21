@@ -214,9 +214,7 @@ jobs:
               import shutil
               import board_long as BL
               import nhap
-              cta = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
-              if cta not in plan.get("outro", ""):
-                  plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
+              BL.finish_outro(plan)   # câu CTA + "Yêu quý các bạn..." (Trọng 22/12), giống hệt soát và voice-pre
               sb_only = os.environ.get("REQ_STORYBOARD") == "1"
               res = BL.render(plan, os.environ["IN_SCRIPT"], os.environ["REQ_BOARD"], Path("out"),
                               voice=os.environ.get("IN_VOICE", "").strip(), storyboard_only=sb_only)

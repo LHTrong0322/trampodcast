@@ -85,9 +85,7 @@ jobs:
           cache = Path("public/insight/tts-cache")
           before = {p for p in cache.rglob("*") if p.is_file()} if cache.exists() else set()
           plan = json.loads(Path(os.environ["IN_SCRIPT"]).read_text(encoding="utf-8"))
-          cta = "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!"
-          if cta not in plan.get("outro", ""):   # giống hệt lượt dựng thật trong dialogue-render.yml
-              plan["outro"] = (plan.get("outro", "").rstrip() + " " + cta).strip()
+          BL.finish_outro(plan)   # giống hệt lượt dựng thật trong dialogue-render.yml (CTA + "Yêu quý các bạn...")
           # dialogue.py đọc thêm lệnh (reread, voice_audit) từ render-requests/dung.json của lượt dựng KHÁC.
           # Lượt thu giọng này không theo lệnh của video khác: ghi đè bản trong máy chạy (không commit).
           Path("render-requests").mkdir(exist_ok=True)

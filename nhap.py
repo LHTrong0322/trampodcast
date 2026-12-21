@@ -27,7 +27,7 @@ def folder(script: str | Path) -> Path:
 
 # Trường KHÔNG ảnh hưởng hình và giọng: sửa sau bản nháp vẫn giữ khung nháp (10/12)
 NON_VISUAL_KEYS = {"seo_tags", "seo_description", "seo_takeaways", "hashtags", "highlight", "pinned_comment", "description",
-                   "music_level"}   # 15/12: độ to nhạc nền không đổi hình, không bắt duyệt lại bảng
+                   "music_level", "outro_love"}   # 15/12: độ to nhạc nền không đổi hình, không bắt duyệt lại bảng
 
 
 def _legacy_fingerprint(script: str | Path) -> str:
