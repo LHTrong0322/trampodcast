@@ -1,0 +1,109 @@
+name: Cắt Short từ video dài (short_cut.py)
+# 22/12: máy chat của Claude không tải được Artifacts của GitHub (bị chặn), nên dò mốc câu, cắt Short, làm ảnh bìa Short chạy
+# luôn trên GitHub Actions. Không đăng gì: chỉ gửi Telegram cho Trọng duyệt + giữ file trong Artifacts 14 ngày.
+#   Bước 1 (chưa có plan): tải video của run, dò mốc câu, in danh sách câu đánh số + chương, lưu scripts/short-cuts/<tag>-align.json.
+#   Bước 2 (có plan): cắt Short + ảnh bìa theo scripts/short-cuts/<tag>.json, gửi Telegram từng Short và ảnh bìa.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run dựng video dài đã duyệt (có artifact dialogue-video)"
+        required: true
+      tag:
+        description: "tên ngắn, vd trump-2212"
+        required: true
+      plan:
+        description: "để trống = bước 1 (dò mốc). Có = scripts/short-cuts/<tag>.json để cắt"
+        required: false
+        default: ""
+      only:
+        description: "cắt lại vài Short, vd 1,3"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: short-cut
+  cancel-in-progress: false
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      IN_RUN: ${{ inputs.run_id }}
+      IN_TAG: ${{ inputs.tag }}
+      IN_PLAN: ${{ inputs.plan }}
+      IN_ONLY: ${{ inputs.only }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+      - run: pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: dialogue-video
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: work
+      - name: Dò mốc câu
+        run: |
+          set -e
+          ls -la work
+          A="scripts/short-cuts/${IN_TAG}-align.json"
+          if [ ! -f "$A" ]; then
+            python short_cut.py align --video work/video.mp4 --spec work/rig-spec.json --out "$A"
+          fi
+          python short_cut.py list --align "$A" | tee work/list.txt
+          echo "----- CHƯƠNG -----"; cat work/chapters.txt 2>/dev/null || true
+          mkdir -p "scripts/short-cuts/${IN_TAG}"
+          cp work/chapters.txt "scripts/short-cuts/${IN_TAG}/chapters.txt" 2>/dev/null || true
+          cp work/list.txt "scripts/short-cuts/${IN_TAG}/list.txt"
+      - name: Cắt Short + ảnh bìa
+        if: inputs.plan != ''
+        run: |
+          set -e
+          A="scripts/short-cuts/${IN_TAG}-align.json"
+          ONLY=""; [ -n "$IN_ONLY" ] && ONLY="--only $IN_ONLY"
+          python short_cut.py brand --out work/brand.png
+          python short_cut.py cut --video work/video.mp4 --align "$A" --plan "$IN_PLAN" --brand work/brand.png --out out/shorts $ONLY
+          python short_cut.py cover --plan "$IN_PLAN" --shorts out/shorts --brand work/brand.png --video work/video.mp4 --out out/covers $ONLY
+          ls -la out/shorts out/covers
+      - name: Gửi Telegram cho Trọng duyệt (không đăng)
+        if: inputs.plan != ''
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import insight_publish as PB
+          shorts = sorted(Path("out/shorts").glob("*.mp4"))
+          covers = sorted(Path("out/covers").glob("*.jpg")) + sorted(Path("out/covers").glob("*.png"))
+          import os
+          PB.tg_text(f"✂️ Short cắt từ video dài ({os.environ['IN_TAG']}), chờ anh duyệt, CHƯA đăng: {len(shorts)} Short, {len(covers)} ảnh bìa")
+          for k, f in enumerate(shorts, 1):
+              PB.tg_video(f, f"Short {k}/{len(shorts)}: {f.stem}")
+          for f in covers:
+              PB.tg_photo(f, f"Ảnh bìa: {f.stem}")
+          PY
+      - name: Lưu mốc câu vào repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/short-cuts/ || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Short ${IN_TAG}: mốc câu, danh sách câu, chương"
+          for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git fetch -q origin main && git rebase -q origin/main || exit 1; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: short-cut-${{ inputs.tag }}
+          path: |
+            out/shorts/*.mp4
+            out/covers/*
+            work/list.txt
+          retention-days: 14
