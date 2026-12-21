@@ -92,11 +92,22 @@ def norm(w: str) -> str:
     return PUNCT.sub("", w.lower().replace("’", "'")).strip()
 
 
+def speak_headings(plan: dict) -> bool:
+    """Trọng 21/12: video dài không đọc tên phần, không thẻ tóm tắt chương nữa; câu nối, câu chuyển tiếp trong lời đọc
+    dẫn từ phần này sang phần kia. "heading" vẫn giữ trong kịch bản để làm mốc chương YouTube.
+    Kịch bản cũ muốn đọc tên phần như trước thì ghi "speak_headings": true."""
+    return bool(plan.get("speak_headings", False))
+
+
+def chapter_name(heading: str) -> str:
+    return re.sub(r"^\s*Phần\s+\d+\s*:\s*", "", heading or "").strip()
+
+
 def script_words(plan: dict) -> list[str]:
-    """Chữ của kịch bản theo đúng thứ tự đọc: hook, mở đầu, (tên phần, lời phần)..., tóm lại."""
+    """Chữ của kịch bản theo đúng thứ tự đọc: hook, mở đầu, (tên phần nếu đọc, lời phần)..., kết."""
     parts = [plan.get("hook", ""), plan.get("intro", "")]
     for s in plan.get("sections", []):
-        parts += [s.get("heading", ""), s.get("narration", "")]
+        parts += ([s.get("heading", "")] if speak_headings(plan) else []) + [s.get("narration", "")]
     parts.append(plan.get("outro", ""))
     return " ".join(p for p in parts if p).split()
 
@@ -195,6 +206,12 @@ def check(plan: dict, board: list[dict]) -> list[str]:
     err = list(body_colors(board)[0])
     import video_lint   # Trọng 15/12: không giọng phòng thủ trong lời đọc và chữ trên hình
     err += video_lint.hedge_issues(video_lint.plan_texts(plan))
+    if not speak_headings(plan):   # Trọng 21/12: không câu "bài học cho người mới", không tóm tắt chương (kịch bản cũ ghi speak_headings giữ nguyên)
+        err += video_lint.lesson_issues(plan)
+        for k, sh in enumerate(board, 1):
+            if sh.get("chapter"):
+                err.append(f"cảnh {k}: thẻ tên phần (chapter) đã bỏ từ 21/12, tên phần không còn đọc thành tiếng. "
+                           "Thay bằng cảnh của câu nối/chuyển tiếp.")
     for k, sh in enumerate(board, 1):
         err += video_lint.hedge_issues([str(m.get("text", "")) for m in sh.get("mg", [])], f"cảnh {k}: ")
         for f in _files(sh):
@@ -364,9 +381,10 @@ def chapters(plan: dict, heard: list, duration: float) -> list[tuple[float, str]
     F = Finder(words)
     out, cur = [(0.0, "Mở đầu")], 0
     for s in plan.get("sections", []):
-        i = F.find(s.get("heading", ""), cur)
+        key = s.get("heading", "") if speak_headings(plan) else " ".join(s.get("narration", "").split()[:6])
+        i = F.find(key, cur)
         if i is not None and i < len(times):
-            out.append((round(times[i]["s"], 2), s["heading"]))
+            out.append((round(times[i]["s"], 2), chapter_name(s["heading"]) if not speak_headings(plan) else s["heading"]))
             cur = i + 1
     if plan.get("outro"):
         i = F.find(" ".join(plan["outro"].split()[:6]), cur)
@@ -402,10 +420,11 @@ def spoken_lines(plan: dict) -> list[dict]:
     for s in plan.get("sections", []):
         if lines:
             lines[-1]["pause"] = max(float(lines[-1].get("pause") or 0), 1.1)
-        head = {"text": _say(f"{s['heading'].rstrip('.')}."), "pause": 1.4}
-        if plan.get("group_headings"):   # Trọng duyệt 18/12 (video Trump): tên phần đọc một mình thì Gemini đọc loạn,
-            head["keep_with_next"] = True   # nên gửi chung lượt với câu đầu của phần; khoảng nghỉ 1,4 giây vẫn giữ sau khi cắt
-        lines.append(head)
+        if speak_headings(plan):
+            head = {"text": _say(f"{s['heading'].rstrip('.')}."), "pause": 1.4}
+            if plan.get("group_headings"):   # Trọng duyệt 18/12 (video Trump): tên phần đọc một mình thì Gemini đọc loạn,
+                head["keep_with_next"] = True   # nên gửi chung lượt với câu đầu của phần; khoảng nghỉ 1,4 giây vẫn giữ sau khi cắt
+            lines.append(head)
         lines += [{"text": _say(x)} for x in sentences(s.get("narration", ""))]
     lines += [{"text": _say(x)} for x in sentences(plan.get("outro", ""))]
     return lines

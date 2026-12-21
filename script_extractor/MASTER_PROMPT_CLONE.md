@@ -98,7 +98,7 @@ Theo đúng định dạng Bước 1 của skill smart-penguin-video (giống `s
 - Đầu file: Nguồn tham khảo khung (link video gốc), Dạng, Series, ngày kéo số liệu, Trạng thái: CHỜ "ok kịch bản".
 - Tiêu đề (2 lựa chọn, trộn câu khẳng định có số và câu hỏi).
 - Hook + lời hứa: `Lời đọc:` + `Chữ trên hình:` (hook_screen).
-- Video dài: Mở đầu 1 câu, 5 phần (mỗi phần `Lời đọc:` + `Chữ trên hình:` gồm ý chính, thẻ số, thuật ngữ), Tóm lại.
+- Video dài: Mở đầu 1 câu, 5 phần (mỗi phần `Lời đọc:` + `Chữ trên hình:` gồm ý chính, thẻ số, thuật ngữ), Kết. Tên phần chỉ làm mốc chương, KHÔNG đọc thành tiếng; mỗi phần kết bằng câu nối kéo sang phần sau; KHÔNG câu "bài học cho người mới", KHÔNG "tóm lại" (Trọng 21/12).
 - Short: lời đọc 1 khối, ghi rõ câu mở và câu loop.
 - Góc nhìn riêng của kênh (chỉ rõ phần nào là của kênh, không có trong video gốc).
 - Câu hỏi bình luận ghim. Ảnh bìa kiểu viral sạch (thumb_stat, thumb_text, thumb_tag).

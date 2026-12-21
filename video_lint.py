@@ -224,6 +224,24 @@ def hedge_issues(texts: list[str], where: str = "") -> list[str]:
     return bad
 
 
+# Trọng 21/12 (video Trump): "về sau xoá những phần tóm tắt chương và cả câu bài học cho người mới, hãy nghĩ ra những câu
+# nối, chuyển tiếp để câu chuyện mạch lạc và cuốn hút hơn". Lời đọc kể chuyện liền mạch, không dừng lại rút bài học.
+LESSON = re.compile(r"bài học (cho người mới|lớn nhất|rút ra)|điều rút ra|tóm lại[,:]|tóm tắt (lại|phần|chương)", re.I)
+
+
+def lesson_issues(plan: dict) -> list[str]:
+    """Câu "bài học cho người mới", "tóm lại" trong lời đọc video dài (luật 21/12)."""
+    bad = []
+    texts = [plan.get("hook", ""), plan.get("intro", ""), plan.get("outro", "")]
+    texts += [s.get("narration", "") for s in plan.get("sections") or []]
+    for t in texts:
+        m = LESSON.search(t or "")
+        if m:
+            bad.append(f"câu bài học/tóm tắt '{m.group(0)}' trong: {t[max(0, m.start() - 30):m.start() + 60]!r}. "
+                       "Trọng 21/12: bỏ, thay bằng câu nối dẫn sang đoạn sau.")
+    return bad
+
+
 def plan_texts(plan: dict) -> list[str]:
     out = [plan.get("hook", ""), plan.get("intro", ""), plan.get("outro", ""), plan.get("hook_screen", "")]
     for s in plan.get("sections") or []:

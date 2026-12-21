@@ -129,5 +129,6 @@
     "#ThuongHieuCaNhan",
     "#TuDuyLamGiau",
     "#SmartPenguinInsights"
-  ]
+  ],
+  "speak_headings": true
 }

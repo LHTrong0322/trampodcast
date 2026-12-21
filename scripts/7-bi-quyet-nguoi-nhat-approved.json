@@ -179,5 +179,6 @@
     "#kakeibo",
     "#lamgiau"
   ],
-  "music_level": 0.6
+  "music_level": 0.6,
+  "speak_headings": true
 }

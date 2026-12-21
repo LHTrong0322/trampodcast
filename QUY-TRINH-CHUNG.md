@@ -39,6 +39,14 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
     checklist, viết lại cho tốt hơn, chạy `prompt_review.py`, rồi mới gửi. Riêng Google Flow: MỌI prompt (không riêng penguin) phải qua
     bước DEEP THINKING nâng cấp (mục 4, bước 2: chủ thể, biểu cảm, bố cục, ánh sáng, phong cách, chi tiết, bối cảnh, loại bỏ) rồi mới vẽ. Code vẽ tự soát sẵn. Mỗi prompt chỉ vẽ ĐÚNG 1 ảnh trên Flow
     (chỉnh số ảnh mỗi lượt về 1, không vẽ đôi để so) để không hết credit Flow. Xem mục 4 "TỰ SOÁT PROMPT" và mục 12.
+15. VIDEO DÀI KỂ LIỀN MẠCH, KHÔNG TÓM TẮT CHƯƠNG, KHÔNG CÂU BÀI HỌC (Trọng chốt 21/12 sau khi xem video Trump: "về sau xoá
+    những phần tóm tắt chương và cả câu bài học cho người mới, hãy nghĩ ra những câu nối, chuyển tiếp để câu chuyện mạch lạc và cuốn
+    hút hơn"): KHÔNG đọc tên phần thành tiếng, KHÔNG thẻ `chapter(...)` trong bảng, KHÔNG câu "bài học cho người mới", "bài học lớn
+    nhất", "tóm lại". Thay bằng câu nối cuối mỗi đoạn (câu hỏi mở, nút thắt, "nhưng...", hé lộ chuyện sắp tới) và câu chuyển ở đầu
+    đoạn sau, để người xem bị kéo sang đoạn kế. `heading` vẫn ghi trong kịch bản (bỏ chữ "Phần n:") chỉ để làm mốc chương YouTube.
+    Code: `board_long.speak_headings` mặc định tắt (kịch bản cũ cần đọc tên phần thì ghi `"speak_headings": true`); `board_long check`
+    báo LỖI khi còn thẻ chapter hoặc câu bài học/tóm tắt (`video_lint.lesson_issues`). Con số lạ, chuyện ngoài lề (vd memecoin)
+    phải nối vào mạch truyện chính, không treo lửng ở đoạn kết như một lời rút ra.
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -111,7 +119,7 @@ mà không phải giải thích lại gì.
 - VIDEO DÀI (khoảng 4 phút, kiến thức evergreen 6 đến 8 phút):
   - 15 giây đầu = Hook + LỜI HỨA cụ thể ("Hết video bạn sẽ biết...").
   - Lời chào SAU lời hứa, đúng 1 câu: "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights".
-  - Bố cục: Hook + lời hứa, Mở đầu, 5 phần, Tóm lại (kèm màn CTA like + đăng ký).
+  - Bố cục: Hook + lời hứa, Mở đầu, các đoạn kể liền mạch nối nhau bằng câu chuyển tiếp, Kết (câu hỏi bình luận + màn CTA like + đăng ký). Không tóm tắt chương, không câu bài học (luật 21/12, mục 15).
 - Tiêu đề: từ khoá đứng đầu, dưới 70 ký tự, trộn câu khẳng định có số với câu hỏi.
 - Mỗi video thuộc 1 series (Tư duy làm giàu, Crypto cho người mới, Macro 60 giây, Insider đang mua gì, Unlock tuần này...).
 
@@ -251,10 +259,10 @@ SHOTS = [
 ```
 - Mỗi cảnh có `from` = vài chữ ĐẦU câu nói mở cảnh, chép NGUYÊN VĂN kịch bản, theo đúng thứ tự đọc. Món nào bật giữa cảnh thì `at` =
   cụm chữ nguyên văn lúc nói tới nó (`d` = giây cộng thêm). Không ghi giây: máy đo giọng thật rồi tự khớp.
-- Tên phần cũng được đọc thành tiếng, nên mỗi phần mở bằng `chapter(i, tên phần, cụm chữ đầu tên phần, total)`.
+- Từ 21/12 tên phần KHÔNG đọc thành tiếng và KHÔNG có thẻ `chapter(...)` (mục 15). Đầu mỗi đoạn là cảnh của câu chuyển tiếp.
 - Câu chào kênh có intro thương hiệu: `vid("Chào mừng mọi người", "assets/brand/intro-<tên>-16x9.mp4")`.
 - Đoạn kết like + đăng ký (avatar phù thuỷ, Trọng duyệt 15/12): KHÔNG cần viết vào bảng. Máy tự nối câu "Nếu bạn thấy video này hữu ích,
-  đừng quên nhấn like và đăng ký kênh..." vào cuối Tóm lại và tự phủ `assets/brand/outro-dang-ky-16x9.mp4` từ câu đó tới hết
+  đừng quên nhấn like và đăng ký kênh..." vào cuối đoạn Kết và tự phủ `assets/brand/outro-dang-ky-16x9.mp4` từ câu đó tới hết
   (`board_long.with_outro`, nút like bấm đúng chữ "like", nút đăng ký bấm đúng chữ "đăng ký"). Cảnh cuối của bảng là câu hỏi bình luận.
   Tắt cho một video: kịch bản ghi `"outro_cta": false`. Làm lại đoạn kết: `python branding/make_outro_dang_ky.py 16x9`.
 - Ảnh: bối cảnh ở `assets/kit/sets_wide/`, nhân vật và đồ vật ở `assets/kit/props/`, linh vật `assets/mascot/`, logo `assets/logos/`.
