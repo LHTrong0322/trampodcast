@@ -34,7 +34,11 @@ OUTRO = "assets/brand/outro-dang-ky-16x9.mp4"
 OUTRO_FROM = "Nếu bạn thấy video này"
 # Trọng 22/12: "outro đoạn cuối thêm 1 dòng ngắn. Yêu quý các bạn....", "áp dụng từ video sau": đọc ngay sau câu CTA,
 # nằm trong đoạn kết like + đăng ký. Video đã dựng trước 22/12 ghi "outro_love": false trong kịch bản để giữ nguyên.
-LOVE = "Yêu quý các bạn..."
+LOVE = "Yêu quý các bạn."
+# Trọng 22/12 "chữ yêu quý các bạn bị lỗi giọng": câu 4 chữ đứng một mình bị Gemini đọc riêng một lượt (0,9 giây, hụt hơi),
+# vì câu CTA ngay trước đã có sẵn trong kho nên bị tách thành lượt riêng. Gốc: câu ngắn không được đứng một mình.
+# Sửa: lúc đọc, câu LOVE nhập chung một câu với câu CTA, Gemini đọc liền một hơi (cụm "CTA + Yêu quý các bạn" dùng chung
+# cho mọi video nên chỉ tốn 1 lượt Gemini một lần rồi nằm trong kho).
 
 
 def finish_outro(plan: dict) -> dict:
@@ -441,7 +445,11 @@ def spoken_lines(plan: dict) -> list[dict]:
                 head["keep_with_next"] = True   # nên gửi chung lượt với câu đầu của phần; khoảng nghỉ 1,4 giây vẫn giữ sau khi cắt
             lines.append(head)
         lines += [{"text": _say(x)} for x in sentences(s.get("narration", ""))]
-    lines += [{"text": _say(x)} for x in sentences(plan.get("outro", ""))]
+    for x in sentences(plan.get("outro", "")):
+        if x == LOVE and lines:   # đọc liền với câu trước (câu CTA), không để câu 4 chữ đứng một mình
+            lines[-1]["text"] = (lines[-1]["text"].rstrip() + " " + _say(x)).strip()
+            continue
+        lines.append({"text": _say(x)})
     return lines
 
 

@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_new_video_gets_cta_then_love():
     plan = BL.finish_outro({"outro": "Cảm ơn mọi người."})
     assert plan["outro"].endswith(BL.CTA + " " + BL.LOVE)
-    assert BL.spoken_lines(plan)[-1]["text"].startswith("Yêu quý các bạn")
+    last = BL.spoken_lines(plan)[-1]["text"]
+    assert last.startswith("Nếu bạn thấy video này") and last.endswith("Yêu quý các bạn.")   # đọc liền với câu CTA
     assert BL.finish_outro(dict(plan))["outro"] == plan["outro"]   # gọi lại không nối thêm
 
 
