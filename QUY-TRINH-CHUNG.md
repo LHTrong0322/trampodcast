@@ -129,8 +129,10 @@ mà không phải giải thích lại gì.
 
 ### Clone kịch bản
 - Làm theo `script_extractor/MASTER_PROMPT_CLONE.md` (lệnh `./se` trong `script_extractor/`).
-- Video tiếng Anh: dịch 100% và VIỆT HOÁ ngay bản đầu (tiền đô sang tiền đồng, nghề Mỹ sang nghề Việt,
-  nhân vật hư cấu tên Việt, bối cảnh Việt). Tên người thật, tên dự án giữ nguyên.
+- Video nước ngoài (Trọng 22/12, thắng các dòng cũ): DỊCH SÁT, tiêu đề và kịch bản y hệt video gốc ("viết lại y hệt video luôn,
+  chỉ việc dịch nó sang tiếng việt thôi"). Không sửa số liệu gốc, không viết lại câu kết, không thêm góc nhìn kênh, không Việt hoá
+  bối cảnh, giữ cả tên phần và câu bài học nếu bản gốc có (luật 21/12 bỏ tên phần chỉ áp cho video kênh tự viết).
+  Chỉ thêm đoạn khi Trọng dặn rõ, và đánh dấu đoạn đó khi gửi duyệt (vd Trump: đoạn ngân hàng cứu Trump, đoạn memecoin).
 - Video tiếng Việt: chỉ học khung, viết lời mới, `./se overlap` dưới 10%.
 
 ## 4. Luật HÌNH

@@ -7,6 +7,7 @@ Clone kịch bản:
 Link: [1 hoặc nhiều link video YouTube/TikTok/Reels, hoặc đường dẫn file]
 Dạng: [short | video dài | cả hai]
 Cách clone: [dịch 100% | học khung]   (để trống: video tiếng Anh = dịch 100%, video tiếng Việt = học khung)
+Trọng 22/12: dịch 100% = DỊCH SÁT y hệt gốc (tiêu đề + kịch bản), không sửa số, không viết lại kết, không thêm "Góc nhìn Smart Penguin", không Việt hoá, giữ tên phần và câu bài học nếu gốc có. Chỉ thêm đoạn khi Trọng dặn rõ. Dòng này thắng các luật bên dưới khi lệch.
 Chủ đề muốn làm: [để trống = giữ chủ đề video gốc | hoặc ghi chủ đề mới, ví dụ "HYPE buyback"]
 Series: [để trống = Claude đề xuất]
 Ghi chú: [ví dụ "lấy cách mở hook của video 2", "nhắm newbie", "dưới 40 giây"]
