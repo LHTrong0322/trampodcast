@@ -41,10 +41,10 @@ def A():
     paste(base,prop('pudgy_v_trump_stressed',620),150,400)
     paste(base,prop('pudgy_v_trump_king',650),1180,370)
     text(d,(960,120),'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',112),YEL,stroke=12)
-    text(d,(470,610),'NỢ',F('BeVietnamPro-ExtraBold.ttf',70),WHITE,stroke=8)
-    text(d,(470,860),'4 TỶ $',F('Anton-Regular.ttf',230),WHITE,stroke=14)
-    text(d,(1480,610),'TÀI SẢN',F('BeVietnamPro-ExtraBold.ttf',70),YEL,stroke=8)
-    text(d,(1480,860),'7 TỶ $',F('Anton-Regular.ttf',230),YEL,stroke=14)
+    text(d,(470,610),'PHÁ SẢN',F('BeVietnamPro-ExtraBold.ttf',80),WHITE,stroke=8)
+    text(d,(470,860),'4 LẦN',F('Anton-Regular.ttf',250),RED,stroke=14,sfill=WHITE)
+    text(d,(1480,610),'VẪN THÀNH',F('BeVietnamPro-ExtraBold.ttf',80),YEL,stroke=8)
+    text(d,(1480,860),'TỶ PHÚ',F('Anton-Regular.ttf',250),YEL,stroke=14)
     vsdot(base,960,690); brand(base); return base
 # Mẫu B: bí mật cái tên
 def B():
