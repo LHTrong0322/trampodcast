@@ -3132,7 +3132,8 @@
       "vi": "Lập trình viên",
       "en": "penguin coder sitting at a desk with triple monitors showing code, wearing headphones",
       "person": true,
-      "vector": true
+      "vector": true,
+      "body": "black"
     },
     "pudgy_v_leader_group": {
       "vi": "Nhóm lãnh đạo",
@@ -4638,6 +4639,144 @@
       "en": "Florida Spanish style mansion with tower and palms",
       "vector": true,
       "src": "google_flow_2012"
+    },
+    "prop_genz_film_clapper": {
+      "vi": "bảng clapper phim Hollywood sọc đen trắng và cuộn phim",
+      "en": "black and white film clapperboard with film reel",
+      "vector": true,
+      "src": "google_flow_2312"
+    },
+    "prop_genz_rockefeller": {
+      "vi": "toà nhà Rockefeller Center ở New York, mô hình kiến trúc Art Deco",
+      "en": "Art Deco 30 Rockefeller Plaza tower model",
+      "vector": true,
+      "src": "google_flow_2312"
+    },
+    "prop_genz_scholar_robe": {
+      "vi": "áo dài nho sĩ Trung Quốc xám bạc màu, rách vá, treo móc gỗ (áo của Khổng Ất Kỷ)",
+      "en": "faded torn patched grey Chinese scholar gown on hanger",
+      "vector": true,
+      "src": "google_flow_2312"
+    },
+    "prop_genz_red_envelope": {
+      "vi": "phong bao lì xì đỏ dày cộp tiền nhân dân tệ",
+      "en": "red envelope stuffed with yuan banknotes",
+      "vector": true,
+      "src": "google_flow_2312"
+    },
+    "prop_genz_two_lines_chart": {
+      "vi": "biểu đồ hai đường đi xuống (xanh và đỏ), không số",
+      "en": "two declining lines chart, no numbers",
+      "vector": true,
+      "src": "google_flow_2312"
+    },
+    "pudgy_v_genz_cn_apron": {
+      "vi": "Gen Z Trung Quốc tốt nghiệp làm 'con toàn thời gian' (penguin thân hồng phấn, kính tròn, mũ tốt nghiệp, tạp dề caro đỏ, cầm muôi và khăn lau, cười gượng)",
+      "en": "pudgy v genz cn apron",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "graduate",
+      "body": "pastel pink"
+    },
+    "pudgy_v_genz_cn_exam": {
+      "vi": "Gen Z Trung Quốc ôn thi công chức (penguin hồng phấn, kính tròn, băng đô đỏ, chồng sách cao, mắt thâm)",
+      "en": "pudgy v genz cn exam",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "graduate",
+      "body": "pastel pink"
+    },
+    "pudgy_v_genz_cn_rider": {
+      "vi": "Gen Z Trung Quốc có bằng đại học đi giao đồ ăn (penguin hồng phấn, kính tròn, áo và mũ bảo hiểm vàng, túi giữ nhiệt)",
+      "en": "pudgy v genz cn rider",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "graduate",
+      "body": "pastel pink"
+    },
+    "pudgy_v_genz_cn_lieflat": {
+      "vi": "Gen Z Trung Quốc 'nằm thẳng' (penguin hồng phấn, kính tròn, mũ tốt nghiệp, hoodie, nằm sofa lướt điện thoại)",
+      "en": "pudgy v genz cn lieflat",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "graduate",
+      "body": "pastel pink"
+    },
+    "pudgy_v_genz_cn_tech": {
+      "vi": "Gen Z Trung Quốc học nghề kỹ thuật (penguin hồng phấn, kính tròn, mũ bảo hộ trắng, áo phản quang cam, cầm cờ lê, tự tin)",
+      "en": "pudgy v genz cn tech",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "graduate",
+      "body": "pastel pink"
+    },
+    "pudgy_v_genz_cn_parents": {
+      "vi": "bố mẹ Trung Quốc (bố penguin xám kính lão áo len nâu cầm bao lì xì đỏ, mẹ penguin hồng đào búi tóc), thương con nhưng buồn",
+      "en": "pudgy v genz cn parents",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "parents",
+      "body": "grey and peach"
+    },
+    "pudgy_v_genz_kong_yiji": {
+      "vi": "Khổng Ất Kỷ (penguin thân nâu, râu bạc, áo nho sĩ xám rách vá, cầm bát rượu, ngẩng cao đầu)",
+      "en": "pudgy v genz kong yiji",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "kong_yiji",
+      "body": "chestnut brown"
+    },
+    "pudgy_v_genz_kenji_student": {
+      "vi": "Kenji học sinh Nhật cuối thập niên 80 (penguin xanh da trời, đồng phục gakuran đen cúc vàng, cặp da nâu, cười hy vọng)",
+      "en": "pudgy v genz kenji student",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "kenji",
+      "body": "sky blue"
+    },
+    "pudgy_v_genz_kenji_freeter": {
+      "vi": "Kenji làm ca đêm cửa hàng tiện lợi (penguin xanh da trời, áo gile sọc xanh lá, bảng tên trống, mắt thâm, cười cam chịu)",
+      "en": "pudgy v genz kenji freeter",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "kenji",
+      "body": "sky blue"
+    },
+    "pudgy_v_genz_tokyo_broker": {
+      "vi": "môi giới nhà đất Tokyo 1989 (penguin đỏ san hô, vest xám hai hàng cúc, tóc vuốt, điện thoại cục gạch, tờ hợp đồng)",
+      "en": "pudgy v genz tokyo broker",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "tokyo_broker",
+      "body": "coral red"
+    },
+    "pudgy_v_genz_vn_grad": {
+      "vi": "Gen Z Việt mới tốt nghiệp (penguin tím lavender, áo cử nhân xanh, mũ tốt nghiệp, ôm bằng, ngước nhìn lo lắng)",
+      "en": "pudgy v genz vn grad",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "vn_genz",
+      "body": "lavender"
+    },
+    "pudgy_v_genz_vn_intern": {
+      "vi": "Gen Z Việt thực tập sinh (penguin tím lavender, sơ mi trắng xắn tay, thẻ thực tập, ôm laptop, cười tự tin)",
+      "en": "pudgy v genz vn intern",
+      "vector": true,
+      "src": "google_flow_2312",
+      "person": true,
+      "who": "vn_genz",
+      "body": "lavender"
     }
   },
   "cameos": {
@@ -4785,6 +4924,42 @@
     "set_trump_empty_casino": {
       "vi": "sòng bạc vắng tanh sau khi đóng cửa, máy đánh bạc tắt đèn, tông tím xám u ám",
       "src": "google_flow_2012"
+    },
+    "set_genz_cn_home_kitchen": {
+      "vi": "căn hộ nhỏ ở thành phố Trung Quốc, bếp và bàn ăn, nồi cơm, cửa sổ nhìn ra dãy chung cư",
+      "src": "google_flow_2312"
+    },
+    "set_genz_cn_exam_hall": {
+      "vi": "phòng thi khổng lồ, hàng trăm bàn ghế thẳng tắp, đèn trắng lạnh",
+      "src": "google_flow_2312"
+    },
+    "set_genz_cn_ghost_towers": {
+      "vi": "dãy chung cư bê tông xây dở bỏ hoang ở Trung Quốc, cần cẩu đứng im, trời xám (thành phố ma)",
+      "src": "google_flow_2312"
+    },
+    "set_genz_cn_paris_replica": {
+      "vi": "thị trấn nhái Paris ở Trung Quốc, tháp Eiffel nhỏ, quảng trường vắng tanh",
+      "src": "google_flow_2312"
+    },
+    "set_genz_cn_solar_wind": {
+      "vi": "cánh đồng điện mặt trời và tuabin gió bạt ngàn ở Trung Quốc",
+      "src": "google_flow_2312"
+    },
+    "set_genz_tokyo_1989": {
+      "vi": "phố Ginza Tokyo về đêm năm 1989, đèn neon rực rỡ, taxi đen (bong bóng Nhật Bản)",
+      "src": "google_flow_2312"
+    },
+    "set_genz_tokyo_konbini": {
+      "vi": "cửa hàng tiện lợi Nhật lúc nửa đêm, đèn trắng lạnh, phố tối vắng",
+      "src": "google_flow_2312"
+    },
+    "set_genz_lu_xun_tavern": {
+      "vi": "quán rượu cổ ở Thiệu Hưng đầu thế kỷ 20, quầy gỗ chữ L, chum rượu (quán của Khổng Ất Kỷ)",
+      "src": "google_flow_2312"
+    },
+    "set_genz_hanoi_towers": {
+      "vi": "chung cư cao tầng Hà Nội trong hoàng hôn cam tím, đường cây xanh, xe máy (nhà ngoài tầm với)",
+      "src": "google_flow_2312"
     }
   }
 }

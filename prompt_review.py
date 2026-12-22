@@ -90,7 +90,7 @@ SUBJECT_CLAUSE = "ONE clear main subject, centered, bold simple silhouette that 
 
 # Giọng: chữ nước ngoài quen trong kênh (Trọng 19/12 và luật từ ngữ mục 3). Viết thường.
 VOICE_OK = {
-    "buyback", "unlock", "revenue", "tokenomics", "fdv", "dca", "tvl", "vc", "etf", "ai", "ipo", "crypto", "bitcoin",
+    "buyback", "wifi", "freeter", "logistics", "japanification", "gen", "unlock", "revenue", "tokenomics", "fdv", "dca", "tvl", "vc", "etf", "ai", "ipo", "crypto", "bitcoin",
     "ethereum", "insider", "retail", "token", "tokens", "coin", "altcoin", "memecoin", "stablecoin", "defi", "nft",
     "chip", "chips", "startup", "marketing", "online", "website", "app", "video", "youtube", "tiktok", "facebook",
     "telegram", "smart", "penguin", "penguins", "insights", "pudgy", "like", "subscribe", "ok", "oke", "cpu", "gpu",
