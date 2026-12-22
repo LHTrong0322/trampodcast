@@ -427,6 +427,16 @@ def sentences(text: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<=[.!?…])\s+", " ".join(str(text).split())) if x.strip()]
 
 
+def _voiced(plan: dict, x: str) -> dict:
+    """Trọng 23/12 (video Gen Z Trung Quốc): các đoạn đối thoại hài 2 nhân vật đọc bằng giọng riêng.
+    Kịch bản ghi "voice_lines": {"<câu nguyên văn>": "gemini:<Tên giọng>"}; câu không có trong đó đọc giọng dẫn chuyện."""
+    ln = {"text": _say(x)}
+    v = (plan.get("voice_lines") or {}).get(x)
+    if v:
+        ln["voice"] = v
+    return ln
+
+
 def spoken_lines(plan: dict) -> list[dict]:
     """Câu đọc theo thứ tự: hook, mở đầu, tên phần (nghỉ lâu), lời phần, tóm lại. Nghỉ như đường cũ (story_long)."""
     lines: list[dict] = []
@@ -445,7 +455,7 @@ def spoken_lines(plan: dict) -> list[dict]:
             if plan.get("group_headings"):   # Trọng duyệt 18/12 (video Trump): tên phần đọc một mình thì Gemini đọc loạn,
                 head["keep_with_next"] = True   # nên gửi chung lượt với câu đầu của phần; khoảng nghỉ 1,4 giây vẫn giữ sau khi cắt
             lines.append(head)
-        lines += [{"text": _say(x)} for x in sentences(s.get("narration", ""))]
+        lines += [_voiced(plan, x) for x in sentences(s.get("narration", ""))]
     for x in sentences(plan.get("outro", "")):
         if x == LOVE and lines:   # đọc liền với câu trước (câu CTA), không để câu 4 chữ đứng một mình
             lines[-1]["text"] = (lines[-1]["text"].rstrip() + " " + _say(x)).strip()
