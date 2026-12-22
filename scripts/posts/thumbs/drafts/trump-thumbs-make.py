@@ -45,7 +45,6 @@ def A():
     text(d,(960,105),'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',112),YEL,stroke=12)
     text(d,(470,232),'PHÁ SẢN',F('BeVietnamPro-ExtraBold.ttf',84),WHITE,stroke=8)
     text(d,(470,470),'4 LẦN',F('Anton-Regular.ttf',210),RED,stroke=14,sfill=WHITE)
-    text(d,(1440,232),'VẪN THÀNH',F('BeVietnamPro-ExtraBold.ttf',84),YEL,stroke=8)
     text(d,(1440,470),'TỶ PHÚ',F('Anton-Regular.ttf',210),YEL,stroke=14)
     vsdot(base,955,470)
     d.text((960,1040),'SMART PENGUIN INSIGHTS',font=F('BeVietnamPro-ExtraBold.ttf',34),fill=(235,235,240),anchor='mm',stroke_width=3,stroke_fill=INK)
