@@ -1,0 +1,54 @@
+name: Chuyển Artifact sang Release (để đặt lịch Short, TikTok)
+# 22/12: máy chat không tải được Artifacts. Workflow này lấy file mp4 của 1 run đưa lên prerelease,
+# và (tuỳ chọn) chép ảnh bìa Short vào scripts/posts/thumbs/<thumb_prefix>NN.jpg cho thumb_late.
+# Đăng xong nên xoá prerelease (repo public).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "Run có Artifact", required: true}
+      name: {description: "Tên Artifact (vd dialogue-video, short-cut-trump-2212)", required: true}
+      release: {description: "Tên prerelease tạo mới", required: true}
+      thumb_prefix: {description: "Vd trump-2812-s: chép out/covers/*-NN-thumb.jpg thành scripts/posts/thumbs/trump-2812-sNN.jpg", required: false, default: ""}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IN_RUN: ${{ github.event.inputs.run_id }}
+      IN_NAME: ${{ github.event.inputs.name }}
+      IN_REL: ${{ github.event.inputs.release }}
+      IN_THUMB: ${{ github.event.inputs.thumb_prefix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải Artifact
+        run: |
+          gh run download "$IN_RUN" -R "$GITHUB_REPOSITORY" -n "$IN_NAME" -D art
+          find art -type f | sort
+      - name: Đưa mp4 lên prerelease
+        run: |
+          gh release view "$IN_REL" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$IN_REL" -R "$GITHUB_REPOSITORY" --prerelease --title "$IN_REL (tạm để đặt lịch)" --notes "Tạm, xoá sau khi đặt lịch xong"
+          find art -name "*.mp4" -print0 | xargs -0 gh release upload "$IN_REL" -R "$GITHUB_REPOSITORY" --clobber
+          gh release view "$IN_REL" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+      - name: Chép ảnh bìa Short
+        if: ${{ github.event.inputs.thumb_prefix != '' }}
+        run: |
+          python3 - <<'PY'
+          import os, re, shutil
+          from pathlib import Path
+          pre = os.environ["IN_THUMB"]
+          n = 0
+          for f in sorted(Path("art").rglob("*-thumb.jpg")):
+              m = re.search(r"-(\d{2})-thumb\.jpg$", f.name)
+              if m:
+                  dst = Path("scripts/posts/thumbs") / f"{pre}{m.group(1)}.jpg"
+                  shutil.copy(f, dst); n += 1; print(dst)
+          print("chép", n)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/posts/thumbs/ && git commit -m "Ảnh bìa Short ${IN_THUMB}NN từ run ${IN_RUN}" || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
