@@ -40,6 +40,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
       - name: Cài ffmpeg (ghép thẻ cuối)
+        # 22/12: apt-get treo 20 phút làm kẹt cả lượt đặt lịch. ffmpeg chỉ cần khi plan có endcard: giới hạn 4 phút, lỗi thì đi tiếp.
+        timeout-minutes: 4
+        continue-on-error: true
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Bấm bản tin Telegram khi tới giờ (07:17, 15:17, 23:17 VN)
         # Trọng 15/12: cron GitHub của news-brief.yml bỏ gần hết lượt. Workflow này được Worker Cloudflare
