@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import wave
 from datetime import datetime, timedelta, timezone
@@ -748,6 +749,93 @@ def synthesize(gem: Gemini, cfg: dict, script: str, mp3_path: Path) -> float:
     return len(pcm) / (SAMPLE_RATE * 2)
 
 
+# Trọng 23/12: tiêu đề tập NGẮN GỌN kèm số tập, mô tả viết như đang dạy AI của YouTube hiểu tập này.
+SEO_SYSTEM = """Bạn đặt tiêu đề và viết mô tả YouTube cho một tập podcast tin crypto tiếng Việt.
+Người đọc mô tả là AI của YouTube: nó cần hiểu tập này nói gì để đề xuất đúng người. Viết thẳng, rõ, đúng sự thật
+trong bản tin được đưa. Không văn vẻ, không ẩn dụ, không giật gân, không emoji, không hashtag, không tên báo hay
+tên nguồn tin, không bịa thêm số liệu, không gạch ngang dài.
+Chính tả chuẩn: viết hoa đầu câu, tên riêng và tên viết tắt (Thượng viện Mỹ, SEC, Bitcoin), hết câu có dấu chấm.
+Luôn dùng chữ "crypto", không viết "tiền mã hoá", "tiền điện tử".
+Số viết kiểu Việt: 47.000 USD, 1,5%, 900 triệu USD.
+Từ khoá cũng phải ĐÚNG SỰ THẬT như tin: ai bị hack, bị phạt, bị kiện thì mới ghi như vậy. Tin nói sàn A công bố thủ đoạn
+của hacker thì KHÔNG được ghi "sàn A bị hack"."""
+
+SEO_PROMPT = """Bản tin của tập (tin đầu là quan trọng nhất):
+{brief}
+
+Trả về DUY NHẤT JSON:
+{{
+  "title": "tiêu đề 3 đến 7 từ, tối đa 40 ký tự, CHỈ 1 tin nóng nhất, nói như người thật. Không dấu hai chấm, chấm phẩy, ngoặc, không ghép 2 tin bằng 'và', không ghi số tập. Ví dụ đúng: Bitmine gom 5% Ethereum",
+  "opening": "1 câu: podcast tin crypto hôm nay, nói về những chủ đề và thực thể chính nào, dành cho ai",
+  "about": "3 đến 5 câu kể thẳng các tin chính: ai, làm gì, con số nào, kết quả ra sao",
+  "lesson": "1 câu: điều nhà đầu tư rút ra từ tập này",
+  "topics": ["6 đến 10 cụm từ khoá người Việt hay gõ tìm, đúng nội dung tập, vd: tin crypto hôm nay, Bitcoin ETF"],
+  "mood": "2 đến 4 từ chỉ cảm xúc của tập, cách nhau dấu phẩy",
+  "audience": "1 câu ngắn: tập này dành cho ai"
+}}"""
+
+
+def short_title(text: str, limit: int = 45) -> str:
+    """Rút tiêu đề về 1 ý ngắn: bỏ vế sau dấu ; : và cắt ở ranh giới từ."""
+    t = re.sub(r"\s+", " ", nodash(str(text or ""))).strip(" .\"'")
+    t = re.sub(r"^(cập nhật|tập \d+)\s*[:,|]\s*", "", t, flags=re.I)
+    t = re.split(r"\s*[;|]\s*|:\s+", t)[0].strip()
+    if len(t) > limit:
+        t = re.split(r",\s+|\s+(?:và|khi|trong khi)\s+", t, flags=re.I)[0].strip()
+    if len(t) > limit:
+        t = t[:limit + 1].rsplit(" ", 1)[0]
+    return t.strip(" ,.")
+
+
+def build_seo(gem, models: list[str], ed: dict, stories: list[dict], timeout: int = 180) -> dict:
+    """Tiêu đề ngắn + mô tả cho YouTube. Lỗi hoặc quá giờ thì trả {}: tập vẫn ra, dùng tóm tắt cũ."""
+    box: dict = {}
+
+    def work():
+        try:
+            brief = json.dumps({"summary": ed.get("summary"), "market_mood": ed.get("market_mood"), "stories": [
+                {k: s.get(k) for k in ("headline", "category", "detail", "why_it_matters")}
+                for s in stories[:10]]}, ensure_ascii=False)
+            for _ in range(2):  # Gemini đôi khi viết thường cả tên riêng: viết lại 1 lần, vẫn sai thì dùng bản cũ
+                raw = gem.text(models, SEO_SYSTEM, SEO_PROMPT.format(brief=brief), json_mode=True)
+                d = nodash(json.loads(re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M)))
+                if all(str(d.get(k) or "A")[0] == str(d.get(k) or "A")[0].upper() for k in ("title", "opening", "about")):
+                    break
+            else:
+                raise ValueError("AI viết thường cả tên riêng")
+            topics = [str(x).strip(" #") for x in d.get("topics") or [] if str(x).strip(" #")][:10]
+            if not (d.get("opening") and d.get("about") and topics):
+                raise ValueError("thiếu phần mô tả")
+            parts = [str(d["opening"]).strip(), f"Tập này nói về: {str(d['about']).strip()}"]
+            for label, key in (("Bài học chính", "lesson"), ("Dành cho", "audience")):
+                if d.get(key):
+                    parts.append(f"{label}: {str(d[key]).strip()}")
+            parts.append("Chủ đề: " + ", ".join(topics) + "." + (f"\nCảm xúc: {str(d['mood']).strip(' .')}." if d.get("mood") else ""))
+            box["description"] = "\n\n".join(parts)
+            box["title"] = short_title(d.get("title"))
+        except Exception as ex:
+            log(f"   ! Không viết được tiêu đề/mô tả YouTube ({ex}), dùng bản tóm tắt")
+
+    th = threading.Thread(target=work, daemon=True)
+    th.start()
+    th.join(timeout)
+    return dict(box) if "title" in box else {}
+
+
+def next_number(cfg: dict, episodes: list[dict]) -> int:
+    """Số tập kế tiếp: nối theo tập gần nhất có số, chưa có thì lấy podcast.next_episode trong sources.yaml."""
+    nums = [int(e["number"]) for e in episodes if e.get("number")]
+    return max(nums) + 1 if nums else int(cfg["podcast"].get("next_episode", 1))
+
+
+def feed_description(ep: dict, pc: dict) -> str:
+    """Mô tả trong feed (YouTube đọc từ đây). Tập cũ không có mô tả mới thì giữ tóm tắt."""
+    if not ep.get("description"):
+        return ep["summary"]
+    tail = [x for x in (pc.get("about_line"), pc.get("hashtags")) if x]
+    return "\n\n".join([ep["description"], *tail])
+
+
 # ---------------------------------------------------------------------------
 # 4. XUẤT BẢN: episodes.json, feed.xml, index.html, Telegram
 # ---------------------------------------------------------------------------
@@ -762,7 +850,7 @@ def write_feed(out: Path, cfg: dict, episodes: list[dict], site_url: str):
         dt = datetime.fromisoformat(e["date"])
         items_xml.append(f"""  <item>
     <title>{esc(e['title'])}</title>
-    <description>{esc(e['summary'])}</description>
+    <description>{esc(feed_description(e, pc))}</description>
     <guid isPermaLink="false">{e['id']}</guid>
     <pubDate>{format_datetime(dt)}</pubDate>
     <enclosure url="{base}/{e['audio']}" length="{e['size']}" type="audio/mpeg"/>
@@ -969,11 +1057,18 @@ def main():
     duration = synthesize(gem, cfg, script, mp3)
     log(f"   ✓ {mp3.name}: {duration/60:.1f} phút, {mp3.stat().st_size/1e6:.1f} MB")
 
+    seo = build_seo(gem, cfg["models"]["text"], ed, stories)
+    number = next_number(cfg, episodes)
+    head = seo.get("title") or short_title(ed.get("episode_title")) or f"Bản tin {now_vn:%d/%m}"
+    log(f"   Tiêu đề: {head} | Tập {number}")
+
     ep = {
         "id": ep_id,
+        "number": number,
         "date": now_vn.isoformat(),
-        "title": ed.get("episode_title") or f"Bản tin {now_vn:%d/%m}",
+        "title": f"{head} | Tập {number}",
         "summary": ed.get("summary", ""),
+        "description": seo.get("description", ""),
         "mood": ed.get("market_mood", ""),
         "audio": f"audio/{mp3.name}",
         "duration": round(duration),

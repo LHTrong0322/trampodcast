@@ -25,6 +25,10 @@ podcast:
   deep_stories: 8              # số tin nóng nhất được đọc kỹ; các tin còn lại đọc nhanh 1 câu
   lookback_hours: 26           # gom tin trong bao nhiêu giờ gần nhất (1 tập/ngày → 24h + dư 2h)
   keep_episodes: 40            # giữ bao nhiêu tập gần nhất (tập cũ tự xoá)
+  # Trọng 23/12: tiêu đề ngắn + số tập. Số này chỉ dùng cho tập ĐẦU TIÊN có số (kênh YouTube đã có 18 tập), sau đó tự cộng 1.
+  next_episode: 19
+  about_line: "Trạm Podcast Crypto: podcast tin crypto tiếng Việt mỗi sáng, tóm tắt tin trong 24 giờ cho nhà đầu tư."
+  hashtags: "#crypto #bitcoin #tincrypto #viral #foryou"
 
 # Giọng VieNeu-TTS (mã nguồn mở, miễn phí, chạy trên GitHub): dùng khi tts_provider: "vieneu"
 # Giọng có sẵn, Bắc: Minh Đức, Phạm Tuyên, Xuân Vĩnh, Thanh Bình, Ngọc Linh, Đoan Trang, Quỳnh Anh,
