@@ -124,6 +124,10 @@ mà không phải giải thích lại gì.
   - Lời chào SAU lời hứa, đúng 1 câu: "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights".
   - Bố cục: Hook + lời hứa, Mở đầu, các đoạn kể liền mạch nối nhau bằng câu chuyển tiếp, Kết (câu hỏi bình luận + màn CTA like + đăng ký). Không tóm tắt chương, không câu bài học (luật 21/12, mục 15).
 - Tiêu đề: từ khoá đứng đầu, dưới 70 ký tự, trộn câu khẳng định có số với câu hỏi.
+- TIÊU ĐỀ NGẮN ĐI CÙNG ẢNH BÌA (Trọng 23/12: "sau title video viết ngắn gọn kết hợp với thum gây tò mò nhé"): tiêu đề ngắn gọn,
+  đọc chung với chữ trên ảnh bìa thành một câu đố gây tò mò, KHÔNG lặp lại chữ đã có trên bìa (bìa nói con số / nghịch lý, tiêu đề hé
+  một ý khác để người xem phải bấm). Luôn đưa 2 đến 3 tiêu đề cho Trọng chọn kèm ảnh bìa.
+  Video CLONE: Trọng 23/12 dặn tiêu đề giữ đúng bản dịch tiêu đề gốc, không bịa hay đổi. Hai luật vướng nhau ở video clone thì HỎI Trọng.
 - Mỗi video thuộc 1 series (Tư duy làm giàu, Crypto cho người mới, Macro 60 giây, Insider đang mua gì, Unlock tuần này...).
 
 ### Góc nhìn kênh
