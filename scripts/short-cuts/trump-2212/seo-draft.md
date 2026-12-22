@@ -44,11 +44,11 @@ donald trump, trump tỷ phú, tài sản trump, trump phá sản, trump tower, 
 Nếu được chọn, bạn muốn sở hữu một tòa nhà, hay một cái tên mà người khác trả tiền để dùng? Nhóm Telegram bàn sâu hơn ở đây: https://t.me/SmartPanda0322
 
 ## Ảnh bìa 16:9
-3 mẫu thumbnail đã gửi Telegram lúc dựng bản chính (21/12). Chữ: "$7 TỶ", "4 lần phá sản vẫn giàu?", nhãn "BÍ MẬT CÁI TÊN TRUMP". Không có @Trong0322.
+3 mẫu mới (22/12): scripts/posts/thumbs/drafts/trump-thumb-A.jpg (nợ 4 tỷ vs tài sản 7 tỷ), B (bí mật cái tên), C (phá sản 4 lần vẫn thành tỷ phú). Không có @Trong0322. Chờ Trọng chọn.
 
-## Giờ đăng đề xuất
-Chủ nhật 27/12 lúc 12:00 (giờ VN), cách 1 ngày như nhịp video dài đang có: Anthropic IPO 12:00 T4 23/12, Kinh doanh nhỏ 12:00 T6 25/12.
-Thứ 7 26/12 12:00 cũng trống nếu anh muốn sớm hơn.
+## Giờ đăng
+Trọng chốt 22/12: 12:00 thứ 2 28/12 (giờ VN) = 05:00Z, YouTube + Facebook + TikTok như các video dài trước.
+Short: đề xuất 2 Short mỗi ngày 11:00 và 18:00 từ thứ 2 04/01/2027 (lịch Short tới 03/01 đã kín), mỗi Short gắn Related video về video dài.
 
 ## Short (8 cái, cắt thẳng từ video, đã gửi Telegram)
 Kế hoạch: scripts/short-cuts/trump-2212.json. Mỗi Short gắn Related video về video dài khi đăng.
