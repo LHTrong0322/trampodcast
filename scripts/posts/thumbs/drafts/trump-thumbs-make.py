@@ -32,22 +32,37 @@ def vsdot(base,cx,cy):
     d=ImageDraw.Draw(base); d.ellipse([cx-62,cy-62,cx+62,cy+62],fill=WHITE); d.ellipse([cx-54,cy-54,cx+54,cy+54],fill=(232,64,64))
     text(d,(cx,cy+2),'VS',F('BeVietnamPro-ExtraBold.ttf',52),WHITE,stroke=0)
 
-# Mẫu A: phá sản 4 lần vs vẫn thành tỷ phú (22/12: chữ không che nhân vật: chữ ở trên, nhân vật ở góc dưới)
+# Mẫu A (22/12 lần 3, Trọng: "trình bày text chưa đẹp"): bố cục 3 tầng gọn mắt.
+# Tầng 1: câu hỏi giữa trên. Tầng 2: 2 khối chữ cùng cỡ, cùng hàng, mỗi bên 1 khối. Tầng 3: nhân vật to, đứng giữa nửa của mình.
+# Chữ không đè nhân vật, 2 bên cân nhau, dải tối nhẹ trên cùng để chữ nổi mà nền vẫn sáng.
+def fit(d,s,fontname,maxw,start):
+    size=start
+    while size>40:
+        f=F(fontname,size); bb=d.textbbox((0,0),s,font=f,stroke_width=12)
+        if bb[2]-bb[0]<=maxw: return size
+        size-=4
+    return size
 def A():
-    L=bg('assets/kit/sets_wide/set_trump_empty_casino.jpg',0.55); Rr=bg('assets/kit/sets_wide/set_trump_white_house.jpg',0.85)
-    base=Image.new('RGBA',(W,H)); mask=Image.new('L',(W,H),0); md=ImageDraw.Draw(mask); md.polygon([(0,0),(1000,0),(920,H),(0,H)],fill=255)
+    L=bg('assets/kit/sets_wide/set_trump_empty_casino.jpg',0.62); Rr=bg('assets/kit/sets_wide/set_trump_white_house.jpg',0.92)
+    base=Image.new('RGBA',(W,H)); mask=Image.new('L',(W,H),0); md=ImageDraw.Draw(mask); md.rectangle([0,0,W//2,H],fill=255)
     base.paste(Rr,(0,0)); base.paste(L,(0,0),mask)
-    d=ImageDraw.Draw(base); d.line([(1000,0),(920,H)],fill=WHITE,width=8)
-    lp=prop('pudgy_v_trump_stressed',460); rp=prop('pudgy_v_trump_king',490)
-    paste(base,lp,40,H-lp.height-20)
-    paste(base,rp,W-rp.width-40,H-rp.height-10)
+    ov=Image.new('RGBA',(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
+    for y in range(470):
+        od.line([(0,y),(W,y)],fill=(8,10,20,int(170*(1-y/470)**1.4)))
+    for y in range(H-160,H):
+        od.line([(0,y),(W,y)],fill=(8,10,20,int(150*((y-(H-160))/160))))
+    base=Image.alpha_composite(base,ov)
+    d=ImageDraw.Draw(base); d.line([(W//2,0),(W//2,H)],fill=WHITE,width=6)
+    lp=prop('pudgy_v_trump_stressed',560); rp=prop('pudgy_v_trump_king',600)
+    paste(base,lp,W//4-lp.width//2,H-lp.height-30)
+    paste(base,rp,3*W//4-rp.width//2,H-rp.height-30)
     d=ImageDraw.Draw(base)
-    text(d,(960,105),'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',112),YEL,stroke=12)
-    text(d,(470,232),'PHÁ SẢN',F('BeVietnamPro-ExtraBold.ttf',84),WHITE,stroke=8)
-    text(d,(470,470),'4 LẦN',F('Anton-Regular.ttf',210),RED,stroke=14,sfill=WHITE)
-    text(d,(1440,470),'TỶ PHÚ',F('Anton-Regular.ttf',210),YEL,stroke=14)
-    vsdot(base,955,470)
-    d.text((960,1040),'SMART PENGUIN INSIGHTS',font=F('BeVietnamPro-ExtraBold.ttf',34),fill=(235,235,240),anchor='mm',stroke_width=3,stroke_fill=INK)
+    text(d,(W//2,92),'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',96),WHITE,stroke=10)
+    big=min(fit(d,'PHÁ SẢN 4 LẦN','Anton-Regular.ttf',820,190),fit(d,'TỶ PHÚ','Anton-Regular.ttf',820,190))
+    text(d,(W//4,305),'PHÁ SẢN 4 LẦN',F('Anton-Regular.ttf',big),(255,72,72),stroke=12)
+    text(d,(3*W//4,305),'TỶ PHÚ',F('Anton-Regular.ttf',big),YEL,stroke=12)
+    vsdot(base,W//2,680)
+    d.text((W//2,1048),'SMART PENGUIN INSIGHTS',font=F('BeVietnamPro-ExtraBold.ttf',30),fill=(235,235,240),anchor='mm',stroke_width=3,stroke_fill=INK)
     return base
 # Mẫu B: bí mật cái tên
 def B():
