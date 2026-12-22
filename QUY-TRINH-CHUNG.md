@@ -100,6 +100,9 @@ mà không phải giải thích lại gì.
   nói thẳng, chắc giọng: "giờ đã thành hơn 5 tỷ đồng", không "giả định... có thể... ví dụ minh hoạ, không đảm bảo".
   Bỏ cả kiểu "nếu lãi 10% một năm" (Trọng: "Bỏ hẳn"). `video_lint.py` và `board_long.py check` báo lỗi khi gặp cụm rào đón.
   Từ cấm mồi scam ở trên vẫn giữ.
+- KHÔNG NÊU NGUỒN TRONG KỊCH BẢN VÀ VIDEO (Trọng chốt 22/12: "luôn luôn bỏ mọi source trong kịch bản và video của tôi nhé"): lời đọc và chữ trên hình
+  không có câu kiểu "theo Bộ X", "theo khảo sát Y", "nguồn: Z"; nói thẳng con số. File nháp gửi Trọng cũng không kèm mục nguồn.
+  Nguồn chỉ ghi ở ghi chú làm việc của AI (để tự kiểm số), không đưa vào kịch bản, video, mô tả.
 - Câu "không phải lời khuyên đầu tư" và dòng "Nguồn:": KHÔNG đọc lên và KHÔNG ghi vào mô tả video (Trọng chốt 16/12: bỏ khỏi mô tả cả video dài lẫn Short; `publish_plan.py` đã bỏ). `script_bot.py` và `script_review.py` chặn câu này trong lời đọc.
 - Kịch bản viết chữ số (phụ đề hiện `9`), máy đọc tự chuyển số sang chữ (`vi_num.py`).
 - Câu ngắn, ví dụ đời thường, câu hỏi bắc cầu giữa các phần. Mỗi câu mang 1 điều mới, câu lặp/đệm thì bỏ.
@@ -529,7 +532,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Flow: mỗi prompt vẽ đúng 1 ảnh (số ảnh mỗi lượt = 1), không vẽ đôi hay vẽ lại chỉ để so (Trọng 19/12).
 - [ ] Không đọc câu "không phải lời khuyên đầu tư".
 - [ ] Không giọng phòng thủ (ví dụ minh hoạ, giả định, không đảm bảo...): nói thẳng con số (Trọng 15/12).
-- [ ] Mọi số liệu có nguồn + ngày kéo, đã kéo lại trước khi dựng.
+- [ ] Mọi số liệu có nguồn + ngày kéo trong ghi chú làm việc (không đưa vào kịch bản, video), đã kéo lại trước khi dựng.
 - [ ] Lời đọc trong JSON khớp từng chữ bản Trọng duyệt; khung bản chính khớp bản nháp Trọng đã xem.
 - [ ] Chỉ commit file của việc này, có tiền tố [Claude]/[AG]; PHOI-HOP.md đã ghi kết quả thật.
 - [ ] Không đăng gì lên mạng xã hội khi chưa có lệnh.
