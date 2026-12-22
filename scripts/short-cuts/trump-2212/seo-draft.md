@@ -2,8 +2,9 @@
 
 Video: bản chính bản 2, 9:36, run 50709171246 (Trọng chốt 22/12, giữ outro cũ).
 
-## Tiêu đề
-Trump giàu cỡ nào? (Trọng chốt 22/12 17:26; TikTok dùng y hệt)
+## Tiêu đề (2 lựa chọn)
+1. Phá sản 4 lần vẫn thành tỷ phú 7 tỷ đô: câu chuyện thật của Donald Trump (đang dùng trong kịch bản)
+2. Donald Trump kiếm tiền thế nào? Phá sản 4 lần vẫn giàu 7 tỷ đô
 
 ## Mô tả (viết cho AI của YouTube đọc)
 Donald Trump kiếm tiền như thế nào? Video kể lại câu chuyện kinh doanh thật của Donald Trump, tổng thống giàu nhất lịch sử nước Mỹ: từ khách sạn Commodore thành Grand Hyatt ở Manhattan, Trump Tower trên Đại lộ 5, các sòng bạc Atlantic City như Trump Taj Mahal phá sản 4 lần, khoản nợ khoảng 4 tỷ đô với hơn 70 ngân hàng năm 1990, tới mô hình cho thuê thương hiệu (licensing) với Trump Towers ở Ấn Độ, chương trình The Apprentice, mạng xã hội Truth Social, công ty Trump Media và memecoin TRUMP. Theo Forbes tháng 9/2026, tài sản của Trump khoảng 7 tỷ đô. Video dành cho người mới tìm hiểu đầu tư, kinh doanh và crypto muốn hiểu vì sao thương hiệu cá nhân có thể kiếm tiền cả khi doanh nghiệp phá sản, và vì sao memecoin TRUMP làm hơn 800 nghìn ví retail thua lỗ.
