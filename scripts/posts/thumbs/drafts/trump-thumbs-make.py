@@ -32,20 +32,24 @@ def vsdot(base,cx,cy):
     d=ImageDraw.Draw(base); d.ellipse([cx-62,cy-62,cx+62,cy+62],fill=WHITE); d.ellipse([cx-54,cy-54,cx+54,cy+54],fill=(232,64,64))
     text(d,(cx,cy+2),'VS',F('BeVietnamPro-ExtraBold.ttf',52),WHITE,stroke=0)
 
-# Mẫu A: trước/sau, nợ vs tài sản
+# Mẫu A: phá sản 4 lần vs vẫn thành tỷ phú (22/12: chữ không che nhân vật: chữ ở trên, nhân vật ở góc dưới)
 def A():
     L=bg('assets/kit/sets_wide/set_trump_empty_casino.jpg',0.55); Rr=bg('assets/kit/sets_wide/set_trump_white_house.jpg',0.85)
     base=Image.new('RGBA',(W,H)); mask=Image.new('L',(W,H),0); md=ImageDraw.Draw(mask); md.polygon([(0,0),(1000,0),(920,H),(0,H)],fill=255)
     base.paste(Rr,(0,0)); base.paste(L,(0,0),mask)
     d=ImageDraw.Draw(base); d.line([(1000,0),(920,H)],fill=WHITE,width=8)
-    paste(base,prop('pudgy_v_trump_stressed',620),150,400)
-    paste(base,prop('pudgy_v_trump_king',650),1180,370)
-    text(d,(960,120),'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',112),YEL,stroke=12)
-    text(d,(470,610),'PHÁ SẢN',F('BeVietnamPro-ExtraBold.ttf',80),WHITE,stroke=8)
-    text(d,(470,860),'4 LẦN',F('Anton-Regular.ttf',250),RED,stroke=14,sfill=WHITE)
-    text(d,(1480,610),'VẪN THÀNH',F('BeVietnamPro-ExtraBold.ttf',80),YEL,stroke=8)
-    text(d,(1480,860),'TỶ PHÚ',F('Anton-Regular.ttf',250),YEL,stroke=14)
-    vsdot(base,960,690); brand(base); return base
+    lp=prop('pudgy_v_trump_stressed',460); rp=prop('pudgy_v_trump_king',490)
+    paste(base,lp,40,H-lp.height-20)
+    paste(base,rp,W-rp.width-40,H-rp.height-10)
+    d=ImageDraw.Draw(base)
+    text(d,(960,105),'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',112),YEL,stroke=12)
+    text(d,(470,232),'PHÁ SẢN',F('BeVietnamPro-ExtraBold.ttf',84),WHITE,stroke=8)
+    text(d,(470,470),'4 LẦN',F('Anton-Regular.ttf',210),RED,stroke=14,sfill=WHITE)
+    text(d,(1440,232),'VẪN THÀNH',F('BeVietnamPro-ExtraBold.ttf',84),YEL,stroke=8)
+    text(d,(1440,470),'TỶ PHÚ',F('Anton-Regular.ttf',210),YEL,stroke=14)
+    vsdot(base,955,470)
+    d.text((960,1040),'SMART PENGUIN INSIGHTS',font=F('BeVietnamPro-ExtraBold.ttf',34),fill=(235,235,240),anchor='mm',stroke_width=3,stroke_fill=INK)
+    return base
 # Mẫu B: bí mật cái tên
 def B():
     base=bg('assets/kit/sets_wide/set_trump_fifth_avenue.jpg',0.7,blur=2)

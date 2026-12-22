@@ -390,6 +390,9 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   (`"visual": "shorts"` và `highlight_bot.py` đọc giọng lại: KHÔNG dùng cho Short kênh nữa). Số Short không cố định: cắt mọi đoạn
   có value thật. Không giới hạn thời lượng, nhưng 3 giây đầu phải hook, Short mang trọn 1 thông điệp, không hết giữa câu;
   chỉ được dừng ở chỗ gay cấn khi Short sau là phần tiếp (`PHẦN 1/2/3` + dòng "XEM PHẦN 2: ..." 3,5 giây cuối).
+  CHẤT LƯỢNG HƠN SỐ LƯỢNG (Trọng 22/12, bỏ 2 trong 8 Short Trump: "chỉ cắt những short giá trị, tôi cần short chất lượng không cần
+  số lượng nhiều"): chỉ cắt đoạn tự đứng được như một câu chuyện trọn vẹn và có cú bất ngờ hoặc con số đắt. Bỏ đoạn chỉ là 1 câu số liệu,
+  đoạn kể lại ý của Short khác, đoạn cần nghe phần trước mới hiểu. Phân vân thì KHÔNG cắt. Ít Short hay hơn nhiều Short nhạt.
   Khung: hình 4:3 sắc nét giữa nền mờ, tiêu đề trên, phụ đề 1 hàng, logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên
   khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo. Mẫu đầy đủ: 15 Short Buffett, `scripts/short-cuts/warren-buffett-1212.json`.
   0. Cài đặt 1 lần trên Mac (máy nào chạy `short_cut.py` cũng cần): `brew install ffmpeg` (có sẵn ffprobe và libass để in phụ đề;

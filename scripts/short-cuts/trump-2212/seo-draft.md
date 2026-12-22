@@ -48,9 +48,9 @@ Nếu được chọn, bạn muốn sở hữu một tòa nhà, hay một cái t
 
 ## Giờ đăng
 Trọng chốt 22/12: 12:00 thứ 2 28/12 (giờ VN) = 05:00Z, YouTube + Facebook + TikTok như các video dài trước.
-Short: đề xuất 2 Short mỗi ngày 11:00 và 18:00 từ thứ 2 04/01/2027 (lịch Short tới 03/01 đã kín), mỗi Short gắn Related video về video dài.
+Short: đề xuất 6 Short, 2 cái mỗi ngày 11:00 và 18:00 từ thứ 2 04/01/2027 tới thứ 4 06/01 (lịch Short tới 03/01 đã kín), mỗi Short gắn Related video về video dài.
 
-## Short (8 cái, cắt thẳng từ video, đã gửi Telegram)
+## Short (6 cái sau khi Trọng bỏ Short 3 và 4 ngày 22/12, cắt thẳng từ video, đã gửi Telegram)
 Kế hoạch: scripts/short-cuts/trump-2212.json. Mỗi Short gắn Related video về video dài khi đăng.
 
 ## Còn thiếu trước khi đặt lịch

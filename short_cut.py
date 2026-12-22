@@ -16,6 +16,8 @@ Cách làm đã dùng cho 15 Short Buffett (12/12). Luật Short của Trọng: 
          --video long.mp4 --out out/covers [--only 1,3]
      Chọn khung đẹp cho ảnh bìa: python short_cut.py sheet --shorts out/shorts --prefix <prefix> --n 3 --out out/sheet03.jpg
 
+Chọn đoạn (Trọng 22/12): chất lượng hơn số lượng, chỉ cắt đoạn tự đứng được, trọn ý, có cú bất ngờ hoặc con số đắt;
+phân vân thì không cắt (QUY-TRINH-CHUNG Bước 7).
 File kế hoạch mẫu (15 Short Buffett): scripts/short-cuts/warren-buffett-1212.json.
 Cần ffmpeg, ffprobe, Pillow. Chạy được trên Mac lẫn GitHub Actions.
 """

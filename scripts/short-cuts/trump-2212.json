@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "8 Short video Trump bản 2 (Trọng chốt 22/12), cắt thẳng từ video dài run 50709171246. Số câu theo scripts/short-cuts/trump-2212-align.json. Chờ Trọng duyệt, chưa đăng.",
+ "_ghi_chu": "8 Short video Trump bản 2 (Trọng chốt 22/12), cắt thẳng từ video dài run 50709171246. Số câu theo scripts/short-cuts/trump-2212-align.json. Chờ Trọng duyệt, chưa đăng. 22/12: Trọng bỏ Short 3 (casino) và 4 (nợ 4 tỷ), còn 6.",
  "prefix": "trump",
  "aspect": "16:9",
  "shorts": [
@@ -40,42 +40,6 @@
     "frame": 1.5,
     "white": "TRUMP TOWER\nBÁN NHÀ NHỜ",
     "yellow": "NGƯỜI NỔI TIẾNG",
-    "label": "DONALD TRUMP"
-   }
-  },
-  {
-   "slug": "casino-pha-san-trump-van-kiem-tien",
-   "title": "CASINO PHÁ SẢN 4 LẦN\\NTRUMP VẪN KIẾM TIỀN",
-   "lines": [
-    [
-     33,
-     35
-    ]
-   ],
-   "part": "",
-   "next": "",
-   "cover": {
-    "frame": 1.5,
-    "white": "CASINO PHÁ SẢN\n4 LẦN",
-    "yellow": "TRUMP VẪN CÓ TIỀN",
-    "label": "DONALD TRUMP"
-   }
-  },
-  {
-   "slug": "no-4-ty-do-ngan-hang-phat-luong",
-   "title": "NỢ 4 TỶ ĐÔ\\NNGÂN HÀNG VẪN PHÁT LƯƠNG",
-   "lines": [
-    [
-     40,
-     40
-    ]
-   ],
-   "part": "",
-   "next": "",
-   "cover": {
-    "frame": 1.5,
-    "white": "NỢ 4 TỶ ĐÔ",
-    "yellow": "NGÂN HÀNG PHÁT LƯƠNG",
     "label": "DONALD TRUMP"
    }
   },
