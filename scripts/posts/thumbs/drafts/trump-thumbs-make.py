@@ -40,7 +40,7 @@ def A():
     d=ImageDraw.Draw(base); d.line([(1000,0),(920,H)],fill=WHITE,width=8)
     paste(base,prop('pudgy_v_trump_stressed',620),150,400)
     paste(base,prop('pudgy_v_trump_king',650),1180,370)
-    text(d,(960,120),'PHÁ SẢN 4 LẦN VẪN GIÀU?',F('BeVietnamPro-ExtraBold.ttf',112),YEL,stroke=12)
+    text(d,(960,120),'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',112),YEL,stroke=12)
     text(d,(470,610),'NỢ',F('BeVietnamPro-ExtraBold.ttf',70),WHITE,stroke=8)
     text(d,(470,860),'4 TỶ $',F('Anton-Regular.ttf',230),WHITE,stroke=14)
     text(d,(1480,610),'TÀI SẢN',F('BeVietnamPro-ExtraBold.ttf',70),YEL,stroke=8)
@@ -50,7 +50,7 @@ def A():
 def B():
     base=bg('assets/kit/sets_wide/set_trump_fifth_avenue.jpg',0.7,blur=2)
     d=ImageDraw.Draw(base)
-    pill(base,960,135,'BÍ MẬT CÁI TÊN TRUMP',F('BeVietnamPro-ExtraBold.ttf',96))
+    pill(base,960,135,'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',96))
     paste(base,prop('prop_trump_name_sign',300),120,330)
     paste(base,prop('pudgy_v_trump_tycoon',760),1110,320)
     d=ImageDraw.Draw(base)
@@ -65,6 +65,7 @@ def C():
     paste(base,prop('pudgy_v_trump_celebrate',720),1130,340)
     d=ImageDraw.Draw(base)
     text(d,(620,330),'PHÁ SẢN',F('BeVietnamPro-ExtraBold.ttf',150),WHITE,stroke=14)
+    pill(base,960,110,'TRUMP GIÀU CỠ NÀO?',F('BeVietnamPro-ExtraBold.ttf',84))
     text(d,(620,560),'4 LẦN',F('Anton-Regular.ttf',300),RED,stroke=16,sfill=WHITE)
     pill(base,820,880,'VẪN THÀNH TỶ PHÚ',F('BeVietnamPro-ExtraBold.ttf',84),fill=(22,140,70))
     brand(base); return base
