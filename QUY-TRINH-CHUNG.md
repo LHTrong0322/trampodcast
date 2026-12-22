@@ -269,6 +269,7 @@ SHOTS = [
 - Câu cuối "Yêu quý các bạn." (Trọng 22/12, "outro mới áp dụng cho mọi video về sau", "áp dụng từ video sau"): máy tự đọc ngay
   sau câu CTA, trong đoạn kết like + đăng ký (`board_long.finish_outro`, dùng chung cho soát, voice-pre và dựng). KHÔNG viết vào kịch bản.
   Lúc đọc giọng, câu này nhập chung một câu với câu CTA (câu ngắn đứng một mình Gemini đọc lỗi, Trọng báo 22/12).
+  Trọng duyệt mẫu đoạn kết này 22/12 ("outro đạt rồi tôi duyệt nhé"): dùng chung cho mọi video dài từ video sau, không đổi gì nữa.
   Video dựng trước 22/12 (Trump bản 2, 7 bí quyết, Anthropic IPO, kinh doanh nhỏ) ghi `"outro_love": false` để giữ nguyên.
 - Ảnh: bối cảnh ở `assets/kit/sets_wide/`, nhân vật và đồ vật ở `assets/kit/props/`, linh vật `assets/mascot/`, logo `assets/logos/`.
 - Màu nhân vật (Trọng 15/12): dàn nhân vật của video phải nhiều màu thân, tối đa 1 con thân đen. Thiếu con đúng màu thì vẽ lại
