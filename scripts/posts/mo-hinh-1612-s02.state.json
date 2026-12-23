@@ -1,12 +1,16 @@
 {
  "yt_id": "05sHlWLsik0",
  "fb_id": "1484456241425712",
- "comments_done": [],
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
  "fb_caption_clean": true,
  "thumb_late_tries": 0,
  "thumb_late_done": "scripts/posts/thumbs/mo-hinh-1612-s02.jpg",
  "tiktok_vidiq_post": "ddda00b8-7c50-4a73-8fee-2fc382be0dcf",
  "tiktok_scheduled_for": "2027-01-06T11:00:00Z",
  "fb_thumb_late_tries": 0,
- "fb_thumb_late_done": "scripts/posts/thumbs/mo-hinh-1612-s02.jpg"
+ "fb_thumb_late_done": "scripts/posts/thumbs/mo-hinh-1612-s02.jpg",
+ "asr_removed": true
 }
