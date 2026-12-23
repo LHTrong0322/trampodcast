@@ -20,6 +20,10 @@ on:
         description: "cắt lại vài Short, vd 1,3"
         required: false
         default: ""
+      notify:
+        description: "gửi Telegram (yes/no)"
+        required: false
+        default: "yes"
 
 permissions:
   contents: write
@@ -82,7 +86,7 @@ jobs:
           python short_cut.py cover --plan "$IN_PLAN" --shorts out/shorts --brand work/brand.png --video "$SRC" --out out/covers $ONLY
           ls -la out/shorts out/covers
       - name: Gửi Telegram cho Trọng duyệt (không đăng)
-        if: inputs.plan != ''
+        if: inputs.plan != '' && inputs.notify != 'no'
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -100,6 +104,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 23/12: ảnh bìa Short (nhỏ) lưu vào repo để làm trang xem nhanh (máy chat không tải được Artifacts)
+          if [ -d out/covers ]; then mkdir -p "scripts/short-cuts/${IN_TAG}/covers"; cp out/covers/* "scripts/short-cuts/${IN_TAG}/covers/"; fi
+          [ -f out/shorts/shorts.json ] && cp out/shorts/shorts.json "scripts/short-cuts/${IN_TAG}/shorts.json"
           git add scripts/short-cuts/ || true
           git diff --cached --quiet && exit 0
           git commit -qm "Short ${IN_TAG}: mốc câu, danh sách câu, chương"
