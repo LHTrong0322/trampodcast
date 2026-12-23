@@ -59,7 +59,7 @@ mà không phải giải thích lại gì.
   thuật ngữ thì giải thích ngắn ngay bên cạnh.
 - Kênh: Smart Penguin Insights (YouTube + Facebook), định vị "Đầu tư dễ hiểu cho người mới", nhắm newbie và Gen Z.
   Chủ đề: crypto, chứng khoán, tiền bạc, vĩ mô, bài học đầu tư.
-- Podcast hằng ngày Trạm Podcast Crypto lên kênh RIÊNG @trampodcastcrypto qua RSS. Không đăng podcast lên kênh Smart Penguin.
+- Podcast hằng ngày Trạm Podcast Crypto CHỈ có trên web (trampodcast.pages.dev) và Telegram. Trọng đã xoá kênh YouTube podcast 23/12/2026: KHÔNG BAO GIỜ đăng podcast lên YouTube nữa, ở bất kỳ kênh nào, không nối RSS, không tạo lại kênh.
 - Repo: GitHub `LHTrong0322/trampodcast`, nhánh `main`. Dữ liệu (bài học, review) ở nhánh `podcast-data`.
   Bản trên Mac: `~/Desktop/trampodcast-mascot` (Claude) và `~/.gemini/antigravity/scratch/trampodcast` (Antigravity).
   Hai bản là 2 bản sao của CÙNG một repo: GitHub là bản gốc, luôn `git pull` trước khi làm (mục 9).
