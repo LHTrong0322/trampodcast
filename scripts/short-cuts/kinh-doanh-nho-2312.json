@@ -1,0 +1,113 @@
+{
+ "_ghi_chu": "5 Short video bà Ba (Đi làm thuê hay buôn bán nhỏ, hẹn 12:00 25/12), cắt thẳng từ video dài run 50467688123 (lượt 12, không in phụ đề nên Short in phụ đề như thường). Số câu theo scripts/short-cuts/kinh-doanh-nho-2312-align.json. Chờ Trọng duyệt, chưa đăng.",
+ "prefix": "baba",
+ "aspect": "16:9",
+ "shorts": [
+  {
+   "slug": "luong-20-trieu-tru-6-tuan",
+   "title": "LƯƠNG 20 TRIỆU\\NMẤT VIỆC TRỤ 6 TUẦN",
+   "lines": [
+    [
+     1,
+     1
+    ],
+    [
+     14,
+     19
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 3,
+    "white": "LƯƠNG 20 TRIỆU",
+    "yellow": "TRỤ ĐƯỢC 6 TUẦN",
+    "label": "LÀM THUÊ"
+   }
+  },
+  {
+   "slug": "xe-com-15-trieu-lai-31-trieu",
+   "title": "XE CƠM VỐN 15 TRIỆU\\NLÃI 31 TRIỆU MỖI THÁNG",
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     27,
+     36
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 2.5,
+    "white": "VỐN 15 TRIỆU",
+    "yellow": "LÃI 31 TRIỆU/THÁNG",
+    "label": "BÀ BA BÁN CƠM"
+   }
+  },
+  {
+   "slug": "3-don-bay-nguoi-kinh-doanh",
+   "title": "3 ĐÒN BẨY\\NNGƯỜI LÀM THUÊ KHÔNG CÓ",
+   "lines": [
+    [
+     45,
+     50
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 3,
+    "white": "3 ĐÒN BẨY",
+    "yellow": "LÀM THUÊ KHÔNG CÓ",
+    "label": "KINH DOANH NHỎ"
+   }
+  },
+  {
+   "slug": "bat-dau-kinh-doanh-12-tuan",
+   "title": "BỎ VIỆC BÁN CƠM?\\NĐỪNG BỎ NGAY",
+   "lines": [
+    [
+     9,
+     9
+    ],
+    [
+     56,
+     65
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 2.5,
+    "white": "ĐỪNG NGHỈ VIỆC NGAY",
+    "yellow": "LÀM THEO 12 TUẦN",
+    "label": "BÀ BA BÁN CƠM"
+   }
+  },
+  {
+   "slug": "xe-com-thanh-3-ty-840",
+   "title": "XE CƠM THÀNH\\N3 TỶ 840 TRIỆU",
+   "lines": [
+    [
+     68,
+     74
+    ],
+    [
+     79,
+     81
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 4,
+    "white": "TỪ XE CƠM",
+    "yellow": "TỚI 3 TỶ 840",
+    "label": "QUỸ TỰ DO"
+   }
+  }
+ ]
+}

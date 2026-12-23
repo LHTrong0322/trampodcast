@@ -1,0 +1,80 @@
+{
+ "_ghi_chu": "4 Short video Anthropic IPO (đã đăng 23/12), cắt thẳng từ video dài run 50514109194 (bản đã in phụ đề nên Short không in thêm). Số câu theo scripts/short-cuts/anthropic-ipo-2312-align.json. Chờ Trọng duyệt, chưa đăng.",
+ "prefix": "anthropic",
+ "aspect": "16:9",
+ "src_subs": true,
+ "shorts": [
+  {
+   "slug": "claude-code-thi-nghiem-2-5-ty-do",
+   "title": "MỘT CÂU HỎI VU VƠ\\NRA 2,5 TỶ ĐÔ",
+   "lines": [
+    [
+     18,
+     20
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 2.5,
+    "white": "MỘT CÂU HỎI VU VƠ",
+    "yellow": "RA 2,5 TỶ ĐÔ",
+    "label": "CLAUDE CODE"
+   }
+  },
+  {
+   "slug": "tu-choi-lau-nam-goc-len-top-1",
+   "title": "TỪ CHỐI LẦU NĂM GÓC\\NCLAUDE LÊN TOP 1",
+   "lines": [
+    [
+     22,
+     24
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "TỪ CHỐI 200 TRIỆU ĐÔ",
+    "yellow": "RỒI LÊN TOP 1",
+    "label": "ANTHROPIC"
+   }
+  },
+  {
+   "slug": "bo-nho-100-nghin-token-diem-mu-chatgpt",
+   "title": "ĐIỂM MÙ CỦA CHATGPT\\NCLAUDE ĐÁNH THẲNG VÀO",
+   "lines": [
+    [
+     11,
+     13
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 3.5,
+    "white": "ĐỌC NGUYÊN 1 CUỐN SÁCH",
+    "yellow": "GẤP 3 LẦN CHATGPT",
+    "label": "CLAUDE"
+   }
+  },
+  {
+   "slug": "vi-sao-dario-roi-openai",
+   "title": "VÌ SAO DARIO\\NBỎ OPENAI RA ĐI?",
+   "lines": [
+    [
+     6,
+     9
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 1.5,
+    "white": "BỎ OPENAI RA ĐI",
+    "yellow": "VÌ LẠNH SỐNG LƯNG",
+    "label": "DARIO AMODEI"
+   }
+  }
+ ]
+}
