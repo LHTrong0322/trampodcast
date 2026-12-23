@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s01",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 01 ngày 30/12",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 01 ngày 30/12 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 18:00 2026-12-26",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-01-con-30-ngay-pha-san-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2026-12-31T11:00:00Z",
+  "publish_at": "2026-12-26T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Còn 30 ngày phá sản, Nvidia làm gì để sống sót? #Shorts",
   "description": "Nvidia phá sản chỉ còn khoảng 30 ngày: Jensen Huang đã cứu công ty thế nào trước khi có cổ phiếu Nvidia và cơn sốt chip AI hôm nay?\n\nNvidia là công ty gì mà từng suýt chết? Con chip đầu tiên NV1 lỡ chuẩn, hợp đồng với Sega đi sai hướng, nhân sự cắt còn 35 người. Huang chọn nói thẳng với Sega rằng thứ đã hứa sẽ không chạy được, vẫn xin được 5 triệu đô, bỏ công nghệ mặt cong, chuyển sang tam giác theo DirectX và tung RIVA 128 bán hơn 1 triệu chiếc.\n\nBài học cho startup và chủ doanh nghiệp: cứng đầu với tầm nhìn thì tốt, cứng đầu với sản phẩm đang hỏng chỉ là sĩ diện.\n\n▶ Xem trọn đế chế Nvidia trong 10 phút: https://youtu.be/h6yhkb-05O4\n💬 Telegram: https://t.me/SmartPanda0322\n\n🐧 Smart Penguin Insights · @Trong0322\n\n#nvidia #chungkhoan #dautu",
@@ -24,16 +24,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Bạn từng phải cắt bỏ một dự án hay khoản đầu tư sai lầm để làm lại chưa? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2026-12-31T11:05:00Z",
+  "comment_at": "2026-12-26T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s01.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798714800,
+  "publish_unix": 1798282800,
   "caption": "Chỉ còn 30 ngày phá sản, Jensen Huang nói thẳng với Sega con chip hứa sẽ không chạy được 🐧 Thay vì sĩ diện, Nvidia giết nhanh ý tưởng tồi và sống sót ngoạn mục.\n\nBạn từng phải cắt bỏ một dự án hay khoản đầu tư sai lầm để làm lại chưa? Comment cho mình biết nhé 👇\n\n#nvidia #jensenhuang #taichinhcanhan",
   "comment": "Bạn từng phải cắt bỏ một dự án hay khoản đầu tư sai lầm để làm lại chưa? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2026-12-31T11:05:00Z",
+  "comment_at": "2026-12-26T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s01.jpg"
  },
  "tiktok": {

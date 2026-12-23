@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s04",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 04 ngày 02/01",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 04 ngày 02/01 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 18:00 2026-12-29",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-04-tu-co-toilet-den-nvidia-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-02T04:00:00Z",
+  "publish_at": "2026-12-29T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Từ cậu bé cọ toilet đến CEO đế chế chip AI Nvidia #Shorts",
   "description": "Tiểu sử Jensen Huang: từ cậu bé cọ toilet đến CEO Nvidia, đế chế chip AI. Đoạn mở đầu ít người biết trong lịch sử Nvidia.\n\nJensen Huang là ai? Sinh năm 1963 tại Đài Loan, sang Mỹ năm 9 tuổi, Huang phải ở trường nội trú khắc nghiệt tại Kentucky và cọ nhà vệ sinh mỗi ngày, sau đó rửa bát ở chuỗi quán ăn Denny's. Năm 1993, ngay trên bàn ăn Denny's tại San Jose, ông cùng Chris Malachowsky và Curtis Priem góp 40 nghìn đô lập công ty. Tên Nvidia lấy cảm hứng từ chữ Latin invidia, nghĩa là ghen tị.\n\nDành cho người trẻ mê câu chuyện khởi nghiệp công nghệ từ con số 0.\n\n▶ Xem trọn đế chế Nvidia trong 10 phút: https://youtu.be/h6yhkb-05O4\n💬 Telegram: https://t.me/SmartPanda0322\n\n🐧 Smart Penguin Insights · @Trong0322\n\n#nvidia #chungkhoan #dautu",
@@ -24,16 +24,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Chi tiết nào trong hành trình của Jensen Huang làm bạn ấn tượng nhất? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-02T04:05:00Z",
+  "comment_at": "2026-12-29T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s04.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798862400,
+  "publish_unix": 1798542000,
   "caption": "Từng cọ nhà vệ sinh ở trường nội trú và rửa bát quán Denny's, Jensen Huang khởi nghiệp Nvidia với 40 nghìn đô tiền ăn trưa 🐧 Mục tiêu từ ngày đầu: khiến cả ngành phải ghen tị.\n\nChi tiết nào trong hành trình của Jensen Huang làm bạn ấn tượng nhất? Comment cho mình biết nhé 👇\n\n#jensenhuang #tuduylamgiau #taichinhcanhan",
   "comment": "Chi tiết nào trong hành trình của Jensen Huang làm bạn ấn tượng nhất? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-02T04:05:00Z",
+  "comment_at": "2026-12-29T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s04.jpg"
  },
  "tiktok": {
