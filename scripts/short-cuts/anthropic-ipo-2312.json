@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "4 Short video Anthropic IPO (đã đăng 23/12), cắt thẳng từ video dài run 50514109194 (bản đã in phụ đề nên Short không in thêm). Số câu theo scripts/short-cuts/anthropic-ipo-2312-align.json. Chờ Trọng duyệt, chưa đăng. Bìa 1, 3, 4 lấy khung ở khoảng nghỉ giữa 2 câu để không dính phụ đề in sẵn.",
+ "_ghi_chu": "4 Short video Anthropic IPO (đã đăng 23/12), cắt thẳng từ video dài run 50514109194 (bản đã in phụ đề nên Short không in thêm). Số câu theo scripts/short-cuts/anthropic-ipo-2312-align.json. Chờ Trọng duyệt, chưa đăng. Bìa 1, 3 lấy khung ở khoảng nghỉ giữa 2 câu để không dính phụ đề in sẵn. Khoảng nghỉ giữa câu thường là màn chuyển cảnh trắng, nên bìa 2, 4 giữ khung có phụ đề.",
  "prefix": "anthropic",
  "aspect": "16:9",
  "src_subs": true,
@@ -70,7 +70,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": "L87.85:0",
+    "frame": 1.5,
     "white": "BỎ OPENAI RA ĐI",
     "yellow": "VÌ LẠNH SỐNG LƯNG",
     "label": "DARIO AMODEI"
