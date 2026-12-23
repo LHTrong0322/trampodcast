@@ -686,7 +686,8 @@ def render(plan: dict, script: str, board_file: str | Path, out_dir: Path, voice
         raw = long_path.with_name(long_path.stem + "-nosub.mp4")
         long_path.rename(raw)
         short_cut.burn_long_subs(raw, spec_path, long_path)
-        raw.unlink()
+        # 23/12: giữ bản không phụ đề (video-nosub.mp4, có trong artifact dialogue-video) để cắt Short không bị 2 lớp chữ
+
     ch = chapters(plan, heard, dur)
     (out_dir / "chapters.txt").write_text("\n".join(f"{int(t) // 60:02d}:{int(t) % 60:02d} {n}" for t, n in ch), encoding="utf-8")
     try:

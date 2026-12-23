@@ -335,6 +335,7 @@ jobs:
           name: dialogue-video
           path: |
             out/video.mp4
+            out/video-nosub.mp4
             out/short*.mp4
             out/hinh-short*.json
             out/hinh-long.json

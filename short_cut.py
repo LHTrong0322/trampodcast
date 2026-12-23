@@ -344,8 +344,12 @@ class Cutter:
     """plan: {"prefix", "shorts": [{"slug","title","lines":[[a,b],...],"part","next"}], "trim": {câu: [giây, số chữ bỏ]},
     "video_from": {câu: giây lấy hình}}. Số câu đếm từ 0, theo align.json."""
 
-    def __init__(self, video: Path, align_json: list[dict], plan: dict, brand: Path, out: Path):
+    def __init__(self, video: Path, align_json: list[dict], plan: dict, brand: Path, out: Path, src_subs: bool = False):
         self.src, self.A, self.plan, self.brand, self.out = video, align_json, plan, brand, out
+        # 23/12: video dài dựng từ 19/12 đã in sẵn phụ đề kiểu Short ở đáy khung 16:9. Cắt Short từ file đó mà in thêm
+        # phụ đề Short sẽ ra 2 lớp chữ. Có file video-nosub.mp4 thì cắt từ đó (in phụ đề Short như thường); chỉ có bản
+        # đã in phụ đề thì src_subs=True: không in thêm, giữ phụ đề sẵn trong khung (cùng cỡ chữ Short, nằm trên logo).
+        self.src_subs = bool(src_subs or plan.get("src_subs", False))
         # câu mở bị cắt chữ đầu cho hook gọn: câu -> (giây bắt đầu mới, số chữ bỏ khỏi phụ đề)
         self.trim = {int(k): (float(v[0]), int(v[1])) for k, v in plan.get("trim", {}).items()}
         # câu đọc trùng màn chuyển chương của video dài: lấy hình từ chỗ khác (câu -> giây bắt đầu hình)
@@ -393,8 +397,9 @@ class Cutter:
             lines.append(f"Dialogue: 0,{ts(0)},{ts(dur)},Part,,0,0,0,,{part}")
         if nxt:
             lines.append(f"Dialogue: 2,{ts(max(0, dur - 3.5))},{ts(dur)},Next,,0,0,0,,{nxt}")
-        for a, b, c in ev:
-            lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{c}")
+        if not self.src_subs:
+            for a, b, c in ev:
+                lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{c}")
         ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
         bw = Image.open(self.brand).size[0]
@@ -628,7 +633,7 @@ def cmd_cut(a):
     brand = Path(a.brand)
     if not brand.exists():
         make_brand(brand, Path(a.avatar))
-    c = Cutter(Path(a.video), A, plan, brand, Path(a.out))
+    c = Cutter(Path(a.video), A, plan, brand, Path(a.out), src_subs=getattr(a, "src_subs", False))
     only, res = _only(a.only), []
     for k, sh in enumerate(plan["shorts"], 1):
         if only and k not in only:
@@ -830,7 +835,9 @@ def main(argv=None):
     for k in ("video", "align", "plan", "out"):
         x.add_argument(f"--{k}", required=True)
     x.add_argument("--brand", default="out/brand.png"); x.add_argument("--avatar", default=avatar)
-    x.add_argument("--only", help="chỉ cắt các Short này, ví dụ 1,3"); x.set_defaults(fn=cmd_cut)
+    x.add_argument("--only", help="chỉ cắt các Short này, ví dụ 1,3")
+    x.add_argument("--src-subs", action="store_true", help="video nguồn đã in phụ đề: không in thêm phụ đề Short")
+    x.set_defaults(fn=cmd_cut)
 
     x = sp.add_parser("cover", help="ảnh bìa Short theo khối cover trong file kế hoạch")
     x.add_argument("--plan", required=True); x.add_argument("--shorts", required=True); x.add_argument("--out", required=True)

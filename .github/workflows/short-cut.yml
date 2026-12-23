@@ -71,9 +71,15 @@ jobs:
           set -e
           A="scripts/short-cuts/${IN_TAG}-align.json"
           ONLY=""; [ -n "$IN_ONLY" ] && ONLY="--only $IN_ONLY"
+          # 23/12: video dài từ 19/12 đã in phụ đề. Có bản không phụ đề thì cắt từ đó; không có mà video đã in phụ đề
+          # (render.log có dòng KIỂM PHỤ ĐỀ) thì cắt từ video.mp4 và KHÔNG in thêm phụ đề Short (tránh 2 lớp chữ).
+          SRC=work/video.mp4; SUBS=""
+          if [ -f work/video-nosub.mp4 ]; then SRC=work/video-nosub.mp4
+          elif grep -q "KIỂM PHỤ ĐỀ" work/render.log 2>/dev/null; then SUBS="--src-subs"; fi
+          echo "Nguồn Short: $SRC ${SUBS:-(in phụ đề Short)}"
           python short_cut.py brand --out work/brand.png
-          python short_cut.py cut --video work/video.mp4 --align "$A" --plan "$IN_PLAN" --brand work/brand.png --out out/shorts $ONLY
-          python short_cut.py cover --plan "$IN_PLAN" --shorts out/shorts --brand work/brand.png --video work/video.mp4 --out out/covers $ONLY
+          python short_cut.py cut --video "$SRC" --align "$A" --plan "$IN_PLAN" --brand work/brand.png --out out/shorts $ONLY $SUBS
+          python short_cut.py cover --plan "$IN_PLAN" --shorts out/shorts --brand work/brand.png --video "$SRC" --out out/covers $ONLY
           ls -la out/shorts out/covers
       - name: Gửi Telegram cho Trọng duyệt (không đăng)
         if: inputs.plan != ''

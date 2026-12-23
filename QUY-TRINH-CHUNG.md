@@ -401,7 +401,9 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   số lượng nhiều"): chỉ cắt đoạn tự đứng được như một câu chuyện trọn vẹn và có cú bất ngờ hoặc con số đắt. Bỏ đoạn chỉ là 1 câu số liệu,
   đoạn kể lại ý của Short khác, đoạn cần nghe phần trước mới hiểu. Phân vân thì KHÔNG cắt. Ít Short hay hơn nhiều Short nhạt.
   Khung: hình 4:3 sắc nét giữa nền mờ, tiêu đề trên, phụ đề 1 hàng, logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên
-  khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo. Mẫu đầy đủ: 15 Short Buffett, `scripts/short-cuts/warren-buffett-1212.json`.
+  khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo.
+  KHÔNG 2 LỚP PHỤ ĐỀ (23/12): video dài từ 19/12 đã in phụ đề. Artifact dialogue-video giờ có thêm `video-nosub.mp4`; `short-cut.yml`
+  cắt từ file đó. Video cũ chỉ có bản đã in phụ đề (render.log có `KIỂM PHỤ ĐỀ`) thì cắt với `--src-subs`: không in thêm phụ đề Short. Mẫu đầy đủ: 15 Short Buffett, `scripts/short-cuts/warren-buffett-1212.json`.
   0. Cài đặt 1 lần trên Mac (máy nào chạy `short_cut.py` cũng cần): `brew install ffmpeg` (có sẵn ffprobe và libass để in phụ đề;
      chưa có Homebrew thì cài theo brew.sh trước), rồi `python3 -m pip install Pillow pytest`. Kiểm: `ffmpeg -version`, `ffprobe -version`,
      `ffmpeg -hide_banner -filters | grep " ass "` (phải ra 1 dòng), `python3 -m pytest -q tests/test_short_cut.py` (đạt hết).

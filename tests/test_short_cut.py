@@ -96,3 +96,24 @@ def test_moi_cum_phu_de_vua_1_dong():
               "Phần 2: Đánh thẳng điểm mù ChatGPT", "Daniela, lúc đó là VP of Safety & Policy ở OpenAI, cũng rời đi cùng anh trai."]:
         for c in S.chunks(t):
             assert S._sub_font().getlength(c) + 12 <= S.SUB_WRAP_W, c
+
+
+def test_video_da_in_phu_de_thi_short_khong_in_them(tmp_path):
+    """23/12: Short cắt từ video dài đã in phụ đề không được có 2 lớp chữ."""
+    import shutil
+    import subprocess
+    import pytest
+    from PIL import Image
+    if not shutil.which("ffmpeg"):
+        pytest.skip("không có ffmpeg")
+    import short_cut as S
+    v = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=white:s=320x180:d=3", "-f", "lavfi",
+                    "-i", "sine=d=3", "-shortest", "-c:v", "libx264", "-c:a", "aac", str(v)], check=True)
+    brand = tmp_path / "b.png"; Image.new("RGBA", (200, 60), (0, 0, 0, 0)).save(brand)
+    A = [{"text": "Câu thử số một rất ngắn", "start": 0.3, "end": 2.5}]
+    plan = {"prefix": "t", "aspect": "16:9", "shorts": [{"slug": "a", "title": "THỬ", "lines": [[0, 0]]}]}
+    S.Cutter(v, A, plan, brand, tmp_path / "o1").make(1, plan["shorts"][0])
+    assert ",Sub," in (tmp_path / "o1" / "a.ass").read_text(encoding="utf-8")
+    S.Cutter(v, A, plan, brand, tmp_path / "o2", src_subs=True).make(1, plan["shorts"][0])
+    assert ",Sub," not in (tmp_path / "o2" / "a.ass").read_text(encoding="utf-8")
