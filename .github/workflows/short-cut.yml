@@ -21,7 +21,7 @@ on:
         required: false
         default: ""
       notify:
-        description: "gửi Telegram (yes/no)"
+        description: "gửi Telegram: yes (Short + ảnh bìa), covers (chỉ ảnh bìa), no"
         required: false
         default: "yes"
 
@@ -43,6 +43,7 @@ jobs:
       IN_TAG: ${{ inputs.tag }}
       IN_PLAN: ${{ inputs.plan }}
       IN_ONLY: ${{ inputs.only }}
+      IN_NOTIFY: ${{ inputs.notify }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -94,7 +95,11 @@ jobs:
           shorts = sorted(Path("out/shorts").glob("*.mp4"))
           covers = sorted(Path("out/covers").glob("*.jpg")) + sorted(Path("out/covers").glob("*.png"))
           import os
-          PB.tg_text(f"✂️ Short cắt từ video dài ({os.environ['IN_TAG']}), chờ anh duyệt, CHƯA đăng: {len(shorts)} Short, {len(covers)} ảnh bìa")
+          if os.environ.get("IN_NOTIFY") == "covers":
+              shorts = []
+              PB.tg_text(f"🖼 Ảnh bìa Short làm lại ({os.environ['IN_TAG']}), chờ anh duyệt, CHƯA đăng: {len(covers)} ảnh")
+          else:
+              PB.tg_text(f"✂️ Short cắt từ video dài ({os.environ['IN_TAG']}), chờ anh duyệt, CHƯA đăng: {len(shorts)} Short, {len(covers)} ảnh bìa")
           for k, f in enumerate(shorts, 1):
               PB.tg_video(f, f"Short {k}/{len(shorts)}: {f.stem}")
           for f in covers:
