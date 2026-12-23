@@ -1,0 +1,794 @@
+[
+ {
+  "i": 0,
+  "start": 0,
+  "end": 5.6,
+  "text": "Nvidia là công ty đứng sau phần lớn chip AI trên thế giới, vốn hoá khoảng 3 nghìn tỷ đô."
+ },
+ {
+  "i": 1,
+  "start": 5.6,
+  "end": 17.2,
+  "text": "Đây là 33 năm của Nvidia trong 10 phút, và hết video, bạn sẽ biết 3 nước đi đã đưa một công ty làm card đồ hoạ cho game thành đế chế chip AI nghìn tỷ đô."
+ },
+ {
+  "i": 2,
+  "start": 17.2,
+  "end": 23.0,
+  "text": "Mọi chuyện bắt đầu ở một chỗ rất bình thường: cái bàn trong quán Denny's, chuỗi quán ăn bình dân ở Mỹ."
+ },
+ {
+  "i": 3,
+  "start": 23.0,
+  "end": 30.0,
+  "text": "Năm 1993, 3 kỹ sư ngồi đó, gom khoảng 40 nghìn đô, mở một công ty làm card đồ hoạ cho game."
+ },
+ {
+  "i": 4,
+  "start": 30.0,
+  "end": 35.9,
+  "text": "Một trong 3 người, hồi tuổi teen, từng đứng rửa bát cho chính chuỗi quán ấy. Tên ông là Jensen Huang."
+ },
+ {
+  "i": 5,
+  "start": 35.9,
+  "end": 40.1,
+  "text": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights."
+ },
+ {
+  "i": 6,
+  "start": 40.1,
+  "end": 43.6,
+  "text": "Cái tên mang nghĩa ghen tị"
+ },
+ {
+  "i": 7,
+  "start": 43.6,
+  "end": 48.45,
+  "text": "Jensen sinh ở Đài Loan năm 1963. Khoảng 9 tuổi, ông và anh trai được gửi sang Mỹ học."
+ },
+ {
+  "i": 8,
+  "start": 48.45,
+  "end": 55.5,
+  "text": "Bạn nghĩ ông được tới một nơi tốt đẹp? Không hề. Ông vào một trường nội trú ở vùng quê Kentucky, khắc nghiệt hơn ông tưởng rất nhiều,"
+ },
+ {
+  "i": 9,
+  "start": 55.54,
+  "end": 58.3,
+  "text": "và việc hằng ngày của cậu bé là cọ nhà vệ sinh."
+ },
+ {
+  "i": 10,
+  "start": 58.3,
+  "end": 61.44,
+  "text": "Ông vượt qua, học kỹ sư điện ở Đại học Oregon State,"
+ },
+ {
+  "i": 11,
+  "start": 61.44,
+  "end": 65.42,
+  "text": "rồi làm cho hãng chip LSI Logic, sau đó là AMD."
+ },
+ {
+  "i": 12,
+  "start": 65.42,
+  "end": 71.74,
+  "text": "Trên đường đi, ông quen 2 kỹ sư của Sun Microsystems: Chris Malachowsky và Curtis Priem."
+ },
+ {
+  "i": 13,
+  "start": 71.74,
+  "end": 77.06,
+  "text": "Cả 3 cùng bị ám ảnh bởi một ý tưởng. Máy tính hiển thị hình ảnh quá nhàm chán."
+ },
+ {
+  "i": 14,
+  "start": 77.06,
+  "end": 82.32,
+  "text": "Game, đồ hoạ 3D, video sắp bùng nổ, và bộ xử lý thường sẽ không theo kịp."
+ },
+ {
+  "i": 15,
+  "start": 82.32,
+  "end": 84.74,
+  "text": "Họ cần một con chip chỉ chuyên vẽ hình."
+ },
+ {
+  "i": 16,
+  "start": 84.74,
+  "end": 88.64,
+  "text": "Thế là ở cái quán Denny's tại San Jose, họ chốt mở công ty."
+ },
+ {
+  "i": 17,
+  "start": 88.64,
+  "end": 93.4,
+  "text": "Với một hãng chip, 40 nghìn đô giống như lấy tiền ăn trưa đi làm chương trình vũ trụ."
+ },
+ {
+  "i": 18,
+  "start": 93.4,
+  "end": 100.82,
+  "text": "Còn tên công ty thì sao? Mọi file của họ đều đặt là NV, viết tắt của next version, phiên bản tiếp theo."
+ },
+ {
+  "i": 19,
+  "start": 100.82,
+  "end": 107.5,
+  "text": "Họ tìm một từ chứa 2 chữ đó, và ra Nvidia, gần với invidia, tiếng Latin nghĩa là ghen tị."
+ },
+ {
+  "i": 20,
+  "start": 107.5,
+  "end": 110.02,
+  "text": "Mục tiêu từ ngày đầu: khiến cả ngành phải ghen tị."
+ },
+ {
+  "i": 21,
+  "start": 110.02,
+  "end": 114.2,
+  "text": "Nhưng chỉ 2 năm sau, chính họ suýt mất tất cả."
+ },
+ {
+  "i": 22,
+  "start": 114.2,
+  "end": 118.18,
+  "text": "Nước đi số 1, giết thật nhanh con chip tồi"
+ },
+ {
+  "i": 23,
+  "start": 118.18,
+  "end": 122.8,
+  "text": "Năm 1995, Nvidia ra con chip đầu tiên, NV1."
+ },
+ {
+  "i": 24,
+  "start": 122.8,
+  "end": 129.22,
+  "text": "Cả ngành vẽ đồ hoạ bằng hình tam giác. Nvidia lại chọn mặt cong, vì nghĩ thế thông minh hơn."
+ },
+ {
+  "i": 25,
+  "start": 129.22,
+  "end": 134.36,
+  "text": "Nó thông minh hơn thật. Nhưng nó không tương thích với bất cứ thứ gì."
+ },
+ {
+  "i": 26,
+  "start": 134.36,
+  "end": 137.94,
+  "text": "Rồi Microsoft tung chuẩn đồ hoạ DirectX, xây trên nền tam giác."
+ },
+ {
+  "i": 27,
+  "start": 137.94,
+  "end": 143.44,
+  "text": "NV1 thành một con chip giỏi nhưng nói thứ ngôn ngữ không ai nói. Doanh số lao dốc."
+ },
+ {
+  "i": 28,
+  "start": 143.44,
+  "end": 149.78,
+  "text": "Tệ hơn, Nvidia đang làm chip cho máy chơi game đời mới của Sega, và các kỹ sư nhận ra hướng đó cũng sai."
+ },
+ {
+  "i": 29,
+  "start": 149.78,
+  "end": 154.0,
+  "text": "Jensen bay sang gặp Sega, nói thẳng: thứ chúng tôi hứa sẽ không chạy được."
+ },
+ {
+  "i": 30,
+  "start": 154.0,
+  "end": 158.02,
+  "text": "Ở một thế giới bình thường, Sega sẽ nói: gặp nhau ở toà."
+ },
+ {
+  "i": 31,
+  "start": 158.02,
+  "end": 162.54,
+  "text": "Đằng này, họ tin Jensen, và vẫn rót 5 triệu đô vào Nvidia."
+ },
+ {
+  "i": 32,
+  "start": 162.54,
+  "end": 168.56,
+  "text": "Theo lời Jensen, lúc đó công ty chỉ còn khoảng 30 ngày là phá sản, và phải cắt xuống còn khoảng 35 người."
+ },
+ {
+  "i": 33,
+  "start": 168.56,
+  "end": 176.1,
+  "text": "Họ làm gì tiếp? Thừa nhận mình sai. Bỏ mặt cong, quay về tam giác, làm đúng thứ thị trường cần."
+ },
+ {
+  "i": 34,
+  "start": 176.1,
+  "end": 183.06,
+  "text": "Năm 1997, RIVA 128 ra đời: tam giác, chạy chuẩn DirectX, và nhanh."
+ },
+ {
+  "i": 35,
+  "start": 183.06,
+  "end": 185.64,
+  "text": "Hơn 1 triệu chiếc bay khỏi kệ chỉ trong vài tháng."
+ },
+ {
+  "i": 36,
+  "start": 185.64,
+  "end": 191.14,
+  "text": "Jensen từng nói công ty sống sót vì sẵn sàng giết thật nhanh ý tưởng tồi của chính mình."
+ },
+ {
+  "i": 37,
+  "start": 191.14,
+  "end": 195.74,
+  "text": "Năm 1999, Nvidia lên sàn, giá 12 đô một cổ phiếu."
+ },
+ {
+  "i": 38,
+  "start": 195.74,
+  "end": 202.96,
+  "text": "Cuối năm đó là GeForce 256, được Nvidia gọi là GPU đầu tiên thế giới, tức bộ xử lý đồ hoạ."
+ },
+ {
+  "i": 39,
+  "start": 202.96,
+  "end": 207.08,
+  "text": "Về kỹ thuật, nó có phải con chip đồ hoạ đầu tiên không? Không hẳn."
+ },
+ {
+  "i": 40,
+  "start": 207.08,
+  "end": 215.88,
+  "text": "Nhưng Nvidia nghĩ ra cái tên, in lên vỏ hộp, và tới giờ cả thế giới vẫn dùng đúng chữ đó. Nvidia gần như đặt tên cho cả một ngành."
+ },
+ {
+  "i": 41,
+  "start": 215.88,
+  "end": 220.7,
+  "text": "Đối thủ lớn nhất thời đó là 3dfx với dòng card Voodoo mà game thủ nào cũng thèm."
+ },
+ {
+  "i": 42,
+  "start": 220.7,
+  "end": 225.4,
+  "text": "Nvidia ra chip mới đều đặn 6 tháng một lần, nhanh hơn, nhanh hơn nữa."
+ },
+ {
+  "i": 43,
+  "start": 225.4,
+  "end": 232.52,
+  "text": "3dfx theo không kịp, vấp vài quyết định tồi, và tới năm 2000 thì gục. Nvidia mua lại phần lớn tài sản của họ."
+ },
+ {
+  "i": 44,
+  "start": 232.52,
+  "end": 237.78,
+  "text": "Đối thủ còn lại là ATI, tới năm 2006 thì về tay AMD."
+ },
+ {
+  "i": 45,
+  "start": 237.78,
+  "end": 243.38,
+  "text": "Từ đó, thế giới GPU gần như là cuộc đấu 2 người: Nvidia và AMD."
+ },
+ {
+  "i": 46,
+  "start": 243.38,
+  "end": 251.06,
+  "text": "Cũng năm 2000, Nvidia thắng hợp đồng làm chip đồ hoạ cho chiếc Xbox đầu tiên, và game thủ khắp nơi chạy công nghệ Nvidia mà không hề biết."
+ },
+ {
+  "i": 47,
+  "start": 251.06,
+  "end": 257.92,
+  "text": "Bài học đầu tiên: cứng đầu với tầm nhìn thì tốt, cứng đầu với một sản phẩm đang thất bại thì chỉ là sĩ diện."
+ },
+ {
+  "i": 48,
+  "start": 257.92,
+  "end": 262.22,
+  "text": "Nước đi số 2, cược 10 năm vào thứ Phố Wall ghét"
+ },
+ {
+  "i": 49,
+  "start": 262.22,
+  "end": 266.24,
+  "text": "Tới giữa những năm 2000, Nvidia là một hãng chip game thành công."
+ },
+ {
+  "i": 50,
+  "start": 266.24,
+  "end": 269.0,
+  "text": "Doanh thu tốt, sản phẩm tốt, nhà đầu tư vui vẻ."
+ },
+ {
+  "i": 51,
+  "start": 269.0,
+  "end": 275.2,
+  "text": "Nhưng Jensen nhìn thấy một thứ khác. GPU có hàng nghìn lõi nhỏ, cùng lúc làm cả núi phép tính đơn giản."
+ },
+ {
+  "i": 52,
+  "start": 275.2,
+  "end": 281.22,
+  "text": "Thứ đó không chỉ hợp để vẽ game, mà hợp cả cho khoa học, y học, tài chính, dự báo thời tiết."
+ },
+ {
+  "i": 53,
+  "start": 281.22,
+  "end": 288.26,
+  "text": "Vấn đề là muốn dùng GPU cho những việc đó, lập trình viên phải nguỵ trang phép toán thành hình vẽ. Khổ sở vô cùng."
+ },
+ {
+  "i": 54,
+  "start": 288.26,
+  "end": 296.2,
+  "text": "Năm 2007, Nvidia ra CUDA, một công cụ cho lập trình viên viết code chạy thẳng trên GPU theo cách bình thường."
+ },
+ {
+  "i": 55,
+  "start": 296.2,
+  "end": 298.6,
+  "text": "Con chip chơi game bỗng thành siêu máy tính."
+ },
+ {
+  "i": 56,
+  "start": 298.6,
+  "end": 307.94,
+  "text": "Phố Wall thì ghét. Nvidia nhét thêm phần cứng cho CUDA vào từng con chip, kể cả card game giá rẻ, nên chi phí đội lên, margin mỏng đi."
+ },
+ {
+  "i": 57,
+  "start": 307.94,
+  "end": 312.88,
+  "text": "Rồi khủng hoảng 2008 ập tới, cổ phiếu mất phần lớn giá trị."
+ },
+ {
+  "i": 58,
+  "start": 312.88,
+  "end": 317.0,
+  "text": "Giới phân tích bảo Jensen đang phí tiền vào một dự án sở thích."
+ },
+ {
+  "i": 59,
+  "start": 317.0,
+  "end": 321.96,
+  "text": "Ông vẫn đổ tiền vào CUDA suốt nhiều năm, dù gần như không ai nói được CUDA để làm gì."
+ },
+ {
+  "i": 60,
+  "start": 321.96,
+  "end": 325.28,
+  "text": "Vì sao? Vì ông đang đào một con hào."
+ },
+ {
+  "i": 61,
+  "start": 325.28,
+  "end": 333.8,
+  "text": "Mọi lập trình viên học CUDA, mọi trường đại học dạy CUDA, mọi phòng thí nghiệm viết phần mềm trên CUDA, tất cả gắn chặt vào Nvidia."
+ },
+ {
+  "i": 62,
+  "start": 333.8,
+  "end": 337.76,
+  "text": "Đối thủ làm chip nhanh hơn, người ta vẫn phải viết lại mọi thứ mới đổi được."
+ },
+ {
+  "i": 63,
+  "start": 337.76,
+  "end": 341.36,
+  "text": "Nvidia không chỉ bán chip, họ bán cả một hệ sinh thái."
+ },
+ {
+  "i": 64,
+  "start": 341.36,
+  "end": 344.82,
+  "text": "Rồi năm 2012, phần thưởng tới."
+ },
+ {
+  "i": 65,
+  "start": 344.82,
+  "end": 353.44,
+  "text": "Có một cuộc thi hằng năm tên ImageNet, nơi các nhà nghiên cứu cố dạy máy nhận ra thứ gì trong một tấm ảnh: con mèo, chiếc xe, con chó."
+ },
+ {
+  "i": 66,
+  "start": 353.44,
+  "end": 354.98,
+  "text": "Nhiều năm liền, tiến bộ rất chậm."
+ },
+ {
+  "i": 67,
+  "start": 354.98,
+  "end": 364.52,
+  "text": "Rồi một nhóm ở Đại học Toronto, gồm Alex Krizhevsky, Ilya Sutskever và giáo sư Geoffrey Hinton, dựng mạng AI tên AlexNet."
+ },
+ {
+  "i": 68,
+  "start": 364.52,
+  "end": 370.5,
+  "text": "Họ huấn luyện nó trên đúng 2 card chơi game của Nvidia. Một bộ máy cỡ phòng ngủ."
+ },
+ {
+  "i": 69,
+  "start": 370.5,
+  "end": 373.54,
+  "text": "AlexNet thắng áp đảo, bỏ xa đội về nhì."
+ },
+ {
+  "i": 70,
+  "start": 373.54,
+  "end": 379.26,
+  "text": "Cả giới AI nhận ra: thứ máy học cần chính là kiểu tính toán song song mà GPU làm giỏi nhất."
+ },
+ {
+  "i": 71,
+  "start": 379.26,
+  "end": 382.8,
+  "text": "Game thủ đã vô tình bỏ tiền nuôi lớn phần cứng cho AI."
+ },
+ {
+  "i": 72,
+  "start": 382.8,
+  "end": 386.34,
+  "text": "Jensen nhận ra ngay, và Nvidia xoay trục mạnh sang AI."
+ },
+ {
+  "i": 73,
+  "start": 386.34,
+  "end": 395.78,
+  "text": "Năm 2016, ông tự tay mang siêu máy tính AI đầu tiên của Nvidia, DGX-1, tới giao cho một startup mới toanh tên OpenAI."
+ },
+ {
+  "i": 74,
+  "start": 395.78,
+  "end": 397.21,
+  "text": "Nhớ chi tiết này nhé."
+ },
+ {
+  "i": 75,
+  "start": 397.21,
+  "end": 405.4,
+  "text": "Bài học thứ 2: thứ bị chê là đốt tiền hôm nay có thể là con hào của 10 năm sau, nếu bạn hiểu mình đang xây gì."
+ },
+ {
+  "i": 76,
+  "start": 405.4,
+  "end": 409.7,
+  "text": "Nước đi số 3, sống đủ lâu để may mắn tìm tới"
+ },
+ {
+  "i": 77,
+  "start": 409.7,
+  "end": 413.94,
+  "text": "Nhưng con hào không giúp Nvidia tránh được những cú ngã."
+ },
+ {
+  "i": 78,
+  "start": 413.94,
+  "end": 422.02,
+  "text": "Năm 2017 và 2018, dân đào coin vét sạch card đồ hoạ, vì đào coin cần đúng kiểu tính toán đó."
+ },
+ {
+  "i": 79,
+  "start": 422.02,
+  "end": 425.16,
+  "text": "Game thủ không mua nổi card, giá loạn hết cả lên."
+ },
+ {
+  "i": 80,
+  "start": 425.16,
+  "end": 426.8,
+  "text": "Nvidia bán bộn tiền."
+ },
+ {
+  "i": 81,
+  "start": 426.8,
+  "end": 432.8,
+  "text": "Rồi crypto sập, Nvidia ôm cả kho card tồn không bán được, cổ phiếu mất hơn một nửa."
+ },
+ {
+  "i": 82,
+  "start": 432.8,
+  "end": 441.1,
+  "text": "Cũng năm 2018, Nvidia ra card RTX với ray tracing, giúp ánh sáng trong game trông như thật."
+ },
+ {
+  "i": 83,
+  "start": 441.1,
+  "end": 443.8,
+  "text": "Người ta chê đắt, và cũng bảo đó là tương lai."
+ },
+ {
+  "i": 84,
+  "start": 443.8,
+  "end": 451.58,
+  "text": "Năm 2020, Nvidia muốn mua Arm, công ty thiết kế chip nằm trong gần như mọi chiếc smartphone, giá 40 tỷ đô."
+ },
+ {
+  "i": 85,
+  "start": 451.58,
+  "end": 456.2,
+  "text": "Các nhà quản lý khắp thế giới phản đối, và thương vụ đổ bể năm 2022."
+ },
+ {
+  "i": 86,
+  "start": 456.2,
+  "end": 458.76,
+  "text": "Cùng năm đó, cổ phiếu Nvidia lại sập hơn một nửa."
+ },
+ {
+  "i": 87,
+  "start": 458.76,
+  "end": 462.7,
+  "text": "Tới đây, Nvidia vẫn chủ yếu được biết đến là hãng game."
+ },
+ {
+  "i": 88,
+  "start": 462.7,
+  "end": 467.34,
+  "text": "Rồi tháng 11 năm 2022, OpenAI tung ChatGPT."
+ },
+ {
+  "i": 89,
+  "start": 467.34,
+  "end": 472.68,
+  "text": "Chỉ vài ngày, cả thế giới bàn tán. Chỉ 2 tháng, 100 triệu người dùng."
+ },
+ {
+  "i": 90,
+  "start": 472.68,
+  "end": 479.44,
+  "text": "Mà chatbot AI chạy trên GPU, hàng nghìn con, không chỉ lúc huấn luyện mà mỗi lần có người gõ một câu hỏi."
+ },
+ {
+  "i": 91,
+  "start": 479.44,
+  "end": 484.78,
+  "text": "Chip trung tâm dữ liệu H100 của Nvidia thành món hàng săn lùng nhất hành tinh."
+ },
+ {
+  "i": 92,
+  "start": 484.78,
+  "end": 486.46,
+  "text": "Các ông lớn công nghệ xếp hàng chờ mua."
+ },
+ {
+  "i": 93,
+  "start": 486.46,
+  "end": 489.42,
+  "text": "Startup đem chip đi thế chấp vay tiền."
+ },
+ {
+  "i": 94,
+  "start": 489.42,
+  "end": 491.24,
+  "text": "Cả các quốc gia cũng muốn có."
+ },
+ {
+  "i": 95,
+  "start": 491.24,
+  "end": 494.42,
+  "text": "Giống như cả hành tinh đang xếp hàng trước đúng một cửa hàng."
+ },
+ {
+  "i": 96,
+  "start": 494.42,
+  "end": 501.18,
+  "text": "Tháng 5 năm 2023, Nvidia công bố kết quả kinh doanh, cổ phiếu tăng khoảng 24% trong 1 ngày,"
+ },
+ {
+  "i": 97,
+  "start": 501.18,
+  "end": 509.8,
+  "text": "và cuối tháng chạm 1 nghìn tỷ đô. Đầu 2024, 2 nghìn tỷ. Giữa 2024, 3 nghìn tỷ,"
+ },
+ {
+  "i": 98,
+  "start": 509.8,
+  "end": 512.68,
+  "text": "có lúc còn lớn hơn cả Microsoft và Apple."
+ },
+ {
+  "i": 99,
+  "start": 512.68,
+  "end": 519.0,
+  "text": "Tháng 10 năm 2025, Nvidia thành công ty đầu tiên trong lịch sử chạm 5 nghìn tỷ đô."
+ },
+ {
+  "i": 100,
+  "start": 519.0,
+  "end": 522.5,
+  "text": "Và tháng 10 năm nay, gần 5,8 nghìn tỷ."
+ },
+ {
+  "i": 101,
+  "start": 522.5,
+  "end": 526.26,
+  "text": "Nhớ lại nhé, 40 nghìn đô trên cái bàn ở Denny's."
+ },
+ {
+  "i": 102,
+  "start": 526.26,
+  "end": 531.7,
+  "text": "Còn Jensen, vẫn chiếc áo khoác da đó, đi tới đâu cũng bị vây như ngôi sao nhạc rock."
+ },
+ {
+  "i": 103,
+  "start": 531.7,
+  "end": 536.74,
+  "text": "Ngày nay mảng trung tâm dữ liệu, tức mảng AI, mang về phần lớn revenue của Nvidia."
+ },
+ {
+  "i": 104,
+  "start": 536.74,
+  "end": 540.42,
+  "text": "Game thủ dựng nên công ty, còn AI biến nó thành người khổng lồ."
+ },
+ {
+  "i": 105,
+  "start": 540.42,
+  "end": 548.72,
+  "text": "Bài học thứ 3: Nvidia không đoán trước được ChatGPT. Họ chỉ sống đủ lâu, và đứng sẵn đúng chỗ khi cơn sóng tới."
+ },
+ {
+  "i": 106,
+  "start": 548.72,
+  "end": 552.66,
+  "text": "Cú sập 2026 và 3 rủi ro thật"
+ },
+ {
+  "i": 107,
+  "start": 552.66,
+  "end": 554.9,
+  "text": "Vậy cú sập lần này là gì?"
+ },
+ {
+  "i": 108,
+  "start": 554.9,
+  "end": 558.5,
+  "text": "Ngày 11 tháng 11, Jensen bị điều tra và từ chức."
+ },
+ {
+  "i": 109,
+  "start": 558.5,
+  "end": 561.4,
+  "text": "12 ngày sau, Nvidia mời ông quay lại."
+ },
+ {
+  "i": 110,
+  "start": 561.4,
+  "end": 567.74,
+  "text": "Nhưng vốn hoá đã trượt từ gần 5,8 nghìn tỷ xuống khoảng 3,1 nghìn tỷ đô, tính tới phiên 11 tháng 12."
+ },
+ {
+  "i": 111,
+  "start": 567.74,
+  "end": 572.26,
+  "text": "Nhìn lại lịch sử, cú sập hơn một nửa không phải chuyện lạ với Nvidia."
+ },
+ {
+  "i": 112,
+  "start": 572.26,
+  "end": 576.7,
+  "text": "Cái cần hỏi là con hào còn nguyên không, và có 3 rủi ro đáng để ý."
+ },
+ {
+  "i": 113,
+  "start": 576.7,
+  "end": 582.04,
+  "text": "Thứ nhất, Nvidia không tự sản xuất chip. Họ thiết kế, còn TSMC ở Đài Loan sản xuất."
+ },
+ {
+  "i": 114,
+  "start": 582.04,
+  "end": 586.48,
+  "text": "Công ty từng đắt nhất hành tinh phụ thuộc vào vài nhà máy trên một hòn đảo."
+ },
+ {
+  "i": 115,
+  "start": 586.48,
+  "end": 593.46,
+  "text": "Thứ hai, luật xuất khẩu giới hạn những gì Nvidia được bán sang Trung Quốc, và đó là một trong những cơn đau đầu lớn nhất của họ."
+ },
+ {
+  "i": 116,
+  "start": 593.46,
+  "end": 603.3,
+  "text": "Thứ ba, đối thủ như AMD, và cả chính khách hàng của Nvidia như Google, Amazon, đang tự làm chip AI, vì không ai muốn phụ thuộc mãi vào một nhà cung cấp."
+ },
+ {
+  "i": 117,
+  "start": 603.3,
+  "end": 613.72,
+  "text": "Ở chiều ngược lại, đầu năm nay Jensen nói Nvidia kỳ vọng khoảng 1 nghìn tỷ đô doanh số từ các dòng chip mới nhất trong 2026 và 2027."
+ },
+ {
+  "i": 118,
+  "start": 613.72,
+  "end": 615.98,
+  "text": "Con hào CUDA vẫn ở đó."
+ },
+ {
+  "i": 119,
+  "start": 615.98,
+  "end": 619.26,
+  "text": "Vậy người đang cầm cổ phiếu nên theo dõi gì?"
+ },
+ {
+  "i": 120,
+  "start": 619.26,
+  "end": 623.44,
+  "text": "Một, mảng trung tâm dữ liệu còn tăng không, vì đó là phần lớn revenue."
+ },
+ {
+  "i": 121,
+  "start": 623.44,
+  "end": 628.76,
+  "text": "Hai, lập trình viên có bắt đầu rời CUDA sang chip khác không, vì đó chính là con hào."
+ },
+ {
+  "i": 122,
+  "start": 628.76,
+  "end": 632.7,
+  "text": "Ba, bộ máy lãnh đạo sau vụ của Jensen có ổn định lại không."
+ },
+ {
+  "i": 123,
+  "start": 632.7,
+  "end": 636.95,
+  "text": "Đây không phải chuyện đoán giá ngày mai, mà là những câu hỏi đáng tự trả lời trước khi quyết định."
+ },
+ {
+  "i": 124,
+  "start": 636.95,
+  "end": 641.54,
+  "text": "Ở mỗi lần sập trước, câu hỏi cũng y như vậy: con hào còn đó không."
+ },
+ {
+  "i": 125,
+  "start": 641.54,
+  "end": 644.52,
+  "text": "Đó là 33 năm của Nvidia trong 10 phút."
+ },
+ {
+  "i": 126,
+  "start": 644.52,
+  "end": 648.94,
+  "text": "Nhìn cả hành trình, Nvidia sống sót bằng đúng 3 nước đi."
+ },
+ {
+  "i": 127,
+  "start": 648.94,
+  "end": 657.78,
+  "text": "Giết thật nhanh ý tưởng sai. Cược dài vào thứ mình hiểu, kể cả khi bị chê. Và sống đủ lâu để đứng đúng chỗ khi cơ hội tới."
+ },
+ {
+  "i": 128,
+  "start": 657.78,
+  "end": 664.44,
+  "text": "Với người cầm cổ phiếu cũng vậy. Cổ phiếu tăng nhiều nhất thập kỷ cũng từng sập hơn một nửa nhiều lần."
+ },
+ {
+  "i": 129,
+  "start": 664.44,
+  "end": 670.0,
+  "text": "Phần thưởng chỉ đến với người hiểu vì sao mình cầm, đủ để sống sót qua những cú sập đó."
+ },
+ {
+  "i": 130,
+  "start": 670.0,
+  "end": 674.39,
+  "text": "Công ty mang tên sự ghen tị cuối cùng đã khiến cả thế giới phải ghen tị."
+ },
+ {
+  "i": 131,
+  "start": 674.39,
+  "end": 687.0,
+  "text": "Còn bạn, Nvidia lúc này là đáy hay bẫy? Comment 1 là đáy, 2 là bẫy nhé."
+ }
+]

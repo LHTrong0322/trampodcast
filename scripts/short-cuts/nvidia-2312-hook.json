@@ -1,0 +1,170 @@
+{
+ "_ghi_chu": "23/12: đảo câu đắt nhất lên 2 giây đầu (giữ đủ mọi câu đã duyệt). 6 Short Nvidia 15/12, cắt thẳng từ video dài full (run 49353259279 / prerelease style-test-1412). Số câu đếm từ 0 theo work/nvda-align.json (--spec hybrid-test/rig-nvda-full.json).",
+ "prefix": "nvda-short",
+ "aspect": "16:9",
+ "shorts": [
+  {
+   "slug": "con-30-ngay-pha-san",
+   "title": "CÒN 30 NGÀY PHÁ SẢN\\NNVIDIA LÀM GÌ?",
+   "lines": [
+    [
+     32,
+     32
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     47,
+     47
+    ]
+   ],
+   "part": "PHẦN 1",
+   "next": "",
+   "cover": {
+    "frame": 1,
+    "white": "30 NGÀY PHÁ SẢN",
+    "yellow": "NVIDIA LÀM GÌ?",
+    "label": "BÀI HỌC JENSEN HUANG"
+   }
+  },
+  {
+   "slug": "con-hao-cuda-10-nam",
+   "title": "BỊ CHÊ ĐỐT TIỀN 10 NĂM\\NTẠO ĐẾ CHẾ NGHÌN TỶ",
+   "lines": [
+    [
+     54,
+     71
+    ],
+    [
+     75,
+     75
+    ]
+   ],
+   "part": "PHẦN 2",
+   "next": "",
+   "cover": {
+    "frame": 2.1,
+    "white": "BỊ CHÊ ĐỐT TIỀN",
+    "yellow": "THÀNH MOAT AI",
+    "label": "BÍ MẬT CỦA NVIDIA"
+   }
+  },
+  {
+   "slug": "cu-sap-3-rui-ro-that",
+   "title": "NVIDIA MẤT 2,7 NGHÌN TỶ\\N3 RỦI RO PHẢI SOI",
+   "lines": [
+    [
+     108,
+     124
+    ]
+   ],
+   "part": "PHẦN 3",
+   "next": "",
+   "cover": {
+    "frame": 0.6,
+    "white": "NVIDIA MẤT $2.7T",
+    "yellow": "3 RỦI RO PHẢI SOI",
+    "label": "CHECKLIST CỔ ĐÔNG"
+   }
+  },
+  {
+   "slug": "tu-co-toilet-den-nvidia",
+   "title": "TỪ CẬU BÉ CỌ TOILET\\NĐẾN CEO NVIDIA",
+   "lines": [
+    [
+     9,
+     9
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     10,
+     20
+    ]
+   ],
+   "part": "PHẦN 4",
+   "next": "",
+   "cover": {
+    "frame": 2.85,
+    "white": "CẬU BÉ CỌ TOILET",
+    "yellow": "LẬP ĐẾ CHẾ NVIDIA",
+    "label": "KHỞI NGHIỆP TỪ $40K"
+   }
+  },
+  {
+   "slug": "dat-ten-gpu-ha-guc-3dfx",
+   "title": "ĐẶT TÊN CHO CẢ NGÀNH\\NHẠ GỤC ĐỐI THỦ SỐ 1",
+   "lines": [
+    [
+     37,
+     46
+    ]
+   ],
+   "part": "PHẦN 5",
+   "next": "",
+   "cover": {
+    "frame": 1.6,
+    "white": "ĐẶT TÊN CHO NGÀNH",
+    "yellow": "HẠ GỤC ĐỐI THỦ",
+    "label": "CHIẾN LƯỢC CỦA NVIDIA"
+   }
+  },
+  {
+   "slug": "hai-lan-sap-hon-50",
+   "title": "TRƯỚC KHI LÊN 5,8 NGHÌN TỶ\\NNVIDIA TỪNG 2 LẦN CHIA ĐÔI",
+   "lines": [
+    [
+     77,
+     87
+    ]
+   ],
+   "part": "PHẦN 6",
+   "next": "XEM PHẦN 7: CƠN SÓNG CHATGPT",
+   "cover": {
+    "frame": 0.7,
+    "white": "2 LẦN CHIA ĐÔI",
+    "yellow": "CÚ NGÃ CỦA NVIDIA",
+    "label": "TRƯỚC KỶ NGUYÊN AI"
+   }
+  },
+  {
+   "slug": "con-song-chatgpt-5800-ty",
+   "title": "CƠN SÓNG CHATGPT\\NĐƯA NVIDIA LÊN 5,8 NGHÌN TỶ",
+   "lines": [
+    [
+     88,
+     105
+    ]
+   ],
+   "part": "PHẦN 7",
+   "next": "",
+   "cover": {
+    "frame": 5.8,
+    "white": "CƠN SÓNG CHATGPT",
+    "yellow": "ĐƯA NVIDIA LÊN $5.8T",
+    "label": "BÀI HỌC SỐNG SÓT"
+   }
+  }
+ ],
+ "video_from": {
+  "32": 163.1
+ },
+ "trim": {
+  "9": [
+   56.04,
+   1
+  ]
+ }
+}
