@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "4 Short video Anthropic IPO (đã đăng 23/12), cắt thẳng từ video dài run 50514109194 (bản đã in phụ đề nên Short không in thêm). Số câu theo scripts/short-cuts/anthropic-ipo-2312-align.json. Chờ Trọng duyệt, chưa đăng.",
+ "_ghi_chu": "4 Short video Anthropic IPO (đã đăng 23/12), cắt thẳng từ video dài run 50514109194 (bản đã in phụ đề nên Short không in thêm). Số câu theo scripts/short-cuts/anthropic-ipo-2312-align.json. Chờ Trọng duyệt, chưa đăng. Bìa 1, 3, 4 lấy khung ở khoảng nghỉ giữa 2 câu để không dính phụ đề in sẵn.",
  "prefix": "anthropic",
  "aspect": "16:9",
  "src_subs": true,
@@ -16,7 +16,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": 2.5,
+    "frame": "L266.85:0",
     "white": "MỘT CÂU HỎI VU VƠ",
     "yellow": "RA 2,5 TỶ ĐÔ",
     "label": "CLAUDE CODE"
@@ -52,7 +52,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": 3.5,
+    "frame": "L163.1:0",
     "white": "ĐỌC NGUYÊN 1 CUỐN SÁCH",
     "yellow": "GẤP 3 LẦN CHATGPT",
     "label": "CLAUDE"
@@ -70,7 +70,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": 1.5,
+    "frame": "L69.5:0",
     "white": "BỎ OPENAI RA ĐI",
     "yellow": "VÌ LẠNH SỐNG LƯNG",
     "label": "DARIO AMODEI"
