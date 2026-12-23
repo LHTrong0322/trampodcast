@@ -41,7 +41,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": 2.5,
+    "frame": "L157.5:0",
     "white": "VỐN 15 TRIỆU",
     "yellow": "LÃI 31 TRIỆU/THÁNG",
     "label": "BÀ BA BÁN CƠM"
@@ -59,7 +59,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": 3,
+    "frame": "L244:0",
     "white": "3 ĐÒN BẨY",
     "yellow": "LÀM THUÊ KHÔNG CÓ",
     "label": "KINH DOANH NHỎ"
@@ -103,7 +103,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": 4,
+    "frame": "L406:0",
     "white": "TỪ XE CƠM",
     "yellow": "TỚI 3 TỶ 840",
     "label": "QUỸ TỰ DO"
