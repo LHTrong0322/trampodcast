@@ -1,11 +1,11 @@
 {
  "tag": "mo-hinh-1612-s05",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 10 Short 10 mô hình 2 bài/ngày (11:00 và 18:00), Short 05 lúc 11:00 08/01/2027 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 11:00 2027-01-07",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 10 Short 10 mô hình 2 bài/ngày (11:00 và 18:00), Short 05 lúc 11:00 08/01/2027 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 11:00 2027-01-07 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 12:00 2027-01-02",
  "release": "shorts-10-mo-hinh-1612",
  "file": "mo-hinh-short-05-giat-say-ve-sinh-giay-247-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-07T04:00:00Z",
+  "publish_at": "2027-01-02T05:00:00Z",
   "playlist": "Shorts insight",
   "title": "Tiệm giặt không nhân viên",
   "description": "Tiệm giặt mở 24/7 mà không có ai đứng quầy.\nKhách bỏ đồ vào, quét QR, đợi 15 đến 45 phút là lấy.\nGần nhà bạn đã có tiệm nào như vậy chưa?\n\n#Shorts #kinhdoanh #khoinghiep",
@@ -25,16 +25,16 @@
    "bí quyết thành công"
   ],
   "comment": "Bạn đã từng dùng máy giặt sấy hay máy vệ sinh mũ bảo hiểm tự động chưa? Comment trải nghiệm nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-07T04:05:00Z",
+  "comment_at": "2027-01-02T05:05:00Z",
   "thumb_late": "scripts/posts/thumbs/mo-hinh-1612-s05.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1799294400,
+  "publish_unix": 1798866000,
   "caption": "Mùa mưa quần áo phơi mãi không khô, giày sneaker tiền triệu lại ngại bỏ máy giặt thường 🐧 Tiệm giặt sấy và vệ sinh giày 24/7 quét QR ăn tiền nhờ bán đúng sự tiện lợi.\n\nBạn đã từng dùng máy giặt sấy hay máy vệ sinh mũ bảo hiểm tự động chưa? Comment trải nghiệm nhé 👇\n\n#kinhdoanh #giatsay #taichinhcanhan",
   "comment": "Bạn đã từng dùng máy giặt sấy hay máy vệ sinh mũ bảo hiểm tự động chưa? Comment trải nghiệm nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-07T04:05:00Z",
+  "comment_at": "2027-01-02T05:05:00Z",
   "thumb_late": "scripts/posts/thumbs/mo-hinh-1612-s05.jpg"
  },
  "tiktok": {

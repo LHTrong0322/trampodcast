@@ -1,11 +1,11 @@
 {
  "tag": "mo-hinh-1612-s07",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 10 Short 10 mô hình 2 bài/ngày (11:00 và 18:00), Short 07 lúc 11:00 09/01/2027 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 11:00 2027-01-08",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 10 Short 10 mô hình 2 bài/ngày (11:00 và 18:00), Short 07 lúc 11:00 09/01/2027 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 11:00 2027-01-08 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 18:00 2027-01-05",
  "release": "shorts-10-mo-hinh-1612",
  "file": "mo-hinh-short-07-rap-chieu-phim-mini-di-dong-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-08T04:00:00Z",
+  "publish_at": "2027-01-05T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Rạp phim trong cốp xe",
   "description": "Một rạp phim nằm gọn trong cốp xe.\nVốn khoảng 10 đến 20 triệu, cho thuê 300 đến 600 nghìn mỗi ngày.\nCặp đôi hay nhóm cắm trại sẽ thuê nhiều hơn?\n\n#Shorts #kinhdoanh #vonnho",
@@ -24,16 +24,16 @@
    "bí quyết thành công"
   ],
   "comment": "Bạn thấy combo rạp phim mini này cho cặp đôi hay nhóm đi camping thuê dễ chốt đơn hơn? Comment nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-08T04:05:00Z",
+  "comment_at": "2027-01-05T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/mo-hinh-1612-s07.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1799380800,
+  "publish_unix": 1799146800,
   "caption": "Chỉ với 10 đến 20 triệu đầu tư một bộ máy chiếu mini bỏ gọn cốp xe, cho thuê 300 đến 600 nghìn mỗi tối là vài chục lượt đã hoàn vốn 🐧\n\nBạn thấy combo rạp phim mini này cho cặp đôi hay nhóm đi camping thuê dễ chốt đơn hơn? Comment nhé 👇\n\n#kinhdoanh #vonnho #taichinhcanhan",
   "comment": "Bạn thấy combo rạp phim mini này cho cặp đôi hay nhóm đi camping thuê dễ chốt đơn hơn? Comment nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-08T04:05:00Z",
+  "comment_at": "2027-01-05T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/mo-hinh-1612-s07.jpg"
  },
  "tiktok": {

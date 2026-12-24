@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s06",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 06 ngày 04/01",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 06 ngày 04/01 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 12:00 2027-01-10",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-06-hai-lan-sap-hon-50-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-03T04:00:00Z",
+  "publish_at": "2027-01-10T05:00:00Z",
   "playlist": "Shorts insight",
   "title": "Trước khi lên 5,8 nghìn tỷ, Nvidia từng 2 lần chia đôi cổ phiếu #Shorts",
   "description": "Trước khi lên 5,8 nghìn tỷ đô, Nvidia từng mất một nửa giá. Hai lần.\nNăm 2018 vì đào coin sụp. Năm 2022 lại thêm lần nữa.\nBạn có đủ lì để giữ qua cả hai không?\n\n#Shorts #dautuchungkhoan #nvidia",
@@ -23,16 +23,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Bạn có đủ lì để giữ một cổ phiếu tăng trưởng qua 2 lần chia đôi không? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-03T04:05:00Z",
+  "comment_at": "2027-01-10T05:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s06.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798948800,
+  "publish_unix": 1799557200,
   "caption": "Trước khi chạm đỉnh 5,8 nghìn tỷ đô, cổ phiếu Nvidia từng 2 lần sập hơn một nửa vào năm 2018 và 2022 🐧 Xem Phần 7: cơn sóng ChatGPT biến đổi công ty này ra sao.\n\nBạn có đủ lì để giữ một cổ phiếu tăng trưởng qua 2 lần chia đôi không? Comment cho mình biết nhé 👇\n\n#nvidia #chungkhoan #taichinhcanhan",
   "comment": "Bạn có đủ lì để giữ một cổ phiếu tăng trưởng qua 2 lần chia đôi không? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-03T04:05:00Z",
+  "comment_at": "2027-01-10T05:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s06.jpg"
  },
  "tiktok": {

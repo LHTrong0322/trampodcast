@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s05",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 05 ngày 03/01",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 05 ngày 03/01 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 18:00 2027-01-07",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-05-dat-ten-gpu-ha-guc-3dfx-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-02T11:00:00Z",
+  "publish_at": "2027-01-07T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Chiến lược của Nvidia: đặt tên GPU và hạ gục đối thủ số 1 #Shorts",
   "description": "Nvidia không làm ra con chip đồ hoạ đầu tiên.\nHọ chỉ đặt cho nó một cái tên: GPU. Rồi cả ngành phải gọi theo.\nTên hay hay sản phẩm tốt, cái nào thắng?\n\n#Shorts #kinhdoanh #nvidia",
@@ -24,16 +24,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Bạn thấy chiến lược đặt tên danh mục hay tốc độ sản phẩm quan trọng hơn? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-02T11:05:00Z",
+  "comment_at": "2027-01-07T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s05.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798887600,
+  "publish_unix": 1799319600,
   "caption": "GeForce 256 không phải chip đồ hoạ đầu tiên, nhưng Nvidia đặt tên GPU lên vỏ hộp và định danh cả một ngành 🐧 Cộng thêm nhịp ra chip 6 tháng/lần khiến đối thủ số 1 gục ngã.\n\nBạn thấy chiến lược đặt tên danh mục hay tốc độ sản phẩm quan trọng hơn? Comment cho mình biết nhé 👇\n\n#nvidia #kinhdoanh #taichinhcanhan",
   "comment": "Bạn thấy chiến lược đặt tên danh mục hay tốc độ sản phẩm quan trọng hơn? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-02T11:05:00Z",
+  "comment_at": "2027-01-07T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s05.jpg"
  },
  "tiktok": {

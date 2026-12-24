@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s03",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 03 ngày 01/01",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 03 ngày 01/01 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 12:00 2027-01-04",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-03-cu-sap-3-rui-ro-that-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-01T11:00:00Z",
+  "publish_at": "2027-01-04T05:00:00Z",
   "playlist": "Shorts insight",
   "title": "Nvidia mất 2,7 nghìn tỷ đô: 3 rủi ro thật cổ đông phải soi #Shorts",
   "description": "Từ gần 5,8 nghìn tỷ xuống khoảng 3,1 nghìn tỷ đô.\nĐài Loan, Trung Quốc và chính khách hàng của Nvidia: rủi ro nào đáng lo nhất?\nBạn chọn cái nào?\n\n#Shorts #dautuchungkhoan #nvidia",
@@ -24,16 +24,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Theo bạn rủi ro nào đáng lo nhất với Nvidia lúc này? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-01T11:05:00Z",
+  "comment_at": "2027-01-04T05:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s03.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798801200,
+  "publish_unix": 1799038800,
   "caption": "Nvidia bốc hơi từ 5,8 nghìn tỷ xuống 3,1 nghìn tỷ đô 🐧 Không đoán giá ngày mai, đây là 3 rủi ro thật và 3 câu hỏi cổ đông phải tự soi trước khi quyết định.\n\nTheo bạn rủi ro nào đáng lo nhất với Nvidia lúc này? Comment cho mình biết nhé 👇\n\n#nvidia #dautuchungkhoan #taichinhcanhan",
   "comment": "Theo bạn rủi ro nào đáng lo nhất với Nvidia lúc này? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-01T11:05:00Z",
+  "comment_at": "2027-01-04T05:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s03.jpg"
  },
  "tiktok": {

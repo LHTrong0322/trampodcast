@@ -1,11 +1,11 @@
 {
  "tag": "bi-quyet-1512-s04",
- "approved_by": "Trọng 17/12 (VN): đặt lịch 7 Short 7 bí quyết người Nhật 2 bài/ngày (11:00 và 18:00), Short 04 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 11:00 2027-01-02",
+ "approved_by": "Trọng 17/12 (VN): đặt lịch 7 Short 7 bí quyết người Nhật 2 bài/ngày (11:00 và 18:00), Short 04 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 11:00 2027-01-02 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 18:00 2027-01-03",
  "release": "shorts-7-bi-quyet-1512",
  "file": "bi-quyet-nhat-04-mottainai-dung-phi-thu-dang-co-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-02T04:00:00Z",
+  "publish_at": "2027-01-03T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "7 bí quyết làm giàu của người Nhật (P4): Mottainai đừng phí thứ đang có #Shorts",
   "description": "30 triệu mua máy mới, hay 2,2 triệu sửa máy cũ?\nNgười Nhật có hẳn một từ cho chuyện này: Mottainai.\nLần gần nhất bạn sửa đồ thay vì mua mới là khi nào?\n\n#Shorts #taichinhcanhan #nguoinhat",
@@ -25,15 +25,15 @@
    "kiến thức tài chính"
   ],
   "comment": "Lần gần nhất bạn sửa đồ cũ hoặc bán thanh lý đồ không dùng để giữ tiền là khi nào? Comment nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-02T04:05:00Z",
+  "comment_at": "2027-01-03T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/bi-quyet-1512-s04.jpg"
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798862400,
+  "publish_unix": 1798974000,
   "caption": "Điện thoại vỡ màn hình, laptop chạy chậm: bỏ 30 triệu mua máy mới trả góp hay sửa 2,2 triệu để giữ lại gần 28 triệu tiền mặt? 🐧\n\nLần gần nhất bạn sửa đồ cũ hoặc bán thanh lý đồ không dùng để giữ tiền là khi nào? Comment nhé 👇\n\n#taichinhcanhan #mottainai #lamgiau",
   "comment": "Lần gần nhất bạn sửa đồ cũ hoặc bán thanh lý đồ không dùng để giữ tiền là khi nào? Comment nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-02T04:05:00Z",
+  "comment_at": "2027-01-03T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/bi-quyet-1512-s04.jpg"
  },
  "tiktok": {

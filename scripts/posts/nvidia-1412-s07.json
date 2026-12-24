@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s07",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 07 ngày 05/01",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 07 ngày 05/01 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 18:00 2027-01-12",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-07-con-song-chatgpt-5800-ty-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-03T11:00:00Z",
+  "publish_at": "2027-01-12T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Cơn sóng ChatGPT đưa Nvidia thành đế chế 5,8 nghìn tỷ đô #Shorts",
   "description": "ChatGPT cán mốc 100 triệu người dùng sau 2 tháng. Người bán xẻng là Nvidia.\nHọ không đoán trước được con sóng, họ chỉ sống đủ lâu để gặp nó.\nCon sóng tiếp theo nằm ở đâu?\n\n#Shorts #kinhdoanh #nvidia",
@@ -24,16 +24,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Theo bạn cơ hội lớn tiếp theo trong làn sóng AI nằm ở đâu? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-03T11:05:00Z",
+  "comment_at": "2027-01-12T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s07.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798974000,
+  "publish_unix": 1799751600,
   "caption": "Nvidia không đoán trước được ChatGPT, họ chỉ sống đủ lâu và đứng sẵn đúng chỗ khi cơn sóng tới 🐧 Từ 40 nghìn đô quán Denny's thành đế chế gần 5,8 nghìn tỷ đô.\n\nTheo bạn cơ hội lớn tiếp theo trong làn sóng AI nằm ở đâu? Comment cho mình biết nhé 👇\n\n#nvidia #ai #taichinhcanhan",
   "comment": "Theo bạn cơ hội lớn tiếp theo trong làn sóng AI nằm ở đâu? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-03T11:05:00Z",
+  "comment_at": "2027-01-12T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s07.jpg"
  },
  "tiktok": {

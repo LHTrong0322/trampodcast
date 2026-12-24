@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s02",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 02 ngày 31/12",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 02 ngày 31/12 | Trọng 24/12 (VN): xen kẽ ngày 1 Short (18:00), ngày 2 Short (12:00 và 18:00), ngày có video dài chỉ 1 Short; dời sang 18:00 2027-01-01",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-02-con-hao-cuda-10-nam-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2027-01-01T04:00:00Z",
+  "publish_at": "2027-01-01T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Bị chê đốt tiền 10 năm cho CUDA, Nvidia tạo moat AI nghìn tỷ #Shorts",
   "description": "Cả Phố Wall chê Nvidia đốt tiền vào CUDA.\nRồi năm 2012, 2 card chơi game thắng một cuộc thi AI, và mọi thứ đổi chiều.\nBạn có dám theo một thứ bị chê suốt nhiều năm không?\n\n#Shorts #kinhdoanh #nvidia",
@@ -24,16 +24,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Theo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-01T04:05:00Z",
+  "comment_at": "2027-01-01T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s02.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798776000,
+  "publish_unix": 1798801200,
   "caption": "Bị Phố Wall chê đốt tiền suốt 10 năm cho CUDA, nhưng chính thứ đó đã tạo nên moat AI không đối thủ của Nvidia 🐧 Đôi khi lợi thế lớn nhất nằm ở thứ người khác chê hôm nay.\n\nTheo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n\n#nvidia #cuda #taichinhcanhan",
   "comment": "Theo bạn đâu là moat lớn nhất của một công ty công nghệ? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2027-01-01T04:05:00Z",
+  "comment_at": "2027-01-01T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s02.jpg"
  },
  "tiktok": {
