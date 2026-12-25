@@ -1,0 +1,121 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "anthropic",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 25/12/2026, chờ Trọng duyệt, chưa đăng.",
+ "shorts": [
+  {
+   "slug": "ipo-ky-luc-anthropic",
+   "title": "81 TỶ ĐÔ LA\\NIPO LỚN NHẤT",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     0,
+     2
+    ]
+   ],
+   "payoff": "Cuộc đua AI thực sự chỉ mới bắt đầu với định giá nghìn tỷ đô.",
+   "why": "Mở đầu bằng kỷ lục ChatGPT rồi lật ngược bằng con số 81 tỷ đô và 2,3 nghìn tỷ đô cực khủng.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L3.94:240",
+    "white": "KỶ LỤC IPO",
+    "yellow": "81 TỶ ĐÔ LA",
+    "label": "SỰ THẬT"
+   }
+  },
+  {
+   "slug": "cha-de-ai-lo-so",
+   "title": "AI QUÁ MẠNH\\NTÁC GIẢ LO SỢ",
+   "hook_type": "cau_hoi",
+   "lines": [
+    [
+     6,
+     8
+    ]
+   ],
+   "payoff": "Sự an toàn và tin cậy là lý do Anthropic dứt áo ra đi.",
+   "why": "Nghịch lý: người tạo ra AI mạnh gấp 100 lần lại thấy lạnh sống lưng thay vì ăn mừng.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 10,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L57.4:240",
+    "white": "CHA ĐẺ GPT",
+    "yellow": "LẠNH SỐNG LƯNG",
+    "label": "CẢNH BÁO"
+   }
+  },
+  {
+   "slug": "claude-code-thay-the-ky-su",
+   "title": "LƯƠNG KỸ SƯ\\NBỐC HƠI VÌ AI?",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     19,
+     20
+    ]
+   ],
+   "payoff": "AI không còn là chatbot, nó đã trở thành nhân viên thực thụ.",
+   "why": "Con số 2 tuần rút gọn còn 2 ngày đánh thẳng vào nỗi lo và sự tò mò của Gen Z.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L256.91:240",
+    "white": "VIỆC 2 TUẦN",
+    "yellow": "XONG TRONG 2 NGÀY",
+    "label": "KIẾM TIỀN"
+   }
+  },
+  {
+   "slug": "tu-choi-200-trieu-do",
+   "title": "BỎ 200 TRIỆU ĐÔ\\NLÊN TOP 1 APP",
+   "hook_type": "ket_qua_truoc",
+   "lines": [
+    [
+     22,
+     24
+    ]
+   ],
+   "payoff": "Giữ vững nguyên tắc cốt lõi là chiến lược marketing mạnh mẽ nhất.",
+   "why": "Nghịch lý từ chối hợp đồng quân sự 200 triệu đô để rồi bùng nổ trên App Store.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 10,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "story": true,
+   "cover": {
+    "frame": "L305.93:240",
+    "white": "MẤT 200 TRIỆU ĐÔ",
+    "yellow": "VẪN LÊN TOP 1",
+    "label": "BẢN LĨNH"
+   }
+  }
+ ]
+}
