@@ -48,6 +48,12 @@ def test_cua_bat_trung_cau_dung_giua_y_va_thieu_khoa_v2():
     assert any(l == "CẢNH BÁO" and "câu dẫn" in m for _k, l, m in rep)   # 1 câu dẫn 4,7 giây dùng lại: được
 
 
+def test_cua_chan_cau_chi_hop_video_dai():
+    B = A + [{"i": 7, "start": 35, "end": 39, "text": "Hết video bạn sẽ có phép tính đó."}]
+    rep = SA.check_plan({"v": 2, "shorts": [_sh([[0, 0], [7, 7]])]}, B)
+    assert any(l == "LỖI" and "video dài" in m for _k, l, m in rep)
+
+
 def test_cua_do_dai():
     long_A = _A(["Tỷ phú 150 tỷ đô ăn sáng 3 đô."] * 30)
     rep = SA.check_plan({"v": 2, "shorts": [_sh([[0, 19]])]}, long_A)   # khoảng 100 giây

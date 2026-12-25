@@ -57,6 +57,9 @@ WEAK_OPEN = re.compile(
     re.IGNORECASE)
 HOOKY = re.compile(r"\d|\?|\b(bạn|nhưng|vẫn|lại|chỉ|không hề|chưa từng|chưa bao giờ|ngược|thay vì|vì sao|tại sao|bao nhiêu|"
                    r"sai lầm|bí mật|sự thật|tỷ|triệu)\b", re.IGNORECASE)
+# câu chỉ hợp video dài (lời hứa "hết video", chào kênh, kêu gọi bình luận, nhắc phần sau): trong Short là hứa mà không trả
+LONG_ONLY = re.compile(r"hết video|trong video này|video này|chào mừng|đăng ký kênh|nhấn like|bấm like|phần bình luận|bình luận bên dưới|"
+                       r"xuống phần bình luận|ngay sau đây|phần tiếp theo|ở phần sau|tóm lại", re.IGNORECASE)
 END_OK = re.compile(r"[.!?…\"”')\]]\s*$")
 
 
@@ -130,6 +133,11 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
                                   "(bắt đầu ở câu khác, dùng trim bỏ chữ đầu, hoặc cold_open)"))
         elif not HOOKY.search(first):
             out.append((k, "CẢNH BÁO", f"câu mở thiếu con số, câu hỏi hay nghịch lý: \"{first[:60]}\""))
+        for a, b in rs:
+            for i in range(a, b + 1):
+                m = LONG_ONLY.search(_text(A, plan, i))
+                if m:
+                    out.append((k, "LỖI", f"câu {i} chỉ hợp video dài (\"{m.group(0)}\"): trong Short thành lời hứa không trả hoặc kêu gọi lạc chỗ"))
         last = _text(A, plan, rs[-1][1])
         if not END_OK.search(last):
             out.append((k, "LỖI", f"dừng giữa ý, câu cuối chưa khép: \"{last[-50:]}\""))
@@ -195,7 +203,8 @@ Mỗi đoạn phải qua đủ 5 câu hỏi:
 Câu mở: chọn 1 trong 5 dạng {hook_types}.
 Nếu câu gây sốc nhất nằm giữa hoặc cuối đoạn, đưa nó lên đầu bằng "cold_open": [từ, tới] (vẫn nằm trong "lines"; máy tự bỏ
 câu đó khỏi chỗ cũ). Câu cuối Short phải khép trọn ý; tốt nhất nối được về câu mở để người xem xem lại.
-Các Short không trùng câu. "lines" là các khoảng câu tăng dần.
+KHÔNG lấy câu chỉ hợp video dài: lời hứa "Hết video bạn sẽ...", câu chào kênh, câu kêu gọi bình luận, like, đăng ký, câu nhắc
+"ngay sau đây", "tóm lại". Các Short không trùng nội dung (1 câu dẫn ngắn giới thiệu nhân vật dùng lại được). "lines" là các khoảng câu tăng dần.
 Tiêu đề trên khung: 2 dòng in hoa, tổng 6 đến 8 chữ, viết như câu hỏi hoặc nghịch lý (không như tên chương), nhắc lại con số
 của câu mở; xuống dòng bằng \\\\N. Ảnh bìa: "white" (dòng trắng ngắn), "yellow" (dòng hook vàng có con số), "label" (nhãn đỏ 2 đến 4 chữ).
 Không dùng dấu gạch ngang dài. Không trích nguồn.
