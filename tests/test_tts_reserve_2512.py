@@ -36,4 +36,11 @@ def test_reserve_same_two_keys_across_instances(monkeypatch):
     assert P._SKIP_KEYS == {"k8", "k9"}
     g = P.Gemini("k1")
     assert [k for k in g.keys if k not in P._SKIP_KEYS] == [f"k{i}" for i in range(1, 8)]
+
+
+def test_default_reserve_is_one_key(monkeypatch):
+    """Trọng 25/12: "GIỮ 1 KEY CHO PODCAST THÔI"."""
+    monkeypatch.delenv("TTS_RESERVE_KEYS", raising=False)
+    monkeypatch.chdir(__import__("tempfile").mkdtemp())
+    assert D._reserve_keys() == 1
     P._SKIP_KEYS.clear(); P._SPENT.clear()

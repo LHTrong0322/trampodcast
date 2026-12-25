@@ -700,7 +700,8 @@ def segment_suspect(seg: bytes, sr: int, n_words: int) -> str | None:
 TTS_CAP_X = 3.0        # lượt gọi giọng dài tối đa gấp 3 lần độ dài đọc ước tính
 TTS_CAP_FLOOR = 30.0   # nhưng không dưới 30 giây (câu ngắn, ngắt nghỉ)
 # key Gemini cuối danh sách để dành cho podcast 5:00, lượt dựng video không đụng tới.
-# Trọng 18/12 ("vẫn dựng tối nay"): yêu cầu dựng ghi "reserve_keys": "0" thì dùng cả 2 key này.
+# Trọng 25/12 ("GIỮ 1 KEY CHO PODCAST THÔI"): mặc định giữ 1 key (trước đây 2).
+# Trọng 18/12 ("vẫn dựng tối nay"): yêu cầu dựng ghi "reserve_keys": "0" thì dùng cả key giữ cho podcast.
 def _reserve_keys() -> int:
     """Số key cuối để dành cho podcast. Workflow chỉ chuyển một số trường của dung.json thành biến môi trường,
     nên đọc thẳng trường "reserve_keys" trong yêu cầu dựng (đúng bản của commit đang chạy)."""
@@ -713,7 +714,7 @@ def _reserve_keys() -> int:
             return max(0, int(req["reserve_keys"]))
     except Exception:
         pass
-    return 2
+    return 1
 
 
 TTS_RESERVE_KEYS = _reserve_keys()

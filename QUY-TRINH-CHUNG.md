@@ -386,6 +386,8 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 3. Bỏ `"draft"` trong dung.json (giữ `"board": true` và `"storyboard_ok"`), đổi note: `"BẢN CHÍNH giọng Ludo: <mô tả>, Trọng duyệt nháp <dd/mm>"`. Commit, push, theo dõi.
 4. Máy tự: gộp tối đa 3 câu / 1 lượt gọi TTS (`TTS_BATCH`), cache câu đã đọc qua các lần chạy, xoay 10 key
    (`_SKIP_KEYS` bỏ key hết lượt), báo trước số lượt cần dùng (trần khoảng 40 lượt/ngày, reset 15:00 giờ VN).
+   Lượt dựng video chỉ chừa ĐÚNG 1 key cuối của kho cho podcast (Trọng 25/12: "GIỮ 1 KEY CHO PODCAST THÔI"), tính trên kho đầy đủ,
+   không tính trên danh sách đã lọc (lỗi gốc 25/12: mỗi lần tạo Gemini mới lại giấu thêm key, mất 8/10 key). Đổi số bằng "reserve_keys" trong dung.json.
    Cụm 3 câu mà mốc chữ nghe lại không khớp thì tự đọc lẻ từng câu (không cắt mò). Câu từ 5 chữ trở xuống được kiểm
    theo mặt chữ, nên tên tiếng Anh bị máy nghe tách chữ ("Warren" thành "oa ren") không còn bị báo lỗi oan.
    Câu nào đọc lỗi 4 lần thì lỗi in NGUYÊN câu đó: sửa chữ câu đó rồi mới chạy lại.
