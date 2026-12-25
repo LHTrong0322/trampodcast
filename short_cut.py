@@ -39,17 +39,25 @@ W, H = 1080, 1920
 
 # Bố cục khung Short (Trọng 12/12): phụ đề ở TRÊN, logo kênh ngay DƯỚI phụ đề, cả cụm nhích lên khỏi vùng nút của app.
 SUB_WRAP_W = 1080 - 140   # bề ngang 1 dòng phụ đề của Short (khung 1080, MarginL 70 + MarginR 70)
-SUB_MARGIN_V = 1430   # mép trên dòng phụ đề (phụ đề ép 1 dòng, khoảng 1430 đến 1510)
+SUB_MARGIN_V = 1320   # mép trên dòng phụ đề Short (Trọng 25/12: to hơn, cao hơn; 1320 đến khoảng 1415, vẫn trên logo)
+SHORT_SUB_SIZE = 72   # cỡ chữ phụ đề Short (Trọng 25/12, trước 64). Video dài giữ 64.
+SUB_HL = "&H003CC9FF&"   # màu vàng cam tô con số trong phụ đề Short (cùng màu tiêu đề)
 BRAND_Y = 1528        # mép trên thanh logo
 NEXT_MARGIN_V = 200   # dòng "XEM PHẦN 2" ở đáy, 3,5 giây cuối
 FG_Y = 560            # khung hình 4:3 sắc nét đặt giữa, cao 810
 FG_169_H = 608        # khung hình 16:9 đủ chiều ngang (không cắt hai mép), cao 608
-FG_169_Y = 661        # đặt giữa khoảng trống (Title ~450, Sub 1430)
+FG_169_Y = 661        # đặt giữa khoảng trống (Title ~450, Sub 1320)
+# Bố cục "fill" (Trọng 25/12, đề xuất 1 "hình lấp đầy khung dọc"): khung hình chiếm 70% chiều cao (1080x1350, y 330 đến 1680).
+# Từng cảnh tự chọn: cảnh có nhân vật thì cắt dọc quanh nhân vật + chữ trên hình (theo rig-spec.json); cảnh bảng chữ,
+# cảnh rộng không cắt được thì đặt trọn khung 16:9 giữa vùng đó trên nền mờ. Cần rig-spec.json (video bảng tay).
+FILL_W, FILL_H, FILL_Y = 1080, 1350, 330
 PRE, POST = 0.12, 0.30   # lấy hụt trước câu đầu và dư sau câu cuối (giây)
 
 
 def _fg_geom(aspect: str = "4:3") -> tuple[int, int]:
     """Trả về (y, h) của khung hình sắc nét trên nền 1080x1920."""
+    if aspect == "fill":
+        return (FILL_Y, FILL_H)
     return (FG_169_Y, FG_169_H) if aspect == "16:9" else (FG_Y, 810)
 
 
@@ -249,11 +257,13 @@ def cmd_brand(a):
 _SF = None
 
 
-def _sub_font():
-    global _SF
-    if _SF is None:
-        _SF = ImageFont.truetype(str(FONTS / "BeVietnamPro-ExtraBold.ttf"), 64)
-    return _SF
+_SFS: dict = {}
+
+
+def _sub_font(size: int = 64):
+    if size not in _SFS:
+        _SFS[size] = ImageFont.truetype(str(FONTS / "BeVietnamPro-ExtraBold.ttf"), size)
+    return _SFS[size]
 
 
 # Trọng 19/12 (video Anthropic: phụ đề "lúc đó là VP of Safety &" bị cắt giữa ý): cụm phụ đề không được kết thúc
@@ -269,27 +279,51 @@ def _dangles(w: str) -> bool:
     return not re.search(r"[,.:;?!)\]\"']$", w) and w.lower() in DANGLING
 
 
+def _is_unit(w: str) -> bool:
+    return re.sub(r"[,.:;?!]+$", "", w).lower() in _NUM_UNITS
+
+
+def _num_tail(c: list[str]) -> bool:
+    """Cụm kết thúc bằng con số (có thể kèm 1, 2 đơn vị) và chưa khép bằng dấu câu."""
+    if not c or re.search(r"[,.:;?!]$", c[-1]):
+        return False
+    for back in range(1, min(3, len(c)) + 1):
+        w = c[-back]
+        if re.search(r"\d", w):
+            return all(_is_unit(x) for x in c[len(c) - back + 1:])
+        if not _is_unit(w):
+            return False
+    return False
+
+
+def _num_unit(a, b: str) -> bool:
+    """Trọng 25/12: không tách con số khỏi đơn vị của nó ("150 tỷ | đô" thành 2 cụm khó đọc). a: từ hoặc cụm trước."""
+    return _num_tail(a if isinstance(a, list) else [a]) and _is_unit(b)
+
+
 def _fix_dangling(out: list[list[str]]) -> list[list[str]]:
     for i in range(len(out) - 1):
         while len(out[i]) > 1 and _dangles(out[i][-1]):
             out[i + 1].insert(0, out[i].pop())
+        while out[i] and out[i + 1] and len(out[i + 1]) > 1 and _num_unit(out[i], out[i + 1][0]):
+            out[i].append(out[i + 1].pop(0))
     return [c for c in out if c]
 
 
-def _split_point(c: list[str]) -> int:
+def _split_point(c: list[str], size: int = 64) -> int:
     """Chỗ tách cụm dài: 2 nửa cân bề ngang, ưu tiên ngay sau dấu câu, nửa trái không kết thúc bằng từ treo."""
     best, best_k = None, len(c) // 2
     for k in range(1, len(c)):
-        if _dangles(c[k - 1]):
+        if _dangles(c[k - 1]) or _num_unit(c[:k], c[k]):
             continue
-        wl = _sub_font().getlength(" ".join(c[:k])); wr = _sub_font().getlength(" ".join(c[k:]))
+        wl = _sub_font(size).getlength(" ".join(c[:k])); wr = _sub_font(size).getlength(" ".join(c[k:]))
         score = abs(wl - wr) - (250 if re.search(r"[,.:;?!]$", c[k - 1]) else 0)
         if best is None or score < best:
             best, best_k = score, k
     return best_k
 
 
-def chunks(text: str, n: int = 7) -> list[str]:
+def chunks(text: str, n: int = 7, size: int = 64) -> list[str]:
     """Chia câu thành các cụm phụ đề, mỗi cụm 1 hàng (dài quá thì tách đôi, để phụ đề không đè logo bên dưới).
     Short và video dài dùng chung. Không cụm nào kết thúc bằng từ treo (DANGLING)."""
     out, cur = [], []
@@ -308,8 +342,8 @@ def chunks(text: str, n: int = 7) -> list[str]:
     def fit(c: list[str]):
         # Trọng 19/12: cụm phải vừa ĐÚNG 1 dòng (bề ngang dòng của Short, 940 trên khung 1080). Trước đây ngưỡng 1350
         # lớn hơn bề ngang dòng nên libass tự gãy thành 2 dòng: Short đè logo, video dài đè số/nhãn trên hình.
-        if len(c) >= 2 and _sub_font().getlength(" ".join(c)) + 12 > SUB_WRAP_W:
-            k = _split_point(c); fit(c[:k]); fit(c[k:])
+        if len(c) >= 2 and _sub_font(size).getlength(" ".join(c)) + 12 > SUB_WRAP_W:
+            k = _split_point(c, size); fit(c[:k]); fit(c[k:])
         else:
             res.append(" ".join(c))
     for c in out:
@@ -317,16 +351,37 @@ def chunks(text: str, n: int = 7) -> list[str]:
     return res
 
 
-def sub_style(margin_v: int) -> str:
-    """Kiểu phụ đề Short (Trọng 12/12). Trọng 19/12: video dài dùng ĐÚNG dòng này ("không được khác chút nào"),
-    chỉ khác MarginV vì khung 16:9 thấp hơn khung dọc."""
-    return (f"Style: Sub,Be Vietnam Pro ExtraBold,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,2,8,"
+def sub_style(margin_v: int, size: int = 64) -> str:
+    """Kiểu phụ đề (Trọng 12/12). Trọng 19/12: video dài dùng dòng này, chỉ khác MarginV vì khung 16:9 thấp hơn khung dọc.
+    Trọng 25/12: Short dùng cỡ SHORT_SUB_SIZE (to hơn), viền dày theo cỡ; video dài giữ 64."""
+    ol = max(6, round(size * 6 / 64))
+    return (f"Style: Sub,Be Vietnam Pro ExtraBold,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{ol},2,8,"
             f"70,70,{margin_v},1")
 
 
-def line_cues(ls: float, le: float, text: str) -> list[tuple[float, float, str]]:
+_NUM_UNITS = {"đô", "đồng", "tỷ", "triệu", "nghìn", "ngàn", "lần", "tuổi", "năm", "tháng", "tuần", "ngày", "giờ", "phút", "giây",
+              "xu", "usd", "%", "phần", "trăm"}
+
+
+def hl_numbers(text: str) -> str:
+    """Trọng 25/12 (đề xuất 3): tô màu con số trong phụ đề Short cho mắt bắt ngay (vd "3,17 đô", "200 tỷ", "96 tuổi").
+    Chỉ thêm mã màu ASS, không đổi chữ nên không đổi bề ngang dòng."""
+    ws, out, i = text.split(), [], 0
+    while i < len(ws):
+        w = ws[i]
+        if re.search(r"\d", w):
+            j = i + 1
+            while j < len(ws) and j - i <= 2 and re.sub(r"[,.:;?!]+$", "", ws[j]).lower() in _NUM_UNITS:
+                j += 1
+            out.append("{\\c" + SUB_HL + "}" + " ".join(ws[i:j]) + "{\\r}"); i = j
+        else:
+            out.append(w); i += 1
+    return " ".join(out)
+
+
+def line_cues(ls: float, le: float, text: str, size: int = 64, n: int = 7) -> list[tuple[float, float, str]]:
     """Chia 1 câu thành các cụm phụ đề 1 hàng, chia thời gian câu theo số chữ mỗi cụm. Short và video dài dùng chung."""
-    cs = chunks(text)
+    cs = chunks(text, n, size)
     tot = sum(len(c.split()) for c in cs) or 1
     out, t = [], ls
     for c in cs:
@@ -340,12 +395,48 @@ def ts(t: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
+FILL_TEXT_KEEP = 0.75   # chữ trên hình (chip, số, thẻ) phải nằm trọn trong khung cắt; không thì đặt trọn khung 16:9
+
+
+def shot_focus(sh: dict, boxes: list[dict], W: float = 1920, H: float = 1080) -> tuple[str, float]:
+    """Bố cục fill (Trọng 25/12): cảnh có nhân vật/đồ vật/chữ gọn trong bề ngang khung cắt dọc thì cắt quanh chúng
+    ("crop", tâm x 0..1). Cảnh bảng chữ (board), cảnh video, thẻ chương, hoặc nội dung trải rộng hơn khung cắt thì
+    đặt trọn khung 16:9 ("fit"). Dùng toạ độ trong rig-spec.json nên không đoán từ ảnh."""
+    if sh.get("kind") in ("board", "video") or sh.get("bg"):
+        return ("fit", 0.5)
+    cw = H * FILL_W / FILL_H
+    s0 = float(sh.get("start", 0)); s1 = s0 + float(sh.get("dur", 0))
+    spans, texts = [], []
+    for c in sh.get("chars", []) or []:
+        cx, w = float(c.get("x", 0.5)) * W, float(c.get("h", 0.8)) * H * 0.62
+        spans.append((cx - w / 2, cx + w / 2))
+    for pr in sh.get("props", []) or []:
+        cx, w = float(pr.get("x", 0.5)) * W, float(pr.get("h", 0.4)) * H * 0.8
+        spans.append((cx - w / 2, cx + w / 2))
+    for bx in boxes:
+        if bx["t0"] < s1 - 0.05 and bx["t1"] > s0 + 0.05:
+            x0, _y0, x1, _y1 = bx["box"]
+            if x1 - x0 > cw * FILL_TEXT_KEEP + cw * 0.25:   # chữ dài hơn khung cắt: phải đặt trọn
+                return ("fit", 0.5)
+            texts.append((x0, x1))
+    allx = spans + texts
+    if not allx:
+        px = (sh.get("push") or {}).get("x")
+        return ("crop", float(px) if px is not None else 0.5)
+    lo, hi = min(a for a, _ in allx), max(b for _, b in allx)
+    if hi - lo <= cw * 1.04:
+        return ("crop", min(1.0, max(0.0, (lo + hi) / 2 / W)))
+    return ("fit", 0.5)
+
+
 class Cutter:
     """plan: {"prefix", "shorts": [{"slug","title","lines":[[a,b],...],"part","next"}], "trim": {câu: [giây, số chữ bỏ]},
     "video_from": {câu: giây lấy hình}}. Số câu đếm từ 0, theo align.json."""
 
-    def __init__(self, video: Path, align_json: list[dict], plan: dict, brand: Path, out: Path, src_subs: bool = False):
+    def __init__(self, video: Path, align_json: list[dict], plan: dict, brand: Path, out: Path, src_subs: bool = False,
+                 spec: dict | None = None):
         self.src, self.A, self.plan, self.brand, self.out = video, align_json, plan, brand, out
+        self.spec = spec
         # 23/12: video dài dựng từ 19/12 đã in sẵn phụ đề kiểu Short ở đáy khung 16:9. Cắt Short từ file đó mà in thêm
         # phụ đề Short sẽ ra 2 lớp chữ. Có file video-nosub.mp4 thì cắt từ đó (in phụ đề Short như thường); chỉ có bản
         # đã in phụ đề thì src_subs=True: không in thêm, giữ phụ đề sẵn trong khung (cùng cỡ chữ Short, nằm trên logo).
@@ -356,7 +447,89 @@ class Cutter:
         self.vid = {int(k): float(v) for k, v in plan.get("video_from", {}).items()}
         self.prefix = plan.get("prefix", "short")
         self.aspect = plan.get("aspect", "4:3")
+        # Trọng 25/12 (đề xuất 1): plan "v": 2 mặc định bố cục "fill" (hình lấp 70% khung dọc). Cần rig-spec.json để biết
+        # nhân vật, chữ nằm đâu trong từng cảnh; video đã in sẵn phụ đề thì không cắt dọc được (sẽ cắt mất phụ đề in sẵn).
+        self.layout = plan.get("layout") or ("fill" if int(plan.get("v", 1)) >= 2 else "band")
+        if self.layout == "fill" and (self.src_subs or not self.spec):
+            why = "video nguồn đã in sẵn phụ đề" if self.src_subs else "không có rig-spec.json"
+            print(f"CẢNH BÁO: bố cục fill cần video không phụ đề + rig-spec.json ({why}): dùng khung 16:9 đủ ngang", flush=True)
+            self.layout, self.aspect = "band", "16:9"
+        if self.layout == "fill":
+            self.aspect = "fill"
+            self.vw, self.vh = float(self.spec.get("width", 1920)), float(self.spec.get("height", 1080))
+            self.boxes = overlay_boxes(self.spec)
         out.mkdir(parents=True, exist_ok=True)
+
+    def ranges_of(self, sh: dict) -> list[tuple[int, int]]:
+        """Trọng 25/12 (đề xuất 2, mở bằng câu chốt): "cold_open": [a, b] đưa câu a..b lên đầu Short (2 giây đầu là câu
+        gây sốc nhất), rồi mới kể từ đầu; các câu đó được bỏ khỏi chỗ cũ để không nghe 2 lần. Vẫn là giọng gốc."""
+        ranges = [tuple(int(x) for x in r) for r in sh["lines"]]
+        co = sh.get("cold_open")
+        if not co:
+            return ranges
+        a, b = int(co[0]), int(co[1])
+        rest = []
+        for x, y in ranges:
+            if y < a or x > b:
+                rest.append((x, y)); continue
+            if x < a:
+                rest.append((x, a - 1))
+            if y > b:
+                rest.append((b + 1, y))
+        return [(a, b)] + rest
+
+    # ---- bố cục fill: chia từng đoạn theo cảnh của rig-spec, mỗi cảnh cắt dọc quanh nội dung hoặc đặt trọn khung ----
+    def shot_focus(self, sh: dict) -> tuple[str, float]:
+        """Trả về ("crop", tâm x 0..1) hoặc ("fit", 0.5) cho 1 cảnh của rig-spec."""
+        return shot_focus(sh, self.boxes, self.vw, self.vh)
+
+    def pieces(self, vstart: float, dur: float, force: float | None = None) -> list[tuple[float, float, str, float]]:
+        """Các khúc (giây trong đoạn, tính từ 0) kèm cách đặt hình. force: tâm x cố định do người viết plan chọn."""
+        if force is not None:
+            return [(0.0, dur, "crop", float(force))]
+        out = []
+        for shot in self.spec.get("shots", []):
+            s0 = float(shot.get("start", 0)); s1 = s0 + float(shot.get("dur", 0))
+            a, b = max(s0, vstart), min(s1, vstart + dur)
+            if b - a <= 0.001:
+                continue
+            mode, cx = self.shot_focus(shot)
+            out.append([a - vstart, b - vstart, mode, cx])
+        if not out:
+            return [(0.0, dur, "fit", 0.5)]
+        out[0][0], out[-1][1] = 0.0, dur
+        for i in range(1, len(out)):   # lấp khe giữa 2 cảnh (nếu có) bằng cảnh trước
+            out[i][0] = out[i - 1][1]
+        while len(out) > 1 and out[0][1] - out[0][0] < 0.25:   # khúc đầu quá ngắn (lấy hụt trước câu): nhập vào khúc sau
+            out[1][0] = 0.0; out.pop(0)
+        merged = [out[0]]
+        for p in out[1:]:   # gộp cảnh liền nhau cùng cách đặt, cùng tâm; khúc quá ngắn (<0,25 giây) nhập vào khúc trước
+            q = merged[-1]
+            if (p[2] == q[2] and abs(p[3] - q[3]) < 0.03) or p[1] - p[0] < 0.25:
+                q[1] = p[1]
+            else:
+                merged.append(p)
+        return [tuple(m) for m in merged]
+
+    def fill_filter(self, src_label: str, n: int, dur: float, pcs: list) -> str:
+        """Filtergraph biến 1 đoạn video 16:9 thành khung 1080x1350 theo từng khúc, ra nhãn [v{n}]."""
+        P = len(pcs)
+        fc = f"[{src_label}]trim=duration={dur:.3f},setpts=PTS-STARTPTS,split={P}" + "".join(f"[s{n}_{i}]" for i in range(P)) + ";"
+        cw_frac = (self.vh * FILL_W / FILL_H) / self.vw
+        for i, (t0, t1, mode, cx) in enumerate(pcs):
+            head = f"[s{n}_{i}]trim=start={t0:.3f}:end={t1:.3f},setpts=PTS-STARTPTS"
+            if mode == "crop":
+                xf = min(1.0, max(0.0, (cx - cw_frac / 2) / max(1e-6, 1 - cw_frac)))
+                fc += (f"{head},crop=w=ih*{FILL_W}/{FILL_H}:h=ih:x=(iw-ih*{FILL_W}/{FILL_H})*{xf:.4f}:y=0,"
+                       f"scale={FILL_W}:{FILL_H}:flags=lanczos,setsar=1[q{n}_{i}];")
+            else:
+                fc += (f"{head},split[fa{n}_{i}][fb{n}_{i}];"
+                       f"[fa{n}_{i}]scale={FILL_W}:{FILL_H}:force_original_aspect_ratio=increase,crop={FILL_W}:{FILL_H},"
+                       f"boxblur=28:2,eq=brightness=-0.28:saturation=0.8[fg{n}_{i}];"
+                       f"[fb{n}_{i}]scale={FILL_W}:-2:flags=lanczos[ff{n}_{i}];"
+                       f"[fg{n}_{i}][ff{n}_{i}]overlay=0:(H-h)/2,setsar=1[q{n}_{i}];")
+        fc += "".join(f"[q{n}_{i}]" for i in range(P)) + f"concat=n={P}:v=1:a=0[v{n}];"
+        return fc
 
     def text_of(self, i: int) -> str:
         t = self.A[i]["text"]
@@ -368,7 +541,7 @@ class Cutter:
     def make(self, k: int, sh: dict) -> dict:
         A, slug, title = self.A, sh["slug"], sh["title"]
         part, nxt = sh.get("part", ""), sh.get("next", "")
-        ranges = [tuple(r) for r in sh["lines"]]
+        ranges = self.ranges_of(sh)
         segs = []
         for a, b in ranges:
             s = self.trim[a][0] if a in self.trim else max(0, A[a]["start"] - PRE)
@@ -380,7 +553,7 @@ class Cutter:
         for s, e, a, b in segs:
             for i in range(a, b + 1):
                 ls, le = self.start_of(i) - s + off, A[i]["end"] - s + off
-                ev += line_cues(ls, le, self.text_of(i))
+                ev += line_cues(ls, le, self.text_of(i), SHORT_SUB_SIZE, 6)
             off += e - s
         dur = off
         ass = self.out / f"{slug}.ass"
@@ -388,7 +561,7 @@ class Cutter:
                  "[V4+ Styles]",
                  "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
                  "Style: Title,Anton,96,&H003CC9FF,&H00FFFFFF,&H00261A12,&H80000000,0,0,0,0,100,100,1,0,1,7,3,8,60,60,250,1",
-                 sub_style(SUB_MARGIN_V),
+                 sub_style(SUB_MARGIN_V, SHORT_SUB_SIZE),
                  "Style: Part,Be Vietnam Pro ExtraBold,46,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,1,0,3,10,0,8,60,60,150,1",
                  f"Style: Next,Be Vietnam Pro ExtraBold,54,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,0,0,3,14,0,2,70,70,{NEXT_MARGIN_V},1",
                  "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -399,7 +572,7 @@ class Cutter:
             lines.append(f"Dialogue: 2,{ts(max(0, dur - 3.5))},{ts(dur)},Next,,0,0,0,,{nxt}")
         if not self.src_subs:
             for a, b, c in ev:
-                lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{c}")
+                lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{hl_numbers(c)}")
         ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
         bw = Image.open(self.brand).size[0]
@@ -411,18 +584,28 @@ class Cutter:
                 cmd += ["-ss", f"{self.vid[a]:.3f}", "-t", f"{e - s:.3f}", "-i", str(self.src)]; vi = k_in; k_in += 1
             vin.append(vi)
         cmd += ["-loop", "1", "-i", str(self.brand)]; bi = k_in
-        fc = ""
+        fc, layout_log = "", []
         for n, (s, e, a, _b) in enumerate(segs):
             d = e - s
-            fc += (f"[{vin[n]}:v]trim=duration={d:.3f},setpts=PTS-STARTPTS[v{n}];"
-                   f"[{ain[n]}:a]asetpts=PTS-STARTPTS,afade=t=in:d={0.03 if a in self.trim else 0.06},"
+            if self.layout == "fill":
+                pcs = self.pieces(self.vid.get(a, s), d, sh.get("focus"))
+                layout_log += [(round(t0, 1), m, round(cx, 2)) for t0, _t1, m, cx in pcs]
+                fc += self.fill_filter(f"{vin[n]}:v", n, d, pcs)
+            else:
+                fc += f"[{vin[n]}:v]trim=duration={d:.3f},setpts=PTS-STARTPTS[v{n}];"
+            fc += (f"[{ain[n]}:a]asetpts=PTS-STARTPTS,afade=t=in:d={0.03 if a in self.trim else 0.06},"
                    f"afade=t=out:st={d - 0.12:.3f}:d=0.12[a{n}];")
         fc += "".join(f"[v{n}][a{n}]" for n in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[cv][ca];"
         # nền: chính hình đó phóng to, làm mờ, tối đi; giữa: khung 4:3 sắc nét; rồi chữ (ass) và logo kênh
         fg_y, fg_h = _fg_geom(self.aspect)
-        fg_f = f"scale=1080:{fg_h}:flags=lanczos" if self.aspect == "16:9" else f"crop=ih*4/3:ih,scale=1080:{fg_h}:flags=lanczos"
-        fc += ("[cv]split[x][y];[x]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.28:saturation=0.8[bg];"
-               f"[y]{fg_f}[fg];[bg][fg]overlay=0:{fg_y},"
+        if self.layout == "fill":   # đoạn đã thành khung 1080x1350, chỉ cần nền mờ phía trên, dưới
+            fc += ("[cv]split[x][fg];[x]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+                   "boxblur=28:2,eq=brightness=-0.28:saturation=0.8[bg];")
+        else:
+            fg_f = f"scale=1080:{fg_h}:flags=lanczos" if self.aspect == "16:9" else f"crop=ih*4/3:ih,scale=1080:{fg_h}:flags=lanczos"
+            fc += ("[cv]split[x][y];[x]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.28:saturation=0.8[bg];"
+                   f"[y]{fg_f}[fg];")
+        fc += (f"[bg][fg]overlay=0:{fg_y},"
                f"ass={ass}:fontsdir={FONTS}[t];[t][{bi}:v]overlay={(1080 - bw) // 2}:{BRAND_Y}:shortest=1,format=yuv420p[ov]")
         out = self.out / f"{self.prefix}-{k:02d}-{slug}-9x16.mp4"
         cmd += ["-filter_complex", fc, "-map", "[ov]", "-map", "[ca]", "-r", "30", "-c:v", "libx264", "-preset", "medium",
@@ -430,7 +613,8 @@ class Cutter:
         subprocess.run(cmd, check=True)
         return {"file": out.name, "slug": slug, "title": title.replace("\\N", " "), "lines": [list(r) for r in ranges],
                 "src": [[round(s, 2), round(e, 2)] for s, e, *_ in segs], "duration": round(dur, 1),
-                "part": part, "next": nxt,
+                "part": part, "next": nxt, "layout": self.layout, "pieces": layout_log,
+                "cold_open": sh.get("cold_open"), "hook_type": sh.get("hook_type", ""), "payoff": sh.get("payoff", ""),
                 "text": " ".join(self.text_of(i) for a, b in ranges for i in range(a, b + 1))}
 
 
@@ -633,15 +817,26 @@ def cmd_cut(a):
     brand = Path(a.brand)
     if not brand.exists():
         make_brand(brand, Path(a.avatar))
-    c = Cutter(Path(a.video), A, plan, brand, Path(a.out), src_subs=getattr(a, "src_subs", False))
+    spec = json.loads(Path(a.spec).read_text(encoding="utf-8")) if getattr(a, "spec", None) and Path(a.spec).exists() else None
+    if int(plan.get("v", 1)) >= 2 and not getattr(a, "force", False):   # Trọng 25/12: bot cố vấn soát plan trước khi cắt
+        import short_advisor as SA
+        rep_ = SA.check_plan(plan, A)
+        for k, lvl, msg in rep_:
+            print(f"  [{lvl}] Short {k}: {msg}", flush=True)
+        if any(lvl == "LỖI" for _k, lvl, _m in rep_):
+            raise SystemExit("Plan chưa qua bot cố vấn Short (dòng LỖI ở trên). Sửa plan, hoặc --force nếu Trọng duyệt cắt luôn.")
+    c = Cutter(Path(a.video), A, plan, brand, Path(a.out), src_subs=getattr(a, "src_subs", False), spec=spec)
     only, res = _only(a.only), []
     for k, sh in enumerate(plan["shorts"], 1):
         if only and k not in only:
             continue
         r = c.make(k, sh); res.append(r)
         print(k, r["file"], r["duration"], flush=True)
-    if not only:
-        (Path(a.out) / "shorts.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    sj = Path(a.out) / "shorts.json"
+    if only and sj.exists():   # cắt lại vài Short: giữ dòng của các Short khác
+        old = [r for r in json.loads(sj.read_text(encoding="utf-8")) if r.get("file") not in {x["file"] for x in res}]
+        res = sorted(old + res, key=lambda r: r.get("file", ""))
+    sj.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- 4) ảnh bìa Short
@@ -697,7 +892,10 @@ def cover_frame(frame, n: int, shorts: Path, prefix: str, video: Path | None, tm
         w = h * 4 // 3
         return im.crop((x, 0, x + w, h)).resize((1080, fg_h), Image.LANCZOS)
     f = _short_file(shorts, prefix, n)
-    return _grab(f, _media_dur(f) * (float(frame) - 0.5) / 6, tmp).crop((0, fg_y, 1080, fg_y + fg_h))
+    im = _grab(f, _media_dur(f) * (float(frame) - 0.5) / 6, tmp)
+    if aspect == "fill":   # khung bìa vẫn cao 810 như mẫu Trọng duyệt 14/12: lấy dải 480..1290, dưới tiêu đề, trên phụ đề
+        return im.crop((0, 480, 1080, 1290))
+    return im.crop((0, fg_y, 1080, fg_y + fg_h))
 
 
 def make_cover(n: int, cv: dict, art: Image.Image, brand: Path, out: Path) -> Path:
@@ -773,6 +971,8 @@ def cmd_cover(a):
     plan = json.loads(Path(a.plan).read_text(encoding="utf-8"))
     prefix, only = plan.get("prefix", "short"), _only(a.only)
     aspect = plan.get("aspect", "4:3")
+    sj = Path(a.shorts) / "shorts.json"   # bố cục thật lúc cắt (fill có thể lùi về 16:9 khi video đã in phụ đề)
+    done = {r.get("file", ""): r.get("layout") for r in json.loads(sj.read_text(encoding="utf-8"))} if sj.exists() else {}
     brand = Path(a.brand)
     if not brand.exists():
         make_brand(brand, Path(a.avatar))
@@ -781,7 +981,9 @@ def cmd_cover(a):
             cv = sh.get("cover")
             if not cv or (only and n not in only):
                 continue
-            art = cover_frame(cv.get("frame", 3), n, Path(a.shorts), prefix, Path(a.video) if a.video else None, Path(td), aspect=aspect)
+            lay = next((v for k, v in done.items() if k.startswith(f"{prefix}-{n:02d}-")), None)
+            asp = "fill" if lay == "fill" else ("16:9" if lay == "band" and int(plan.get("v", 1)) >= 2 else aspect)
+            art = cover_frame(cv.get("frame", 3), n, Path(a.shorts), prefix, Path(a.video) if a.video else None, Path(td), aspect=asp)
             print(make_cover(n, cv, art, brand, Path(a.out) / f"{prefix}-{n:02d}-thumb.jpg"))
 
 
@@ -837,6 +1039,8 @@ def main(argv=None):
     x.add_argument("--brand", default="out/brand.png"); x.add_argument("--avatar", default=avatar)
     x.add_argument("--only", help="chỉ cắt các Short này, ví dụ 1,3")
     x.add_argument("--src-subs", action="store_true", help="video nguồn đã in phụ đề: không in thêm phụ đề Short")
+    x.add_argument("--spec", help="rig-spec.json của video dài (cần cho bố cục fill: hình lấp khung dọc)")
+    x.add_argument("--force", action="store_true", help="bỏ qua cửa soát plan của bot cố vấn (chỉ khi Trọng duyệt)")
     x.set_defaults(fn=cmd_cut)
 
     x = sp.add_parser("cover", help="ảnh bìa Short theo khối cover trong file kế hoạch")

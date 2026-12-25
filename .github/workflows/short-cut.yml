@@ -3,6 +3,9 @@ name: Cắt Short từ video dài (short_cut.py)
 # luôn trên GitHub Actions. Không đăng gì: chỉ gửi Telegram cho Trọng duyệt + giữ file trong Artifacts 14 ngày.
 #   Bước 1 (chưa có plan): tải video của run, dò mốc câu, in danh sách câu đánh số + chương, lưu scripts/short-cuts/<tag>-align.json.
 #   Bước 2 (có plan): cắt Short + ảnh bìa theo scripts/short-cuts/<tag>.json, gửi Telegram từng Short và ảnh bìa.
+#   25/12 (Trọng duyệt 6 đề xuất): advise=yes và plan trống: bot cố vấn Short (short_advisor.py, đọc sổ tay
+#   scripts/short-cuts/_co-van/playbook.md) chọn đoạn, ghi scripts/short-cuts/<tag>-v2.json để soát; advise=cut thì cắt
+#   luôn plan đó. Plan "v": 2 cắt bố cục fill (hình lấp 70% khung dọc theo rig-spec.json), phụ đề to, câu chốt lên đầu.
 on:
   workflow_dispatch:
     inputs:
@@ -24,6 +27,10 @@ on:
         description: "gửi Telegram: yes (Short + ảnh bìa), covers (chỉ ảnh bìa), no"
         required: false
         default: "yes"
+      advise:
+        description: "bot cố vấn Short khi plan trống: no, yes (chỉ đề xuất plan <tag>-v2.json), cut (đề xuất rồi cắt luôn)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -44,6 +51,16 @@ jobs:
       IN_PLAN: ${{ inputs.plan }}
       IN_ONLY: ${{ inputs.only }}
       IN_NOTIFY: ${{ inputs.notify }}
+      IN_ADVISE: ${{ inputs.advise }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+      GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+      GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+      GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+      GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+      GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+      GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+      GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,10 +87,27 @@ jobs:
           mkdir -p "scripts/short-cuts/${IN_TAG}"
           cp work/chapters.txt "scripts/short-cuts/${IN_TAG}/chapters.txt" 2>/dev/null || true
           cp work/list.txt "scripts/short-cuts/${IN_TAG}/list.txt"
-      - name: Cắt Short + ảnh bìa
-        if: inputs.plan != ''
+      - name: Bot cố vấn Short chọn đoạn
+        if: inputs.plan == '' && inputs.advise != 'no'
         run: |
           set -e
+          OUT="scripts/short-cuts/${IN_TAG}-v2.json"
+          SPEC=""; [ -f work/rig-spec.json ] && SPEC="--spec work/rig-spec.json"
+          python short_advisor.py advise --align "scripts/short-cuts/${IN_TAG}-align.json" --tag "$IN_TAG" $SPEC \
+              --chapters work/chapters.txt --out "$OUT" | tee work/advise.txt
+          echo "PLAN=$OUT" >> "$GITHUB_ENV"
+          if [ "$IN_ADVISE" != "cut" ]; then
+            python - <<'PY'
+          import os, insight_publish as PB
+          PB.tg_text("🐧 Bot cố vấn Short đề xuất plan " + os.environ["IN_TAG"] + " (chờ soát, CHƯA cắt):\n" + open("work/advise.txt", encoding="utf-8").read()[-3500:])
+          PY
+          fi
+      - name: Cắt Short + ảnh bìa
+        if: inputs.plan != '' || inputs.advise == 'cut'
+        run: |
+          set -e
+          [ -n "$IN_PLAN" ] && PLAN="$IN_PLAN"
+          IN_PLAN="$PLAN"
           A="scripts/short-cuts/${IN_TAG}-align.json"
           ONLY=""; [ -n "$IN_ONLY" ] && ONLY="--only $IN_ONLY"
           # 23/12: video dài từ 19/12 đã in phụ đề. Có bản không phụ đề thì cắt từ đó; không có mà video đã in phụ đề
@@ -83,11 +117,26 @@ jobs:
           elif grep -q "KIỂM PHỤ ĐỀ" work/render.log 2>/dev/null; then SUBS="--src-subs"; fi
           echo "Nguồn Short: $SRC ${SUBS:-(in phụ đề Short)}"
           python short_cut.py brand --out work/brand.png
-          python short_cut.py cut --video "$SRC" --align "$A" --plan "$IN_PLAN" --brand work/brand.png --out out/shorts $ONLY $SUBS
+          SPEC=""; [ -f work/rig-spec.json ] && SPEC="--spec work/rig-spec.json"
+          python short_cut.py cut --video "$SRC" --align "$A" --plan "$IN_PLAN" --brand work/brand.png --out out/shorts $ONLY $SUBS $SPEC
           python short_cut.py cover --plan "$IN_PLAN" --shorts out/shorts --brand work/brand.png --video "$SRC" --out out/covers $ONLY
           ls -la out/shorts out/covers
+          # tờ soát nhỏ: 6 khung trọn khung dọc mỗi Short, lưu vào repo để máy chat xem được (Artifacts bị chặn)
+          python - <<'PY'
+          from pathlib import Path
+          import tempfile
+          from PIL import Image
+          import short_cut as SC
+          out = Path("out/sheets"); out.mkdir(parents=True, exist_ok=True)
+          for f in sorted(Path("out/shorts").glob("*.mp4")):
+              d = SC._media_dur(f); sheet = Image.new("RGB", (6 * 180, 320))
+              with tempfile.TemporaryDirectory() as td:
+                  for k in range(6):
+                      sheet.paste(SC._grab(f, d * (k + 0.5) / 6 if k else 0.4, Path(td)).resize((180, 320)), (k * 180, 0))
+              sheet.save(out / (f.stem + ".jpg"), quality=80)
+          PY
       - name: Gửi Telegram cho Trọng duyệt (không đăng)
-        if: inputs.plan != '' && inputs.notify != 'no'
+        if: (inputs.plan != '' || inputs.advise == 'cut') && inputs.notify != 'no'
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -112,6 +161,7 @@ jobs:
           # 23/12: ảnh bìa Short (nhỏ) lưu vào repo để làm trang xem nhanh (máy chat không tải được Artifacts)
           if [ -d out/covers ]; then mkdir -p "scripts/short-cuts/${IN_TAG}/covers"; cp out/covers/* "scripts/short-cuts/${IN_TAG}/covers/"; fi
           [ -f out/shorts/shorts.json ] && cp out/shorts/shorts.json "scripts/short-cuts/${IN_TAG}/shorts.json"
+          if [ -d out/sheets ]; then mkdir -p "scripts/short-cuts/${IN_TAG}/sheets"; cp out/sheets/* "scripts/short-cuts/${IN_TAG}/sheets/"; fi
           git add scripts/short-cuts/ || true
           git diff --cached --quiet && exit 0
           git commit -qm "Short ${IN_TAG}: mốc câu, danh sách câu, chương"
