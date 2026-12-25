@@ -475,9 +475,11 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
     --chapters work/chapters.txt --out scripts/short-cuts/<tag>-v2.json` (Gemini đọc sổ tay, chọn đoạn, tự chấm 5 tiêu chí từ 8 điểm,
     rồi qua cửa soát). Trên GitHub: `short-cut.yml` với `advise: yes` (chỉ đề xuất, gửi Telegram để soát) hoặc `advise: cut` (cắt luôn).
     AI cắt tay (Claude, AG) vẫn viết plan v2 theo đúng 5 câu hỏi và qua cửa `check`.
-  - Khung plan v2 (`short_cut.py`, bố cục `fill`): hình chiếm 70% chiều cao (1080x1350, y 330 đến 1680). Từng cảnh tự chọn theo
-    `rig-spec.json`: cảnh có nhân vật, đồ vật, chữ gọn trong bề ngang khung thì cắt dọc quanh chúng; cảnh bảng chữ, thẻ chương,
-    2 nhân vật ở 2 mép thì đặt trọn khung 16:9 giữa vùng đó trên nền mờ. Cần `--spec work/rig-spec.json` và video KHÔNG in sẵn phụ
+  - Khung plan v2 (`short_cut.py`, bố cục `fill`): vùng hình 1080x1350 (y 330 đến 1680). Từng cảnh tự phóng sát nhất có thể theo
+    `rig-spec.json` mà KHÔNG cắt nhân vật, đồ vật, chữ: nội dung gọn (1 nhân vật) thì lấp kín vùng đó (70% chiều cao màn hình);
+    nội dung trải rộng (bảng nhiều chip, 2 nhân vật) thì cắt cửa sổ vừa ôm nội dung, phóng lên bề ngang 1080 (thường cao 40 đến
+    50% màn hình, trước đây 32%); cảnh video, thẻ chương thì đặt trọn khung 16:9. Video bảng tay hiện bố cục ngang nên đa số cảnh
+    ở mức 40 đến 50%; muốn lấp 70% cho mọi cảnh phải dựng thêm bản bảng dọc (việc lớn, chờ Trọng quyết). Cần `--spec work/rig-spec.json` và video KHÔNG in sẵn phụ
     đề (`video-nosub.mp4`); thiếu một trong hai thì máy tự lùi về khung 16:9 đủ ngang và in cảnh báo.
   - Phụ đề Short (đề xuất 3): cỡ 72 (trước 64), mép trên 1320 (trước 1430), vẫn nằm TRÊN logo; con số kèm đơn vị tô vàng cam;
     không tách con số khỏi đơn vị ("150 tỷ đô" một cụm). Phụ đề video dài GIỮ cỡ 64 như cũ.
