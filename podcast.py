@@ -285,6 +285,7 @@ class Gemini:
         pool += [os.getenv(f"GEMINI_API_KEY{i}", "") for i in range(3, 10)]
         pool += os.getenv("GEMINI_API_KEYS", "").split(",")
         uniq = list(dict.fromkeys(k.strip() for k in pool if k and k.strip())) or [key]
+        self.pool = uniq   # kho đầy đủ, chưa lọc (Trọng 25/12: khối giữ key cho podcast phải tính trên kho này)
         alive = [k for k in uniq if k not in _SKIP_KEYS]
         self.keys = alive or uniq
         self.ki = 0

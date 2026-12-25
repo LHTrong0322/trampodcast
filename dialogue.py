@@ -793,11 +793,17 @@ def _cap_tts_runaway() -> None:
             # Trọng 18/12 ("dựng tối nay", nhớ giữ key cho podcast 5:00): lượt dựng video không dùng 2 key cuối,
             # để podcast sáng hôm sau còn lượt đọc giọng. Hết các key còn lại thì dừng, câu đã đọc vẫn nằm trong kho.
             self._reserved = True
-            n_keep = TTS_RESERVE_KEYS if 0 < TTS_RESERVE_KEYS < len(self.keys) else 0   # cẩn thận: keys[-0:] là cả danh sách
-            keep = list(self.keys[-n_keep:]) if n_keep else []
+            # Trọng 25/12 ("nhiều key mà đọc được có 9 câu"): lỗi gốc là lấy 2 key cuối của self.keys, danh sách
+            # ĐÃ bỏ các key giữ trước đó, nên mỗi lần tạo Gemini mới lại giấu thêm 2 key (5 lần là mất 8/10 key).
+            # Giờ luôn lấy 2 key cuối của KHO ĐẦY ĐỦ (self.pool), giữ đúng 2 key đó, in 1 lần.
+            pool = list(getattr(self, "pool", None) or self.keys)
+            n_keep = TTS_RESERVE_KEYS if 0 < TTS_RESERVE_KEYS < len(pool) else 0   # cẩn thận: pool[-0:] là cả danh sách
+            keep = list(pool[-n_keep:]) if n_keep else []
+            if keep and not set(keep) <= P._SKIP_KEYS:
+                print(f"   🔒 giữ riêng {len(keep)} key Gemini cuối cho podcast, lượt dựng này dùng {len(pool) - len(keep)} key còn lại", flush=True)
             P._SKIP_KEYS.update(keep)
-            if keep:
-                print(f"   🔒 giữ riêng {len(keep)} key Gemini cuối cho podcast, lượt dựng này không dùng", flush=True)
+            if self.key in P._SKIP_KEYS:
+                self._key_for(model)   # đối tượng tạo trước khi giữ key: chuyển ngay sang key được dùng
         if "AUDIO" not in (gc.get("responseModalities") or []) or "maxOutputTokens" in gc:
             return orig(self, model, body, timeout)
         prompt = body["contents"][0]["parts"][0]["text"]
