@@ -1,29 +1,86 @@
 [
  {
-  "file": "anthropic-01-claude-code-thi-nghiem-2-5-ty-do-9x16.mp4",
-  "slug": "claude-code-thi-nghiem-2-5-ty-do",
-  "title": "MỘT CÂU HỎI VU VƠ RA 2,5 TỶ ĐÔ",
+  "file": "anthropic-01-ipo-ky-luc-anthropic-9x16.mp4",
+  "slug": "ipo-ky-luc-anthropic",
+  "title": "81 TỶ ĐÔ LA IPO LỚN NHẤT",
   "lines": [
    [
-    18,
+    0,
+    2
+   ]
+  ],
+  "src": [
+   [
+    0,
+    31.36
+   ]
+  ],
+  "duration": 31.4,
+  "part": "",
+  "next": "",
+  "layout": "band",
+  "pieces": [],
+  "cold_open": null,
+  "hook_type": "so_nguoc_doi",
+  "payoff": "Cuộc đua AI thực sự chỉ mới bắt đầu với định giá nghìn tỷ đô.",
+  "text": "Năm 2022, cả thế giới gần như tin rằng cuộc chơi AI đã ngã ngũ khi ChatGPT cán mốc 1 triệu người dùng chỉ trong 5 ngày. Còn Anthropic, công ty vừa tách ra từ chính OpenAI, thì lại dính ngay cú phốt nhận 500 triệu đô từ sàn FTX sụp đổ. Thế nhưng ngày 19 tháng 11 năm 2026, chính Anthropic lại tạo ra thương vụ IPO lớn nhất lịch sử nhân loại trên sàn Nasdaq với mã ANT, huy động 81 tỷ đô la và chỉ một tháng sau đã chạm định giá pha loãng hơn 2,3 nghìn tỷ đô la."
+ },
+ {
+  "file": "anthropic-02-cha-de-ai-lo-so-9x16.mp4",
+  "slug": "cha-de-ai-lo-so",
+  "title": "AI QUÁ MẠNH TÁC GIẢ LO SỢ",
+  "lines": [
+   [
+    6,
+    8
+   ]
+  ],
+  "src": [
+   [
+    45.34,
+    87.96
+   ]
+  ],
+  "duration": 42.6,
+  "part": "",
+  "next": "",
+  "layout": "band",
+  "pieces": [],
+  "cold_open": null,
+  "hook_type": "cau_hoi",
+  "payoff": "Sự an toàn và tin cậy là lý do Anthropic dứt áo ra đi.",
+  "text": "Để hiểu tại sao Claude thắng, phải quay lại lý do Anthropic ra đời. Năm 2020, khi OpenAI ra mắt GPT-3, cả phòng lab ăn mừng vì mô hình mới thông minh gấp 100 lần GPT-2. Nhưng Dario Amodei, AI Safety Lead của OpenAI lúc đó, lại thấy lạnh sống lưng: AI càng mạnh, chính những người tạo ra nó lại càng không hiểu chuyện gì đang chạy bên trong. Sam Altman chọn tốc độ: AI không dừng lại nếu chúng ta chậm lại, kẻ kém cẩn trọng hơn sẽ về đích trước thôi. Dario chọn ngược lại: anh rủ em gái mình là Daniela, lúc đó là VP of Safety & Policy, cùng dàn researcher cốt cán dứt áo ra đi, lập nên Anthropic vào năm 2021."
+ },
+ {
+  "file": "anthropic-03-claude-code-thay-the-ky-su-9x16.mp4",
+  "slug": "claude-code-thay-the-ky-su",
+  "title": "LƯƠNG KỸ SƯ BỐC HƠI VÌ AI?",
+  "lines": [
+   [
+    19,
     20
    ]
   ],
   "src": [
    [
-    206.7,
+    247.22,
     289.14
    ]
   ],
-  "duration": 82.4,
+  "duration": 41.9,
   "part": "",
   "next": "",
-  "text": "Đánh bại GPT-4 về điểm số vẫn chưa đủ để thay đổi thói quen của hàng trăm triệu người dùng ChatGPT. Thứ thực sự giúp Claude bỏ xa đối thủ nằm ở một thí nghiệm cực kỳ ngẫu hứng. Tháng 9 năm 2024, Boris Cherny, cựu Principal Engineer tại Meta, gia nhập nhóm thử nghiệm Labs ở Anthropic. Thay vì dùng AI để hỏi đáp trên web, anh nối thẳng Claude vào terminal máy tính và gõ hỏi: Tôi đang nghe bài hát nào vậy? Claude tự viết một đoạn code ngắn, tự mở trình phát nhạc lên xem rồi trả lời chính xác tên bài hát. Từ chuyện nhỏ xíu đó, Anthropic nhận ra một hướng đi hoàn toàn mới: đừng bắt con người copy paste từng đoạn code từ chatbot nữa, hãy để AI tự làm hết mọi thứ. Tháng 2 năm 2025, Claude Code ra đời. Nó tự chui vào kho mã nguồn, tự tìm lỗi, tự sửa, tự chạy test rồi tự sửa lại nếu chưa ổn. Một công việc từng cần 3 kỹ sư làm trong 2 tuần, nay chỉ cần 1 kỹ sư ngồi cùng Claude Code trong 2 ngày. Các CEO nhìn vào bảng chi phí là gật đầu ngay lập tức. Chỉ đến tháng 2 năm 2026, riêng Claude Code đã mang về doanh thu quy đổi 2,5 tỷ đô la mỗi năm, và đến giữa năm 2026 có gần 39% lập trình viên chuyên nghiệp dùng Claude Code mỗi ngày. Nhờ vậy, tổng doanh thu 9 tháng đầu năm 2026 của Anthropic bùng nổ lên 33,24 tỷ đô la, riêng quý 3 đã thu về 17 tỷ đô."
+  "layout": "band",
+  "pieces": [],
+  "cold_open": null,
+  "hook_type": "so_nguoc_doi",
+  "payoff": "AI không còn là chatbot, nó đã trở thành nhân viên thực thụ.",
+  "text": "Tháng 2 năm 2025, Claude Code ra đời. Nó tự chui vào kho mã nguồn, tự tìm lỗi, tự sửa, tự chạy test rồi tự sửa lại nếu chưa ổn. Một công việc từng cần 3 kỹ sư làm trong 2 tuần, nay chỉ cần 1 kỹ sư ngồi cùng Claude Code trong 2 ngày. Các CEO nhìn vào bảng chi phí là gật đầu ngay lập tức. Chỉ đến tháng 2 năm 2026, riêng Claude Code đã mang về doanh thu quy đổi 2,5 tỷ đô la mỗi năm, và đến giữa năm 2026 có gần 39% lập trình viên chuyên nghiệp dùng Claude Code mỗi ngày. Nhờ vậy, tổng doanh thu 9 tháng đầu năm 2026 của Anthropic bùng nổ lên 33,24 tỷ đô la, riêng quý 3 đã thu về 17 tỷ đô."
  },
  {
-  "file": "anthropic-02-tu-choi-lau-nam-goc-len-top-1-9x16.mp4",
-  "slug": "tu-choi-lau-nam-goc-len-top-1",
-  "title": "TỪ CHỐI LẦU NĂM GÓC CLAUDE LÊN TOP 1",
+  "file": "anthropic-04-tu-choi-200-trieu-do-9x16.mp4",
+  "slug": "tu-choi-200-trieu-do",
+  "title": "BỎ 200 TRIỆU ĐÔ LÊN TOP 1 APP",
   "lines": [
    [
     22,
@@ -39,48 +96,11 @@
   "duration": 52.0,
   "part": "",
   "next": "",
+  "layout": "band",
+  "pieces": [],
+  "cold_open": null,
+  "hook_type": "ket_qua_truoc",
+  "payoff": "Giữ vững nguyên tắc cốt lõi là chiến lược marketing mạnh mẽ nhất.",
   "text": "Khi Claude ngày càng mạnh, Lầu Năm Góc ký hợp đồng tới 200 triệu đô với Anthropic, nhưng sau đó yêu cầu gỡ bỏ mọi giới hạn để dùng AI cho bất kỳ mục đích hợp pháp nào. Dario lắc đầu, giữ nguyên 2 lằn ranh đỏ: không giám sát hàng loạt công dân Mỹ và không dùng cho vũ khí tự động giết người. Lầu Năm Góc lập tức hủy hợp đồng và gắn nhãn Anthropic là rủi ro chuỗi cung ứng. Tưởng là mất trắng, ai ngờ câu chuyện lại viral khắp mạng xã hội: người dùng ồ ạt tải Claude về ủng hộ, đẩy ứng dụng leo thẳng lên Top 1 App Store, vượt qua cả ChatGPT. Đến ngày 19 tháng 11 năm 2026, Anthropic chính thức lên sàn Nasdaq với mã ANT ở mức giá 83 đô, huy động 81 tỷ đô la và nhanh chóng vọt lên quanh 129 đô, đưa định giá pha loãng vượt 2,3 nghìn tỷ đô la, với hơn 1.000 công ty lớn chi ít nhất 1 triệu đô mỗi năm cho hệ sinh thái của họ."
- },
- {
-  "file": "anthropic-03-bo-nho-100-nghin-token-diem-mu-chatgpt-9x16.mp4",
-  "slug": "bo-nho-100-nghin-token-diem-mu-chatgpt",
-  "title": "ĐIỂM MÙ CỦA CHATGPT CLAUDE ĐÁNH THẲNG VÀO",
-  "lines": [
-   [
-    11,
-    13
-   ]
-  ],
-  "src": [
-   [
-    116.64,
-    162.94
-   ]
-  ],
-  "duration": 46.3,
-  "part": "",
-  "next": "",
-  "text": "Cuối năm 2022, Anthropic dính cú đấm kép: nhà đầu tư lớn nhất là FTX phá sản, còn OpenAI tung ChatGPT chiếm sóng toàn cầu. Dario hiểu rất rõ: nếu cứ làm một con chatbot tán gẫu cho vui giống ChatGPT, Anthropic chắc chắn thua. Thế là họ né đối đầu trực diện, đánh thẳng vào điểm yếu lớn nhất của ChatGPT lúc bấy giờ: trí nhớ ngắn hạn. Trong khi các chatbot khác đọc vài trang đã quên mất phần đầu, Anthropic nâng bộ nhớ của Claude lên 100.000 token, tương đương khoảng 75.000 từ, dài bằng cả một cuốn sách, gấp 3 lần ChatGPT. Lần đầu tiên, người ta có thể ném nguyên một bản hợp đồng 80 trang, một tập báo cáo tài chính dày cộp hay cả một kho code khổng lồ vào cho AI đọc một mạch từ đầu đến cuối mà không sót chi tiết nào."
- },
- {
-  "file": "anthropic-04-vi-sao-dario-roi-openai-9x16.mp4",
-  "slug": "vi-sao-dario-roi-openai",
-  "title": "VÌ SAO DARIO BỎ OPENAI RA ĐI?",
-  "lines": [
-   [
-    6,
-    9
-   ]
-  ],
-  "src": [
-   [
-    45.34,
-    113.56
-   ]
-  ],
-  "duration": 68.2,
-  "part": "",
-  "next": "",
-  "text": "Để hiểu tại sao Claude thắng, phải quay lại lý do Anthropic ra đời. Năm 2020, khi OpenAI ra mắt GPT-3, cả phòng lab ăn mừng vì mô hình mới thông minh gấp 100 lần GPT-2. Nhưng Dario Amodei, AI Safety Lead của OpenAI lúc đó, lại thấy lạnh sống lưng: AI càng mạnh, chính những người tạo ra nó lại càng không hiểu chuyện gì đang chạy bên trong. Sam Altman chọn tốc độ: AI không dừng lại nếu chúng ta chậm lại, kẻ kém cẩn trọng hơn sẽ về đích trước thôi. Dario chọn ngược lại: anh rủ em gái mình là Daniela, lúc đó là VP of Safety & Policy, cùng dàn researcher cốt cán dứt áo ra đi, lập nên Anthropic vào năm 2021. Thay vì dùng sức người để vá lỗi từng câu trả lời của AI theo kiểu sai đâu sửa đó, Anthropic tạo ra Constitutional AI, hay AI theo Hiến pháp: viết sẵn cho AI một bộ nguyên tắc cốt lõi để nó tự kiểm tra mình ngay từ trong trứng nước. Nghe thì có vẻ hơi cứng nhắc và mất thời gian lúc đầu, nhưng chính sự kỹ tính này lại giúp Claude giải quyết thứ mà ai dùng AI cũng cần nhất: sự tin cậy."
  }
 ]
