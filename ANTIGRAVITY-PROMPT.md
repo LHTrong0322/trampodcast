@@ -11,6 +11,9 @@ Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải 
 chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
 Cắt Short: đọc trọn sổ tay bot cố vấn scripts/short-cuts/_co-van/playbook.md, viết plan "v": 2 theo 5 câu hỏi (Bước 7
 "BOT CỐ VẤN SHORT"), chạy python short_advisor.py check cho tới khi 0 LỖI rồi mới cắt.
+Video dài: đọc trọn sổ tay bot cố vấn scripts/long-advisor/playbook.md trước khi viết kịch bản, bảng phân cảnh, tiêu đề + bìa
+(mục 3 "BOT CỐ VẤN VIDEO DÀI"), chạy python3 long_advisor.py check --draft scripts/<ten>-draft.md cho tới khi 0 LỖI rồi mới gửi Trọng,
+kèm 2 đến 3 cặp tiêu đề + chữ bìa để Trọng chọn và thử A/B.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]

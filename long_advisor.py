@@ -1,0 +1,707 @@
+"""Bot cố vấn video dài (Trọng duyệt 25/12 "Áp dụng cả 9", theo bản "Cố vấn video dài cho Smart Penguin Insights").
+
+Trọng 25/12: "tôi cần cả bot cố vấn cho video dài luôn, hãy research những video thành công và so sánh với những video dài
+đã push trên kênh, nghiên cứu (cả thuật toán) để đưa ra những lời khuyên cho bot đạo diễn dựng video dài khi cần và cả cho
+tôi luôn để nâng cao chất lượng theo thời gian"; "cố vấn này cần hiểu thuật toán, hành vi user và cách đọc + research những
+video thành công để đúc kết".
+
+Lý do: video dài giữ chân ổn (xem trung bình 27,7 đến 41,1%) nhưng chỉ 29 đến 374 view: yếu ở tiêu đề (không xung đột, kết
+bằng dấu hỏi), hook dài trước lời hứa, chủ đề rời rạc. Cùng khung với bot cố vấn Short (`short_advisor.py`): sổ tay 5 mục,
+cửa luật cứng, đo sau khi đăng, research video thành công rồi đúc kết.
+
+Lệnh:
+  python long_advisor.py check --script scripts/<tên>-approved.json [--board boards/<tên>.py]   # cửa luật cứng, không cần key
+  python long_advisor.py check --draft scripts/<tên>-draft.md                                  # nháp trước khi gửi Trọng
+  python long_advisor.py advise --script ... | --draft ... [--board ...] [--out file.json]      # Gemini chấm + 3 cặp tiêu đề, bìa
+  python long_advisor.py measure [--ids a,b] [--telegram]       # đo video dài sau 48 giờ và 7 ngày (YouTube Analytics)
+  python long_advisor.py research [--n 4] [--telegram]          # xem video dài thành công, đúc kết sổ tay, 3 lời khuyên cho Trọng
+
+Bot chỉ ĐỀ XUẤT: không sửa kịch bản đã duyệt, không đăng, không đổi lịch, không đổi tiêu đề hay bìa trên kênh.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CO_VAN = ROOT / "scripts/long-advisor"
+PLAYBOOK = CO_VAN / "playbook.md"      # thuật toán, hành vi người xem, luật Trọng duyệt, mẫu thành công, kết quả kênh
+RESEARCH = CO_VAN / "research.json"    # video đã xem (không xem lại), kết quả đo video dài của kênh
+
+WPS = 3.1                 # giọng Ludo đọc khoảng 3,1 chữ mỗi giây (NVDA 2.120 chữ = 688 giây, Trump 1.842 chữ = 576 giây)
+HOOK_MAX_WORDS = 90       # luật 1: lời hứa xong trong khoảng 30 giây
+LEN_MIN = 6 * 60          # dưới 6 phút: gợi ý (mục tiêu 8 đến 12 phút)
+LEN_SOFT = 12.5 * 60      # quá 12,5 phút: cảnh báo (luật 3)
+LEN_MAX = 20 * 60         # quá 20 phút: lỗi (trừ clone)
+TITLE_MAX = 70
+MAX_SECTIONS = 10         # nhiều đoạn ngang nhau = nhiều quyết định mỏng (Trump 13 đoạn)
+PACE_MAX_WORDS = 75       # bảng phân cảnh: hơn khoảng 24 giây không đổi hình hoặc bật món mới thì cảnh báo
+INTRO_OK = 0.60           # đo: còn từ 60% người xem sau 30 giây là ổn
+AVG_OK = 30.0             # đo: xem trung bình từ 30% là ổn
+PASS = 8.0
+
+LOI, CB, GY = "LỖI", "CẢNH BÁO", "GỢI Ý"
+
+PROMISE = re.compile(r"(hết|cuối|xem hết|xem tới|xem đến)\s+(video|bí quyết|phần)|\b(bạn|các bạn|mọi người|anh em)\s+sẽ\s+"
+                     r"(biết|có|hiểu|thấy|nhận|nắm)|\bmình sẽ (kể|chỉ|cho bạn|giải)", re.I)
+NUMWORD = re.compile(r"\d|\b(một|hai|ba|bốn|sáu|bảy|tám|chín|mười|mươi|trăm|nghìn|ngàn|triệu|tỷ|phần trăm)\b", re.I)
+TIME_OPEN = re.compile(r"^\s*(vào\s+)?((năm|ngày|tháng|hồi|thập niên|thế kỷ)\s+[^\s,]*\d|ngày xưa|ngày xửa|thuở|từ thuở)", re.I)
+YEAR = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
+TITLE_BAD = re.compile(r"^\s*tóm tắt\b|\(\s*bài học", re.I)
+SOURCE = re.compile(r"\btheo\s+(bộ|tổng cục|khảo sát|báo cáo|số liệu|nghiên cứu|thống kê|dữ liệu|forbes|bloomberg|reuters|"
+                    r"cnbc|wsj|new york times|báo|tạp chí|hồ sơ)\b|\bnguồn\s*:", re.I)
+# câu cuối đoạn kéo người xem sang đoạn sau (luật 21/12): câu hỏi, nút thắt, hé chuyện sắp tới
+BRIDGE = re.compile(r"[?:]|\b(sau đây|đây mới|đầu tiên|cuối cùng|một thứ|một điều|một điểm|một chữ|mới là|câu trả lời|chưa|"
+                    r"sẽ|tiếp|thì sao|xem|nhưng|thế nhưng|vậy mà|chưa ai|không ai ngờ|không ai biết|ít ai biết|điều gì|chuyện gì|sắp|"
+                    r"tiếp theo|liệu|bí mật|mới chỉ là|chưa phải|cho tới khi|cho đến khi|đó là lúc|và rồi|rồi một ngày|"
+                    r"cái giá|sai lầm|bước ngoặt|lại|vẫn|mới thật sự|thật sự bắt đầu|câu hỏi là)\b", re.I)
+LISTY = re.compile(r"^\s*((bí quyết|mô hình|cách|bước|sai lầm|lý do|điều|nước đi|bài học)\s*(số\s*)?\d+|\d+\s*[.:)])", re.I)
+
+# luật 5: 2 cụm chủ đề đang có tín hiệu (từ khoá thô, chỉ để gợi ý)
+CLUSTERS = {
+    "huyền thoại đầu tư và tỷ phú": ["buffett", "munger", "trump", "tỷ phú", "musk", "bezos", "rockefeller", "soros", "jensen",
+                                    "đế chế", "huyền thoại", "berkshire", "dalio", "lynch", "graham", "tỷ đô", "nghìn tỷ đô"],
+    "tiền lương và làm giàu của người trẻ Việt": ["lương", "làm thuê", "kinh doanh nhỏ", "tiết kiệm", "thu nhập", "gen z",
+                                                  "người trẻ", "tự do tài chính", "nghỉ hưu", "chi tiêu", "buôn bán", "làm giàu",
+                                                  "thụ động", "vốn nhỏ", "mua nhà", "nợ"],
+}
+
+
+# ---------------------------------------------------------------- đọc kịch bản (JSON đã duyệt hoặc nháp .md)
+
+def words(t: str) -> int:
+    return len(re.findall(r"\S+", t or ""))
+
+
+def sentences(t: str) -> list[str]:
+    t = re.sub(r"\[NGHỈ[^\]]*\]", " ", t or "")
+    return [s.strip() for s in re.split(r"(?<=[.!?…])\s+", t.strip()) if s.strip()]
+
+
+def parse_draft(md: str) -> dict:
+    """Nháp .md theo khuôn Bước 1 (## Tiêu đề, ## Hook + lời hứa, ## Mở đầu, ## Phần n: ..., ## Kết) thành dạng giống JSON.
+    Lấy lời trong các khối "Lời đọc:" (tới "Chữ trên hình", "##" hoặc "---")."""
+    plan: dict = {"title": "", "hook": "", "intro": "", "sections": [], "outro": ""}
+    head, buf, reading = "", [], False
+    blocks: list[tuple[str, str, list[str]]] = []   # (tiêu đề mục, lời đọc, các dòng thô)
+    raw: list[str] = []
+
+    def flush():
+        if head:
+            blocks.append((head, " ".join(x.strip() for x in buf if x.strip()), list(raw)))
+
+    for line in md.splitlines():
+        s = line.strip()
+        if s.startswith("## "):
+            flush()
+            head, buf, raw, reading = s[3:].strip(), [], [], False
+            continue
+        raw.append(line)
+        if s.startswith("---"):
+            reading = False
+            continue
+        if re.match(r"^(chữ trên hình|hình|ảnh bìa|thẻ|cảnh)\b", s, re.I):
+            reading = False
+            continue
+        m = re.match(r"^lời đọc\s*:\s*(.*)$", s, re.I)
+        if m:
+            reading = True
+            if m.group(1):
+                buf.append(m.group(1))
+            continue
+        if reading and s and not s.startswith("- "):
+            buf.append(s)
+    flush()
+    for h, text, lines in blocks:
+        hl = h.lower()
+        if hl.startswith("tiêu đề"):
+            cand = [re.sub(r"^[-*\d.)\s]+", "", x).strip() for x in lines if x.strip()]
+            plan["title"] = cand[0] if cand else ""
+        elif "hook" in hl:
+            plan["hook"] = text
+        elif hl.startswith("mở đầu"):
+            plan["intro"] = text
+        elif hl.startswith("kết") or "outro" in hl:
+            plan["outro"] = text
+        elif text and (hl.startswith("phần") or re.match(r"^\d", hl)):
+            name = re.sub(r"^phần\s*\d+\s*[:.]\s*", "", h, flags=re.I)
+            name = re.sub(r"\s*\((khoảng|~)[^)]*\)\s*$", "", name).strip()
+            plan["sections"].append({"heading": name, "narration": text})
+    if re.search(r"^\W*(nguồn video|source_video|clone)\b", md, re.I | re.M) or re.search(r"\bdịch sát\b", md, re.I):
+        plan["clone"] = True
+    return plan
+
+
+def load(script: str | None = None, draft: str | None = None) -> dict:
+    if script:
+        return json.loads((ROOT / script).read_text(encoding="utf-8")) if not Path(script).is_absolute() else \
+            json.loads(Path(script).read_text(encoding="utf-8"))
+    p = Path(draft) if Path(draft).is_absolute() else ROOT / draft
+    return parse_draft(p.read_text(encoding="utf-8"))
+
+
+def all_text(plan: dict) -> str:
+    parts = [plan.get("hook", ""), plan.get("intro", "")] + [s.get("narration", "") for s in plan.get("sections") or []]
+    return " ".join(p for p in parts + [plan.get("outro", "")] if p)
+
+
+def est_seconds(plan: dict) -> float:
+    return round(words(all_text(plan)) / WPS, 1)
+
+
+def is_clone(plan: dict) -> bool:
+    return bool(plan.get("clone") or plan.get("source_video"))
+
+
+def clusters(plan: dict) -> list[str]:
+    t = " ".join([plan.get("title", ""), plan.get("theme", ""), plan.get("description", ""), plan.get("hook", "")]).lower()
+    return [name for name, kws in CLUSTERS.items() if any(k in t for k in kws)]
+
+
+# ---------------------------------------------------------------- cửa luật cứng (không cần key, AI nào cũng chạy được)
+
+def check_plan(plan: dict, clone: bool | None = None) -> list[tuple[str, str]]:
+    """Trả [(mức, lời)]. LỖI = phải sửa trước khi gửi Trọng; CẢNH BÁO = nên sửa; GỢI Ý = cân nhắc.
+    Video clone (dịch theo bản gốc) hạ các luật hook, độ dài, tiêu đề xuống cảnh báo vì Trọng chốt bám gốc từng video."""
+    clone = is_clone(plan) if clone is None else clone
+    soft = CB if clone else LOI
+    out: list[tuple[str, str]] = []
+    hook = (plan.get("hook") or "").strip()
+
+    # luật 1: hook 30 giây
+    if not hook:
+        out.append((LOI, "thiếu hook (câu mở + lời hứa)"))
+    else:
+        m = PROMISE.search(hook)
+        if not m:
+            before = words(hook)
+            if PROMISE.search(plan.get("intro") or ""):
+                out.append((CB, "lời hứa nằm sau lời chào kênh: đưa lên hook, trước lời chào (luật 1)"))
+            else:
+                out.append((soft, "hook chưa có lời hứa \"Hết video này, bạn sẽ biết...\" (luật 1)"))
+        else:
+            before = words(hook[:m.start()])
+        if before > HOOK_MAX_WORDS:
+            out.append((soft, f"hook dài {before} chữ trước lời hứa (khoảng {before / WPS:.0f} giây), tối đa {HOOK_MAX_WORDS} "
+                              "chữ: nói kết quả hoặc nghịch lý có số trước, chi tiết để sau lời hứa (luật 1)"))
+        s0 = (sentences(hook) or [""])[0]
+        if TIME_OPEN.match(s0) and not NUMWORD.search(YEAR.sub("", TIME_OPEN.sub("", s0, count=1))):
+            out.append((CB, f"câu đầu mở bằng bối cảnh thời gian: {s0[:70]!r}. Mở bằng kết quả hoặc nghịch lý có số (luật 1)"))
+        elif not NUMWORD.search(s0) and "?" not in s0:
+            out.append((CB, f"câu đầu chưa có con số, nghịch lý hay câu hỏi: {s0[:70]!r} (luật 1)"))
+
+    # luật 3: độ dài
+    secs = est_seconds(plan)
+    if secs > LEN_MAX:
+        out.append((soft, f"dài khoảng {secs / 60:.1f} phút, mục tiêu 8 đến 12 phút: cắt đoạn ít giá trị (luật 3)"))
+    elif secs > LEN_SOFT:
+        out.append((CB, f"dài khoảng {secs / 60:.1f} phút, mục tiêu 8 đến 12 phút: chỉ giữ nếu đoạn nào cũng có lý do (luật 3)"))
+    elif 0 < secs < LEN_MIN:
+        out.append((GY, f"ngắn khoảng {secs / 60:.1f} phút: kênh cần giờ xem, xem có ý nào đáng kể sâu hơn (luật 3)"))
+
+    # luật 4: tiêu đề
+    title = (plan.get("title") or "").strip()
+    if not title:
+        out.append((CB, "chưa có tiêu đề"))
+    else:
+        if TITLE_BAD.search(title):
+            out.append((soft, f"tiêu đề kiểu \"Tóm tắt...\" hoặc \"(bài học...)\" không cho người xem lý do bấm: {title!r} (luật 4)"))
+        if title.rstrip(" .").endswith("?") and not clone:
+            out.append((CB, f"tiêu đề kết bằng dấu hỏi (nhóm này chỉ 0,82 lần mức trung bình): {title!r} (luật 4)"))
+        if len(title) > TITLE_MAX:
+            out.append((CB, f"tiêu đề {len(title)} ký tự, tối đa {TITLE_MAX}"))
+        if not re.search(r"\d", title) and not clone:
+            out.append((GY, "tiêu đề chưa có con số: thử khung \"tên lớn + động từ mạnh + con số\" (luật 4)"))
+
+    # luật 2: một câu hỏi lớn, không rải nhiều quyết định mỏng
+    secs_list = plan.get("sections") or []
+    if len(secs_list) > MAX_SECTIONS:
+        out.append((CB, f"{len(secs_list)} đoạn: dễ thành nhiều quyết định mỏng ngang nhau, gộp quanh 1 câu hỏi lớn (luật 2)"))
+    heads = [s.get("heading", "") for s in secs_list]
+    if len(heads) >= 6 and sum(1 for h in heads if LISTY.match(h)) >= 0.6 * len(heads):
+        out.append((GY, "video dạng danh sách: cần 1 câu chuyện khung chạy suốt từ hook tới kết (luật 2)"))
+
+    # câu nối cuối đoạn (luật 21/12) và câu mở tự đứng đầu đoạn (luật 25/12, để cắt Short)
+    try:
+        import short_advisor as SA
+        weak = SA.WEAK_OPEN
+    except Exception:
+        weak = None
+    no_bridge = []
+    for k, s in enumerate(secs_list, 1):
+        ss = sentences(s.get("narration", ""))
+        if not ss:
+            continue
+        if k < len(secs_list) and not BRIDGE.search(ss[-1]):
+            no_bridge.append(k)
+        if weak is not None and weak.match(ss[0]):
+            out.append((CB, f"đoạn {k} mở bằng câu cần ngữ cảnh {ss[0][:50]!r}: câu nối để cuối đoạn trước, đầu đoạn là câu tự "
+                            "đứng có số hoặc nghịch lý (luật 25/12, để cắt Short)"))
+    if no_bridge:   # máy chỉ đoán được câu nối qua từ khoá: nhiều đoạn thiếu mới cảnh báo, ít thì gợi ý (bot advise chấm kỹ)
+        lvl = CB if len(no_bridge) > max(1, (len(secs_list) - 1) // 2) else GY
+        out.append((lvl, f"đoạn {', '.join(map(str, no_bridge))} kết có vẻ chưa có câu nối kéo sang đoạn sau (câu hỏi, nút thắt, "
+                         "\"nhưng...\", hé chuyện sắp tới) (luật 21/12)"))
+
+    # luật đã có: không tóm tắt chương, không câu bài học, không giọng phòng thủ, không nguồn, không gạch dài
+    try:
+        import video_lint as VL
+        if not plan.get("speak_headings"):
+            out += [(LOI, x) for x in VL.lesson_issues(plan)]
+        out += [(LOI, x) for x in VL.hedge_issues([plan.get("hook", ""), plan.get("intro", ""), plan.get("outro", "")]
+                                                  + sentences(" ".join(s.get("narration", "") for s in plan.get("sections") or [])))]
+    except Exception as ex:
+        out.append((GY, f"bỏ qua soát video_lint: {str(ex)[:80]}"))
+    m = SOURCE.search(all_text(plan))
+    if m:
+        t = all_text(plan)
+        out.append((LOI, f"nêu nguồn trong lời đọc {t[max(0, m.start() - 20):m.start() + 50]!r}: Trọng 23/12 bỏ mọi nguồn"))
+    if re.search("[\u2013\u2014]", all_text(plan) + title):
+        out.append((LOI, "có dấu gạch dài: thay bằng dấu phẩy hoặc dấu hai chấm"))
+
+    # luật 5: cụm chủ đề
+    if not clone and not clusters(plan):
+        out.append((GY, "chủ đề chưa thuộc 2 cụm đang có tín hiệu (huyền thoại đầu tư và tỷ phú; tiền lương và làm giàu của người "
+                        "trẻ Việt): nhớ có Short cùng chủ đề và playlist để YouTube nối đề xuất (luật 5)"))
+    return out
+
+
+def board_issues(plan: dict, board: list[dict]) -> list[str]:
+    """Bảng phân cảnh: đoạn quá PACE_MAX_WORDS chữ (khoảng 24 giây) không đổi cảnh, không bật món mới nào."""
+    import board_long as BL
+    F = BL.Finder(BL.script_words(plan))
+    shots, cur = [], 0
+    for sh in board:
+        i = F.find(sh.get("from", ""), cur)
+        if i is None:
+            continue
+        shots.append((i, sh))
+        cur = i + 1
+    ev = [i for i, _ in shots]
+    for k, (i, sh) in enumerate(shots):
+        nxt = shots[k + 1][0] if k + 1 < len(shots) else len(F.n)
+        for it in sh.get("chars", []) + sh.get("props", []) + sh.get("mg", []):
+            j = F.find(it["at"], i, nxt) if it.get("at") else None
+            if j is not None:
+                ev.append(j)
+    pts = sorted(set(ev)) + [len(F.n)]
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        if b - a > PACE_MAX_WORDS:
+            out.append(f"từ chữ {' '.join(F.raw[a:a + 6])!r}: {b - a} chữ (khoảng {(b - a) / WPS:.0f} giây) không đổi hình, không "
+                       "bật món mới: thêm cảnh hoặc thẻ số để giữ nhịp")
+    return out
+
+
+# ---------------------------------------------------------------- sổ tay, Gemini
+
+def playbook() -> str:
+    return PLAYBOOK.read_text(encoding="utf-8") if PLAYBOOK.exists() else ""
+
+
+def _db() -> dict:
+    return json.loads(RESEARCH.read_text(encoding="utf-8")) if RESEARCH.exists() else {"seen": {}, "own": {}}
+
+
+def _save_db(db: dict) -> None:
+    RESEARCH.parent.mkdir(parents=True, exist_ok=True)
+    RESEARCH.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _ask_gemini(prompt: str) -> dict:
+    import short_advisor as SA   # dùng chung bộ Gemini với bot Short (highlight_bot: xoay key, model theo cấu hình chung)
+    return SA._ask_gemini(prompt)
+
+
+def _gemini_video(url: str, prompt: str, end_sec: int = 150) -> dict:
+    """Gemini xem thẳng đoạn đầu video YouTube công khai (file_data + video_metadata) và trả JSON."""
+    import podcast as P
+    import video as V
+    key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
+    gem, model = P.Gemini(key), V.load_cfg()["models"]["text"]
+    part = {"file_data": {"file_uri": url}, "video_metadata": {"start_offset": "0s", "end_offset": f"{end_sec}s"}}
+    body = {"contents": [{"role": "user", "parts": [part, {"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
+    res = gem._post(model, body)
+    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
+    return P.nodash(json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M)))
+
+
+def _script_listing(plan: dict) -> str:
+    rows = [f"TIÊU ĐỀ: {plan.get('title', '')}", f"BÌA: {plan.get('thumb_stat', '')} | {plan.get('thumb_text', '')}",
+            f"HOOK: {plan.get('hook', '')}", f"MỞ ĐẦU: {plan.get('intro', '')}"]
+    for k, s in enumerate(plan.get("sections") or [], 1):
+        rows.append(f"ĐOẠN {k} [{s.get('heading', '')}]: {s.get('narration', '')}")
+    rows.append(f"KẾT: {plan.get('outro', '')}")
+    return "\n".join(rows)
+
+
+ADVISE_PROMPT = """Bạn là bot cố vấn video dài của kênh YouTube "Smart Penguin Insights" (giáo dục tài chính cho người mới và Gen Z
+Việt, hoạt hình chim cánh cụt kể chuyện, giọng AI, kênh nhỏ). Đạo diễn sắp gửi kịch bản này cho Trọng duyệt.
+
+SỔ TAY CỦA BẠN (thuật toán, hành vi người xem, luật Trọng duyệt, mẫu thành công, kết quả kênh). Chấm đúng theo sổ tay:
+{playbook}
+
+KẾT QUẢ CỬA LUẬT CỨNG (máy soát):
+{checks}
+
+KỊCH BẢN (dài khoảng {minutes} phút):
+{script}
+{board}
+Chấm 6 tiêu chí, thang 10:
+ hook_30s: 30 giây đầu có kết quả hoặc nghịch lý có số, lời hứa rõ, khớp tiêu đề + bìa.
+ cau_hoi_lon: có 1 câu hỏi lớn hoặc quyết định trung tâm kéo tới cuối, các đoạn nối theo nhân quả.
+ cau_noi: mỗi đoạn kết bằng câu nối kéo sang đoạn sau, không tóm tắt, không câu bài học.
+ do_dai: độ dài hợp (mục tiêu 8 đến 12 phút), không câu đệm, mỗi câu mang 1 điều mới.
+ tieu_de_bia: tiêu đề + chữ bìa tạo câu đố buộc phải bấm, đúng khung trong sổ tay.
+ cum_chu_de: thuộc cụm chủ đề đang có tín hiệu, có chỗ nối sang video khác của kênh.
+Chỉ ra việc sửa CỤ THỂ (câu nào, sửa thành gì). Không bịa số liệu mới, không thêm nguồn, không dấu gạch dài, không giọng phòng thủ.
+Viết 3 cặp tiêu đề + chữ bìa khác kiểu nhau để Trọng thử A/B (tiêu đề dưới 70 ký tự, ngắn, ghép với bìa thành câu đố, không lặp
+chữ trên bìa; bìa: 1 con số lớn tối đa 12 ký tự + 1 dòng nhỏ tối đa 24 ký tự). Video clone thì cặp 1 giữ bản dịch tiêu đề gốc.
+Gợi ý 3 chủ đề video dài kế tiếp trong cùng cụm. Trả DUY NHẤT JSON tiếng Việt:
+{{"scores": {{"hook_30s": 0, "cau_hoi_lon": 0, "cau_noi": 0, "do_dai": 0, "tieu_de_bia": 0, "cum_chu_de": 0}},
+ "sua": ["việc sửa cụ thể"], "ab": [{{"title": "...", "bia_lon": "...", "bia_nho": "...", "vi_sao": "..."}}],
+ "chu_de_ke_tiep": ["..."], "nhan_xet": "2 câu"}}"""
+
+
+def advise(plan: dict, board: list[dict] | None = None, ask=None) -> dict:
+    ask = ask or _ask_gemini
+    checks = check_plan(plan)
+    bl = board_issues(plan, board) if board else []
+    prompt = ADVISE_PROMPT.format(
+        playbook=playbook(), checks="\n".join(f"[{l}] {m}" for l, m in checks) or "(sạch)",
+        minutes=round(est_seconds(plan) / 60, 1), script=_script_listing(plan),
+        board=("\nNHỊP BẢNG PHÂN CẢNH (máy soát):\n" + "\n".join(bl) + "\n") if bl else "")
+    rv = ask(prompt) or {}
+    sc = rv.get("scores") or {}
+    vals = [float(v) for v in sc.values() if isinstance(v, (int, float))]
+    rv["score"] = round(sum(vals) / len(vals), 1) if vals else 0.0
+    rv["checks"] = [{"muc": l, "loi": m} for l, m in checks]
+    rv["board"] = bl
+    rv["pass"] = (rv["score"] >= PASS and float(sc.get("hook_30s", 0) or 0) >= PASS
+                  and not any(l == LOI for l, _ in checks))
+    return rv
+
+
+# ---------------------------------------------------------------- measure: đo video dài sau 48 giờ và 7 ngày
+
+WINDOWS = {"48h": (44, 68), "7d": (162, 186)}   # cửa 24 giờ, workflow chạy mỗi ngày nên mỗi video được đo đúng 1 lần mỗi mốc
+
+
+def _secs(iso: str) -> int:
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    return (int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)) if m else 0
+
+
+def intro_at(curve: list[tuple[float, float]], secs: float, at: float = 30.0) -> float | None:
+    """Tỷ lệ người còn xem ở giây `at` từ đường giữ chân [(tỷ lệ thời lượng 0..1, audienceWatchRatio)]."""
+    if not curve or secs <= 0:
+        return None
+    r = min(1.0, at / secs)
+    return round(min(curve, key=lambda p: abs(p[0] - r))[1], 3)
+
+
+def flags(x: dict) -> list[str]:
+    out = []
+    if x.get("intro30") is not None and x["intro30"] < INTRO_OK:
+        out.append(f"30 giây đầu chỉ giữ {round(x['intro30'] * 100)}%: xem lại hook và độ khớp với tiêu đề, bìa")
+    if x.get("avg_pct") is not None and x["avg_pct"] < AVG_OK:
+        out.append(f"xem trung bình {x['avg_pct']}%: đoạn giữa rơi, soát câu nối và đoạn dài không đổi hình")
+    tr = x.get("traffic") or {}
+    tot = sum(tr.values())
+    if tot >= 30:
+        rec = (tr.get("SUBSCRIBER", 0) + tr.get("RELATED_VIDEO", 0) + tr.get("YT_OTHER_PAGE", 0)) / tot
+        browse = tr.get("SUBSCRIBER", 0) / tot
+        if rec < 0.4:
+            out.append(f"Trang chủ + Đề xuất chỉ {round(rec * 100)}% lượt xem: YouTube chưa đẩy, xem lại tiêu đề, bìa và cụm chủ đề")
+        x["browse_suggested"] = round(rec, 2)
+        x["browse"] = round(browse, 2)
+    return out
+
+
+def measure(ids: list[str] | None = None, now: datetime | None = None) -> list[dict]:
+    """Video dài (trên 3 phút) đăng 44 đến 68 giờ (mốc 48h) hoặc 162 đến 186 giờ (mốc 7d) trước, hoặc theo ids.
+    Lấy lượt xem, lượt xem thật, % xem trung bình, đăng ký mới, % còn xem sau 30 giây, nguồn view. CTR API không trả."""
+    import requests
+    import social_upload as SU
+    H = {"Authorization": f"Bearer {SU._yt_token()}"}
+    now = now or datetime.now(timezone.utc)
+    pick_all = bool(ids)
+    if not ids:
+        ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"},
+                          headers=H, timeout=60).json()["items"][0]
+        up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+        items = requests.get("https://www.googleapis.com/youtube/v3/playlistItems",
+                             params={"part": "contentDetails", "playlistId": up, "maxResults": 50}, headers=H, timeout=60).json()
+        ids = [i["contentDetails"]["videoId"] for i in items.get("items", [])]
+    if not ids:
+        return []
+    vs = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "snippet,statistics,contentDetails,status",
+                      "id": ",".join(ids[:50])}, headers=H, timeout=60).json().get("items", [])
+    rows = []
+    for v in vs:
+        if v.get("status", {}).get("privacyStatus") != "public":
+            continue
+        secs = _secs(v["contentDetails"]["duration"])
+        if secs <= 180:
+            continue
+        pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
+        age = (now - pub).total_seconds() / 3600
+        mark = next((k for k, (a, b) in WINDOWS.items() if a <= age <= b), None)
+        if not mark and not pick_all:
+            continue
+        rows.append({"id": v["id"], "title": v["snippet"]["title"], "seconds": secs, "hours": round(age),
+                     "mark": mark or f"{round(age / 24, 1)}d", "views": int(v.get("statistics", {}).get("viewCount", 0)),
+                     "published": v["snippet"]["publishedAt"]})
+    if not rows:
+        return []
+    base = {"ids": "channel==MINE", "startDate": (now - timedelta(days=30)).strftime("%Y-%m-%d"), "endDate": now.strftime("%Y-%m-%d")}
+    url = "https://youtubeanalytics.googleapis.com/v2/reports"
+    r = requests.get(url, headers=H, timeout=60, params={**base, "dimensions": "video",
+                     "filters": "video==" + ",".join(x["id"] for x in rows),
+                     "metrics": "views,engagedViews,averageViewDuration,averageViewPercentage,subscribersGained"})
+    if not r.ok:
+        for x in rows:
+            x["note"] = f"chưa có quyền YouTube Analytics ({r.status_code}): chỉ có lượt xem công khai"
+        return rows
+    got = {row[0]: row for row in r.json().get("rows", [])}
+    for x in rows:
+        g = got.get(x["id"])
+        if g:
+            x.update({"an_views": g[1], "engaged": g[2], "avg_sec": g[3], "avg_pct": round(g[4], 1), "subs": g[5]})
+        rc = requests.get(url, headers=H, timeout=60, params={**base, "dimensions": "elapsedVideoTimeRatio",
+                          "filters": f"video=={x['id']}", "metrics": "audienceWatchRatio"})
+        if rc.ok:
+            x["intro30"] = intro_at([(float(a), float(b)) for a, b in rc.json().get("rows", [])], x["seconds"])
+        rt = requests.get(url, headers=H, timeout=60, params={**base, "dimensions": "insightTrafficSourceType",
+                          "filters": f"video=={x['id']}", "metrics": "views"})
+        if rt.ok:
+            x["traffic"] = {a: int(b) for a, b in rt.json().get("rows", [])}
+        x["flags"] = flags(x)
+    return rows
+
+
+def save_results(rows: list[dict]) -> None:
+    db = _db()
+    own = db.setdefault("own", {})
+    keep = ("title", "seconds", "views", "engaged", "avg_sec", "avg_pct", "subs", "intro30", "traffic", "browse_suggested", "flags")
+    for x in rows:
+        if "avg_pct" in x or "intro30" in x:
+            own.setdefault(x["id"], {})[x["mark"]] = {k: x[k] for k in keep if k in x}
+    _save_db(db)
+
+
+def report(rows: list[dict]) -> str:
+    if not rows:
+        return "🎬 Bot cố vấn video dài: không có video dài nào tới mốc 48 giờ hay 7 ngày hôm nay."
+    out = ["🎬 Bot cố vấn video dài: đo sau khi đăng"]
+    for x in rows:
+        if "avg_pct" in x:
+            intro = f", còn {round(x['intro30'] * 100)}% sau 30 giây" if x.get("intro30") is not None else ""
+            src = f", Trang chủ + Đề xuất {round(x['browse_suggested'] * 100)}%" if "browse_suggested" in x else ""
+            out.append(f"• [{x['mark']}] {x['title'][:60]}: {x['views']} view, xem trung bình {x['avg_pct']}% "
+                       f"({round(x['avg_sec'] / 60, 1)} phút){intro}{src}, +{x.get('subs', 0)} đăng ký")
+            out += [f"   ⚠️ {f}" for f in x.get("flags", [])]
+        else:
+            out.append(f"• [{x['mark']}] {x['title'][:60]}: {x['views']} view ({x.get('note', 'chưa có số liệu sâu')})")
+    out.append(f"Mốc: còn từ {round(INTRO_OK * 100)}% sau 30 giây và xem trung bình từ {AVG_OK:.0f}% là ổn. Tỷ lệ bấm (CTR) "
+               "YouTube API không trả: xem trong Studio.")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- research: tự xem video dài thành công rồi đúc kết
+
+QUERIES = [  # xoay vòng 3 truy vấn mỗi lần (search.list tốn 100 đơn vị quota YouTube mỗi lần)
+    ("tỷ phú giàu như thế nào", "VN", "vi", 50000), ("câu chuyện doanh nhân thành công", "VN", "vi", 50000),
+    ("kinh doanh nhỏ hay đi làm thuê", "VN", "vi", 50000), ("tài chính cá nhân người trẻ", "VN", "vi", 50000),
+    ("bí quyết làm giàu", "VN", "vi", 50000), ("đế chế tỷ đô sụp đổ", "VN", "vi", 50000),
+    ("how billionaire built empire", "US", "en", 300000), ("company rise and fall documentary", "US", "en", 300000),
+    ("personal finance explained animated", "US", "en", 300000), ("warren buffett story", "US", "en", 300000),
+]
+
+WATCH_PROMPT = """Bạn là nhà nghiên cứu video dài YouTube. Đây là {sec} giây đầu của 1 video dài đã đạt {views} lượt xem
+(gấp {outlier} lần số người đăng ký kênh {channel}). Tiêu đề: "{title}". Dài {minutes} phút. Mô tả và mục lục:
+{desc}
+
+Mổ xẻ vì sao nó được bấm và giữ người xem. Trả DUY NHẤT JSON tiếng Việt, không dấu gạch dài:
+{{"tieu_de_khung": "khung tiêu đề (vd tên lớn + động từ + con số, biến X thành Y, không ai biết, câu hỏi...)",
+ "hook_loi": "nguyên văn 1 đến 2 câu đầu", "giay_toi_loi_hua": 0, "mo_kieu": "kết quả trước | nghịch lý | câu hỏi | cảnh hành động | khác",
+ "nhip_hinh": "bao lâu đổi hình 1 lần, kiểu hình", "cau_truc": "khung video từ mục lục và đoạn đầu: câu hỏi lớn là gì, các nhịp",
+ "cau_noi": "cách họ kéo người xem sang đoạn sau", "vi_sao_thang": "2 đến 3 ý, gắn thuật toán và hành vi người xem",
+ "ap_dung": "1 đến 2 ý kênh Smart Penguin Insights (hoạt hình chim cánh cụt, giọng AI, tiếng Việt) áp dụng được"}}"""
+
+SYNTH_PROMPT = """Bạn là bot cố vấn video dài của kênh Smart Penguin Insights. Đây là sổ tay hiện tại:
+{playbook}
+
+Ghi chú mới từ các video dài thành công vừa xem (JSON):
+{notes}
+
+Kết quả video dài của chính kênh đo sau 48 giờ và 7 ngày (avg_pct = % xem trung bình, intro30 = tỷ lệ còn xem sau 30 giây,
+traffic = lượt xem theo nguồn: SUBSCRIBER là Trang chủ/đăng ký, RELATED_VIDEO là Đề xuất, YT_SEARCH là Tìm kiếm):
+{own}
+
+1. Viết lại ĐÚNG 2 mục cuối của sổ tay, giữ nguyên tên mục:
+"## 4. Mẫu rút từ video dài thành công cùng phân khúc (bot research cập nhật)" và
+"## 5. Kết quả video dài của kênh (bot measure cập nhật)".
+Đúc kết thành NGUYÊN TẮC dùng được khi viết kịch bản, tiêu đề, bìa và bảng phân cảnh, mỗi nguyên tắc kèm 1 đến 2 ví dụ thật (tên kênh,
+số view); giữ mẫu cũ còn đúng, bỏ mẫu bị dữ liệu mới bác bỏ. Mục 5 nói rõ video nào của kênh thắng, thua và vì sao, 2 đến 4 bài học.
+2. Viết 3 lời khuyên cho Trọng tuần này: cụ thể, làm được ngay ở video dài kế tiếp, mỗi lời 1 đến 2 câu, dựa trên số liệu trên.
+Tổng 2 mục dưới 5.000 ký tự, tiếng Việt dễ hiểu, gạch đầu dòng, không dấu gạch dài, không bịa số liệu.
+Không đề xuất đổi luật Trọng đã duyệt ở mục 3: thấy luật nên đổi thì ghi vào lời khuyên để Trọng quyết.
+Trả DUY NHẤT JSON: {{"muc_4_5": "markdown 2 mục, bắt đầu bằng ## 4.", "loi_khuyen": ["...", "...", "..."]}}"""
+
+
+def find_winners(n: int = 4, days: int = 120, tok: str | None = None) -> list[dict]:
+    """Tìm video dài (4 đến 20 phút) cùng phân khúc có view vượt xa số người đăng ký kênh, chưa xem lần nào."""
+    import requests
+    import social_upload as SU
+    H = {"Authorization": f"Bearer {tok or SU._yt_token()}"}
+    seen = _db().get("seen", {})
+    week = datetime.now(timezone.utc).isocalendar()[1]
+    qs = [QUERIES[(week * 3 + i) % len(QUERIES)] for i in range(3)]
+    after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cands: dict[str, dict] = {}
+    for q, region, lang, min_views in qs:
+        r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, timeout=60, params={
+            "part": "snippet", "q": q, "type": "video", "videoDuration": "medium", "order": "viewCount", "maxResults": 15,
+            "publishedAfter": after, "regionCode": region, "relevanceLanguage": lang})
+        if not r.ok:
+            print("   tìm video dài lỗi:", r.status_code, r.text[:160]); continue
+        ids = [i["id"]["videoId"] for i in r.json().get("items", []) if i["id"].get("videoId") not in seen]
+        if not ids:
+            continue
+        vs = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=H, timeout=60, params={
+            "part": "snippet,statistics,contentDetails", "id": ",".join(ids)}).json().get("items", [])
+        chs = {v["snippet"]["channelId"] for v in vs}
+        subs = {}
+        if chs:
+            cr = requests.get("https://www.googleapis.com/youtube/v3/channels", headers=H, timeout=60,
+                              params={"part": "statistics", "id": ",".join(chs)}).json().get("items", [])
+            subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount", 0) or 0) for c in cr}
+        for v in vs:
+            secs = _secs(v["contentDetails"]["duration"])
+            views = int(v.get("statistics", {}).get("viewCount", 0))
+            sub = max(subs.get(v["snippet"]["channelId"], 0), 1000)
+            if 240 <= secs <= 1500 and views >= min_views:
+                cands[v["id"]] = {"id": v["id"], "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
+                                  "views": views, "seconds": secs, "outlier": round(views / sub, 1), "q": q,
+                                  "desc": (v["snippet"].get("description") or "")[:1500]}
+    return sorted(cands.values(), key=lambda x: (-x["outlier"], -x["views"]))[:n]
+
+
+def update_playbook(new45: str) -> bool:
+    """Thay mục 4 và 5, giữ nguyên mục 1 đến 3. Bỏ qua nếu bản mới sai khung, quá dài hoặc có gạch dài."""
+    new45 = (new45 or "").strip()
+    if not new45.startswith("## 4.") or "## 5." not in new45 or len(new45) > 7000 or re.search("[\u2013\u2014]", new45):
+        print("   bản đúc kết mới không đúng khung, giữ sổ tay cũ")
+        return False
+    pb = playbook()
+    head = pb.split("\n## 4.")[0].rstrip() if "\n## 4." in pb else pb.rstrip()
+    PLAYBOOK.write_text(head + "\n\n" + new45 + "\n", encoding="utf-8")
+    return True
+
+
+def research(n: int = 4, watch=None, ask=None, find=None) -> tuple[list[dict], bool, list[str]]:
+    """Xem n video dài thành công mới, đúc kết lại mục 4, 5, viết 3 lời khuyên. Trả (ghi chú, đã cập nhật sổ tay, lời khuyên)."""
+    watch, ask, find = watch or _gemini_video, ask or _ask_gemini, find or find_winners
+    db = _db()
+    notes = []
+    for c in find(n):
+        try:
+            note = watch(f"https://www.youtube.com/watch?v={c['id']}", WATCH_PROMPT.format(
+                sec=150, views=c["views"], outlier=c.get("outlier", "?"), channel=c["channel"], title=c["title"],
+                minutes=round(c["seconds"] / 60, 1), desc=c.get("desc", "")[:1200]))
+        except Exception as ex:
+            print(f"   không xem được {c['id']}: {str(ex)[:120]}"); continue
+        notes.append({**{k: c[k] for k in ("title", "channel", "views", "seconds") if k in c},
+                      "outlier": c.get("outlier"), **(note or {})})
+        db.setdefault("seen", {})[c["id"]] = {"title": c["title"], "channel": c["channel"], "views": c["views"],
+                                              "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+    _save_db(db)
+    if not notes and not db.get("own"):
+        return notes, False, []
+    rv = ask(SYNTH_PROMPT.format(playbook=playbook(), notes=json.dumps(notes, ensure_ascii=False, indent=1),
+                                 own=json.dumps(db.get("own", {}), ensure_ascii=False, indent=1))) or {}
+    tips = [str(t) for t in (rv.get("loi_khuyen") or [])][:3]
+    return notes, update_playbook(rv.get("muc_4_5", "")), tips
+
+
+# ---------------------------------------------------------------- dòng lệnh
+
+def _print_checks(res: list[tuple[str, str]]) -> None:
+    for lvl, msg in res:
+        print(f"[{lvl}] {msg}")
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description="Bot cố vấn video dài")
+    sp = p.add_subparsers(dest="cmd", required=True)
+    for name, hp in (("check", "cửa luật cứng cho kịch bản (và bảng phân cảnh)"), ("advise", "Gemini chấm + 3 cặp tiêu đề, bìa")):
+        x = sp.add_parser(name, help=hp)
+        g = x.add_mutually_exclusive_group(required=True)
+        g.add_argument("--script"); g.add_argument("--draft")
+        x.add_argument("--board"); x.add_argument("--clone", action="store_true")
+        if name == "advise":
+            x.add_argument("--out"); x.add_argument("--telegram", action="store_true")
+    x = sp.add_parser("measure", help="đo video dài sau 48 giờ và 7 ngày")
+    x.add_argument("--ids"); x.add_argument("--telegram", action="store_true")
+    x = sp.add_parser("research", help="xem video dài thành công, đúc kết sổ tay, 3 lời khuyên")
+    x.add_argument("--n", type=int, default=4); x.add_argument("--telegram", action="store_true")
+    a = p.parse_args(argv)
+
+    def send(msg: str) -> None:
+        print(msg)
+        if getattr(a, "telegram", False):
+            import insight_publish as PB
+            PB.tg_text(msg)
+
+    if a.cmd == "measure":
+        rows = measure(a.ids.split(",") if a.ids else None)
+        save_results(rows)
+        send(report(rows))
+        return 0
+    if a.cmd == "research":
+        notes, updated, tips = research(a.n)
+        lines = [f"🔎 Bot cố vấn video dài đã xem {len(notes)} video dài thành công cùng phân khúc"
+                 + (", sổ tay đã cập nhật." if updated else ", sổ tay giữ nguyên.")]
+        lines += [f"• {x['title'][:60]} ({x['channel']}, {x['views']:,} view): {str(x.get('vi_sao_thang', ''))[:140]}" for x in notes]
+        if tips:
+            lines += ["", "3 lời khuyên cho video dài tuần này:"] + [f"{k}. {t}" for k, t in enumerate(tips, 1)]
+        send("\n".join(lines))
+        return 0
+
+    plan = load(a.script, a.draft)
+    if a.clone:
+        plan["clone"] = True
+    board = None
+    if a.board:
+        import board_long as BL
+        board = BL.load_board(a.board)
+    if a.cmd == "check":
+        res = check_plan(plan)
+        _print_checks(res)
+        for w in (board_issues(plan, board) if board else []):
+            print(f"[{CB}] nhịp: {w}")
+        print(f"Dài khoảng {est_seconds(plan) / 60:.1f} phút. " + ("QUA CỬA" if not any(l == LOI for l, _ in res) else "CHƯA QUA CỬA"))
+        return 1 if any(l == LOI for l, _ in res) else 0
+    rv = advise(plan, board)
+    print(json.dumps(rv, ensure_ascii=False, indent=1))
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(rv, ensure_ascii=False, indent=1), encoding="utf-8")
+    if a.telegram:
+        ab = "\n".join(f"{k}. {x.get('title', '')} | bìa: {x.get('bia_lon', '')} / {x.get('bia_nho', '')}"
+                       for k, x in enumerate(rv.get("ab") or [], 1))
+        import insight_publish as PB
+        PB.tg_text(f"🎬 Cố vấn video dài: {plan.get('title', '')}\nĐiểm {rv['score']}/10, "
+                   f"{'ĐẠT' if rv['pass'] else 'CHƯA ĐẠT'}.\nSửa:\n" + "\n".join(f"• {s}" for s in (rv.get("sua") or [])[:6])
+                   + (f"\n3 cặp tiêu đề + bìa để thử A/B:\n{ab}" if ab else ""))
+    return 0 if rv["pass"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

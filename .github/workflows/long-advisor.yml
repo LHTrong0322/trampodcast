@@ -1,0 +1,89 @@
+name: Bot cố vấn video dài (chấm kịch bản, đo sau 48 giờ và 7 ngày, research video thành công)
+# Trọng 25/12 "Áp dụng cả 9": bot cố vấn video dài hiểu thuật toán, hành vi người xem, tự research video dài thành công để
+# đúc kết, cho lời khuyên cho đạo diễn và cho Trọng theo thời gian. Cùng khung với short-advisor.yml.
+# Chỉ ĐỌC số liệu + ghi sổ tay scripts/long-advisor/ + gửi Telegram. Không đăng, không đổi lịch, không sửa video nào.
+#   Hằng ngày 9:30 sáng VN: đo video dài tới mốc 48 giờ hoặc 7 ngày (YouTube Analytics), ghi research.json.
+#   Chủ nhật 10:30 sáng VN: xem 4 video dài thành công mới cùng phân khúc, đúc kết lại mục 4, 5, gửi Trọng 3 lời khuyên.
+#   Bấm tay mode=advise + script (hoặc draft): Gemini chấm kịch bản theo sổ tay, gửi 3 cặp tiêu đề + bìa để thử A/B.
+# Quay lại: xoá file này (không workflow nào khác phụ thuộc).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "measure (đo), research (xem video thành công, đúc kết, 3 lời khuyên) hoặc advise (chấm 1 kịch bản)"
+        required: true
+        default: "measure"
+      script:
+        description: "advise: kịch bản JSON (scripts/<tên>-approved.json) hoặc nháp .md; measure: id video cách nhau dấu phẩy"
+        required: false
+        default: ""
+      board:
+        description: "advise: bảng phân cảnh boards/<tên>.py (không bắt buộc)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "30 2 * * *"   # 9:30 sáng VN: đo
+    - cron: "30 3 * * 0"   # 10:30 sáng Chủ nhật VN: research
+
+permissions:
+  contents: write
+
+concurrency:
+  group: long-advisor
+  cancel-in-progress: false
+
+jobs:
+  advisor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
+      GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+      GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+      GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+      GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+      GEMINI_API_KEY6: ${{ secrets.GEMINI_API_KEY6 }}
+      GEMINI_API_KEY7: ${{ secrets.GEMINI_API_KEY7 }}
+      GEMINI_API_KEY8: ${{ secrets.GEMINI_API_KEY8 }}
+      IN_MODE: ${{ inputs.mode }}
+      IN_SCRIPT: ${{ inputs.script }}
+      IN_BOARD: ${{ inputs.board }}
+      CRON: ${{ github.event.schedule }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests feedparser pyyaml beautifulsoup4 pillow numpy
+      - name: Chạy bot cố vấn video dài
+        run: |
+          MODE="${IN_MODE:-measure}"
+          [ "$CRON" = "30 3 * * 0" ] && MODE=research
+          if [ "$MODE" = "research" ]; then
+            python long_advisor.py research --n 4 --telegram
+          elif [ "$MODE" = "advise" ]; then
+            [ -n "$IN_SCRIPT" ] || { echo "Thiếu input script"; exit 1; }
+            case "$IN_SCRIPT" in *.md) SRC=(--draft "$IN_SCRIPT");; *) SRC=(--script "$IN_SCRIPT");; esac
+            BRD=(); [ -n "$IN_BOARD" ] && BRD=(--board "$IN_BOARD")
+            python long_advisor.py check "${SRC[@]}" "${BRD[@]}" || true
+            python long_advisor.py advise "${SRC[@]}" "${BRD[@]}" --telegram || true
+          elif [ -n "$IN_SCRIPT" ]; then
+            python long_advisor.py measure --ids "$IN_SCRIPT" --telegram
+          else
+            python long_advisor.py measure --telegram
+          fi
+      - name: Lưu sổ tay + kết quả đo
+        if: ${{ inputs.mode != 'advise' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/long-advisor/ || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Bot cố vấn video dài: cập nhật sổ tay, kết quả đo"
+          for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git fetch -q origin main && git rebase -q origin/main || exit 1; done

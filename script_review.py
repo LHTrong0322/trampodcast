@@ -201,6 +201,9 @@ def review(draft: str, source: str = "", lessons: str = "", fmt: str = "") -> di
     short = fmt == "short" or (not fmt and is_short(draft))
     import qc_vidu   # Trọng 07/12: ví dụ kịch bản Trọng đã chê (qc/qc_script.md)
     prompt = (RUBRIC_SHORT if short else RUBRIC).format(draft=draft, source=source or "(không có)", lessons=lessons or "(chưa có)")
+    adv = [] if short else advisor_checks(draft)
+    if not short:
+        prompt += advisor_block(adv)
     rv = run_claude(prompt + qc_vidu.block("qc_script", "Đoạn kịch bản"))
     sc = rv.get("scores") or {}
     if sc and not rv.get("score"):
@@ -216,8 +219,42 @@ def review(draft: str, source: str = "", lessons: str = "", fmt: str = "") -> di
             rv["pass"] = False
     except (TypeError, ValueError):
         pass
+    if adv:   # Trọng 25/12: còn LỖI ở cửa luật cứng của bot cố vấn video dài thì chưa gửi Trọng
+        rv["co_van_dai"] = [{"muc": l, "loi": m} for l, m in adv]
+        lo = [m for l, m in adv if l == "LỖI"]
+        if lo:
+            rv["pass"] = False
+            rv["fixes"] = [f"[cố vấn video dài] {m}" for m in lo] + list(rv.get("fixes") or [])
     rv["format"] = "short" if short else "long"
     return rv
+
+
+def advisor_checks(draft: str) -> list:
+    """Cửa luật cứng của bot cố vấn video dài (long_advisor.py, Trọng duyệt 25/12) trên nháp .md hoặc JSON."""
+    try:
+        import long_advisor as LA
+        try:
+            plan = json.loads(draft)
+            if not isinstance(plan, dict):
+                raise ValueError
+        except ValueError:
+            plan = LA.parse_draft(draft)
+        return LA.check_plan(plan)
+    except Exception as ex:
+        print("bỏ qua cửa cố vấn video dài:", str(ex)[:120])
+        return []
+
+
+def advisor_block(adv: list) -> str:
+    """Thêm sổ tay bot cố vấn video dài vào lời chấm: chấm theo luật Trọng duyệt 25/12 và mẫu video thành công."""
+    try:
+        import long_advisor as LA
+        pb = LA.playbook()
+    except Exception:
+        return ""
+    checks = "\n".join(f"[{l}] {m}" for l, m in adv) or "(sạch)"
+    return ("\n\nSỔ TAY BOT CỐ VẤN VIDEO DÀI (Trọng duyệt 25/12: chấm hook, cấu trúc, câu nối, độ dài, tiêu đề theo đúng sổ tay này):\n"
+            f"{pb}\n\nCỬA LUẬT CỨNG ĐÃ SOÁT (LỖI nào cũng phải nằm trong fixes):\n{checks}\n")
 
 
 if __name__ == "__main__":

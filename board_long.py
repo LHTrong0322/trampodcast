@@ -723,6 +723,15 @@ def main(argv: list[str]) -> int:
             print("CẢNH BÁO giọng:", w)
     except Exception as ex:
         print("CẢNH BÁO: soát câu đọc bỏ qua:", str(ex)[:120])
+    try:   # Trọng 25/12: bot cố vấn video dài soát nhịp bảng phân cảnh và kịch bản (không chặn dựng: kịch bản đã duyệt)
+        import long_advisor as LA
+        for w in LA.board_issues(plan, board):
+            print("CỐ VẤN nhịp:", w)
+        for lvl, m in LA.check_plan(plan):
+            if lvl != "GỢI Ý":
+                print(f"CỐ VẤN ({lvl.lower()}):", m)
+    except Exception as ex:
+        print("CẢNH BÁO: cố vấn video dài bỏ qua:", str(ex)[:120])
     if argv[0] == "check":
         print(f"{len(board)} cảnh, {len(err)} lỗi")
         return 1 if err else 0

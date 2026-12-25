@@ -21,6 +21,10 @@ Các mục dưới đây chỉ áp dụng cho phiên code có Trọng (sửa cod
 - Cắt Short (Trọng 25/12): bot cố vấn Short `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/playbook.md` (thuật toán,
   hành vi người xem, mẫu Short thành công, kết quả kênh). Đọc trọn sổ tay trước khi chọn đoạn; plan `"v": 2` phải qua
   `python short_advisor.py check` 0 LỖI. Chi tiết: `QUY-TRINH-CHUNG.md` Bước 7 "BOT CỐ VẤN SHORT".
+- Video dài (Trọng 25/12): bot cố vấn video dài `long_advisor.py` + sổ tay `scripts/long-advisor/playbook.md` (thuật toán, hành vi
+  người xem, 9 luật Trọng duyệt, mẫu video dài thành công, kết quả kênh). Đọc trọn sổ tay trước khi viết kịch bản, bảng phân cảnh,
+  tiêu đề + bìa; nháp phải qua `python3 long_advisor.py check --draft ...` 0 LỖI trước khi gửi Trọng.
+  Chi tiết: `QUY-TRINH-CHUNG.md` mục 3 "BOT CỐ VẤN VIDEO DÀI".
 - Lịch sử quyết định cũ nằm ở `HANDOFF.md`: đọc khi cần bối cảnh.
 
 ## 2. Quy trình code: bộ agent-skills (addyosmani/agent-skills)
