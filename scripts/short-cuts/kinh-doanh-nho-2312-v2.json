@@ -1,0 +1,184 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "kinh",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 25/12/2026, chờ Trọng duyệt, chưa đăng.",
+ "shorts": [
+  {
+   "slug": "lai-31-trieu-com-suon",
+   "title": "BÁN CƠM LÃI\\n31 TRIỆU THÁNG",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     0,
+     3
+    ]
+   ],
+   "payoff": "Kinh doanh nhỏ có thể mang lại dòng tiền ổn định hơn cả kỹ sư.",
+   "why": "Mở bằng nghịch lý con số thực tế tại Việt Nam: Bà bán cơm (31tr) vs Kỹ sư (20tr).",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L1.69:240",
+    "white": "VỐN 15 TRIỆU",
+    "yellow": "LÃI 31 TRIỆU/THÁNG",
+    "label": "LÃI KHỦNG"
+   }
+  },
+  {
+   "slug": "mot-gio-300k-hay-90k",
+   "title": "MỘT GIỜ 300K\\nHAY 90K?",
+   "hook_type": "doi_dau",
+   "lines": [
+    [
+     30,
+     36
+    ]
+   ],
+   "payoff": "Giá trị giờ làm việc của người làm chủ cao gấp 3 lần làm thuê.",
+   "why": "So sánh trực diện hiệu suất làm việc tính theo giờ, đánh thẳng vào tâm lý Gen Z thích làm ít hưởng nhiều.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 8,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L140.8:240",
+    "white": "LÀM THUÊ 90K/H",
+    "yellow": "BÁN CƠM 300K/H",
+    "label": "SO SÁNH"
+   }
+  },
+  {
+   "slug": "3-nam-khinh-30-nam-tu-do",
+   "title": "3 NĂM KHINH\\n30 NĂM TỰ DO",
+   "hook_type": "ket_qua_truoc",
+   "lines": [
+    [
+     52,
+     54
+    ]
+   ],
+   "payoff": "Đánh đổi sĩ diện ngắn hạn lấy sự tự chủ tài chính dài hạn.",
+   "why": "Mở bằng mâu thuẫn xã hội (hàng xóm xì xào) và kết thúc bằng sự đảo ngược vị thế.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 9,
+    "ba_nhip": 9,
+    "hinh_dong": 8,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L271.41:240",
+    "white": "HÀNG XÓM KHINH",
+    "yellow": "30 NĂM TỰ DO",
+    "label": "CÚ SỐC"
+   }
+  },
+  {
+   "slug": "email-sa-thai-5-gio",
+   "title": "EMAIL SA THẢI\\nLÚC 5 GIỜ CHIỀU",
+   "hook_type": "ket_qua_truoc",
+   "lines": [
+    [
+     78,
+     83
+    ]
+   ],
+   "payoff": "Khi bạn sở hữu tài sản, không ai có quyền đóng cửa tương lai của bạn.",
+   "why": "Cold open bằng nỗi sợ lớn nhất của dân văn phòng (email sa thải) để dẫn vào bài học về tài sản.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 10,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    82,
+    82
+   ],
+   "cover": {
+    "frame": "L453.24:240",
+    "white": "PHIẾU LƯƠNG = 0",
+    "yellow": "TÀI SẢN TỰ CHI TRẢ",
+    "label": "SA THẢI"
+   }
+  },
+  {
+   "slug": "luong-dung-tru-bao-lau",
+   "title": "MAI MẤT VIỆC\\nTRỤ ĐƯỢC MẤY TUẦN?",
+   "hook_type": "goi_nguoi_xem",
+   "lines": [
+    [
+     88,
+     90
+    ]
+   ],
+   "payoff": "Hãy bắt đầu bán thử thứ gì đó ngay hôm nay thay vì chỉ suy nghĩ.",
+   "why": "Câu hỏi trực diện gây lo âu, ép người xem phải suy nghĩ về tình trạng tài chính cá nhân.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 10,
+    "ba_nhip": 8,
+    "hinh_dong": 8,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L507.7:240",
+    "white": "NẾU MAI MẤT VIỆC",
+    "yellow": "TRỤ ĐƯỢC BAO LÂU?",
+    "label": "CẢNH BÁO"
+   }
+  },
+  {
+   "slug": "cuon-so-3-ty-8",
+   "title": "CUỐN SỔ TIẾT KIỆM\\n3 TỶ 8",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     73,
+     77
+    ]
+   ],
+   "payoff": "Tài sản thật sự là thứ vẫn kiếm ra tiền ngay cả khi bạn vắng mặt.",
+   "why": "Cold open bằng cảnh nhân vật nghỉ ngơi vẫn có tiền, sau đó chứng minh bằng con số tích lũy khổng lồ.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    76,
+    76
+   ],
+   "cover": {
+    "frame": "L415.31:240",
+    "white": "10 NĂM BÁN CƠM",
+    "yellow": "CÓ 3 TỶ 800 TRIỆU",
+    "label": "BÍ MẬT"
+   }
+  }
+ ]
+}
