@@ -2,7 +2,7 @@
  "v": 2,
  "layout": "fill",
  "prefix": "anthropic",
- "_ghi_chu": "Bot cố vấn Short đề xuất 25/12/2026, chờ Trọng duyệt, chưa đăng.",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 25/12, Trọng duyệt cắt đúng plan này (25/12 16:26). Chờ Trọng duyệt Short, CHƯA đăng.",
  "shorts": [
   {
    "slug": "ipo-ky-luc-anthropic",
@@ -117,5 +117,6 @@
     "label": "BẢN LĨNH"
    }
   }
- ]
+ ],
+ "src_subs": true
 }

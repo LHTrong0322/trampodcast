@@ -41,9 +41,11 @@ def test_cua_cho_qua_cau_mo_tot():
 def test_cua_bat_trung_cau_dung_giua_y_va_thieu_khoa_v2():
     B = A[:5] + [{"i": 5, "start": 25, "end": 29.7, "text": "và thế là cụ"}]
     rep = SA.check_plan({"v": 2, "shorts": [{"slug": "a", "title": "T", "lines": [[0, 5]]},
-                                           _sh([[4, 4]])]}, B)
+                                           _sh([[3, 4]]), _sh([[0, 0]], story=True)]}, B)
     msgs = " | ".join(m for _k, _l, m in rep)
-    assert "dừng giữa ý" in msgs and "hook_type" in msgs and "payoff" in msgs and "trùng" in msgs
+    assert "dừng giữa ý" in msgs and "hook_type" in msgs and "payoff" in msgs
+    assert any(l == "LỖI" and "trùng" in m for _k, l, m in rep)          # trùng 9 giây lời: 2 Short cùng nội dung
+    assert any(l == "CẢNH BÁO" and "câu dẫn" in m for _k, l, m in rep)   # 1 câu dẫn 4,7 giây dùng lại: được
 
 
 def test_cua_do_dai():

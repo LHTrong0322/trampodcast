@@ -2,11 +2,11 @@
  "v": 2,
  "layout": "fill",
  "prefix": "kinh",
- "_ghi_chu": "Bot cố vấn Short đề xuất 25/12/2026, chờ Trọng duyệt, chưa đăng.",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 25/12, Trọng duyệt cắt đúng plan này (25/12 16:26). Chờ Trọng duyệt Short, CHƯA đăng.",
  "shorts": [
   {
    "slug": "lai-31-trieu-com-suon",
-   "title": "BÁN CƠM LÃI\\n31 TRIỆU THÁNG",
+   "title": "BÁN CƠM LÃI\\N31 TRIỆU THÁNG",
    "hook_type": "so_nguoc_doi",
    "lines": [
     [
@@ -34,7 +34,7 @@
   },
   {
    "slug": "mot-gio-300k-hay-90k",
-   "title": "MỘT GIỜ 300K\\nHAY 90K?",
+   "title": "MỘT GIỜ 300K\\NHAY 90K?",
    "hook_type": "doi_dau",
    "lines": [
     [
@@ -62,7 +62,7 @@
   },
   {
    "slug": "3-nam-khinh-30-nam-tu-do",
-   "title": "3 NĂM KHINH\\n30 NĂM TỰ DO",
+   "title": "3 NĂM KHINH\\N30 NĂM TỰ DO",
    "hook_type": "ket_qua_truoc",
    "lines": [
     [
@@ -90,7 +90,7 @@
   },
   {
    "slug": "email-sa-thai-5-gio",
-   "title": "EMAIL SA THẢI\\nLÚC 5 GIỜ CHIỀU",
+   "title": "EMAIL SA THẢI\\NLÚC 5 GIỜ CHIỀU",
    "hook_type": "ket_qua_truoc",
    "lines": [
     [
@@ -122,7 +122,7 @@
   },
   {
    "slug": "luong-dung-tru-bao-lau",
-   "title": "MAI MẤT VIỆC\\nTRỤ ĐƯỢC MẤY TUẦN?",
+   "title": "MAI MẤT VIỆC\\NTRỤ ĐƯỢC MẤY TUẦN?",
    "hook_type": "goi_nguoi_xem",
    "lines": [
     [
@@ -150,7 +150,7 @@
   },
   {
    "slug": "cuon-so-3-ty-8",
-   "title": "CUỐN SỔ TIẾT KIỆM\\n3 TỶ 8",
+   "title": "CUỐN SỔ TIẾT KIỆM\\N3 TỶ 8",
    "hook_type": "so_nguoc_doi",
    "lines": [
     [

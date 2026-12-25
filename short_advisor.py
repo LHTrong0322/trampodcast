@@ -96,6 +96,7 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
     if len(shorts) > MAX_SHORTS:
         out.append((0, "CẢNH BÁO", f"{len(shorts)} Short, nhiều hơn {MAX_SHORTS}: chỉ giữ đoạn thật sự mạnh"))
     used: dict[int, int] = {}
+    shared: dict[tuple[int, int], float] = {}
     for k, sh in enumerate(shorts, 1):
         try:
             rs = _ranges(sh)
@@ -106,9 +107,23 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
             out.append((k, "LỖI", f"khoảng câu không có trong align: {bad or 'trống'}")); continue
         for a, b in rs:
             for i in range(a, b + 1):
-                if i in used and used[i] != k:
-                    out.append((k, "LỖI", f"câu {i} trùng với Short {used[i]}")); break
-                used[i] = k
+                if i in used and used[i] != k:   # 1 câu dẫn ngắn (giới thiệu nhân vật) dùng lại ở nhiều Short thì được
+                    key = (used[i], k)
+                    shared[key] = shared.get(key, 0.0) + (A[i]["end"] - A[i]["start"])
+                else:
+                    used[i] = k
+    for (k0, k1), sec in shared.items():
+        if sec > 6.0:
+            out.append((k1, "LỖI", f"trùng {sec:.0f} giây lời với Short {k0}: mỗi Short phải là 1 nội dung riêng"))
+        else:
+            out.append((k1, "CẢNH BÁO", f"dùng lại {sec:.0f} giây câu dẫn của Short {k0} (được, nếu chỉ để giới thiệu nhân vật)"))
+    for k, sh in enumerate(shorts, 1):
+        try:
+            rs = _ranges(sh)
+        except (TypeError, ValueError, IndexError):
+            continue
+        if not rs or any(r[0] > r[1] or r[0] < 0 or r[1] >= len(A) for r in rs):
+            continue
         first = _text(A, plan, rs[0][0])
         if WEAK_OPEN.match(first + " "):
             out.append((k, "LỖI", f"câu mở cần ngữ cảnh, người lướt feed sẽ vuốt đi: \"{first[:60]}\" "
@@ -212,6 +227,17 @@ def _ask_gemini(prompt: str) -> dict:
     return HB._gemini_ask(prompt)
 
 
+def norm_title(t: str) -> str:
+    """Chữ tiêu đề trên khung: 2 dòng in hoa, xuống dòng bằng \\N (Gemini hay trả "\\n" hoặc 1 dòng)."""
+    t = re.sub(r"\\+[nN]|\n", r"\\N", str(t or "")).strip().upper()
+    if "\\N" not in t:
+        w = t.split()
+        if len(w) >= 4:
+            best = min(range(1, len(w)), key=lambda k: abs(len(" ".join(w[:k])) - len(" ".join(w[k:]))))
+            t = " ".join(w[:best]) + "\\N" + " ".join(w[best:])
+    return t
+
+
 def _cover_frame(A: list[dict], spec: dict | None, sh: dict) -> object:
     """Khung bìa: giữa câu mở (sau khi tính cold_open), lấy thẳng từ video dài, cắt 4:3 quanh nhân vật nếu biết vị trí."""
     a = _ranges(sh)[0][0]
@@ -247,7 +273,7 @@ def advise(A: list[dict], tag: str, spec: dict | None = None, chapters: str = ""
             if low:
                 log.append(f"{c.get('slug')}: bỏ vì bot tự chấm dưới {PASS:.0f} ở {', '.join(low)}"); continue
             sh = {"slug": re.sub(r"[^a-z0-9-]+", "-", str(c.get("slug", "short")).lower()).strip("-")[:48] or "short",
-                  "title": str(c.get("title", "")).replace("\\\\N", "\\N").strip(),
+                  "title": norm_title(c.get("title", "")),
                   "hook_type": c.get("hook_type"), "lines": c.get("lines") or [], "payoff": str(c.get("payoff", "")).strip(),
                   "why": str(c.get("why", "")).strip(), "scores": sc, "part": "", "next": ""}
             if c.get("cold_open"):
