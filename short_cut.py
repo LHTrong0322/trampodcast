@@ -395,38 +395,39 @@ def ts(t: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-FILL_TEXT_KEEP = 0.75   # chữ trên hình (chip, số, thẻ) phải nằm trọn trong khung cắt; không thì đặt trọn khung 16:9
-
-
-def shot_focus(sh: dict, boxes: list[dict], W: float = 1920, H: float = 1080) -> tuple[str, float]:
-    """Bố cục fill (Trọng 25/12): cảnh có nhân vật/đồ vật/chữ gọn trong bề ngang khung cắt dọc thì cắt quanh chúng
-    ("crop", tâm x 0..1). Cảnh bảng chữ (board), cảnh video, thẻ chương, hoặc nội dung trải rộng hơn khung cắt thì
-    đặt trọn khung 16:9 ("fit"). Dùng toạ độ trong rig-spec.json nên không đoán từ ảnh."""
-    if sh.get("kind") in ("board", "video") or sh.get("bg"):
-        return ("fit", 0.5)
+def shot_focus(sh: dict, boxes: list[dict], W: float = 1920, H: float = 1080) -> tuple[str, float, float]:
+    """Bố cục fill (Trọng 25/12): mỗi cảnh phóng sát nhất có thể mà KHÔNG cắt mất nhân vật, đồ vật, chữ trên hình.
+    Trả (cách đặt, tâm x 0..1, bề ngang cửa sổ cắt / bề ngang khung gốc):
+      "crop": nội dung gọn trong khung dọc 1080x1350 (cửa sổ cao trọn khung gốc): hình lấp kín vùng 70% màn hình;
+      "zoom": nội dung rộng hơn: cắt cửa sổ vừa ôm nội dung (cao trọn khung gốc), phóng lên bề ngang 1080, nền mờ trên dưới;
+      "fit":  cảnh video, thẻ chương, hoặc nội dung trải gần hết bề ngang: đặt trọn khung 16:9.
+    Dùng toạ độ chars, props, mg trong rig-spec.json (cách bảng tay của board_kit), không đoán từ ảnh."""
+    if sh.get("kind") == "video" or sh.get("bg"):
+        return ("fit", 0.5, 1.0)
     cw = H * FILL_W / FILL_H
     s0 = float(sh.get("start", 0)); s1 = s0 + float(sh.get("dur", 0))
-    spans, texts = [], []
+    spans = []
     for c in sh.get("chars", []) or []:
-        cx, w = float(c.get("x", 0.5)) * W, float(c.get("h", 0.8)) * H * 0.62
+        cx, w = float(c.get("x", 0.5)) * W, float(c.get("h", 0.8)) * H * 0.7
         spans.append((cx - w / 2, cx + w / 2))
     for pr in sh.get("props", []) or []:
         cx, w = float(pr.get("x", 0.5)) * W, float(pr.get("h", 0.4)) * H * 0.8
         spans.append((cx - w / 2, cx + w / 2))
     for bx in boxes:
         if bx["t0"] < s1 - 0.05 and bx["t1"] > s0 + 0.05:
-            x0, _y0, x1, _y1 = bx["box"]
-            if x1 - x0 > cw * FILL_TEXT_KEEP + cw * 0.25:   # chữ dài hơn khung cắt: phải đặt trọn
-                return ("fit", 0.5)
-            texts.append((x0, x1))
-    allx = spans + texts
-    if not allx:
+            spans.append((bx["box"][0], bx["box"][2]))
+    if not spans:
+        if sh.get("kind") == "board":
+            return ("fit", 0.5, 1.0)
         px = (sh.get("push") or {}).get("x")
-        return ("crop", float(px) if px is not None else 0.5)
-    lo, hi = min(a for a, _ in allx), max(b for _, b in allx)
-    if hi - lo <= cw * 1.04:
-        return ("crop", min(1.0, max(0.0, (lo + hi) / 2 / W)))
-    return ("fit", 0.5)
+        return ("crop", float(px) if px is not None else 0.5, cw / W)
+    lo, hi = max(0.0, min(a for a, _ in spans)), min(W, max(b for _, b in spans))
+    pad = 0.035 * W
+    win = max(cw, hi - lo + 2 * pad)
+    if win >= 0.95 * W:
+        return ("fit", 0.5, 1.0)
+    mid = min(W - win / 2, max(win / 2, (lo + hi) / 2))
+    return ("crop" if win <= cw * 1.001 else "zoom", mid / W, win / W)
 
 
 class Cutter:
@@ -479,24 +480,24 @@ class Cutter:
         return [(a, b)] + rest
 
     # ---- bố cục fill: chia từng đoạn theo cảnh của rig-spec, mỗi cảnh cắt dọc quanh nội dung hoặc đặt trọn khung ----
-    def shot_focus(self, sh: dict) -> tuple[str, float]:
-        """Trả về ("crop", tâm x 0..1) hoặc ("fit", 0.5) cho 1 cảnh của rig-spec."""
+    def shot_focus(self, sh: dict) -> tuple[str, float, float]:
         return shot_focus(sh, self.boxes, self.vw, self.vh)
 
-    def pieces(self, vstart: float, dur: float, force: float | None = None) -> list[tuple[float, float, str, float]]:
-        """Các khúc (giây trong đoạn, tính từ 0) kèm cách đặt hình. force: tâm x cố định do người viết plan chọn."""
+    def pieces(self, vstart: float, dur: float, force: float | None = None) -> list[tuple]:
+        """Các khúc (giây trong đoạn, tính từ 0) kèm (cách đặt, tâm x, bề ngang cửa sổ). force: tâm x cố định do plan chọn."""
+        cwf = (self.vh * FILL_W / FILL_H) / self.vw
         if force is not None:
-            return [(0.0, dur, "crop", float(force))]
+            return [(0.0, dur, "crop", float(force), cwf)]
         out = []
         for shot in self.spec.get("shots", []):
             s0 = float(shot.get("start", 0)); s1 = s0 + float(shot.get("dur", 0))
             a, b = max(s0, vstart), min(s1, vstart + dur)
             if b - a <= 0.001:
                 continue
-            mode, cx = self.shot_focus(shot)
-            out.append([a - vstart, b - vstart, mode, cx])
+            mode, cx, wf = self.shot_focus(shot)
+            out.append([a - vstart, b - vstart, mode, cx, wf])
         if not out:
-            return [(0.0, dur, "fit", 0.5)]
+            return [(0.0, dur, "fit", 0.5, 1.0)]
         out[0][0], out[-1][1] = 0.0, dur
         for i in range(1, len(out)):   # lấp khe giữa 2 cảnh (nếu có) bằng cảnh trước
             out[i][0] = out[i - 1][1]
@@ -505,7 +506,7 @@ class Cutter:
         merged = [out[0]]
         for p in out[1:]:   # gộp cảnh liền nhau cùng cách đặt, cùng tâm; khúc quá ngắn (<0,25 giây) nhập vào khúc trước
             q = merged[-1]
-            if (p[2] == q[2] and abs(p[3] - q[3]) < 0.03) or p[1] - p[0] < 0.25:
+            if (p[2] == q[2] and abs(p[3] - q[3]) < 0.03 and abs(p[4] - q[4]) < 0.03) or p[1] - p[0] < 0.25:
                 q[1] = p[1]
             else:
                 merged.append(p)
@@ -515,14 +516,15 @@ class Cutter:
         """Filtergraph biến 1 đoạn video 16:9 thành khung 1080x1350 theo từng khúc, ra nhãn [v{n}]."""
         P = len(pcs)
         fc = f"[{src_label}]trim=duration={dur:.3f},setpts=PTS-STARTPTS,split={P}" + "".join(f"[s{n}_{i}]" for i in range(P)) + ";"
-        cw_frac = (self.vh * FILL_W / FILL_H) / self.vw
-        for i, (t0, t1, mode, cx) in enumerate(pcs):
+        for i, (t0, t1, mode, cx, wf) in enumerate(pcs):
             head = f"[s{n}_{i}]trim=start={t0:.3f}:end={t1:.3f},setpts=PTS-STARTPTS"
+            xf = min(1.0, max(0.0, (cx - wf / 2) / max(1e-6, 1 - wf))) if wf < 0.999 else 0.0
             if mode == "crop":
-                xf = min(1.0, max(0.0, (cx - cw_frac / 2) / max(1e-6, 1 - cw_frac)))
                 fc += (f"{head},crop=w=ih*{FILL_W}/{FILL_H}:h=ih:x=(iw-ih*{FILL_W}/{FILL_H})*{xf:.4f}:y=0,"
                        f"scale={FILL_W}:{FILL_H}:flags=lanczos,setsar=1[q{n}_{i}];")
-            else:
+            else:   # zoom (cửa sổ vừa ôm nội dung) hoặc fit (trọn khung): phóng lên bề ngang 1080, nền mờ trên dưới
+                if mode == "zoom":
+                    head += f",crop=w=iw*{wf:.4f}:h=ih:x=(iw-iw*{wf:.4f})*{xf:.4f}:y=0"
                 fc += (f"{head},split[fa{n}_{i}][fb{n}_{i}];"
                        f"[fa{n}_{i}]scale={FILL_W}:{FILL_H}:force_original_aspect_ratio=increase,crop={FILL_W}:{FILL_H},"
                        f"boxblur=28:2,eq=brightness=-0.28:saturation=0.8[fg{n}_{i}];"
@@ -589,7 +591,7 @@ class Cutter:
             d = e - s
             if self.layout == "fill":
                 pcs = self.pieces(self.vid.get(a, s), d, sh.get("focus"))
-                layout_log += [(round(t0, 1), m, round(cx, 2)) for t0, _t1, m, cx in pcs]
+                layout_log += [(round(t0, 1), m, round(cx, 2), round(wf, 2)) for t0, _t1, m, cx, wf in pcs]
                 fc += self.fill_filter(f"{vin[n]}:v", n, d, pcs)
             else:
                 fc += f"[{vin[n]}:v]trim=duration={d:.3f},setpts=PTS-STARTPTS[v{n}];"

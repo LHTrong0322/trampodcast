@@ -258,8 +258,8 @@ def _cover_frame(A: list[dict], spec: dict | None, sh: dict) -> object:
         for shot in spec.get("shots", []):
             s0 = float(shot.get("start", 0))
             if s0 <= t < s0 + float(shot.get("dur", 0)):
-                mode, cx = SC.shot_focus(shot, boxes, float(spec.get("width", 1920)), float(spec.get("height", 1080)))
-                if mode == "crop":
+                mode, cx, _wf = SC.shot_focus(shot, boxes, float(spec.get("width", 1920)), float(spec.get("height", 1080)))
+                if mode != "fit":
                     x = int(min(1920 - 1440, max(0, cx * 1920 - 720)))
                 break
     return f"L{t}:{x}"

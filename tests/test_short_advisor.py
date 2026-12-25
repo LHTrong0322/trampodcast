@@ -71,11 +71,15 @@ def test_cold_open_dua_cau_chot_len_dau_khong_lap():
 
 def test_shot_focus_canh_nhan_vat_va_bang_chu():
     scene = {"start": 0, "dur": 4, "kind": "scene", "chars": [{"x": 0.7, "h": 0.8}]}
-    mode, cx = SC.shot_focus(scene, [])
-    assert mode == "crop" and 0.6 < cx < 0.8
-    assert SC.shot_focus({"start": 0, "dur": 3, "kind": "board"}, []) == ("fit", 0.5)
+    mode, cx, wf = SC.shot_focus(scene, [])
+    assert mode == "crop" and 0.6 < cx < 0.8 and wf == pytest.approx(0.45)
+    assert SC.shot_focus({"start": 0, "dur": 3, "kind": "board"}, []) == ("fit", 0.5, 1.0)
     two = {"start": 0, "dur": 4, "kind": "scene", "chars": [{"x": 0.15, "h": 0.8}, {"x": 0.85, "h": 0.8}]}
-    assert SC.shot_focus(two, [])[0] == "fit"   # 2 nhân vật 2 mép: cắt dọc sẽ mất 1 người
+    assert SC.shot_focus(two, [])[0] == "fit"   # 2 nhân vật 2 mép: phóng sẽ mất 1 người
+    # bảng: nhân vật + đồ vật + chữ trải 2/3 khung: phóng vừa ôm nội dung, không cắt chữ
+    board = {"start": 0, "dur": 4, "kind": "board", "chars": [{"x": 0.8, "h": 0.74}], "props": [{"x": 0.36, "h": 0.46}]}
+    mode, cx, wf = SC.shot_focus(board, [])
+    assert mode == "zoom" and 0.45 < wf < 0.95
 
 
 def test_phu_de_to_mau_so_va_khong_tach_so_khoi_don_vi():
@@ -140,7 +144,7 @@ def test_cat_that_bo_cuc_fill(tmp_path):
     plan = {"v": 2, "prefix": "t", "shorts": [_sh([[0, 1]], cold_open=[1, 1])]}
     c = SC.Cutter(src, AA, plan, brand, tmp_path / "out", spec=spec)
     r = c.make(1, plan["shorts"][0])
-    assert r["layout"] == "fill" and [p[1] for p in r["pieces"]] == ["fit", "crop"]   # câu chốt (bảng) lên trước
+    assert r["layout"] == "fill" and [p[1] for p in r["pieces"]] == ["fit", "crop"]   # câu chốt (bảng trống) lên trước
     out = tmp_path / "out" / r["file"]
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                      "stream=width,height", "-of", "csv=p=0", str(out)]).decode().strip()
