@@ -1,0 +1,5602 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "music_seed": 54,
+ "music_level": 0.6,
+ "duration": 532.43,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 4.0,
+   "kind": "scene",
+   "line": "Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.1
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 31,
+     "x": 0.26,
+     "y": 0.2,
+     "dur": 1.2,
+     "suffix": " triệu/tháng",
+     "label": "lãi xe cơm",
+     "panel": true,
+     "size": 72,
+     "color": "#2E9D5B",
+     "t": 2.0
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 4.0,
+   "dur": 5.3,
+   "kind": "board",
+   "line": "Cậu kỹ sư ăn cơm của bà mỗi sáng lương 20 triệu, mất việc là trụ được đúng 6 tuần.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.16,
+     "y": 1.03,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.83
+    },
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.86,
+     "y": 1.03,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.83
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 31,
+     "x": 0.4,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "bà Ba",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 4.3
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 20,
+     "x": 0.62,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "lương kỹ sư",
+     "panel": true,
+     "size": 80,
+     "t": 5.84
+    },
+    {
+     "type": "stamp",
+     "text": "MẤT VIỆC: 6 TUẦN",
+     "x": 0.51,
+     "y": 0.76,
+     "size": 54,
+     "color": "#D64545",
+     "t": 6.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 9.3,
+   "dur": 3.26,
+   "kind": "board",
+   "line": "Bà làm được một phép tính mà người làm công không bao giờ làm được.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 2.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "PHÉP TÍNH",
+     "x": 0.38,
+     "y": 0.32,
+     "size": 84,
+     "color": "#2E9D5B",
+     "t": 9.6
+    },
+    {
+     "type": "chip",
+     "text": "Người làm công không làm được",
+     "x": 0.38,
+     "y": 0.56,
+     "color": "#D64545",
+     "size": 50,
+     "t": 10.74
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 12.56,
+   "dur": 5.22,
+   "kind": "board",
+   "line": "Hết video bạn sẽ có phép tính đó, và lộ trình từ một xe cơm tới tự do thật sự.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 3.29
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Một xe cơm",
+     "x": 0.36,
+     "y": 0.3,
+     "size": 56,
+     "t": 15.4
+    },
+    {
+     "type": "arrow",
+     "a": [
+      0.36,
+      0.38
+     ],
+     "b": [
+      0.36,
+      0.56
+     ],
+     "dur": 0.8,
+     "t": 16.26
+    },
+    {
+     "type": "stamp",
+     "text": "TỰ DO THẬT SỰ",
+     "x": 0.36,
+     "y": 0.66,
+     "size": 72,
+     "color": "#2E9D5B",
+     "t": 16.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 17.78,
+   "dur": 4.98,
+   "kind": "video",
+   "line": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "video": "assets/brand/intro-phu-thuy-B-16x9.mp4"
+  },
+  {
+   "start": 22.76,
+   "dur": 3.04,
+   "kind": "scene",
+   "line": "5 giờ sáng, bà Ba đã nướng sườn.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.6,
+     "y": 1.03,
+     "h": 0.94,
+     "rig": true,
+     "anim": "up",
+     "seed": 4.75
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "5:00",
+     "x": 0.2,
+     "y": 0.18,
+     "size": 96,
+     "color": "#1C1A2E",
+     "t": 23.06
+    },
+    {
+     "type": "chip",
+     "text": "Ai cũng nghĩ bà vất vả",
+     "x": 0.24,
+     "y": 0.34,
+     "size": 46,
+     "t": 25.5
+    }
+   ],
+   "push": {
+    "x": 0.6,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 25.8,
+   "dur": 2.78,
+   "kind": "scene",
+   "line": "Công nhân đi ca ngang qua, ai cũng nghĩ bà vất vả.",
+   "set": "assets/kit/sets_wide/set_kdn_factory_shift_entrance.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.88,
+     "rig": true,
+     "anim": "up",
+     "seed": 5.48
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ai cũng nghĩ bà vất vả",
+     "x": 0.28,
+     "y": 0.14,
+     "t": 27.1
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 28.58,
+   "dur": 4.72,
+   "kind": "scene",
+   "line": "Họ không biết 9 giờ sáng bà đã dọn hàng, chiều ra công viên tập thể dục với hội chị em,",
+   "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_exercise_peach.png",
+     "x": 0.6,
+     "y": 1.03,
+     "h": 0.92,
+     "rig": true,
+     "anim": "up",
+     "t": 30.88,
+     "seed": 6.21
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "9:00",
+     "x": 0.2,
+     "y": 0.18,
+     "size": 96,
+     "color": "#2E9D5B",
+     "t": 28.88
+    },
+    {
+     "type": "chip",
+     "text": "Dọn hàng, cả ngày là của bà",
+     "x": 0.26,
+     "y": 0.34,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 30.88
+    }
+   ],
+   "push": {
+    "x": 0.6,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 33.3,
+   "dur": 3.84,
+   "kind": "board",
+   "line": "và trong cuốn sổ của bà là một con số cả khu trọ chưa ai đoán được.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_notebook_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 6.94
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_ba_notebook.png",
+     "x": 0.36,
+     "y": 0.58,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "?",
+     "x": 0.36,
+     "y": 0.18,
+     "size": 110,
+     "color": "#1C1A2E",
+     "t": 33.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 37.14,
+   "dur": 4.86,
+   "kind": "scene",
+   "line": "Năm năm trước, bà Ba còn là công nhân may trong chính khu công nghiệp đó, lương 7 triệu.",
+   "set": "assets/kit/sets_wide/set_kdn_garment_factory_floor.jpg",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_punch_time_clock.png",
+     "x": 0.7,
+     "y": 0.6,
+     "h": 0.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Công nhân may",
+     "x": 0.28,
+     "y": 0.14,
+     "size": 52,
+     "t": 37.44
+    },
+    {
+     "type": "chip",
+     "text": "Lương 7 triệu",
+     "x": 0.28,
+     "y": 0.27,
+     "size": 52,
+     "t": 40.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 42.0,
+   "dur": 3.0,
+   "kind": "board",
+   "line": "Giờ bà kiếm hơn cả cậu kỹ sư lương 20 triệu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.16,
+     "y": 1.03,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 8.4
+    },
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.86,
+     "y": 1.03,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 8.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 7,
+     "x": 0.4,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "hồi đi may",
+     "panel": true,
+     "size": 80,
+     "t": 42.3
+    },
+    {
+     "type": "counter",
+     "from": 7,
+     "to": 31,
+     "x": 0.62,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "bây giờ",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 42.3
+    },
+    {
+     "type": "chip",
+     "text": "Hơn lương kỹ sư 20 triệu",
+     "x": 0.51,
+     "y": 0.74,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 43.7
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 45.0,
+   "dur": 4.76,
+   "kind": "board",
+   "line": "Bà làm được nhờ 3 đòn bẩy mà người đi làm thuê cả đời không chạm tới được.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 9.13
+    }
+   ],
+   "mg": [
+    {
+     "type": "cards",
+     "n": 3,
+     "label": "đòn bẩy",
+     "x": 0.38,
+     "y": 0.4,
+     "t": 45.3
+    },
+    {
+     "type": "chip",
+     "text": "Người làm thuê không chạm tới được",
+     "x": 0.38,
+     "y": 0.72,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 48.08
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 49.76,
+   "dur": 5.82,
+   "kind": "board",
+   "line": "Thực trạng: cả nhà đang sống bằng đúng 1 nguồn thu nhập duy nhất",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 1/5",
+     "title": "Thực trạng: cả nhà sống bằng đúng 1 nguồn thu nhập",
+     "part": 1,
+     "total": 5,
+     "t": 49.91
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 55.58,
+   "dur": 3.74,
+   "kind": "scene",
+   "line": "Bắt đầu với cậu kỹ sư. Lương 20 triệu, nghe cũng ổn.",
+   "set": "assets/kit/sets_wide/set_kdn_tech_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.62,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 10.59
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lương 20 triệu",
+     "x": 0.24,
+     "y": 0.16,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 56.76
+    }
+   ],
+   "push": {
+    "x": 0.62,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 59.32,
+   "dur": 10.72,
+   "kind": "board",
+   "line": "Góp căn chung cư 9 triệu. Ăn uống, xăng xe, tiền học của con 9 triệu. Cuối tháng còn đúng 2 triệu, với điều kiện không ai ốm, xe không hỏng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 11.32
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Góp nhà 9 triệu",
+     "x": 0.36,
+     "y": 0.2,
+     "size": 52,
+     "color": "#D64545",
+     "t": 59.62
+    },
+    {
+     "type": "chip",
+     "text": "Ăn, xăng, học phí con 9 triệu",
+     "x": 0.36,
+     "y": 0.35,
+     "size": 46,
+     "color": "#D64545",
+     "t": 61.14
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2,
+     "x": 0.36,
+     "y": 0.62,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "còn lại, nếu không ai ốm",
+     "panel": true,
+     "size": 90,
+     "t": 65.58
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 70.04,
+   "dur": 3.44,
+   "kind": "board",
+   "line": "Cả nhà sống bằng đúng 1 nguồn thu nhập duy nhất: phiếu lương.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 12.05
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_family_one_leg_chair.png",
+     "x": 0.38,
+     "y": 0.56,
+     "h": 0.62
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "1 nguồn thu nhập duy nhất",
+     "x": 0.38,
+     "y": 0.1,
+     "size": 50,
+     "t": 71.2
+    },
+    {
+     "type": "chip",
+     "text": "= phiếu lương",
+     "x": 0.38,
+     "y": 0.9,
+     "color": "#D64545",
+     "size": 48,
+     "t": 72.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   },
+   "grade": [
+    {
+     "t": 70.04,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 72.64,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 73.04,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 73.48,
+   "dur": 5.3,
+   "kind": "board",
+   "line": "Rồi 5 giờ chiều thứ Sáu, email từ HR: công ty tái cấu trúc.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 12.78
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_phone_layoff_email.png",
+     "x": 0.36,
+     "y": 0.55,
+     "h": 0.5,
+     "t": 75.7
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Công ty tái cấu trúc",
+     "x": 0.36,
+     "y": 0.1,
+     "color": "#D64545",
+     "t": 77.62
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   },
+   "grade": [
+    {
+     "t": 73.48,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 77.1,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 77.5,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 78.78,
+   "dur": 5.36,
+   "kind": "scene",
+   "line": "Tuần đầu, cậu sửa CV. Tuần thứ tư, gửi 30 chỗ, chưa ai trả lời.",
+   "set": "assets/kit/sets_wide/set_kdn_rented_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.62,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 13.51
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_cv_stack.png",
+     "x": 0.22,
+     "y": 0.66,
+     "h": 0.3,
+     "t": 81.96
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tuần 1",
+     "x": 0.24,
+     "y": 0.14,
+     "size": 50,
+     "t": 79.08
+    },
+    {
+     "type": "chip",
+     "text": "Tuần 4: 30 hồ sơ, 0 trả lời",
+     "x": 0.24,
+     "y": 0.26,
+     "size": 44,
+     "t": 81.16
+    }
+   ],
+   "push": {
+    "x": 0.62,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 84.14,
+   "dur": 4.58,
+   "kind": "board",
+   "line": "Tuần thứ sáu, tiền góp nhà tới hạn, cậu mở app vay tiêu dùng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 14.24
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_house_loan_envelope.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mở app vay tiêu dùng",
+     "x": 0.36,
+     "y": 0.12,
+     "color": "#D64545",
+     "t": 87.46
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   },
+   "grade": [
+    {
+     "t": 84.14,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 85.58,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 85.98,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 88.72,
+   "dur": 3.28,
+   "kind": "board",
+   "line": "Cậu không lười. Cậu chỉ có đúng 1 nguồn thu nhập duy nhất.",
+   "chars": [
+    {
+     "src": "assets/mascot/sad.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/sad_mouth.png",
+     "seed": 14.97
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_family_one_leg_chair.png",
+     "x": 0.38,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chỉ có 1 nguồn thu nhập duy nhất",
+     "x": 0.38,
+     "y": 0.1,
+     "color": "#D64545",
+     "size": 48,
+     "t": 90.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   },
+   "grade": [
+    {
+     "t": 88.72,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 88.84,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 89.24,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 92.0,
+   "dur": 5.1,
+   "kind": "board",
+   "line": "Còn nếu không bị cắt? Lương tăng 8 đến 10% một năm là đẹp.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_up.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 15.7
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10,
+     "x": 0.38,
+     "y": 0.46,
+     "dur": 1.2,
+     "prefix": "+8 đến ",
+     "suffix": "%",
+     "label": "tăng lương một năm là đẹp",
+     "panel": true,
+     "size": 90,
+     "t": 94.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 97.1,
+   "dur": 3.15,
+   "kind": "board",
+   "line": "Giá nhà, học phí, giá chợ còn chạy nhanh hơn.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_down.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/chart_down_mouth.png",
+     "seed": 16.43
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_tube_house.png",
+     "x": 0.22,
+     "y": 0.58,
+     "h": 0.3
+    },
+    {
+     "src": "assets/kit/props/prop_kdn_rising_groceries.png",
+     "x": 0.52,
+     "y": 0.58,
+     "h": 0.32
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chi phí chạy nhanh hơn",
+     "x": 0.36,
+     "y": 0.12,
+     "color": "#D64545",
+     "t": 97.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 100.25,
+   "dur": 3.51,
+   "kind": "board",
+   "line": "Cày thêm giờ, lương nhích lên, tiêu cũng nhích theo.",
+   "chars": [
+    {
+     "src": "assets/mascot/sweat.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 17.16
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_pay_and_spend_rising.png",
+     "x": 0.38,
+     "y": 0.56,
+     "h": 0.54
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tiêu cũng nhích theo",
+     "x": 0.38,
+     "y": 0.1,
+     "color": "#D64545",
+     "t": 102.44
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 103.76,
+   "dur": 4.98,
+   "kind": "board",
+   "line": "Đi làm 10 năm, mệt hơn, già hơn, mà nhìn lại vẫn giậm chân tại chỗ.",
+   "chars": [
+    {
+     "src": "assets/mascot/facepalm.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/facepalm_mouth.png",
+     "seed": 17.89
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_stomping_in_place.png",
+     "x": 0.38,
+     "y": 0.6,
+     "h": 0.7
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "GIẬM CHÂN TẠI CHỖ",
+     "x": 0.38,
+     "y": 0.13,
+     "size": 60,
+     "color": "#D64545",
+     "t": 107.55
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   },
+   "grade": [
+    {
+     "t": 103.76,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 103.88,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 104.28,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 108.74,
+   "dur": 8.0,
+   "kind": "board",
+   "line": "Và cái trần đó do người khác đặt. Lương bao nhiêu, nghỉ ngày nào, con ốm có được ở nhà không, sếp quyết.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 18.62
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_boss_puppet_paycheck.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lương, ngày nghỉ, con ốm",
+     "x": 0.36,
+     "y": 0.1,
+     "size": 48,
+     "t": 111.18
+    },
+    {
+     "type": "stamp",
+     "text": "SẾP QUYẾT",
+     "x": 0.36,
+     "y": 0.84,
+     "size": 56,
+     "color": "#D64545",
+     "t": 115.33
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 116.74,
+   "dur": 7.38,
+   "kind": "scene",
+   "line": "Bà Ba thì khác. Người kinh doanh tự đặt trần cho mình, và tự đẩy cái trần đó lên bất cứ khi nào muốn.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.66,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 19.35
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Người kinh doanh tự đặt trần",
+     "x": 0.28,
+     "y": 0.14,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 119.28
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 124.12,
+   "dur": 3.58,
+   "kind": "board",
+   "line": "Lối ra: bài toán của bà Ba",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 2/5",
+     "title": "Lối ra: bài toán của bà Ba",
+     "part": 2,
+     "total": 5,
+     "t": 124.27
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 127.7,
+   "dur": 3.92,
+   "kind": "board",
+   "line": "Mở cuốn sổ của bà Ba ra. Vốn ban đầu 15 triệu:",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_notebook_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 20.81
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_ba_notebook.png",
+     "x": 0.36,
+     "y": 0.6,
+     "h": 0.44
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 15,
+     "x": 0.36,
+     "y": 0.16,
+     "dur": 1.2,
+     "suffix": " triệu vốn",
+     "label": "vốn ban đầu",
+     "panel": true,
+     "size": 72,
+     "t": 129.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 131.62,
+   "dur": 3.72,
+   "kind": "board",
+   "line": "xe đẩy, bếp than, nồi cơm lớn, 30 cái ghế nhựa.",
+   "chars": [
+    {
+     "src": "assets/mascot/clipboard.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 21.54
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Xe đẩy",
+     "x": 0.32,
+     "y": 0.22,
+     "size": 50,
+     "t": 131.92
+    },
+    {
+     "type": "chip",
+     "text": "Bếp than",
+     "x": 0.32,
+     "y": 0.36,
+     "size": 50,
+     "t": 132.5
+    },
+    {
+     "type": "chip",
+     "text": "Nồi cơm lớn",
+     "x": 0.32,
+     "y": 0.5,
+     "size": 50,
+     "t": 133.12
+    },
+    {
+     "type": "chip",
+     "text": "30 ghế nhựa",
+     "x": 0.32,
+     "y": 0.64,
+     "size": 50,
+     "t": 134.1
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 135.34,
+   "dur": 2.74,
+   "kind": "board",
+   "line": "Không mặt bằng, không bảng hiệu, không vay ai đồng nào.",
+   "chars": [
+    {
+     "src": "assets/mascot/cool.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/cool_mouth.png",
+     "seed": 22.27
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không mặt bằng, không bảng hiệu",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 50,
+     "t": 135.64
+    },
+    {
+     "type": "stamp",
+     "text": "0Đ VAY",
+     "x": 0.38,
+     "y": 0.56,
+     "size": 100,
+     "color": "#2E9D5B",
+     "t": 137.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 138.08,
+   "dur": 5.43,
+   "kind": "scene",
+   "line": "Mỗi sáng bà bán 120 phần, 30 nghìn một phần: 3 triệu 6.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 23.0
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "120 phần x 30K",
+     "x": 0.26,
+     "y": 0.14,
+     "size": 52,
+     "t": 138.38
+    },
+    {
+     "type": "chip",
+     "text": "= 3,6 triệu",
+     "x": 0.26,
+     "y": 0.27,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 142.2
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 143.51,
+   "dur": 11.25,
+   "kind": "board",
+   "line": "Trừ sườn, gạo, rau, nước mắm 2 triệu. Trừ than, ga, hộp xốp 150 nghìn. Trả cô phụ 250 nghìn. Còn 1 triệu 2 mỗi ngày.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 23.73
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nguyên liệu: 2 triệu",
+     "x": 0.36,
+     "y": 0.18,
+     "size": 48,
+     "color": "#D64545",
+     "t": 143.81
+    },
+    {
+     "type": "chip",
+     "text": "Than, ga, hộp: 150K",
+     "x": 0.36,
+     "y": 0.31,
+     "size": 48,
+     "color": "#D64545",
+     "t": 147.27
+    },
+    {
+     "type": "chip",
+     "text": "Cô phụ: 250K",
+     "x": 0.36,
+     "y": 0.44,
+     "size": 48,
+     "color": "#D64545",
+     "t": 150.75
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1.2,
+     "x": 0.36,
+     "y": 0.66,
+     "dur": 1.2,
+     "dec": 1,
+     "suffix": " triệu/ngày",
+     "label": "còn lại",
+     "panel": true,
+     "size": 70,
+     "color": "#2E9D5B",
+     "t": 153.2
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 154.76,
+   "dur": 3.36,
+   "kind": "board",
+   "line": "Bán 26 ngày, bà lãi 31 triệu một tháng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 24.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 31,
+     "x": 0.36,
+     "y": 0.46,
+     "dur": 1.2,
+     "suffix": " triệu/tháng",
+     "label": "lãi xe cơm",
+     "panel": true,
+     "size": 110,
+     "color": "#2E9D5B",
+     "t": 156.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 158.12,
+   "dur": 5.22,
+   "kind": "scene",
+   "line": "Giờ đặt cạnh cậu kỹ sư. Cậu ngồi văn phòng 8 tiếng, cộng 2 tiếng kẹt xe.",
+   "set": "assets/kit/sets_wide/set_kdn_saigon_rush_hour.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 25.19
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "8 tiếng văn phòng",
+     "x": 0.28,
+     "y": 0.14,
+     "size": 48,
+     "t": 160.86
+    },
+    {
+     "type": "chip",
+     "text": "+ 2 tiếng kẹt xe",
+     "x": 0.28,
+     "y": 0.27,
+     "color": "#D64545",
+     "size": 48,
+     "t": 162.04
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 163.34,
+   "dur": 3.62,
+   "kind": "scene",
+   "line": "Bà Ba chỉ bán 4 tiếng, từ 5 tới 9 giờ sáng.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 25.92
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chỉ bán 4 tiếng",
+     "x": 0.26,
+     "y": 0.14,
+     "size": 54,
+     "color": "#2E9D5B",
+     "t": 163.64
+    },
+    {
+     "type": "chip",
+     "text": "5:00 đến 9:00",
+     "x": 0.26,
+     "y": 0.27,
+     "size": 52,
+     "t": 165.04
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 166.96,
+   "dur": 7.78,
+   "kind": "board",
+   "line": "Tính theo giờ, một giờ của bà đáng 300 nghìn. Một giờ của cậu, tính cả kẹt xe, khoảng 90 nghìn.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 26.65
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 300,
+     "x": 0.28,
+     "y": 0.46,
+     "dur": 1.2,
+     "suffix": "K/giờ",
+     "label": "bà Ba",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 169.72
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 90,
+     "x": 0.56,
+     "y": 0.46,
+     "dur": 1.2,
+     "prefix": "~",
+     "suffix": "K/giờ",
+     "label": "kỹ sư, tính cả kẹt xe",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 173.3
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 174.74,
+   "dur": 1.28,
+   "kind": "board",
+   "line": "Gấp hơn 3 lần.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.82,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 27.38
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "GẤP HƠN 3 LẦN",
+     "x": 0.36,
+     "y": 0.4,
+     "size": 84,
+     "color": "#2E9D5B",
+     "t": 175.04
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 176.02,
+   "dur": 5.54,
+   "kind": "scene",
+   "line": "Cả ngày còn lại là của bà: chiều đón cháu, tập thể dục, cuối tuần muốn nghỉ thì treo biển.",
+   "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_exercise_peach.png",
+     "x": 0.6,
+     "y": 1.03,
+     "h": 0.92,
+     "rig": true,
+     "anim": "up",
+     "seed": 28.11
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chiều đón cháu",
+     "x": 0.26,
+     "y": 0.14,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 177.8
+    },
+    {
+     "type": "chip",
+     "text": "Tập thể dục",
+     "x": 0.26,
+     "y": 0.27,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 179.1
+    },
+    {
+     "type": "chip",
+     "text": "Cuối tuần treo biển nghỉ",
+     "x": 0.26,
+     "y": 0.4,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 180.82
+    }
+   ],
+   "push": {
+    "x": 0.6,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 181.56,
+   "dur": 2.92,
+   "kind": "board",
+   "line": "Còn đây là phép tính người làm công không làm được.",
+   "chars": [
+    {
+     "src": "assets/mascot/idea.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 28.84
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "PHÉP TÍNH",
+     "x": 0.38,
+     "y": 0.42,
+     "size": 84,
+     "color": "#2E9D5B",
+     "t": 181.86
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 184.48,
+   "dur": 5.06,
+   "kind": "board",
+   "line": "Bà Ba muốn thu nhập tăng thì bán thêm 20 phần mỗi sáng, thêm hơn 6 triệu một tháng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 29.57
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "+20 phần mỗi sáng",
+     "x": 0.36,
+     "y": 0.28,
+     "size": 56,
+     "t": 186.44
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6,
+     "x": 0.36,
+     "y": 0.54,
+     "dur": 1.2,
+     "prefix": "+",
+     "suffix": " triệu/tháng",
+     "label": "thu nhập",
+     "panel": true,
+     "size": 90,
+     "color": "#2E9D5B",
+     "t": 188.7
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 189.54,
+   "dur": 5.84,
+   "kind": "board",
+   "line": "Cậu kỹ sư muốn thêm 6 triệu thì chờ khoảng 3 năm tăng lương, nếu công ty còn giữ cậu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 30.3
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_hourglass.png",
+     "x": 0.36,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chờ 3 năm tăng lương",
+     "x": 0.36,
+     "y": 0.1,
+     "color": "#D64545",
+     "t": 191.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   },
+   "grade": [
+    {
+     "t": 189.54,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 193.2,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 193.6,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 195.38,
+   "dur": 4.1,
+   "kind": "board",
+   "line": "Giá bao nhiêu, bán mấy giờ, nghỉ ngày nào, bà quyết.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 31.03
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giá",
+     "x": 0.34,
+     "y": 0.2,
+     "size": 56,
+     "t": 195.68
+    },
+    {
+     "type": "chip",
+     "text": "Giờ bán",
+     "x": 0.34,
+     "y": 0.34,
+     "size": 56,
+     "t": 196.66
+    },
+    {
+     "type": "chip",
+     "text": "Ngày nghỉ",
+     "x": 0.34,
+     "y": 0.48,
+     "size": 56,
+     "t": 197.42
+    },
+    {
+     "type": "stamp",
+     "text": "BÀ QUYẾT",
+     "x": 0.34,
+     "y": 0.68,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 198.44
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 199.48,
+   "dur": 5.62,
+   "kind": "board",
+   "line": "Vốn nhỏ, không vay, không mặt bằng. Bà không đánh cược cả gia tài, bà chỉ bắt đầu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 31.76
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_money_stack.png",
+     "x": 0.34,
+     "y": 0.6,
+     "h": 0.36,
+     "label": "vốn 15 triệu"
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "CHỈ CẦN BẮT ĐẦU",
+     "x": 0.34,
+     "y": 0.14,
+     "size": 60,
+     "color": "#2E9D5B",
+     "t": 204.06
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 205.1,
+   "dur": 3.74,
+   "kind": "board",
+   "line": "Và đây mới là phần làm người kinh doanh bỏ xa người làm thuê.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 32.49
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bỏ xa người làm thuê",
+     "x": 0.38,
+     "y": 0.4,
+     "color": "#2E9D5B",
+     "size": 60,
+     "t": 206.82
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 208.84,
+   "dur": 3.18,
+   "kind": "board",
+   "line": "3 đòn bẩy chỉ người kinh doanh mới có",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 3/5",
+     "title": "3 đòn bẩy chỉ người kinh doanh mới có",
+     "part": 3,
+     "total": 5,
+     "t": 208.99
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 212.02,
+   "dur": 10.81,
+   "kind": "board",
+   "line": "Người làm công có đúng một người mua sức lao động của mình: công ty. Người kinh doanh có cả trăm người mua. Bà Ba có 3 đòn bẩy, và cậu kỹ sư không có cái nào.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.16,
+     "y": 1.03,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 33.95
+    },
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.86,
+     "y": 1.03,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 33.95
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.4,
+     "y": 0.42,
+     "dur": 1.2,
+     "label": "người mua: công ty",
+     "panel": true,
+     "size": 80,
+     "t": 212.32
+    },
+    {
+     "type": "chip",
+     "text": "Cả trăm người mua",
+     "x": 0.62,
+     "y": 0.42,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 217.82
+    },
+    {
+     "type": "cards",
+     "n": 3,
+     "label": "đòn bẩy",
+     "x": 0.51,
+     "y": 0.76,
+     "t": 220.0
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 222.83,
+   "dur": 7.49,
+   "kind": "scene",
+   "line": "Đòn bẩy 1: giá trị do bà đặt. Cùng đĩa cơm 30 nghìn, bà tặng thêm chén canh xương, cơm thêm không lấy tiền.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 34.68
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "ĐÒN BẨY 1",
+     "x": 0.26,
+     "y": 0.14,
+     "size": 60,
+     "color": "#2E9D5B",
+     "t": 223.13
+    },
+    {
+     "type": "chip",
+     "text": "Vẫn 30K, tặng canh xương",
+     "x": 0.28,
+     "y": 0.3,
+     "size": 46,
+     "t": 227.74
+    },
+    {
+     "type": "chip",
+     "text": "Cơm thêm không lấy tiền",
+     "x": 0.28,
+     "y": 0.42,
+     "size": 46,
+     "t": 228.7
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 230.32,
+   "dur": 6.88,
+   "kind": "board",
+   "line": "Khách hàng bên cạnh dần sang ăn của bà. Muốn tăng thu nhập, bà tự quyết, không cần xin ai, không cần chờ đánh giá cuối năm.",
+   "chars": [
+    {
+     "src": "assets/mascot/cool.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/cool_mouth.png",
+     "seed": 35.41
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Khách bên cạnh sang ăn",
+     "x": 0.38,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 230.62
+    },
+    {
+     "type": "stamp",
+     "text": "BÀ TỰ QUYẾT",
+     "x": 0.38,
+     "y": 0.48,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 233.66
+    },
+    {
+     "type": "chip",
+     "text": "Không chờ đánh giá cuối năm",
+     "x": 0.38,
+     "y": 0.7,
+     "size": 46,
+     "t": 236.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 237.2,
+   "dur": 8.86,
+   "kind": "board",
+   "line": "Đòn bẩy 2: khách quen là tài sản. 300 người ăn của bà mỗi tuần. Bà lập nhóm Zalo, tối nào cũng nhận đặt trước.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_notebook_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 36.14
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_ba_notebook.png",
+     "x": 0.36,
+     "y": 0.62,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "ĐÒN BẨY 2",
+     "x": 0.36,
+     "y": 0.1,
+     "size": 60,
+     "color": "#2E9D5B",
+     "t": 237.5
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 300,
+     "x": 0.36,
+     "y": 0.3,
+     "dur": 1.2,
+     "label": "khách mỗi tuần",
+     "panel": true,
+     "size": 70,
+     "t": 240.88
+    },
+    {
+     "type": "chip",
+     "text": "Nhóm Zalo đặt trước",
+     "x": 0.36,
+     "y": 0.86,
+     "size": 46,
+     "t": 243.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 246.06,
+   "dur": 3.54,
+   "kind": "board",
+   "line": "9 giờ tối bà đã biết mai nấu bao nhiêu phần, không dư phần nào.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 36.87
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "21:00",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 100,
+     "color": "#1C1A2E",
+     "t": 246.36
+    },
+    {
+     "type": "chip",
+     "text": "Không dư phần nào",
+     "x": 0.38,
+     "y": 0.56,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 248.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 249.6,
+   "dur": 9.74,
+   "kind": "scene",
+   "line": "Đòn bẩy 3: bán cho cả xưởng. Tổ may cũ của bà giờ đặt 80 suất cơm trưa mỗi ngày, cô phụ giao tận nơi, tiền về đều mỗi tuần.",
+   "set": "assets/kit/sets_wide/set_kdn_factory_break_room.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 37.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "ĐÒN BẨY 3",
+     "x": 0.26,
+     "y": 0.14,
+     "size": 60,
+     "color": "#2E9D5B",
+     "t": 249.9
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 80,
+     "x": 0.28,
+     "y": 0.36,
+     "dur": 1.2,
+     "label": "suất trưa mỗi ngày",
+     "panel": true,
+     "size": 70,
+     "t": 254.08
+    },
+    {
+     "type": "chip",
+     "text": "Tiền về đều mỗi tuần",
+     "x": 0.28,
+     "y": 0.58,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 257.5
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 259.34,
+   "dur": 9.42,
+   "kind": "board",
+   "line": "Từ một xe cơm vỉa hè, bà thành nhà cung cấp suất ăn ca. Phần lãi suất ăn ca bà cũng bỏ thẳng vào quỹ, nên con số thật còn lớn hơn phép tính mình sắp cho bạn xem.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 38.33
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_cash_box.png",
+     "x": 0.36,
+     "y": 0.58,
+     "h": 0.36,
+     "t": 264.88
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nhà cung cấp suất ăn ca",
+     "x": 0.36,
+     "y": 0.12,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 259.64
+    },
+    {
+     "type": "chip",
+     "text": "Lãi suất ăn ca cũng vào quỹ",
+     "x": 0.36,
+     "y": 0.86,
+     "size": 44,
+     "t": 264.88
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 268.76,
+   "dur": 5.92,
+   "kind": "scene",
+   "line": "Hồi mới ra bán, hàng xóm xì xào: đang làm công ty đàng hoàng, ra vỉa hè bán cơm.",
+   "set": "assets/kit/sets_wide/set_kdn_neighborhood_alley.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.88,
+     "rig": true,
+     "anim": "up",
+     "seed": 39.06
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Làm công ty, ra vỉa hè bán cơm?",
+     "x": 0.32,
+     "y": 0.14,
+     "size": 42,
+     "t": 271.48
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 268.76,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 272.92,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 273.32,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 274.68,
+   "dur": 3.62,
+   "kind": "scene",
+   "line": "Giờ chính họ xếp hàng hỏi bà cách mở một xe như vậy.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 39.79
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hàng xóm xếp hàng hỏi nghề",
+     "x": 0.28,
+     "y": 0.14,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 274.98
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 278.3,
+   "dur": 6.44,
+   "kind": "board",
+   "line": "Đặt lên bàn cân: 3 năm bị coi thường, đổi lấy 30 năm tự chủ, không phải sống theo phiếu lương của ai.",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 40.52
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_scale_job_vs_cart.png",
+     "x": 0.38,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "3 năm bị coi thường",
+     "x": 0.24,
+     "y": 0.16,
+     "size": 46,
+     "t": 279.7
+    },
+    {
+     "type": "chip",
+     "text": "30 năm tự chủ",
+     "x": 0.54,
+     "y": 0.16,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 281.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 284.74,
+   "dur": 3.98,
+   "kind": "board",
+   "line": "Hành động: bà Ba bắt đầu thế nào trong 12 tuần",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 4/5",
+     "title": "Hành động: bà Ba bắt đầu thế nào trong 12 tuần",
+     "part": 4,
+     "total": 5,
+     "t": 284.89
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 288.72,
+   "dur": 5.34,
+   "kind": "scene",
+   "line": "Bà Ba không bỏ xưởng ngay. Đây là cách bà làm, từng bước, từng con số.",
+   "set": "assets/kit/sets_wide/set_kdn_factory_shift_entrance.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.88,
+     "rig": true,
+     "anim": "up",
+     "seed": 41.98
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "12 tuần, từng con số",
+     "x": 0.28,
+     "y": 0.14,
+     "size": 52,
+     "t": 291.9
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 294.06,
+   "dur": 6.14,
+   "kind": "board",
+   "line": "Tuần 1 và 2: tính vạch sống. Tiền trọ, ăn uống, gửi về quê: 7 triệu một tháng.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 42.71
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trọ + ăn + gửi quê",
+     "x": 0.38,
+     "y": 0.26,
+     "size": 50,
+     "t": 296.28
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 7,
+     "x": 0.38,
+     "y": 0.52,
+     "dur": 1.2,
+     "suffix": " triệu/tháng",
+     "label": "vạch sống",
+     "panel": true,
+     "size": 90,
+     "t": 298.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 300.2,
+   "dur": 4.0,
+   "kind": "board",
+   "line": "Bà gom đủ 3 tháng, 21 triệu, rồi mới bỏ vốn.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 43.44
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_emergency_envelope.png",
+     "x": 0.24,
+     "y": 0.56,
+     "h": 0.34
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 21,
+     "x": 0.5,
+     "y": 0.46,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "quỹ 3 tháng",
+     "panel": true,
+     "size": 100,
+     "t": 300.5
+    },
+    {
+     "type": "chip",
+     "text": "Rồi mới bỏ vốn",
+     "x": 0.42,
+     "y": 0.78,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 302.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 304.2,
+   "dur": 8.34,
+   "kind": "scene",
+   "line": "Tuần 3: bán trước khi sắm. Bà nấu 30 phần ở nhà, mang vào tổ may bán giờ nghỉ trưa. Hết sạch.",
+   "set": "assets/kit/sets_wide/set_kdn_factory_break_room.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 44.17
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "30 phần bán thử ở tổ may",
+     "x": 0.3,
+     "y": 0.14,
+     "size": 46,
+     "t": 307.2
+    },
+    {
+     "type": "stamp",
+     "text": "HẾT SẠCH",
+     "x": 0.3,
+     "y": 0.32,
+     "size": 60,
+     "color": "#2E9D5B",
+     "t": 311.18
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 312.54,
+   "dur": 3.78,
+   "kind": "board",
+   "line": "Hôm sau tổ bên cạnh đặt thêm. Lúc đó bà mới đi mua xe đẩy.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 44.9
+    }
+   ],
+   "mg": [
+    {
+     "type": "cards",
+     "n": 3,
+     "label": "tổ đặt thêm",
+     "x": 0.36,
+     "y": 0.4,
+     "t": 312.84
+    },
+    {
+     "type": "chip",
+     "text": "Rồi mới mua xe đẩy",
+     "x": 0.36,
+     "y": 0.74,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 314.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 316.32,
+   "dur": 5.1,
+   "kind": "scene",
+   "line": "Tuần 4 tới 8: bán ở cổng từ 5 tới 7 giờ sáng, rồi vào ca như thường.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 45.63
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "5 đến 7 giờ sáng",
+     "x": 0.26,
+     "y": 0.14,
+     "size": 50,
+     "t": 318.46
+    },
+    {
+     "type": "chip",
+     "text": "Rồi vào ca",
+     "x": 0.26,
+     "y": 0.27,
+     "size": 50,
+     "t": 320.08
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 321.42,
+   "dur": 4.36,
+   "kind": "board",
+   "line": "Tối nào cũng ghi sổ: bán mấy phần, lãi bao nhiêu, mất mấy giờ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_notebook_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 46.36
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_ba_notebook.png",
+     "x": 0.36,
+     "y": 0.58,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mấy phần · lãi · mấy giờ",
+     "x": 0.36,
+     "y": 0.1,
+     "size": 50,
+     "t": 322.94
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 325.78,
+   "dur": 7.22,
+   "kind": "board",
+   "line": "Tuần 9 tới 12: nhìn đúng một con số, bao nhiêu khách hôm qua hôm nay quay lại. Của bà Ba là 7 trên 10.",
+   "chars": [
+    {
+     "src": "assets/mascot/magnifier.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 47.09
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Khách quay lại",
+     "x": 0.38,
+     "y": 0.28,
+     "size": 56,
+     "t": 329.88
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 7,
+     "x": 0.38,
+     "y": 0.54,
+     "dur": 1.2,
+     "suffix": "/10",
+     "label": "của bà Ba",
+     "panel": true,
+     "size": 100,
+     "color": "#2E9D5B",
+     "t": 331.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 333.0,
+   "dur": 3.86,
+   "kind": "board",
+   "line": "Khách quay lại nghĩa là món đã đúng, giờ chỉ việc bán nhiều hơn.",
+   "chars": [
+    {
+     "src": "assets/mascot/cool.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/cool_mouth.png",
+     "seed": 47.82
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Món đã đúng",
+     "x": 0.38,
+     "y": 0.34,
+     "color": "#2E9D5B",
+     "size": 60,
+     "t": 333.3
+    },
+    {
+     "type": "stamp",
+     "text": "CHỈ VIỆC BÁN NHIỀU HƠN",
+     "x": 0.38,
+     "y": 0.58,
+     "size": 56,
+     "color": "#2E9D5B",
+     "t": 335.86
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 336.86,
+   "dur": 4.26,
+   "kind": "board",
+   "line": "Bà chỉ nghỉ xưởng khi lãi xe cơm vượt lương may 2 tháng liền.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 48.55
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lãi > lương may",
+     "x": 0.36,
+     "y": 0.3,
+     "size": 58,
+     "color": "#2E9D5B",
+     "t": 337.16
+    },
+    {
+     "type": "chip",
+     "text": "2 tháng liền",
+     "x": 0.36,
+     "y": 0.48,
+     "size": 56,
+     "t": 339.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 341.12,
+   "dur": 4.62,
+   "kind": "board",
+   "line": "Còn con số trong cuốn sổ của bà sau 10 năm, ngay sau đây.",
+   "chars": [
+    {
+     "src": "assets/mascot/peek.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 49.28
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_ba_notebook.png",
+     "x": 0.38,
+     "y": 0.58,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "?",
+     "x": 0.38,
+     "y": 0.18,
+     "size": 110,
+     "color": "#1C1A2E",
+     "t": 341.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 345.74,
+   "dur": 5.54,
+   "kind": "board",
+   "line": "Từ xe cơm tới tự do thật sự Giờ tới chặng giàu bền vững.",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 5/5",
+     "title": "Từ xe cơm tới tự do thật sự",
+     "part": 5,
+     "total": 5,
+     "t": 345.89
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 351.28,
+   "dur": 19.4,
+   "kind": "board",
+   "line": "Tiền của bà Ba chia 3 ngăn, không bao giờ lẫn. Ngăn 1 là tiền xe cơm: tiền chợ, tiền cô phụ, nồi hỏng bếp hỏng đều trích từ đây. Ngăn 2 là lương của bà, mỗi tháng tự trả cho mình 10 triệu. Ngăn 3 là quỹ tự do: 21 triệu còn lại đi thẳng vào đầu tư, đều như nướng sườn mỗi sáng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.82,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 50.74
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "3 NGĂN TIỀN",
+     "x": 0.36,
+     "y": 0.14,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 351.58
+    },
+    {
+     "type": "chip",
+     "text": "1. Tiền xe cơm: chợ, cô phụ, đồ hỏng",
+     "x": 0.36,
+     "y": 0.36,
+     "size": 42,
+     "t": 354.62
+    },
+    {
+     "type": "chip",
+     "text": "2. Lương bà: 10 triệu",
+     "x": 0.36,
+     "y": 0.52,
+     "size": 46,
+     "t": 360.36
+    },
+    {
+     "type": "chip",
+     "text": "3. Quỹ tự do: 21 triệu",
+     "x": 0.36,
+     "y": 0.68,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 364.74
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 370.68,
+   "dur": 2.96,
+   "kind": "board",
+   "line": "Không đổi xe, không đổi nhà, không đụng tới ngăn 3.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 51.47
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_seedling_coins.png",
+     "x": 0.36,
+     "y": 0.58,
+     "h": 0.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không đụng tới ngăn 3",
+     "x": 0.36,
+     "y": 0.1,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 372.56
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 373.64,
+   "dur": 10.86,
+   "kind": "board",
+   "line": "21 triệu đó bà chia đều 3 phần, mỗi phần 7 triệu. 1 phần mua cổ phiếu, để tiền lớn lên cùng doanh nghiệp. 1 phần mua vàng. 1 phần mua bitcoin.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.84,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 52.2
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_three_jars_stock_gold_btc.png",
+     "x": 0.36,
+     "y": 0.5,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mỗi phần 7 triệu",
+     "x": 0.36,
+     "y": 0.12,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 376.08
+    },
+    {
+     "type": "chip",
+     "text": "Cổ phiếu",
+     "x": 0.185,
+     "y": 0.84,
+     "size": 46,
+     "t": 378.36
+    },
+    {
+     "type": "chip",
+     "text": "Vàng",
+     "x": 0.36,
+     "y": 0.84,
+     "size": 46,
+     "t": 381.88
+    },
+    {
+     "type": "chip",
+     "text": "Bitcoin",
+     "x": 0.535,
+     "y": 0.84,
+     "size": 46,
+     "t": 383.2
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 384.5,
+   "dur": 8.16,
+   "kind": "board",
+   "line": "Vàng và bitcoin để phòng ngừa lạm phát, để đồng tiền bà vất vả kiếm không bị mất giá theo năm tháng. Tháng nào cũng mua đều, không đoán đỉnh đáy.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 52.93
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "PHÒNG NGỪA LẠM PHÁT",
+     "x": 0.38,
+     "y": 0.26,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 384.8
+    },
+    {
+     "type": "chip",
+     "text": "Tiền vất vả kiếm không mất giá",
+     "x": 0.38,
+     "y": 0.48,
+     "size": 48,
+     "t": 388.34
+    },
+    {
+     "type": "chip",
+     "text": "Mua đều mỗi tháng, không đoán đỉnh đáy",
+     "x": 0.38,
+     "y": 0.64,
+     "color": "#2E9D5B",
+     "size": 42,
+     "t": 389.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 392.66,
+   "dur": 2.8,
+   "kind": "board",
+   "line": "Bình quân khoảng 8% một năm.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_up.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 53.66
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 8,
+     "x": 0.38,
+     "y": 0.46,
+     "dur": 1.2,
+     "prefix": "~",
+     "suffix": "%/năm",
+     "label": "bình quân",
+     "panel": true,
+     "size": 110,
+     "color": "#2E9D5B",
+     "t": 392.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 395.46,
+   "dur": 5.26,
+   "kind": "board",
+   "line": "Năm 3, quỹ của bà khoảng 850 triệu. Năm 5, 1 tỷ 540.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.82,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 54.39
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 850,
+     "x": 0.26,
+     "y": 0.46,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "năm 3",
+     "panel": true,
+     "size": 84,
+     "t": 395.76
+    },
+    {
+     "type": "counter",
+     "from": 0.85,
+     "to": 1.54,
+     "x": 0.56,
+     "y": 0.46,
+     "dur": 1.2,
+     "dec": 2,
+     "suffix": " tỷ",
+     "label": "năm 5",
+     "panel": true,
+     "size": 84,
+     "t": 398.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 400.72,
+   "dur": 5.92,
+   "kind": "board",
+   "line": "Năm 10, 3 tỷ 840 triệu. Đó là con số trong cuốn sổ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_notebook_peach.png",
+     "x": 0.82,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 55.12
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_ba_notebook.png",
+     "x": 0.36,
+     "y": 0.76,
+     "h": 0.24,
+     "t": 405.04
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 1.54,
+     "to": 3.84,
+     "x": 0.36,
+     "y": 0.36,
+     "dur": 1.2,
+     "dec": 2,
+     "suffix": " tỷ",
+     "label": "năm 10",
+     "panel": true,
+     "size": 110,
+     "color": "#2E9D5B",
+     "t": 401.02
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 406.64,
+   "dur": 6.94,
+   "kind": "board",
+   "line": "Trong 10 năm đó, bà dạy cô phụ ướp sườn đúng công thức, giữ mối sườn quen, giữ 300 khách quen.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 55.85
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Công thức ướp sườn",
+     "x": 0.34,
+     "y": 0.22,
+     "size": 50,
+     "t": 406.94
+    },
+    {
+     "type": "chip",
+     "text": "Mối sườn quen",
+     "x": 0.34,
+     "y": 0.38,
+     "size": 50,
+     "t": 411.04
+    },
+    {
+     "type": "chip",
+     "text": "300 khách quen",
+     "x": 0.34,
+     "y": 0.54,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 412.46
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 413.58,
+   "dur": 3.46,
+   "kind": "scene",
+   "line": "Giờ có hôm bà ở nhà, xe cơm vẫn mở, vẫn lãi.",
+   "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_exercise_peach.png",
+     "x": 0.6,
+     "y": 1.03,
+     "h": 0.92,
+     "rig": true,
+     "anim": "up",
+     "seed": 56.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Xe cơm vẫn mở, vẫn lãi",
+     "x": 0.26,
+     "y": 0.14,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 415.16
+    }
+   ],
+   "push": {
+    "x": 0.6,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 417.04,
+   "dur": 7.68,
+   "kind": "board",
+   "line": "Đó là lúc xe cơm thôi là thu nhập và thành tài sản. Thu nhập dừng khi bạn dừng. Tài sản chạy cả khi bạn vắng.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 57.31
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "THÀNH TÀI SẢN",
+     "x": 0.38,
+     "y": 0.2,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 419.38
+    },
+    {
+     "type": "chip",
+     "text": "Thu nhập: bạn dừng, nó dừng",
+     "x": 0.38,
+     "y": 0.42,
+     "size": 50,
+     "t": 420.42
+    },
+    {
+     "type": "chip",
+     "text": "Tài sản: bạn vắng, nó vẫn chạy",
+     "x": 0.38,
+     "y": 0.58,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 422.16
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 424.72,
+   "dur": 5.14,
+   "kind": "board",
+   "line": "Cậu kỹ sư 10 năm sau lương có thể lên 40 triệu, nhưng nghỉ việc một tháng là về 0.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ky_su_laptop_silver.png",
+     "x": 0.8,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 58.04
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_empty_wallet_moth.png",
+     "x": 0.36,
+     "y": 0.58,
+     "h": 0.4,
+     "t": 428.9
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lương 40 triệu",
+     "x": 0.36,
+     "y": 0.1,
+     "size": 52,
+     "t": 425.02
+    },
+    {
+     "type": "chip",
+     "text": "Nghỉ 1 tháng là về 0",
+     "x": 0.36,
+     "y": 0.22,
+     "color": "#D64545",
+     "size": 48,
+     "t": 427.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 429.86,
+   "dur": 9.5,
+   "kind": "board",
+   "line": "Giờ là phép tính tự do. Mỗi năm bà chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 153 triệu một năm, gần 13 triệu một tháng.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 58.77
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Rút 4% mỗi năm",
+     "x": 0.38,
+     "y": 0.26,
+     "size": 54,
+     "t": 432.08
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 12.8,
+     "x": 0.38,
+     "y": 0.52,
+     "dur": 1.2,
+     "dec": 1,
+     "suffix": " triệu/tháng",
+     "label": "153 triệu một năm",
+     "panel": true,
+     "size": 90,
+     "t": 437.36
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 439.36,
+   "dur": 4.26,
+   "kind": "board",
+   "line": "Tiền sống của bà 10 triệu. Không bán thêm phần cơm nào, bà vẫn sống được.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.82,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 59.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 12.8,
+     "x": 0.26,
+     "y": 0.42,
+     "dur": 1.2,
+     "dec": 1,
+     "suffix": " triệu",
+     "label": "quỹ trả mỗi tháng",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 439.66
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10,
+     "x": 0.56,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "tiền sống",
+     "panel": true,
+     "size": 80,
+     "t": 439.66
+    },
+    {
+     "type": "chip",
+     "text": "Không bán thêm phần nào vẫn sống",
+     "x": 0.41,
+     "y": 0.74,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 441.3
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 443.62,
+   "dur": 7.96,
+   "kind": "board",
+   "line": "Đó là tự do thật sự. Không phải nghỉ hưu ngồi chơi. Là ngày tài sản tự trả tiền sống, còn đứng bếp trở thành lựa chọn.",
+   "chars": [
+    {
+     "src": "assets/mascot/cool.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/cool_mouth.png",
+     "seed": 60.23
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "TỰ DO THẬT SỰ",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 443.92
+    },
+    {
+     "type": "chip",
+     "text": "Tài sản tự trả tiền sống",
+     "x": 0.38,
+     "y": 0.52,
+     "size": 52,
+     "t": 448.0
+    },
+    {
+     "type": "chip",
+     "text": "Đứng bếp là lựa chọn",
+     "x": 0.38,
+     "y": 0.68,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 450.16
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 451.58,
+   "dur": 3.4,
+   "kind": "scene",
+   "line": "Email 5 giờ chiều thứ Sáu chẳng bao giờ gửi tới bà.",
+   "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_exercise_peach.png",
+     "x": 0.62,
+     "y": 1.03,
+     "h": 0.92,
+     "rig": true,
+     "anim": "up",
+     "seed": 60.96
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_phone_layoff_email.png",
+     "x": 0.22,
+     "y": 0.62,
+     "h": 0.28
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không ai cắt giảm được bà",
+     "x": 0.28,
+     "y": 0.14,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 451.88
+    }
+   ],
+   "push": {
+    "x": 0.62,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 454.98,
+   "dur": 6.24,
+   "kind": "scene",
+   "line": "Sáng nào bà cũng tự mở xe cơm của mình. Không ai mở cửa cho bà, và cũng không ai đóng cửa được bà.",
+   "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.9,
+     "rig": true,
+     "anim": "up",
+     "seed": 61.69
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không ai mở cửa cho bà",
+     "x": 0.28,
+     "y": 0.14,
+     "size": 50,
+     "t": 457.76
+    },
+    {
+     "type": "stamp",
+     "text": "KHÔNG AI ĐÓNG CỬA ĐƯỢC BÀ",
+     "x": 0.3,
+     "y": 0.3,
+     "size": 46,
+     "color": "#2E9D5B",
+     "t": 459.56
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 461.22,
+   "dur": 10.9,
+   "kind": "board",
+   "line": "Góc nhìn của Smart Penguin: tiết kiệm chỉ giúp bạn sống sót qua biến cố. Chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 62.42
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_kdn_emergency_envelope.png",
+     "x": 0.24,
+     "y": 0.56,
+     "h": 0.34,
+     "label": "quỹ dự phòng làm nền"
+    },
+    {
+     "src": "assets/kit/props/prop_kdn_seedling_coins.png",
+     "x": 0.52,
+     "y": 0.56,
+     "h": 0.34,
+     "label": "đầu tư đều đặn",
+     "t": 468.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 472.12,
+   "dur": 7.84,
+   "kind": "board",
+   "line": "Xe cơm không làm bà Ba giàu. Thứ làm bà giàu là 21 triệu mỗi tháng được đem đi làm việc, thay vì bị tiêu mất.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_rice_seller_peach.png",
+     "x": 0.82,
+     "y": 1.03,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 63.15
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "21 triệu/tháng đi làm việc",
+     "x": 0.36,
+     "y": 0.36,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 477.0
+    },
+    {
+     "type": "chip",
+     "text": "thay vì bị tiêu mất",
+     "x": 0.36,
+     "y": 0.54,
+     "size": 50,
+     "t": 478.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 479.96,
+   "dur": 8.2,
+   "kind": "board",
+   "line": "Tóm lại 5 việc. Một, tính vạch sống và gom quỹ dự phòng 3 tháng. Hai, bán thử trước, sắm đồ sau.",
+   "chars": [
+    {
+     "src": "assets/mascot/clipboard.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 63.88
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "1. Vạch sống + quỹ 3 tháng",
+     "x": 0.38,
+     "y": 0.22,
+     "size": 46,
+     "t": 482.34
+    },
+    {
+     "type": "chip",
+     "text": "2. Bán thử trước, sắm đồ sau",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 46,
+     "t": 485.28
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 488.16,
+   "dur": 15.26,
+   "kind": "board",
+   "line": "Ba, dùng đòn bẩy của người kinh doanh: khách quen, đặt trước, bán cho cả xưởng. Bốn, tự trả lương cố định, phần lãi còn lại chia đều vào cổ phiếu, vàng và bitcoin. Năm, đích đến: tài sản tự trả được tiền sống.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 64.61
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "3. Khách quen, đặt trước, bán cả xưởng",
+     "x": 0.38,
+     "y": 0.22,
+     "size": 42,
+     "t": 488.46
+    },
+    {
+     "type": "chip",
+     "text": "4. Lãi chia cổ phiếu, vàng, bitcoin",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 44,
+     "t": 493.66
+    },
+    {
+     "type": "chip",
+     "text": "5. Tài sản tự trả tiền sống",
+     "x": 0.38,
+     "y": 0.54,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 498.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 503.42,
+   "dur": 8.56,
+   "kind": "scene",
+   "line": "Bà Ba chưa từng đọc sách tài chính. Bà chỉ làm một việc giản dị mỗi ngày, giá do bà đặt, giờ do bà chọn, và chiều nào cũng có mặt ở công viên.",
+   "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_ba_exercise_peach.png",
+     "x": 0.6,
+     "y": 1.03,
+     "h": 0.92,
+     "rig": true,
+     "anim": "up",
+     "seed": 65.34
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giá bà đặt, giờ bà chọn",
+     "x": 0.26,
+     "y": 0.14,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 507.96
+    }
+   ],
+   "push": {
+    "x": 0.6,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 511.98,
+   "dur": 4.8,
+   "kind": "board",
+   "line": "Giờ tới lượt bạn. Nếu mai lương dừng, bạn trụ được mấy tuần?",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 66.07
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mai lương dừng, trụ mấy tuần?",
+     "x": 0.38,
+     "y": 0.45,
+     "size": 54,
+     "t": 513.56
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 516.78,
+   "dur": 9.56,
+   "kind": "board",
+   "line": "Bạn chọn tự do như bà Ba, hay vẫn đang suy nghĩ? Viết câu trả lời xuống phần bình luận. Tuần này, bán thử cho 10 người quanh bạn. Vậy thôi.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.87,
+     "y": 1.04,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 66.8
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chọn tự do như bà Ba?",
+     "x": 0.38,
+     "y": 0.22,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 517.08
+    },
+    {
+     "type": "chip",
+     "text": "Hay vẫn đang suy nghĩ?",
+     "x": 0.38,
+     "y": 0.36,
+     "size": 54,
+     "t": 518.9
+    },
+    {
+     "type": "chip",
+     "text": "Viết câu trả lời xuống bình luận",
+     "x": 0.38,
+     "y": 0.5,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 520.8
+    },
+    {
+     "type": "chip",
+     "text": "Tuần này: bán thử cho 10 người",
+     "x": 0.38,
+     "y": 0.64,
+     "size": 46,
+     "t": 522.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 526.34,
+   "dur": 6.09,
+   "kind": "video",
+   "line": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+   "video": "assets/brand/outro-dang-ky-16x9.mp4"
+  }
+ ],
+ "subtitles": [
+  {
+   "start": 0.0,
+   "end": 1.867,
+   "text": "Bà Ba bán cơm sườn trước cổng"
+  },
+  {
+   "start": 1.867,
+   "end": 4.0,
+   "text": "khu công nghiệp, mỗi tháng lãi 31 triệu."
+  },
+  {
+   "start": 4.0,
+   "end": 5.855,
+   "text": "Cậu kỹ sư ăn cơm của bà"
+  },
+  {
+   "start": 5.855,
+   "end": 7.18,
+   "text": "mỗi sáng lương 20 triệu,"
+  },
+  {
+   "start": 7.18,
+   "end": 9.3,
+   "text": "mất việc là trụ được đúng 6 tuần."
+  },
+  {
+   "start": 9.3,
+   "end": 10.821,
+   "text": "Bà làm được một phép tính mà"
+  },
+  {
+   "start": 10.821,
+   "end": 12.56,
+   "text": "người làm công không bao giờ làm được."
+  },
+  {
+   "start": 12.56,
+   "end": 14.387,
+   "text": "Hết video bạn sẽ có phép tính"
+  },
+  {
+   "start": 14.387,
+   "end": 16.214,
+   "text": "đó, và lộ trình từ một xe"
+  },
+  {
+   "start": 16.214,
+   "end": 17.78,
+   "text": "cơm tới tự do thật sự."
+  },
+  {
+   "start": 22.76,
+   "end": 25.8,
+   "text": "5 giờ sáng, bà Ba đã nướng sườn."
+  },
+  {
+   "start": 25.8,
+   "end": 27.19,
+   "text": "Công nhân đi ca ngang qua,"
+  },
+  {
+   "start": 27.19,
+   "end": 28.58,
+   "text": "ai cũng nghĩ bà vất vả."
+  },
+  {
+   "start": 28.58,
+   "end": 30.153,
+   "text": "Họ không biết 9 giờ sáng bà"
+  },
+  {
+   "start": 30.153,
+   "end": 31.727,
+   "text": "đã dọn hàng, chiều ra công viên"
+  },
+  {
+   "start": 31.727,
+   "end": 33.3,
+   "text": "tập thể dục với hội chị em,"
+  },
+  {
+   "start": 33.3,
+   "end": 34.881,
+   "text": "và trong cuốn sổ của bà là"
+  },
+  {
+   "start": 34.881,
+   "end": 36.462,
+   "text": "một con số cả khu trọ chưa"
+  },
+  {
+   "start": 36.462,
+   "end": 37.14,
+   "text": "ai đoán được."
+  },
+  {
+   "start": 37.14,
+   "end": 38.931,
+   "text": "Năm năm trước, bà Ba còn là"
+  },
+  {
+   "start": 38.931,
+   "end": 40.721,
+   "text": "công nhân may trong chính khu công"
+  },
+  {
+   "start": 40.721,
+   "end": 42.0,
+   "text": "nghiệp đó, lương 7 triệu."
+  },
+  {
+   "start": 42.0,
+   "end": 43.909,
+   "text": "Giờ bà kiếm hơn cả cậu kỹ"
+  },
+  {
+   "start": 43.909,
+   "end": 45.0,
+   "text": "sư lương 20 triệu."
+  },
+  {
+   "start": 45.0,
+   "end": 46.851,
+   "text": "Bà làm được nhờ 3 đòn bẩy"
+  },
+  {
+   "start": 46.851,
+   "end": 48.702,
+   "text": "mà người đi làm thuê cả đời"
+  },
+  {
+   "start": 48.702,
+   "end": 49.76,
+   "text": "không chạm tới được."
+  },
+  {
+   "start": 49.76,
+   "end": 52.67,
+   "text": "Thực trạng: cả nhà đang sống bằng"
+  },
+  {
+   "start": 52.67,
+   "end": 55.58,
+   "text": "đúng 1 nguồn thu nhập duy nhất"
+  },
+  {
+   "start": 55.58,
+   "end": 57.45,
+   "text": "Bắt đầu với cậu kỹ sư."
+  },
+  {
+   "start": 57.45,
+   "end": 59.32,
+   "text": "Lương 20 triệu, nghe cũng ổn."
+  },
+  {
+   "start": 59.32,
+   "end": 61.395,
+   "text": "Góp căn chung cư 9 triệu."
+  },
+  {
+   "start": 61.395,
+   "end": 62.778,
+   "text": "Ăn uống, xăng xe,"
+  },
+  {
+   "start": 62.778,
+   "end": 64.853,
+   "text": "tiền học của con 9 triệu."
+  },
+  {
+   "start": 64.853,
+   "end": 66.928,
+   "text": "Cuối tháng còn đúng 2 triệu,"
+  },
+  {
+   "start": 66.928,
+   "end": 69.003,
+   "text": "với điều kiện không ai ốm,"
+  },
+  {
+   "start": 69.003,
+   "end": 70.04,
+   "text": "xe không hỏng."
+  },
+  {
+   "start": 70.04,
+   "end": 71.892,
+   "text": "Cả nhà sống bằng đúng 1 nguồn"
+  },
+  {
+   "start": 71.892,
+   "end": 73.48,
+   "text": "thu nhập duy nhất: phiếu lương."
+  },
+  {
+   "start": 73.48,
+   "end": 75.751,
+   "text": "Rồi 5 giờ chiều thứ Sáu,"
+  },
+  {
+   "start": 75.751,
+   "end": 78.78,
+   "text": "email từ HR: công ty tái cấu trúc."
+  },
+  {
+   "start": 78.78,
+   "end": 80.567,
+   "text": "Tuần đầu, cậu sửa CV."
+  },
+  {
+   "start": 80.567,
+   "end": 82.711,
+   "text": "Tuần thứ tư, gửi 30 chỗ,"
+  },
+  {
+   "start": 82.711,
+   "end": 84.14,
+   "text": "chưa ai trả lời."
+  },
+  {
+   "start": 84.14,
+   "end": 86.43,
+   "text": "Tuần thứ sáu, tiền góp nhà tới"
+  },
+  {
+   "start": 86.43,
+   "end": 88.72,
+   "text": "hạn, cậu mở app vay tiêu dùng."
+  },
+  {
+   "start": 88.72,
+   "end": 90.486,
+   "text": "Cậu không lười. Cậu chỉ có đúng"
+  },
+  {
+   "start": 90.486,
+   "end": 92.0,
+   "text": "1 nguồn thu nhập duy nhất."
+  },
+  {
+   "start": 92.0,
+   "end": 93.821,
+   "text": "Còn nếu không bị cắt?"
+  },
+  {
+   "start": 93.821,
+   "end": 97.1,
+   "text": "Lương tăng 8 đến 10% một năm là đẹp."
+  },
+  {
+   "start": 97.1,
+   "end": 98.36,
+   "text": "Giá nhà, học phí,"
+  },
+  {
+   "start": 98.36,
+   "end": 100.25,
+   "text": "giá chợ còn chạy nhanh hơn."
+  },
+  {
+   "start": 100.25,
+   "end": 102.356,
+   "text": "Cày thêm giờ, lương nhích lên,"
+  },
+  {
+   "start": 102.356,
+   "end": 103.76,
+   "text": "tiêu cũng nhích theo."
+  },
+  {
+   "start": 103.76,
+   "end": 105.005,
+   "text": "Đi làm 10 năm,"
+  },
+  {
+   "start": 105.005,
+   "end": 106.25,
+   "text": "mệt hơn, già hơn,"
+  },
+  {
+   "start": 106.25,
+   "end": 108.74,
+   "text": "mà nhìn lại vẫn giậm chân tại chỗ."
+  },
+  {
+   "start": 108.74,
+   "end": 111.175,
+   "text": "Và cái trần đó do người khác"
+  },
+  {
+   "start": 111.175,
+   "end": 112.566,
+   "text": "đặt. Lương bao nhiêu,"
+  },
+  {
+   "start": 112.566,
+   "end": 115.001,
+   "text": "nghỉ ngày nào, con ốm có được"
+  },
+  {
+   "start": 115.001,
+   "end": 116.74,
+   "text": "ở nhà không, sếp quyết."
+  },
+  {
+   "start": 116.74,
+   "end": 117.97,
+   "text": "Bà Ba thì khác."
+  },
+  {
+   "start": 117.97,
+   "end": 120.123,
+   "text": "Người kinh doanh tự đặt trần cho"
+  },
+  {
+   "start": 120.123,
+   "end": 122.275,
+   "text": "mình, và tự đẩy cái trần đó"
+  },
+  {
+   "start": 122.275,
+   "end": 124.12,
+   "text": "lên bất cứ khi nào muốn."
+  },
+  {
+   "start": 124.12,
+   "end": 127.7,
+   "text": "Lối ra: bài toán của bà Ba"
+  },
+  {
+   "start": 127.7,
+   "end": 129.987,
+   "text": "Mở cuốn sổ của bà Ba ra."
+  },
+  {
+   "start": 129.987,
+   "end": 131.62,
+   "text": "Vốn ban đầu 15 triệu:"
+  },
+  {
+   "start": 131.62,
+   "end": 132.973,
+   "text": "xe đẩy, bếp than,"
+  },
+  {
+   "start": 132.973,
+   "end": 135.34,
+   "text": "nồi cơm lớn, 30 cái ghế nhựa."
+  },
+  {
+   "start": 135.34,
+   "end": 136.835,
+   "text": "Không mặt bằng, không bảng hiệu,"
+  },
+  {
+   "start": 136.835,
+   "end": 138.08,
+   "text": "không vay ai đồng nào."
+  },
+  {
+   "start": 138.08,
+   "end": 140.586,
+   "text": "Mỗi sáng bà bán 120 phần,"
+  },
+  {
+   "start": 140.586,
+   "end": 142.257,
+   "text": "30 nghìn một phần:"
+  },
+  {
+   "start": 142.257,
+   "end": 143.51,
+   "text": "3 triệu 6."
+  },
+  {
+   "start": 143.51,
+   "end": 145.241,
+   "text": "Trừ sườn, gạo, rau,"
+  },
+  {
+   "start": 145.241,
+   "end": 146.972,
+   "text": "nước mắm 2 triệu."
+  },
+  {
+   "start": 146.972,
+   "end": 150.0,
+   "text": "Trừ than, ga, hộp xốp 150 nghìn."
+  },
+  {
+   "start": 150.0,
+   "end": 152.164,
+   "text": "Trả cô phụ 250 nghìn."
+  },
+  {
+   "start": 152.164,
+   "end": 154.76,
+   "text": "Còn 1 triệu 2 mỗi ngày."
+  },
+  {
+   "start": 154.76,
+   "end": 158.12,
+   "text": "Bán 26 ngày, bà lãi 31 triệu một tháng."
+  },
+  {
+   "start": 158.12,
+   "end": 159.962,
+   "text": "Giờ đặt cạnh cậu kỹ sư."
+  },
+  {
+   "start": 159.962,
+   "end": 161.805,
+   "text": "Cậu ngồi văn phòng 8 tiếng,"
+  },
+  {
+   "start": 161.805,
+   "end": 163.34,
+   "text": "cộng 2 tiếng kẹt xe."
+  },
+  {
+   "start": 163.34,
+   "end": 165.15,
+   "text": "Bà Ba chỉ bán 4 tiếng,"
+  },
+  {
+   "start": 165.15,
+   "end": 166.96,
+   "text": "từ 5 tới 9 giờ sáng."
+  },
+  {
+   "start": 166.96,
+   "end": 169.553,
+   "text": "Tính theo giờ, một giờ của bà"
+  },
+  {
+   "start": 169.553,
+   "end": 172.147,
+   "text": "đáng 300 nghìn. Một giờ của cậu,"
+  },
+  {
+   "start": 172.147,
+   "end": 173.629,
+   "text": "tính cả kẹt xe,"
+  },
+  {
+   "start": 173.629,
+   "end": 174.74,
+   "text": "khoảng 90 nghìn."
+  },
+  {
+   "start": 174.74,
+   "end": 176.02,
+   "text": "Gấp hơn 3 lần."
+  },
+  {
+   "start": 176.02,
+   "end": 177.959,
+   "text": "Cả ngày còn lại là của bà:"
+  },
+  {
+   "start": 177.959,
+   "end": 179.621,
+   "text": "chiều đón cháu, tập thể dục,"
+  },
+  {
+   "start": 179.621,
+   "end": 181.56,
+   "text": "cuối tuần muốn nghỉ thì treo biển."
+  },
+  {
+   "start": 181.56,
+   "end": 183.418,
+   "text": "Còn đây là phép tính người làm"
+  },
+  {
+   "start": 183.418,
+   "end": 184.48,
+   "text": "công không làm được."
+  },
+  {
+   "start": 184.48,
+   "end": 186.344,
+   "text": "Bà Ba muốn thu nhập tăng thì"
+  },
+  {
+   "start": 186.344,
+   "end": 187.942,
+   "text": "bán thêm 20 phần mỗi sáng,"
+  },
+  {
+   "start": 187.942,
+   "end": 189.54,
+   "text": "thêm hơn 6 triệu một tháng."
+  },
+  {
+   "start": 189.54,
+   "end": 191.584,
+   "text": "Cậu kỹ sư muốn thêm 6 triệu"
+  },
+  {
+   "start": 191.584,
+   "end": 193.628,
+   "text": "thì chờ khoảng 3 năm tăng lương,"
+  },
+  {
+   "start": 193.628,
+   "end": 195.38,
+   "text": "nếu công ty còn giữ cậu."
+  },
+  {
+   "start": 195.38,
+   "end": 197.616,
+   "text": "Giá bao nhiêu, bán mấy giờ,"
+  },
+  {
+   "start": 197.616,
+   "end": 199.48,
+   "text": "nghỉ ngày nào, bà quyết."
+  },
+  {
+   "start": 199.48,
+   "end": 200.729,
+   "text": "Vốn nhỏ, không vay,"
+  },
+  {
+   "start": 200.729,
+   "end": 202.914,
+   "text": "không mặt bằng. Bà không đánh cược"
+  },
+  {
+   "start": 202.914,
+   "end": 205.1,
+   "text": "cả gia tài, bà chỉ bắt đầu."
+  },
+  {
+   "start": 205.1,
+   "end": 206.97,
+   "text": "Và đây mới là phần làm người"
+  },
+  {
+   "start": 206.97,
+   "end": 208.84,
+   "text": "kinh doanh bỏ xa người làm thuê."
+  },
+  {
+   "start": 208.84,
+   "end": 212.02,
+   "text": "3 đòn bẩy chỉ người kinh doanh mới có"
+  },
+  {
+   "start": 212.02,
+   "end": 214.065,
+   "text": "Người làm công có đúng một người"
+  },
+  {
+   "start": 214.065,
+   "end": 215.818,
+   "text": "mua sức lao động của mình:"
+  },
+  {
+   "start": 215.818,
+   "end": 217.863,
+   "text": "công ty. Người kinh doanh có cả"
+  },
+  {
+   "start": 217.863,
+   "end": 219.908,
+   "text": "trăm người mua. Bà Ba có 3"
+  },
+  {
+   "start": 219.908,
+   "end": 221.954,
+   "text": "đòn bẩy, và cậu kỹ sư không"
+  },
+  {
+   "start": 221.954,
+   "end": 222.83,
+   "text": "có cái nào."
+  },
+  {
+   "start": 222.83,
+   "end": 225.015,
+   "text": "Đòn bẩy 1: giá trị do bà"
+  },
+  {
+   "start": 225.015,
+   "end": 226.887,
+   "text": "đặt. Cùng đĩa cơm 30 nghìn,"
+  },
+  {
+   "start": 226.887,
+   "end": 228.76,
+   "text": "bà tặng thêm chén canh xương,"
+  },
+  {
+   "start": 228.76,
+   "end": 230.32,
+   "text": "cơm thêm không lấy tiền."
+  },
+  {
+   "start": 230.32,
+   "end": 232.104,
+   "text": "Khách hàng bên cạnh dần sang ăn"
+  },
+  {
+   "start": 232.104,
+   "end": 233.633,
+   "text": "của bà. Muốn tăng thu nhập,"
+  },
+  {
+   "start": 233.633,
+   "end": 235.416,
+   "text": "bà tự quyết, không cần xin ai,"
+  },
+  {
+   "start": 235.416,
+   "end": 237.2,
+   "text": "không cần chờ đánh giá cuối năm."
+  },
+  {
+   "start": 237.2,
+   "end": 239.681,
+   "text": "Đòn bẩy 2: khách quen là tài"
+  },
+  {
+   "start": 239.681,
+   "end": 242.162,
+   "text": "sản. 300 người ăn của bà mỗi"
+  },
+  {
+   "start": 242.162,
+   "end": 243.934,
+   "text": "tuần. Bà lập nhóm Zalo,"
+  },
+  {
+   "start": 243.934,
+   "end": 246.06,
+   "text": "tối nào cũng nhận đặt trước."
+  },
+  {
+   "start": 246.06,
+   "end": 247.712,
+   "text": "9 giờ tối bà đã biết mai"
+  },
+  {
+   "start": 247.712,
+   "end": 248.656,
+   "text": "nấu bao nhiêu phần,"
+  },
+  {
+   "start": 248.656,
+   "end": 249.6,
+   "text": "không dư phần nào."
+  },
+  {
+   "start": 249.6,
+   "end": 251.873,
+   "text": "Đòn bẩy 3: bán cho cả xưởng."
+  },
+  {
+   "start": 251.873,
+   "end": 254.145,
+   "text": "Tổ may cũ của bà giờ đặt"
+  },
+  {
+   "start": 254.145,
+   "end": 256.093,
+   "text": "80 suất cơm trưa mỗi ngày,"
+  },
+  {
+   "start": 256.093,
+   "end": 257.717,
+   "text": "cô phụ giao tận nơi,"
+  },
+  {
+   "start": 257.717,
+   "end": 259.34,
+   "text": "tiền về đều mỗi tuần."
+  },
+  {
+   "start": 259.34,
+   "end": 260.789,
+   "text": "Từ một xe cơm vỉa hè,"
+  },
+  {
+   "start": 260.789,
+   "end": 262.48,
+   "text": "bà thành nhà cung cấp suất ăn"
+  },
+  {
+   "start": 262.48,
+   "end": 264.171,
+   "text": "ca. Phần lãi suất ăn ca bà"
+  },
+  {
+   "start": 264.171,
+   "end": 265.378,
+   "text": "cũng bỏ thẳng vào quỹ,"
+  },
+  {
+   "start": 265.378,
+   "end": 267.069,
+   "text": "nên con số thật còn lớn hơn"
+  },
+  {
+   "start": 267.069,
+   "end": 268.76,
+   "text": "phép tính mình sắp cho bạn xem."
+  },
+  {
+   "start": 268.76,
+   "end": 270.006,
+   "text": "Hồi mới ra bán,"
+  },
+  {
+   "start": 270.006,
+   "end": 271.253,
+   "text": "hàng xóm xì xào:"
+  },
+  {
+   "start": 271.253,
+   "end": 273.122,
+   "text": "đang làm công ty đàng hoàng,"
+  },
+  {
+   "start": 273.122,
+   "end": 274.68,
+   "text": "ra vỉa hè bán cơm."
+  },
+  {
+   "start": 274.68,
+   "end": 276.629,
+   "text": "Giờ chính họ xếp hàng hỏi bà"
+  },
+  {
+   "start": 276.629,
+   "end": 278.3,
+   "text": "cách mở một xe như vậy."
+  },
+  {
+   "start": 278.3,
+   "end": 279.42,
+   "text": "Đặt lên bàn cân:"
+  },
+  {
+   "start": 279.42,
+   "end": 280.82,
+   "text": "3 năm bị coi thường,"
+  },
+  {
+   "start": 280.82,
+   "end": 282.5,
+   "text": "đổi lấy 30 năm tự chủ,"
+  },
+  {
+   "start": 282.5,
+   "end": 284.74,
+   "text": "không phải sống theo phiếu lương của ai."
+  },
+  {
+   "start": 284.74,
+   "end": 287.273,
+   "text": "Hành động: bà Ba bắt đầu thế"
+  },
+  {
+   "start": 287.273,
+   "end": 288.72,
+   "text": "nào trong 12 tuần"
+  },
+  {
+   "start": 288.72,
+   "end": 290.723,
+   "text": "Bà Ba không bỏ xưởng ngay."
+  },
+  {
+   "start": 290.723,
+   "end": 292.391,
+   "text": "Đây là cách bà làm,"
+  },
+  {
+   "start": 292.391,
+   "end": 294.06,
+   "text": "từng bước, từng con số."
+  },
+  {
+   "start": 294.06,
+   "end": 295.424,
+   "text": "Tuần 1 và 2:"
+  },
+  {
+   "start": 295.424,
+   "end": 297.13,
+   "text": "tính vạch sống. Tiền trọ,"
+  },
+  {
+   "start": 297.13,
+   "end": 298.836,
+   "text": "ăn uống, gửi về quê:"
+  },
+  {
+   "start": 298.836,
+   "end": 300.2,
+   "text": "7 triệu một tháng."
+  },
+  {
+   "start": 300.2,
+   "end": 302.018,
+   "text": "Bà gom đủ 3 tháng,"
+  },
+  {
+   "start": 302.018,
+   "end": 304.2,
+   "text": "21 triệu, rồi mới bỏ vốn."
+  },
+  {
+   "start": 304.2,
+   "end": 306.475,
+   "text": "Tuần 3: bán trước khi sắm."
+  },
+  {
+   "start": 306.475,
+   "end": 308.749,
+   "text": "Bà nấu 30 phần ở nhà,"
+  },
+  {
+   "start": 308.749,
+   "end": 311.403,
+   "text": "mang vào tổ may bán giờ nghỉ"
+  },
+  {
+   "start": 311.403,
+   "end": 312.54,
+   "text": "trưa. Hết sạch."
+  },
+  {
+   "start": 312.54,
+   "end": 314.304,
+   "text": "Hôm sau tổ bên cạnh đặt thêm."
+  },
+  {
+   "start": 314.304,
+   "end": 316.32,
+   "text": "Lúc đó bà mới đi mua xe đẩy."
+  },
+  {
+   "start": 316.32,
+   "end": 317.453,
+   "text": "Tuần 4 tới 8:"
+  },
+  {
+   "start": 317.453,
+   "end": 319.437,
+   "text": "bán ở cổng từ 5 tới 7"
+  },
+  {
+   "start": 319.437,
+   "end": 321.42,
+   "text": "giờ sáng, rồi vào ca như thường."
+  },
+  {
+   "start": 321.42,
+   "end": 322.977,
+   "text": "Tối nào cũng ghi sổ:"
+  },
+  {
+   "start": 322.977,
+   "end": 324.846,
+   "text": "bán mấy phần, lãi bao nhiêu,"
+  },
+  {
+   "start": 324.846,
+   "end": 325.78,
+   "text": "mất mấy giờ."
+  },
+  {
+   "start": 325.78,
+   "end": 326.935,
+   "text": "Tuần 9 tới 12:"
+  },
+  {
+   "start": 326.935,
+   "end": 328.379,
+   "text": "nhìn đúng một con số,"
+  },
+  {
+   "start": 328.379,
+   "end": 330.401,
+   "text": "bao nhiêu khách hôm qua hôm nay"
+  },
+  {
+   "start": 330.401,
+   "end": 333.0,
+   "text": "quay lại. Của bà Ba là 7 trên 10."
+  },
+  {
+   "start": 333.0,
+   "end": 334.93,
+   "text": "Khách quay lại nghĩa là món đã"
+  },
+  {
+   "start": 334.93,
+   "end": 336.86,
+   "text": "đúng, giờ chỉ việc bán nhiều hơn."
+  },
+  {
+   "start": 336.86,
+   "end": 338.99,
+   "text": "Bà chỉ nghỉ xưởng khi lãi xe"
+  },
+  {
+   "start": 338.99,
+   "end": 341.12,
+   "text": "cơm vượt lương may 2 tháng liền."
+  },
+  {
+   "start": 341.12,
+   "end": 343.43,
+   "text": "Còn con số trong cuốn sổ của"
+  },
+  {
+   "start": 343.43,
+   "end": 344.75,
+   "text": "bà sau 10 năm,"
+  },
+  {
+   "start": 344.75,
+   "end": 345.74,
+   "text": "ngay sau đây."
+  },
+  {
+   "start": 345.74,
+   "end": 348.51,
+   "text": "Từ xe cơm tới tự do thật"
+  },
+  {
+   "start": 348.51,
+   "end": 351.28,
+   "text": "sự Giờ tới chặng giàu bền vững."
+  },
+  {
+   "start": 351.28,
+   "end": 353.369,
+   "text": "Tiền của bà Ba chia 3 ngăn,"
+  },
+  {
+   "start": 353.369,
+   "end": 354.563,
+   "text": "không bao giờ lẫn."
+  },
+  {
+   "start": 354.563,
+   "end": 356.354,
+   "text": "Ngăn 1 là tiền xe cơm:"
+  },
+  {
+   "start": 356.354,
+   "end": 357.846,
+   "text": "tiền chợ, tiền cô phụ,"
+  },
+  {
+   "start": 357.846,
+   "end": 359.935,
+   "text": "nồi hỏng bếp hỏng đều trích từ"
+  },
+  {
+   "start": 359.935,
+   "end": 362.025,
+   "text": "đây. Ngăn 2 là lương của bà,"
+  },
+  {
+   "start": 362.025,
+   "end": 364.114,
+   "text": "mỗi tháng tự trả cho mình 10"
+  },
+  {
+   "start": 364.114,
+   "end": 366.203,
+   "text": "triệu. Ngăn 3 là quỹ tự do:"
+  },
+  {
+   "start": 366.203,
+   "end": 368.292,
+   "text": "21 triệu còn lại đi thẳng vào"
+  },
+  {
+   "start": 368.292,
+   "end": 370.68,
+   "text": "đầu tư, đều như nướng sườn mỗi sáng."
+  },
+  {
+   "start": 370.68,
+   "end": 372.295,
+   "text": "Không đổi xe, không đổi nhà,"
+  },
+  {
+   "start": 372.295,
+   "end": 373.64,
+   "text": "không đụng tới ngăn 3."
+  },
+  {
+   "start": 373.64,
+   "end": 376.016,
+   "text": "21 triệu đó bà chia đều 3"
+  },
+  {
+   "start": 376.016,
+   "end": 377.712,
+   "text": "phần, mỗi phần 7 triệu."
+  },
+  {
+   "start": 377.712,
+   "end": 379.409,
+   "text": "1 phần mua cổ phiếu,"
+  },
+  {
+   "start": 379.409,
+   "end": 381.785,
+   "text": "để tiền lớn lên cùng doanh nghiệp."
+  },
+  {
+   "start": 381.785,
+   "end": 383.142,
+   "text": "1 phần mua vàng."
+  },
+  {
+   "start": 383.142,
+   "end": 384.5,
+   "text": "1 phần mua bitcoin."
+  },
+  {
+   "start": 384.5,
+   "end": 386.343,
+   "text": "Vàng và bitcoin để phòng ngừa lạm"
+  },
+  {
+   "start": 386.343,
+   "end": 388.185,
+   "text": "phát, để đồng tiền bà vất vả"
+  },
+  {
+   "start": 388.185,
+   "end": 390.028,
+   "text": "kiếm không bị mất giá theo năm"
+  },
+  {
+   "start": 390.028,
+   "end": 391.607,
+   "text": "tháng. Tháng nào cũng mua đều,"
+  },
+  {
+   "start": 391.607,
+   "end": 392.66,
+   "text": "không đoán đỉnh đáy."
+  },
+  {
+   "start": 392.66,
+   "end": 395.46,
+   "text": "Bình quân khoảng 8% một năm."
+  },
+  {
+   "start": 395.46,
+   "end": 398.292,
+   "text": "Năm 3, quỹ của bà khoảng 850"
+  },
+  {
+   "start": 398.292,
+   "end": 400.72,
+   "text": "triệu. Năm 5, 1 tỷ 540."
+  },
+  {
+   "start": 400.72,
+   "end": 403.452,
+   "text": "Năm 10, 3 tỷ 840 triệu."
+  },
+  {
+   "start": 403.452,
+   "end": 406.64,
+   "text": "Đó là con số trong cuốn sổ."
+  },
+  {
+   "start": 406.64,
+   "end": 407.962,
+   "text": "Trong 10 năm đó,"
+  },
+  {
+   "start": 407.962,
+   "end": 410.275,
+   "text": "bà dạy cô phụ ướp sườn đúng"
+  },
+  {
+   "start": 410.275,
+   "end": 412.258,
+   "text": "công thức, giữ mối sườn quen,"
+  },
+  {
+   "start": 412.258,
+   "end": 413.58,
+   "text": "giữ 300 khách quen."
+  },
+  {
+   "start": 413.58,
+   "end": 415.31,
+   "text": "Giờ có hôm bà ở nhà,"
+  },
+  {
+   "start": 415.31,
+   "end": 417.04,
+   "text": "xe cơm vẫn mở, vẫn lãi."
+  },
+  {
+   "start": 417.04,
+   "end": 419.108,
+   "text": "Đó là lúc xe cơm thôi là"
+  },
+  {
+   "start": 419.108,
+   "end": 420.88,
+   "text": "thu nhập và thành tài sản."
+  },
+  {
+   "start": 420.88,
+   "end": 422.652,
+   "text": "Thu nhập dừng khi bạn dừng."
+  },
+  {
+   "start": 422.652,
+   "end": 424.72,
+   "text": "Tài sản chạy cả khi bạn vắng."
+  },
+  {
+   "start": 424.72,
+   "end": 426.519,
+   "text": "Cậu kỹ sư 10 năm sau lương"
+  },
+  {
+   "start": 426.519,
+   "end": 427.804,
+   "text": "có thể lên 40 triệu,"
+  },
+  {
+   "start": 427.804,
+   "end": 429.86,
+   "text": "nhưng nghỉ việc một tháng là về 0."
+  },
+  {
+   "start": 429.86,
+   "end": 431.826,
+   "text": "Giờ là phép tính tự do."
+  },
+  {
+   "start": 431.826,
+   "end": 434.119,
+   "text": "Mỗi năm bà chỉ rút 4% từ"
+  },
+  {
+   "start": 434.119,
+   "end": 436.412,
+   "text": "quỹ, phần còn lại vẫn lớn tiếp:"
+  },
+  {
+   "start": 436.412,
+   "end": 437.722,
+   "text": "153 triệu một năm,"
+  },
+  {
+   "start": 437.722,
+   "end": 439.36,
+   "text": "gần 13 triệu một tháng."
+  },
+  {
+   "start": 439.36,
+   "end": 440.958,
+   "text": "Tiền sống của bà 10 triệu."
+  },
+  {
+   "start": 440.958,
+   "end": 442.555,
+   "text": "Không bán thêm phần cơm nào,"
+  },
+  {
+   "start": 442.555,
+   "end": 443.62,
+   "text": "bà vẫn sống được."
+  },
+  {
+   "start": 443.62,
+   "end": 445.389,
+   "text": "Đó là tự do thật sự."
+  },
+  {
+   "start": 445.389,
+   "end": 447.158,
+   "text": "Không phải nghỉ hưu ngồi chơi."
+  },
+  {
+   "start": 447.158,
+   "end": 449.221,
+   "text": "Là ngày tài sản tự trả tiền"
+  },
+  {
+   "start": 449.221,
+   "end": 451.58,
+   "text": "sống, còn đứng bếp trở thành lựa chọn."
+  },
+  {
+   "start": 451.58,
+   "end": 453.563,
+   "text": "Email 5 giờ chiều thứ Sáu chẳng"
+  },
+  {
+   "start": 453.563,
+   "end": 454.98,
+   "text": "bao giờ gửi tới bà."
+  },
+  {
+   "start": 454.98,
+   "end": 456.8,
+   "text": "Sáng nào bà cũng tự mở xe"
+  },
+  {
+   "start": 456.8,
+   "end": 458.62,
+   "text": "cơm của mình. Không ai mở cửa"
+  },
+  {
+   "start": 458.62,
+   "end": 460.44,
+   "text": "cho bà, và cũng không ai đóng"
+  },
+  {
+   "start": 460.44,
+   "end": 461.22,
+   "text": "cửa được bà."
+  },
+  {
+   "start": 461.22,
+   "end": 462.654,
+   "text": "Góc nhìn của Smart Penguin:"
+  },
+  {
+   "start": 462.654,
+   "end": 464.662,
+   "text": "tiết kiệm chỉ giúp bạn sống sót"
+  },
+  {
+   "start": 464.662,
+   "end": 466.67,
+   "text": "qua biến cố. Chỉ khi giữ quỹ"
+  },
+  {
+   "start": 466.67,
+   "end": 468.678,
+   "text": "dự phòng làm nền và học đầu"
+  },
+  {
+   "start": 468.678,
+   "end": 470.686,
+   "text": "tư đều đặn, đồng tiền mới thật"
+  },
+  {
+   "start": 470.686,
+   "end": 472.12,
+   "text": "sự làm việc cho bạn."
+  },
+  {
+   "start": 472.12,
+   "end": 474.231,
+   "text": "Xe cơm không làm bà Ba giàu."
+  },
+  {
+   "start": 474.231,
+   "end": 476.342,
+   "text": "Thứ làm bà giàu là 21 triệu"
+  },
+  {
+   "start": 476.342,
+   "end": 478.452,
+   "text": "mỗi tháng được đem đi làm việc,"
+  },
+  {
+   "start": 478.452,
+   "end": 479.96,
+   "text": "thay vì bị tiêu mất."
+  },
+  {
+   "start": 479.96,
+   "end": 481.451,
+   "text": "Tóm lại 5 việc."
+  },
+  {
+   "start": 481.451,
+   "end": 484.06,
+   "text": "Một, tính vạch sống và gom quỹ"
+  },
+  {
+   "start": 484.06,
+   "end": 485.551,
+   "text": "dự phòng 3 tháng."
+  },
+  {
+   "start": 485.551,
+   "end": 487.042,
+   "text": "Hai, bán thử trước,"
+  },
+  {
+   "start": 487.042,
+   "end": 488.16,
+   "text": "sắm đồ sau."
+  },
+  {
+   "start": 488.16,
+   "end": 490.588,
+   "text": "Ba, dùng đòn bẩy của người kinh"
+  },
+  {
+   "start": 490.588,
+   "end": 492.322,
+   "text": "doanh: khách quen, đặt trước,"
+  },
+  {
+   "start": 492.322,
+   "end": 493.709,
+   "text": "bán cho cả xưởng."
+  },
+  {
+   "start": 493.709,
+   "end": 495.79,
+   "text": "Bốn, tự trả lương cố định,"
+  },
+  {
+   "start": 495.79,
+   "end": 498.218,
+   "text": "phần lãi còn lại chia đều vào"
+  },
+  {
+   "start": 498.218,
+   "end": 499.952,
+   "text": "cổ phiếu, vàng và bitcoin."
+  },
+  {
+   "start": 499.952,
+   "end": 502.38,
+   "text": "Năm, đích đến: tài sản tự trả"
+  },
+  {
+   "start": 502.38,
+   "end": 503.42,
+   "text": "được tiền sống."
+  },
+  {
+   "start": 503.42,
+   "end": 505.182,
+   "text": "Bà Ba chưa từng đọc sách tài"
+  },
+  {
+   "start": 505.182,
+   "end": 506.945,
+   "text": "chính. Bà chỉ làm một việc giản"
+  },
+  {
+   "start": 506.945,
+   "end": 508.707,
+   "text": "dị mỗi ngày, giá do bà đặt,"
+  },
+  {
+   "start": 508.707,
+   "end": 509.714,
+   "text": "giờ do bà chọn,"
+  },
+  {
+   "start": 509.714,
+   "end": 511.98,
+   "text": "và chiều nào cũng có mặt ở công viên."
+  },
+  {
+   "start": 511.98,
+   "end": 513.457,
+   "text": "Giờ tới lượt bạn."
+  },
+  {
+   "start": 513.457,
+   "end": 514.934,
+   "text": "Nếu mai lương dừng,"
+  },
+  {
+   "start": 514.934,
+   "end": 516.78,
+   "text": "bạn trụ được mấy tuần?"
+  },
+  {
+   "start": 516.78,
+   "end": 518.939,
+   "text": "Bạn chọn tự do như bà Ba,"
+  },
+  {
+   "start": 518.939,
+   "end": 520.481,
+   "text": "hay vẫn đang suy nghĩ?"
+  },
+  {
+   "start": 520.481,
+   "end": 522.639,
+   "text": "Viết câu trả lời xuống phần bình"
+  },
+  {
+   "start": 522.639,
+   "end": 524.798,
+   "text": "luận. Tuần này, bán thử cho 10"
+  },
+  {
+   "start": 524.798,
+   "end": 526.34,
+   "text": "người quanh bạn. Vậy thôi."
+  }
+ ]
+}
