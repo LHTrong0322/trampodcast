@@ -1,139 +1,252 @@
 [
  {
-  "file": "baba-01-luong-20-trieu-tru-6-tuan-9x16.mp4",
-  "slug": "luong-20-trieu-tru-6-tuan",
-  "title": "LƯƠNG 20 TRIỆU MẤT VIỆC TRỤ 6 TUẦN",
+  "file": "kinh-01-lai-31-trieu-com-suon-9x16.mp4",
+  "slug": "lai-31-trieu-com-suon",
+  "title": "BÁN CƠM LÃI 31 TRIỆU THÁNG",
   "lines": [
    [
-    1,
-    1
-   ],
-   [
-    14,
-    19
+    0,
+    3
    ]
   ],
   "src": [
    [
-    3.88,
-    9.21
-   ],
-   [
-    59.2,
-    92.02
+    0,
+    17.76
    ]
   ],
-  "duration": 38.2,
+  "duration": 17.8,
   "part": "",
   "next": "",
-  "text": "Cậu kỹ sư ăn cơm của bà mỗi sáng lương 20 triệu, mất việc là trụ được đúng 6 tuần. Góp căn chung cư 9 triệu. Ăn uống, xăng xe, tiền học của con 9 triệu. Cuối tháng còn đúng 2 triệu, với điều kiện không ai ốm, xe không hỏng. Cả nhà sống bằng đúng 1 nguồn thu nhập duy nhất: phiếu lương. Rồi 5 giờ chiều thứ Sáu, email từ HR: công ty tái cấu trúc. Tuần đầu, cậu sửa CV. Tuần thứ tư, gửi 30 chỗ, chưa ai trả lời. Tuần thứ sáu, tiền góp nhà tới hạn, cậu mở app vay tiêu dùng. Cậu không lười. Cậu chỉ có đúng 1 nguồn thu nhập duy nhất."
+  "layout": "fill",
+  "pieces": [
+   [
+    0.0,
+    "fit",
+    0.5
+   ]
+  ],
+  "cold_open": null,
+  "hook_type": "so_nguoc_doi",
+  "payoff": "Kinh doanh nhỏ có thể mang lại dòng tiền ổn định hơn cả kỹ sư.",
+  "text": "Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu. Cậu kỹ sư ăn cơm của bà mỗi sáng lương 20 triệu, mất việc là trụ được đúng 6 tuần. Bà làm được một phép tính mà người làm công không bao giờ làm được. Hết video bạn sẽ có phép tính đó, và lộ trình từ một xe cơm tới tự do thật sự."
  },
  {
-  "file": "baba-02-xe-com-15-trieu-lai-31-trieu-9x16.mp4",
-  "slug": "xe-com-15-trieu-lai-31-trieu",
-  "title": "XE CƠM VỐN 15 TRIỆU LÃI 31 TRIỆU MỖI THÁNG",
+  "file": "kinh-02-mot-gio-300k-hay-90k-9x16.mp4",
+  "slug": "mot-gio-300k-hay-90k",
+  "title": "MỘT GIỜ 300K HAY 90K?",
   "lines": [
    [
-    0,
-    1
-   ],
-   [
-    27,
+    30,
     36
    ]
   ],
   "src": [
    [
-    0,
-    9.21
-   ],
-   [
-    127.58,
+    137.96,
     175.46
    ]
   ],
-  "duration": 57.1,
+  "duration": 37.5,
   "part": "",
   "next": "",
-  "text": "Bà Ba bán cơm sườn trước cổng khu công nghiệp, mỗi tháng lãi 31 triệu. Cậu kỹ sư ăn cơm của bà mỗi sáng lương 20 triệu, mất việc là trụ được đúng 6 tuần. Mở cuốn sổ của bà Ba ra. Vốn ban đầu 15 triệu: xe đẩy, bếp than, nồi cơm lớn, 30 cái ghế nhựa. Không mặt bằng, không bảng hiệu, không vay ai đồng nào. Mỗi sáng bà bán 120 phần, 30 nghìn một phần: 3 triệu 6. Trừ sườn, gạo, rau, nước mắm 2 triệu. Trừ than, ga, hộp xốp 150 nghìn. Trả cô phụ 250 nghìn. Còn 1 triệu 2 mỗi ngày. Bán 26 ngày, bà lãi 31 triệu một tháng. Giờ đặt cạnh cậu kỹ sư. Cậu ngồi văn phòng 8 tiếng, cộng 2 tiếng kẹt xe. Bà Ba chỉ bán 4 tiếng, từ 5 tới 9 giờ sáng. Tính theo giờ, một giờ của bà đáng 300 nghìn. Một giờ của cậu, tính cả kẹt xe, khoảng 90 nghìn. Gấp hơn 3 lần."
+  "layout": "fill",
+  "pieces": [
+   [
+    0.0,
+    "fit",
+    0.5
+   ]
+  ],
+  "cold_open": null,
+  "hook_type": "doi_dau",
+  "payoff": "Giá trị giờ làm việc của người làm chủ cao gấp 3 lần làm thuê.",
+  "text": "Mỗi sáng bà bán 120 phần, 30 nghìn một phần: 3 triệu 6. Trừ sườn, gạo, rau, nước mắm 2 triệu. Trừ than, ga, hộp xốp 150 nghìn. Trả cô phụ 250 nghìn. Còn 1 triệu 2 mỗi ngày. Bán 26 ngày, bà lãi 31 triệu một tháng. Giờ đặt cạnh cậu kỹ sư. Cậu ngồi văn phòng 8 tiếng, cộng 2 tiếng kẹt xe. Bà Ba chỉ bán 4 tiếng, từ 5 tới 9 giờ sáng. Tính theo giờ, một giờ của bà đáng 300 nghìn. Một giờ của cậu, tính cả kẹt xe, khoảng 90 nghìn. Gấp hơn 3 lần."
  },
  {
-  "file": "baba-03-3-don-bay-nguoi-kinh-doanh-9x16.mp4",
-  "slug": "3-don-bay-nguoi-kinh-doanh",
-  "title": "3 ĐÒN BẨY NGƯỜI LÀM THUÊ KHÔNG CÓ",
+  "file": "kinh-03-3-nam-khinh-30-nam-tu-do-9x16.mp4",
+  "slug": "3-nam-khinh-30-nam-tu-do",
+  "title": "3 NĂM KHINH 30 NĂM TỰ DO",
   "lines": [
    [
-    45,
-    50
+    52,
+    54
    ]
   ],
   "src": [
    [
-    211.9,
-    258.95
+    268.64,
+    284.72
    ]
   ],
-  "duration": 47.1,
+  "duration": 16.1,
   "part": "",
   "next": "",
-  "text": "Người làm công có đúng một người mua sức lao động của mình: công ty. Người kinh doanh có cả trăm người mua. Bà Ba có 3 đòn bẩy, và cậu kỹ sư không có cái nào. Đòn bẩy 1: giá trị do bà đặt. Cùng đĩa cơm 30 nghìn, bà tặng thêm chén canh xương, cơm thêm không lấy tiền. Khách hàng bên cạnh dần sang ăn của bà. Muốn tăng thu nhập, bà tự quyết, không cần xin ai, không cần chờ đánh giá cuối năm. Đòn bẩy 2: khách quen là tài sản. 300 người ăn của bà mỗi tuần. Bà lập nhóm Zalo, tối nào cũng nhận đặt trước. 9 giờ tối bà đã biết mai nấu bao nhiêu phần, không dư phần nào. Đòn bẩy 3: bán cho cả xưởng. Tổ may cũ của bà giờ đặt 80 suất cơm trưa mỗi ngày, cô phụ giao tận nơi, tiền về đều mỗi tuần."
- },
- {
-  "file": "baba-04-bat-dau-kinh-doanh-12-tuan-9x16.mp4",
-  "slug": "bat-dau-kinh-doanh-12-tuan",
-  "title": "BỎ VIỆC BÁN CƠM? ĐỪNG BỎ NGAY",
-  "lines": [
+  "layout": "fill",
+  "pieces": [
    [
-    9,
-    9
-   ],
-   [
-    56,
-    65
+    0.0,
+    "fit",
+    0.5
    ]
   ],
-  "src": [
-   [
-    37.17,
-    41.98
-   ],
-   [
-    288.6,
-    341.1
-   ]
-  ],
-  "duration": 57.3,
-  "part": "",
-  "next": "",
-  "text": "Năm năm trước, bà Ba còn là công nhân may trong chính khu công nghiệp đó, lương 7 triệu. Bà Ba không bỏ xưởng ngay. Đây là cách bà làm, từng bước, từng con số. Tuần 1 và 2: tính vạch sống. Tiền trọ, ăn uống, gửi về quê: 7 triệu một tháng. Bà gom đủ 3 tháng, 21 triệu, rồi mới bỏ vốn. Tuần 3: bán trước khi sắm. Bà nấu 30 phần ở nhà, mang vào tổ may bán giờ nghỉ trưa. Hết sạch. Hôm sau tổ bên cạnh đặt thêm. Lúc đó bà mới đi mua xe đẩy. Tuần 4 tới 8: bán ở cổng từ 5 tới 7 giờ sáng, rồi vào ca như thường. Tối nào cũng ghi sổ: bán mấy phần, lãi bao nhiêu, mất mấy giờ. Tuần 9 tới 12: nhìn đúng một con số, bao nhiêu khách hôm qua hôm nay quay lại. Của bà Ba là 7 trên 10. Khách quay lại nghĩa là món đã đúng, giờ chỉ việc bán nhiều hơn. Bà chỉ nghỉ xưởng khi lãi xe cơm vượt lương may 2 tháng liền."
+  "cold_open": null,
+  "hook_type": "ket_qua_truoc",
+  "payoff": "Đánh đổi sĩ diện ngắn hạn lấy sự tự chủ tài chính dài hạn.",
+  "text": "Hồi mới ra bán, hàng xóm xì xào: đang làm công ty đàng hoàng, ra vỉa hè bán cơm. Giờ chính họ xếp hàng hỏi bà cách mở một xe như vậy. Đặt lên bàn cân: 3 năm bị coi thường, đổi lấy 30 năm tự chủ, không phải sống theo phiếu lương của ai."
  },
  {
-  "file": "baba-05-xe-com-thanh-3-ty-840-9x16.mp4",
-  "slug": "xe-com-thanh-3-ty-840",
-  "title": "XE CƠM THÀNH 3 TỶ 840 TRIỆU",
+  "file": "kinh-04-email-sa-thai-5-gio-9x16.mp4",
+  "slug": "email-sa-thai-5-gio",
+  "title": "EMAIL SA THẢI LÚC 5 GIỜ CHIỀU",
   "lines": [
    [
-    68,
-    74
+    82,
+    82
    ],
    [
-    79,
+    78,
     81
+   ],
+   [
+    83,
+    83
    ]
   ],
   "src": [
    [
-    350.97,
-    406.78
+    451.37,
+    454.96
    ],
    [
-    429.74,
+    424.89,
     451.47
+   ],
+   [
+    454.86,
+    461.15
    ]
   ],
-  "duration": 77.5,
+  "duration": 36.5,
   "part": "",
   "next": "",
-  "text": "Tiền của bà Ba chia 3 ngăn, không bao giờ lẫn. Ngăn 1 là tiền xe cơm: tiền chợ, tiền cô phụ, nồi hỏng bếp hỏng đều trích từ đây. Ngăn 2 là lương của bà, mỗi tháng tự trả cho mình 10 triệu. Ngăn 3 là quỹ tự do: 21 triệu còn lại đi thẳng vào đầu tư, đều như nướng sườn mỗi sáng. Không đổi xe, không đổi nhà, không đụng tới ngăn 3. 21 triệu đó bà chia đều 3 phần, mỗi phần 7 triệu. 1 phần mua cổ phiếu, để tiền lớn lên cùng doanh nghiệp. 1 phần mua vàng. 1 phần mua bitcoin. Vàng và bitcoin để phòng ngừa lạm phát, để đồng tiền bà vất vả kiếm không bị mất giá theo năm tháng. Tháng nào cũng mua đều, không đoán đỉnh đáy. Bình quân khoảng 8% một năm. Năm 3, quỹ của bà khoảng 850 triệu. Năm 5, 1 tỷ 540. Năm 10, 3 tỷ 840 triệu. Đó là con số trong cuốn sổ. Giờ là phép tính tự do. Mỗi năm bà chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 153 triệu một năm, gần 13 triệu một tháng. Tiền sống của bà 10 triệu. Không bán thêm phần cơm nào, bà vẫn sống được. Đó là tự do thật sự. Không phải nghỉ hưu ngồi chơi. Là ngày tài sản tự trả tiền sống, còn đứng bếp trở thành lựa chọn."
+  "layout": "fill",
+  "pieces": [
+   [
+    0.0,
+    "fit",
+    0.5
+   ],
+   [
+    0.0,
+    "fit",
+    0.5
+   ],
+   [
+    0.0,
+    "fit",
+    0.5
+   ]
+  ],
+  "cold_open": [
+   82,
+   82
+  ],
+  "hook_type": "ket_qua_truoc",
+  "payoff": "Khi bạn sở hữu tài sản, không ai có quyền đóng cửa tương lai của bạn.",
+  "text": "Email 5 giờ chiều thứ Sáu chẳng bao giờ gửi tới bà. Cậu kỹ sư 10 năm sau lương có thể lên 40 triệu, nhưng nghỉ việc một tháng là về 0. Giờ là phép tính tự do. Mỗi năm bà chỉ rút 4% từ quỹ, phần còn lại vẫn lớn tiếp: 153 triệu một năm, gần 13 triệu một tháng. Tiền sống của bà 10 triệu. Không bán thêm phần cơm nào, bà vẫn sống được. Đó là tự do thật sự. Không phải nghỉ hưu ngồi chơi. Là ngày tài sản tự trả tiền sống, còn đứng bếp trở thành lựa chọn. Sáng nào bà cũng tự mở xe cơm của mình. Không ai mở cửa cho bà, và cũng không ai đóng cửa được bà."
+ },
+ {
+  "file": "kinh-05-luong-dung-tru-bao-lau-9x16.mp4",
+  "slug": "luong-dung-tru-bao-lau",
+  "title": "MAI MẤT VIỆC TRỤ ĐƯỢC MẤY TUẦN?",
+  "lines": [
+   [
+    88,
+    90
+   ]
+  ],
+  "src": [
+   [
+    503.3,
+    526.49
+   ]
+  ],
+  "duration": 23.2,
+  "part": "",
+  "next": "",
+  "layout": "fill",
+  "pieces": [
+   [
+    0.0,
+    "fit",
+    0.5
+   ]
+  ],
+  "cold_open": null,
+  "hook_type": "goi_nguoi_xem",
+  "payoff": "Hãy bắt đầu bán thử thứ gì đó ngay hôm nay thay vì chỉ suy nghĩ.",
+  "text": "Bà Ba chưa từng đọc sách tài chính. Bà chỉ làm một việc giản dị mỗi ngày, giá do bà đặt, giờ do bà chọn, và chiều nào cũng có mặt ở công viên. Giờ tới lượt bạn. Nếu mai lương dừng, bạn trụ được mấy tuần? Bạn chọn tự do như bà Ba, hay vẫn đang suy nghĩ? Viết câu trả lời xuống phần bình luận. Tuần này, bán thử cho 10 người quanh bạn. Vậy thôi."
+ },
+ {
+  "file": "kinh-06-cuon-so-3-ty-8-9x16.mp4",
+  "slug": "cuon-so-3-ty-8",
+  "title": "CUỐN SỔ TIẾT KIỆM 3 TỶ 8",
+  "lines": [
+   [
+    76,
+    76
+   ],
+   [
+    73,
+    75
+   ],
+   [
+    77,
+    77
+   ]
+  ],
+  "src": [
+   [
+    413.46,
+    417.02
+   ],
+   [
+    395.34,
+    413.56
+   ],
+   [
+    416.92,
+    424.99
+   ]
+  ],
+  "duration": 29.9,
+  "part": "",
+  "next": "",
+  "layout": "fill",
+  "pieces": [
+   [
+    0.0,
+    "fit",
+    0.5
+   ],
+   [
+    0.0,
+    "fit",
+    0.5
+   ],
+   [
+    0.0,
+    "fit",
+    0.5
+   ]
+  ],
+  "cold_open": [
+   76,
+   76
+  ],
+  "hook_type": "so_nguoc_doi",
+  "payoff": "Tài sản thật sự là thứ vẫn kiếm ra tiền ngay cả khi bạn vắng mặt.",
+  "text": "Giờ có hôm bà ở nhà, xe cơm vẫn mở, vẫn lãi. Năm 3, quỹ của bà khoảng 850 triệu. Năm 5, 1 tỷ 540. Năm 10, 3 tỷ 840 triệu. Đó là con số trong cuốn sổ. Trong 10 năm đó, bà dạy cô phụ ướp sườn đúng công thức, giữ mối sườn quen, giữ 300 khách quen. Đó là lúc xe cơm thôi là thu nhập và thành tài sản. Thu nhập dừng khi bạn dừng. Tài sản chạy cả khi bạn vắng."
  }
 ]
