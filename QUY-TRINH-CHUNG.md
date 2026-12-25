@@ -10,6 +10,7 @@
 | Viết kịch bản | Mục 3 + Bước 0 đến 2 (mục 5) + `qc/qc_script.md` |
 | Dựng hình, nháp, bản chính | Mục 4 + Bước 2b đến 6 (video dài: bảng phân cảnh tay, Bước 2b) + `qc/qc_hinh.md` + `qc/kho_loi.md` |
 | SEO, đặt lịch | Bước 7 |
+| Cắt Short | Bước 7 phần "BOT CỐ VẤN SHORT" + sổ tay `scripts/short-cuts/_co-van/playbook.md` (đọc trọn trước khi chọn đoạn) |
 | Sửa code | Mục 6, 12 |
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
@@ -113,12 +114,17 @@ mà không phải giải thích lại gì.
   (coin dùng mã kiểu `BTC-USD`). Vốn hoá: companiesmarketcap.com. Báo cáo công ty: thông cáo + 8-K trên sec.gov.
 
 ### Hook và giữ chân
-- SHORT (Trọng chốt 10/12: theo khung của Antigravity):
-  - Dài 30 đến 150 giây (thường 45 đến 120), trọn vẹn 1 bài học hoặc 1 công thức áp dụng được ngay.
+- SHORT (Trọng chốt 10/12: theo khung của Antigravity; độ dài sửa 25/12 theo bot cố vấn Short, Bước 7):
+  - Short 1 ý, 1 con số: nhắm 20 đến 40 giây. Trọn 1 câu chuyện có lời hứa ngay câu đầu: 60 đến 90 giây (tối đa 3 phút).
+    Trọn vẹn 1 bài học hoặc 1 công thức áp dụng được ngay.
     Không cắt cụt ý chỉ để ép ngắn, không nhảy cóc làm người xem ngơ ngác.
   - Giây 0: `hook_screen` TỐI ĐA 8 TỪ, có 1 con số hoặc 1 tên lớn hoặc 1 nghịch lý.
   - Câu nghe đầu tiên đọc ngay giây 0, là highlight đắt nhất. CẤM mở bằng lời chào, logo, tên tác giả, @handle.
   - VÒNG LẶP 0 GIÂY: câu cuối nối mượt về câu mở để video lặp.
+- CÀI SẴN CÂU MỞ CHO SHORT TRONG KỊCH BẢN VIDEO DÀI (Trọng duyệt 25/12, đề xuất 5): Short cắt từ chính giọng video dài, nên
+  mỗi phần lớn của kịch bản phải mở bằng 1 câu TỰ ĐỨNG ĐƯỢC (không "Nhưng", "Đúng lúc đó", "Thứ hai", "Ông ấy"...) có con số,
+  nghịch lý hoặc câu hỏi, ví dụ "Tỷ phú 150 tỷ đô, bữa sáng chưa từng quá 3,17 đô." Mỗi phần kết bằng 1 câu chốt khép trọn ý.
+  Câu nối, chuyển tiếp (luật 21/12) đặt TRƯỚC câu mở đó (cuối phần trước), để Short cắt từ câu mở không dính câu nối.
 - VIDEO DÀI (khoảng 4 phút, kiến thức evergreen 6 đến 8 phút):
   - 15 giây đầu = Hook + LỜI HỨA cụ thể ("Hết video bạn sẽ biết...").
   - Lời chào SAU lời hứa, đúng 1 câu: "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights".
@@ -395,15 +401,45 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
    báo Trọng; chỉ chạy lại khi đã sửa nguyên nhân hoặc sang ngày mới còn lượt. Hết lượt thì báo, không tự đổi giọng.
 
 ### Bước 7: Hậu kì (CHỈ sau khi Trọng duyệt bản chính)
+- BOT CỐ VẤN SHORT (Trọng duyệt 25/12, cả 6 đề xuất trong bản "Cố vấn cắt Short"; "cố vấn này cần hiểu thuật toán, hành vi user
+  và cách đọc + research những video thành công để đúc kết"): `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/playbook.md`.
+  Lý do: Short kênh chỉ giữ 35 đến 45% người xem qua 2 giây đầu (Short tốt trên 70%). Short thắng mở bằng nghịch lý có con số;
+  Short yếu mở bằng câu cần ngữ cảnh và hình chỉ chiếm khoảng 40% khung dọc.
+  - Sổ tay (AI nào cắt Short cũng ĐỌC TRỌN trước khi chọn đoạn): mục 1 thuật toán Shorts, TikTok, Reels; mục 2 hành vi người xem;
+    mục 3 luật Trọng duyệt (chỉ sửa khi Trọng chốt luật mới); mục 4 mẫu Short thành công cùng phân khúc; mục 5 kết quả Short kênh.
+    Mục 4, 5 do bot tự viết lại: `short-advisor.yml` mỗi Chủ nhật 10:00 VN chạy `research` (tìm Short nhiều view cùng phân khúc
+    bằng YouTube Data API, Gemini xem thẳng từng Short, đúc kết lại nguyên tắc kèm ví dụ thật), mỗi ngày 9:15 VN chạy `measure`
+    (đo Short đăng 48 đến 96 giờ trước: tỷ lệ ở lại sau giây đầu = lượt xem thật / lượt xem, % xem trung bình; dưới 60% thì
+    báo Telegram "xem lại câu mở"). Đã xem lưu ở `scripts/short-cuts/_co-van/research.json`.
+  - 5 câu hỏi chọn đoạn (thiếu 1 là bỏ): (1) câu đầu tự đứng được; (2) câu đầu có con số, nghịch lý hoặc câu hỏi; (3) đủ mở, giữa,
+    chốt; (4) hình 2 giây đầu có nhân vật, không mở trên bảng chữ, thẻ chương; (5) người mới hiểu được. Thường 4 đến 6 Short
+    mỗi video dài 15 phút (tối đa 7).
+  - Plan mới ghi `"v": 2`. Mỗi Short thêm: `hook_type` (`so_nguoc_doi`, `cau_hoi`, `ket_qua_truoc`, `doi_dau`, `goi_nguoi_xem`),
+    `payoff` (câu chốt người xem mang về), tuỳ chọn `cold_open: [a, b]` (đưa câu gây sốc nhất lên 2 giây đầu rồi kể lại từ đầu,
+    vẫn giọng gốc, câu đó tự bỏ khỏi chỗ cũ), `story: true` (Short kể trọn chuyện 60 đến 90 giây), `focus` (tâm x 0..1 khi muốn
+    ép khung cắt). Cửa soát `python short_advisor.py check --align ... --plan ...` chạy tự động khi `short_cut.py cut` gặp plan v2:
+    có dòng LỖI thì không cắt (câu mở cần ngữ cảnh, câu cuối chưa khép, trùng câu, quá dài mà không `story`, thiếu `hook_type` hay
+    `payoff`). `--force` chỉ khi Trọng duyệt cắt luôn.
+  - Bot chọn đoạn: `python short_advisor.py advise --align scripts/short-cuts/<tag>-align.json --tag <tag> --spec work/rig-spec.json
+    --chapters work/chapters.txt --out scripts/short-cuts/<tag>-v2.json` (Gemini đọc sổ tay, chọn đoạn, tự chấm 5 tiêu chí từ 8 điểm,
+    rồi qua cửa soát). Trên GitHub: `short-cut.yml` với `advise: yes` (chỉ đề xuất, gửi Telegram để soát) hoặc `advise: cut` (cắt luôn).
+    AI cắt tay (Claude, AG) vẫn viết plan v2 theo đúng 5 câu hỏi và qua cửa `check`.
+  - Khung plan v2 (`short_cut.py`, bố cục `fill`): hình chiếm 70% chiều cao (1080x1350, y 330 đến 1680). Từng cảnh tự chọn theo
+    `rig-spec.json`: cảnh có nhân vật, đồ vật, chữ gọn trong bề ngang khung thì cắt dọc quanh chúng; cảnh bảng chữ, thẻ chương,
+    2 nhân vật ở 2 mép thì đặt trọn khung 16:9 giữa vùng đó trên nền mờ. Cần `--spec work/rig-spec.json` và video KHÔNG in sẵn phụ
+    đề (`video-nosub.mp4`); thiếu một trong hai thì máy tự lùi về khung 16:9 đủ ngang và in cảnh báo.
+  - Phụ đề Short (đề xuất 3): cỡ 72 (trước 64), mép trên 1320 (trước 1430), vẫn nằm TRÊN logo; con số kèm đơn vị tô vàng cam;
+    không tách con số khỏi đơn vị ("150 tỷ đô" một cụm). Phụ đề video dài GIỮ cỡ 64 như cũ.
+  - Mỗi Short qua bot xong vẫn gửi Telegram cho Trọng duyệt; đặt lịch, đăng chỉ khi Trọng nhắn rõ giờ.
 - Short 9:16 (luật Trọng 12/12): CẮT THẲNG từ video dài đã duyệt bằng `short_cut.py`, không đọc giọng lại, không dựng lại
-  (`"visual": "shorts"` và `highlight_bot.py` đọc giọng lại: KHÔNG dùng cho Short kênh nữa). Số Short không cố định: cắt mọi đoạn
-  có value thật. Không giới hạn thời lượng, nhưng 3 giây đầu phải hook, Short mang trọn 1 thông điệp, không hết giữa câu;
+  (`"visual": "shorts"` và `highlight_bot.py` đọc giọng lại: KHÔNG dùng cho Short kênh nữa). Số Short không cố định: chỉ đoạn qua
+  đủ 5 câu hỏi của bot cố vấn (thường 4 đến 6). Không giới hạn thời lượng, nhưng 3 giây đầu phải hook, Short mang trọn 1 thông điệp, không hết giữa câu;
   chỉ được dừng ở chỗ gay cấn khi Short sau là phần tiếp (`PHẦN 1/2/3` + dòng "XEM PHẦN 2: ..." 3,5 giây cuối).
   CHẤT LƯỢNG HƠN SỐ LƯỢNG (Trọng 22/12, bỏ 2 trong 8 Short Trump: "chỉ cắt những short giá trị, tôi cần short chất lượng không cần
   số lượng nhiều"): chỉ cắt đoạn tự đứng được như một câu chuyện trọn vẹn và có cú bất ngờ hoặc con số đắt. Bỏ đoạn chỉ là 1 câu số liệu,
   đoạn kể lại ý của Short khác, đoạn cần nghe phần trước mới hiểu. Phân vân thì KHÔNG cắt. Ít Short hay hơn nhiều Short nhạt.
-  Khung: hình 4:3 sắc nét giữa nền mờ, tiêu đề trên, phụ đề 1 hàng, logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên
-  khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo.
+  Khung: plan v2 dùng bố cục fill (ở trên); plan cũ (v1) hình 4:3 hoặc 16:9 sắc nét giữa nền mờ. Tiêu đề trên, phụ đề 1 hàng,
+  logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo.
   KHÔNG 2 LỚP PHỤ ĐỀ (23/12): video dài từ 19/12 đã in phụ đề. Artifact dialogue-video giờ có thêm `video-nosub.mp4`; `short-cut.yml`
   cắt từ file đó. Video cũ chỉ có bản đã in phụ đề (render.log có `KIỂM PHỤ ĐỀ`) thì cắt với `--src-subs`: không in thêm phụ đề Short. Mẫu đầy đủ: 15 Short Buffett, `scripts/short-cuts/warren-buffett-1212.json`.
   0. Cài đặt 1 lần trên Mac (máy nào chạy `short_cut.py` cũng cần): `brew install ffmpeg` (có sẵn ffprobe và libass để in phụ đề;
@@ -526,6 +562,8 @@ Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (v
 Mọi prompt (vẽ hình, đọc giọng) viết xong phải tự soát và nâng cấp (mục 4 "TỰ SOÁT PROMPT", prompt_review.py) rồi mới gửi.
 Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải deep thinking nâng cấp (mục 4 bước 2) rồi mới vẽ; mỗi prompt
 chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
+Cắt Short: đọc trọn sổ tay bot cố vấn scripts/short-cuts/_co-van/playbook.md, viết plan "v": 2 theo 5 câu hỏi (Bước 7
+"BOT CỐ VẤN SHORT"), chạy python short_advisor.py check cho tới khi 0 LỖI rồi mới cắt.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]
@@ -537,6 +575,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 
 - [ ] Không có dấu gạch dài trong mọi file đã sửa.
 - [ ] Short: hook_screen tối đa 8 từ; câu đầu không phải lời chào/tên tác giả; có vòng lặp 0 giây; trọn 1 bài học.
+- [ ] Short: đã đọc trọn sổ tay bot cố vấn; plan `"v": 2` qua `short_advisor.py check` 0 LỖI (Trọng 25/12).
 - [ ] Video dài: lời hứa trong 15 giây đầu, lời chào 1 câu sau lời hứa.
 - [ ] Video dài: bảng phân cảnh TAY `boards/<tên>.py` qua `board_long.py check` 0 lỗi, Trọng đã duyệt (Bước 2b) trước lượt dựng đầu tiên,
       dựng đúng bảng đã duyệt (`"board": true`).
@@ -599,6 +638,7 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - Chữ nước ngoài được phép đọc: `VOICE_OK` trong file (thêm khi Trọng OK một thuật ngữ mới).
 
 ### Bot chọn highlight cắt Short
+- Short kênh từ 25/12 dùng BOT CỐ VẤN SHORT (`short_advisor.py`, Bước 7). `highlight_bot.py` chỉ còn cho đường đọc giọng lại cũ.
 - `highlight_bot.py`: Gemini đóng vai khán giả khó tính, đọc lời đã duyệt đánh số từng câu, chọn tối đa 3 Short (khoảng câu,
   30 đến 150 giây). Chỉ giữ Short đạt từ 8 điểm ở CẢ 4 tiêu chí `hook_3s`, `de_hieu`, `gia_tri`, `giu_chan`, không trùng câu.
   Nối vào `story_long.render_shorts` qua `"highlight": true` (ghi vào `short_scripts`, `shorts`, `short_titles`).
