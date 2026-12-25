@@ -87,6 +87,8 @@ jobs:
           mkdir -p "scripts/short-cuts/${IN_TAG}"
           cp work/chapters.txt "scripts/short-cuts/${IN_TAG}/chapters.txt" 2>/dev/null || true
           cp work/list.txt "scripts/short-cuts/${IN_TAG}/list.txt"
+          # 25/12: giữ rig-spec.json trong repo (Artifacts chỉ giữ 14 ngày): bố cục fill cần nó để biết nhân vật nằm đâu
+          cp work/rig-spec.json "scripts/short-cuts/${IN_TAG}/rig-spec.json" 2>/dev/null || true
       - name: Bot cố vấn Short chọn đoạn
         if: inputs.plan == '' && inputs.advise != 'no'
         run: |
