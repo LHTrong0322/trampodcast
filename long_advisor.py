@@ -501,7 +501,8 @@ def report(rows: list[dict]) -> str:
     out = ["🎬 Bot cố vấn video dài: đo sau khi đăng"]
     for x in rows:
         if "avg_pct" in x:
-            intro = f", còn {round(x['intro30'] * 100)}% sau 30 giây" if x.get("intro30") is not None else ""
+            intro = (f", còn {round(x['intro30'] * 100)}% sau 30 giây" if x.get("intro30") is not None
+                     else ", đường giữ chân chưa có (YouTube Analytics trễ 1 đến 2 ngày, cần thêm lượt xem)")
             src = f", Trang chủ + Đề xuất {round(x['browse_suggested'] * 100)}%" if "browse_suggested" in x else ""
             out.append(f"• [{x['mark']}] {x['title'][:60]}: {x['views']} view, xem trung bình {x['avg_pct']}% "
                        f"({round(x['avg_sec'] / 60, 1)} phút){intro}{src}, +{x.get('subs', 0)} đăng ký")
