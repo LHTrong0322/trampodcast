@@ -27,6 +27,10 @@ on:
         description: "gửi Telegram: yes (Short + ảnh bìa), covers (chỉ ảnh bìa), no"
         required: false
         default: "yes"
+      force:
+        description: "yes = cắt dù plan còn LỖI ở cửa bot cố vấn (chỉ khi Trọng đã duyệt plan đó)"
+        required: false
+        default: "no"
       advise:
         description: "bot cố vấn Short khi plan trống: no, yes (chỉ đề xuất plan <tag>-v2.json), cut (đề xuất rồi cắt luôn)"
         required: false
@@ -52,6 +56,7 @@ jobs:
       IN_ONLY: ${{ inputs.only }}
       IN_NOTIFY: ${{ inputs.notify }}
       IN_ADVISE: ${{ inputs.advise }}
+      IN_FORCE: ${{ inputs.force }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       INSIGHT_GEMINI_API_KEY: ${{ secrets.INSIGHT_GEMINI_API_KEY }}
       GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
@@ -120,6 +125,7 @@ jobs:
           echo "Nguồn Short: $SRC ${SUBS:-(in phụ đề Short)}"
           python short_cut.py brand --out work/brand.png
           SPEC=""; [ -f work/rig-spec.json ] && SPEC="--spec work/rig-spec.json"
+          [ "$IN_FORCE" = "yes" ] && SPEC="$SPEC --force"
           python short_cut.py cut --video "$SRC" --align "$A" --plan "$IN_PLAN" --brand work/brand.png --out out/shorts $ONLY $SUBS $SPEC
           python short_cut.py cover --plan "$IN_PLAN" --shorts out/shorts --brand work/brand.png --video "$SRC" --out out/covers $ONLY
           ls -la out/shorts out/covers
