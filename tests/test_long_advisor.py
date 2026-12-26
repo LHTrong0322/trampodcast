@@ -193,3 +193,25 @@ def test_study_luu_tung_video_va_bo_qua_video_da_mo(tmp_path, monkeypatch):
     out = LA.study(["a1", "b2"], watch=watch, meta=meta)
     assert len(out) == 2 and (tmp_path / "study" / "a1.json").exists()
     assert LA.study(["a1"], watch=watch, meta=meta) == [] and len(calls) == 2
+
+
+def test_gemini_video_thu_lan_luot_danh_sach_model(monkeypatch):
+    """26/12: models.text là danh sách; gọi thẳng cả danh sách từng lỗi "unhashable type: list"."""
+    import podcast as P
+    import video as V
+    calls = []
+
+    class G:
+        def __init__(self, key):
+            self.dead = set()
+
+        def _post(self, m, body, timeout=0):
+            calls.append(m)
+            if m == "a":
+                raise RuntimeError("lỗi")
+            return {"candidates": [{"content": {"parts": [{"thought": True, "text": "nghĩ"}, {"text": '{"ok": 1}'}]}}]}
+        _try_models = P.Gemini._try_models
+
+    monkeypatch.setattr(P, "Gemini", G)
+    monkeypatch.setattr(V, "load_cfg", lambda: {"models": {"text": ["a", "b"]}})
+    assert LA.gemini_video_json("u", "p") == {"ok": 1} and calls == ["a", "b"]

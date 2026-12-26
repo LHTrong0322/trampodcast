@@ -317,18 +317,33 @@ def _ask_gemini(prompt: str) -> dict:
     return SA._ask_gemini(prompt)
 
 
-def _gemini_video(url: str, prompt: str, end_sec: int = 150) -> dict:
-    """Gemini xem thẳng đoạn đầu video YouTube công khai (file_data + video_metadata) và trả JSON."""
+def gemini_video_json(url: str, prompt: str, extra_part: dict | None = None, gen: dict | None = None, timeout: int = 240) -> dict:
+    """Gemini xem video YouTube công khai và trả JSON. models.text trong cấu hình là DANH SÁCH model dự phòng:
+    thử lần lượt (Gemini._try_models), mỗi video 1 phiên Gemini mới để 1 video lỗi không làm "chết" model cho video sau."""
     import podcast as P
     import video as V
     key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
-    gem, model = P.Gemini(key), V.load_cfg()["models"]["text"]
-    part = {"file_data": {"file_uri": url}, "video_metadata": {"start_offset": "0s", "end_offset": f"{end_sec}s"}}
-    body = {"contents": [{"role": "user", "parts": [part, {"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
-    res = gem._post(model, body)
-    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
-    return P.nodash(json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M)))
+    gem, models = P.Gemini(key), V.load_cfg()["models"]["text"]
+    models = [models] if isinstance(models, str) else list(models)
+    part = {"file_data": {"file_uri": url}, **(extra_part or {})}
+    cfg = {"responseMimeType": "application/json", "temperature": 0.4, **(gen or {})}
+
+    def call(m):
+        res = gem._post(m, {"contents": [{"role": "user", "parts": [part, {"text": prompt}]}], "generationConfig": cfg},
+                        timeout=timeout)
+        txt = "".join(x.get("text", "") for x in res["candidates"][0]["content"]["parts"] if not x.get("thought"))
+        if not txt.strip():
+            raise RuntimeError("model trả về rỗng")
+        data = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M))
+        if isinstance(data, list):
+            data = next((x for x in data if isinstance(x, dict)), {"items": data})
+        return P.nodash(data)
+    return gem._try_models(models, call)
+
+
+def _gemini_video(url: str, prompt: str, end_sec: int = 150) -> dict:
+    """Gemini xem thẳng đoạn đầu video YouTube công khai (file_data + video_metadata) và trả JSON."""
+    return gemini_video_json(url, prompt, {"video_metadata": {"start_offset": "0s", "end_offset": f"{end_sec}s"}})
 
 
 def _script_listing(plan: dict) -> str:
@@ -657,16 +672,7 @@ Ghi mốc giây thật (mm:ss). Không bịa: chỗ nào không chắc ghi "khô
 
 
 def _gemini_video_full(url: str, prompt: str) -> dict:
-    import podcast as P
-    import video as V
-    key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
-    gem, model = P.Gemini(key), V.load_cfg()["models"]["text"]
-    body = {"contents": [{"role": "user", "parts": [{"file_data": {"file_uri": url}}, {"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3,
-                                 "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
-    res = gem._post(model, body, timeout=600)
-    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
-    return P.nodash(json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M)))
+    return gemini_video_json(url, prompt, gen={"temperature": 0.3, "mediaResolution": "MEDIA_RESOLUTION_LOW"}, timeout=600)
 
 
 def video_meta(ids: list[str], tok: str | None = None) -> list[dict]:

@@ -462,16 +462,10 @@ def find_winners(n: int = 6, days: int = 60, tok: str | None = None) -> list[dic
 
 
 def _gemini_video(url: str, prompt: str) -> dict:
-    """Gemini xem thẳng video YouTube công khai (file_data) và trả JSON."""
-    import podcast as P
-    import video as V
-    key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
-    gem, model = P.Gemini(key), V.load_cfg()["models"]["text"]
-    body = {"contents": [{"role": "user", "parts": [{"file_data": {"file_uri": url}}, {"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
-    res = gem._post(model, body)
-    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
-    return P.nodash(json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M)))
+    """Gemini xem thẳng video YouTube công khai (file_data) và trả JSON. 26/12 (thread bot video dài): models.text là DANH
+    SÁCH model, gọi thẳng bằng cả danh sách lỗi "unhashable type: list"; dùng chung hàm thử lần lượt của bot video dài."""
+    import long_advisor as LA
+    return LA.gemini_video_json(url, prompt)
 
 
 def research(n: int = 6, watch=None, ask=None, find=None) -> tuple[list[dict], bool]:
