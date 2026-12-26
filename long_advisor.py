@@ -828,6 +828,127 @@ def study(ids: list[str], watch=None, meta=None) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- postprod: học hậu kỳ của video dài thành công
+# Trọng 26/12: "học cả cách hậu kì của các video dài đã thành công luôn nha". Đọc tiêu đề, mô tả, chương, thẻ (tags), giờ đăng,
+# nhịp đăng của kênh, bình luận của chính kênh (thường là bình luận ghim) qua YouTube Data API; Gemini xem ảnh bìa và 30 giây cuối
+# (màn hình kết thúc). Màn hình kết thúc và Related video API không trả: chỉ đoán được qua khoảng trống cuối video.
+# Chỉ video dài thành công bên ngoài, lưu scripts/long-advisor/postprod/ (tách hẳn bot Short).
+
+POST_DIR = CO_VAN / "postprod"
+CHAPTER = re.compile(r"^\s*(?:\(?)(\d{1,2}:\d{2}(?::\d{2})?)\)?\s*[-:|.]?\s*(.+)$", re.M)
+LINK = re.compile(r"https?://\S+")
+
+THUMB_PROMPT = """Bạn là chuyên gia ảnh bìa YouTube. Đây là ảnh bìa video dài "{title}" (kênh {channel}, {views} lượt xem, gấp
+{outlier} lần số người đăng ký). Mổ xẻ vì sao ảnh bìa + tiêu đề này được bấm, để kênh Smart Penguin Insights (hoạt hình 2D chim
+cánh cụt, tài chính cho người mới và Gen Z Việt) học lại. Không bịa: không chắc ghi "không rõ". Tiếng Việt, không dấu gạch dài.
+Trả DUY NHẤT JSON:
+{{"chu_tren_bia": "nguyên văn chữ trên bìa (rỗng nếu không có)", "so_chu": 0, "bo_cuc": "chủ thể ở đâu, mấy chủ thể, khoảng trống",
+ "nhan_vat": "ai, biểu cảm gì, nhìn về đâu", "mau": "tông màu chính, độ tương phản", "con_so_hay_vat": "con số, đồ vật, logo nổi bật",
+ "ghep_tieu_de": "bìa và tiêu đề nói 2 ý khác nhau thế nào để tạo tò mò, có lặp chữ không",
+ "doc_o_khung_nho": "nhìn ở cỡ điện thoại có đọc được không", "hoc_lai": ["2 đến 3 ý kênh mình áp dụng được"]}}"""
+
+END_PROMPT = """Đây là 30 giây cuối video dài "{title}" (kênh {channel}). Mô tả cách họ KẾT VIDEO để giữ người xem ở lại kênh:
+câu cuối nói gì, có kêu gọi xem video khác, đăng ký, bình luận không (nguyên văn), có để khoảng trống cho màn hình kết thúc (end
+screen) không, dài bao nhiêu giây, hình nền lúc đó thế nào. Không bịa. Tiếng Việt, không dấu gạch dài. Trả DUY NHẤT JSON:
+{{"cau_cuoi": "nguyên văn", "keu_goi": ["..."], "khoang_trong_end_screen_giay": 0, "nen_end_screen": "...",
+ "chuyen_sang_video_khac": "có nhắc video cụ thể nào để xem tiếp không", "hoc_lai": ["1 đến 2 ý"]}}"""
+
+
+def desc_stats(desc: str, secs: int = 0) -> dict:
+    """Đếm phần mô tả: dòng đầu, số chương có mốc giờ, link, hashtag, độ dài."""
+    desc = desc or ""
+    lines = [x.strip() for x in desc.splitlines() if x.strip()]
+    chaps = [(m.group(1), m.group(2).strip()) for m in CHAPTER.finditer(desc)]
+    return {"len": len(desc), "dong_dau": lines[:2], "chuong": len(chaps), "chuong_mau": chaps[:12],
+            "chuong_moi_phut": round(len(chaps) / max(secs / 60, 1), 2) if secs else None,
+            "link": len(LINK.findall(desc)), "hashtag": re.findall(r"#\w+", desc)[:10],
+            "co_chuong_0": bool(chaps and chaps[0][0] in ("0:00", "00:00"))}
+
+
+def post_meta(ids: list[str], tok: str | None = None) -> list[dict]:
+    """Tiêu đề, mô tả, thẻ, giờ đăng, nhịp đăng 10 video gần nhất của kênh, bình luận của chính kênh (thường là bình luận ghim)."""
+    import requests
+    import social_upload as SU
+    H = {"Authorization": f"Bearer {tok or SU._yt_token()}"}
+    api = "https://www.googleapis.com/youtube/v3/"
+    vs = requests.get(api + "videos", headers=H, timeout=60, params={
+        "part": "snippet,statistics,contentDetails,topicDetails", "id": ",".join(ids[:50])}).json().get("items", [])
+    out = []
+    for v in vs:
+        sn, st = v["snippet"], v.get("statistics", {})
+        secs = _secs(v["contentDetails"]["duration"])
+        ch = requests.get(api + "channels", headers=H, timeout=60, params={"part": "statistics,contentDetails,snippet",
+                          "id": sn["channelId"]}).json().get("items", [{}])[0]
+        subs = int(ch.get("statistics", {}).get("subscriberCount", 0) or 0)
+        up = ch.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+        recent = []
+        if up:
+            it = requests.get(api + "playlistItems", headers=H, timeout=60, params={"part": "contentDetails", "playlistId": up,
+                              "maxResults": 10}).json().get("items", [])
+            recent = [i["contentDetails"].get("videoPublishedAt") for i in it if i["contentDetails"].get("videoPublishedAt")]
+        cm = requests.get(api + "commentThreads", headers=H, timeout=60, params={"part": "snippet", "videoId": v["id"],
+                          "order": "relevance", "maxResults": 20, "textFormat": "plainText"})
+        own, top = [], []
+        for k, t in enumerate(cm.json().get("items", []) if cm.ok else []):
+            c = t["snippet"]["topLevelComment"]["snippet"]
+            row = {"vi_tri": k + 1, "text": c.get("textDisplay", "")[:600], "likes": c.get("likeCount", 0),
+                   "replies": t["snippet"].get("totalReplyCount", 0)}
+            if (c.get("authorChannelId") or {}).get("value") == sn["channelId"]:
+                own.append(row)
+            elif len(top) < 5:
+                top.append(row)
+        thumbs = sn.get("thumbnails", {})
+        views = int(st.get("viewCount", 0))
+        out.append({"id": v["id"], "title": sn["title"], "channel": sn["channelTitle"], "country": ch.get("snippet", {}).get("country"),
+                    "views": views, "likes": int(st.get("likeCount", 0) or 0), "comments": int(st.get("commentCount", 0) or 0),
+                    "subs": subs, "outlier": round(views / max(subs, 1000), 1), "seconds": secs,
+                    "published": sn["publishedAt"], "recent_uploads": recent, "tags": sn.get("tags", []),
+                    "category": sn.get("categoryId"), "lang": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
+                    "topics": (v.get("topicDetails") or {}).get("topicCategories", []),
+                    "description": (sn.get("description") or "")[:5000], "desc": desc_stats(sn.get("description", ""), secs),
+                    "thumb_url": (thumbs.get("maxres") or thumbs.get("standard") or thumbs.get("high") or {}).get("url"),
+                    "own_comments": own, "top_comments": top})
+    return out
+
+
+def _thumb_look(m: dict) -> dict:
+    import requests
+    import advisor_gemini as AG
+    if not m.get("thumb_url"):
+        return {}
+    img = requests.get(m["thumb_url"], timeout=60).content
+    return AG.image_json(img, THUMB_PROMPT.format(title=m["title"], channel=m["channel"], views=f"{m['views']:,}",
+                                                  outlier=m.get("outlier", "?")))
+
+
+def _end_look(m: dict) -> dict:
+    a = max(0, m["seconds"] - 30)
+    return gemini_video_json(f"https://www.youtube.com/watch?v={m['id']}", END_PROMPT.format(title=m["title"], channel=m["channel"]),
+                             {"video_metadata": {"start_offset": f"{a}s", "end_offset": f"{m['seconds']}s"}},
+                             gen={"temperature": 0.3, "mediaResolution": "MEDIA_RESOLUTION_LOW"}, timeout=300)
+
+
+def postprod(ids: list[str], meta=None, thumb=None, end=None) -> list[dict]:
+    """Học hậu kỳ từng video, lưu scripts/long-advisor/postprod/<id>.json. Video đã học rồi thì bỏ qua."""
+    meta, thumb, end = meta or post_meta, thumb or _thumb_look, end or _end_look
+    POST_DIR.mkdir(parents=True, exist_ok=True)
+    todo = [i for i in ids if not (POST_DIR / f"{i}.json").exists()]
+    out = []
+    for m in (meta(todo) if todo else []):
+        rec = {**m, "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+        for k, fn in (("bia", thumb), ("ket", end)):
+            try:
+                rec[k] = fn(m)
+            except Exception as ex:
+                rec[k] = {"loi": str(ex)[:200]}
+                print(f"   {m['id']} {k}: {str(ex)[:160]}")
+        (POST_DIR / f"{m['id']}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+        out.append(rec)
+        print(f"✓ hậu kỳ {m['title'][:60]} ({m['channel']}): {m['desc']['chuong']} chương, {len(m['tags'])} thẻ, "
+              f"{len(m['own_comments'])} bình luận của kênh, đăng {m['published']}")
+    return out
+
+
 # ---------------------------------------------------------------- dòng lệnh
 
 def _print_checks(res: list[tuple[str, str]]) -> None:
@@ -850,6 +971,8 @@ def main(argv=None) -> int:
     x = sp.add_parser("track", help="đưa video dài làm theo bài học vào danh sách đo (Trọng 26/12)")
     x.add_argument("--id", required=True); x.add_argument("--title", default=""); x.add_argument("--note", default="")
     x = sp.add_parser("study", help="mổ xẻ trọn video dài thành công: kể chuyện, dựng hình, viết kịch bản")
+    x.add_argument("--ids", required=True, help="id video YouTube cách nhau dấu phẩy")
+    x = sp.add_parser("postprod", help="học hậu kỳ video dài thành công: tiêu đề, bìa, mô tả, chương, thẻ, bình luận, giờ đăng")
     x.add_argument("--ids", required=True, help="id video YouTube cách nhau dấu phẩy")
     x = sp.add_parser("research", help="xem video dài thành công, đúc kết sổ tay, 3 lời khuyên")
     x.add_argument("--n", type=int, default=4); x.add_argument("--telegram", action="store_true")
@@ -879,6 +1002,10 @@ def main(argv=None) -> int:
     if a.cmd == "study":
         done = study([i.strip() for i in a.ids.split(",") if i.strip()])
         print(f"Mổ xẻ xong {len(done)} video, lưu ở {STUDY_DIR.relative_to(ROOT)}/")
+        return 0 if done else 1
+    if a.cmd == "postprod":
+        done = postprod([i.strip() for i in a.ids.split(",") if i.strip()])
+        print(f"Học hậu kỳ xong {len(done)} video, lưu ở {POST_DIR.relative_to(ROOT)}/")
         return 0 if done else 1
     if a.cmd == "research":
         notes, updated, tips = research(a.n)

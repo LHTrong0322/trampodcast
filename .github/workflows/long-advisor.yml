@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "measure (đo), research (xem video thành công, đúc kết, 3 lời khuyên), advise (chấm 1 kịch bản) hoặc study (mổ xẻ trọn video thành công)"
+        description: "measure (đo), research (xem video thành công, đúc kết, 3 lời khuyên), advise (chấm 1 kịch bản), study (mổ xẻ trọn video thành công) hoặc postprod (học hậu kỳ video thành công)"
         required: true
         default: "measure"
       script:
-        description: "advise: kịch bản JSON (scripts/<tên>-approved.json) hoặc nháp .md; measure, study: id video cách nhau dấu phẩy"
+        description: "advise: kịch bản JSON (scripts/<tên>-approved.json) hoặc nháp .md; measure, study, postprod: id video cách nhau dấu phẩy"
         required: false
         default: ""
       board:
@@ -70,6 +70,9 @@ jobs:
           elif [ "$MODE" = "study" ]; then
             [ -n "$IN_SCRIPT" ] || { echo "Thiếu id video trong input script"; exit 1; }
             python long_advisor.py study --ids "$IN_SCRIPT"
+          elif [ "$MODE" = "postprod" ]; then
+            [ -n "$IN_SCRIPT" ] || { echo "Thiếu id video trong input script"; exit 1; }
+            python long_advisor.py postprod --ids "$IN_SCRIPT"
           elif [ "$MODE" = "advise" ]; then
             [ -n "$IN_SCRIPT" ] || { echo "Thiếu input script"; exit 1; }
             case "$IN_SCRIPT" in *.md) SRC=(--draft "$IN_SCRIPT");; *) SRC=(--script "$IN_SCRIPT");; esac

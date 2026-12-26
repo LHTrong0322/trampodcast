@@ -270,3 +270,16 @@ def test_gemini_video_thu_lan_luot_danh_sach_model(monkeypatch):
     monkeypatch.setattr(P, "Gemini", G)
     monkeypatch.setattr(V, "load_cfg", lambda: {"models": {"text": ["a", "b"]}})
     assert LA.gemini_video_json("u", "p") == {"ok": 1} and calls == ["a", "b"]
+
+
+def test_postprod_dem_mo_ta_va_luu_rieng(tmp_path, monkeypatch):
+    """Trọng 26/12: học cả hậu kỳ video dài thành công; lưu ở thư mục riêng của bot video dài."""
+    d = LA.desc_stats("Câu chuyện Buffett.\nDòng 2\n\n0:00 Mở đầu\n1:20 Cậu bé bán Coca\n12:05 Kết\n#buffett #taichinh https://x.co",
+                      750)
+    assert d["chuong"] == 3 and d["co_chuong_0"] and d["link"] == 1 and d["hashtag"] == ["#buffett", "#taichinh"]
+    monkeypatch.setattr(LA, "POST_DIR", tmp_path / "postprod")
+    meta = lambda ids: [{"id": i, "title": "T", "channel": "C", "desc": {"chuong": 3}, "tags": [], "own_comments": [],
+                         "published": "2026-01-01T15:00:00Z", "seconds": 600} for i in ids]
+    out = LA.postprod(["a1"], meta=meta, thumb=lambda m: {"chu_tren_bia": "X"}, end=lambda m: (_ for _ in ()).throw(RuntimeError("x")))
+    assert out[0]["bia"]["chu_tren_bia"] == "X" and "loi" in out[0]["ket"]
+    assert (tmp_path / "postprod" / "a1.json").exists() and LA.postprod(["a1"], meta=meta) == []

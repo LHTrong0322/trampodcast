@@ -40,3 +40,26 @@ def video_json(url: str, prompt: str, extra_part: dict | None = None, gen: dict 
             data = next((x for x in data if isinstance(x, dict)), {"items": data})
         return P.nodash(data)
     return gem._try_models(models, call)
+
+
+def image_json(data: bytes, prompt: str, mime: str = "image/jpeg", timeout: int = 180) -> dict:
+    """Gemini xem 1 ảnh (vd ảnh bìa video) kèm lời dặn, trả JSON. Thử lần lượt danh sách model như video_json."""
+    import base64
+    import podcast as P
+    import video as V
+    key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
+    gem, models = P.Gemini(key), V.load_cfg()["models"]["text"]
+    models = [models] if isinstance(models, str) else list(models)
+    part = {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode()}}
+
+    def call(m):
+        res = gem._post(m, {"contents": [{"role": "user", "parts": [part, {"text": prompt}]}],
+                            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}, timeout=timeout)
+        txt = "".join(x.get("text", "") for x in res["candidates"][0]["content"]["parts"] if not x.get("thought"))
+        if not txt.strip():
+            raise RuntimeError("model trả về rỗng")
+        out = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M))
+        if isinstance(out, list):
+            out = next((x for x in out if isinstance(x, dict)), {"items": out})
+        return P.nodash(out)
+    return gem._try_models(models, call)

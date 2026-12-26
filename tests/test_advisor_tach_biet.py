@@ -28,7 +28,7 @@ def test_so_tay_va_du_lieu_o_hai_thu_muc_rieng():
     long_dir, short_dir = LA.CO_VAN.resolve(), SA.CO_VAN.resolve()
     assert long_dir != short_dir
     assert long_dir not in short_dir.parents and short_dir not in long_dir.parents
-    for f in (LA.PLAYBOOK, LA.RESEARCH, LA.TRACK, LA.STUDY_DIR):
+    for f in (LA.PLAYBOOK, LA.RESEARCH, LA.TRACK, LA.STUDY_DIR, LA.POST_DIR):
         assert long_dir in Path(f).resolve().parents or Path(f).resolve() == long_dir
     for f in (SA.PLAYBOOK, SA.RESEARCH):
         assert short_dir in Path(f).resolve().parents
