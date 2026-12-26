@@ -1,0 +1,150 @@
+{
+ "title": "Cảnh báo khẩn cho holder Ledger, hơn 1,200 Bitcoin đang gặp nguy",
+ "description": "Lỗ hổng bảo mật nghiêm trọng trên các dòng ví Ledger cũ đe dọa các địa chỉ Bitcoin Taproot. Cập nhật ngay firmware để bảo vệ tài sản của bạn theo khuyến nghị từ chuyên gia.",
+ "theme": "Bảo mật ví Ledger",
+ "hook": "Hơn một nghìn hai trăm Bitcoin đang đối mặt nguy cơ bị hacker rút sạch.",
+ "hook_stat": "1,211",
+ "hook_label": "Bitcoin đang gặp nguy",
+ "intro": "Chào mọi người, mình là Smart Penguin. Hôm nay có một tin chấn động về bảo mật ví lạnh mà bất cứ holder Bitcoin nào cũng cần phải kiểm tra lại ví của mình ngay lập tức.",
+ "sections": [
+  {
+   "heading": "Lỗ hổng Taproot trên các dòng Ledger cũ",
+   "key_stat": "1,211 BTC",
+   "key_label": "Số lượng bị đe dọa",
+   "narration": "Mọi người dùng ví Ledger để trữ Bitcoin cần hết sức lưu ý. Theo tin từ The Block, một lỗ hổng bảo mật vừa được phát hiện trên các dòng Ledger chạy hệ điều hành cũ dưới hai chấm sáu chấm không. Lỗ hổng này có thể làm lộ private key của các địa chỉ Taproot bắt đầu bằng bc một p. Theo Galaxy Research, một đơn vị chuyên nghiên cứu dữ liệu, hiện có khoảng một nghìn hai trăm mười một BTC đang nằm trong vùng nguy hiểm. Thực tế từ đầu tháng mười hai, đã có hai mươi hai địa chỉ bị rút sạch hơn một phẩy một BTC với kịch bản tương tự. Rất may là cụm từ khôi phục và các địa chỉ ví chuẩn khác không bị ảnh hưởng. Nếu đang dùng địa chỉ Taproot, mọi người nên cập nhật firmware ngay qua app chính thức, rồi chuyển tiền sang một địa chỉ mới từ seed phrase sạch để an toàn. Mọi người đã kiểm tra ví của mình chưa?",
+   "visual_queries": [
+    "ledger hardware wallet security",
+    "hacker computer screen red",
+    "bitcoin taproot address code",
+    "secure vault lock bitcoin"
+   ],
+   "source_ids": [
+    0
+   ],
+   "bullets": [
+    "Ledger OS dưới 2.6.0 bị lỗi",
+    "Lộ private key địa chỉ Taproot",
+    "Cần cập nhật firmware khẩn cấp"
+   ],
+   "quote": "Hãy cập nhật firmware và chuyển Bitcoin sang một địa chỉ ví mới hoàn toàn",
+   "data": {
+    "type": "stat_compare",
+    "tickers": [
+     "BTC"
+    ],
+    "items": [
+     {
+      "label": "Ví bị ảnh hưởng",
+      "value": "52,000"
+     },
+     {
+      "label": "Số BTC rủi ro",
+      "value": "1,211"
+     }
+    ],
+    "title": "Thống kê lỗ hổng Ledger"
+   },
+   "project": {
+    "name": "Ledger",
+    "ticker": "LEDGER"
+   },
+   "edu": "true",
+   "mood": "warn",
+   "emphasis": "TIN KHẨN CẤP",
+   "beats": [
+    {
+     "at": "Mọi người dùng ví",
+     "type": "bignum",
+     "value": "1,211 BTC",
+     "label": "Đang gặp nguy hiểm"
+    },
+    {
+     "at": "hệ điều hành cũ",
+     "type": "statement",
+     "text": "Ledger OS < 2.6.0"
+    },
+    {
+     "at": "địa chỉ Taproot",
+     "type": "logos",
+     "logo": "BTC",
+     "label": "Địa chỉ bc1p"
+    },
+    {
+     "at": "Galaxy Research",
+     "type": "photo",
+     "query": "data analytics monitor",
+     "label": "Phân tích từ Galaxy Research"
+    },
+    {
+     "at": "hai mươi hai địa chỉ",
+     "type": "versus",
+     "left": {
+      "label": "Số ví bị rút",
+      "value": "22",
+      "tone": "down"
+     },
+     "right": {
+      "label": "Thiệt hại",
+      "value": "1.1 BTC",
+      "tone": "down"
+     }
+    },
+    {
+     "at": "không bị ảnh hưởng",
+     "type": "statement",
+     "text": "Seed phrase vẫn an toàn"
+    },
+    {
+     "at": "cập nhật firmware ngay",
+     "type": "flow",
+     "steps": [
+      "Cập nhật firmware",
+      "Tạo seed phrase mới",
+      "Chuyển BTC sang ví mới"
+     ],
+     "step_at": [
+      "cập nhật firmware",
+      "seed phrase sạch",
+      "để an toàn"
+     ]
+    },
+    {
+     "at": "kiểm tra ví của mình",
+     "type": "photo",
+     "query": "hardware wallet secure",
+     "label": "Kiểm tra ví ngay lập tức"
+    }
+   ]
+  }
+ ],
+ "outro": "An toàn tài sản luôn là ưu tiên hàng đầu, đừng chủ quan với các bản cập nhật firmware. Mọi người nhớ đăng ký kênh Smart Penguin Insights để cập nhật các cảnh báo bảo mật sớm nhất nhé.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "1,200 Bitcoin có nguy cơ bị rút sạch do lỗ hổng ví Ledger."
+ },
+ "short_title": "Lỗ hổng Ledger: 1,211 BTC gặp nguy",
+ "thumb_stat": "1,211",
+ "thumb_text": "ví ledger hết an toàn?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "Cảnh báo từ Galaxy Research",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "The Block, Telegram @wublockchainenglish, Telegram @ThuanCapital, Telegram @unfolded, Cointelegraph",
+  "handle": "",
+  "url": "https://www.theblock.co/news/web3/2026-12-10-bitcoin-developer-security-warning-ledger-devices-454668",
+  "title": "Bitcoin developer issues ‘urgent security warning’ on older Ledger devices involving Taproot keys",
+  "text": "Nguồn: The Block (10:06 11/12 giờ VN)\nBitcoin developer issues ‘urgent security warning’ on older Ledger devices involving Taproot keys\nBitcoin developer issues ‘urgent security warning’ on older Ledger devices involving Taproot keys. Devices running versions earlier than Ledger OS 2.6.0 can 'compromise the Taproot private key under certain conditions,' Clarke said.\n\nNguồn: Telegram @wublockchainenglish (12:44 11/12 giờ VN)\nGalaxy Research: Vulnerability in Ledger’s Older Bitcoin App Versions Puts Around 1,200 BTC at Potential Risk\nGalaxy Research: Vulnerability in Ledger’s Older Bitcoin App Versions Puts Around 1,200 BTC at Potential Risk\n\nAccording to Galaxy Research, researchers identified a vulnerability in older versions of Ledger’s Bitcoin app that could expose the private keys of heavily reused Taproot (bc1p) addresses. Excluding exchanges and bridges, around 52,000 addresses are potentially at risk, holding 1,211 BTC, or 0.006% of Bitcoin’s supply. Between December 1 and 10, 22 Taproot addresses holding a total of 1.1 BTC were emptied in a manner consistent with the reported vulnerability. The funds have not moved since. Researchers said seeds and bc1q addresses are unaffected and advised users to update the app and move their Taproot BTC to addresses derived from a fresh seed. — link\n\nNguồn: Telegram @ThuanCapital (12:18 11/12 giờ VN)\nLại nữa...\nLại nữa...\n\n🚨 Đang có cảnh báo bảo mật cho những ai dùng Ledger để giữ Bitcoin ở địa chỉ Taproot (bc1p…).\n\nRobert Clarke cho biết thiết bị chạy phiên bản Ledger OS thấp hơn 2.6.0 có thể làm lộ khóa riêng của địa chỉ Taproot trong một số trường hợp.\n\nNếu đang giữ BTC ở địa chỉ bc1p… và dùng phiên bản nằm trong diện cảnh báo, Robert khuyến nghị cập nhật Ledger OS và ứng dụng Bitcoin qua app chính thức của Ledger trước, rồi chuyển BTC sang một địa chỉ mới chưa từng sử dụng. Ông ưu tiên dùng địa chỉ thuộc một ví mới có cụm từ khôi phục được tạo trực tiếp trên thiết bị.\n\nTheo Robert, nhóm của ông chưa thấy dấu hiệu cụm từ khôi phục bị lộ và đã gửi chi tiết cho Ledger. Tại thời điểm Robert đăng cảnh báo, Ledger chưa công khai xác nhận vấn đề.\n\nSource: https://x.com/robertjfclarke/status/2131155113192329631\n\nNguồn: Telegram @unfolded (08:48 11/12 giờ VN)\nLedger devices on firmware older than OS 2.6.0 may expose Taproot (bc1p) private keys; update firmware and Bitcoin app, then move funds to a fresh address (seed\nLedger devices on firmware older than OS 2.6.0 may expose Taproot (bc1p) private keys; update firmware and Bitcoin app, then move funds to a fresh address (seed phrases reportedly unaffected) — link | AI comment\n\nNguồn: Cointelegraph (07:11 11/12 giờ VN)\nLedger users urged to update devices over Bitcoin Taproot flaw\nLedger users urged to update devices over Bitcoin Taproot flaw. Satflow co-founder Robert Clarke said he has helped several users over the past few days whose Taproot addresses were emptied."
+ }
+}
