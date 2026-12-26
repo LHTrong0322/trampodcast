@@ -1,4 +1,10 @@
 {
  "_doc": "Video dài làm theo bài học bot cố vấn (Trọng 26/12). Thêm bằng: python3 long_advisor.py track --id <yt id> --title \"...\" khi đặt lịch. Bot chỉ đo và học từ video trong đây.",
- "videos": {}
+ "videos": {
+  "DKV_xQEFJB8": {
+   "title": "Gen Z Trung Quốc đã làm đúng mọi thứ. Vì sao vẫn không có nhà?",
+   "added": "2026-12-26",
+   "note": "Đăng 31/12/2026 12:00 VN. Hậu kỳ theo bài học bot cố vấn (bìa ít chữ có số, mô tả 2 câu đầu nghịch lý, chương theo nhịp chuyện, bình luận ghim chọn phe). Kịch bản clone duyệt trước khi có bài học."
+  }
+ }
 }
