@@ -2,8 +2,37 @@
  "v": 2,
  "layout": "fill",
  "prefix": "genz",
- "_ghi_chu": "Bot cố vấn Short đề xuất 26/12/2026, chờ Trọng duyệt, chưa đăng.",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 26/12 (4 đoạn), Claude soát lại theo 5 câu hỏi + luật chất lượng: giữ 98 người, bỏ giao cơm (mỏng), 81 năm thêm phép tính Trung Quốc 20 năm, bỏ kỹ thuật viên (mở cần ngữ cảnh), thêm bố mẹ trả lương, Kenji, 4 việc Gen Z Việt. Chờ Trọng duyệt Short, CHƯA đăng.",
  "shorts": [
+  {
+   "slug": "bo-me-tra-luong",
+   "title": "BỐ MẸ TRẢ LƯƠNG\\NĐỂ CON Ở NHÀ",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     0,
+     3
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     26,
+     26
+    ]
+   ],
+   "payoff": "Có tiền, có cơm, nhưng lòng tự trọng mòn đi: rốt cuộc mấy năm đại học để làm gì?",
+   "why": "Nghịch lý cử nhân được bố mẹ trả lương làm việc nhà, có con số 8.000 tệ và thoại chen, khép bằng câu hỏi chạm lòng.",
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": 2.5,
+    "white": "CÓ BẰNG ĐẠI HỌC",
+    "yellow": "BỐ MẸ TRẢ LƯƠNG",
+    "label": "8.000 TỆ/THÁNG"
+   }
+  },
   {
    "slug": "98-tranh-1-ghe",
    "title": "98 NGƯỜI\\NTRANH 1 GHẾ",
@@ -14,148 +43,142 @@
      16
     ],
     [
-     13,
+     11,
+     12
+    ],
+    [
+     14,
      15
     ]
    ],
-   "payoff": "Kỳ thi công chức khốc liệt là nơi hàng triệu người tranh nhau một suất lương hưu.",
-   "why": "Con số 98 chọi 1 tạo khoảng trống tò mò về mức độ khốc liệt của thị trường lao động.",
-   "scores": {
-    "mo_tu_dung": 9,
-    "hook": 10,
-    "ba_nhip": 8,
-    "hinh_dong": 9,
-    "nguoi_moi": 10
-   },
-   "part": "",
-   "next": "",
    "cold_open": [
     16,
     16
    ],
+   "payoff": "12,7 triệu cử nhân, 3 ngành gãy cùng lúc, nên 98 người tranh 1 ghế công chức.",
+   "why": "Câu hỏi 98 chọi 1 ở giây đầu, rồi kể nguyên nhân và kết bằng con số đậu.",
+   "part": "",
+   "next": "",
    "cover": {
-    "frame": "L121.02:266",
+    "frame": 3,
     "white": "THI CÔNG CHỨC",
     "yellow": "98 NGƯỜI CHỌI 1",
-    "label": "KHỐC LIỆT"
+    "label": "3,7 TRIỆU NGƯỜI"
    }
   },
   {
-   "slug": "hoc-tai-chinh-giao-com",
-   "title": "HỌC TÀI CHÍNH\\NĐI GIAO CƠM",
-   "hook_type": "doi_dau",
+   "slug": "kenji-lo-mot-nam",
+   "title": "RA TRƯỜNG LỠ 1 NĂM\\NMẤT 20 NĂM",
+   "hook_type": "ket_qua_truoc",
    "lines": [
     [
-     20,
-     20
+     42,
+     42
     ],
     [
-     18,
-     19
+     30,
+     30
+    ],
+    [
+     36,
+     40
     ]
    ],
-   "payoff": "Làn sóng 'nằm thẳng' xuất hiện khi nỗ lực không còn đem lại kết quả tương xứng.",
-   "why": "Sự đối lập cực đoan giữa ngành học sang chảnh và công việc thực tế gây sốc thị giác.",
-   "scores": {
-    "mo_tu_dung": 10,
-    "hook": 9,
-    "ba_nhip": 8,
-    "hinh_dong": 9,
-    "nguoi_moi": 10
-   },
+   "cold_open": [
+    42,
+    42
+   ],
+   "story": true,
+   "payoff": "Lỡ cánh cửa đầu tiên năm 22 tuổi thì tới 30 tuổi gần như không còn đường quay lại.",
+   "why": "Kết quả gây sốc lên đầu, rồi kể trọn chuyện Kenji: kỷ băng hà việc làm, tuyển một lần giữ cả đời, độc thân ký sinh.",
    "part": "",
    "next": "",
-   "cold_open": [
-    20,
-    20
-   ],
    "cover": {
-    "frame": "L153.13:247",
-    "white": "BẰNG CỬ NHÂN",
-    "yellow": "GIAO CƠM TRƯA",
-    "label": "NẰM THẲNG"
+    "frame": 3.5,
+    "white": "RA TRƯỜNG LỠ 1 NĂM",
+    "yellow": "MẤT 20 NĂM",
+    "label": "NHẬT BẢN 1993"
    }
   },
   {
    "slug": "81-nam-mua-nha",
-   "title": "81 NĂM\\NMUỐN MUA NHÀ",
+   "title": "81 NĂM LƯƠNG\\NMỚI MUA NỔI NHÀ",
    "hook_type": "so_nguoc_doi",
    "lines": [
     [
-     66,
-     66
+     68,
+     68
+    ],
+    [
+     57,
+     60
     ],
     [
      64,
-     65
+     67
     ],
     [
-     67,
+     69,
      69
     ]
    ],
-   "payoff": "Ở Việt Nam, người trẻ cần 81 năm thu nhập để mua một căn hộ bình thường.",
-   "why": "Con số 81 năm là một cú tát tài chính, buộc người xem phải dừng lại so sánh với bản thân.",
-   "scores": {
-    "mo_tu_dung": 9,
-    "hook": 10,
-    "ba_nhip": 10,
-    "hinh_dong": 8,
-    "nguoi_moi": 10
-   },
-   "part": "",
-   "next": "",
    "cold_open": [
-    66,
-    66
+    68,
+    68
    ],
    "story": true,
+   "payoff": "Người trẻ Việt cần khoảng 81 năm thu nhập để mua căn hộ Hà Nội, gấp 4 lần Trung Quốc.",
+   "why": "Con số 81 năm lên đầu, phép tính Trung Quốc 20 năm rồi làm đúng phép tính đó với Việt Nam, chạm túi tiền người xem.",
+   "part": "",
+   "next": "",
    "cover": {
-    "frame": "L514.5:250",
-    "white": "CĂN HỘ 9 TỶ",
+    "frame": 4,
+    "white": "CĂN HỘ HÀ NỘI 9 TỶ",
     "yellow": "CẦN 81 NĂM LƯƠNG",
-    "label": "SỐC"
+    "label": "VIỆT NAM 2026"
    }
   },
   {
-   "slug": "luong-ky-thuat-vien",
-   "title": "GẤP 3 LẦN\\NLƯƠNG CỬ NHÂN",
+   "slug": "4-viec-gen-z-viet",
+   "title": "GEN Z VIỆT\\NLÀM GÌ NGAY?",
    "hook_type": "ket_qua_truoc",
    "lines": [
     [
-     80,
-     80
+     96,
+     96
     ],
     [
-     79,
-     79
+     82,
+     86
     ],
     [
-     81,
-     81
+     88,
+     89
+    ],
+    [
+     91,
+     92
+    ],
+    [
+     94,
+     95
     ]
    ],
-   "payoff": "Thị trường đang trả lương cho kỹ năng thực tế, không phải cho tấm bằng đẹp nhất.",
-   "why": "Con số lương 20.000 tệ so với lương cử nhân tạo ra sự tò mò về lối rẽ mới.",
-   "scores": {
-    "mo_tu_dung": 9,
-    "hook": 9,
-    "ba_nhip": 9,
-    "hinh_dong": 9,
-    "nguoi_moi": 9
-   },
+   "story": true,
+   "payoff": "Một năm tồi tệ không được phép quyết định 30 năm tiếp theo của bạn.",
+   "why": "Gọi thẳng Gen Z Việt, 4 việc cụ thể có con số (50.000 kỹ sư bán dẫn, trả góp dưới 1/3 thu nhập, quỹ 6 tháng), khép bằng câu chốt.",
    "part": "",
    "next": "",
-   "cold_open": [
-    80,
-    80
-   ],
    "cover": {
-    "frame": "L619.33:125",
-    "white": "KHÔNG CẦN BẰNG",
-    "yellow": "LƯƠNG CAO GẤP 3",
-    "label": "ĐỔI HƯỚNG"
-   }
+    "frame": 2,
+    "white": "GEN Z VIỆT NAM",
+    "yellow": "4 VIỆC LÀM NGAY",
+    "label": "ĐỪNG LẶP LẠI"
+   },
+   "cold_open": [
+    96,
+    96
+   ]
   }
  ]
 }
