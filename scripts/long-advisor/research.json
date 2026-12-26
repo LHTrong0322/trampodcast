@@ -17,6 +17,27 @@
     },
     "flags": []
    }
+  },
+  "h6yhkb-05O4": {
+   "7d": {
+    "title": "Tóm tắt đế chế chip Nvidia trong 10 phút",
+    "seconds": 688,
+    "views": 34,
+    "engaged": 24,
+    "avg_sec": 222,
+    "avg_pct": 32.3,
+    "subs": 0,
+    "intro30": 0.625,
+    "traffic": {
+     "NO_LINK_OTHER": 0,
+     "SUBSCRIBER": 10,
+     "YT_SEARCH": 1,
+     "RELATED_VIDEO": 19,
+     "YT_OTHER_PAGE": 1
+    },
+    "browse_suggested": 0.97,
+    "flags": []
+   }
   }
  }
 }
