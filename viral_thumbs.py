@@ -226,11 +226,21 @@ def make_3_thumbs(plan: dict, out_dir: Path, tag: str, story: dict | None = None
         f_num = ImageFont.truetype(str(anton), int(H * 0.20)) if anton.exists() else _font(int(H * 0.20))
         bvp = Path("fonts/BeVietnamPro-ExtraBold.ttf")
         f_lab = ImageFont.truetype(str(bvp), int(H * 0.045)) if bvp.exists() else _font(int(H * 0.045))
+        # Trọng 26/12 (Gen Z): nhãn 2 bên ("TRUNG QUỐC", "VIỆT NAM") trước đây nằm giữa khung, đè lên nhân vật, khó đọc khi thu nhỏ.
+        # Giờ nhãn nằm trên dải trống ngay dưới tiêu đề, trong khung nền tối riêng, chữ to và tương phản cao; con số vẫn ở đáy.
+        f_pill = ImageFont.truetype(str(bvp), int(H * 0.062)) if bvp.exists() else _font(int(H * 0.062))
         for (x, item, col) in ((0.26, vs[0], (255, 255, 255)), (0.75, vs[1], (255, 206, 60))):
-            for txt, fnt, y in ((vs_number(item["value"]), f_num, 0.80), (str(item.get("label", "")).upper()[:18], f_lab, 0.66)):
-                if txt:
-                    d4.text((int(W * x), int(H * y)), txt, font=fnt, fill=col, anchor="mm",
-                            stroke_width=max(6, fnt.size // 14), stroke_fill=(20, 16, 30))
+            num = vs_number(item["value"])
+            d4.text((int(W * x), int(H * 0.80)), num, font=f_num, fill=col, anchor="mm",
+                    stroke_width=max(6, f_num.size // 14), stroke_fill=(20, 16, 30))
+            lab = str(item.get("label", "")).upper()[:18]
+            if lab:
+                cx, cy = int(W * x), int(H * (0.215 if head4 else 0.10))
+                l, t, r, b = d4.textbbox((cx, cy), lab, font=f_pill, anchor="mm")
+                px, py = int(H * 0.03), int(H * 0.018)
+                d4.rounded_rectangle((l - px, t - py, r + px, b + py), radius=int(H * 0.03), fill=(12, 14, 26, 235),
+                                     outline=col, width=max(4, int(H * 0.006)))
+                d4.text((cx, cy), lab, font=f_pill, fill=col, anchor="mm")
         save_jpg(im4, f"{tag}-thumb-4.jpg")
     # 5, 6. Trọng 20/12 (Anthropic: "ảnh bìa quá chán, cần 2 logo thay vì nhân vật ... logo phải to hơn"):
     # 2 logo thật đối đầu chiếm phần lớn khung (thumb_logos: [{logo, label}], bên phải là bên thắng, to hơn, có hào quang),
