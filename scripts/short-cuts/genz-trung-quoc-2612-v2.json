@@ -1,0 +1,161 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "genz",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 26/12/2026, chờ Trọng duyệt, chưa đăng.",
+ "shorts": [
+  {
+   "slug": "98-tranh-1-ghe",
+   "title": "98 NGƯỜI\\NTRANH 1 GHẾ",
+   "hook_type": "cau_hoi",
+   "lines": [
+    [
+     16,
+     16
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "payoff": "Kỳ thi công chức khốc liệt là nơi hàng triệu người tranh nhau một suất lương hưu.",
+   "why": "Con số 98 chọi 1 tạo khoảng trống tò mò về mức độ khốc liệt của thị trường lao động.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 8,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    16,
+    16
+   ],
+   "cover": {
+    "frame": "L121.02:266",
+    "white": "THI CÔNG CHỨC",
+    "yellow": "98 NGƯỜI CHỌI 1",
+    "label": "KHỐC LIỆT"
+   }
+  },
+  {
+   "slug": "hoc-tai-chinh-giao-com",
+   "title": "HỌC TÀI CHÍNH\\NĐI GIAO CƠM",
+   "hook_type": "doi_dau",
+   "lines": [
+    [
+     20,
+     20
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   "payoff": "Làn sóng 'nằm thẳng' xuất hiện khi nỗ lực không còn đem lại kết quả tương xứng.",
+   "why": "Sự đối lập cực đoan giữa ngành học sang chảnh và công việc thực tế gây sốc thị giác.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 9,
+    "ba_nhip": 8,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    20,
+    20
+   ],
+   "cover": {
+    "frame": "L153.13:247",
+    "white": "BẰNG CỬ NHÂN",
+    "yellow": "GIAO CƠM TRƯA",
+    "label": "NẰM THẲNG"
+   }
+  },
+  {
+   "slug": "81-nam-mua-nha",
+   "title": "81 NĂM\\NMUỐN MUA NHÀ",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     66,
+     66
+    ],
+    [
+     64,
+     65
+    ],
+    [
+     67,
+     69
+    ]
+   ],
+   "payoff": "Ở Việt Nam, người trẻ cần 81 năm thu nhập để mua một căn hộ bình thường.",
+   "why": "Con số 81 năm là một cú tát tài chính, buộc người xem phải dừng lại so sánh với bản thân.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 10,
+    "hinh_dong": 8,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    66,
+    66
+   ],
+   "story": true,
+   "cover": {
+    "frame": "L514.5:250",
+    "white": "CĂN HỘ 9 TỶ",
+    "yellow": "CẦN 81 NĂM LƯƠNG",
+    "label": "SỐC"
+   }
+  },
+  {
+   "slug": "luong-ky-thuat-vien",
+   "title": "GẤP 3 LẦN\\NLƯƠNG CỬ NHÂN",
+   "hook_type": "ket_qua_truoc",
+   "lines": [
+    [
+     80,
+     80
+    ],
+    [
+     79,
+     79
+    ],
+    [
+     81,
+     81
+    ]
+   ],
+   "payoff": "Thị trường đang trả lương cho kỹ năng thực tế, không phải cho tấm bằng đẹp nhất.",
+   "why": "Con số lương 20.000 tệ so với lương cử nhân tạo ra sự tò mò về lối rẽ mới.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 9,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    80,
+    80
+   ],
+   "cover": {
+    "frame": "L619.33:125",
+    "white": "KHÔNG CẦN BẰNG",
+    "yellow": "LƯƠNG CAO GẤP 3",
+    "label": "ĐỔI HƯỚNG"
+   }
+  }
+ ]
+}
