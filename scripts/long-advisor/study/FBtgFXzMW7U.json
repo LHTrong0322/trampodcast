@@ -1,0 +1,131 @@
+{
+ "id": "FBtgFXzMW7U",
+ "title": "Warren Buffett: The Full Life Story of the World's Most Frugal Billionaire",
+ "channel": "Atlas Napkin",
+ "views": 683509,
+ "seconds": 748,
+ "subs": 4990,
+ "outlier": 137.0,
+ "at": "2026-12-26",
+ "study": {
+  "hook": {
+   "0_30s": "Sử dụng kịch bản giả tưởng về cái chết của Warren Buffett vào ngày 1/12 ở tuổi 96 để tạo cú sốc, sau đó đối lập tài sản 149 tỷ đô với bữa sáng chưa tới 3.17 đô tại McDonald's.",
+   "loi_hua_giay": 44,
+   "kieu_loi_hua": "câu hỏi",
+   "hinh_mo": "Warren Buffett lái chiếc xe cũ đi qua cửa sổ mua hàng của McDonald's, trên xe có nhãn dán 149 tỷ đô."
+  },
+  "mach": [
+   {
+    "tu": "00:00",
+    "den": "00:50",
+    "nhip": "Dẫn nhập",
+    "noi_dung": "Giới thiệu sự đối lập giữa sự giàu có tột bậc và lối sống tiết kiệm cực đoan."
+   },
+   {
+    "tu": "00:51",
+    "den": "02:53",
+    "nhip": "Khởi đầu",
+    "noi_dung": "Thời thơ ấu từ cậu bé bán Coca, giao báo đến bài học đầu đời về việc 'ngồi yên' khi chơi cổ phiếu."
+   },
+   {
+    "tu": "02:54",
+    "den": "04:36",
+    "nhip": "Xây dựng nền tảng",
+    "noi_dung": "Học cách diễn thuyết, kết hôn và thành lập quỹ đầu tư đầu tiên tại phòng ngủ với chiến thuật 'mẩu xì gà'."
+   },
+   {
+    "tu": "04:37",
+    "den": "05:58",
+    "nhip": "Bước ngoặt sai lầm",
+    "noi_dung": "Mua Berkshire Hathaway vì tự ái và bài học đắt giá về việc mua một công ty tồi."
+   },
+   {
+    "tu": "05:59",
+    "den": "07:48",
+    "nhip": "Thay đổi tư duy",
+    "noi_dung": "Gặp Charlie Munger, chuyển sang mua công ty tốt với giá hợp lý và tận dụng dòng tiền từ bảo hiểm."
+   },
+   {
+    "tu": "07:49",
+    "den": "08:51",
+    "nhip": "Thử thách",
+    "noi_dung": "Vượt qua bê bối Salomon Brothers, gặp Bill Gates và kiên định không mua cổ phiếu công nghệ thời bong bóng dot-com."
+   },
+   {
+    "tu": "08:52",
+    "den": "10:56",
+    "nhip": "Đỉnh cao và Di sản",
+    "noi_dung": "Trở thành người giàu nhất thế giới, cam kết cho đi 99% tài sản và thâu tóm các đế chế 'người ngu cũng điều hành được'."
+   },
+   {
+    "tu": "10:57",
+    "den": "12:30",
+    "nhip": "Kết thúc",
+    "noi_dung": "Rời bỏ vị trí điều hành, cái chết giả định và biểu đồ so sánh hiệu quả đầu tư kinh điển."
+   }
+  ],
+  "cau_hoi_lon": "Làm thế nào một cậu bé giao báo nhút nhát từ Nebraska có thể biến 100 đô la thành 150 tỷ đô la chỉ bằng cách ngồi yên?",
+  "cau_noi": [
+   "Vậy làm thế nào một cậu bé giao báo nhút nhát từ Nebraska biến 100 đô la thành 150 tỷ đô?",
+   "Nhưng đây mới là phần kỳ lạ: ông ấy không phát minh ra thứ gì cả.",
+   "Có một vấn đề: Warren cực kỳ sợ nói trước đám đông.",
+   "Nhưng ông ấy đã giữ lại một mẩu xì gà không chịu tắt: Berkshire Hathaway.",
+   "Đến những năm 90, người ta gọi ông là nhà tiên tri xứ Omaha."
+  ],
+  "thoai_chen": {
+   "co": true,
+   "bao_lau_1_lan_giay": 45,
+   "kieu": "Nhân vật phụ (anh bảo vệ/người bạn) hỏi ngây ngô hoặc phản biện để giải thích thuật ngữ.",
+   "vi_du": [
+    [
+     "Anh bảo vệ: Anh trừ tiền thuế cả chiếc xe đạp sao?",
+     "Warren: Đó là chi phí kinh doanh."
+    ],
+    [
+     "Anh bảo vệ: Ông mua cả một công ty chỉ để thắng một cuộc tranh cãi sao?",
+     "Warren: Đúng, vì 12.5 xu mỗi cổ phiếu."
+    ],
+    [
+     "Anh bảo vệ: Mọi người đang bán tháo kìa!",
+     "Warren: Vậy thì tôi mua."
+    ]
+   ]
+  },
+  "hinh": {
+   "doi_canh_giay": 3,
+   "kieu_hinh": [
+    "Hoạt hình 2D tối giản (60%)",
+    "Biểu đồ và số liệu hiện đè lên hình (30%)",
+    "Cận cảnh các nhãn dán/văn bản (10%)"
+   ],
+   "nhan_vat": "Vẽ dạng chibi, đầu to, mắt kính đặc trưng, biểu cảm thay đổi chủ yếu qua miệng và lông mày.",
+   "chu_tren_hinh": "Rất nhiều nhãn dán (labels) ghi năm, số tiền, tên công ty; chữ to, rõ, xuất hiện ngay khi nhắc đến.",
+   "chuyen_dong": "Sử dụng hiệu ứng 'pop-up' (bật món), chuyển cảnh bằng cách kéo trượt ngang (pan) hoặc zoom vào các mốc thời gian trên giấy.",
+   "minh_hoa_so": "Biến con số thành các chồng tiền cao dần hoặc biểu đồ đường chạy dọc theo dòng thời gian.",
+   "am_thanh": "Nhạc nền nhẹ nhàng, tiếng 'ting' khi hiện số, tiếng lật giấy, tiếng máy tính tiền."
+  },
+  "kich_ban": {
+   "giong": "Kể chuyện điềm tĩnh, khách quan nhưng có nhịp điệu nhanh, lôi cuốn.",
+   "cau": "Câu ngắn, súc tích, đi thẳng vào con số hoặc hành động.",
+   "so_lieu": "Đưa số liệu liên tục nhưng luôn đi kèm so sánh (ví dụ: 3.17 đô bữa sáng vs 149 tỷ đô tài sản).",
+   "thuat_ngu": "Giải thích 'Float' hay 'Cigar Butts' thông qua hình ảnh minh họa trực quan thay vì định nghĩa khô khan.",
+   "ket": "Kết thúc bằng biểu đồ so sánh 1.000 đô đầu tư vào Berkshire vs thị trường chung để khẳng định triết lý 'ngồi yên'.",
+   "chu_moi_phut": 145
+  },
+  "vi_sao_thanh_cong": [
+   "Cấu trúc kể chuyện phi tuyến tính (bắt đầu bằng cái chết giả tưởng) gây tò mò cực lớn.",
+   "Tốc độ thông tin (Information Density) rất cao, không có khoảng lặng thừa.",
+   "Sử dụng nhân vật phụ để 'phá vỡ bức tường thứ tư', giải đáp thắc mắc của người xem ngay lập tức.",
+   "Hình ảnh hóa các khái niệm tài chính phức tạp thành những vật dụng đời thường (mẩu xì gà, dòng tiền trôi nổi)."
+  ],
+  "hoc_lai": [
+   "Tạo nhân vật 'Chim cánh cụt ngây thơ' để đối thoại với 'Chim cánh cụt chuyên gia', giúp giải thích thuật ngữ tài chính Gen Z.",
+   "Mở đầu video bằng một kịch bản 'Điều gì sẽ xảy ra nếu...' hoặc một mốc thời gian tương lai của nhân vật nổi tiếng.",
+   "Sử dụng các nhãn dán (labels) hiện liên tục trên màn hình để ghi chú con số, tránh việc người xem phải nhớ số qua lời nói.",
+   "Thiết kế bảng phân cảnh theo kiểu 'trượt ngang' để tạo cảm giác dòng thời gian đang trôi liên tục.",
+   "Tiêu đề nên chứa sự đối lập cực đoan (ví dụ: Tỷ phú tiết kiệm nhất thế giới).",
+   "Luôn có biểu đồ so sánh ở cuối video để chốt lại giá trị của bài học tài chính.",
+   "Thêm hiệu ứng âm thanh đặc trưng cho mỗi lần con số hoặc tiền bạc xuất hiện trên màn hình."
+  ]
+ }
+}

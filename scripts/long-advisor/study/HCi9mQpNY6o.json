@@ -1,0 +1,117 @@
+{
+ "id": "HCi9mQpNY6o",
+ "title": "Bài Toán Tài Chính: Kinh Doanh Nhỏ Vốn Ít So Với Đi Làm Hưởng Lương",
+ "channel": "Chú Béo Tài Chính",
+ "views": 157363,
+ "seconds": 800,
+ "subs": 26700,
+ "outlier": 5.9,
+ "at": "2026-12-26",
+ "study": {
+  "hook": {
+   "0_30s": "Kể câu chuyện về ông bán bánh mì đầu hẻm có thu nhập cao hơn nhân viên ngân hàng, mở đầu bằng: Có một người đàn ông ở cuối con hẻm nhà bạn.",
+   "loi_hua_giay": 58,
+   "kieu_loi_hua": "hết video bạn sẽ biết",
+   "chao_kenh_giay": 105,
+   "hinh_mo": "Góc nhìn từ trên cao xuống một con hẻm nhỏ buổi sớm có xe bánh mì."
+  },
+  "mach": [
+   {
+    "tu": "00:00",
+    "den": "01:08",
+    "nhip": "Bối cảnh",
+    "noi_dung": "Sự tương phản giữa vẻ ngoài vất vả của người kinh doanh nhỏ và sự bấp bênh của nhân viên văn phòng."
+   },
+   {
+    "tu": "01:09",
+    "den": "02:14",
+    "nhip": "Vấn đề",
+    "noi_dung": "Khái niệm băng chuyền lương và sự nguy hiểm khi chỉ phụ thuộc vào một nguồn thu nhập duy nhất."
+   },
+   {
+    "tu": "02:15",
+    "den": "03:40",
+    "nhip": "Giải pháp",
+    "noi_dung": "Định nghĩa lại kinh doanh nhỏ không phải là khởi nghiệp triệu đô mà là tạo ra dòng tiền thực."
+   },
+   {
+    "tu": "03:41",
+    "den": "05:23",
+    "nhip": "So sánh",
+    "noi_dung": "Dùng con số cụ thể so sánh lộ trình tích lũy của người đi làm thuần túy và người có thêm nghề tay trái."
+   },
+   {
+    "tu": "05:24",
+    "den": "07:41",
+    "nhip": "Lý thuyết",
+    "noi_dung": "Phân biệt thu nhập và tài sản, nhấn mạnh việc biến công sức thành hệ thống tự vận hành."
+   },
+   {
+    "tu": "07:42",
+    "den": "10:01",
+    "nhip": "Cú ngã",
+    "noi_dung": "Chỉ ra 3 sai lầm khiến người kinh doanh nhỏ thất bại và cách quản trị rủi ro."
+   },
+   {
+    "tu": "10:02",
+    "den": "11:51",
+    "nhip": "Hành động",
+    "noi_dung": "Gợi ý 4 hướng đi cho người vốn ít và lộ trình 90 ngày để bắt đầu thử nghiệm."
+   },
+   {
+    "tu": "11:52",
+    "den": "13:30",
+    "nhip": "Kết",
+    "noi_dung": "Quay lại câu chuyện ông bán bánh mì để chốt hạ thông điệp về sự tự do tài chính."
+   }
+  ],
+  "cau_hoi_lon": "Nếu ngày mai lương dừng lại, bạn còn sống được bao nhiêu tháng và làm sao để xây dựng sợi dây thu nhập thứ hai?",
+  "cau_noi": [
+   "Bắt đầu thôi.",
+   "Giờ mình sẽ cho bạn thấy bằng con số.",
+   "Phép tính này không có phép màu nào cả.",
+   "Bây giờ hãy nói thẳng.",
+   "Quay lại với ông bán bánh mì ở cuối hẻm."
+  ],
+  "thoai_chen": {
+   "co": false,
+   "bao_lau_1_lan_giay": 0,
+   "kieu": "không rõ",
+   "vi_du": []
+  },
+  "hinh": {
+   "doi_canh_giay": 10,
+   "kieu_hinh": [
+    "Hoạt hình 3D phong cách Low-poly 70%",
+    "Biểu đồ và infographic phẳng 30%"
+   ],
+   "nhan_vat": "Nhân vật người que đầu tròn, không có mũi, biểu cảm thay đổi qua mắt và miệng, cử động khớp đơn giản.",
+   "chu_tren_hinh": "Chữ xuất hiện dạng nhãn dán (label) ngay cạnh vật thể, cỡ chữ lớn, in đậm, xuất hiện đồng bộ với lời thoại.",
+   "chuyen_dong": "Sử dụng kỹ thuật zoom-in vào các chi tiết quan trọng và pan camera theo chuyển động của nhân vật.",
+   "minh_hoa_so": "Biến các con số thành cột biểu đồ tăng trưởng hoặc các đồng xu rơi vào hũ tiết kiệm.",
+   "am_thanh": "Nhạc nền Lo-fi nhẹ nhàng, hiệu ứng tiếng 'pop' khi chữ hiện ra và tiếng 'ting' khi có con số quan trọng."
+  },
+  "kich_ban": {
+   "giong": "Trang trọng, điềm tĩnh, mang tính chiêm nghiệm và tâm sự.",
+   "cau": "Câu đơn, ngắn gọn, đi thẳng vào vấn đề, không dùng từ ngữ hoa mỹ.",
+   "so_lieu": "Đưa ra các con số thực tế như 13.675.407đ hoặc 1.8 tỷ để tạo độ tin cậy tuyệt đối.",
+   "thuat_ngu": "Giải thích các khái niệm khó như 'tài sản' hay 'dòng tiền' thông qua các ví dụ đời thường như tiệm sửa xe.",
+   "ket": "Sử dụng cấu trúc vòng tròn (loop), nhắc lại câu hỏi ở đầu video để người xem tự trả lời.",
+   "chu_moi_phut": 165
+  },
+  "vi_sao_thanh_cong": [
+   "Đánh trúng nỗi sợ thầm kín của dân văn phòng về sự bấp bênh của đồng lương.",
+   "Hình ảnh minh họa trực quan, giúp các con số tài chính khô khan trở nên dễ hiểu.",
+   "Cấu trúc kịch bản chặt chẽ từ dẫn dắt câu chuyện đến đưa ra giải pháp thực tế.",
+   "Tạo ra sự tò mò bằng cách hứa hẹn về một sự thật khó nghe ở cuối video."
+  ],
+  "hoc_lai": [
+   "Thiết kế nhân vật chim cánh cụt Smart Penguin có biểu cảm mắt linh hoạt để tăng tính kết nối.",
+   "Mở đầu bằng một câu chuyện cụ thể về một Gen Z hoặc người mới đi làm thay vì nói lý thuyết suông.",
+   "Sử dụng các phép so sánh con số trực quan giữa hai nhân vật đối lập (ví dụ: Cánh cụt tiết kiệm vs Cánh cụt tiêu xài).",
+   "Đặt các nhãn chữ (text label) to, rõ ràng ngay trên các vật thể trong hoạt hình để người xem nắm bắt ý chính dù không bật tiếng.",
+   "Xây dựng lộ trình thực hành cụ thể (như 30-60-90 ngày) ở cuối mỗi video để tăng tỷ lệ lưu video.",
+   "Áp dụng kỹ thuật lời hứa về nội dung quan trọng ở phút thứ 7-8 để giữ chân người xem (Average View Duration)."
+  ]
+ }
+}

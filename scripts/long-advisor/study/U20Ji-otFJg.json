@@ -1,0 +1,122 @@
+{
+ "id": "U20Ji-otFJg",
+ "title": "How Rich Is MrBeast Actually?",
+ "channel": "StreamFlix",
+ "views": 3151410,
+ "seconds": 771,
+ "subs": 431000,
+ "outlier": 7.3,
+ "at": "2026-12-26",
+ "study": {
+  "hook": {
+   "0_30s": "Trình chiếu sự đối lập giữa việc MrBeast chi tiền khủng (đâm máy bay, kiện tụng 100 triệu đô) và câu hỏi về tài sản thực sự của anh. Câu mở: 'We all know MrBeast can afford to give away millions, crash planes on purpose, and even get sued for a hundred million dollars but not give a sh*t.'",
+   "loi_hua_giay": 11,
+   "kieu_loi_hua": "hết video bạn sẽ biết",
+   "chao_kenh_giay": 434,
+   "hinh_mo": "MrBeast đứng trước một khối tiền khổng lồ trong lồng kính vàng."
+  },
+  "mach": [
+   {
+    "tu": "00:00",
+    "den": "00:27",
+    "nhip": "Hook",
+    "noi_dung": "Thiết lập sự tò mò về con số tài sản thực tế đằng sau những video triệu đô."
+   },
+   {
+    "tu": "00:27",
+    "den": "01:54",
+    "nhip": "Bối cảnh",
+    "noi_dung": "Kể về xuất thân khiêm tốn, gia đình phá sản năm 2008 và những video đầu tiên không ai xem."
+   },
+   {
+    "tu": "01:54",
+    "den": "02:14",
+    "nhip": "Bước ngoặt",
+    "noi_dung": "Video đếm đến 100.000 thay đổi cuộc đời và mang lại doanh thu lớn đầu tiên."
+   },
+   {
+    "tu": "02:14",
+    "den": "05:44",
+    "nhip": "Tăng trưởng",
+    "noi_dung": "Chiến lược tái đầu tư toàn bộ tiền kiếm được vào các video tặng tiền và xây dựng thương hiệu cá nhân."
+   },
+   {
+    "tu": "05:44",
+    "den": "06:48",
+    "nhip": "Hệ quả",
+    "noi_dung": "Sự thất bại của MrBeast Burger và sự trỗi dậy của đế chế Feastables."
+   },
+   {
+    "tu": "06:48",
+    "den": "09:28",
+    "nhip": "Cao trào",
+    "noi_dung": "Phân tích toán học về doanh thu YouTube và định giá các công ty để xác nhận tư cách tỷ phú."
+   },
+   {
+    "tu": "09:28",
+    "den": "11:30",
+    "nhip": "So sánh",
+    "noi_dung": "Đặt tài sản của MrBeast lên bàn cân với các tỷ phú truyền thống như Elon Musk và Mark Zuckerberg ở cùng độ tuổi."
+   },
+   {
+    "tu": "11:30",
+    "den": "12:41",
+    "nhip": "Kết",
+    "noi_dung": "Tiết lộ con số 2.6 tỷ đô và triết lý sống không màng vật chất của Jimmy."
+   }
+  ],
+  "cau_hoi_lon": "MrBeast thực sự giàu đến mức nào và liệu anh ấy có đang trên lộ trình trở thành người giàu nhất thế giới?",
+  "cau_noi": [
+   "But MrBeast wasn't always a billionaire celebrity.",
+   "Everything was about to change with just one single video.",
+   "Now, every video Jimmy posted was getting millions of views.",
+   "But that 100k was just the first of what MrBeast gave away.",
+   "The more he spent, the more views he'd get."
+  ],
+  "thoai_chen": {
+   "co": true,
+   "bao_lau_1_lan_giay": 50,
+   "kieu": "Nhân vật đại diện kênh (hình tròn tím) chen vào để tấu hài, xin đăng ký hoặc phản ứng kinh ngạc trước các con số.",
+   "vi_du": [
+    "StreamFlix: 'Dude was making less money than you!'",
+    "StreamFlix: 'Could you subscribe? Please?'",
+    "StreamFlix: 'F*ck poor people! (Nhại giọng MrBeast)'"
+   ]
+  },
+  "hinh": {
+   "doi_canh_giay": 2,
+   "kieu_hinh": [
+    "Footage thực tế (40%)",
+    "Đồ họa chuyển động/Biểu đồ (40%)",
+    "Meme/Clip phản ứng (20%)"
+   ],
+   "nhan_vat": "Sử dụng hình ảnh thực của MrBeast kết hợp với một avatar 2D đơn giản đại diện cho người dẫn chuyện.",
+   "chu_tren_hinh": "Con số nhảy liên tục, cỡ chữ cực lớn, màu xanh lá cho tiền dương và màu đỏ cho tiền âm.",
+   "chuyen_dong": "Zoom in/out liên tục vào khuôn mặt, hiệu ứng chuyển cảnh nhanh (fast-cut), các thanh biểu đồ chạy đua (racing bar chart).",
+   "minh_hoa_so": "Biến số tiền thành số lượng xe Porsche có thể mua được hoặc so sánh với thu nhập mỗi giây.",
+   "am_thanh": "Nhạc nền kịch tính, dồn dập; hiệu ứng tiếng tiền xu, tiếng nổ khi nhắc đến các cột mốc lớn."
+  },
+  "kich_ban": {
+   "giong": "Hào hứng, dồn dập, mang tính chất 'bóc tách' bí mật.",
+   "cau": "Ngắn gọn, chủ yếu là các câu khẳng định mạnh mẽ hoặc câu hỏi tu từ.",
+   "so_lieu": "Đưa ra các phép tính cụ thể: Lượt xem chia 1000 nhân RPM để người xem tin vào logic.",
+   "thuat_ngu": "Giải thích Equity (vốn chủ sở hữu) và Net Worth (tài sản ròng) thông qua ví dụ về việc 'không có tiền mua McDonald's buổi sáng'.",
+   "ket": "Kết thúc bằng một con số tổng kết khổng lồ và một thông điệp nhân văn để tạo thiện cảm.",
+   "chu_moi_phut": 165
+  },
+  "vi_sao_thanh_cong": [
+   "Tốc độ dựng phim cực nhanh (ADHD editing) giữ chân người xem không rời mắt.",
+   "Biến các con số khô khan thành các so sánh trực quan (thời gian, đồ vật).",
+   "Sử dụng công thức 'Toán học + Bằng chứng' để tạo độ tin cậy tuyệt đối.",
+   "Khai thác chủ đề tiền bạc, thứ luôn gây tò mò nhất trên YouTube."
+  ],
+  "hoc_lai": [
+   "Kịch bản: Áp dụng công thức 'Phá giải con số' (ví dụ: Thu nhập của 1 streamer = Lượt xem x RPM).",
+   "Storytelling: Luôn bắt đầu bằng một nghịch lý (Giàu nhưng thực ra đang nợ/không có tiền mặt).",
+   "Hình ảnh: Thiết kế biểu đồ 'đua tài sản' giữa chim cánh cụt và các tỷ phú khác.",
+   "Nhân vật: Cho chim cánh cụt có những biểu cảm 'sốc' hoặc 'khóc ròng' khi so sánh ví tiền của mình với đại gia.",
+   "Tiêu đề: Sử dụng cấu trúc 'Sự thật về tài sản của [Tên người nổi tiếng]'.",
+   "Thumbnail: Hình ảnh nhân vật chính bên cạnh một đống tiền và một mũi tên đỏ chỉ vào con số tỷ đô."
+  ]
+ }
+}
