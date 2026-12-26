@@ -631,6 +631,87 @@ def research(n: int = 4, watch=None, ask=None, find=None) -> tuple[list[dict], b
     return notes, update_playbook(rv.get("muc_4_5", "")), tips
 
 
+# ---------------------------------------------------------------- study: mổ xẻ trọn 1 video dài thành công (kể, dựng, viết)
+# Trọng 26/12: "research các video dài cùng chủ đề, cùng phân khúc xem cách họ kể truyện, dựng ảnh, viết kịch bản như nào để
+# thành công rồi học lại và áp dụng cho quy trình hiện tại của mình". Gemini xem TRỌN video (độ phân giải thấp để đỡ tốn lượt)
+# rồi ghi lại nhịp đổi cảnh, kiểu hình, chữ trên hình, thoại chen, câu nối, khung kịch bản theo mốc giây.
+
+STUDY_DIR = CO_VAN / "study"
+
+STUDY_PROMPT = """Bạn là đạo diễn kiêm biên kịch phim tài liệu hoạt hình YouTube. Xem TRỌN video này (kênh {channel}, "{title}",
+{views} lượt xem, dài {minutes} phút{outlier}) và mổ xẻ chi tiết cách họ KỂ CHUYỆN, DỰNG HÌNH và VIẾT KỊCH BẢN để kênh
+Smart Penguin Insights (hoạt hình 2D chim cánh cụt, giọng AI tiếng Việt, tài chính cho người mới và Gen Z) học lại.
+Ghi mốc giây thật (mm:ss). Không bịa: chỗ nào không chắc ghi "không rõ". Tiếng Việt, không dấu gạch dài. Trả DUY NHẤT JSON:
+{{"hook": {{"0_30s": "chuyện gì diễn ra 30 giây đầu, nguyên văn câu mở", "loi_hua_giay": 0, "kieu_loi_hua": "câu hỏi | hết video bạn sẽ biết | khác",
+  "chao_kenh_giay": 0, "hinh_mo": "hình 5 giây đầu"}},
+ "mach": [{{"tu": "mm:ss", "den": "mm:ss", "nhip": "tên nhịp (bối cảnh, quyết định, hệ quả, cú ngã, cao trào, kết...)", "noi_dung": "1 câu"}}],
+ "cau_hoi_lon": "câu hỏi hoặc mâu thuẫn trung tâm kéo người xem tới cuối", "cau_noi": ["3 đến 6 câu nối nguyên văn giữa các đoạn"],
+ "thoai_chen": {{"co": true, "bao_lau_1_lan_giay": 0, "kieu": "ai chen, chen để làm gì (hỏi ngây ngô, đùa, phản bác)", "vi_du": ["2 đến 4 cặp thoại nguyên văn"]}},
+ "hinh": {{"doi_canh_giay": 0, "kieu_hinh": ["các kiểu hình dùng nhiều nhất, tỷ lệ ước"], "nhan_vat": "nhân vật vẽ thế nào, có cử động, biểu cảm",
+  "chu_tren_hinh": "chữ, số, nhãn trên hình: bao nhiêu, to nhỏ, khi nào", "chuyen_dong": "zoom, pan, bật món, chuyển cảnh",
+  "minh_hoa_so": "cách họ biến con số thành hình", "am_thanh": "nhạc, hiệu ứng tiếng"}},
+ "kich_ban": {{"giong": "giọng kể (trang trọng, đời thường, hài...)", "cau": "câu dài ngắn thế nào", "so_lieu": "cách đưa số (bao nhiêu số, so sánh gì)",
+  "thuat_ngu": "cách giải thích thuật ngữ", "ket": "kết thế nào (con số chốt, nhắc lại hook, câu hỏi bình luận)", "chu_moi_phut": 0}},
+ "vi_sao_thanh_cong": ["3 đến 5 lý do gắn thuật toán và hành vi người xem"],
+ "hoc_lai": ["5 đến 8 việc Smart Penguin làm được ngay trong kịch bản, bảng phân cảnh, tiêu đề + bìa (cụ thể, đo được)"]}}"""
+
+
+def _gemini_video_full(url: str, prompt: str) -> dict:
+    import podcast as P
+    import video as V
+    key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
+    gem, model = P.Gemini(key), V.load_cfg()["models"]["text"]
+    body = {"contents": [{"role": "user", "parts": [{"file_data": {"file_uri": url}}, {"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3,
+                                 "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+    res = gem._post(model, body, timeout=600)
+    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
+    return P.nodash(json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M)))
+
+
+def video_meta(ids: list[str], tok: str | None = None) -> list[dict]:
+    import requests
+    import social_upload as SU
+    H = {"Authorization": f"Bearer {tok or SU._yt_token()}"}
+    vs = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=H, timeout=60, params={
+        "part": "snippet,statistics,contentDetails", "id": ",".join(ids[:50])}).json().get("items", [])
+    chs = {v["snippet"]["channelId"] for v in vs}
+    subs = {}
+    if chs:
+        cr = requests.get("https://www.googleapis.com/youtube/v3/channels", headers=H, timeout=60,
+                          params={"part": "statistics", "id": ",".join(chs)}).json().get("items", [])
+        subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount", 0) or 0) for c in cr}
+    out = []
+    for v in vs:
+        views = int(v.get("statistics", {}).get("viewCount", 0))
+        sub = subs.get(v["snippet"]["channelId"], 0)
+        out.append({"id": v["id"], "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"], "views": views,
+                    "seconds": _secs(v["contentDetails"]["duration"]), "subs": sub,
+                    "outlier": round(views / max(sub, 1000), 1)})
+    return out
+
+
+def study(ids: list[str], watch=None, meta=None) -> list[dict]:
+    """Mổ xẻ trọn từng video, lưu scripts/long-advisor/study/<id>.json. Video đã mổ rồi thì bỏ qua."""
+    watch, meta = watch or _gemini_video_full, meta or video_meta
+    STUDY_DIR.mkdir(parents=True, exist_ok=True)
+    todo = [i for i in ids if not (STUDY_DIR / f"{i}.json").exists()]
+    out = []
+    for c in (meta(todo) if todo else []):
+        try:
+            note = watch(f"https://www.youtube.com/watch?v={c['id']}", STUDY_PROMPT.format(
+                channel=c["channel"], title=c["title"], views=f"{c['views']:,}", minutes=round(c["seconds"] / 60, 1),
+                outlier=f", gấp {c['outlier']} lần số người đăng ký kênh" if c.get("outlier") else ""))
+        except Exception as ex:
+            print(f"   không mổ được {c['id']}: {str(ex)[:160]}")
+            continue
+        rec = {**c, "at": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "study": note}
+        (STUDY_DIR / f"{c['id']}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+        out.append(rec)
+        print(f"✓ {c['title'][:70]} ({c['channel']}, {c['views']:,} view)")
+    return out
+
+
 # ---------------------------------------------------------------- dòng lệnh
 
 def _print_checks(res: list[tuple[str, str]]) -> None:
@@ -650,6 +731,8 @@ def main(argv=None) -> int:
             x.add_argument("--out"); x.add_argument("--telegram", action="store_true")
     x = sp.add_parser("measure", help="đo video dài sau 48 giờ và 7 ngày")
     x.add_argument("--ids"); x.add_argument("--telegram", action="store_true")
+    x = sp.add_parser("study", help="mổ xẻ trọn video dài thành công: kể chuyện, dựng hình, viết kịch bản")
+    x.add_argument("--ids", required=True, help="id video YouTube cách nhau dấu phẩy")
     x = sp.add_parser("research", help="xem video dài thành công, đúc kết sổ tay, 3 lời khuyên")
     x.add_argument("--n", type=int, default=4); x.add_argument("--telegram", action="store_true")
     a = p.parse_args(argv)
@@ -665,6 +748,10 @@ def main(argv=None) -> int:
         save_results(rows)
         send(report(rows))
         return 0
+    if a.cmd == "study":
+        done = study([i.strip() for i in a.ids.split(",") if i.strip()])
+        print(f"Mổ xẻ xong {len(done)} video, lưu ở {STUDY_DIR.relative_to(ROOT)}/")
+        return 0 if done else 1
     if a.cmd == "research":
         notes, updated, tips = research(a.n)
         lines = [f"🔎 Bot cố vấn video dài đã xem {len(notes)} video dài thành công cùng phân khúc"

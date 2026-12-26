@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "measure (đo), research (xem video thành công, đúc kết, 3 lời khuyên) hoặc advise (chấm 1 kịch bản)"
+        description: "measure (đo), research (xem video thành công, đúc kết, 3 lời khuyên), advise (chấm 1 kịch bản) hoặc study (mổ xẻ trọn video thành công)"
         required: true
         default: "measure"
       script:
-        description: "advise: kịch bản JSON (scripts/<tên>-approved.json) hoặc nháp .md; measure: id video cách nhau dấu phẩy"
+        description: "advise: kịch bản JSON (scripts/<tên>-approved.json) hoặc nháp .md; measure, study: id video cách nhau dấu phẩy"
         required: false
         default: ""
       board:
@@ -35,7 +35,7 @@ concurrency:
 jobs:
   advisor:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -67,6 +67,9 @@ jobs:
           [ "$CRON" = "30 3 * * 0" ] && MODE=research
           if [ "$MODE" = "research" ]; then
             python long_advisor.py research --n 4 --telegram
+          elif [ "$MODE" = "study" ]; then
+            [ -n "$IN_SCRIPT" ] || { echo "Thiếu id video trong input script"; exit 1; }
+            python long_advisor.py study --ids "$IN_SCRIPT"
           elif [ "$MODE" = "advise" ]; then
             [ -n "$IN_SCRIPT" ] || { echo "Thiếu input script"; exit 1; }
             case "$IN_SCRIPT" in *.md) SRC=(--draft "$IN_SCRIPT");; *) SRC=(--script "$IN_SCRIPT");; esac

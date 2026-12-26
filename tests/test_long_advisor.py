@@ -183,3 +183,13 @@ def test_so_tay_that_co_du_5_muc():
     for k in range(1, 6):
         assert f"## {k}." in t
     assert "\u2014" not in t and "\u2013" not in t
+
+
+def test_study_luu_tung_video_va_bo_qua_video_da_mo(tmp_path, monkeypatch):
+    monkeypatch.setattr(LA, "STUDY_DIR", tmp_path / "study")
+    meta = lambda ids: [{"id": i, "title": "T", "channel": "C", "views": 1000, "seconds": 600, "outlier": 3} for i in ids]
+    calls = []
+    watch = lambda url, prompt: calls.append(url) or {"hoc_lai": ["a"]}
+    out = LA.study(["a1", "b2"], watch=watch, meta=meta)
+    assert len(out) == 2 and (tmp_path / "study" / "a1.json").exists()
+    assert LA.study(["a1"], watch=watch, meta=meta) == [] and len(calls) == 2
