@@ -34,6 +34,11 @@ màu con số. 4. Mỗi đoạn qua đủ 5 câu hỏi (câu đầu tự đứng
 giây đầu có nhân vật; người mới hiểu). 5. Kịch bản video dài cài sẵn câu mở cho từng phần. 6. Đo lại sau 48 giờ.
 Luật kênh: chất lượng hơn số lượng (thường 4 đến 6 Short mỗi video dài); Short cắt từ chính video dài, giữ giọng gốc;
 không dừng giữa ý; chỉ dừng ở chỗ gay cấn khi Short sau là phần tiếp; tiêu đề ngắn, ghép với bìa để gây tò mò; không trích nguồn.
+Hiển thị thật trên điện thoại (Trọng 26/12): giao diện app che đỉnh khung (đến khoảng 170/1920), đáy (từ khoảng 1490: tên kênh,
+chú thích, nhạc, thanh điều hướng) và cột nút bên phải (x từ 930). Phụ đề, logo, nhãn phần, dòng xem phần sau nằm ngoài các
+vùng đó. Ảnh bìa chỉ hiện ở lưới kênh, kệ Shorts, tìm kiếm: TikTok cắt 3:4, Facebook 4:5, tìm kiếm cắt vuông, nên chữ bìa ngắn
+(dòng trắng dưới 22 ký tự, dòng vàng dưới 20, nhãn đỏ dưới 16) và nằm trọn ô vuông giữa. Mỗi Short, mỗi bìa được xem thử trên
+khung điện thoại (phone_preview.py) trước khi gửi Trọng.
 
 ## 4. Mẫu rút từ Short thành công cùng phân khúc (bot research cập nhật)
 

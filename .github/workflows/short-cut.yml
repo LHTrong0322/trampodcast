@@ -143,6 +143,26 @@ jobs:
                       sheet.paste(SC._grab(f, d * (k + 0.5) / 6 if k else 0.4, Path(td)).resize((180, 320)), (k * 180, 0))
               sheet.save(out / (f.stem + ".jpg"), quality=80)
           PY
+          # 26/12 (Trọng: "bạn chỉ cắt sơ sài mà chưa tính đến hiển thị thực tế"): xem thử trên điện thoại trước khi gửi.
+          # Bìa trong lưới kênh YouTube, TikTok (3:4), Facebook (4:5), tìm kiếm (vuông); Short dưới giao diện 3 app.
+          python - <<'PY'
+          from pathlib import Path
+          import phone_preview as PP, short_cut as SC
+          out = Path("out/previews"); out.mkdir(parents=True, exist_ok=True)
+          bad = PP.safe_issues(SC.short_layout_boxes())
+          if bad:
+              raise SystemExit("Short bị giao diện app che: " + "; ".join(bad))
+          covers = sorted(Path("out/covers").glob("*.jpg"))
+          if covers:
+              PP.preview_covers(covers, out / "00-bia-tren-luoi-kenh.jpg")
+          for f in sorted(Path("out/shorts").glob("*.mp4")):
+              cv = next((c for c in covers if c.stem.startswith(f.stem.split("-")[0] + "-" + f.stem.split("-")[1])), None)
+              PP.preview_short(f, out / (f.stem + ".jpg"), cv, t=1.2)
+          for g in out.glob("*.jpg"):   # thu nhỏ để lưu repo nhẹ
+              from PIL import Image
+              im = Image.open(g); im.thumbnail((1400, 1400)); im.save(g, quality=82)
+          print("xem thử điện thoại:", len(list(out.glob("*.jpg"))), "ảnh")
+          PY
       - name: Gửi Telegram cho Trọng duyệt (không đăng)
         if: (inputs.plan != '' || inputs.advise == 'cut') && inputs.notify != 'no'
         run: |
@@ -157,8 +177,13 @@ jobs:
               PB.tg_text(f"🖼 Ảnh bìa Short làm lại ({os.environ['IN_TAG']}), chờ anh duyệt, CHƯA đăng: {len(covers)} ảnh")
           else:
               PB.tg_text(f"✂️ Short cắt từ video dài ({os.environ['IN_TAG']}), chờ anh duyệt, CHƯA đăng: {len(shorts)} Short, {len(covers)} ảnh bìa")
+          prev = Path("out/previews")
+          if (prev / "00-bia-tren-luoi-kenh.jpg").exists():
+              PB.tg_photo(prev / "00-bia-tren-luoi-kenh.jpg", "Xem thử: ảnh bìa trên lưới kênh YouTube, TikTok, Facebook, tìm kiếm")
           for k, f in enumerate(shorts, 1):
               PB.tg_video(f, f"Short {k}/{len(shorts)}: {f.stem}")
+              if (prev / (f.stem + ".jpg")).exists():
+                  PB.tg_photo(prev / (f.stem + ".jpg"), f"Xem thử Short {k} trên điện thoại (giao diện YouTube, TikTok, Reels)")
           for f in covers:
               PB.tg_photo(f, f"Ảnh bìa: {f.stem}")
           PY
@@ -170,6 +195,7 @@ jobs:
           if [ -d out/covers ]; then mkdir -p "scripts/short-cuts/${IN_TAG}/covers"; cp out/covers/* "scripts/short-cuts/${IN_TAG}/covers/"; fi
           [ -f out/shorts/shorts.json ] && cp out/shorts/shorts.json "scripts/short-cuts/${IN_TAG}/shorts.json"
           if [ -d out/sheets ]; then mkdir -p "scripts/short-cuts/${IN_TAG}/sheets"; cp out/sheets/* "scripts/short-cuts/${IN_TAG}/sheets/"; fi
+          if [ -d out/previews ]; then mkdir -p "scripts/short-cuts/${IN_TAG}/previews"; cp out/previews/* "scripts/short-cuts/${IN_TAG}/previews/"; fi
           git add scripts/short-cuts/ || true
           git diff --cached --quiet && exit 0
           git commit -qm "Short ${IN_TAG}: mốc câu, danh sách câu, chương"

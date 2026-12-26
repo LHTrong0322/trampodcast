@@ -481,8 +481,23 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
     50% màn hình, trước đây 32%); cảnh video, thẻ chương thì đặt trọn khung 16:9. Video bảng tay hiện bố cục ngang nên đa số cảnh
     ở mức 40 đến 50%; muốn lấp 70% cho mọi cảnh phải dựng thêm bản bảng dọc (việc lớn, chờ Trọng quyết). Cần `--spec work/rig-spec.json` và video KHÔNG in sẵn phụ
     đề (`video-nosub.mp4`); thiếu một trong hai thì máy tự lùi về khung 16:9 đủ ngang và in cảnh báo.
-  - Phụ đề Short (đề xuất 3): cỡ 72 (trước 64), mép trên 1320 (trước 1430), vẫn nằm TRÊN logo; con số kèm đơn vị tô vàng cam;
+  - Phụ đề Short (đề xuất 3): cỡ 72 (trước 64), vẫn nằm TRÊN logo; con số kèm đơn vị tô vàng cam;
     không tách con số khỏi đơn vị ("150 tỷ đô" một cụm). Phụ đề video dài GIỮ cỡ 64 như cũ.
+  - XEM THỬ TRÊN ĐIỆN THOẠI TRƯỚC KHI GỬI (Trọng 26/12: "bìa vẫn đang to quá kìa, liệu lên short trên điện thoại có hiển thị xấu
+    không", "bạn chỉ cắt sơ sài mà chưa tính đến hiển thị thực tế"). Bản 25/12 lỗi: logo (y 1528) và dòng "XEM PHẦN 2" nằm dưới
+    tên kênh, chú thích của app; nhãn phần (150) sát thanh tìm kiếm; phụ đề dài chạm cột nút; ảnh bìa bị kéo dãn cao 1350 nên
+    TikTok, Facebook cắt mất chữ trên và nhãn đỏ. Luật từ giờ, AI nào cắt Short cũng theo:
+    1. Vùng app che trên khung 1080x1920 (gộp YouTube Shorts, TikTok, Reels): đỉnh đến 170, đáy từ 1490, cột nút x từ 930 khi
+       y 860 đến 1760. Short đặt: nhãn phần 190, tiêu đề 262, dòng xem phần sau 1040, phụ đề 1180 (lề 150 hai bên, dòng tối đa 780),
+       logo 1400. Số nằm ở `short_cut.py` (PART_Y, TITLE_Y, NEXT_Y, SUB_MARGIN_V, SHORT_SUB_LR, BRAND_Y), test chặn nếu lấn vùng che.
+    2. Ảnh bìa chỉ hiện ở lưới kênh, kệ Shorts, tìm kiếm: YouTube giữ 9:16, TikTok cắt 3:4, Facebook 4:5, tìm kiếm cắt vuông.
+       Chữ, khung hình, nhãn đỏ nằm trọn ô vuông giữa (y 420 đến 1500); logo kênh ở trên; khung hình 900 ngang không kéo dãn.
+       Chữ bìa ngắn: dòng trắng dưới 22 ký tự, vàng dưới 20, nhãn đỏ dưới 16 (cửa `check` cảnh báo). `short_cut.py cover` tự dừng
+       nếu bìa lấn ra ngoài ô vuông.
+    3. `phone_preview.py` (hoặc `short_advisor.py preview`) làm ảnh xem thử: bìa trên 4 lưới kênh ở cỡ thật điện thoại, khung
+       đầu mỗi Short dưới giao diện YouTube Shorts, TikTok, Reels. `short-cut.yml` tự làm, lưu `scripts/short-cuts/<tag>/previews/`,
+       gửi Telegram kèm Short. AI soát (Claude, AG) NHÌN ảnh này trước khi gửi Trọng; đổi bố cục Short hay mẫu bìa thì gửi Trọng
+       ảnh xem thử trước khi dựng lại cả bộ.
   - Mỗi Short qua bot xong vẫn gửi Telegram cho Trọng duyệt; đặt lịch, đăng chỉ khi Trọng nhắn rõ giờ.
 - Short 9:16 (luật Trọng 12/12): CẮT THẲNG từ video dài đã duyệt bằng `short_cut.py`, không đọc giọng lại, không dựng lại
   (`"visual": "shorts"` và `highlight_bot.py` đọc giọng lại: KHÔNG dùng cho Short kênh nữa). Số Short không cố định: chỉ đoạn qua
@@ -492,7 +507,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   số lượng nhiều"): chỉ cắt đoạn tự đứng được như một câu chuyện trọn vẹn và có cú bất ngờ hoặc con số đắt. Bỏ đoạn chỉ là 1 câu số liệu,
   đoạn kể lại ý của Short khác, đoạn cần nghe phần trước mới hiểu. Phân vân thì KHÔNG cắt. Ít Short hay hơn nhiều Short nhạt.
   Khung: plan v2 dùng bố cục fill (ở trên); plan cũ (v1) hình 4:3 hoặc 16:9 sắc nét giữa nền mờ. Tiêu đề trên, phụ đề 1 hàng,
-  logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên khỏi vùng nút của app. Phụ đề luôn nằm TRÊN logo.
+  logo kênh (avatar phù thuỷ + chữ) ngay DƯỚI phụ đề, nhích lên khỏi vùng nút của app (từ 26/12: 1400, xem "XEM THỬ TRÊN ĐIỆN THOẠI"). Phụ đề luôn nằm TRÊN logo.
   KHÔNG 2 LỚP PHỤ ĐỀ (23/12): video dài từ 19/12 đã in phụ đề. Artifact dialogue-video giờ có thêm `video-nosub.mp4`; `short-cut.yml`
   cắt từ file đó. Video cũ chỉ có bản đã in phụ đề (render.log có `KIỂM PHỤ ĐỀ`) thì cắt với `--src-subs`: không in thêm phụ đề Short. Mẫu đầy đủ: 15 Short Buffett, `scripts/short-cuts/warren-buffett-1212.json`.
   0. Cài đặt 1 lần trên Mac (máy nào chạy `short_cut.py` cũng cần): `brew install ffmpeg` (có sẵn ffprobe và libass để in phụ đề;

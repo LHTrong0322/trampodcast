@@ -10,12 +10,16 @@ Lý do: Short của kênh chỉ giữ khoảng 35 đến 45% người xem qua 2 
   4. Lọc đoạn bằng 5 câu hỏi: check_plan() là cửa bắt buộc trước khi cắt plan v2; advise() nhờ Gemini chọn đoạn.
   5. Câu mở cài sẵn trong kịch bản video dài: QUY-TRINH-CHUNG mục kịch bản (luật viết, không phải code).
   6. Đo lại Short sau 48 giờ: measure() đọc YouTube Analytics, báo Short nào dưới 60% người ở lại.
+  7. Xem thử trên điện thoại (Trọng 26/12: "bạn chỉ cắt sơ sài mà chưa tính đến hiển thị thực tế"): mỗi Short, mỗi ảnh
+     bìa phải qua phone_preview.py trước khi gửi Trọng: chữ, logo nằm ngoài vùng giao diện YouTube Shorts, TikTok, Reels che;
+     chữ bìa nằm trọn ô vuông giữa để lưới kênh cắt 3:4, 4:5, vuông vẫn còn đủ. short-cut.yml tự làm ảnh xem thử và gửi kèm.
 
 Lệnh:
   python short_advisor.py advise --align scripts/short-cuts/<tag>-align.json --tag <tag> [--spec work/rig-spec.json] \\
       [--chapters work/chapters.txt] --out scripts/short-cuts/<tag>.json
   python short_advisor.py check --align scripts/short-cuts/<tag>-align.json --plan scripts/short-cuts/<tag>.json
   python short_advisor.py measure [--hours-min 48 --hours-max 96] [--telegram]
+  python short_advisor.py preview --shorts out/shorts --covers out/covers --out out/previews
 
 5 câu hỏi chọn đoạn (thiếu 1 là bỏ):
   1. Câu đầu tự đứng được (không "Nhưng", "Đúng lúc đó", "Thứ hai", tên người xem chưa biết...).
@@ -156,6 +160,11 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
         words = len(str(sh.get("title", "")).replace("\\N", " ").split())
         if words > 10:
             out.append((k, "CẢNH BÁO", f"chữ tiêu đề trên khung {words} chữ, nên 6 đến 8 chữ"))
+        cv = sh.get("cover") or {}
+        for key, cap in (("white", 22), ("yellow", 20), ("label", 16)):   # Trọng 26/12: chữ bìa dài thì phải thu nhỏ,
+            for ln in str(cv.get(key, "")).split("\n"):                     # lên lưới kênh điện thoại sẽ khó đọc
+                if len(ln) > cap:
+                    out.append((k, "CẢNH BÁO", f"chữ bìa \"{ln}\" {len(ln)} ký tự, nên dưới {cap} để đọc được trên lưới kênh"))
         if v2:
             if sh.get("hook_type") not in HOOK_TYPES:
                 out.append((k, "LỖI", f"thiếu hook_type (1 trong: {', '.join(HOOK_TYPES)})"))
@@ -518,6 +527,22 @@ def report(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
+def preview(shorts: Path, covers: Path, out: Path) -> int:
+    """Bước 7: ảnh xem thử trên điện thoại + tự kiểm vùng an toàn. Trả 1 nếu có chữ, logo bị app che."""
+    import phone_preview as PP
+    import short_cut as SC
+    bad = PP.safe_issues(SC.short_layout_boxes())
+    for b in bad:
+        print("[LỖI] Short:", b)
+    cvs = sorted(covers.glob("*.jpg"))
+    if cvs:
+        print(PP.preview_covers(cvs, out / "00-bia-tren-luoi-kenh.jpg"))
+    for f in sorted(shorts.glob("*.mp4")):
+        pre = "-".join(f.stem.split("-")[:2])
+        print(PP.preview_short(f, out / (f.stem + ".jpg"), next((c for c in cvs if c.stem.startswith(pre)), None), t=1.2))
+    return 1 if bad else 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Bot cố vấn quản trị Short")
     sp = p.add_subparsers(dest="cmd", required=True)
@@ -530,10 +555,14 @@ def main(argv=None) -> int:
     x.add_argument("--hours-min", type=float, default=48); x.add_argument("--hours-max", type=float, default=96)
     x.add_argument("--ids", help="danh sách id cách nhau dấu phẩy (bỏ qua lọc theo giờ đăng)")
     x.add_argument("--telegram", action="store_true")
+    x = sp.add_parser("preview", help="xem thử Short, ảnh bìa trên điện thoại (lưới kênh, giao diện app), tự kiểm vùng an toàn")
+    x.add_argument("--shorts", default="out/shorts"); x.add_argument("--covers", default="out/covers"); x.add_argument("--out", default="out/previews")
     x = sp.add_parser("research", help="tự xem Short thành công cùng phân khúc, đúc kết lại sổ tay")
     x.add_argument("--n", type=int, default=6); x.add_argument("--telegram", action="store_true")
     a = p.parse_args(argv)
 
+    if a.cmd == "preview":
+        return preview(Path(a.shorts), Path(a.covers), Path(a.out))
     if a.cmd == "measure":
         rows = measure(a.hours_min, a.hours_max if not a.ids else 1e9, a.ids.split(",") if a.ids else None)
         save_results(rows)

@@ -39,19 +39,48 @@ W, H = 1080, 1920
 
 # Bố cục khung Short (Trọng 12/12): phụ đề ở TRÊN, logo kênh ngay DƯỚI phụ đề, cả cụm nhích lên khỏi vùng nút của app.
 SUB_WRAP_W = 1080 - 140   # bề ngang 1 dòng phụ đề của Short (khung 1080, MarginL 70 + MarginR 70)
-SUB_MARGIN_V = 1320   # mép trên dòng phụ đề Short (Trọng 25/12: to hơn, cao hơn; 1320 đến khoảng 1415, vẫn trên logo)
+# Trọng 26/12 ("bạn chỉ cắt sơ sài mà chưa tính đến hiển thị thực tế"): mọi chữ, logo của Short phải nằm ngoài vùng app che
+# (phone_preview.UNSAFE: đỉnh 0..170, đáy từ 1490, cột nút phải x từ 930 khi y 860..1760). Bản trước: logo 1528 nằm dưới
+# tên kênh của app, nhãn phần 150 nằm dưới thanh tìm kiếm, dòng "XEM PHẦN 2" nằm dưới chú thích, phụ đề dài chạm cột nút.
+SUB_MARGIN_V = 1180   # mép trên dòng phụ đề Short (1 dòng 1180..1275, 2 dòng đến khoảng 1370), vẫn trên logo
+SHORT_SUB_LR = 150    # lề trái, phải phụ đề Short: dòng rộng tối đa 780 (x 150..930), không chạm cột nút bên phải
+SHORT_WRAP_W = 1080 - 2 * SHORT_SUB_LR
 SHORT_SUB_SIZE = 72   # cỡ chữ phụ đề Short (Trọng 25/12, trước 64). Video dài giữ 64.
 SUB_HL = "&H003CC9FF&"   # màu vàng cam tô con số trong phụ đề Short (cùng màu tiêu đề)
-BRAND_Y = 1528        # mép trên thanh logo
-NEXT_MARGIN_V = 200   # dòng "XEM PHẦN 2" ở đáy, 3,5 giây cuối
+BRAND_Y = 1400        # mép trên thanh logo (1400..1464): dưới phụ đề, trên vùng tên kênh, chú thích của app (từ 1490)
+NEXT_Y = 1040        # mép trên dòng "XEM PHẦN 2", 3,5 giây cuối: ngay trên phụ đề (đáy khung bị chú thích của app che)
+PART_Y = 190         # mép trên nhãn "PHẦN 1/2": ngay dưới thanh tìm kiếm, tab của app
+TITLE_Y = 262        # mép trên tiêu đề Short
 FG_Y = 560            # khung hình 4:3 sắc nét đặt giữa, cao 810
 FG_169_H = 608        # khung hình 16:9 đủ chiều ngang (không cắt hai mép), cao 608
-FG_169_Y = 661        # đặt giữa khoảng trống (Title ~450, Sub 1320)
+FG_169_Y = 540        # dưới tiêu đề 2 dòng (đến khoảng 480), trên phụ đề (1180): 540..1148
 # Bố cục "fill" (Trọng 25/12, đề xuất 1 "hình lấp đầy khung dọc"): khung hình chiếm 70% chiều cao (1080x1350, y 330 đến 1680).
 # Từng cảnh tự chọn: cảnh có nhân vật thì cắt dọc quanh nhân vật + chữ trên hình (theo rig-spec.json); cảnh bảng chữ,
 # cảnh rộng không cắt được thì đặt trọn khung 16:9 giữa vùng đó trên nền mờ. Cần rig-spec.json (video bảng tay).
 FILL_W, FILL_H, FILL_Y = 1080, 1350, 330
 PRE, POST = 0.12, 0.30   # lấy hụt trước câu đầu và dư sau câu cuối (giây)
+
+
+def short_ass_head() -> list[str]:
+    """Đầu tệp ASS của Short: kiểu tiêu đề, phụ đề, nhãn phần, dòng xem phần sau. Cắt Short và xem thử điện thoại dùng chung."""
+    return ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0", "",
+            "[V4+ Styles]",
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+            f"Style: Title,Anton,96,&H003CC9FF,&H00FFFFFF,&H00261A12,&H80000000,0,0,0,0,100,100,1,0,1,7,3,8,70,70,{TITLE_Y},1",
+            sub_style(SUB_MARGIN_V, SHORT_SUB_SIZE, SHORT_SUB_LR),
+            f"Style: Part,Be Vietnam Pro ExtraBold,46,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,1,0,3,10,0,8,60,60,{PART_Y},1",
+            f"Style: Next,Be Vietnam Pro ExtraBold,54,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,0,0,3,14,0,8,{SHORT_SUB_LR},{SHORT_SUB_LR},{NEXT_Y},1",
+            "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+
+
+def short_layout_boxes(brand_w: int = 560, sub_lines: int = 2) -> dict[str, tuple]:
+    """Vị trí (x0, y0, x1, y1) các phần chữ, logo của Short trên khung 1080x1920, để phone_preview.safe_issues tự kiểm."""
+    sub_h = round(SHORT_SUB_SIZE * 1.3) * sub_lines
+    return {"nhãn phần": (300, PART_Y, 780, PART_Y + 62),
+            "tiêu đề": (70, TITLE_Y, 1010, TITLE_Y + 2 * 110),
+            "dòng xem phần sau": (SHORT_SUB_LR, NEXT_Y, 1080 - SHORT_SUB_LR, NEXT_Y + 84),
+            "phụ đề": (SHORT_SUB_LR, SUB_MARGIN_V, 1080 - SHORT_SUB_LR, SUB_MARGIN_V + sub_h),
+            "logo kênh": ((1080 - brand_w) // 2, BRAND_Y, (1080 + brand_w) // 2, BRAND_Y + 64)}
 
 
 def _fg_geom(aspect: str = "4:3") -> tuple[int, int]:
@@ -323,9 +352,10 @@ def _split_point(c: list[str], size: int = 64) -> int:
     return best_k
 
 
-def chunks(text: str, n: int = 7, size: int = 64) -> list[str]:
+def chunks(text: str, n: int = 7, size: int = 64, wrap: int = 0) -> list[str]:
     """Chia câu thành các cụm phụ đề, mỗi cụm 1 hàng (dài quá thì tách đôi, để phụ đề không đè logo bên dưới).
-    Short và video dài dùng chung. Không cụm nào kết thúc bằng từ treo (DANGLING)."""
+    Short và video dài dùng chung. Không cụm nào kết thúc bằng từ treo (DANGLING). wrap: bề ngang tối đa 1 dòng (0 = SUB_WRAP_W)."""
+    wrap = wrap or SUB_WRAP_W
     out, cur = [], []
     for w in text.split():
         cur.append(w)
@@ -342,7 +372,7 @@ def chunks(text: str, n: int = 7, size: int = 64) -> list[str]:
     def fit(c: list[str]):
         # Trọng 19/12: cụm phải vừa ĐÚNG 1 dòng (bề ngang dòng của Short, 940 trên khung 1080). Trước đây ngưỡng 1350
         # lớn hơn bề ngang dòng nên libass tự gãy thành 2 dòng: Short đè logo, video dài đè số/nhãn trên hình.
-        if len(c) >= 2 and _sub_font(size).getlength(" ".join(c)) + 12 > SUB_WRAP_W:
+        if len(c) >= 2 and _sub_font(size).getlength(" ".join(c)) + 12 > wrap:
             k = _split_point(c, size); fit(c[:k]); fit(c[k:])
         else:
             res.append(" ".join(c))
@@ -351,12 +381,12 @@ def chunks(text: str, n: int = 7, size: int = 64) -> list[str]:
     return res
 
 
-def sub_style(margin_v: int, size: int = 64) -> str:
+def sub_style(margin_v: int, size: int = 64, lr: int = 70) -> str:
     """Kiểu phụ đề (Trọng 12/12). Trọng 19/12: video dài dùng dòng này, chỉ khác MarginV vì khung 16:9 thấp hơn khung dọc.
     Trọng 25/12: Short dùng cỡ SHORT_SUB_SIZE (to hơn), viền dày theo cỡ; video dài giữ 64."""
     ol = max(6, round(size * 6 / 64))
     return (f"Style: Sub,Be Vietnam Pro ExtraBold,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{ol},2,8,"
-            f"70,70,{margin_v},1")
+            f"{lr},{lr},{margin_v},1")
 
 
 _NUM_UNITS = {"đô", "đồng", "tỷ", "triệu", "nghìn", "ngàn", "lần", "tuổi", "năm", "tháng", "tuần", "ngày", "giờ", "phút", "giây",
@@ -379,9 +409,9 @@ def hl_numbers(text: str) -> str:
     return " ".join(out)
 
 
-def line_cues(ls: float, le: float, text: str, size: int = 64, n: int = 7) -> list[tuple[float, float, str]]:
+def line_cues(ls: float, le: float, text: str, size: int = 64, n: int = 7, wrap: int = 0) -> list[tuple[float, float, str]]:
     """Chia 1 câu thành các cụm phụ đề 1 hàng, chia thời gian câu theo số chữ mỗi cụm. Short và video dài dùng chung."""
-    cs = chunks(text, n, size)
+    cs = chunks(text, n, size, wrap)
     tot = sum(len(c.split()) for c in cs) or 1
     out, t = [], ls
     for c in cs:
@@ -555,19 +585,11 @@ class Cutter:
         for s, e, a, b in segs:
             for i in range(a, b + 1):
                 ls, le = self.start_of(i) - s + off, A[i]["end"] - s + off
-                ev += line_cues(ls, le, self.text_of(i), SHORT_SUB_SIZE, 6)
+                ev += line_cues(ls, le, self.text_of(i), SHORT_SUB_SIZE, 6, SHORT_WRAP_W)
             off += e - s
         dur = off
         ass = self.out / f"{slug}.ass"
-        lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0", "",
-                 "[V4+ Styles]",
-                 "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-                 "Style: Title,Anton,96,&H003CC9FF,&H00FFFFFF,&H00261A12,&H80000000,0,0,0,0,100,100,1,0,1,7,3,8,60,60,250,1",
-                 sub_style(SUB_MARGIN_V, SHORT_SUB_SIZE),
-                 "Style: Part,Be Vietnam Pro ExtraBold,46,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,1,0,3,10,0,8,60,60,150,1",
-                 f"Style: Next,Be Vietnam Pro ExtraBold,54,&H00261A12,&H00FFFFFF,&H003CC9FF,&H003CC9FF,1,0,0,0,100,100,0,0,3,14,0,2,70,70,{NEXT_MARGIN_V},1",
-                 "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-                 f"Dialogue: 0,{ts(0)},{ts(dur)},Title,,0,0,0,,{title}"]
+        lines = short_ass_head() + [f"Dialogue: 0,{ts(0)},{ts(dur)},Title,,0,0,0,,{title}"]
         if part:
             lines.append(f"Dialogue: 0,{ts(0)},{ts(dur)},Part,,0,0,0,,{part}")
         if nxt:
@@ -880,9 +902,20 @@ def _short_file(shorts: Path, prefix: str, n: int) -> Path:
     return next(shorts.glob(f"{prefix}-{n:02d}-*-9x16.mp4"))
 
 
+# Ảnh bìa (Trọng 26/12: "bìa vẫn đang to quá kìa, liệu lên short trên điện thoại có hiển thị xấu không"). Ảnh bìa chỉ hiện ở
+# lưới kênh, kệ Shorts, kết quả tìm kiếm: YouTube giữ trọn 9:16, TikTok cắt 3:4 (y 240..1680), Facebook cắt 4:5 (285..1635),
+# tìm kiếm, gợi ý có chỗ cắt vuông (420..1500), lại có số lượt xem đè góc dưới. Nên mọi chữ, nhãn, khung hình chính nằm trọn
+# trong ô vuông giữa COVER_CORE; phần trên, dưới chỉ là nền mờ (logo kênh ở trên, mất khi cắt vuông cũng không sao).
+COVER_CORE = (40, 420, 1040, 1500)
+COVER_ART_W, COVER_ART_MAXH = 900, 675   # khung hình trên bìa: 900 ngang (x 90..990), 4:3 cao 675, 16:9 cao 506
+COVER_LABEL_BOTTOM = 1480                # đáy nhãn đỏ, chừa 20 điểm trước mép ô vuông
+COVER_BRAND_Y = 330                      # tâm logo kênh (vùng trên, chỉ lưới YouTube 9:16, TikTok 3:4 còn thấy)
+
+
 def cover_frame(frame, n: int, shorts: Path, prefix: str, video: Path | None, tmp: Path, aspect: str = "4:3") -> Image.Image:
     """frame là số k (có thể lẻ, ví dụ 2.35): chia Short thành 6 khúc, lấy hình giữa khúc k, cắt vùng sắc nét.
-    Hoặc "L<giây>:<x>": lấy thẳng từ video dài ở giây đó, cắt 4:3 rộng bằng chiều cao từ toạ độ x."""
+    Hoặc "L<giây>:<x>": lấy thẳng từ video dài ở giây đó, cắt 4:3 rộng bằng chiều cao từ toạ độ x.
+    Luôn trả khung 1080x810 (4:3, cả bố cục fill) hoặc 1080x608 (16:9), không kéo dãn."""
     fg_y, fg_h = _fg_geom(aspect)
     if isinstance(frame, str) and frame.startswith("L"):
         if not video:
@@ -890,80 +923,97 @@ def cover_frame(frame, n: int, shorts: Path, prefix: str, video: Path | None, tm
         t, x = frame[1:].split(":")
         im = _grab(video, float(t), tmp); x = int(x); h = im.height
         if aspect == "16:9":
-            return im.resize((1080, fg_h), Image.LANCZOS)
+            return im.resize((1080, FG_169_H), Image.LANCZOS)
         w = h * 4 // 3
-        return im.crop((x, 0, x + w, h)).resize((1080, fg_h), Image.LANCZOS)
+        x = max(0, min(x, im.width - w))
+        # Trọng 26/12: trước đây bố cục fill kéo khung 4:3 này thành 1080x1350 (méo, cao quá, đẩy nhãn đỏ ra khỏi ảnh)
+        return im.crop((x, 0, x + w, h)).resize((1080, 810), Image.LANCZOS)
     f = _short_file(shorts, prefix, n)
     im = _grab(f, _media_dur(f) * (float(frame) - 0.5) / 6, tmp)
-    if aspect == "fill":   # khung bìa vẫn cao 810 như mẫu Trọng duyệt 14/12: lấy dải 480..1290, dưới tiêu đề, trên phụ đề
+    if aspect == "fill":   # dải 4:3 cao 810 giữa khung hình fill (330..1680): 480..1290
         return im.crop((0, 480, 1080, 1290))
     return im.crop((0, fg_y, 1080, fg_y + fg_h))
 
 
+def _text_block(ls1: list[str], ls2: list[str], avail: int, maxw: int = 960):
+    """Chọn cỡ chữ dòng trắng (ls1), dòng vàng (ls2) để cả khối vừa bề ngang maxw và cao avail. Trả (f1, f2, gap, tổng cao)."""
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    s2 = 190 if not ls1 and len(ls2) == 1 else 150
+    s1 = 112 if len(ls1) == 1 else 96
+    while True:
+        f2 = min((_fit(x, maxw, s2) for x in ls2), key=lambda f: f.size)
+        f1 = min((_fit(x, maxw, s1) for x in ls1), key=lambda f: f.size) if ls1 else None
+        gap = max(14, f2.size // 6)
+        hs = [d.textbbox((0, 0), x, font=f1, stroke_width=10)[3] - d.textbbox((0, 0), x, font=f1, stroke_width=10)[1] for x in ls1]
+        hs += [d.textbbox((0, 0), x, font=f2, stroke_width=12)[3] - d.textbbox((0, 0), x, font=f2, stroke_width=12)[1] for x in ls2]
+        tot = sum(hs) + gap * (len(hs) - 1)
+        if tot <= avail or s2 <= 60:
+            return f1, f2, gap, tot
+        s2 -= 6; s1 -= 4
+
+
 def make_cover(n: int, cv: dict, art: Image.Image, brand: Path, out: Path) -> Path:
-    """cv: {"frame", "white" (dòng trắng, có thể rỗng), "yellow" (dòng vàng hook), "label" (nhãn đỏ)}; xuống dòng bằng \\n."""
+    """cv: {"frame", "white" (dòng trắng, có thể rỗng), "yellow" (dòng vàng hook), "label" (nhãn đỏ)}; xuống dòng bằng \\n.
+    Bố cục an toàn trên điện thoại (Trọng 26/12): chữ, khung hình, nhãn đỏ nằm trọn trong COVER_CORE. Vị trí từng phần ghi vào
+    make_cover.boxes để phone_preview.cover_issues tự kiểm."""
     l1, l2, tag = cv.get("white", ""), cv["yellow"], cv["label"]
-    ah = art.height
-    bg = art.resize((2560, 1920), Image.LANCZOS)
-    bg = bg.crop(((2560 - W) // 2, 0, (2560 - W) // 2 + W, H)).filter(ImageFilter.GaussianBlur(30))
-    bg = Image.blend(bg, Image.new("RGB", (W, H), (8, 6, 20)), 0.55).convert("RGBA")
-    z = art.resize((int(1080 * 1.08), int(ah * 1.08)), Image.LANCZOS)   # phóng nhẹ 8% vào giữa
-    z = z.crop(((z.width - 1080) // 2, (z.height - ah) // 2, (z.width - 1080) // 2 + 1080, (z.height - ah) // 2 + ah))
-    PY = 700 + (810 - ah) // 2
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).rectangle((0, PY - 10, W, PY + ah + 10), fill=YELLOW + (150,))
-    bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(26)))
-    bg.paste(z, (0, PY))
-    d = ImageDraw.Draw(bg)
-    d.rectangle((0, PY - 8, W, PY), fill=YELLOW)
-    d.rectangle((0, PY + ah, W, PY + ah + 8), fill=YELLOW)
-    top = Image.new("RGBA", (W, PY), (0, 0, 0, 0))   # vùng chữ trên: tối thêm cho dễ đọc
-    td = ImageDraw.Draw(top)
-    for y in range(PY):
-        td.line((0, y, W, y), fill=(0, 0, 0, int(120 * (1 - y / PY) + 40)))
-    bg.alpha_composite(top)
-    if l1:
-        f2 = _fit(l2.split("\n")[0], 1010, 170)
-        ls1 = l1.split("\n")
-        f1 = min((_fit(x, 980, 120 if len(ls1) == 1 else 100) for x in ls1), key=lambda f: f.size)
-        y = 190 if len(ls1) == 1 else 110
-        for x in ls1:
-            y += _stroke_text(bg, (W // 2, y), x, f1, WHITE, 10) + (40 if len(ls1) == 1 else 26)
-        if len(ls1) > 1:
-            y += 14
-        ls2 = l2.split("\n")
-        if len(ls2) > 1:
-            f2 = min((_fit(x, 1010, 120) for x in ls2), key=lambda f: f.size)
-        for x in ls2:
-            y += _stroke_text(bg, (W // 2, y), x, f2, YELLOW, 12) + 24
-    else:   # chỉ một dòng vàng, to hơn, giữa vùng trên
-        ls2 = l2.split("\n")
-        f2 = min((_fit(x, 1010, 210 if len(ls2) == 1 else 170) for x in ls2), key=lambda f: f.size)
-        hs = [ImageDraw.Draw(bg).textbbox((0, 0), x, font=f2, stroke_width=12) for x in ls2]
-        gap = 30
-        tot = sum(b - t for _l, t, _r, b in hs) + gap * (len(ls2) - 1)
-        y = (PY - tot) // 2 + 20
-        for x in ls2:
-            y += _stroke_text(bg, (W // 2, y), x, f2, YELLOW, 12) + gap
-    lines = tag.split("\n")   # nhãn đỏ dưới mép khung hình
-    ft = _fit(max(lines, key=len), 820, 76 if len(lines) == 1 else 68)
+    bg = art.resize((2560, int(2560 * art.height / art.width)), Image.LANCZOS)
+    bg = bg.resize((int(bg.width * H / bg.height), H)) if bg.height < H else bg
+    bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+    bg = bg.filter(ImageFilter.GaussianBlur(30))
+    bg = Image.blend(bg.convert("RGB"), Image.new("RGB", (W, H), (8, 6, 20)), 0.6).convert("RGBA")
+    boxes = {}
+    # nhãn đỏ: đo trước để biết khung hình đặt đến đâu
+    lines = tag.split("\n")
+    ft = _fit(max(lines, key=len), 780, 72 if len(lines) == 1 else 62)
     tw = max(int(ft.getlength(x)) for x in lines)
-    lh = int(ft.size * 1.34)
-    bh = 128 if len(lines) == 1 else 44 + lh * len(lines)
-    bx0, by0 = (W - tw) // 2 - 44, PY + ah + 60
+    lh = int(ft.size * 1.32)
+    bh = 116 if len(lines) == 1 else 40 + lh * len(lines)
+    # khung hình: rộng COVER_ART_W, giữ tỉ lệ; đáy khung ở giữa nhãn đỏ (nhãn đè lên mép dưới khung)
+    aw = COVER_ART_W; ah = min(COVER_ART_MAXH, int(aw * art.height / art.width))
+    z = art.resize((int(art.width * 1.06), int(art.height * 1.06)), Image.LANCZOS)   # phóng nhẹ 6% vào giữa
+    z = z.crop(((z.width - art.width) // 2, (z.height - art.height) // 2, (z.width + art.width) // 2, (z.height + art.height) // 2))
+    z = z.resize((aw, int(aw * art.height / art.width)), Image.LANCZOS)
+    z = z.crop((0, (z.height - ah) // 2, aw, (z.height - ah) // 2 + ah))
+    by1 = COVER_LABEL_BOTTOM; by0 = by1 - bh
+    ay1 = by0 + bh // 2; ay0 = ay1 - ah; ax0 = (W - aw) // 2
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).rounded_rectangle((ax0 - 14, ay0 - 14, ax0 + aw + 14, ay1 + 14), 40, fill=YELLOW + (140,))
+    bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))
+    mask = Image.new("L", (aw, ah), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, aw - 1, ah - 1), 30, fill=255)
+    bg.paste(z, (ax0, ay0), mask)
+    ImageDraw.Draw(bg).rounded_rectangle((ax0 - 4, ay0 - 4, ax0 + aw + 4, ay1 + 4), 34, outline=YELLOW, width=8)
+    boxes["khung hình"] = (ax0 - 4, ay0 - 4, ax0 + aw + 4, ay1 + 4)
+    # chữ: khối trắng + vàng căn giữa vùng từ mép trên ô vuông đến trên khung hình
+    ls1 = l1.split("\n") if l1 else []
+    ls2 = l2.split("\n")
+    top, bot = COVER_CORE[1] + 20, ay0 - 34
+    f1, f2, gap, tot = _text_block(ls1, ls2, bot - top)
+    y = top + (bot - top - tot) // 2
+    y0 = y
+    for x in ls1:
+        y += _stroke_text(bg, (W // 2, y), x, f1, WHITE, 10) + gap
+    for x in ls2:
+        y += _stroke_text(bg, (W // 2, y), x, f2, YELLOW, 12) + gap
+    wmax = max([f2.getlength(x) for x in ls2] + [f1.getlength(x) for x in ls1]) + 24
+    boxes["chữ tiêu đề bìa"] = ((W - wmax) / 2, y0, (W + wmax) / 2, y - gap)
+    # nhãn đỏ
+    bx0 = (W - tw) // 2 - 44
     box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(box).rounded_rectangle((bx0 + 8, by0 + 12, bx0 + tw + 96, by0 + bh + 12), 26, fill=(0, 0, 0, 170))
+    ImageDraw.Draw(box).rounded_rectangle((bx0 + 8, by0 + 12, bx0 + tw + 96, by1 + 12), 26, fill=(0, 0, 0, 170))
     bg.alpha_composite(box.filter(ImageFilter.GaussianBlur(8)))
     d = ImageDraw.Draw(bg)
-    d.rounded_rectangle((bx0, by0, bx0 + tw + 88, by0 + bh), 26, fill=RED, outline=WHITE, width=5)
+    d.rounded_rectangle((bx0, by0, bx0 + tw + 88, by1), 26, fill=RED, outline=WHITE, width=5)
+    boxes["nhãn đỏ"] = (bx0, by0, bx0 + tw + 88, by1)
     top_y = by0 + bh // 2 - lh * len(lines) // 2
     for i, x in enumerate(lines):
         tb = d.textbbox((0, 0), x, font=ft)
         d.text(((W - (tb[2] - tb[0])) // 2 - tb[0], top_y + lh * i + lh // 2 - (tb[1] + tb[3]) // 2), x, font=ft, fill=WHITE)
-    brand_y = 1760 if len(lines) == 1 else by0 + bh + 80
+    # logo kênh ở vùng trên (ngoài ô vuông, mất khi cắt vuông cũng không sao)
     br = Image.open(brand).convert("RGBA")
-    br = br.resize((620, int(br.height * 620 / br.width)), Image.LANCZOS)
-    bg.alpha_composite(br, ((W - br.width) // 2, brand_y - br.height // 2))
+    br = br.resize((520, int(br.height * 520 / br.width)), Image.LANCZOS)
+    bg.alpha_composite(br, ((W - br.width) // 2, COVER_BRAND_Y - br.height // 2))
+    make_cover.boxes = boxes
     out.parent.mkdir(parents=True, exist_ok=True)
     bg.convert("RGB").save(out, quality=90)
     return out
@@ -987,6 +1037,10 @@ def cmd_cover(a):
             asp = "fill" if lay == "fill" else ("16:9" if lay == "band" and int(plan.get("v", 1)) >= 2 else aspect)
             art = cover_frame(cv.get("frame", 3), n, Path(a.shorts), prefix, Path(a.video) if a.video else None, Path(td), aspect=asp)
             print(make_cover(n, cv, art, brand, Path(a.out) / f"{prefix}-{n:02d}-thumb.jpg"))
+            import phone_preview   # Trọng 26/12: tự kiểm bìa trên lưới kênh điện thoại trước khi gửi
+            bad = phone_preview.cover_issues(make_cover.boxes)
+            if bad:
+                raise SystemExit(f"Ảnh bìa Short {n} sẽ bị lưới kênh cắt: " + "; ".join(bad))
 
 
 def cmd_list(a):
