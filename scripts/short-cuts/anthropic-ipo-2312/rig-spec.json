@@ -1,0 +1,1428 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "music_seed": 94,
+ "music_level": 0.6,
+ "duration": 383.5,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 7.88,
+   "kind": "scene",
+   "line": "Năm 2022, cả thế giới gần như tin rằng cuộc chơi AI đã ngã ngũ khi ChatGPT cán mốc 1 triệu người dùng chỉ trong 5 ngày.",
+   "set": "assets/kit/sets_wide/set_code_room.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.84,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 1.1
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/chatgpt_chat_window.png",
+     "x": 0.34,
+     "y": 0.56,
+     "h": 0.44
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/OPENAI.png",
+     "x": 0.16,
+     "y": 0.22,
+     "h": 0.14,
+     "t": 0.3
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1000000,
+     "x": 0.62,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " users",
+     "size": 110,
+     "panel": true,
+     "kicker": "5 NGÀY ĐẦU",
+     "t": 5.92
+    }
+   ],
+   "push": {
+    "x": 0.84,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 7.88,
+   "dur": 7.06,
+   "kind": "scene",
+   "line": "Còn Anthropic, công ty vừa tách ra từ chính OpenAI, thì lại dính ngay cú phốt nhận 500 triệu đô từ sàn FTX sụp đổ.",
+   "set": "assets/kit/sets_wide/set_ftx_crisis_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.83
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_burning_money.png",
+     "x": 0.26,
+     "y": 0.62,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/FTX.png",
+     "x": 0.22,
+     "y": 0.22,
+     "h": 0.14,
+     "t": 8.18
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.26,
+     "y": 0.38,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "M",
+     "size": 110,
+     "color": "#D64545",
+     "panel": true,
+     "kicker": "FTX SỤP ĐỔ",
+     "t": 12.64
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 7.88,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 14.58,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 14.98,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 14.94,
+   "dur": 16.44,
+   "kind": "board",
+   "line": "Thế nhưng ngày 19 tháng 11 năm 2026, chính Anthropic lại tạo ra thương vụ IPO lớn nhất lịch sử nhân loại trên sàn Nasdaq với mã ANT, huy động 81 tỷ đô la và chỉ một tháng sau đã chạm định giá pha loãng hơn 2,3 nghìn tỷ đô la.",
+   "bg": "assets/kit/sets_wide/set_nasdaq_ipo_stage.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/cool.png",
+     "x": 0.86,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/cool_mouth.png",
+     "seed": 2.56
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_ipo_handshake.png",
+     "x": 0.35,
+     "y": 0.22,
+     "h": 0.18
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/ANTHROPIC.png",
+     "x": 0.16,
+     "y": 0.22,
+     "h": 0.16,
+     "t": 15.24
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/NASDAQ.png",
+     "x": 0.54,
+     "y": 0.22,
+     "h": 0.15,
+     "t": 15.24
+    },
+    {
+     "type": "stamp",
+     "text": "IPO $81B",
+     "x": 0.35,
+     "y": 0.44,
+     "size": 92,
+     "color": "#2E9D5B",
+     "t": 25.1
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2.3,
+     "x": 0.42,
+     "y": 0.68,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "T",
+     "dec": 1,
+     "size": 130,
+     "color": "#2E9D5B",
+     "panel": true,
+     "kicker": "ĐỊNH GIÁ PHA LOÃNG",
+     "t": 29.46
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 31.38,
+   "dur": 6.5,
+   "kind": "board",
+   "line": "Hết video này, bạn sẽ biết 4 bước ngoặt giúp Claude vượt mặt ChatGPT để trở thành bộ não AI dẫn đầu thế giới.",
+   "bg": "assets/kit/sets_wide/set_anthropic_modern_office.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/point_right.png",
+     "x": 0.84,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_right_mouth.png",
+     "seed": 3.29
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/CLAUDE.png",
+     "x": 0.22,
+     "y": 0.26,
+     "h": 0.16,
+     "t": 31.68
+    },
+    {
+     "type": "arrow",
+     "a": [
+      0.3,
+      0.26
+     ],
+     "b": [
+      0.46,
+      0.26
+     ],
+     "dur": 0.8,
+     "t": 34.3
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/OPENAI.png",
+     "x": 0.54,
+     "y": 0.26,
+     "h": 0.14,
+     "t": 31.68
+    },
+    {
+     "type": "cards",
+     "n": 4,
+     "label": "4 BƯỚC NGOẶT LỊCH SỬ",
+     "x": 0.38,
+     "y": 0.62,
+     "t": 33.06
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 37.88,
+   "dur": 3.68,
+   "kind": "video",
+   "line": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "video": "assets/brand/intro-phu-thuy-B-16x9.mp4"
+  },
+  {
+   "start": 41.56,
+   "dur": 3.9,
+   "kind": "board",
+   "line": "Phần 1: Cú tách đàn khỏi OpenAI",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 1/5",
+     "title": "Cú tách đàn khỏi OpenAI",
+     "part": 1,
+     "total": 5,
+     "t": 41.71
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 45.46,
+   "dur": 24.01,
+   "kind": "scene",
+   "line": "Để hiểu tại sao Claude thắng, phải quay lại lý do Anthropic ra đời. Năm 2020, khi OpenAI ra mắt GPT-3, cả phòng lab ăn mừng vì mô hình mới thông minh gấp 100 lần GPT-2. Nhưng Dario Amodei, AI Safety Lead của OpenAI lúc đó, lại thấy lạnh sống lưng: AI càng mạnh, chính những người tạo ra nó lại càng không hiểu chuyện gì đang chạy bên trong.",
+   "set": "assets/kit/sets_wide/set_openai_lab_2020.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "right",
+     "seed": 5.48
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "2020  |  2021  |  2024  |  2026",
+     "x": 0.3,
+     "y": 0.14,
+     "light": true,
+     "t": 50.62
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/OPENAI.png",
+     "x": 0.18,
+     "y": 0.32,
+     "h": 0.13,
+     "t": 45.76
+    },
+    {
+     "type": "chip",
+     "text": "GPT-3 x100 GPT-2",
+     "x": 0.24,
+     "y": 0.48,
+     "color": "#2E9D5B",
+     "t": 56.72
+    },
+    {
+     "type": "chip",
+     "text": "Dario Amodei - AI Safety Lead",
+     "x": 0.26,
+     "y": 0.66,
+     "color": "#1C1A2E",
+     "t": 59.46
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 69.47,
+   "dur": 8.71,
+   "kind": "scene",
+   "line": "Sam Altman chọn tốc độ: AI không dừng lại nếu chúng ta chậm lại, kẻ kém cẩn trọng hơn sẽ về đích trước thôi. Dario chọn ngược lại:",
+   "set": "assets/kit/sets_wide/set_boardroom.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_sam_altman_sky.png",
+     "x": 0.32,
+     "y": 1.03,
+     "h": 0.84,
+     "rig": true,
+     "anim": "left",
+     "seed": 6.21
+    },
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.7,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "right",
+     "seed": 6.21
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "TỐC ĐỘ vs AN TOÀN",
+     "x": 0.5,
+     "y": 0.16,
+     "light": true,
+     "t": 76.52
+    },
+    {
+     "type": "chip",
+     "text": "Sam Altman - CEO OpenAI",
+     "x": 0.3,
+     "y": 0.88,
+     "color": "#1C1A2E",
+     "t": 69.6
+    }
+   ],
+   "push": {
+    "x": 0.32,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 78.18,
+   "dur": 9.7,
+   "kind": "scene",
+   "line": "anh rủ em gái mình là Daniela, lúc đó là VP of Safety & Policy, cùng dàn researcher cốt cán dứt áo ra đi, lập nên Anthropic vào năm 2021.",
+   "set": "assets/kit/sets_wide/set_anthropic_modern_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.36,
+     "y": 1.03,
+     "h": 0.84,
+     "rig": true,
+     "anim": "left",
+     "seed": 6.94
+    },
+    {
+     "src": "assets/kit/props/pudgy_v_daniela_lavender.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.84,
+     "rig": true,
+     "anim": "right",
+     "seed": 6.94
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "2021",
+     "x": 0.18,
+     "y": 0.2,
+     "size": 110,
+     "color": "#1C1A2E",
+     "t": 86.5
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/ANTHROPIC.png",
+     "x": 0.5,
+     "y": 0.2,
+     "h": 0.13,
+     "t": 85.96
+    },
+    {
+     "type": "chip",
+     "text": "Daniela Amodei - VP Safety",
+     "x": 0.52,
+     "y": 0.88,
+     "color": "#1C1A2E",
+     "t": 79.48
+    }
+   ],
+   "push": {
+    "x": 0.36,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 87.88,
+   "dur": 25.7,
+   "kind": "board",
+   "line": "Thay vì dùng sức người để vá lỗi từng câu trả lời của AI theo kiểu sai đâu sửa đó, Anthropic tạo ra Constitutional AI, hay AI theo Hiến pháp: viết sẵn cho AI một bộ nguyên tắc cốt lõi để nó tự kiểm tra mình ngay từ trong trứng nước. Nghe thì có vẻ hơi cứng nhắc và mất thời gian lúc đầu, nhưng chính sự kỹ tính này lại giúp Claude giải quyết thứ mà ai dùng AI cũng cần nhất: sự tin cậy.",
+   "bg": "assets/kit/sets_wide/set_anthropic_modern_office.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.85,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 7.67
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_constitution_scroll.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Constitutional AI",
+     "x": 0.52,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "t": 94.12
+    },
+    {
+     "type": "chip",
+     "text": "Tự kiểm tra theo Hiến pháp",
+     "x": 0.52,
+     "y": 0.42,
+     "light": true,
+     "t": 99.36
+    },
+    {
+     "type": "stamp",
+     "text": "SỰ TIN CẬY",
+     "x": 0.54,
+     "y": 0.64,
+     "size": 82,
+     "color": "#2E9D5B",
+     "t": 111.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 113.58,
+   "dur": 3.46,
+   "kind": "board",
+   "line": "Phần 2: Đánh thẳng điểm mù ChatGPT",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 2/5",
+     "title": "Đánh thẳng điểm mù ChatGPT",
+     "part": 2,
+     "total": 5,
+     "t": 113.73
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 117.04,
+   "dur": 16.72,
+   "kind": "scene",
+   "line": "Cuối năm 2022, Anthropic dính cú đấm kép: nhà đầu tư lớn nhất là FTX phá sản, còn OpenAI tung ChatGPT chiếm sóng toàn cầu. Dario hiểu rất rõ: nếu cứ làm một con chatbot tán gẫu cho vui giống ChatGPT, Anthropic chắc chắn thua.",
+   "set": "assets/kit/sets_wide/set_ftx_crisis_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "up",
+     "seed": 9.13
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_burning_money.png",
+     "x": 0.24,
+     "y": 0.62,
+     "h": 0.34
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/FTX.png",
+     "x": 0.2,
+     "y": 0.22,
+     "h": 0.14,
+     "t": 117.34
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/OPENAI.png",
+     "x": 0.38,
+     "y": 0.22,
+     "h": 0.14,
+     "t": 124.91
+    },
+    {
+     "type": "stamp",
+     "text": "KHỦNG HOẢNG",
+     "x": 0.28,
+     "y": 0.4,
+     "size": 80,
+     "color": "#D64545",
+     "t": 122.66
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 117.04,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 122.66,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 123.06,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 133.76,
+   "dur": 18.24,
+   "kind": "board",
+   "line": "Thế là họ né đối đầu trực diện, đánh thẳng vào điểm yếu lớn nhất của ChatGPT lúc bấy giờ: trí nhớ ngắn hạn. Trong khi các chatbot khác đọc vài trang đã quên mất phần đầu, Anthropic nâng bộ nhớ của Claude lên 100.000 token, tương đương khoảng 75.000 từ, dài bằng cả một cuốn sách, gấp 3 lần ChatGPT.",
+   "bg": "assets/kit/sets_wide/set_data_center.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.86,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 9.86
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 100000,
+     "x": 0.36,
+     "y": 0.36,
+     "dur": 1.2,
+     "suffix": " token",
+     "size": 120,
+     "color": "#2E9D5B",
+     "panel": true,
+     "kicker": "BỘ NHỚ CLAUDE",
+     "t": 145.08
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 75000,
+     "x": 0.36,
+     "y": 0.64,
+     "dur": 1.2,
+     "suffix": " từ",
+     "size": 95,
+     "panel": true,
+     "kicker": "GẤP 3 LẦN CHATGPT",
+     "t": 147.06
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 152.0,
+   "dur": 11.44,
+   "kind": "scene",
+   "line": "Lần đầu tiên, người ta có thể ném nguyên một bản hợp đồng 80 trang, một tập báo cáo tài chính dày cộp hay cả một kho code khổng lồ vào cho AI đọc một mạch từ đầu đến cuối mà không sót chi tiết nào.",
+   "set": "assets/kit/sets_wide/set_anthropic_modern_office.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.85,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 10.59
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_claude_terminal.png",
+     "x": 0.34,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hợp đồng 80 trang",
+     "x": 0.24,
+     "y": 0.15,
+     "light": true,
+     "t": 154.78
+    },
+    {
+     "type": "chip",
+     "text": "Báo cáo tài chính + Code",
+     "x": 0.28,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "t": 158.07
+    }
+   ],
+   "push": {
+    "x": 0.85,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 163.44,
+   "dur": 3.54,
+   "kind": "board",
+   "line": "Phần 3: Cú bắt tay với Amazon và Google",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 3/5",
+     "title": "Cú bắt tay với Amazon và Google",
+     "part": 3,
+     "total": 5,
+     "t": 163.59
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 166.98,
+   "dur": 18.74,
+   "kind": "board",
+   "line": "Thấy Claude làm được việc thật, tiền bắt đầu đổ về. Amazon rót tới 4 tỷ đô la, Google rót thêm hàng tỷ đô kèm chip AI riêng cho Anthropic. Lý do cũng dễ hiểu thôi: Microsoft đã nắm OpenAI rồi, nên Google và Amazon buộc phải đặt cược vào Anthropic để không bị đứng ngoài cuộc chơi.",
+   "bg": "assets/kit/sets_wide/set_chip_empire_skyline.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/money.png",
+     "x": 0.86,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/money_mouth.png",
+     "seed": 12.05
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_chip_google.png",
+     "x": 0.24,
+     "y": 0.64,
+     "h": 0.32
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/AMZN.png",
+     "x": 0.2,
+     "y": 0.22,
+     "h": 0.14,
+     "t": 167.28
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 4,
+     "x": 0.42,
+     "y": 0.26,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "B",
+     "size": 115,
+     "color": "#2E9D5B",
+     "panel": true,
+     "kicker": "AMAZON RÓT VỐN",
+     "t": 171.98
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/GOOGL.png",
+     "x": 0.2,
+     "y": 0.52,
+     "h": 0.14,
+     "t": 173.18
+    },
+    {
+     "type": "chip",
+     "text": "Chip AI riêng + Hàng tỷ đô",
+     "x": 0.52,
+     "y": 0.54,
+     "color": "#2E9D5B",
+     "t": 175.28
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 185.72,
+   "dur": 17.52,
+   "kind": "scene",
+   "line": "Nhờ nguồn lực và hạ tầng khổng lồ này, tháng 3 năm 2024, Claude 3 ra mắt với 3 phiên bản Haiku, Sonnet và Opus. Lần đầu tiên, Claude 3 Opus đánh bại GPT-4 và Gemini Ultra trên hàng loạt bài kiểm tra lớn. Cuộc đua chính thức đổi chiều.",
+   "set": "assets/kit/sets_wide/set_data_center.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.7,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "right",
+     "seed": 12.78
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/CLAUDE.png",
+     "x": 0.24,
+     "y": 0.24,
+     "h": 0.16,
+     "t": 186.02
+    },
+    {
+     "type": "chip",
+     "text": "Haiku / Sonnet / Opus",
+     "x": 0.28,
+     "y": 0.44,
+     "color": "#1C1A2E",
+     "t": 191.94
+    },
+    {
+     "type": "stamp",
+     "text": "VƯỢT GPT-4",
+     "x": 0.28,
+     "y": 0.64,
+     "size": 88,
+     "color": "#2E9D5B",
+     "t": 196.32
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 203.24,
+   "dur": 3.58,
+   "kind": "board",
+   "line": "Phần 4: Vũ khí bí mật Claude Code",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 4/5",
+     "title": "Vũ khí bí mật Claude Code",
+     "part": 4,
+     "total": 5,
+     "t": 203.39
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 206.82,
+   "dur": 40.52,
+   "kind": "scene",
+   "line": "Đánh bại GPT-4 về điểm số vẫn chưa đủ để thay đổi thói quen của hàng trăm triệu người dùng ChatGPT. Thứ thực sự giúp Claude bỏ xa đối thủ nằm ở một thí nghiệm cực kỳ ngẫu hứng. Tháng 9 năm 2024, Boris Cherny, cựu Principal Engineer tại Meta, gia nhập nhóm thử nghiệm Labs ở Anthropic. Thay vì dùng AI để hỏi đáp trên web, anh nối thẳng Claude vào terminal máy tính và gõ hỏi: Tôi đang nghe bài hát nào vậy? Claude tự viết một đoạn code ngắn, tự mở trình phát nhạc lên xem rồi trả lời chính xác tên bài hát. Từ chuyện nhỏ xíu đó, Anthropic nhận ra một hướng đi hoàn toàn mới: đừng bắt con người copy paste từng đoạn code từ chatbot nữa, hãy để AI tự làm hết mọi thứ.",
+   "set": "assets/kit/sets_wide/set_code_room.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_boris_coral.png",
+     "x": 0.7,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "right",
+     "seed": 14.24
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_claude_terminal.png",
+     "x": 0.28,
+     "y": 0.52,
+     "h": 0.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Labs @ Anthropic",
+     "x": 0.24,
+     "y": 0.18,
+     "color": "#1C1A2E",
+     "t": 223.98
+    },
+    {
+     "type": "chip",
+     "text": "Boris Cherny - Principal Engineer",
+     "x": 0.3,
+     "y": 0.86,
+     "color": "#1C1A2E",
+     "t": 220.02
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 247.34,
+   "dur": 19.84,
+   "kind": "scene",
+   "line": "Tháng 2 năm 2025, Claude Code ra đời. Nó tự chui vào kho mã nguồn, tự tìm lỗi, tự sửa, tự chạy test rồi tự sửa lại nếu chưa ổn. Một công việc từng cần 3 kỹ sư làm trong 2 tuần, nay chỉ cần 1 kỹ sư ngồi cùng Claude Code trong 2 ngày. Các CEO nhìn vào bảng chi phí là gật đầu ngay lập tức.",
+   "set": "assets/kit/sets_wide/set_anthropic_modern_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_coder.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.84,
+     "rig": true,
+     "anim": "up",
+     "seed": 14.97
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_claude_terminal.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "CLAUDE CODE",
+     "x": 0.24,
+     "y": 0.2,
+     "color": "#2E9D5B",
+     "t": 248.74
+    },
+    {
+     "type": "chip",
+     "text": "3 kỹ sư 2 tuần -> 1 kỹ sư 2 ngày",
+     "x": 0.34,
+     "y": 0.78,
+     "light": true,
+     "t": 261.26
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 267.18,
+   "dur": 22.42,
+   "kind": "board",
+   "line": "Chỉ đến tháng 2 năm 2026, riêng Claude Code đã mang về doanh thu quy đổi 2,5 tỷ đô la mỗi năm, và đến giữa năm 2026 có gần 39% lập trình viên chuyên nghiệp dùng Claude Code mỗi ngày. Nhờ vậy, tổng doanh thu 9 tháng đầu năm 2026 của Anthropic bùng nổ lên 33,24 tỷ đô la, riêng quý 3 đã thu về 17 tỷ đô.",
+   "bg": "assets/kit/sets_wide/set_wall_street_boardroom.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/cool.png",
+     "x": 0.86,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/cool_mouth.png",
+     "seed": 15.7
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2.5,
+     "x": 0.28,
+     "y": 0.28,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "B ARR",
+     "dec": 1,
+     "size": 105,
+     "color": "#2E9D5B",
+     "panel": true,
+     "kicker": "CLAUDE CODE (02/2026)",
+     "t": 271.64
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 39,
+     "x": 0.62,
+     "y": 0.28,
+     "dur": 1.2,
+     "suffix": "%",
+     "size": 105,
+     "panel": true,
+     "kicker": "DEV DÙNG MỖI NGÀY",
+     "t": 275.9
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 33.24,
+     "x": 0.45,
+     "y": 0.64,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "B",
+     "dec": 2,
+     "size": 130,
+     "color": "#2E9D5B",
+     "panel": true,
+     "kicker": "DOANH THU 9T/2026 (Q3: $17B)",
+     "t": 284.38
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 289.6,
+   "dur": 5.5,
+   "kind": "board",
+   "line": "Phần 5: Lằn ranh đỏ và cú IPO 2,3 nghìn tỷ",
+   "mg": [
+    {
+     "type": "chapter",
+     "kicker": "PHẦN 5/5",
+     "title": "Lằn ranh đỏ và cú IPO 2,3 nghìn tỷ",
+     "part": 5,
+     "total": 5,
+     "t": 289.75
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 295.1,
+   "dur": 21.66,
+   "kind": "scene",
+   "line": "Khi Claude ngày càng mạnh, Lầu Năm Góc ký hợp đồng tới 200 triệu đô với Anthropic, nhưng sau đó yêu cầu gỡ bỏ mọi giới hạn để dùng AI cho bất kỳ mục đích hợp pháp nào. Dario lắc đầu, giữ nguyên 2 lằn ranh đỏ: không giám sát hàng loạt công dân Mỹ và không dùng cho vũ khí tự động giết người. Lầu Năm Góc lập tức hủy hợp đồng và gắn nhãn Anthropic là rủi ro chuỗi cung ứng.",
+   "set": "assets/kit/sets_wide/set_pentagon_briefing.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "up",
+     "seed": 17.16
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_pentagon_shield.png",
+     "x": 0.26,
+     "y": 0.54,
+     "h": 0.38
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 200,
+     "x": 0.26,
+     "y": 0.22,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "M",
+     "size": 100,
+     "panel": true,
+     "kicker": "HỢP ĐỒNG LẦU NĂM GÓC",
+     "t": 298.08
+    },
+    {
+     "type": "stamp",
+     "text": "TỪ CHỐI",
+     "x": 0.26,
+     "y": 0.78,
+     "size": 88,
+     "color": "#D64545",
+     "t": 305.16
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 295.1,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 313.77,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 314.17,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 316.76,
+   "dur": 10.06,
+   "kind": "scene",
+   "line": "Tưởng là mất trắng, ai ngờ câu chuyện lại viral khắp mạng xã hội: người dùng ồ ạt tải Claude về ủng hộ, đẩy ứng dụng leo thẳng lên Top 1 App Store, vượt qua cả ChatGPT.",
+   "set": "assets/kit/sets_wide/set_ai_campus_night.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/cool.png",
+     "x": 0.85,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/cool_mouth.png",
+     "seed": 17.89
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/CLAUDE.png",
+     "x": 0.28,
+     "y": 0.28,
+     "h": 0.16,
+     "t": 317.06
+    },
+    {
+     "type": "stamp",
+     "text": "#1 APP STORE",
+     "x": 0.34,
+     "y": 0.52,
+     "size": 95,
+     "color": "#2E9D5B",
+     "t": 324.06
+    },
+    {
+     "type": "chip",
+     "text": "Vượt qua ChatGPT",
+     "x": 0.34,
+     "y": 0.72,
+     "color": "#2E9D5B",
+     "t": 325.28
+    }
+   ],
+   "push": {
+    "x": 0.85,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 326.82,
+   "dur": 19.98,
+   "kind": "board",
+   "line": "Đến ngày 19 tháng 11 năm 2026, Anthropic chính thức lên sàn Nasdaq với mã ANT ở mức giá 83 đô, huy động 81 tỷ đô la và nhanh chóng vọt lên quanh 129 đô, đưa định giá pha loãng vượt 2,3 nghìn tỷ đô la, với hơn 1.000 công ty lớn chi ít nhất 1 triệu đô mỗi năm cho hệ sinh thái của họ.",
+   "bg": "assets/kit/sets_wide/set_nasdaq_ipo_stage.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/money.png",
+     "x": 0.86,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/money_mouth.png",
+     "seed": 18.62
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/NASDAQ.png",
+     "x": 0.18,
+     "y": 0.2,
+     "h": 0.12,
+     "t": 327.12
+    },
+    {
+     "type": "chip",
+     "text": "NASDAQ: ANT",
+     "x": 0.36,
+     "y": 0.2,
+     "color": "#1C1A2E",
+     "t": 332.48
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 81,
+     "x": 0.28,
+     "y": 0.44,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "B",
+     "size": 115,
+     "color": "#2E9D5B",
+     "panel": true,
+     "kicker": "HUY ĐỘNG IPO ($83/CP)",
+     "t": 335.3
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2.3,
+     "x": 0.6,
+     "y": 0.44,
+     "dur": 1.2,
+     "prefix": "$",
+     "suffix": "T",
+     "dec": 1,
+     "size": 115,
+     "color": "#2E9D5B",
+     "panel": true,
+     "kicker": "ĐỊNH GIÁ (CP ~$129)",
+     "t": 340.66
+    },
+    {
+     "type": "chip",
+     "text": "Hơn 1.000 doanh nghiệp chi >= $1M/năm",
+     "x": 0.44,
+     "y": 0.74,
+     "light": true,
+     "t": 342.54
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 346.8,
+   "dur": 17.86,
+   "kind": "board",
+   "line": "Tóm lại, Anthropic thắng không phải vì họ ồn ào nhất, mà vì 4 nước đi rõ ràng: xây Hiến pháp AI để tạo niềm tin, đánh vào bộ nhớ 100.000 token mà ChatGPT bỏ ngỏ, biến AI thành nhân viên thực thụ qua Claude Code, và giữ nguyên tắc ngay cả khi mất hợp đồng lớn.",
+   "bg": "assets/kit/sets_wide/set_anthropic_modern_office.jpg",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.86,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 19.35
+    }
+   ],
+   "mg": [
+    {
+     "type": "cards",
+     "n": 4,
+     "label": "1. Hiến pháp AI | 2. 100K token | 3. Claude Code | 4. Giữ nguyên tắc",
+     "x": 0.4,
+     "y": 0.44,
+     "t": 350.82
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 364.66,
+   "dur": 8.0,
+   "kind": "scene",
+   "line": "Nhưng từ khi gõ chuông lên sàn Nasdaq, thử thách thật sự cho Dario mới bắt đầu, khi mỗi giới hạn an toàn đều gắn liền với giá cổ phiếu mỗi quý.",
+   "set": "assets/kit/sets_wide/set_wall_street_boardroom.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_v_dario_mint.png",
+     "x": 0.68,
+     "y": 1.03,
+     "h": 0.86,
+     "rig": true,
+     "anim": "up",
+     "seed": 20.08
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/NASDAQ.png",
+     "x": 0.22,
+     "y": 0.24,
+     "h": 0.12,
+     "t": 364.96
+    },
+    {
+     "type": "chip",
+     "text": "Nguyên tắc vs Cổ đông Phố Wall",
+     "x": 0.3,
+     "y": 0.48,
+     "color": "#D64545",
+     "t": 371.83
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 372.66,
+   "dur": 4.56,
+   "kind": "board",
+   "line": "Theo bạn, Anthropic có giữ được bản sắc khi chịu áp lực của Phố Wall không, hãy bình luận bên dưới nhé.",
+   "chars": [
+    {
+     "src": "assets/mascot/point_right.png",
+     "x": 0.84,
+     "y": 1.04,
+     "h": 0.46,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_right_mouth.png",
+     "seed": 20.81
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "BÌNH LUẬN BÊN DƯỚI NHÉ!",
+     "x": 0.38,
+     "y": 0.46,
+     "color": "#1C1A2E",
+     "size": 34,
+     "t": 372.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 377.22,
+   "dur": 6.28,
+   "kind": "video",
+   "line": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+   "video": "assets/brand/outro-dang-ky-16x9.mp4"
+  }
+ ]
+}
