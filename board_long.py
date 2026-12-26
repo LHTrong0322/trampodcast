@@ -351,6 +351,7 @@ def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn
         elif sh["kind"] != "video":
             x = chars[0]["x"] if (chars and sh["kind"] == "scene") else 0.5
             s["push"] = {"x": x, "y": 0.5, "z": 0.08 if sh["kind"] == "scene" else 0.04}
+        _fill_empty_open(s, k, warn)
         if sh.get("grey_at"):
             j = F.find(sh["grey_at"], lo, hi)
             g = times[j]["s"] if j is not None else st + s["dur"] * 0.5
@@ -369,6 +370,30 @@ def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn
     # 19/12: phụ đề không đi qua RigTest nữa (rig_test.build vốn làm rơi trường này nên video dài chưa từng có phụ đề);
     # render() in phụ đề bằng đúng công thức Short (short_cut.burn_long_subs) sau khi dựng xong.
     return base
+
+
+def _fill_empty_open(s: dict, k: int, warn: list[str], gap: float = 0.8) -> None:
+    """Trọng 26/12 (ảnh video Gen Z giây 16: khung giấy trống trơn, chỉ có phụ đề): cảnh bảng giấy không bối cảnh mà
+    mọi nhân vật, đồ vật đều chờ cụm chữ ("at") mới hiện thì đầu cảnh là khung trống. Lỗi gốc nằm ở đây, nên tự kéo
+    món hiện sớm nhất (ưu tiên nhân vật, rồi đồ vật, rồi chữ) vào ngay đầu cảnh, có ghi cảnh báo để người viết bảng biết."""
+    if s.get("kind") != "board" or s.get("bg"):
+        return
+    st = s["start"]
+    chars, props, mgs = s.get("chars", []), s.get("props", []), s.get("mg", [])
+    first = min([c.get("t", st) for c in chars + props] + [m["t"] for m in mgs if m.get("t") is not None], default=None)
+    if first is not None and first <= st + gap:
+        return
+    pick = min(chars, key=lambda c: c.get("t", st), default=None) or min(props, key=lambda p: p.get("t", st), default=None)
+    if pick is not None:
+        pick.pop("t", None)
+    elif mgs:
+        m = min((m for m in mgs if m.get("t") is not None), key=lambda m: m["t"], default=None)
+        if m is None:
+            return
+        m["t"] = round(st + 0.3, 2)
+    else:
+        return
+    warn.append(f"cảnh {k + 1}: bảng giấy trống ở đầu cảnh (món đầu tiên hiện sau {((first or st) - st):.1f}s), kéo 1 món vào ngay đầu cảnh")
 
 
 def _build_subtitles(shots: list[dict]) -> list[dict]:
