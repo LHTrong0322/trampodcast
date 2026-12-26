@@ -136,10 +136,20 @@ def test_nhip_bang_phan_canh():
     out = LA.board_issues(plan, board)
     assert any("không đổi hình" in x for x in out)
     board[1]["mg"] = [{"at": "chữ chữ chữ"}]
-    plan2 = _plan(sections=[{"heading": "A", "narration": "Mở đầu cảnh. " + " ".join(["một"] * 40) + " mốc " +
-                             " ".join(["hai"] * 40) + ". Hết."}])
+    plan2 = _plan(sections=[{"heading": "A", "narration": "Mở đầu cảnh. " + " ".join(["một"] * 20) + " mốc " +
+                             " ".join(["hai"] * 20) + ". Hết."}])
     board2 = [dict(board[0]), {"from": "Mở đầu cảnh", "chars": [], "props": [], "mg": [{"at": "mốc"}]}]
-    assert not LA.board_issues(plan2, board2)
+    assert not [x for x in LA.board_issues(plan2, board2) if "không đổi hình" in x]
+    # 26/12: video thành công đổi hình mỗi 2 đến 4 giây, số đọc lên hiện thành nhãn
+    assert any("trung bình" in x for x in LA.board_issues(plan2, board2))
+
+
+def test_nhan_so_luc_doc():
+    nar = " ".join(f"Năm {2000 + k} cụ lãi {k + 1} tỷ đô rồi lại tiếp tục làm việc chăm chỉ không ngừng nghỉ." for k in range(10))
+    plan = _plan(sections=[{"heading": "A", "narration": "Mở đầu cảnh. " + nar}])
+    board = [{"from": "Tỷ phú 150 tỷ đô", "chars": [], "props": [], "mg": []},
+             {"from": "Mở đầu cảnh", "chars": [], "props": [], "mg": []}]
+    assert any("nhãn số" in x for x in LA.board_issues(plan, board))
 
 
 def test_intro_at_va_co_canh_bao():
@@ -173,9 +183,54 @@ def test_research_cap_nhat_so_tay(tmp_path, monkeypatch):
     t = pb.read_text(encoding="utf-8")
     assert "## 1. A" in t and "## 4. Mẫu mới" in t and "cũ" not in t
     assert "v1" in json.loads((tmp_path / "research.json").read_text(encoding="utf-8"))["seen"]
-    # bản đúc kết sai khung thì giữ sổ tay cũ
-    assert not LA.update_playbook("## 4. thiếu mục 5")
+    # bản đúc kết sai khung thì giữ sổ tay cũ; thiếu mục 5 thì máy ghi "chờ video đầu tiên" (Trọng 26/12)
+    assert not LA.update_playbook("## 3. sai mục")
     assert not LA.update_playbook("## 4. a \u2014 b\n## 5. c")
+    assert LA.update_playbook("## 4. chỉ mục 4") and LA.MUC5_WAIT in pb.read_text(encoding="utf-8")
+
+
+def test_chi_hoc_tu_video_lam_theo_bai_hoc(tmp_path, monkeypatch):
+    """Trọng 26/12: không chấm video dài cũ; chỉ đo, chỉ học từ video trong danh sách theo dõi."""
+    pb = tmp_path / "playbook.md"
+    pb.write_text("# Sổ tay\n\n## 1. A\n\n## 2. B\n\n## 3. C\n\n## 4. cũ\n\n## 5. cũ\nvideo cũ\n", encoding="utf-8")
+    monkeypatch.setattr(LA, "PLAYBOOK", pb)
+    monkeypatch.setattr(LA, "RESEARCH", tmp_path / "research.json")
+    monkeypatch.setattr(LA, "TRACK", tmp_path / "theo-doi.json")
+    assert LA.tracked() == {} and LA.measure() == []          # danh sách trống: không gọi YouTube
+    called = []
+    monkeypatch.setattr(LA, "measure", lambda ids=None: called.append(ids) or [])
+    assert LA.main(["measure", "--telegram"]) == 0 and not called   # không đo, không nhắn
+    # video cũ đo tay thì không lưu để học
+    LA.save_results([{"id": "cu1", "mark": "48h", "avg_pct": 30.0, "title": "cũ"}])
+    assert LA._db()["own"] == {}
+    LA.track("moi1", "Video đầu tiên làm theo bài học")
+    LA.save_results([{"id": "moi1", "mark": "48h", "avg_pct": 41.0, "title": "mới"}, {"id": "cu1", "mark": "48h", "avg_pct": 9.0}])
+    assert list(LA._db()["own"]) == ["moi1"]
+    # research: chưa có số liệu thì mục 5 = chờ video đầu tiên, prompt không có video cũ
+    seen = []
+    db = LA._db(); db["own"] = {"cu1": {"48h": {"avg_pct": 9.0}}}; LA._save_db(db)
+    monkeypatch.setattr(LA, "tracked", lambda: {})
+    ask = lambda prompt: seen.append(prompt) or {"muc_4": "## 4. Mới\n- a", "muc_5": "## 5. Kênh\n- cu1 dở", "loi_khuyen": ["x"]}
+    find = lambda n: [{"id": "v9", "title": "T", "channel": "C", "views": 900000, "seconds": 660, "outlier": 9}]
+    _, updated, _ = LA.research(1, watch=lambda u, p: {"vi_sao_thang": "a"}, ask=ask, find=find)
+    t = pb.read_text(encoding="utf-8")
+    assert updated and LA.MUC5_WAIT in t and "cu1" not in t and "cu1" not in seen[0]
+
+
+def test_bai_hoc_video_thanh_cong():
+    long_nar = " ".join(["Cụ mua thêm cổ phiếu và giữ yên suốt nhiều năm liền."] * 60)
+    plan = _plan(sections=[{"heading": "A", "narration": long_nar + " Nhưng rồi?"}, {"heading": "B", "narration": long_nar}])
+    res = LA.check_plan(plan)
+    assert any("thoại chen" in m for m in _lv(res, LA.CB))
+    plan["voice_lines"] = {"Câu không có trong lời đọc.": "gemini:Puck"}
+    assert any("voice_lines" in m for m in _lv(LA.check_plan(plan), LA.CB))
+    # kết không quay về số ở hook, không câu hỏi bình luận
+    plan2 = _plan(outro="Cảm ơn các bạn đã xem.")
+    gy = _lv(LA.check_plan(plan2), LA.GY)
+    assert any("quay về con số" in m for m in gy) and any("câu hỏi bình luận" in m for m in gy)
+    # lời hứa dạng câu hỏi lớn được nhận (Atlas Napkin)
+    plan3 = _plan(hook="Tỷ phú 150 tỷ đô ăn sáng 3 đô. Vậy làm thế nào cậu bé giao báo biến 100 đô thành 150 tỷ đô?")
+    assert not any("lời hứa" in m for m in _lv(LA.check_plan(plan3), LA.LOI))
 
 
 def test_so_tay_that_co_du_5_muc():

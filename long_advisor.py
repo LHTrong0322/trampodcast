@@ -6,15 +6,22 @@ tôi luôn để nâng cao chất lượng theo thời gian"; "cố vấn này c
 video thành công để đúc kết".
 
 Lý do: video dài giữ chân ổn (xem trung bình 27,7 đến 41,1%) nhưng chỉ 29 đến 374 view: yếu ở tiêu đề (không xung đột, kết
-bằng dấu hỏi), hook dài trước lời hứa, chủ đề rời rạc. Cùng khung với bot cố vấn Short (`short_advisor.py`): sổ tay 5 mục,
+bằng dấu hỏi), hook dài trước lời hứa, chủ đề rời rạc. Cùng khung (không chung kiến thức) với bot cố vấn Short: sổ tay 5 mục,
 cửa luật cứng, đo sau khi đăng, research video thành công rồi đúc kết.
 
 Lệnh:
   python long_advisor.py check --script scripts/<tên>-approved.json [--board boards/<tên>.py]   # cửa luật cứng, không cần key
   python long_advisor.py check --draft scripts/<tên>-draft.md                                  # nháp trước khi gửi Trọng
   python long_advisor.py advise --script ... | --draft ... [--board ...] [--out file.json]      # Gemini chấm + 3 cặp tiêu đề, bìa
-  python long_advisor.py measure [--ids a,b] [--telegram]       # đo video dài sau 48 giờ và 7 ngày (YouTube Analytics)
+  python long_advisor.py track --id <yt id> --title "..."       # đưa video dài làm theo bài học vào danh sách đo
+  python long_advisor.py measure [--ids a,b] [--telegram]       # đo video trong danh sách sau 48 giờ và 7 ngày (YouTube Analytics)
   python long_advisor.py research [--n 4] [--telegram]          # xem video dài thành công, đúc kết sổ tay, 3 lời khuyên cho Trọng
+  python long_advisor.py study --ids a,b                        # mổ xẻ trọn video thành công: kể chuyện, dựng hình, viết kịch bản
+
+Trọng 26/12: "giờ chỉ học từ video thành công và áp dụng, đợi video đầu tiên được áp dụng test thành quả rồi cải tiến tiếp".
+Bot KHÔNG chấm, không rút bài học từ video dài cũ của kênh (chưa có data thật kiểm chứng). Chỉ đo video trong
+scripts/long-advisor/theo-doi.json (video dài làm theo bài học, thêm bằng lệnh track khi đặt lịch); danh sách trống thì không đo,
+không nhắn Telegram, mục 5 sổ tay ghi "chờ video đầu tiên".
 
 Bot chỉ ĐỀ XUẤT: không sửa kịch bản đã duyệt, không đăng, không đổi lịch, không đổi tiêu đề hay bìa trên kênh.
 """
@@ -31,7 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CO_VAN = ROOT / "scripts/long-advisor"
 PLAYBOOK = CO_VAN / "playbook.md"      # thuật toán, hành vi người xem, luật Trọng duyệt, mẫu thành công, kết quả kênh
-RESEARCH = CO_VAN / "research.json"    # video đã xem (không xem lại), kết quả đo video dài của kênh
+RESEARCH = CO_VAN / "research.json"    # video đã xem (không xem lại), kết quả đo video trong danh sách theo dõi
+TRACK = CO_VAN / "theo-doi.json"       # Trọng 26/12: chỉ đo video dài làm theo bài học (thêm bằng lệnh track)
 
 WPS = 3.1                 # giọng Ludo đọc khoảng 3,1 chữ mỗi giây (NVDA 2.120 chữ = 688 giây, Trump 1.842 chữ = 576 giây)
 HOOK_MAX_WORDS = 90       # luật 1: lời hứa xong trong khoảng 30 giây
@@ -40,7 +48,12 @@ LEN_SOFT = 12.5 * 60      # quá 12,5 phút: cảnh báo (luật 3)
 LEN_MAX = 20 * 60         # quá 20 phút: lỗi (trừ clone)
 TITLE_MAX = 70
 MAX_SECTIONS = 10         # nhiều đoạn ngang nhau = nhiều quyết định mỏng (Trump 13 đoạn)
-PACE_MAX_WORDS = 75       # bảng phân cảnh: hơn khoảng 24 giây không đổi hình hoặc bật món mới thì cảnh báo
+PACE_MAX_WORDS = 40       # bảng phân cảnh: hơn khoảng 13 giây không đổi hình hoặc bật món mới thì cảnh báo (26/12: video
+                          # thành công đổi cảnh mỗi 2 đến 4 giây, Chú Béo chậm nhất 10 giây)
+PACE_AVG_WORDS = 13       # trung bình quá khoảng 4 giây mới có 1 thay đổi hình thì gợi ý dày thêm
+NUM_SHOWN = 0.6           # con số đọc lên phải hiện thành nhãn ngay lúc đọc (Atlas Napkin, Chú Béo): dưới 60% thì gợi ý
+BANTER_GAP = 120          # thoại chen: 7/10 video thành công có, cứ 45 đến 120 giây một lần
+SENT_MAX = 22             # câu dài trung bình quá 22 chữ thì gợi ý cắt (video thành công: câu ngắn, động từ mạnh)
 INTRO_OK = 0.60           # đo: còn từ 60% người xem sau 30 giây là ổn
 AVG_OK = 30.0             # đo: xem trung bình từ 30% là ổn
 PASS = 8.0
@@ -60,6 +73,17 @@ BRIDGE = re.compile(r"[?:]|\b(sau đây|đây mới|đầu tiên|cuối cùng|m�
                     r"sẽ|tiếp|thì sao|xem|nhưng|thế nhưng|vậy mà|chưa ai|không ai ngờ|không ai biết|ít ai biết|điều gì|chuyện gì|sắp|"
                     r"tiếp theo|liệu|bí mật|mới chỉ là|chưa phải|cho tới khi|cho đến khi|đó là lúc|và rồi|rồi một ngày|"
                     r"cái giá|sai lầm|bước ngoặt|lại|vẫn|mới thật sự|thật sự bắt đầu|câu hỏi là)\b", re.I)
+# câu mở đoạn cần ngữ cảnh đoạn trước (luật 25/12: đầu đoạn tự đứng được để cắt Short). Bản riêng của bot video dài,
+# không import bot Short (Trọng 26/12: "đây là 2 cố vấn độc lập").
+WEAK_OPEN = re.compile(
+    r"^\s*(nhưng|và|còn|rồi|vậy|vậy nên|thế nên|thế là|vì vậy|vì thế|do đó|bởi vậy|chính vì|nên|mà|thì|cũng|"
+    r"đúng lúc đó|lúc đó|khi đó|sau đó|ngay sau đó|từ đó|tiếp theo|tiếp đó|ngoài ra|thêm nữa|"
+    r"thứ nhất|thứ hai|thứ ba|thứ tư|thứ năm|thứ sáu|thứ bảy|đầu tiên là|cuối cùng là|"
+    r"điều đó|việc đó|chuyện đó|cái đó|ông ấy|bà ấy|anh ấy|cô ấy|ông ta|họ|nó|như đã nói|như phần trước|quay lại)\b[\s,:]",
+    re.I)
+COMMENT_ASK = re.compile(r"\?|\b(theo bạn|bạn nghĩ|bạn thấy sao|bạn chọn|bạn sẽ chọn)\b", re.I)
+QUESTION = re.compile(r"[^.!?…]*\?")
+LIST_HEAD = re.compile(r"\b(\d+|ba|bốn|năm|sáu|bảy)\s+(sự thật|điều|bí mật|bài học|lý do|điểm)\b", re.I)
 LISTY = re.compile(r"^\s*((bí quyết|mô hình|cách|bước|sai lầm|lý do|điều|nước đi|bài học)\s*(số\s*)?\d+|\d+\s*[.:)])", re.I)
 
 # luật 5: 2 cụm chủ đề đang có tín hiệu (từ khoá thô, chỉ để gợi ý)
@@ -178,6 +202,9 @@ def check_plan(plan: dict, clone: bool | None = None) -> list[tuple[str, str]]:
         out.append((LOI, "thiếu hook (câu mở + lời hứa)"))
     else:
         m = PROMISE.search(hook)
+        if not m:   # 26/12: lời hứa dạng câu hỏi lớn cũng được (Atlas Napkin Buffett 683 nghìn view: "Vậy làm thế nào...?")
+            q = next((x for x in QUESTION.finditer(hook) if words(x.group()) >= 6), None)
+            m = q
         if not m:
             before = words(hook)
             if PROMISE.search(plan.get("intro") or ""):
@@ -227,11 +254,7 @@ def check_plan(plan: dict, clone: bool | None = None) -> list[tuple[str, str]]:
         out.append((GY, "video dạng danh sách: cần 1 câu chuyện khung chạy suốt từ hook tới kết (luật 2)"))
 
     # câu nối cuối đoạn (luật 21/12) và câu mở tự đứng đầu đoạn (luật 25/12, để cắt Short)
-    try:
-        import short_advisor as SA
-        weak = SA.WEAK_OPEN
-    except Exception:
-        weak = None
+    weak = WEAK_OPEN
     no_bridge = []
     for k, s in enumerate(secs_list, 1):
         ss = sentences(s.get("narration", ""))
@@ -263,10 +286,56 @@ def check_plan(plan: dict, clone: bool | None = None) -> list[tuple[str, str]]:
     if re.search("[\u2013\u2014]", all_text(plan) + title):
         out.append((LOI, "có dấu gạch dài: thay bằng dấu phẩy hoặc dấu hai chấm"))
 
+    # bài học từ 10 video dài thành công (26/12, scripts/long-advisor/study/)
+    out += lesson_checks(plan, clone)
+
     # luật 5: cụm chủ đề
     if not clone and not clusters(plan):
         out.append((GY, "chủ đề chưa thuộc 2 cụm đang có tín hiệu (huyền thoại đầu tư và tỷ phú; tiền lương và làm giàu của người "
                         "trẻ Việt): nhớ có Short cùng chủ đề và playlist để YouTube nối đề xuất (luật 5)"))
+    return out
+
+
+def lesson_checks(plan: dict, clone: bool = False) -> list[tuple[str, str]]:
+    """Bài học mổ xẻ từ 10 video dài thành công cùng phân khúc (Trọng 26/12). Chỉ cảnh báo, gợi ý: không chặn kịch bản."""
+    out: list[tuple[str, str]] = []
+    secs_list = plan.get("sections") or []
+    secs = est_seconds(plan)
+    # thoại chen: nhân vật phụ hỏi ngây ngô để nhân vật chính giải thích, mỗi 45 đến 120 giây
+    text_sents = set(sentences(all_text(plan)))
+    vl = [k for k in (plan.get("voice_lines") or {}) if k]
+    missing = [k for k in vl if k not in text_sents]
+    if missing:
+        out.append((CB, f"voice_lines có câu không khớp nguyên văn lời đọc (sẽ đọc nhầm giọng): {missing[0][:60]!r}"))
+    if secs >= 6 * 60:
+        lvl = GY if clone else CB
+        if not vl:
+            out.append((lvl, "chưa có thoại chen: 7/10 video dài thành công cùng phân khúc có nhân vật phụ hỏi ngây ngô hoặc phản "
+                             "biện cứ 45 đến 120 giây (Atlas Napkin \"Anh trừ thuế cả chiếc xe đạp sao?\", Bò hỏi Gấu). Thêm câu "
+                             "vào voice_lines, dùng nó để giải thích thuật ngữ và đổi nhịp"))
+        elif secs / len(vl) > BANTER_GAP * 1.5:
+            out.append((GY, f"thoại chen thưa (khoảng {secs / len(vl):.0f} giây mới có 1 câu): mục tiêu cứ 45 đến 120 giây một lần"))
+    # kết vòng về hook: con số chốt hoặc hình ảnh mở đầu, rồi câu hỏi bình luận cụ thể
+    end = " ".join(sentences(" ".join(s.get("narration", "") for s in secs_list[-1:]))[-4:] + [plan.get("outro", "")])
+    hook_nums = set(re.findall(r"\d[\d.,]*", plan.get("hook") or ""))
+    if secs_list and hook_nums and not hook_nums & set(re.findall(r"\d[\d.,]*", end)):
+        out.append((GY, "đoạn kết chưa quay về con số hay hình ảnh ở hook: video thành công kết vòng (Atlas Napkin: 1.000 đô thành "
+                        "55 triệu đô, quay lại bữa sáng McDonald's; Chú Béo quay lại ông bán bánh mì)"))
+    if secs_list and not COMMENT_ASK.search(end):
+        out.append((GY, "kết chưa có câu hỏi bình luận cụ thể, hỏi trải nghiệm thật của người xem (Bò và Gấu: \"Các bác đã dùng "
+                        "bao nhiêu sản phẩm của Vin rồi?\")"))
+    # mạch kể theo thời gian, không chen đoạn danh sách lạc khỏi chuyện
+    if not clone and len(secs_list) >= 3:
+        listy = [k for k, s in enumerate(secs_list, 1) if LIST_HEAD.search(s.get("heading", ""))]
+        if listy and len(listy) < len(secs_list):
+            out.append((GY, f"đoạn {', '.join(map(str, listy))} kiểu \"N sự thật, N điều\" chen giữa câu chuyện: video thành công "
+                            "kể liền mạch theo thời gian, ý đó lồng vào đúng mốc chuyện"))
+    # câu ngắn
+    ss = sentences(all_text(plan))
+    if ss:
+        avg = sum(words(x) for x in ss) / len(ss)
+        if avg > SENT_MAX:
+            out.append((GY, f"câu dài trung bình {avg:.0f} chữ: video thành công dùng câu ngắn, động từ mạnh, cắt bớt câu ghép"))
     return out
 
 
@@ -293,7 +362,29 @@ def board_issues(plan: dict, board: list[dict]) -> list[str]:
     for a, b in zip(pts, pts[1:]):
         if b - a > PACE_MAX_WORDS:
             out.append(f"từ chữ {' '.join(F.raw[a:a + 6])!r}: {b - a} chữ (khoảng {(b - a) / WPS:.0f} giây) không đổi hình, không "
-                       "bật món mới: thêm cảnh hoặc thẻ số để giữ nhịp")
+                       "bật món mới: thêm cảnh hoặc thẻ số để giữ nhịp (video thành công đổi cảnh mỗi 2 đến 4 giây)")
+    if len(pts) > 1 and len(F.n) / (len(pts) - 1) > PACE_AVG_WORDS:
+        out.append(f"(gợi ý) trung bình {len(F.n) / (len(pts) - 1):.0f} chữ (khoảng {len(F.n) / (len(pts) - 1) / WPS:.0f} giây) "
+                   "mới có 1 thay đổi hình: video thành công cứ 2 đến 4 giây có zoom, cảnh mới hoặc nhãn bật")
+    # con số đọc lên hiện thành nhãn ngay lúc đọc (gom số cách nhau dưới 6 chữ thành 1 lần nhắc)
+    mg = []
+    for k, (i, sh) in enumerate(shots):
+        nxt = shots[k + 1][0] if k + 1 < len(shots) else len(F.n)
+        for it in sh.get("mg", []):
+            j = F.find(it["at"], i, nxt) if it.get("at") else None
+            if j is not None:
+                mg.append(j)
+    nums, last = [], -99
+    for k, w in enumerate(F.raw):
+        if re.search(r"\d", w):
+            if k - last > 6:
+                nums.append(k)
+            last = k
+    bare = [p for p in nums if not any(abs(p - m) <= 6 for m in mg)]
+    if len(nums) >= 8 and (len(nums) - len(bare)) / len(nums) < NUM_SHOWN:
+        ex = "; ".join(repr(" ".join(F.raw[max(0, p - 2):p + 3])) for p in bare[:3])
+        out.append(f"(gợi ý) chỉ {len(nums) - len(bare)}/{len(nums)} lần nhắc số có nhãn số bật ngay lúc đọc: video thành công hiện "
+                   f"số thành nhãn kèm tiếng ting, tiền thành chồng xu, biểu đồ. Chưa có nhãn: {ex}")
     return out
 
 
@@ -313,32 +404,13 @@ def _save_db(db: dict) -> None:
 
 
 def _ask_gemini(prompt: str) -> dict:
-    import short_advisor as SA   # dùng chung bộ Gemini với bot Short (highlight_bot: xoay key, model theo cấu hình chung)
-    return SA._ask_gemini(prompt)
+    import advisor_gemini as AG   # chỉ ống gọi Gemini chung, không dùng gì của bot Short (Trọng 26/12: 2 cố vấn độc lập)
+    return AG.ask_json(prompt)
 
 
 def gemini_video_json(url: str, prompt: str, extra_part: dict | None = None, gen: dict | None = None, timeout: int = 240) -> dict:
-    """Gemini xem video YouTube công khai và trả JSON. models.text trong cấu hình là DANH SÁCH model dự phòng:
-    thử lần lượt (Gemini._try_models), mỗi video 1 phiên Gemini mới để 1 video lỗi không làm "chết" model cho video sau."""
-    import podcast as P
-    import video as V
-    key = (os.getenv("GEMINI_API_KEY") or os.getenv("INSIGHT_GEMINI_API_KEY") or "").strip()
-    gem, models = P.Gemini(key), V.load_cfg()["models"]["text"]
-    models = [models] if isinstance(models, str) else list(models)
-    part = {"file_data": {"file_uri": url}, **(extra_part or {})}
-    cfg = {"responseMimeType": "application/json", "temperature": 0.4, **(gen or {})}
-
-    def call(m):
-        res = gem._post(m, {"contents": [{"role": "user", "parts": [part, {"text": prompt}]}], "generationConfig": cfg},
-                        timeout=timeout)
-        txt = "".join(x.get("text", "") for x in res["candidates"][0]["content"]["parts"] if not x.get("thought"))
-        if not txt.strip():
-            raise RuntimeError("model trả về rỗng")
-        data = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M))
-        if isinstance(data, list):
-            data = next((x for x in data if isinstance(x, dict)), {"items": data})
-        return P.nodash(data)
-    return gem._try_models(models, call)
+    import advisor_gemini as AG
+    return AG.video_json(url, prompt, extra_part, gen, timeout)
 
 
 def _gemini_video(url: str, prompt: str, end_sec: int = 150) -> dict:
@@ -358,7 +430,9 @@ def _script_listing(plan: dict) -> str:
 ADVISE_PROMPT = """Bạn là bot cố vấn video dài của kênh YouTube "Smart Penguin Insights" (giáo dục tài chính cho người mới và Gen Z
 Việt, hoạt hình chim cánh cụt kể chuyện, giọng AI, kênh nhỏ). Đạo diễn sắp gửi kịch bản này cho Trọng duyệt.
 
-SỔ TAY CỦA BẠN (thuật toán, hành vi người xem, luật Trọng duyệt, mẫu thành công, kết quả kênh). Chấm đúng theo sổ tay:
+SỔ TAY CỦA BẠN (thuật toán, hành vi người xem, luật Trọng duyệt, mẫu thành công, kết quả video áp dụng bài học).
+Chấm đúng theo sổ tay. Không lấy video dài cũ của kênh (đăng trước khi áp dụng bài học) làm chuẩn:
+
 {playbook}
 
 KẾT QUẢ CỬA LUẬT CỨNG (máy soát):
@@ -367,18 +441,21 @@ KẾT QUẢ CỬA LUẬT CỨNG (máy soát):
 KỊCH BẢN (dài khoảng {minutes} phút):
 {script}
 {board}
-Chấm 6 tiêu chí, thang 10:
+Chấm 8 tiêu chí, thang 10:
  hook_30s: 30 giây đầu có kết quả hoặc nghịch lý có số, lời hứa rõ, khớp tiêu đề + bìa.
  cau_hoi_lon: có 1 câu hỏi lớn hoặc quyết định trung tâm kéo tới cuối, các đoạn nối theo nhân quả.
  cau_noi: mỗi đoạn kết bằng câu nối kéo sang đoạn sau, không tóm tắt, không câu bài học.
  do_dai: độ dài hợp (mục tiêu 8 đến 12 phút), không câu đệm, mỗi câu mang 1 điều mới.
  tieu_de_bia: tiêu đề + chữ bìa tạo câu đố buộc phải bấm, đúng khung trong sổ tay.
  cum_chu_de: thuộc cụm chủ đề đang có tín hiệu, có chỗ nối sang video khác của kênh.
+ thoai_chen: có nhân vật phụ hỏi ngây ngô hoặc phản biện cứ 45 đến 120 giây, dùng để giải thích thuật ngữ và đổi nhịp (sổ tay mục 4).
+ ket_vong: mạch có cú ngã trước khi thắng, kết quay về con số hoặc hình ảnh ở hook, chốt bằng 1 câu hỏi bình luận cụ thể.
 Chỉ ra việc sửa CỤ THỂ (câu nào, sửa thành gì). Không bịa số liệu mới, không thêm nguồn, không dấu gạch dài, không giọng phòng thủ.
 Viết 3 cặp tiêu đề + chữ bìa khác kiểu nhau để Trọng thử A/B (tiêu đề dưới 70 ký tự, ngắn, ghép với bìa thành câu đố, không lặp
 chữ trên bìa; bìa: 1 con số lớn tối đa 12 ký tự + 1 dòng nhỏ tối đa 24 ký tự). Video clone thì cặp 1 giữ bản dịch tiêu đề gốc.
 Gợi ý 3 chủ đề video dài kế tiếp trong cùng cụm. Trả DUY NHẤT JSON tiếng Việt:
-{{"scores": {{"hook_30s": 0, "cau_hoi_lon": 0, "cau_noi": 0, "do_dai": 0, "tieu_de_bia": 0, "cum_chu_de": 0}},
+{{"scores": {{"hook_30s": 0, "cau_hoi_lon": 0, "cau_noi": 0, "do_dai": 0, "tieu_de_bia": 0, "cum_chu_de": 0, "thoai_chen": 0,
+ "ket_vong": 0}},
  "sua": ["việc sửa cụ thể"], "ab": [{{"title": "...", "bia_lon": "...", "bia_nho": "...", "vi_sao": "..."}}],
  "chu_de_ke_tiep": ["..."], "nhan_xet": "2 câu"}}"""
 
@@ -438,23 +515,35 @@ def flags(x: dict) -> list[str]:
     return out
 
 
+def tracked() -> dict:
+    """Video dài làm theo bài học (Trọng 26/12): {id: {title, added, note}}. Chỉ video trong đây được đo và học."""
+    if not TRACK.exists():
+        return {}
+    return (json.loads(TRACK.read_text(encoding="utf-8")) or {}).get("videos", {})
+
+
+def track(vid: str, title: str = "", note: str = "") -> dict:
+    vids = tracked()
+    vids[vid] = {"title": title, "added": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "note": note}
+    TRACK.parent.mkdir(parents=True, exist_ok=True)
+    TRACK.write_text(json.dumps({"_doc": "Video dài làm theo bài học bot cố vấn (Trọng 26/12). Thêm bằng: python3 long_advisor.py "
+                                         "track --id <yt id> --title \"...\" khi đặt lịch. Bot chỉ đo và học từ video trong đây.",
+                                 "videos": vids}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return vids
+
+
 def measure(ids: list[str] | None = None, now: datetime | None = None) -> list[dict]:
-    """Video dài (trên 3 phút) đăng 44 đến 68 giờ (mốc 48h) hoặc 162 đến 186 giờ (mốc 7d) trước, hoặc theo ids.
+    """Video dài (trên 3 phút) trong danh sách theo dõi (theo-doi.json), đăng 44 đến 68 giờ (mốc 48h) hoặc 162 đến 186 giờ
+    (mốc 7d) trước; hoặc theo ids (đo tay mọi mốc). Trọng 26/12: không quét video cũ của kênh, danh sách trống thì không đo.
     Lấy lượt xem, lượt xem thật, % xem trung bình, đăng ký mới, % còn xem sau 30 giây, nguồn view. CTR API không trả."""
+    pick_all = bool(ids)
+    ids = ids or list(tracked())
+    if not ids:
+        return []
     import requests
     import social_upload as SU
     H = {"Authorization": f"Bearer {SU._yt_token()}"}
     now = now or datetime.now(timezone.utc)
-    pick_all = bool(ids)
-    if not ids:
-        ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"},
-                          headers=H, timeout=60).json()["items"][0]
-        up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-        items = requests.get("https://www.googleapis.com/youtube/v3/playlistItems",
-                             params={"part": "contentDetails", "playlistId": up, "maxResults": 50}, headers=H, timeout=60).json()
-        ids = [i["contentDetails"]["videoId"] for i in items.get("items", [])]
-    if not ids:
-        return []
     vs = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "snippet,statistics,contentDetails,status",
                       "id": ",".join(ids[:50])}, headers=H, timeout=60).json().get("items", [])
     rows = []
@@ -501,18 +590,20 @@ def measure(ids: list[str] | None = None, now: datetime | None = None) -> list[d
 
 
 def save_results(rows: list[dict]) -> None:
+    """Chỉ lưu video trong danh sách theo dõi: đo tay video cũ thì xem được số nhưng bot không học từ nó (Trọng 26/12)."""
     db = _db()
     own = db.setdefault("own", {})
+    tr = tracked()
     keep = ("title", "seconds", "views", "engaged", "avg_sec", "avg_pct", "subs", "intro30", "traffic", "browse_suggested", "flags")
     for x in rows:
-        if "avg_pct" in x or "intro30" in x:
+        if x["id"] in tr and ("avg_pct" in x or "intro30" in x):
             own.setdefault(x["id"], {})[x["mark"]] = {k: x[k] for k in keep if k in x}
     _save_db(db)
 
 
 def report(rows: list[dict]) -> str:
     if not rows:
-        return "🎬 Bot cố vấn video dài: không có video dài nào tới mốc 48 giờ hay 7 ngày hôm nay."
+        return "🎬 Bot cố vấn video dài: không có video làm theo bài học nào tới mốc 48 giờ hay 7 ngày hôm nay."
     out = ["🎬 Bot cố vấn video dài: đo sau khi đăng"]
     for x in rows:
         if "avg_pct" in x:
@@ -556,19 +647,27 @@ SYNTH_PROMPT = """Bạn là bot cố vấn video dài của kênh Smart Penguin 
 Ghi chú mới từ các video dài thành công vừa xem (JSON):
 {notes}
 
-Kết quả video dài của chính kênh đo sau 48 giờ và 7 ngày (avg_pct = % xem trung bình, intro30 = tỷ lệ còn xem sau 30 giây,
+Kết quả video dài LÀM THEO BÀI HỌC đo sau 48 giờ và 7 ngày (avg_pct = % xem trung bình, intro30 = tỷ lệ còn xem sau 30 giây,
 traffic = lượt xem theo nguồn: SUBSCRIBER là Trang chủ/đăng ký, RELATED_VIDEO là Đề xuất, YT_SEARCH là Tìm kiếm):
 {own}
 
-1. Viết lại ĐÚNG 2 mục cuối của sổ tay, giữ nguyên tên mục:
-"## 4. Mẫu rút từ video dài thành công cùng phân khúc (bot research cập nhật)" và
-"## 5. Kết quả video dài của kênh (bot measure cập nhật)".
+Trọng 26/12: chỉ học từ video thành công và áp dụng; KHÔNG chấm, không rút bài học từ video dài cũ của kênh (đăng trước khi áp
+dụng bài học, chưa có data thật kiểm chứng). Chờ video đầu tiên làm theo bài học có số liệu rồi mới cải tiến theo số liệu đó.
+1. Viết lại mục 4 của sổ tay, giữ nguyên tên mục "## 4. Mẫu rút từ video dài thành công cùng phân khúc (bot research cập nhật)".
 Đúc kết thành NGUYÊN TẮC dùng được khi viết kịch bản, tiêu đề, bìa và bảng phân cảnh, mỗi nguyên tắc kèm 1 đến 2 ví dụ thật (tên kênh,
-số view); giữ mẫu cũ còn đúng, bỏ mẫu bị dữ liệu mới bác bỏ. Mục 5 nói rõ video nào của kênh thắng, thua và vì sao, 2 đến 4 bài học.
-2. Viết 3 lời khuyên cho Trọng tuần này: cụ thể, làm được ngay ở video dài kế tiếp, mỗi lời 1 đến 2 câu, dựa trên số liệu trên.
-Tổng 2 mục dưới 5.000 ký tự, tiếng Việt dễ hiểu, gạch đầu dòng, không dấu gạch dài, không bịa số liệu.
+số view); giữ mẫu cũ còn đúng, bỏ mẫu bị dữ liệu mới bác bỏ.
+2. {muc5}
+3. Viết 3 lời khuyên cho Trọng tuần này: cụ thể, làm được ngay ở video dài kế tiếp, mỗi lời 1 đến 2 câu, dựa trên video thành
+công ở trên{own_tip}. Không chê video cũ của kênh.
+Tổng dưới 5.000 ký tự, tiếng Việt dễ hiểu, gạch đầu dòng, không dấu gạch dài, không bịa số liệu.
 Không đề xuất đổi luật Trọng đã duyệt ở mục 3: thấy luật nên đổi thì ghi vào lời khuyên để Trọng quyết.
-Trả DUY NHẤT JSON: {{"muc_4_5": "markdown 2 mục, bắt đầu bằng ## 4.", "loi_khuyen": ["...", "...", "..."]}}"""
+Trả DUY NHẤT JSON: {{"muc_4": "markdown, bắt đầu bằng ## 4.", "muc_5": "markdown, bắt đầu bằng ## 5. (hoặc rỗng)",
+ "loi_khuyen": ["...", "...", "..."]}}"""
+
+MUC5_TITLE = "## 5. Kết quả video làm theo bài học (bot measure cập nhật)"
+MUC5_WAIT = (MUC5_TITLE + "\n\n- Chưa có video dài nào làm theo bài học được đo. Trọng 26/12: không chấm video dài cũ của kênh "
+             "(chưa có data thật kiểm chứng). Video đầu tiên làm theo bài học lên kênh thì thêm vào danh sách theo dõi "
+             "(`python3 long_advisor.py track --id <yt id>`), bot đo sau 48 giờ và 7 ngày rồi ghi bài học vào đây.")
 
 
 def find_winners(n: int = 4, days: int = 120, tok: str | None = None) -> list[dict]:
@@ -609,9 +708,13 @@ def find_winners(n: int = 4, days: int = 120, tok: str | None = None) -> list[di
     return sorted(cands.values(), key=lambda x: (-x["outlier"], -x["views"]))[:n]
 
 
-def update_playbook(new45: str) -> bool:
-    """Thay mục 4 và 5, giữ nguyên mục 1 đến 3. Bỏ qua nếu bản mới sai khung, quá dài hoặc có gạch dài."""
-    new45 = (new45 or "").strip()
+def update_playbook(new4: str, new5: str | None = None) -> bool:
+    """Thay mục 4 và 5, giữ nguyên mục 1 đến 3. new5 rỗng: mục 5 ghi "chờ video đầu tiên" (Trọng 26/12).
+    Bản cũ truyền cả 2 mục trong new4 vẫn nhận. Bỏ qua nếu bản mới sai khung, quá dài hoặc có gạch dài."""
+    new4 = (new4 or "").strip()
+    if new4.startswith("## 4.") and "## 5." not in new4:
+        new4 = new4 + "\n\n" + ((new5 or "").strip() if (new5 or "").strip().startswith("## 5.") else MUC5_WAIT)
+    new45 = new4
     if not new45.startswith("## 4.") or "## 5." not in new45 or len(new45) > 7000 or re.search("[\u2013\u2014]", new45):
         print("   bản đúc kết mới không đúng khung, giữ sổ tay cũ")
         return False
@@ -638,12 +741,19 @@ def research(n: int = 4, watch=None, ask=None, find=None) -> tuple[list[dict], b
         db.setdefault("seen", {})[c["id"]] = {"title": c["title"], "channel": c["channel"], "views": c["views"],
                                               "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
     _save_db(db)
-    if not notes and not db.get("own"):
+    tr = tracked()
+    own = {k: v for k, v in (db.get("own") or {}).items() if k in tr}   # chỉ video làm theo bài học (Trọng 26/12)
+    if not notes and not own:
         return notes, False, []
+    muc5 = (f"Viết lại mục 5, giữ nguyên tên mục \"{MUC5_TITLE}\": video làm theo bài học nào đạt, chưa đạt mốc nào và vì sao, "
+            "2 đến 4 bài học để chỉnh quy trình." if own else
+            "Chưa có video làm theo bài học nào có số liệu: để muc_5 rỗng, máy tự ghi \"chờ video đầu tiên\".")
     rv = ask(SYNTH_PROMPT.format(playbook=playbook(), notes=json.dumps(notes, ensure_ascii=False, indent=1),
-                                 own=json.dumps(db.get("own", {}), ensure_ascii=False, indent=1))) or {}
+                                 own=json.dumps(own, ensure_ascii=False, indent=1) if own else "(chưa có)", muc5=muc5,
+                                 own_tip=" và kết quả video làm theo bài học" if own else "")) or {}
     tips = [str(t) for t in (rv.get("loi_khuyen") or [])][:3]
-    return notes, update_playbook(rv.get("muc_4_5", "")), tips
+    new4 = rv.get("muc_4") or rv.get("muc_4_5", "")
+    return notes, update_playbook(new4, rv.get("muc_5") if own else None), tips
 
 
 # ---------------------------------------------------------------- study: mổ xẻ trọn 1 video dài thành công (kể, dựng, viết)
@@ -735,8 +845,10 @@ def main(argv=None) -> int:
         x.add_argument("--board"); x.add_argument("--clone", action="store_true")
         if name == "advise":
             x.add_argument("--out"); x.add_argument("--telegram", action="store_true")
-    x = sp.add_parser("measure", help="đo video dài sau 48 giờ và 7 ngày")
+    x = sp.add_parser("measure", help="đo video làm theo bài học sau 48 giờ và 7 ngày")
     x.add_argument("--ids"); x.add_argument("--telegram", action="store_true")
+    x = sp.add_parser("track", help="đưa video dài làm theo bài học vào danh sách đo (Trọng 26/12)")
+    x.add_argument("--id", required=True); x.add_argument("--title", default=""); x.add_argument("--note", default="")
     x = sp.add_parser("study", help="mổ xẻ trọn video dài thành công: kể chuyện, dựng hình, viết kịch bản")
     x.add_argument("--ids", required=True, help="id video YouTube cách nhau dấu phẩy")
     x = sp.add_parser("research", help="xem video dài thành công, đúc kết sổ tay, 3 lời khuyên")
@@ -749,10 +861,20 @@ def main(argv=None) -> int:
             import insight_publish as PB
             PB.tg_text(msg)
 
+    if a.cmd == "track":
+        vids = track(a.id.strip(), a.title, a.note)
+        print(f"Đã thêm {a.id} vào danh sách theo dõi ({len(vids)} video). Bot đo sau 48 giờ và 7 ngày kể từ giờ đăng.")
+        return 0
     if a.cmd == "measure":
+        if not a.ids and not tracked():   # Trọng 26/12: chưa có video làm theo bài học thì không đo, không nhắn
+            print("Chưa có video dài nào làm theo bài học trong danh sách theo dõi: không đo, không nhắn Telegram.")
+            return 0
         rows = measure(a.ids.split(",") if a.ids else None)
         save_results(rows)
-        send(report(rows))
+        if rows:
+            send(report(rows))
+        else:   # không video nào tới mốc hôm nay: chỉ in log, không nhắn Telegram mỗi ngày
+            print(report(rows))
         return 0
     if a.cmd == "study":
         done = study([i.strip() for i in a.ids.split(",") if i.strip()])
@@ -779,7 +901,8 @@ def main(argv=None) -> int:
         res = check_plan(plan)
         _print_checks(res)
         for w in (board_issues(plan, board) if board else []):
-            print(f"[{CB}] nhịp: {w}")
+            lvl = GY if w.startswith("(gợi ý)") else CB
+            print(f"[{lvl}] nhịp: {w.removeprefix('(gợi ý) ')}")
         print(f"Dài khoảng {est_seconds(plan) / 60:.1f} phút. " + ("QUA CỬA" if not any(l == LOI for l, _ in res) else "CHƯA QUA CỬA"))
         return 1 if any(l == LOI for l, _ in res) else 0
     rv = advise(plan, board)

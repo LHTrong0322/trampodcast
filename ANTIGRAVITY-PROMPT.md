@@ -13,7 +13,9 @@ Cắt Short: đọc trọn sổ tay bot cố vấn scripts/short-cuts/_co-van/pl
 "BOT CỐ VẤN SHORT"), chạy python short_advisor.py check cho tới khi 0 LỖI rồi mới cắt.
 Video dài: đọc trọn sổ tay bot cố vấn scripts/long-advisor/playbook.md trước khi viết kịch bản, bảng phân cảnh, tiêu đề + bìa
 (mục 3 "BOT CỐ VẤN VIDEO DÀI"), chạy python3 long_advisor.py check --draft scripts/<ten>-draft.md cho tới khi 0 LỖI rồi mới gửi Trọng,
-kèm 2 đến 3 cặp tiêu đề + chữ bìa để Trọng chọn và thử A/B.
+kèm 2 đến 3 cặp tiêu đề + chữ bìa để Trọng chọn và thử A/B. Video dài làm theo bài học: đặt lịch xong chạy
+python3 long_advisor.py track --id <yt id> rồi commit (Trọng 26/12: chỉ đo video làm theo bài học, không chấm video cũ).
+Bot cố vấn video dài và bot cố vấn Short là 2 cố vấn độc lập: không lấy sổ tay, số liệu, bài học của bot này cho bot kia.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]

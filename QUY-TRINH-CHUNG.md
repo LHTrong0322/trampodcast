@@ -54,6 +54,15 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
     lời hứa), 1 câu hỏi lớn xuyên video, dài 8 đến 12 phút, khung tiêu đề mới (hạn chế dấu hỏi, bỏ "Tóm tắt", "(bài học...)"),
     2 cụm chủ đề, cửa `long_advisor.py check` 0 LỖI trước khi gửi nháp, đo 48 giờ và 7 ngày, 3 lời khuyên mỗi Chủ nhật, 2 đến 3 cặp
     tiêu đề + bìa để Trọng thử A/B. Chi tiết: mục 3 "BOT CỐ VẤN VIDEO DÀI".
+17. HỌC TỪ 10 VIDEO DÀI THÀNH CÔNG, CHỈ ĐO VIDEO LÀM THEO BÀI HỌC, 2 BOT CỐ VẤN ĐỘC LẬP (Trọng 26/12): máy xem trọn 10 video dài
+    thành công cùng phân khúc (Atlas Napkin Buffett 683 nghìn view của kênh 5 nghìn sub, Bò và Gấu Vingroup, Chú Béo, MrBeast,
+    Chick-fil-A...), bài học vào sổ tay mục 4 và cửa `long_advisor.py check`: lời hứa trước giây 45 (được là 1 câu hỏi lớn),
+    mạch có cú ngã, thoại chen `voice_lines` mỗi 45 đến 120 giây, kết vòng về con số hoặc hình ảnh ở hook + câu hỏi bình luận cụ
+    thể, đổi hình mỗi 2 đến 4 giây, con số hiện thành nhãn đúng lúc đọc. Trọng 26/12: "giờ chỉ học từ video thành công và áp dụng,
+    đợi video đầu tiên được áp dụng test thành quả rồi cải tiến tiếp": bot KHÔNG chấm video dài cũ, chỉ đo video trong
+    `scripts/long-advisor/theo-doi.json` (thêm bằng `long_advisor.py track` khi đặt lịch). Trọng 26/12: "bot cố vấn dài và short là
+    tách biệt đừng học nhầm ông này cắm ông nọ nhé", "đây là 2 cố vấn độc lập": 2 bot không import nhau, sổ tay, dữ liệu, bài học
+    lưu riêng. Chi tiết: mục 3 "BOT CỐ VẤN VIDEO DÀI".
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -137,6 +146,12 @@ mà không phải giải thích lại gì.
     bạn sẽ biết..."), tối đa khoảng 90 chữ trước lời hứa.
   - 1 câu hỏi lớn hoặc quyết định trung tâm xuyên video, các đoạn nối theo nhân quả; video danh sách có câu chuyện khung chạy suốt.
   - Lời chào SAU lời hứa, đúng 1 câu: "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights".
+  - HỌC TỪ 10 VIDEO DÀI THÀNH CÔNG (26/12, sổ tay mục 4, ghi chép từng video ở `scripts/long-advisor/study/`):
+    lời hứa xong trước giây 45, có thể là 1 câu hỏi lớn ("Vậy làm thế nào một cậu bé giao báo biến 100 đô thành 150 tỷ đô?");
+    kể theo dòng thời gian, có CÚ NGÃ thật trước khi thắng, không chen đoạn "N sự thật" lạc chuyện; THOẠI CHEN: chim cánh cụt ngây
+    thơ hỏi, chim cánh cụt chuyên gia đáp 1 câu gọn, cứ 45 đến 120 giây, dùng để giải thích thuật ngữ (ghi vào `voice_lines` giọng
+    riêng, câu khớp nguyên văn); KẾT VÒNG: quay về con số hoặc hình ảnh ở hook, chốt bằng con số so sánh, rồi 1 câu hỏi bình luận cụ
+    thể hỏi trải nghiệm thật; câu ngắn, động từ mạnh, mỗi con số kèm phép so sánh đời thường (bao nhiêu bát phở, bằng 3 hãng cộng lại).
   - Bố cục: Hook + lời hứa, Mở đầu, các đoạn kể liền mạch nối nhau bằng câu chuyển tiếp, Kết (câu hỏi bình luận + màn CTA like + đăng ký). Không tóm tắt chương, không câu bài học (luật 21/12, mục 15).
 - Tiêu đề (Trọng 25/12, thay dòng cũ "trộn câu khẳng định có số với câu hỏi"): dưới 70 ký tự; ưu tiên khung "tên lớn + động từ
   mạnh + con số", "biến X thành Y", "điều không ai kể"; HẠN CHẾ kết bằng dấu hỏi (nhóm này chỉ 0,82 lần mức trung bình trong
@@ -163,18 +178,34 @@ Lý do: video dài giữ chân ổn (xem trung bình 27,7 đến 41,1%) nhưng c
   (nháp) hoặc `--script scripts/<ten>-approved.json [--board boards/<ten>-approved.py]`. LỖI: thiếu lời hứa, hook quá 90 chữ trước
   lời hứa, quá 20 phút, tiêu đề "Tóm tắt"/"(bài học...)", câu bài học/tóm tắt, giọng phòng thủ, nêu nguồn, gạch dài. CẢNH BÁO:
   mở bằng bối cảnh năm, quá 12,5 phút, tiêu đề kết bằng dấu hỏi hoặc quá 70 ký tự, hơn 10 đoạn, đoạn mở bằng câu cần ngữ cảnh,
-  nhiều đoạn thiếu câu nối, bảng phân cảnh hơn khoảng 24 giây không đổi hình. Clone: luật hook, độ dài, tiêu đề hạ xuống cảnh báo.
+  nhiều đoạn thiếu câu nối, bảng phân cảnh hơn khoảng 13 giây (40 chữ) không đổi hình, video từ 6 phút không có thoại chen
+  (`voice_lines`), câu trong `voice_lines` không khớp lời đọc. GỢI Ý (26/12, bài học 10 video thành công): thoại chen thưa, kết chưa
+  quay về con số ở hook, kết chưa có câu hỏi bình luận, đoạn "N sự thật" chen giữa chuyện, câu dài trung bình quá 22 chữ, bảng phân
+  cảnh trung bình quá khoảng 4 giây mới đổi hình, dưới 60% lần nhắc số có nhãn số bật đúng lúc đọc. Lời hứa dạng câu hỏi lớn được
+  nhận. Clone: luật hook, độ dài, tiêu đề, thoại chen hạ xuống cảnh báo hoặc gợi ý.
   Máy đoán câu nối bằng từ khoá nên có thể báo nhầm: đọc lại, câu nối đã có thì bỏ qua.
 - Vòng 1 `script_review.py` (script-review.yml) với nháp video dài tự đọc sổ tay + chạy cửa trên; còn LỖI thì không qua.
   `board_long.py check` in thêm dòng `CỐ VẤN` (nhịp bảng phân cảnh, lỗi kịch bản), không chặn dựng vì kịch bản đã duyệt.
 - Bot Gemini chấm sâu + 3 cặp tiêu đề, bìa: `long-advisor.yml` bấm tay mode `advise`, script = file nháp hoặc JSON
-  (board tuỳ chọn): chấm 6 tiêu chí (hook_30s, cau_hoi_lon, cau_noi, do_dai, tieu_de_bia, cum_chu_de), từ 8 điểm và hook_30s từ 8
+  (board tuỳ chọn): chấm 8 tiêu chí (hook_30s, cau_hoi_lon, cau_noi, do_dai, tieu_de_bia, cum_chu_de, thoai_chen, ket_vong), từ 8 điểm và hook_30s từ 8
   mới đạt, gửi Telegram việc sửa + 3 cặp tiêu đề + bìa + 3 chủ đề kế tiếp. Chỉ đề xuất, không sửa file.
-- Tự học: `long-advisor.yml` mỗi ngày 9:30 VN chạy `measure` (video dài tới mốc 48 giờ hoặc 7 ngày: view, % xem trung bình, %
-  còn xem sau 30 giây, nguồn view, đăng ký mới; dưới 60% sau 30 giây, dưới 30% xem trung bình, hoặc Trang chủ + Đề xuất dưới 40%
-  thì gửi Telegram cảnh báo); Chủ nhật 10:30 VN chạy `research` (YouTube Data API tìm video dài view vượt xa số sub kênh, Gemini
-  xem 150 giây đầu + mục lục, đúc kết lại mục 4, 5, gửi Trọng 3 lời khuyên). Đã xem lưu `scripts/long-advisor/research.json`.
-  CTR (tỷ lệ bấm) YouTube API không trả: xem trong Studio.
+- CHỈ HỌC TỪ VIDEO THÀNH CÔNG, CHỈ ĐO VIDEO LÀM THEO BÀI HỌC (Trọng 26/12: "giờ chỉ học từ video thành công và áp dụng, đợi video
+  đầu tiên được áp dụng test thành quả rồi cải tiến tiếp"): bot KHÔNG chấm, không rút bài học từ video dài cũ của kênh (chưa có data
+  thật kiểm chứng). Danh sách theo dõi `scripts/long-advisor/theo-doi.json` đang TRỐNG. Khi đặt lịch video dài đầu tiên làm theo bài
+  học (kịch bản qua cửa check và bài học sổ tay mục 4), AI đặt lịch chạy `python3 long_advisor.py track --id <yt id> --title "..."`
+  rồi commit file đó. Sổ tay mục 5 ghi "chờ video đầu tiên" cho tới khi có số liệu.
+- Tự học: `long-advisor.yml` mỗi ngày 9:30 VN chạy `measure`: CHỈ video trong danh sách theo dõi tới mốc 48 giờ hoặc 7 ngày (view,
+  % xem trung bình, % còn xem sau 30 giây, nguồn view, đăng ký mới; dưới 60% sau 30 giây, dưới 30% xem trung bình, hoặc Trang chủ +
+  Đề xuất dưới 40% thì cảnh báo). Danh sách trống hoặc hôm nay không video nào tới mốc: không nhắn Telegram. Đo tay `--ids` video
+  cũ thì xem được số nhưng không lưu để học. Chủ nhật 10:30 VN chạy `research` (YouTube Data API tìm video dài view vượt xa số sub
+  kênh, Gemini xem 150 giây đầu + mục lục, viết lại mục 4; mục 5 chỉ từ video làm theo bài học; 3 lời khuyên dựa trên video thành
+  công, không chê video cũ). `study --ids a,b` (bấm tay) cho máy xem TRỌN video thành công, ghi `scripts/long-advisor/study/<id>.json`.
+  Đã xem lưu `scripts/long-advisor/research.json`. CTR (tỷ lệ bấm) YouTube API không trả: xem trong Studio.
+- 2 BOT CỐ VẤN ĐỘC LẬP (Trọng 26/12: "bot cố vấn dài và short là tách biệt đừng học nhầm ông này cắm ông nọ nhé", "đây là 2 cố
+  vấn độc lập"): `long_advisor.py` và `short_advisor.py` không import nhau. Video dài: sổ tay, dữ liệu đo, bài học ở
+  `scripts/long-advisor/`, workflow `long-advisor.yml` chỉ ghi thư mục đó, measure bỏ mọi video từ 3 phút trở xuống. Short: ở
+  `scripts/short-cuts/_co-van/`, workflow `short-advisor.yml`. Phần dùng chung DUY NHẤT là ống gọi Gemini `advisor_gemini.py`
+  (không chứa sổ tay, luật hay dữ liệu) và token YouTube đọc số liệu. Test chặn: `tests/test_advisor_tach_biet.py`.
 - Mọi đề xuất của bot vẫn qua Trọng: Trọng duyệt kịch bản, bảng phân cảnh như cũ; bot không đăng, không đổi lịch, tiêu đề, bìa.
 
 ### Góc nhìn kênh
@@ -319,6 +350,10 @@ SHOTS = [
 - Mỗi cảnh có `from` = vài chữ ĐẦU câu nói mở cảnh, chép NGUYÊN VĂN kịch bản, theo đúng thứ tự đọc. Món nào bật giữa cảnh thì `at` =
   cụm chữ nguyên văn lúc nói tới nó (`d` = giây cộng thêm). Không ghi giây: máy đo giọng thật rồi tự khớp.
 - Từ 21/12 tên phần KHÔNG đọc thành tiếng và KHÔNG có thẻ `chapter(...)` (mục 15). Đầu mỗi đoạn là cảnh của câu chuyển tiếp.
+- NHỊP DỰNG HỌC TỪ 10 VIDEO DÀI THÀNH CÔNG (26/12, sổ tay video dài mục 4): đổi hình mỗi 2 đến 4 giây (cảnh mới, zoom biểu cảm,
+  pan theo dòng thời gian, nhãn bật); máy cảnh báo khi quá 40 chữ (khoảng 13 giây) không đổi gì. Con số đọc lên hiện thành nhãn số
+  (`num`, `stamp`, `chip` với `at` = đúng cụm chữ con số) ngay lúc đọc; tiền thành chồng xu, tiền bay, cột biểu đồ; xanh cho lời,
+  đỏ cho lỗ; có vật biểu tượng lặp lại xuyên video; câu thoại chen thì nhân vật nói câu đó lên khung (khẩu hình hoặc bong bóng).
 - Câu chào kênh có intro thương hiệu: `vid("Chào mừng mọi người", "assets/brand/intro-<tên>-16x9.mp4")`.
 - Đoạn kết like + đăng ký (avatar phù thuỷ, Trọng duyệt 15/12): KHÔNG cần viết vào bảng. Máy tự nối câu "Nếu bạn thấy video này hữu ích,
   đừng quên nhấn like và đăng ký kênh..." vào cuối đoạn Kết và tự phủ `assets/brand/outro-dang-ky-16x9.mp4` từ câu đó tới hết
@@ -451,7 +486,9 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 ### Bước 7: Hậu kì (CHỈ sau khi Trọng duyệt bản chính)
 - VIDEO DÀI (bot cố vấn video dài, Trọng 25/12): gửi Trọng 2 đến 3 cặp tiêu đề + ảnh bìa để Trọng tự bật "Thử nghiệm và so sánh"
   trong YouTube Studio (bot không tự đổi gì trên video); mỗi video dài có Short cùng chủ đề trỏ sang (Related video), vào playlist
-  đúng cụm chủ đề, màn hình kết thúc trỏ video dài cùng cụm. Sau khi đăng, `long-advisor.yml` tự đo ở mốc 48 giờ và 7 ngày.
+  đúng cụm chủ đề, màn hình kết thúc trỏ video dài cùng cụm. Video làm theo bài học (26/12): đặt lịch xong chạy
+  `python3 long_advisor.py track --id <yt id> --title "..."` và commit `scripts/long-advisor/theo-doi.json`, `long-advisor.yml` mới
+  đo ở mốc 48 giờ và 7 ngày. Video dài cũ không thêm vào (Trọng 26/12).
 - BOT CỐ VẤN SHORT (Trọng duyệt 25/12, cả 6 đề xuất trong bản "Cố vấn cắt Short"; "cố vấn này cần hiểu thuật toán, hành vi user
   và cách đọc + research những video thành công để đúc kết"): `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/playbook.md`.
   Lý do: Short kênh chỉ giữ 35 đến 45% người xem qua 2 giây đầu (Short tốt trên 70%). Short thắng mở bằng nghịch lý có con số;

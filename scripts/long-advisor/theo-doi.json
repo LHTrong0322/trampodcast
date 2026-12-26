@@ -1,0 +1,4 @@
+{
+ "_doc": "Video dài làm theo bài học bot cố vấn (Trọng 26/12). Thêm bằng: python3 long_advisor.py track --id <yt id> --title \"...\" khi đặt lịch. Bot chỉ đo và học từ video trong đây.",
+ "videos": {}
+}

@@ -489,9 +489,10 @@ def find_winners(n: int = 6, days: int = 60, tok: str | None = None) -> list[dic
 
 def _gemini_video(url: str, prompt: str) -> dict:
     """Gemini xem thẳng video YouTube công khai (file_data) và trả JSON. 26/12 (thread bot video dài): models.text là DANH
-    SÁCH model, gọi thẳng bằng cả danh sách lỗi "unhashable type: list"; dùng chung hàm thử lần lượt của bot video dài."""
-    import long_advisor as LA
-    return LA.gemini_video_json(url, prompt)
+    SÁCH model, gọi thẳng bằng cả danh sách lỗi "unhashable type: list"; ống gọi chung advisor_gemini thử lần lượt.
+    Trọng 26/12: bot Short và bot video dài là 2 cố vấn độc lập, không import nhau."""
+    import advisor_gemini as AG
+    return AG.video_json(url, prompt)
 
 
 def research(n: int = 6, watch=None, ask=None, find=None) -> tuple[list[dict], bool]:

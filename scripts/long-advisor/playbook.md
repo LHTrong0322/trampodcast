@@ -2,7 +2,8 @@
 
 Bot cố vấn và mọi AI viết kịch bản, bảng phân cảnh video dài (Claude, Antigravity) đọc trọn file này trước khi viết.
 Lệnh `long_advisor.py research` (hằng tuần) tự xem video dài thành công cùng phân khúc rồi viết lại mục 4; lệnh `measure`
-(hằng ngày) đo video dài của kênh sau 48 giờ và 7 ngày rồi ghi vào `research.json`, lần research sau viết lại mục 5.
+(hằng ngày) chỉ đo video dài LÀM THEO BÀI HỌC (danh sách `theo-doi.json`) sau 48 giờ và 7 ngày rồi ghi vào `research.json`,
+lần research sau viết lại mục 5. Trọng 26/12: không chấm, không rút bài học từ video dài cũ của kênh (chưa có data thật kiểm chứng).
 Mục 1 đến 3 là nền: mục 1, 2 chỉ sửa khi có bằng chứng mới rõ ràng; mục 3 chỉ sửa khi Trọng chốt luật mới. Không dùng dấu gạch dài.
 Bản đầy đủ có nguồn: Claude Doc "Cố vấn video dài cho Smart Penguin Insights" (25/12/2026).
 
@@ -51,7 +52,8 @@ Bản đầy đủ có nguồn: Claude Doc "Cố vấn video dài cho Smart Peng
 6. Bot chấm kịch bản nháp và bảng phân cảnh trước khi gửi Trọng (cửa `long_advisor.py check`, vòng 1 `script_review.py`,
    bot `advise`). Dưới ngưỡng thì sửa rồi mới gửi. Trọng vẫn duyệt kịch bản và bảng phân cảnh như cũ.
 7. Đo mỗi video dài sau 48 giờ và 7 ngày (giữ chân, % còn xem sau 30 giây, nguồn view, view mỗi ngày), tự cập nhật sổ tay,
-   gửi Trọng 3 lời khuyên mỗi tuần qua Telegram.
+   gửi Trọng 3 lời khuyên mỗi tuần qua Telegram. Trọng 26/12: chỉ đo video dài LÀM THEO BÀI HỌC (danh sách theo dõi), không
+   chấm video cũ; chờ video đầu tiên có số liệu rồi mới cải tiến theo số liệu đó.
 8. Workflow `long-advisor.yml` chỉ đọc số liệu YouTube, ghi sổ tay, gửi Telegram. Không đăng, không đổi lịch, không đổi tiêu đề
    hay bìa trên kênh.
 9. Mỗi video dài: bot soạn 2 đến 3 cặp tiêu đề + chữ bìa để Trọng tự bật "Thử nghiệm và so sánh" trong YouTube Studio.
@@ -77,15 +79,49 @@ mỗi phần mở bằng 1 câu tự đứng được để cắt Short (25/12);
 - **Thị trường Việt:** kênh Tài chính & Kinh doanh (538 nghìn sub) có video nhiều view nhất là giải thích tin lớn đang nóng chạm
   túi tiền: luật đất đai 2024 (602 nghìn view), vì sao giá vàng tăng (559 nghìn), sụp đổ SVB (445 nghìn).
 
-## 5. Kết quả video dài của kênh (bot measure cập nhật)
+Đợt 26/12/2026 (máy xem TRỌN 10 video dài thành công, ghi chép từng video ở `scripts/long-advisor/study/`): Atlas Napkin
+"Warren Buffett: The Full Life Story" (kênh 5 nghìn sub, 683 nghìn view, 12,5 phút), Học viện Bò và Gấu "Vingroup" (483 nghìn,
+12,4 phút), Chú Béo Tài Chính "Kinh doanh nhỏ vs đi làm" (157 nghìn, 13,3 phút), StreamFlix "How Rich Is MrBeast" (3,15 triệu),
+Big Company "Chick-fil-A" (614 nghìn), Quiet Ledger "POV: Richer Than All Your Friends" (366 nghìn), cùng Steve Jobs, Trump,
+Gen Z Trung Quốc, lịch sử Buffett 13 phút.
 
-Đợt 25/12/2026 (báo cáo tuần 21/12, nhánh podcast-data insight/performance.json):
-- Giữ chân ổn, ít người bấm: 10 mô hình (16,2 phút) 374 view sau 4,5 ngày, xem trung bình 27,7%; Phúc và Minh (10,4 phút)
-  163 view sau 10 ngày, 40,5%; Buffett (16,6 phút) 82 view sau 6 ngày, 41,1%; Nvidia "Tóm tắt..." (11,5 phút) 29 view sau 1,5 ngày.
-- Thắng: chủ đề chạm túi tiền ("kiếm tiền lúc ngủ") kéo nhiều view nhất; hook đối lập có số (bà Ba lãi 31 triệu so với kỹ sư
-  20 triệu; tòa nhà mang tên Trump bán sạch 1 ngày mà không phải của Trump).
-- Thua: tiêu đề không xung đột ("Tóm tắt...", "(bài học cuối cùng)"), 3 tiêu đề kết bằng dấu hỏi; hook dài (Buffett khoảng
-  72 giây trước lời hứa, Gen Z khoảng 48 giây, Anthropic mở bằng "Năm 2022"); nhiều đoạn ngang nhau (Trump 13 đoạn, 7 bí quyết
-  9 đoạn); dài 16 đến 22 phút với kênh 41 sub; chủ đề không nối tiếp (Short Buffett kéo 400 đến 1.100 view mỗi Short nhưng không
-  có video dài Buffett kế tiếp).
-- Chưa có số: CTR, % còn xem sau 30 giây, nguồn view từng video. Kết luận "lỗi ở đóng gói" đang là suy ra, bot measure xác nhận.
+**Kể chuyện**
+- **Mở bằng nghịch lý có số ngay giây đầu, lời hứa xong trước giây 45.** Bò và Gấu hứa ở giây 16, MrBeast giây 11, Chick-fil-A
+  giây 36, Atlas Napkin giây 44. Lời hứa có thể là 1 câu hỏi lớn ("Vậy làm thế nào một cậu bé giao báo nhút nhát biến 100 đô
+  thành 150 tỷ đô?"). Lời chào kênh đặt sau lời hứa, 1 câu, hoặc bỏ hẳn (Atlas Napkin, Chick-fil-A không chào).
+- **1 câu hỏi lớn kéo suốt video**, kể theo dòng thời gian, không chen đoạn danh sách lạc chuyện ("3 sự thật", "tóm lại").
+- **Mạch 6 đến 8 nhịp:** nghịch lý, xuất thân, quyết định đầu, CÚ NGÃ (Vinsmart bị khai tử, nhà hàng cháy, Buffett mua
+  Berkshire vì tự ái), thay đổi tư duy, cao trào con số, kết. Video nào cũng có cú ngã thật trước khi thắng.
+- **Câu nối đầu mỗi nhịp:** "Nhưng trong thách thức lại xuất hiện cơ hội", "However, good times do not last forever",
+  "Nhưng đây mới là phần kỳ lạ", "Everything was about to change with just one single video".
+- **Kết vòng về hook:** chốt bằng con số so sánh (1.000 đô vào Berkshire thành khoảng 55 triệu đô; biểu đồ lãi kép theo tuổi),
+  quay lại hình ảnh mở đầu (bữa sáng McDonald's, ông bán bánh mì đầu hẻm), rồi 1 câu hỏi bình luận cụ thể hỏi trải nghiệm thật
+  ("Các bác đã dùng bao nhiêu sản phẩm của Vin rồi?").
+- **Thoại chen (7/10 video có):** nhân vật phụ hỏi ngây ngô hoặc phản biện cứ 45 đến 120 giây, nhân vật chính đáp 1 câu gọn.
+  Dùng để giải thích thuật ngữ và đổi nhịp: "Anh trừ thuế cả chiếc xe đạp sao?" "Đó là chi phí kinh doanh."; "Mọi người đang
+  bán tháo kìa!" "Vậy thì tôi mua."; Bò: "Bán mì bên bển lãi to vậy sao?". Kênh mình: chim cánh cụt ngây thơ hỏi, chim cánh cụt
+  chuyên gia đáp, ghi vào `voice_lines` giọng riêng.
+
+**Dựng hình**
+- **Đổi cảnh mỗi 2 đến 4 giây** (Bò và Gấu, MrBeast, Trump 2 giây; Atlas Napkin, Chick-fil-A 3 giây; chậm nhất Chú Béo 10
+  giây). Đổi = cảnh mới, zoom vào biểu cảm, pan ngang theo dòng thời gian, hoặc nhãn bật lên.
+- **Con số hiện thành nhãn đúng lúc đọc, kèm tiếng "ting"** (Atlas Napkin, Chú Béo, Chick-fil-A): năm, số tiền, tên công ty
+  thành nhãn chữ to cạnh nhân vật, người xem không phải nhớ số bằng tai.
+- **Tiền thành hình:** chồng xu cao dần, tiền bay, cột biểu đồ mọc lên, đua tài sản; đổi ra thứ đời thường (bao nhiêu bát phở,
+  bao nhiêu chiếc Porsche). Xanh cho lời, đỏ cho lỗ.
+- **Vật biểu tượng lặp lại:** tờ giấy ăn ghi kế hoạch, ly nước lọc, chiếc xe cũ của Buffett; nhân vật đổi phụ kiện theo thời
+  gian (lúc nghèo túi vải, lúc giàu kính râm).
+- **Nhạc đổi theo cảm xúc:** trầm ở cú ngã, nhanh ở đoạn thắng; tiếng lửa, lật giấy, máy tính tiền ở đúng câu.
+
+**Viết kịch bản**
+- **Câu ngắn, động từ mạnh, 145 đến 185 chữ mỗi phút.** Mỗi đoạn lý thuyết gắn 1 ví dụ đời thường (licensing giải thích qua
+  McDonald's, "tích hợp dọc" qua hệ sinh thái Vin, tài sản qua tiệm sửa xe).
+- **Số liệu luôn kèm phép so sánh** (1 cửa hàng Chick-fil-A bằng 3 hãng khác cộng lại; MrBeast kiếm ít hơn bạn lúc đầu).
+- **Dài 12 đến 14 phút** là nhóm đông nhất (6/10). Video 18 đến 22 phút vẫn thắng khi là câu chuyện đời người liền mạch có
+  nhân vật đối thoại (POV Quiet Ledger, Chick-fil-A).
+- **Tiêu đề:** đối lập cực đoan ("tỷ phú tiết kiệm nhất thế giới"), "Tại sao A không làm B giàu", "Sự thật về tài sản của X",
+  "Làm đúng mọi thứ nhưng vẫn thất bại", "POV: trạng thái mong ước + tương phản".
+
+## 5. Kết quả video làm theo bài học (bot measure cập nhật)
+
+- Chưa có video dài nào làm theo bài học được đo. Trọng 26/12: không chấm video dài cũ của kênh (chưa có data thật kiểm chứng). Video đầu tiên làm theo bài học lên kênh thì thêm vào danh sách theo dõi (`python3 long_advisor.py track --id <yt id>`), bot đo sau 48 giờ và 7 ngày rồi ghi bài học vào đây.

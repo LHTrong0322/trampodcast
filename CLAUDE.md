@@ -24,6 +24,9 @@ Các mục dưới đây chỉ áp dụng cho phiên code có Trọng (sửa cod
 - Video dài (Trọng 25/12): bot cố vấn video dài `long_advisor.py` + sổ tay `scripts/long-advisor/playbook.md` (thuật toán, hành vi
   người xem, 9 luật Trọng duyệt, mẫu video dài thành công, kết quả kênh). Đọc trọn sổ tay trước khi viết kịch bản, bảng phân cảnh,
   tiêu đề + bìa; nháp phải qua `python3 long_advisor.py check --draft ...` 0 LỖI trước khi gửi Trọng.
+  Trọng 26/12: bot chỉ học từ video thành công (sổ tay mục 4: thoại chen, kết vòng về hook, đổi hình 2 đến 4 giây, nhãn số),
+  không chấm video dài cũ; chỉ đo video trong `scripts/long-advisor/theo-doi.json` (`long_advisor.py track --id ...` khi đặt lịch).
+  Bot cố vấn video dài và bot cố vấn Short là 2 cố vấn ĐỘC LẬP: không import nhau, sổ tay, dữ liệu, bài học lưu riêng.
   Chi tiết: `QUY-TRINH-CHUNG.md` mục 3 "BOT CỐ VẤN VIDEO DÀI".
 - Lịch sử quyết định cũ nằm ở `HANDOFF.md`: đọc khi cần bối cảnh.
 
