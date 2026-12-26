@@ -503,6 +503,11 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
     video từ trước thì chưa cần vì chưa có data thật kiểm chứng hiệu quả"): plan đăng của Short do bot cắt ghi `"advisor_cut": true`;
     `measure` và mục 5 sổ tay chỉ tính các Short này, không chấm hay rút luật từ Short cũ. Bộ đầu tiên: 7 Short Anthropic + bà Ba
     đăng 12 đến 16/01/2027. Đợi có số đo của bộ này rồi mới cải tiến tiếp; trước đó bot chỉ học từ Short thành công ngoài thị trường.
+  - 2 CỐ VẤN ĐỘC LẬP (Trọng 26/12: "bot cố vấn dài và short là tách biệt đừng học nhầm ông này cắm ông nọ nhé", "đây là 2 cố vấn
+    độc lập"): bot cố vấn Short (`short_advisor.py`, kho `scripts/short-cuts/_co-van/`) chỉ học từ Short; bot cố vấn video dài
+    (`long_advisor.py`, kho `scripts/long-advisor/`) chỉ học từ video dài. Không bot nào đọc sổ tay, số đo hay bài học của bot kia,
+    không import nhau. Đường ống gọi Gemini dùng chung ở `advisor_gemini.py` (không giữ dữ liệu). `measure` của bot Short chỉ đo
+    plan đăng có `youtube.item` là Short. Test chặn: `tests/test_advisor_tach_biet.py` (chung 2 bot), `tests/test_advisor_isolation.py` (phần Short).
   - 5 câu hỏi chọn đoạn (thiếu 1 là bỏ): (1) câu đầu tự đứng được; (2) câu đầu có con số, nghịch lý hoặc câu hỏi; (3) đủ mở, giữa,
     chốt; (4) hình 2 giây đầu có nhân vật, không mở trên bảng chữ, thẻ chương; (5) người mới hiểu được. Thường 4 đến 6 Short
     mỗi video dài 15 phút (tối đa 7).

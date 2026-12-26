@@ -11,6 +11,9 @@ Lý do: Short của kênh chỉ giữ khoảng 35 đến 45% người xem qua 2 
   5. Câu mở cài sẵn trong kịch bản video dài: QUY-TRINH-CHUNG mục kịch bản (luật viết, không phải code).
   6. Đo lại Short sau 48 giờ: measure() đọc YouTube Analytics, báo Short nào dưới 60% người ở lại. Chỉ đo Short do bot cắt
      ("advisor_cut": true trong plan đăng, Trọng 26/12); Short cũ chưa phải dữ liệu kiểm chứng bot.
+  0. ĐỘC LẬP với bot cố vấn video dài (Trọng 26/12: "đây là 2 cố vấn độc lập"): kho riêng scripts/short-cuts/_co-van/, chỉ
+     học từ Short (Short thành công ngoài thị trường + Short do chính bot cắt), không import long_advisor, không đọc
+     scripts/long-advisor/. Đường ống Gemini chung nằm ở advisor_gemini.py (không giữ dữ liệu).
   7. Xem thử trên điện thoại (Trọng 26/12: "bạn chỉ cắt sơ sài mà chưa tính đến hiển thị thực tế"): mỗi Short, mỗi ảnh
      bìa phải qua phone_preview.py trước khi gửi Trọng: chữ, logo nằm ngoài vùng giao diện YouTube Shorts, TikTok, Reels che;
      chữ bìa nằm trọn ô vuông giữa để lưới kênh cắt 3:4, 4:5, vuông vẫn còn đủ. short-cut.yml tự làm ảnh xem thử và gửi kèm.
@@ -246,8 +249,8 @@ def _listing(A: list[dict], spec: dict | None) -> str:
 
 
 def _ask_gemini(prompt: str) -> dict:
-    import highlight_bot as HB   # dùng chung bộ Gemini của dự án (xoay key, model theo cấu hình chung)
-    return HB._gemini_ask(prompt)
+    import advisor_gemini as AG   # chỉ đường ống gọi Gemini; bot Short không đọc gì của bot video dài
+    return AG.ask_json(prompt)
 
 
 def norm_title(t: str) -> str:
@@ -339,8 +342,8 @@ def advisor_ids() -> dict[str, str]:
             continue
         try:
             plan = json.loads(f.read_text(encoding="utf-8"))
-            if not plan.get("advisor_cut"):
-                continue
+            if not plan.get("advisor_cut") or not str((plan.get("youtube") or {}).get("item", "short")).startswith("short"):
+                continue   # chỉ Short: video dài thuộc bot cố vấn video dài (2 cố vấn độc lập, Trọng 26/12)
             st = json.loads(f.with_name(f.stem + ".state.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
