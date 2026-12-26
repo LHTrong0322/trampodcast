@@ -16,6 +16,7 @@ Video dài: đọc trọn sổ tay bot cố vấn scripts/long-advisor/playbook.
 kèm 2 đến 3 cặp tiêu đề + chữ bìa để Trọng chọn và thử A/B. Video dài làm theo bài học: đặt lịch xong chạy
 python3 long_advisor.py track --id <yt id> rồi commit (Trọng 26/12: chỉ đo video làm theo bài học, không chấm video cũ).
 Bot cố vấn video dài và bot cố vấn Short là 2 cố vấn độc lập: không lấy sổ tay, số liệu, bài học của bot này cho bot kia.
+Hậu kỳ video dài: theo QUY-TRINH-CHUNG Bước 7 mục "HẬU KỲ VIDEO DÀI" (bài học từ 10 video dài thành công, Trọng 26/12).
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 
 Việc hôm nay: [link nguồn / chủ đề / "làm tiếp việc dở"]

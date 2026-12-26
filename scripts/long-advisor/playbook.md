@@ -122,6 +122,29 @@ Gen Z Trung Quốc, lịch sử Buffett 13 phút.
 - **Tiêu đề:** đối lập cực đoan ("tỷ phú tiết kiệm nhất thế giới"), "Tại sao A không làm B giàu", "Sự thật về tài sản của X",
   "Làm đúng mọi thứ nhưng vẫn thất bại", "POV: trạng thái mong ước + tương phản".
 
+**Hậu kỳ (26/12, máy đọc tiêu đề, bìa, mô tả, thẻ, bình luận, giờ đăng và 30 giây cuối của 10 video trên,
+ghi chép ở `scripts/long-advisor/postprod/`)**
+- **Tiêu đề ngắn:** 8/10 dưới 60 ký tự, ngắn nhất 29 ("How Rich Is MrBeast Actually?", 3,15 triệu view). Khung thắng: "Tại sao
+  A không làm B giàu", "Người xây X: đế chế 26 tỷ đô", "Toàn bộ lịch sử X trong 13 phút", "X: trọn đời tỷ phú tiết kiệm nhất".
+- **Bìa ít chữ:** 0 đến 6 chữ, thường 1 đến 4. Nổi nhất là 1 con số hoặc mốc năm ("$5.5 BILLION", "WARREN BUFFETT 1930, 2026",
+  "$7B, $800B, $???" đặt trên đầu Trump, Musk, MrBeast). Nhân vật chính to, nhìn thẳng người xem; chữ vàng hoặc trắng viền đen;
+  vật biểu tượng (lon Coca, chồng tiền, bánh kẹp); bố cục đối lập (nhóm bạn cười nhạo vs nhân vật điềm tĩnh cầm số dư 482.000 đô).
+  Bìa nói kết quả hoặc con số, tiêu đề hé ý khác, gần như không lặp chữ.
+- **Mô tả:** 2 dòng đầu nhắc lại nghịch lý có số của hook (không "Trong video này"). 4/10 có chương; chương đặt tên theo NHỊP
+  CHUYỆN 2 đến 6 chữ ("The $1,140 bill", "The Angry Purchase", "Bẫy phụ thuộc vào tiền lương"), mở bằng 0:00. 3 đến 8 hashtag.
+  Thẻ 8 đến 33: tên nhân vật + "câu chuyện", "tiểu sử", "giàu cỡ nào", "làm giàu thế nào", "net worth", tên công ty, tên người liên
+  quan; kênh Việt ghi cả có dấu và không dấu.
+- **Bình luận ghim:** 6/10 có bình luận của chính kênh nằm đầu. Mẫu tốt hỏi người xem CHỌN PHE trong chuyện + hẹn video sau: "Ai là
+  'ông cụ' trong nhóm bạn của bạn? Bạn có cho Ryan vay 8.000 đô không? Mấy ngày lại có 1 chuyện tiền thầm lặng mới, đăng ký để không
+  lỡ"; "Bạn sẽ là kiểu nào: chiến binh thi cử, nằm thẳng, con toàn thời gian hay đổi hướng?"; "Kênh nên kể ai tiếp theo?".
+- **Đoạn kết và màn hình kết thúc:** chừa 6 đến 10 giây nền sạch cho màn hình kết thúc (dài nhất 21 giây). 7/10 kêu gọi bình luận,
+  like, đăng ký; chỉ GenZ Shark nhắc đích danh video kế tiếp ("xem video về thảm kịch dân số Nhật Bản"): kênh mình nên nhắc tên 1 video
+  dài cùng cụm ở câu cuối và đặt video đó trên màn hình kết thúc.
+- **Giờ và nhịp đăng:** kênh Việt thành công đăng 19:00 giờ VN (Chú Béo đều 2 ngày 1 video, Bò và Gấu); kênh Mỹ đăng 17:45 đến
+  22:21 giờ quốc tế (sáng sớm giờ VN). Kênh nhỏ bứt lên đăng rất đều: Atlas Napkin mỗi ngày 1 video, Quiet Ledger 1 đến 2 ngày 1 video.
+  Lịch kênh mình do Trọng chốt (video dài thứ 3, 5, 7): bot chỉ gợi ý, không tự đổi.
+- **Danh mục:** phần lớn Giáo dục (27); ghi rõ ngôn ngữ giọng đọc.
+
 ## 5. Kết quả video làm theo bài học (bot measure cập nhật)
 
 - Chưa có video dài nào làm theo bài học được đo. Trọng 26/12: không chấm video dài cũ của kênh (chưa có data thật kiểm chứng). Video đầu tiên làm theo bài học lên kênh thì thêm vào danh sách theo dõi (`python3 long_advisor.py track --id <yt id>`), bot đo sau 48 giờ và 7 ngày rồi ghi bài học vào đây.

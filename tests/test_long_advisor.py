@@ -283,3 +283,14 @@ def test_postprod_dem_mo_ta_va_luu_rieng(tmp_path, monkeypatch):
     out = LA.postprod(["a1"], meta=meta, thumb=lambda m: {"chu_tren_bia": "X"}, end=lambda m: (_ for _ in ()).throw(RuntimeError("x")))
     assert out[0]["bia"]["chu_tren_bia"] == "X" and "loi" in out[0]["ket"]
     assert (tmp_path / "postprod" / "a1.json").exists() and LA.postprod(["a1"], meta=meta) == []
+
+
+def test_hau_ky_goi_y():
+    plan = _plan(thumb_stat="150 TỶ ĐÔ", thumb_text="Buffett biến 100 đô thành 150 tỷ đô như thế nào", pinned_comment="Cảm ơn bạn",
+                 seo_description="Trong video này mình kể chuyện Buffett.")
+    gy = _lv(LA.check_plan(plan), LA.GY)
+    assert any("chữ trên bìa" in m for m in gy) and any("lặp chữ" in m for m in gy)
+    assert any("pinned_comment chưa có câu hỏi" in m for m in gy) and any("2 câu đầu mô tả" in m for m in gy)
+    ok = _plan(thumb_stat="3,17 ĐÔ", thumb_text="bữa sáng tỷ phú", pinned_comment="Bạn sẽ chọn ngồi yên như cụ hay bán? Video sau: Munger.",
+               seo_description="Tỷ phú 150 tỷ đô ăn sáng 3,17 đô. Đây là cách Buffett biến 100 đô thành 150 tỷ.")
+    assert not [m for m in _lv(LA.check_plan(ok), LA.GY) if "bìa" in m or "pinned" in m or "mô tả" in m]

@@ -27,6 +27,7 @@ Các mục dưới đây chỉ áp dụng cho phiên code có Trọng (sửa cod
   Trọng 26/12: bot chỉ học từ video thành công (sổ tay mục 4: thoại chen, kết vòng về hook, đổi hình 2 đến 4 giây, nhãn số),
   không chấm video dài cũ; chỉ đo video trong `scripts/long-advisor/theo-doi.json` (`long_advisor.py track --id ...` khi đặt lịch).
   Bot cố vấn video dài và bot cố vấn Short là 2 cố vấn ĐỘC LẬP: không import nhau, sổ tay, dữ liệu, bài học lưu riêng.
+  Hậu kỳ video dài (Trọng 26/12): làm theo QUY-TRINH-CHUNG Bước 7 mục "HẬU KỲ VIDEO DÀI" (bìa 1 đến 4 chữ, pinned_comment hỏi chọn phe, câu cuối nhắc video kế tiếp).
   Chi tiết: `QUY-TRINH-CHUNG.md` mục 3 "BOT CỐ VẤN VIDEO DÀI".
 - Lịch sử quyết định cũ nằm ở `HANDOFF.md`: đọc khi cần bối cảnh.
 

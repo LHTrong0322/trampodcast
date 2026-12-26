@@ -62,7 +62,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
     đợi video đầu tiên được áp dụng test thành quả rồi cải tiến tiếp": bot KHÔNG chấm video dài cũ, chỉ đo video trong
     `scripts/long-advisor/theo-doi.json` (thêm bằng `long_advisor.py track` khi đặt lịch). Trọng 26/12: "bot cố vấn dài và short là
     tách biệt đừng học nhầm ông này cắm ông nọ nhé", "đây là 2 cố vấn độc lập": 2 bot không import nhau, sổ tay, dữ liệu, bài học
-    lưu riêng. Chi tiết: mục 3 "BOT CỐ VẤN VIDEO DÀI".
+    lưu riêng. Hậu kỳ (Trọng 26/12 "học cả cách hậu kì"): Bước 7 mục "HẬU KỲ VIDEO DÀI". Chi tiết: mục 3 "BOT CỐ VẤN VIDEO DÀI".
 
 Mục tiêu đồng bộ: một AI hết credit thì Trọng mở AI còn lại, dán prompt ở mục 10, và làm tiếp đúng chỗ dở
 mà không phải giải thích lại gì.
@@ -200,6 +200,8 @@ Lý do: video dài giữ chân ổn (xem trung bình 27,7 đến 41,1%) nhưng c
   cũ thì xem được số nhưng không lưu để học. Chủ nhật 10:30 VN chạy `research` (YouTube Data API tìm video dài view vượt xa số sub
   kênh, Gemini xem 150 giây đầu + mục lục, viết lại mục 4; mục 5 chỉ từ video làm theo bài học; 3 lời khuyên dựa trên video thành
   công, không chê video cũ). `study --ids a,b` (bấm tay) cho máy xem TRỌN video thành công, ghi `scripts/long-advisor/study/<id>.json`.
+  `postprod --ids a,b` (bấm tay) học hậu kỳ: tiêu đề, bìa, mô tả, chương, thẻ, bình luận của kênh, giờ đăng, 30 giây cuối, ghi
+  `scripts/long-advisor/postprod/<id>.json`.
   Đã xem lưu `scripts/long-advisor/research.json`. CTR (tỷ lệ bấm) YouTube API không trả: xem trong Studio.
 - 2 BOT CỐ VẤN ĐỘC LẬP (Trọng 26/12: "bot cố vấn dài và short là tách biệt đừng học nhầm ông này cắm ông nọ nhé", "đây là 2 cố
   vấn độc lập"): `long_advisor.py` và `short_advisor.py` không import nhau. Video dài: sổ tay, dữ liệu đo, bài học ở
@@ -489,6 +491,19 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   đúng cụm chủ đề, màn hình kết thúc trỏ video dài cùng cụm. Video làm theo bài học (26/12): đặt lịch xong chạy
   `python3 long_advisor.py track --id <yt id> --title "..."` và commit `scripts/long-advisor/theo-doi.json`, `long-advisor.yml` mới
   đo ở mốc 48 giờ và 7 ngày. Video dài cũ không thêm vào (Trọng 26/12).
+- HẬU KỲ VIDEO DÀI HỌC TỪ 10 VIDEO THÀNH CÔNG (Trọng 26/12: "học cả cách hậu kì của các video dài đã thành công luôn nha"; chi tiết
+  sổ tay video dài mục 4 phần "Hậu kỳ", ghi chép `scripts/long-advisor/postprod/`; chỉ cho video dài, tách khỏi bot Short):
+  1. Tiêu đề dưới 60 ký tự khi được; bìa 1 đến 4 chữ, nổi nhất là 1 con số hoặc mốc năm, nhân vật chính to nhìn thẳng người xem,
+     chữ vàng hoặc trắng viền đen, vật biểu tượng; bìa nói kết quả, tiêu đề hé ý khác, không lặp chữ (khớp luật 23/12).
+  2. Mô tả: 2 câu đầu nhắc lại nghịch lý có số của hook (vẫn viết cho AI của YouTube đọc, luật 19/12); chương mở bằng 0:00, tên
+     chương là nhịp chuyện 2 đến 6 chữ (lấy từ `heading`); 3 đến 5 hashtag; thẻ có tên nhân vật + "câu chuyện", "tiểu sử", "giàu cỡ
+     nào", tên công ty, người liên quan.
+  3. `pinned_comment` trong kịch bản: hỏi người xem CHỌN 1 trong các lựa chọn có trong video + 1 câu hẹn video kế tiếp; bình luận
+     Telegram vẫn đăng như luật 26/11. Trọng tự ghim (API không ghim được).
+  4. Câu cuối trước outro nhắc tên 1 video dài cùng cụm để xem tiếp; màn hình kết thúc trỏ đúng video đó (Trọng gắn trong Studio).
+  5. Giờ đăng: kênh Việt thành công đăng 19:00 giờ VN; lịch kênh mình (thứ 3, 5, 7) do Trọng chốt, chỉ đề xuất, không tự đổi.
+  Máy soát: `long_advisor.py check` thêm GỢI Ý về chữ bìa, tiêu đề lặp chữ bìa, tiêu đề quá 60 ký tự, `pinned_comment`, 2 câu đầu
+  mô tả, tên chương. Học thêm video: `long-advisor.yml` mode `postprod`, script = id video cách nhau dấu phẩy.
 - BOT CỐ VẤN SHORT (Trọng duyệt 25/12, cả 6 đề xuất trong bản "Cố vấn cắt Short"; "cố vấn này cần hiểu thuật toán, hành vi user
   và cách đọc + research những video thành công để đúc kết"): `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/playbook.md`.
   Lý do: Short kênh chỉ giữ 35 đến 45% người xem qua 2 giây đầu (Short tốt trên 70%). Short thắng mở bằng nghịch lý có con số;

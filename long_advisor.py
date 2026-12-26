@@ -286,8 +286,9 @@ def check_plan(plan: dict, clone: bool | None = None) -> list[tuple[str, str]]:
     if re.search("[\u2013\u2014]", all_text(plan) + title):
         out.append((LOI, "có dấu gạch dài: thay bằng dấu phẩy hoặc dấu hai chấm"))
 
-    # bài học từ 10 video dài thành công (26/12, scripts/long-advisor/study/)
+    # bài học từ 10 video dài thành công (26/12, scripts/long-advisor/study/) và hậu kỳ của chúng (postprod/)
     out += lesson_checks(plan, clone)
+    out += post_checks(plan, clone)
 
     # luật 5: cụm chủ đề
     if not clone and not clusters(plan):
@@ -336,6 +337,52 @@ def lesson_checks(plan: dict, clone: bool = False) -> list[tuple[str, str]]:
         avg = sum(words(x) for x in ss) / len(ss)
         if avg > SENT_MAX:
             out.append((GY, f"câu dài trung bình {avg:.0f} chữ: video thành công dùng câu ngắn, động từ mạnh, cắt bớt câu ghép"))
+    return out
+
+
+STOP = {"và", "của", "là", "có", "không", "một", "những", "các", "cho", "với", "được", "đã", "thì", "mà", "này", "the", "a", "of",
+        "how", "to", "in", "bạn", "ai", "gì", "nào", "sao", "vì", "để", "tỷ", "triệu", "nghìn", "ngàn", "đô", "đồng", "usd", "tr", "vs",
+        "billion", "million", "trillion"}
+
+
+def post_checks(plan: dict, clone: bool = False) -> list[tuple[str, str]]:
+    """Hậu kỳ học từ 10 video dài thành công (Trọng 26/12, scripts/long-advisor/postprod/). Chỉ gợi ý: bìa ít chữ, tiêu đề và
+    bìa không lặp chữ, bình luận ghim là câu hỏi lấy từ chuyện, 2 dòng đầu mô tả nhắc nghịch lý có số, tên chương là nhịp chuyện."""
+    out: list[tuple[str, str]] = []
+    title = (plan.get("title") or "").strip()
+    bia = " ".join(str(plan.get(k) or "") for k in ("thumb_stat", "thumb_text", "thumb_tag")).strip()
+    if bia and words(bia) > 10:
+        out.append((GY, f"chữ trên bìa (nếu đều lên bìa) {words(bia)} chữ ({bia[:60]!r}): bìa video thành công 0 đến 6 chữ, thường 1 đến 4, nổi nhất là 1 "
+                        "con số hoặc mốc năm (\"$5.5 BILLION\", \"1930, 2026\", \"$7B, $800B, $???\")"))
+    if title and bia and not clone:
+        tw = {w for w in re.findall(r"\w+", title.lower()) if w not in STOP and not w.isdigit() and len(w) > 1}
+        bw = {w for w in re.findall(r"\w+", bia.lower()) if w not in STOP and not w.isdigit() and len(w) > 1}
+        same = sorted(tw & bw)
+        if len(same) >= 2:
+            out.append((GY, f"tiêu đề và bìa lặp chữ {', '.join(same[:4])}: video thành công cho bìa nói kết quả hoặc con số, tiêu đề "
+                            "hé ý khác (luật 23/12)"))
+    if title and len(title) > 60 and not clone:
+        out.append((GY, f"tiêu đề {len(title)} ký tự: 8/10 video dài thành công dưới 60 ký tự (\"Why Apple Didn't Make Steve Jobs "
+                        "Rich\", \"How Rich Is MrBeast Actually?\")"))
+    if "pinned_comment" in plan or plan.get("seo_description"):
+        pc = (plan.get("pinned_comment") or "").strip()
+        if not pc:
+            out.append((GY, "chưa có pinned_comment: 6/10 video thành công có bình luận của chính kênh nằm đầu, hỏi người xem chọn "
+                            "phe trong chuyện (\"Ai là ông cụ trong nhóm bạn của bạn? Bạn có cho Ryan vay 8.000 đô không?\")"))
+        elif "?" not in pc:
+            out.append((GY, "pinned_comment chưa có câu hỏi: hỏi người xem chọn 1 trong các lựa chọn có trong video, kèm 1 câu hẹn "
+                            "video kế tiếp"))
+    desc = (plan.get("seo_description") or "").strip()
+    if desc:
+        first = " ".join(sentences(desc)[:2])
+        if re.match(r"^\s*(trong video|video này|ở video)", desc, re.I) or not NUMWORD.search(first):
+            out.append((GY, "2 câu đầu mô tả nên nhắc lại nghịch lý có con số của hook (Atlas Napkin: \"never paid more than $3.17 "
+                            "for breakfast\"), không mở bằng \"Trong video này\" (phần hiện trước nút Thêm)"))
+    heads = [str(s.get("heading", "")) for s in plan.get("sections") or []]
+    long_heads = [h for h in heads if words(h) > 9 or re.match(r"^\s*phần\s*\d", h, re.I)]
+    if long_heads and not clone:
+        out.append((GY, f"tên chương nên là nhịp chuyện 2 đến 6 chữ như video thành công (\"The Angry Purchase\", \"Bẫy phụ thuộc "
+                        f"vào tiền lương\"): {long_heads[0][:50]!r}"))
     return out
 
 
