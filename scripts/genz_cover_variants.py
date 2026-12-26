@@ -192,3 +192,117 @@ if __name__ == "__main__":
     for f in (v1_race, v2_cards, v3_bubble, v4_flags, v5_hourglass):
         f(out)
         print("✓", f.__doc__.split(":")[0])
+
+
+# ---- Trọng 27/12 06:20 (VN): "cook lại bìa này nha bro" (gửi ảnh bản 4). Giữ ý chia đôi, làm đẹp và gây tò mò hơn:
+# nhân vật to hơn, số nổi hơn, bỏ chữ tên kênh, nhãn và chữ không chạm nhân vật.
+def _split(dark_l=0.7, sat_l=0.55, dark_r=1.0, sat_r=1.2, top=1010, bot=880):
+    left = bg("set_genz_cn_ghost_towers", dark=dark_l, sat=sat_l)
+    right = bg("set_genz_hanoi_towers", dark=dark_r, sat=sat_r)
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon([(top, 0), (W, 0), (W, H), (bot, H)], fill=255)
+    im = Image.composite(right, left, m).convert("RGBA")
+    ImageDraw.Draw(im).line([(top, 0), (bot, H)], fill=WHITE, width=14)
+    return im
+
+
+def _top_scrim(im, h=470, a=170):
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for y in range(h):
+        od.line([(0, y), (W, y)], fill=(8, 10, 24, int(a * (1 - y / h) ** 1.4)))
+    im.alpha_composite(ov)
+
+
+def _glow(im, cx, cy, r, col, a=150):
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(g).ellipse((cx - r, cy - r, cx + r, cy + r), fill=col + (a,))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(r // 2)))
+
+
+def v4a(out):
+    """4A: nhân vật to, số to ở trên, căn nhà ở giữa vạch chia kèm nhãn 1 CĂN HỘ."""
+    im = _split()
+    _top_scrim(im)
+    _glow(im, 1480, 300, 260, (255, 190, 40), 90)
+    d = ImageDraw.Draw(im)
+    for cx, lab, num, ncol in ((470, "TRUNG QUỐC", "20 NĂM", WHITE), (1470, "VIỆT NAM", "81 NĂM", YEL)):
+        pill(d, cx, 86, lab, F(BVP, 62), RED, YEL, pad=(44, 18), r=22)
+        text(d, (cx, 285), num, F(ANTON, 240), ncol, stroke=14)
+    for name, x, h in (("pudgy_v_genz_cn_lieflat", 60, 520), ("pudgy_v_genz_vn_grad", 1160, 680)):
+        ch = prop(name, h)
+        shadow(im, ch, (x, H - ch.height + 20))
+    house = prop("house", 210)
+    shadow(im, house, (945 - house.width // 2, 470))
+    d = ImageDraw.Draw(im)
+    pill(d, 945, 720, "1 CĂN HỘ", F(BVP, 50), WHITE, INK, pad=(30, 14))
+    im.convert("RGB").save(out / "4a-nha-giua.jpg", quality=92)
+
+
+def v4b(out):
+    """4B: như 4A, thêm huy hiệu GẤP 4 LẦN bên Việt Nam để gây tò mò."""
+    im = _split()
+    _top_scrim(im)
+    d = ImageDraw.Draw(im)
+    for cx, lab, num, ncol in ((470, "TRUNG QUỐC", "20 NĂM", WHITE), (1470, "VIỆT NAM", "81 NĂM", YEL)):
+        pill(d, cx, 86, lab, F(BVP, 62), RED, YEL, pad=(44, 18), r=22)
+        text(d, (cx, 285), num, F(ANTON, 240), ncol, stroke=14)
+    for name, x, h in (("pudgy_v_genz_cn_lieflat", 60, 520), ("pudgy_v_genz_vn_grad", 1220, 660)):
+        ch = prop(name, h)
+        shadow(im, ch, (x, H - ch.height + 20))
+    # huy hiệu tròn đỏ GẤP 4
+    cx, cy, r = 1010, 640, 120
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((cx - r, cy - r + 14, cx + r, cy + r + 14), fill=(0, 0, 0, 120))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    d = ImageDraw.Draw(im)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=RED, outline=WHITE, width=10)
+    text(d, (cx, cy - 34), "GẤP", F(BVP, 48), WHITE)
+    text(d, (cx, cy + 34), "4 LẦN", F(ANTON, 76), YEL)
+    im.convert("RGB").save(out / "4b-gap-4-lan.jpg", quality=92)
+
+
+def v4c(out):
+    """4C: số đặt trên khung nền tối bo góc kèm dòng NĂM LƯƠNG, nhân vật rất to."""
+    im = _split(dark_l=0.6)
+    d = ImageDraw.Draw(im)
+    for cx, lab, num, ncol in ((460, "TRUNG QUỐC", "20", WHITE), (1480, "VIỆT NAM", "81", YEL)):
+        box = (cx - 300, 40, cx + 300, 440)
+        ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(ov).rounded_rectangle(box, radius=50, fill=(10, 12, 28, 200))
+        im.alpha_composite(ov)
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle(box, radius=50, outline=ncol, width=6)
+        text(d, (cx, 100), lab, F(BVP, 56), ncol)
+        text(d, (cx, 250), num, F(ANTON, 210), ncol)
+        text(d, (cx, 392), "NĂM LƯƠNG", F(BVP, 44), WHITE)
+    for name, x, h in (("pudgy_v_genz_cn_lieflat", 40, 560), ("pudgy_v_genz_vn_grad", 1180, 640)):
+        ch = prop(name, h)
+        shadow(im, ch, (x, H - ch.height + 30))
+    d = ImageDraw.Draw(im)
+    pill(d, 945, 560, "MUA 1 CĂN HỘ", F(BVP, 50), YEL, INK, pad=(30, 14))
+    im.convert("RGB").save(out / "4c-khung-so.jpg", quality=92)
+
+
+def v4d(out):
+    """4D: Việt Nam chiếm 2/3 khung, Trung Quốc thu nhỏ bên trái, số 81 NĂM khổng lồ."""
+    im = _split(top=760, bot=640)
+    _top_scrim(im, a=150)
+    _glow(im, 1350, 280, 320, (255, 180, 40), 100)
+    d = ImageDraw.Draw(im)
+    pill(d, 350, 80, "TRUNG QUỐC", F(BVP, 52), RED, YEL, pad=(36, 16), r=20)
+    text(d, (350, 230), "20 NĂM", F(ANTON, 160), WHITE, stroke=10)
+    pill(d, 1340, 86, "VIỆT NAM", F(BVP, 66), RED, YEL, pad=(46, 18), r=22)
+    text(d, (1340, 365), "81 NĂM", F(ANTON, 290), YEL, stroke=16)
+    for name, x, h in (("pudgy_v_genz_cn_lieflat", 30, 420), ("pudgy_v_genz_vn_grad", 1020, 540)):
+        ch = prop(name, h)
+        shadow(im, ch, (x, H - ch.height + 20))
+    d = ImageDraw.Draw(im)
+    pill(d, 1700, 840, "1 CĂN HỘ", F(BVP, 54), WHITE, INK, pad=(32, 16))
+    im.convert("RGB").save(out / "4d-viet-nam-to.jpg", quality=92)
+
+
+def remix4(out):
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    for f in (v4a, v4b, v4c, v4d):
+        f(out)
