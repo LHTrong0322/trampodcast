@@ -462,6 +462,10 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
     bằng YouTube Data API, Gemini xem thẳng từng Short, đúc kết lại nguyên tắc kèm ví dụ thật), mỗi ngày 9:15 VN chạy `measure`
     (đo Short đăng 48 đến 96 giờ trước: tỷ lệ ở lại sau giây đầu = lượt xem thật / lượt xem, % xem trung bình; dưới 60% thì
     báo Telegram "xem lại câu mở"). Đã xem lưu ở `scripts/short-cuts/_co-van/research.json`.
+    CHỈ SHORT DO BOT CẮT (Trọng 26/12: "Bot cố vấn short chỉ hoạt động khi video đầu tiên do bot cố vấn cắt thôi, còn lại những
+    video từ trước thì chưa cần vì chưa có data thật kiểm chứng hiệu quả"): plan đăng của Short do bot cắt ghi `"advisor_cut": true`;
+    `measure` và mục 5 sổ tay chỉ tính các Short này, không chấm hay rút luật từ Short cũ. Bộ đầu tiên: 7 Short Anthropic + bà Ba
+    đăng 12 đến 16/01/2027. Đợi có số đo của bộ này rồi mới cải tiến tiếp; trước đó bot chỉ học từ Short thành công ngoài thị trường.
   - 5 câu hỏi chọn đoạn (thiếu 1 là bỏ): (1) câu đầu tự đứng được; (2) câu đầu có con số, nghịch lý hoặc câu hỏi; (3) đủ mở, giữa,
     chốt; (4) hình 2 giây đầu có nhân vật, không mở trên bảng chữ, thẻ chương; (5) người mới hiểu được. Thường 4 đến 6 Short
     mỗi video dài 15 phút (tối đa 7).

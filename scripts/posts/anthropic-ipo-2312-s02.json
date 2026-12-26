@@ -1,0 +1,39 @@
+{
+ "tag": "anthropic-ipo-2312-s02",
+ "approved_by": "Trọng 26/12 15:53 (VN): duyệt 4 Short Anthropic + bà Ba 1, 2, 6 (bìa duyệt 15:47), lên lịch xen kẽ ngày 1 và ngày 2 Short theo lịch cũ",
+ "release": "shorts-anthropic-ipo-2312",
+ "file": "anthropic-02-cha-de-ai-lo-so-9x16.mp4",
+ "advisor_cut": true,
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-14T05:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Vì sao người làm ra GPT-3 bỏ OpenAI",
+  "description": "GPT-3 thông minh gấp 100 lần bản cũ, cả phòng lab ăn mừng.\nChỉ một người thấy lạnh sống lưng, và anh dứt áo ra đi lập Anthropic.\nBạn chọn tốc độ hay an toàn?\n\n#Shorts #kinhdoanh #ai",
+  "tags": [
+   "dario amodei",
+   "anthropic",
+   "openai",
+   "claude ai",
+   "sam altman",
+   "tài chính cá nhân",
+   "tư duy làm giàu",
+   "kiến thức tài chính",
+   "tự do tài chính"
+  ],
+  "comment": "Nếu là bạn, bạn chọn đi nhanh như Sam Altman hay cẩn trọng như Dario? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
+  "comment_at": "2027-01-14T05:05:00Z",
+  "thumb_late": "scripts/posts/thumbs/anthropic-ipo-2312-s02.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1799902800,
+  "caption": "Năm 2020, GPT-3 thông minh gấp 100 lần GPT-2, cả phòng lab OpenAI ăn mừng 🐧 Riêng Dario Amodei thấy lạnh sống lưng: AI càng mạnh, người tạo ra nó càng không hiểu bên trong đang chạy gì. Năm 2021 anh ra đi lập Anthropic.\n\nNếu là bạn, bạn chọn đi nhanh như Sam Altman hay cẩn trọng như Dario? Comment cho mình biết nhé 👇\n\n#kinhdoanh #ai #anthropic",
+  "comment": "Nếu là bạn, bạn chọn đi nhanh như Sam Altman hay cẩn trọng như Dario? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
+  "comment_at": "2027-01-14T05:05:00Z",
+  "thumb_late": "scripts/posts/thumbs/anthropic-ipo-2312-s02.jpg"
+ },
+ "tiktok": {
+  "caption": "Vì sao người làm ra GPT-3 bỏ OpenAI\n\nNăm 2020, GPT-3 thông minh gấp 100 lần GPT-2, cả phòng lab OpenAI ăn mừng 🐧 Riêng Dario Amodei thấy lạnh sống lưng: AI càng mạnh, người tạo ra nó càng không hiểu bên trong đang chạy gì. Năm 2021 anh ra đi lập Anthropic.\n\nNếu là bạn, bạn chọn đi nhanh như Sam Altman hay cẩn trọng như Dario? Comment cho mình biết nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#kinhdoanh #ai #anthropic"
+ }
+}

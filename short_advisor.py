@@ -9,7 +9,8 @@ Lý do: Short của kênh chỉ giữ khoảng 35 đến 45% người xem qua 2 
   3. Phụ đề to hơn, cao hơn, tô màu con số: short_cut.py (SHORT_SUB_SIZE, SUB_MARGIN_V, hl_numbers).
   4. Lọc đoạn bằng 5 câu hỏi: check_plan() là cửa bắt buộc trước khi cắt plan v2; advise() nhờ Gemini chọn đoạn.
   5. Câu mở cài sẵn trong kịch bản video dài: QUY-TRINH-CHUNG mục kịch bản (luật viết, không phải code).
-  6. Đo lại Short sau 48 giờ: measure() đọc YouTube Analytics, báo Short nào dưới 60% người ở lại.
+  6. Đo lại Short sau 48 giờ: measure() đọc YouTube Analytics, báo Short nào dưới 60% người ở lại. Chỉ đo Short do bot cắt
+     ("advisor_cut": true trong plan đăng, Trọng 26/12); Short cũ chưa phải dữ liệu kiểm chứng bot.
   7. Xem thử trên điện thoại (Trọng 26/12: "bạn chỉ cắt sơ sài mà chưa tính đến hiển thị thực tế"): mỗi Short, mỗi ảnh
      bìa phải qua phone_preview.py trước khi gửi Trọng: chữ, logo nằm ngoài vùng giao diện YouTube Shorts, TikTok, Reels che;
      chữ bìa nằm trọn ô vuông giữa để lưới kênh cắt 3:4, 4:5, vuông vẫn còn đủ. short-cut.yml tự làm ảnh xem thử và gửi kèm.
@@ -325,6 +326,29 @@ def advise(A: list[dict], tag: str, spec: dict | None = None, chapters: str = ""
 
 # ---------------------------------------------------------------- measure: đo lại sau 48 giờ
 
+POSTS = Path(__file__).resolve().parent / "scripts/posts"
+
+
+def advisor_ids() -> dict[str, str]:
+    """Short do chính bot cố vấn cắt (plan đăng có "advisor_cut": true) và đã lên YouTube: {mã video: tag}.
+    Trọng 26/12: "Bot cố vấn short chỉ hoạt động khi video đầu tiên do bot cố vấn cắt thôi, còn lại những video từ trước thì chưa
+    cần vì chưa có data thật kiểm chứng hiệu quả". Nên bot chỉ đo và rút kinh nghiệm từ các Short này, bỏ qua Short cũ."""
+    out = {}
+    for f in POSTS.glob("*.json"):
+        if f.name.endswith(".state.json"):
+            continue
+        try:
+            plan = json.loads(f.read_text(encoding="utf-8"))
+            if not plan.get("advisor_cut"):
+                continue
+            st = json.loads(f.with_name(f.stem + ".state.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if st.get("yt_id"):
+            out[st["yt_id"]] = plan.get("tag", f.stem)
+    return out
+
+
 def measure(hours_min: float = 48, hours_max: float = 96, ids: list[str] | None = None) -> list[dict]:
     """Đọc Short đã đăng trong khoảng giờ (hoặc theo ids), lấy lượt xem, lượt xem thật (engagedViews), % xem trung bình.
     Tỷ lệ ở lại = engagedViews / views (ước tỷ lệ không vuốt đi). Cần khoá YouTube có quyền yt-analytics.readonly;
@@ -334,15 +358,10 @@ def measure(hours_min: float = 48, hours_max: float = 96, ids: list[str] | None 
     tok = SU._yt_token()
     H = {"Authorization": f"Bearer {tok}"}
     now = datetime.now(timezone.utc)
-    if not ids:
-        ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"},
-                          headers=H, timeout=60).json()["items"][0]
-        up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-        items = requests.get("https://www.googleapis.com/youtube/v3/playlistItems",
-                             params={"part": "contentDetails", "playlistId": up, "maxResults": 50}, headers=H, timeout=60).json()
-        ids = [i["contentDetails"]["videoId"] for i in items.get("items", [])]
-    if not ids:
-        return []
+    if not ids:   # chỉ Short do bot cắt (advisor_ids); Short cũ chưa phải dữ liệu kiểm chứng bot
+        ids = list(advisor_ids())
+        if not ids:
+            return []
     vs = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "snippet,statistics,contentDetails,status",
                       "id": ",".join(ids[:50])}, headers=H, timeout=60).json().get("items", [])
     rows = []
@@ -381,6 +400,9 @@ def save_results(rows: list[dict]) -> None:
     """Ghi kết quả đo của kênh vào research.json để lần research sau đúc kết vào sổ tay (mục 5)."""
     db = _db()
     own = db.setdefault("own", {})
+    mine = advisor_ids()
+    for k in [k for k in own if k not in mine]:   # bỏ số đo Short cũ (trước bot), chưa phải dữ liệu kiểm chứng bot
+        own.pop(k)
     for x in rows:
         if "stay" in x:
             own[x["id"]] = {k: x[k] for k in ("title", "seconds", "views", "stay", "avg_sec", "avg_pct", "hours") if k in x}
@@ -488,11 +510,13 @@ def research(n: int = 6, watch=None, ask=None, find=None) -> tuple[list[dict], b
         db.setdefault("seen", {})[c["id"]] = {"title": c["title"], "channel": c["channel"], "views": c["views"],
                                               "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
     _save_db(db)
-    if not notes and not db.get("own"):
+    mine = advisor_ids()   # mục 5 chỉ dựa trên Short do bot cắt (Trọng 26/12), Short cũ không tính
+    own_bot = {k: v for k, v in db.get("own", {}).items() if k in mine}
+    if not notes and not own_bot:
         return notes, False
     pb = playbook()
     out = (ask(SYNTH_PROMPT.format(playbook=pb, notes=json.dumps(notes, ensure_ascii=False, indent=1),
-                                   own=json.dumps(db.get("own", {}), ensure_ascii=False, indent=1))) or {}).get("muc_4_5", "")
+                                   own=json.dumps(own_bot, ensure_ascii=False, indent=1))) or {}).get("muc_4_5", "")
     if not update_playbook(out):
         return notes, False
     return notes, True
@@ -512,7 +536,7 @@ def update_playbook(new45: str) -> bool:
 
 def report(rows: list[dict]) -> str:
     if not rows:
-        return "🐧 Bot cố vấn Short: không có Short nào đăng 48 đến 96 giờ trước."
+        return "🐧 Bot cố vấn Short: chưa có Short nào do bot cắt đăng 48 đến 96 giờ trước (Short cũ không tính, theo luật Trọng 26/12)."
     out = ["🐧 Bot cố vấn Short: đo lại sau 48 giờ"]
     for x in sorted(rows, key=lambda r: r.get("stay", 1)):
         if "stay" in x:

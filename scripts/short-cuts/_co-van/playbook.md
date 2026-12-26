@@ -55,9 +55,7 @@ khung điện thoại (phone_preview.py) trước khi gửi Trọng.
 
 ## 5. Kết quả Short của kênh (bot measure cập nhật)
 
-Đợt 25/12/2026 (YouTube Studio 20/11 đến 24/12, Short Buffett):
-- Thắng: "Bữa sáng 3,17 đô" (52 giây, mở bằng nghịch lý có con số, xem trung bình 108%, có người xem lại);
-  "Không hề chỉ ngồi yên" (39 giây, mở bằng câu phản bác niềm tin phổ biến, xem 87%).
-- Yếu: "Mua đắt gấp 3" mở bằng "Đúng lúc đó, một luật sư..."; "Cỗ máy float" mở bằng "Nhưng..." trên slide chữ trắng;
-  "Mối hận 12,5 xu" (53 giây) và "Coca và Dexter" (45 giây) mất nửa người xem ở phần giữa.
-- Cả kênh: chỉ 34 đến 45% người xem ở lại sau giây đầu. Đây là chỗ cần sửa nhất.
+Luật Trọng 26/12: bot chỉ đo và rút kinh nghiệm từ Short do CHÍNH BOT cắt (plan đăng có "advisor_cut": true). Short cắt trước
+bot chưa phải dữ liệu thật để kiểm chứng cách làm của bot, nên không dùng để chấm hay đổi luật.
+Bộ đầu tiên của bot: 7 Short (Anthropic 4, bà Ba 3) đăng từ 12/01/2027 đến 16/01/2027. Chưa có số đo.
+(Số liệu kênh trước bot, chỉ để tham khảo lý do lập bot: Short giữ 34 đến 45% người xem sau giây đầu.)

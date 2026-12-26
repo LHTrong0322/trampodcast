@@ -157,3 +157,15 @@ def test_dropped_short_not_checked():
     A = [{"i": i, "start": i * 3.0, "end": i * 3.0 + 2.8, "text": "Câu đủ ý có số 5 tỷ."} for i in range(20)]
     plan = {"v": 1, "shorts": [{"title": "A", "lines": [[0, 4]]}, {"drop": "bỏ", "lines": [[0, 4]]}]}
     assert not any(k == 2 for k, _l, _m in SA.check_plan(plan, A))
+
+
+def test_advisor_ids_only_bot_cut(tmp_path, monkeypatch):
+    import json as J
+    import short_advisor as SA
+    (tmp_path / "a.json").write_text(J.dumps({"tag": "a", "advisor_cut": True}))
+    (tmp_path / "a.state.json").write_text(J.dumps({"yt_id": "AAA"}))
+    (tmp_path / "b.json").write_text(J.dumps({"tag": "b"}))
+    (tmp_path / "b.state.json").write_text(J.dumps({"yt_id": "BBB"}))
+    (tmp_path / "c.json").write_text(J.dumps({"tag": "c", "advisor_cut": True}))   # chưa lên YouTube
+    monkeypatch.setattr(SA, "POSTS", tmp_path)
+    assert SA.advisor_ids() == {"AAA": "a"}
