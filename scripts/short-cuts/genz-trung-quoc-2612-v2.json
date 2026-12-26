@@ -2,7 +2,7 @@
  "v": 2,
  "layout": "fill",
  "prefix": "genz",
- "_ghi_chu": "Bot cố vấn Short đề xuất 26/12 (4 đoạn), Claude soát lại theo 5 câu hỏi + luật chất lượng: giữ 98 người, bỏ giao cơm (mỏng), 81 năm thêm phép tính Trung Quốc 20 năm, bỏ kỹ thuật viên (mở cần ngữ cảnh), thêm bố mẹ trả lương, Kenji, 4 việc Gen Z Việt. Chờ Trọng duyệt Short, CHƯA đăng.",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 26/12 (4 đoạn), Claude soát lại theo 5 câu hỏi + luật chất lượng: giữ 98 người, bỏ giao cơm (mỏng), 81 năm thêm phép tính Trung Quốc 20 năm, bỏ kỹ thuật viên (mở cần ngữ cảnh), thêm bố mẹ trả lương, Kenji, 4 việc Gen Z Việt. Chờ Trọng duyệt Short, CHƯA đăng. Trọng 26/12 10:21: đổi tiêu đề Short 2 (98 người tranh 1 ghế công chức) và Short 4 (81 năm lương mới mua nổi nhà ở Việt Nam), Short 4 chỉ giữ đoạn Việt Nam. Trọng duyệt các Short còn lại.",
  "shorts": [
   {
    "slug": "bo-me-tra-luong",
@@ -35,7 +35,7 @@
   },
   {
    "slug": "98-tranh-1-ghe",
-   "title": "98 NGƯỜI\\NTRANH 1 GHẾ",
+   "title": "98 NGƯỜI TRANH\\N1 GHẾ CÔNG CHỨC",
    "hook_type": "cau_hoi",
    "lines": [
     [
@@ -102,33 +102,17 @@
   },
   {
    "slug": "81-nam-mua-nha",
-   "title": "81 NĂM LƯƠNG\\NMỚI MUA NỔI NHÀ",
+   "title": "81 NĂM LƯƠNG MỚI MUA\\NNỔI NHÀ Ở VIỆT NAM",
    "hook_type": "so_nguoc_doi",
    "lines": [
     [
-     68,
-     68
-    ],
-    [
-     57,
-     60
-    ],
-    [
-     64,
-     67
-    ],
-    [
-     69,
+     65,
      69
     ]
    ],
-   "cold_open": [
-    68,
-    68
-   ],
-   "story": true,
-   "payoff": "Người trẻ Việt cần khoảng 81 năm thu nhập để mua căn hộ Hà Nội, gấp 4 lần Trung Quốc.",
-   "why": "Con số 81 năm lên đầu, phép tính Trung Quốc 20 năm rồi làm đúng phép tính đó với Việt Nam, chạm túi tiền người xem.",
+   "story": false,
+   "payoff": "Ở Hà Nội, người trẻ cần khoảng 81 năm thu nhập bình quân để mua căn hộ 70 mét vuông, gấp 4 lần Trung Quốc.",
+   "why": "Trọng 26/12: tiêu đề nói về Việt Nam, bỏ đoạn phép tính Trung Quốc (khung bảng trống, phụ đề nói Trung Quốc). Mở bằng giá chung cư Hà Nội có con số, chốt 81 năm.",
    "part": "",
    "next": "",
    "cover": {
