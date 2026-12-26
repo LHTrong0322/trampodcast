@@ -852,7 +852,7 @@ def cmd_cut(a):
     c = Cutter(Path(a.video), A, plan, brand, Path(a.out), src_subs=getattr(a, "src_subs", False), spec=spec)
     only, res = _only(a.only), []
     for k, sh in enumerate(plan["shorts"], 1):
-        if only and k not in only:
+        if (only and k not in only) or sh.get("drop"):   # "drop": Trọng bỏ Short này (giữ số thứ tự để tên file không đổi)
             continue
         r = c.make(k, sh); res.append(r)
         print(k, r["file"], r["duration"], flush=True)
@@ -1031,7 +1031,7 @@ def cmd_cover(a):
     with tempfile.TemporaryDirectory() as td:
         for n, sh in enumerate(plan["shorts"], 1):
             cv = sh.get("cover")
-            if not cv or (only and n not in only):
+            if not cv or (only and n not in only) or sh.get("drop"):
                 continue
             lay = next((v for k, v in done.items() if k.startswith(f"{prefix}-{n:02d}-")), None)
             asp = "fill" if lay == "fill" else ("16:9" if lay == "band" and int(plan.get("v", 1)) >= 2 else aspect)

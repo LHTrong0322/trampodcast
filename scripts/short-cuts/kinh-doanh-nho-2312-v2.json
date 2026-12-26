@@ -86,7 +86,8 @@
     "white": "HÀNG XÓM KHINH",
     "yellow": "30 NĂM TỰ DO",
     "label": "CÚ SỐC"
-   }
+   },
+   "drop": "Trọng 26/12: \"short 3,4,5 tệ quá hãy bỏ đi nhé\""
   },
   {
    "slug": "email-sa-thai-5-gio",
@@ -118,7 +119,8 @@
     "white": "PHIẾU LƯƠNG = 0",
     "yellow": "TÀI SẢN TỰ CHI TRẢ",
     "label": "SA THẢI"
-   }
+   },
+   "drop": "Trọng 26/12: \"short 3,4,5 tệ quá hãy bỏ đi nhé\""
   },
   {
    "slug": "luong-dung-tru-bao-lau",
@@ -146,7 +148,8 @@
     "white": "NẾU MAI MẤT VIỆC",
     "yellow": "TRỤ ĐƯỢC BAO LÂU?",
     "label": "CẢNH BÁO"
-   }
+   },
+   "drop": "Trọng 26/12: \"short 3,4,5 tệ quá hãy bỏ đi nhé\""
   },
   {
    "slug": "cuon-so-3-ty-8",

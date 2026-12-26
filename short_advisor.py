@@ -99,12 +99,14 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
     Số Short 0 là lỗi chung của cả plan. Plan "v": 2 có LỖI thì short_cut.py không cắt."""
     out: list[tuple[int, str, str]] = []
     v2 = int(plan.get("v", 1)) >= 2
-    shorts = plan.get("shorts", [])
-    if len(shorts) > MAX_SHORTS:
-        out.append((0, "CẢNH BÁO", f"{len(shorts)} Short, nhiều hơn {MAX_SHORTS}: chỉ giữ đoạn thật sự mạnh"))
+    shorts = [({} if sh.get("drop") else sh) for sh in plan.get("shorts", [])]   # Short Trọng bỏ: không soát
+    if sum(1 for x in shorts if x) > MAX_SHORTS:
+        out.append((0, "CẢNH BÁO", f"{sum(1 for x in shorts if x)} Short, nhiều hơn {MAX_SHORTS}: chỉ giữ đoạn thật sự mạnh"))
     used: dict[int, int] = {}
     shared: dict[tuple[int, int], float] = {}
     for k, sh in enumerate(shorts, 1):
+        if not sh:
+            continue
         try:
             rs = _ranges(sh)
         except (TypeError, ValueError, IndexError):
@@ -125,6 +127,8 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
         else:
             out.append((k1, "CẢNH BÁO", f"dùng lại {sec:.0f} giây câu dẫn của Short {k0} (được, nếu chỉ để giới thiệu nhân vật)"))
     for k, sh in enumerate(shorts, 1):
+        if not sh:
+            continue
         try:
             rs = _ranges(sh)
         except (TypeError, ValueError, IndexError):

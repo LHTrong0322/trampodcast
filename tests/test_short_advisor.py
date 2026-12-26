@@ -150,3 +150,10 @@ def test_cat_that_bo_cuc_fill(tmp_path):
                                      "stream=width,height", "-of", "csv=p=0", str(out)]).decode().strip()
     assert probe == "1080,1920"
     assert 9.0 < SC._media_dur(out) < 10.5
+
+
+def test_dropped_short_not_checked():
+    import short_advisor as SA
+    A = [{"i": i, "start": i * 3.0, "end": i * 3.0 + 2.8, "text": "Câu đủ ý có số 5 tỷ."} for i in range(20)]
+    plan = {"v": 1, "shorts": [{"title": "A", "lines": [[0, 4]]}, {"drop": "bỏ", "lines": [[0, 4]]}]}
+    assert not any(k == 2 for k, _l, _m in SA.check_plan(plan, A))
