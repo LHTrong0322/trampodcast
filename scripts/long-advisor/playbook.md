@@ -63,87 +63,15 @@ mỗi phần mở bằng 1 câu tự đứng được để cắt Short (25/12);
 
 ## 4. Mẫu rút từ video dài thành công cùng phân khúc (bot research cập nhật)
 
-Đợt 25/12/2026 (Claude, từ web: OutlierKit, vidIQ Research; chưa xem từng video):
-- **Tên lớn + động từ mạnh + con số khủng thắng.** 10 video nhiều view nhất của Business Casual đều kiểu này: "How Rockefeller
-  Built His Trillion Dollar Oil Empire" (5,6 triệu view), "How Soros Made A Billion Dollars And Almost Broke Britain" (2,9 triệu).
-- **Khung tiêu đề (vidIQ, hơn 4 triệu video 2026):** "biến X thành Y" hơn 3 lần mức trung bình; "không ai biết" hơn 2,5 lần;
-  "bên trong X" 2,5 lần; "đừng, đừng bao giờ" gần 2 lần; "X đã làm điều bất ngờ như thế nào" gần 2 lần; kết bằng dấu hỏi chỉ 0,82
-  lần; "cách làm" không có điểm bất ngờ 1,07 lần. Tiêu đề mạnh nhất gộp 3 đến 4 khung trong 1 ý.
-- **Khung 9 đến 12 phút (OutlierKit):** 0:00 đến 0:45 mở bằng kết quả, không logo; 0:45 đến 2:30 bối cảnh; 2:30 đến 5:00
-  1 quyết định trung tâm (chỗ đường giữ chân giữ hoặc sập); 5:00 đến 8:00 hệ quả nối tiếp nhau; 8:00 đến 10:00 con số hậu quả;
-  phút cuối 1 nguyên tắc mang về để kéo bình luận.
-- **Video yếu** rải 3 đến 4 quyết định mỏng, tóm tắt thay vì kể theo chuỗi nhân quả, đặt thương hiệu trước câu chuyện, chọn
-  nhân vật khán giả không biết.
-- **Kênh nhỏ đi bằng đề xuất:** Business Casual và Modern MBA có view mỗi video gần bằng số người đăng ký (1,1 triệu và khoảng
-  800 nghìn): người xem đến từ Trang chủ và Đề xuất, không từ người đã đăng ký.
-- **Thị trường Việt:** kênh Tài chính & Kinh doanh (538 nghìn sub) có video nhiều view nhất là giải thích tin lớn đang nóng chạm
-  túi tiền: luật đất đai 2024 (602 nghìn view), vì sao giá vàng tăng (559 nghìn), sụp đổ SVB (445 nghìn).
+Đợt 26/12/2026 (máy xem TRỌN 14 video dài thành công, ghi chép tại scripts/long-advisor/study/):
 
-Đợt 26/12/2026 (máy xem TRỌN 10 video dài thành công, ghi chép từng video ở `scripts/long-advisor/study/`): Atlas Napkin
-"Warren Buffett: The Full Life Story" (kênh 5 nghìn sub, 683 nghìn view, 12,5 phút), Học viện Bò và Gấu "Vingroup" (483 nghìn,
-12,4 phút), Chú Béo Tài Chính "Kinh doanh nhỏ vs đi làm" (157 nghìn, 13,3 phút), StreamFlix "How Rich Is MrBeast" (3,15 triệu),
-Big Company "Chick-fil-A" (614 nghìn), Quiet Ledger "POV: Richer Than All Your Friends" (366 nghìn), cùng Steve Jobs, Trump,
-Gen Z Trung Quốc, lịch sử Buffett 13 phút.
+**Nguyên tắc Tiêu đề và Bìa (CTR)**, Khung tiêu đề Thất bại + Sự thật ngầm hiểu: [Tên thương hiệu] + [Sự sụp đổ/Thất bại] + [Sự thật đen tối]. Ví dụ: Saanjh Explanation (7,5 triệu view), Docify (3,4 triệu view). Khung tiêu đề Nghịch lý con số: [Cái gì đã xảy ra với X?] + [Con số gây sốc]. Ví dụ: Fortune & Fall (2,7 triệu view) với con số 1,08 triệu tệ cho một con gấu bông. Bìa tối giản: Tập trung vào 1 vật biểu tượng hoặc 1 con số cực đoan trên nền sạch, nhân vật chính biểu cảm mạnh. Chữ trên bìa không lặp lại tiêu đề mà bổ sung ý nghĩa (ví dụ: Tiêu đề nói về thất bại, bìa ghi con số lỗ màu đỏ).
 
-**Kể chuyện**
-- **Mở bằng nghịch lý có số ngay giây đầu, lời hứa xong trước giây 45.** Bò và Gấu hứa ở giây 16, MrBeast giây 11, Chick-fil-A
-  giây 36, Atlas Napkin giây 44. Lời hứa có thể là 1 câu hỏi lớn ("Vậy làm thế nào một cậu bé giao báo nhút nhát biến 100 đô
-  thành 150 tỷ đô?"). Lời chào kênh đặt sau lời hứa, 1 câu, hoặc bỏ hẳn (Atlas Napkin, Chick-fil-A không chào).
-- **1 câu hỏi lớn kéo suốt video**, kể theo dòng thời gian, không chen đoạn danh sách lạc chuyện ("3 sự thật", "tóm lại").
-- **Mạch 6 đến 8 nhịp:** nghịch lý, xuất thân, quyết định đầu, CÚ NGÃ (Vinsmart bị khai tử, nhà hàng cháy, Buffett mua
-  Berkshire vì tự ái), thay đổi tư duy, cao trào con số, kết. Video nào cũng có cú ngã thật trước khi thắng.
-- **Câu nối đầu mỗi nhịp:** "Nhưng trong thách thức lại xuất hiện cơ hội", "However, good times do not last forever",
-  "Nhưng đây mới là phần kỳ lạ", "Everything was about to change with just one single video".
-- **Kết vòng về hook:** chốt bằng con số so sánh (1.000 đô vào Berkshire thành khoảng 55 triệu đô; biểu đồ lãi kép theo tuổi),
-  quay lại hình ảnh mở đầu (bữa sáng McDonald's, ông bán bánh mì đầu hẻm), rồi 1 câu hỏi bình luận cụ thể hỏi trải nghiệm thật
-  ("Các bác đã dùng bao nhiêu sản phẩm của Vin rồi?").
-- **Thoại chen (7/10 video có):** nhân vật phụ hỏi ngây ngô hoặc phản biện cứ 45 đến 120 giây, nhân vật chính đáp 1 câu gọn.
-  Dùng để giải thích thuật ngữ và đổi nhịp: "Anh trừ thuế cả chiếc xe đạp sao?" "Đó là chi phí kinh doanh."; "Mọi người đang
-  bán tháo kìa!" "Vậy thì tôi mua."; Bò: "Bán mì bên bển lãi to vậy sao?". Kênh mình: chim cánh cụt ngây thơ hỏi, chim cánh cụt
-  chuyên gia đáp, ghi vào `voice_lines` giọng riêng.
+**Nguyên tắc Kể chuyện (Giữ chân)**, Mở bằng Nghịch lý tâm lý: Đưa người xem vào một tình huống họ tưởng mình đang thắng nhưng thực tế là đang thua. Ví dụ: "Bạn nghĩ mình hời khi ăn buffet 800 rupee, nhưng bạn đã thua ngay khi ngồi xuống" (Saanjh Explanation). Cấu trúc Trinh thám kinh tế: Đặt ra một câu hỏi lớn về sự sụt giảm (ví dụ: cổ phiếu giảm 80%, giá trị vật phẩm giảm 88%) rồi quay ngược thời gian để giải mã từng bước sai lầm. Nhịp phim tài liệu: Chia nhỏ video thành các chương (Chapters) rõ rệt để người xem dễ theo dõi tiến trình câu chuyện. Lời hứa về đáp án phải xong trước giây 45.
 
-**Dựng hình**
-- **Đổi cảnh mỗi 2 đến 4 giây** (Bò và Gấu, MrBeast, Trump 2 giây; Atlas Napkin, Chick-fil-A 3 giây; chậm nhất Chú Béo 10
-  giây). Đổi = cảnh mới, zoom vào biểu cảm, pan ngang theo dòng thời gian, hoặc nhãn bật lên.
-- **Con số hiện thành nhãn đúng lúc đọc, kèm tiếng "ting"** (Atlas Napkin, Chú Béo, Chick-fil-A): năm, số tiền, tên công ty
-  thành nhãn chữ to cạnh nhân vật, người xem không phải nhớ số bằng tai.
-- **Tiền thành hình:** chồng xu cao dần, tiền bay, cột biểu đồ mọc lên, đua tài sản; đổi ra thứ đời thường (bao nhiêu bát phở,
-  bao nhiêu chiếc Porsche). Xanh cho lời, đỏ cho lỗ.
-- **Vật biểu tượng lặp lại:** tờ giấy ăn ghi kế hoạch, ly nước lọc, chiếc xe cũ của Buffett; nhân vật đổi phụ kiện theo thời
-  gian (lúc nghèo túi vải, lúc giàu kính râm).
-- **Nhạc đổi theo cảm xúc:** trầm ở cú ngã, nhanh ở đoạn thắng; tiếng lửa, lật giấy, máy tính tiền ở đúng câu.
+**Nguyên tắc Hình ảnh và Âm thanh (Cảm xúc)**, Nhịp dựng cực nhanh: Đổi cảnh mỗi 2 đến 3 giây. Sử dụng hoạt hình 2D hoặc Motion Graphics để minh họa các khái niệm tài chính khô khan. Ví dụ: Mr. Company (739 nghìn view) dùng đồ họa chuyển động liên tục. Hình ảnh hóa các con số: Tiền biến thành chồng xu, biểu đồ mọc lên kèm tiếng "ting" đúng lúc đọc số. Dùng màu đỏ cho lỗ và xanh cho lãi để tạo phản xạ thị giác nhanh. Thoại giải thích: Sử dụng nhân vật phụ (trong kênh mình là chim cánh cụt ngây thơ) để đặt câu hỏi cắt ngang, giúp giải thích thuật ngữ hoặc thay đổi không khí khi nội dung quá nặng về số liệu.
 
-**Viết kịch bản**
-- **Câu ngắn, động từ mạnh, 145 đến 185 chữ mỗi phút.** Mỗi đoạn lý thuyết gắn 1 ví dụ đời thường (licensing giải thích qua
-  McDonald's, "tích hợp dọc" qua hệ sinh thái Vin, tài sản qua tiệm sửa xe).
-- **Số liệu luôn kèm phép so sánh** (1 cửa hàng Chick-fil-A bằng 3 hãng khác cộng lại; MrBeast kiếm ít hơn bạn lúc đầu).
-- **Dài 12 đến 14 phút** là nhóm đông nhất (6/10). Video 18 đến 22 phút vẫn thắng khi là câu chuyện đời người liền mạch có
-  nhân vật đối thoại (POV Quiet Ledger, Chick-fil-A).
-- **Tiêu đề:** đối lập cực đoan ("tỷ phú tiết kiệm nhất thế giới"), "Tại sao A không làm B giàu", "Sự thật về tài sản của X",
-  "Làm đúng mọi thứ nhưng vẫn thất bại", "POV: trạng thái mong ước + tương phản".
-
-**Hậu kỳ (26/12, máy đọc tiêu đề, bìa, mô tả, thẻ, bình luận, giờ đăng và 30 giây cuối của 10 video trên,
-ghi chép ở `scripts/long-advisor/postprod/`)**
-- **Tiêu đề ngắn:** 8/10 dưới 60 ký tự, ngắn nhất 29 ("How Rich Is MrBeast Actually?", 3,15 triệu view). Khung thắng: "Tại sao
-  A không làm B giàu", "Người xây X: đế chế 26 tỷ đô", "Toàn bộ lịch sử X trong 13 phút", "X: trọn đời tỷ phú tiết kiệm nhất".
-- **Bìa ít chữ:** 0 đến 6 chữ, thường 1 đến 4. Nổi nhất là 1 con số hoặc mốc năm ("$5.5 BILLION", "WARREN BUFFETT 1930, 2026",
-  "$7B, $800B, $???" đặt trên đầu Trump, Musk, MrBeast). Nhân vật chính to, nhìn thẳng người xem; chữ vàng hoặc trắng viền đen;
-  vật biểu tượng (lon Coca, chồng tiền, bánh kẹp); bố cục đối lập (nhóm bạn cười nhạo vs nhân vật điềm tĩnh cầm số dư 482.000 đô).
-  Bìa nói kết quả hoặc con số, tiêu đề hé ý khác, gần như không lặp chữ.
-- **Mô tả:** 2 dòng đầu nhắc lại nghịch lý có số của hook (không "Trong video này"). 4/10 có chương; chương đặt tên theo NHỊP
-  CHUYỆN 2 đến 6 chữ ("The $1,140 bill", "The Angry Purchase", "Bẫy phụ thuộc vào tiền lương"), mở bằng 0:00. 3 đến 8 hashtag.
-  Thẻ 8 đến 33: tên nhân vật + "câu chuyện", "tiểu sử", "giàu cỡ nào", "làm giàu thế nào", "net worth", tên công ty, tên người liên
-  quan; kênh Việt ghi cả có dấu và không dấu.
-- **Bình luận ghim:** 6/10 có bình luận của chính kênh nằm đầu. Mẫu tốt hỏi người xem CHỌN PHE trong chuyện + hẹn video sau: "Ai là
-  'ông cụ' trong nhóm bạn của bạn? Bạn có cho Ryan vay 8.000 đô không? Mấy ngày lại có 1 chuyện tiền thầm lặng mới, đăng ký để không
-  lỡ"; "Bạn sẽ là kiểu nào: chiến binh thi cử, nằm thẳng, con toàn thời gian hay đổi hướng?"; "Kênh nên kể ai tiếp theo?".
-- **Đoạn kết và màn hình kết thúc:** chừa 6 đến 10 giây nền sạch cho màn hình kết thúc (dài nhất 21 giây). 7/10 kêu gọi bình luận,
-  like, đăng ký; chỉ GenZ Shark nhắc đích danh video kế tiếp ("xem video về thảm kịch dân số Nhật Bản"): kênh mình nên nhắc tên 1 video
-  dài cùng cụm ở câu cuối và đặt video đó trên màn hình kết thúc.
-- **Giờ và nhịp đăng:** kênh Việt thành công đăng 19:00 giờ VN (Chú Béo đều 2 ngày 1 video, Bò và Gấu); kênh Mỹ đăng 17:45 đến
-  22:21 giờ quốc tế (sáng sớm giờ VN). Kênh nhỏ bứt lên đăng rất đều: Atlas Napkin mỗi ngày 1 video, Quiet Ledger 1 đến 2 ngày 1 video.
-  Lịch kênh mình do Trọng chốt (video dài thứ 3, 5, 7): bot chỉ gợi ý, không tự đổi.
-- **Danh mục:** phần lớn Giáo dục (27); ghi rõ ngôn ngữ giọng đọc.
+**Nguyên tắc Kết thúc (Hành động)**, Kết vòng (Loop): Chốt bằng con số cuối cùng đối lập với con số ở đầu video. Đưa ra một câu hỏi cụ thể về trải nghiệm thực tế của người xem để kích thích bình luận thay vì kêu gọi chung chung.
 
 ## 5. Kết quả video làm theo bài học (bot measure cập nhật)
 
