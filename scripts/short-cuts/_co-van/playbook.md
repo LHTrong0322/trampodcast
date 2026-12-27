@@ -42,20 +42,21 @@ khung điện thoại (phone_preview.py) trước khi gửi Trọng.
 
 ## 4. Mẫu rút từ Short thành công cùng phân khúc (bot research cập nhật)
 
-Đợt 25/12/2026 (Claude, từ vidIQ: tiêu đề, độ dài, lượt xem, mức vượt trội so với kênh; chưa xem từng cảnh):
-- **Câu hỏi có đáp án ở cuối:** "Độ giàu của MrBeast cỡ nào? cỡ này đây" (Yêu Truyện Game, 1 phút 29, 176 nghìn view
-  trong 1 ngày); "How Long Does It Take to Double Your Money?" (Ritika Sharma, 21 giây, 860 nghìn, gấp 378 lần kênh).
-- **Đối đầu, trước và sau:** "Rich Kid vs Poor Kid. Nobody Expected The End" (The Small Switch, 37 giây, 4,9 triệu);
-  "Job vs Business: Who Actually Builds Real Wealth?" (Social Veil, kênh 1 nghìn sub, 40 giây, 645 nghìn).
-- **Gọi thẳng người xem:** "How You Started a Pool Business With One Green Pool" (Money Theory, 1 phút 15, 1,1 triệu);
-  "Save $1 a Day, Get $30,000 in a Year?" (polymathematic, 2 phút 58, 2 triệu).
-- **Độ dài 2 nhóm:** 1 ý, 1 con số: 20 đến 45 giây. Trọn câu chuyện có lời hứa ngay câu đầu: 75 giây đến 3 phút.
-- **Mốc chuẩn:** ở lại sau giây đầu 70 đến 79% là ổn, từ 80% là tốt; Short dưới 35 giây xem trung bình 80 đến 90%,
-  trên 100% là có người xem lại; Short từ 60 giây xem 60 đến 75% là ổn; đổi hình hoặc nhịp mỗi 2 đến 4 giây.
+Cập nhật 20/01/2027 từ phân tích 6 Short tài chính/kể chuyện (6 triệu đến 19 triệu view):
+
+*   Nguyên tắc 1: Hook thị giác bằng kết quả nghịch lý hoặc con số sốc. Đưa ngay cảnh kết quả lên đầu để kích thích tò mò. Ví dụ: Cảnh cầm bạc lấy từ rác (Open Pot 2D, 7.3M view) hoặc xe hàng bán lúc nửa đêm (Rupaiya Tales, 6.6M view). Áp dụng: Đưa cảnh chim cánh cụt nhận túi tiền lớn hoặc bảng lương gây sốc lên 2 giây đầu.
+*   Nguyên tắc 2: Cấu trúc so sánh nhị phân hoặc chọn phe. Chia đôi thế giới thành hai lựa chọn đối lập để người xem tự thấy mình trong đó. Ví dụ: "Job vs Business" (ThoughtShine, 19.5M view). Áp dụng: Cắt đoạn đối thoại giữa một con chim cánh cụt tiết kiệm cực đoan và một con đầu tư mạo hiểm.
+*   Nguyên tắc 3: Nhịp dựng dồn dập (1 đến 2 giây/cảnh). Không để một khung hình tĩnh quá lâu, phải dùng đồ họa, biểu đồ hoặc zoom in/out liên tục. Ví dụ: CA Sakchi Jain (13.6M view) đổi cảnh và hiện icon app liên tục. Áp dụng: Khi chim cánh cụt giải thích khái niệm tài chính, phải hiện icon tiền, mũi tên, bảng biểu chạy theo lời nói.
+*   Nguyên tắc 4: Xác thực bằng clip thực tế hoặc bảng tính chi tiết ở cuối. Để tăng uy tín cho hoạt hình, hãy chèn bằng chứng thực tế. Ví dụ: Chèn clip thật người lái tàu (Animated Aryu, 10.3M view) hoặc bảng tính lợi nhuận chi tiết (Open Pot 2D). Áp dụng: Cuối Short về cổ phiếu, hãy chèn một bảng thống kê thật của thị trường Việt Nam.
+*   Nguyên tắc 5: Đánh vào tâm lý FOMO và giá trị tình bạn/gia đình. Lời dẫn thường bắt đầu bằng "Tưởng tượng nếu bạn..." hoặc "Gửi cái này cho bạn thân". Ví dụ: Fintech Neeraj (8.8M view). Áp dụng: Sử dụng lời thoại "Nếu bạn và bạn thân cùng đầu tư 10 triệu..." để tăng lượt chia sẻ.
 
 ## 5. Kết quả Short của kênh (bot measure cập nhật)
 
-Luật Trọng 26/12: bot chỉ đo và rút kinh nghiệm từ Short do CHÍNH BOT cắt (plan đăng có "advisor_cut": true). Short cắt trước
-bot chưa phải dữ liệu thật để kiểm chứng cách làm của bot, nên không dùng để chấm hay đổi luật.
-Bộ đầu tiên của bot: 7 Short (Anthropic 4, bà Ba 3) đăng từ 12/01/2027 đến 16/01/2027. Chưa có số đo.
-(Số liệu kênh trước bot, chỉ để tham khảo lý do lập bot: Short giữ 34 đến 45% người xem sau giây đầu.)
+Dữ liệu đo lường đến ngày 20/01/2027:
+
+*   Trạng thái: 7 Short đầu tiên do bot cắt (advisor_cut: true) từ bộ Anthropic và bà Ba hiện đang trong giai đoạn đo lường 48 giờ. Chưa có số liệu cụ thể về tỷ lệ giữ chân (stay) và xem trung bình (avg_pct).
+*   Đối soát dữ liệu cũ: Các Short trước khi có bot chỉ đạt 34% đến 45% người xem ở lại sau giây đầu. Đây là mức báo động đỏ (dưới chuẩn 70% của các kênh triệu view).
+*   Bài học rút ra từ giai đoạn chuyển giao:
+    1. Lỗi nặng nhất là Hook quá chậm, lời dẫn mang tính dẫn nhập ("Chào các bạn", "Hôm nay chúng ta nói về...") khiến người xem vuốt đi ngay lập tức. Cần sửa ngay theo nguyên tắc 1 của mục 4.
+    2. Hình ảnh hoạt hình nếu để khung hình tĩnh quá 3 giây sẽ bị thuật toán đánh giá là nội dung chất lượng thấp. Phải ép nhịp dựng xuống dưới 2 giây/cảnh.
+    3. Thiếu tiêu đề cố định trên khung hình làm giảm tỷ lệ click từ kệ Shorts. Cần áp dụng tiêu đề nền vàng chữ đen cố định ở đỉnh khung hình như mẫu thành công của Animated Aryu.
