@@ -4777,6 +4777,162 @@
       "person": true,
       "who": "vn_genz",
       "body": "lavender"
+    },
+    "ong_tu_appraiser_moss": {
+      "vi": "ông Tư, cánh cụt già thẩm định giá hơn 30 năm (thân xanh rêu, kính lão vàng, lông mày bạc, áo sơ mi be, bút xanh túi áo), cầm cuốn sổ da đang kể chuyện. dùng khi nói ông Tư dẫn chuyện, thẩm định giá, kinh nghiệm 30 năm",
+      "en": "elderly moss green appraiser penguin with gold reading glasses, beige shirt, leather notebook",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "ong_tu",
+      "body": "moss green"
+    },
+    "ong_tu_regret_moss": {
+      "vi": "ông Tư ngồi ghế đẩu cầm tấm hình chiếc xe máy cũ, tiếc nuối. dùng khi nói ông Tư kể lại chuyện chiếc Dream, tiếc tiền, câu nói 800 triệu",
+      "en": "moss green appraiser penguin sitting on stool holding old motorbike picture, wistful",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "ong_tu",
+      "body": "moss green"
+    },
+    "ong_tu_young_dream_moss": {
+      "vi": "ông Tư năm 1995, 28 tuổi (thân xanh rêu, không kính, sơ mi trắng đóng thùng), giơ chìa khoá xe máy khoe. dùng khi nói ông Tư hồi trẻ, mua xe để chứng tỏ",
+      "en": "young moss green penguin in 1990s white shirt holding up motorbike key",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "ong_tu",
+      "body": "moss green"
+    },
+    "canh_cut_nho_peach": {
+      "vi": "Cánh cụt nhỏ (thân đào, mũ lưỡi trai đỏ), giơ tay hỏi tò mò. dùng khi nói câu hỏi thoại chen của Cánh cụt nhỏ",
+      "en": "small peach penguin kid with red cap raising flipper to ask",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "canh_cut_nho",
+      "body": "peach"
+    },
+    "bo_vo_grey": {
+      "vi": "bố vợ ông Tư năm 1995 (thân xám ấm, sơ mi trắng cài kín cổ), ngồi gắp thịt, nửa cười nửa chê. dùng khi nói bố vợ, câu nói trong bữa cơm",
+      "en": "warm grey father-in-law penguin in buttoned white shirt holding chopsticks, dismissive half-smile",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "bo_vo",
+      "body": "warm grey"
+    },
+    "ba_cu_nam_dinh_lavender": {
+      "vi": "bà cụ bán tạp hoá Nam Định (thân tím nhạt, áo bà ba nâu, khăn vấn), ôm hộp bánh quy tiền VND. dùng khi nói bà cụ cất tiền trong tủ 20 năm",
+      "en": "lavender grandma penguin holding biscuit tin of VND banknotes",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "ba_cu_nam_dinh",
+      "body": "lavender"
+    },
+    "ba_cu_thai_binh_butter": {
+      "vi": "bà cụ Thái Bình (thân vàng bơ, đồ bộ hoa), rót trà, khiêm tốn. dùng khi nói vợ ông bưu tá, túi ni lông trên nóc tủ hơn 1 tỷ",
+      "en": "butter yellow grandma penguin in floral pajamas pouring tea",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "ba_cu_thai_binh",
+      "body": "butter yellow"
+    },
+    "chi_vo_bien_hoa_coral": {
+      "vi": "chị vợ vụ ly hôn Biên Hoà (thân đỏ san hô, áo xám), cầm xấp hoá đơn, mệt mỏi. dùng khi nói vụ ly hôn, hoá đơn mua sắm sau mỗi dịp họ hàng tới",
+      "en": "coral red woman penguin holding long receipts, tired",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "chi_vo_bien_hoa",
+      "body": "coral red"
+    },
+    "bac_chu_tro_sky": {
+      "vi": "bác chủ 3 dãy trọ Bình Dương (thân xanh trời, nón tai bèo), ngồi xe máy cũ cầm sổ điện nước. dùng khi nói chủ trọ, cỗ máy nhỏ, không ấn tượng",
+      "en": "sky blue landlord penguin with bucket hat on old motorbike holding bill notebook",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "bac_chu_tro",
+      "body": "sky blue"
+    },
+    "nguoi_tre_flex_teal": {
+      "vi": "người trẻ flex (thân teal, áo khoác, kính râm, đồng hồ to), khoe chìa khoá ô tô và điện thoại. dùng khi nói thuế sĩ diện, làm màu, mua đồ để khoe",
+      "en": "teal young penguin showing off car key and phone, smug",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "nguoi_tre_flex",
+      "body": "teal"
+    },
+    "nguoi_tre_tham_lang_mint": {
+      "vi": "người trẻ âm thầm đầu tư (thân bạc hà, áo len kem), ngồi xếp bằng xem điện thoại biểu đồ xanh. dùng khi nói bỏ tiền vào quỹ đều đặn, không ai khen",
+      "en": "mint penguin calmly looking at phone with green rising chart",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "nguoi_tre_tham_lang",
+      "body": "mint"
+    },
+    "ong_chu_tet_brown": {
+      "vi": "ông chú ngày Tết (thân nâu, áo đỏ, cầm cốc bia), chỉ tay cười khẩy. dùng khi nói ông chú hỏi lương, người coi thường",
+      "en": "brown uncle penguin in red shirt pointing and smirking with beer",
+      "vector": true,
+      "src": "google_flow_2712",
+      "person": true,
+      "who": "ong_chu_tet",
+      "body": "chocolate brown"
+    },
+    "prop_tu_leaking_bucket": {
+      "vi": "thùng nước tôn thủng 3 lỗ, tiền VND trôi ra theo nước. dùng khi nói thùng nước thủng đáy, tiền đi đâu hết",
+      "en": "leaking metal bucket with three holes spilling VND banknotes",
+      "vector": true,
+      "src": "google_flow_2712"
+    },
+    "prop_tu_rice_sack_weevils": {
+      "vi": "bao gạo trắng nhìn đầy nhưng mọt bò ra. dùng khi nói lạm phát ăn mòn tiền mặt",
+      "en": "full rice sack with weevils crawling out",
+      "vector": true,
+      "src": "google_flow_2712"
+    },
+    "prop_tu_biscuit_tin_cash": {
+      "vi": "hộp bánh quy sắt xanh đầy tiền VND buộc dây thun, cạnh cuốn vở ghi tay. dùng khi nói bà cụ cất tiền 20 năm",
+      "en": "blue biscuit tin of VND bundles next to handwritten notebook",
+      "vector": true,
+      "src": "google_flow_2712"
+    },
+    "prop_tu_dream_motorbike": {
+      "vi": "chiếc xe máy đỏ mận đời 90 mới tinh (kiểu Dream). dùng khi nói chiếc Dream Thái 1995",
+      "en": "shiny maroon 1990s step-through motorbike",
+      "vector": true,
+      "src": "google_flow_2712"
+    },
+    "prop_tu_gold_taels": {
+      "vi": "6 cây vàng gói giấy đỏ xếp hàng. dùng khi nói 6 cây vàng, hơn 800 triệu",
+      "en": "six gold taels in red paper",
+      "vector": true,
+      "src": "google_flow_2712"
+    },
+    "prop_tu_vn30_basket": {
+      "vi": "giỏ mây đầy toà nhà doanh nghiệp tí hon. dùng khi nói quỹ chỉ số, ETF VN30, một giỏ 30 công ty",
+      "en": "rattan basket full of miniature company buildings",
+      "vector": true,
+      "src": "google_flow_2712"
+    },
+    "prop_tu_credit_card_chain": {
+      "vi": "thẻ tín dụng đỏ bị xích vào quả tạ. dùng khi nói nợ thẻ tín dụng lãi cao",
+      "en": "red credit card chained to iron ball",
+      "vector": true,
+      "src": "google_flow_2712"
+    },
+    "prop_tu_passbook_flexible": {
+      "vi": "sổ tiết kiệm xanh mở ra, có khiên và chìa khoá. dùng khi nói quỹ dự phòng, gửi tiết kiệm linh hoạt",
+      "en": "open blue savings passbook with shield and key",
+      "vector": true,
+      "src": "google_flow_2712"
     }
   },
   "cameos": {
@@ -4960,6 +5116,50 @@
     "set_genz_hanoi_towers": {
       "vi": "chung cư cao tầng Hà Nội trong hoàng hôn cam tím, đường cây xanh, xe máy (nhà ngoài tầm với)",
       "src": "google_flow_2312"
+    },
+    "set_tu_family_dinner_1995": {
+      "vi": "gian nhà Việt năm 1995, mâm cơm đồng trên chiếu, bàn thờ góc nhà, ánh vàng tối",
+      "src": "google_flow_2712"
+    },
+    "set_tu_courtyard_dream": {
+      "vi": "sân gạch nhà cũ có giàn hoa giấy, chiếc xe máy đỏ mận đỗ giữa sân, nắng chiều",
+      "src": "google_flow_2712"
+    },
+    "set_tu_nam_dinh_grocery": {
+      "vi": "tiệm tạp hoá nhỏ ở quê có tủ thờ gỗ cũ trong góc",
+      "src": "google_flow_2712"
+    },
+    "set_tu_bien_hoa_living": {
+      "vi": "phòng khách nhà mới nhiều đồ đắt: dàn karaoke, sofa da, bếp mới, ô tô trắng ngoài cửa kính",
+      "src": "google_flow_2712"
+    },
+    "set_tu_thai_binh_kitchen": {
+      "vi": "bếp quê lát gạch đỏ, ấm trà, tủ gỗ cũ có túi ni lông trên nóc",
+      "src": "google_flow_2712"
+    },
+    "set_tu_tet_gathering": {
+      "vi": "bàn tiệc Tết họ hàng: bánh chưng, giò, bia, cành đào",
+      "src": "google_flow_2712"
+    },
+    "set_tu_laundry_shop": {
+      "vi": "tiệm giặt sấy nhỏ cạnh khu trọ sinh viên",
+      "src": "google_flow_2712"
+    },
+    "set_tu_boarding_rows": {
+      "vi": "3 dãy phòng trọ công nhân mái tôn cửa xanh ở Bình Dương, buổi sáng",
+      "src": "google_flow_2712"
+    },
+    "set_tu_kitchen_dawn_study": {
+      "vi": "bàn ăn trong bếp lúc 5 giờ sáng, đèn bàn, chồng 4 cuốn sách, cốc trà",
+      "src": "google_flow_2712"
+    },
+    "set_tu_morning_tea_peace": {
+      "vi": "ban công đầy cây xanh buổi sáng, bàn trà, thành phố yên bình xa xa",
+      "src": "google_flow_2712"
+    },
+    "set_tu_appraisal_office": {
+      "vi": "văn phòng thẩm định giá cũ: tủ hồ sơ, máy tính cũ, con dấu, bản đồ đất",
+      "src": "google_flow_2712"
     }
   }
 }
