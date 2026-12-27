@@ -117,13 +117,13 @@ Chữ trên hình: KỸ NĂNG > BẰNG CẤP · 1 TIẾNG MỖI SÁNG x 2 NĂM =
 
 Lời đọc:
 Kiếm 200 nghìn một giờ mà tự dọn nhà là bạn đang lỗ 120 nghìn mỗi giờ. Đó là món thứ năm: mua lại thời gian. Thuê người dọn nhà khoảng 80 nghìn một giờ, thuê người làm sổ sách, để dành giờ của mình cho việc chỉ mình làm được. Tôi tự làm sổ sách thuế cho văn phòng tới năm 46 tuổi. 9 giờ mỗi tháng, theo giá công của tôi đáng khoảng 9 triệu, chỉ để khỏi trả 2 triệu tiền dịch vụ kế toán. Tôi làm thế suốt 11 năm.
-"Tự làm cho đỡ tốn mà ông?" Không đỡ đâu con. Giờ của con đắt hơn.
+"Tự làm cho đỡ tốn mà ông?" Không đỡ đâu con. Thời gian của con đắt hơn.
 Mua giờ với giá 80, bán lại với giá 200.
-Món thứ sáu là lý do cả video này tồn tại: quỹ dự phòng. Một khoản tiền mặt nhàm chán, rút được ngay, để ở một ngân hàng bạn không dùng để tiêu, không gắn thẻ. Nó không mua tiền lời. Nó mua quyền từ chối: từ chối một hợp đồng ép giá, dám nghỉ một công việc đang bào mòn mình, và không bao giờ phải bán tháo thứ gì chỉ vì kẹt tiền.
+Món thứ sáu là lý do cả video này tồn tại: quỹ dự phòng. Một khoản tiền mặt nhàm chán, rút được ngay, để ở một ngân hàng bạn không dùng để tiêu. Nhớ chỉ gửi tiết kiệm linh hoạt thôi nhé. Mục đích không phải là lấy lãi. Nó mua quyền từ chối: từ chối một hợp đồng ép giá, dám nghỉ một công việc đang bào mòn mình, và không bao giờ phải bán tháo thứ gì chỉ vì kẹt tiền.
 "Quỹ này có sinh lời đâu ông?" Nó không sinh lời. Nó mua quyền nói không.
 Mọi gia tài tôi từng định giá đều có lúc được gom từ một vụ bán tháo của người khác. Ai đó cần tiền gấp, và người có sẵn tiền là người đặt giá. Giá của tự do tính được ngay tối nay: chi phí sống mỗi tháng, nhân với số tháng bạn muốn không ai ép được mình. Tiêu 10 triệu một tháng, muốn yên 6 tháng: 60 triệu. Sáu món nghe thì nhiều, nhưng bước đầu tiên nhỏ hơn bạn nghĩ.
 
-Chữ trên hình: LÀM 200 NGHÌN/GIỜ, THUÊ 80 NGHÌN/GIỜ · 9 GIỜ = 9 TRIỆU ĐỂ TIẾT KIỆM 2 TRIỆU · QUỸ DỰ PHÒNG = QUYỀN NÓI KHÔNG · 10 TRIỆU x 6 THÁNG = 60 TRIỆU
+Chữ trên hình: LÀM 200 NGHÌN/GIỜ, THUÊ 80 NGHÌN/GIỜ · 9 GIỜ = 9 TRIỆU ĐỂ TIẾT KIỆM 2 TRIỆU · QUỸ DỰ PHÒNG = QUYỀN NÓI KHÔNG · GỬI TIẾT KIỆM LINH HOẠT · 10 TRIỆU x 6 THÁNG = 60 TRIỆU
 
 ## Phần 10: 3 việc trước Chủ nhật
 
