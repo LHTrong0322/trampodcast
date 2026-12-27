@@ -18,7 +18,7 @@ Các mục dưới đây chỉ áp dụng cho phiên code có Trọng (sửa cod
   (Trọng 19/12): `QUY-TRINH-CHUNG.md` mục 4 "TỰ SOÁT PROMPT", lệnh `python3 prompt_review.py`.
   Google Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải deep thinking nâng cấp (mục 4 bước 2) rồi mới vẽ.
   Nâng cấp ở prompt, không ở số lần vẽ: Flow mỗi prompt vẽ đúng 1 ảnh (số ảnh mỗi lượt = 1).
-- Cắt Short (Trọng 25/12): bot cố vấn Short `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/playbook.md` (thuật toán,
+- Cắt Short (Trọng 25/12): bot cố vấn Short `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/<kênh>/playbook.md` (thuật toán,
   hành vi người xem, mẫu Short thành công, kết quả kênh). Đọc trọn sổ tay trước khi chọn đoạn; plan `"v": 2` phải qua
   `python short_advisor.py check` 0 LỖI. Chi tiết: `QUY-TRINH-CHUNG.md` Bước 7 "BOT CỐ VẤN SHORT".
 - Video dài (Trọng 25/12): bot cố vấn video dài `long_advisor.py` + sổ tay `scripts/long-advisor/playbook.md` (thuật toán, hành vi

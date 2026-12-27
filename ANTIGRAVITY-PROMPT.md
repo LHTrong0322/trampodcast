@@ -9,7 +9,7 @@ Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (v
 Mọi prompt (vẽ hình, đọc giọng) viết xong phải tự soát và nâng cấp (mục 4 "TỰ SOÁT PROMPT", prompt_review.py) rồi mới gửi.
 Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải deep thinking nâng cấp (mục 4 bước 2) rồi mới vẽ; mỗi prompt
 chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
-Cắt Short: đọc trọn sổ tay bot cố vấn scripts/short-cuts/_co-van/playbook.md, viết plan "v": 2 theo 5 câu hỏi (Bước 7
+Cắt Short: đọc trọn sổ tay bot cố vấn scripts/short-cuts/_co-van/<kênh>/playbook.md, viết plan "v": 2 theo 5 câu hỏi (Bước 7
 "BOT CỐ VẤN SHORT"), chạy python short_advisor.py check cho tới khi 0 LỖI rồi mới cắt.
 Video dài: đọc trọn sổ tay bot cố vấn scripts/long-advisor/playbook.md trước khi viết kịch bản, bảng phân cảnh, tiêu đề + bìa
 (mục 3 "BOT CỐ VẤN VIDEO DÀI"), chạy python3 long_advisor.py check --draft scripts/<ten>-draft.md cho tới khi 0 LỖI rồi mới gửi Trọng,

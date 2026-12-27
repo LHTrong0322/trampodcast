@@ -81,7 +81,7 @@ def plans():
         fht = " ".join(hs)
         thumb = f"scripts/posts/thumbs/{tag}.jpg"
         out.append({
-            "tag": tag, "approved_by": APPROVED, "release": rel, "file": f, "advisor_cut": True,
+            "tag": tag, "approved_by": APPROVED, "release": rel, "file": f, "advisor_cut": True, "channel": "smart-penguin-insights",
             "youtube": {"item": "short1", "publish_at": at.strftime("%Y-%m-%dT%H:%M:%SZ"), "playlist": "Shorts insight",
                         "title": title, "description": desc, "tags": tl, "comment": cmt, "comment_at": cmt_at, "thumb_late": thumb},
             "facebook": {"item": "short1", "publish_unix": int(at.timestamp()), "caption": f"{cap}\n\n{q}\n\n{fht}",

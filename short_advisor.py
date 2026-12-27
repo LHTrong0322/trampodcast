@@ -184,8 +184,33 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
 # ---------------------------------------------------------------- advise: nhờ Gemini chọn đoạn theo 5 câu hỏi
 
 CO_VAN = Path(__file__).resolve().parent / "scripts/short-cuts/_co-van"
-PLAYBOOK = CO_VAN / "playbook.md"          # thuật toán, hành vi người xem, mẫu Short thành công, kết quả kênh
-RESEARCH = CO_VAN / "research.json"        # Short đã xem (không xem lại), kết quả đo của kênh
+
+# Trọng 27/12: "bot cố vấn short nhớ tách biệt từng kênh nha, đừng gộp kênh này với kênh kia dễ nhầm nhé vì nội dung tuỳ quốc gia
+# sẽ khác nhau". Mỗi kênh của Trọng có kho riêng scripts/short-cuts/_co-van/<kênh>/ (sổ tay, Short đã xem, số đo), chỉ research
+# Short cùng thị trường (quốc gia, ngôn ngữ) của kênh đó, chỉ đo Short của chính kênh đó (plan đăng ghi "channel").
+# Ghi chú Short thành công giữ theo từng KÊNH NGUỒN, không trộn mẫu của kênh nguồn này vào kênh nguồn kia.
+CHANNELS = {
+    "smart-penguin-insights": {
+        "name": "Smart Penguin Insights", "market": "VN", "lang": "vi",
+        "queries": [("tỷ phú giàu cỡ nào", 30000), ("bài học làm giàu", 30000), ("tài chính cá nhân người trẻ", 30000),
+                    ("kinh doanh nhỏ vốn ít", 30000), ("đầu tư cho người mới", 30000), ("câu chuyện công ty tỷ đô", 30000),
+                    ("làm giàu từ hai bàn tay trắng", 30000), ("quản lý tiền lương", 30000)],
+    },
+}
+DEFAULT_CHANNEL = "smart-penguin-insights"
+CHANNEL = DEFAULT_CHANNEL
+PLAYBOOK = CO_VAN / CHANNEL / "playbook.md"    # thuật toán, hành vi người xem, mẫu Short thành công, kết quả kênh
+RESEARCH = CO_VAN / CHANNEL / "research.json"  # Short đã xem (không xem lại), kết quả đo của kênh
+
+
+def set_channel(key: str | None) -> str:
+    """Chọn kênh cho mọi bước sau (sổ tay, research, đo). Kênh lạ thì dừng, không đoán."""
+    global CHANNEL, PLAYBOOK, RESEARCH
+    key = key or DEFAULT_CHANNEL
+    if key not in CHANNELS:
+        raise SystemExit(f"Kênh {key} chưa có trong CHANNELS của short_advisor.py: thêm kênh (thị trường, ngôn ngữ, truy vấn) trước")
+    CHANNEL, PLAYBOOK, RESEARCH = key, CO_VAN / key / "playbook.md", CO_VAN / key / "research.json"
+    return key
 
 
 def playbook() -> str:
@@ -332,7 +357,7 @@ def advise(A: list[dict], tag: str, spec: dict | None = None, chapters: str = ""
 POSTS = Path(__file__).resolve().parent / "scripts/posts"
 
 
-def advisor_ids() -> dict[str, str]:
+def advisor_ids(channel: str | None = None) -> dict[str, str]:
     """Short do chính bot cố vấn cắt (plan đăng có "advisor_cut": true) và đã lên YouTube: {mã video: tag}.
     Trọng 26/12: "Bot cố vấn short chỉ hoạt động khi video đầu tiên do bot cố vấn cắt thôi, còn lại những video từ trước thì chưa
     cần vì chưa có data thật kiểm chứng hiệu quả". Nên bot chỉ đo và rút kinh nghiệm từ các Short này, bỏ qua Short cũ."""
@@ -344,6 +369,8 @@ def advisor_ids() -> dict[str, str]:
             plan = json.loads(f.read_text(encoding="utf-8"))
             if not plan.get("advisor_cut") or not str((plan.get("youtube") or {}).get("item", "short")).startswith("short"):
                 continue   # chỉ Short: video dài thuộc bot cố vấn video dài (2 cố vấn độc lập, Trọng 26/12)
+            if plan.get("channel", DEFAULT_CHANNEL) != (channel or CHANNEL):
+                continue   # Short của kênh khác: kênh nào đo kênh nấy (Trọng 27/12)
             st = json.loads(f.with_name(f.stem + ".state.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
@@ -361,10 +388,10 @@ def measure(hours_min: float = 48, hours_max: float = 96, ids: list[str] | None 
     tok = SU._yt_token()
     H = {"Authorization": f"Bearer {tok}"}
     now = datetime.now(timezone.utc)
-    if not ids:   # chỉ Short do bot cắt (advisor_ids); Short cũ chưa phải dữ liệu kiểm chứng bot
-        ids = list(advisor_ids())
-        if not ids:
-            return []
+    mine = advisor_ids()   # chỉ Short do bot cắt cho đúng kênh đang đo; Short cũ, Short kênh khác không tính
+    ids = [i for i in ids if i in mine] if ids else list(mine)
+    if not ids:
+        return []
     vs = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "snippet,statistics,contentDetails,status",
                       "id": ",".join(ids[:50])}, headers=H, timeout=60).json().get("items", [])
     rows = []
@@ -414,14 +441,6 @@ def save_results(rows: list[dict]) -> None:
 
 # ---------------------------------------------------------------- research: tự xem Short thành công rồi đúc kết
 
-QUERIES = [  # xoay vòng 4 truy vấn mỗi lần chạy (search.list tốn 100 đơn vị quota YouTube mỗi lần)
-    ("tỷ phú giàu cỡ nào", "VN", "vi", 30000), ("bài học làm giàu", "VN", "vi", 30000),
-    ("tài chính cá nhân người trẻ", "VN", "vi", 30000), ("kinh doanh nhỏ vốn ít", "VN", "vi", 30000),
-    ("đầu tư cho người mới", "VN", "vi", 30000), ("câu chuyện công ty tỷ đô", "VN", "vi", 30000),
-    ("billionaire story", "US", "en", 300000), ("personal finance tips", "US", "en", 300000),
-    ("investing explained", "US", "en", 300000), ("business story animated", "US", "en", 300000),
-]
-
 WATCH_PROMPT = """Bạn là nhà nghiên cứu Short. Xem kỹ Short này (đã đạt {views} lượt xem, kênh {channel}, tiêu đề "{title}")
 và mổ xẻ vì sao nó giữ người xem. Trả DUY NHẤT JSON, viết tiếng Việt, không dấu gạch dài:
 {{"hook_loi": "nguyên văn câu nói hoặc chữ 2 giây đầu", "hook_hinh": "hình 2 giây đầu có gì, chuyển động gì",
@@ -430,24 +449,25 @@ và mổ xẻ vì sao nó giữ người xem. Trả DUY NHẤT JSON, viết ti�
  "cau_truc": "mở, giữa, chốt diễn ra thế nào", "ket": "kết kiểu gì (vòng lặp, câu chốt, treo phần sau)",
  "chu_tren_hinh": "chữ trên khung, phụ đề: to nhỏ, vị trí, tô màu", "do_dai_giay": 0,
  "vi_sao_thang": "2 đến 3 ý, gắn với thuật toán và hành vi người xem",
- "ap_dung": "1 đến 2 ý kênh Smart Penguin Insights áp dụng được khi CẮT Short từ video dài hoạt hình chim cánh cụt (giọng gốc, không quay mới)"}}"""
+ "ap_dung": "1 đến 2 ý kênh {target} áp dụng được khi CẮT Short từ video dài hoạt hình chim cánh cụt (giọng gốc, không quay mới)"}}"""
 
-SYNTH_PROMPT = """Bạn là bot cố vấn quản trị Short của kênh Smart Penguin Insights. Đây là sổ tay hiện tại:
+SYNTH_PROMPT = """Bạn là bot cố vấn quản trị Short của kênh {name} (thị trường {market}). Hôm nay {today}. Sổ tay hiện tại:
 {playbook}
 
-Ghi chú mới từ các Short thành công vừa xem (JSON):
-{notes}
+Ghi chép các Short thành công đã xem, NHÓM THEO KÊNH NGUỒN (cùng thị trường {market}, JSON):
+{by_source}
 
-Kết quả Short của chính kênh đo sau 48 giờ (stay = tỷ lệ người ở lại sau giây đầu, avg_pct = % xem trung bình):
+Kết quả Short của chính kênh đo sau 48 giờ (chỉ Short do bot cắt; rỗng = chưa có số đo):
 {own}
 
 Viết lại ĐÚNG 2 mục cuối của sổ tay, giữ nguyên tên mục:
 "## 4. Mẫu rút từ Short thành công cùng phân khúc (bot research cập nhật)" và
 "## 5. Kết quả Short của kênh (bot measure cập nhật)".
-Yêu cầu: đúc kết thành NGUYÊN TẮC cụ thể dùng được khi chọn đoạn và cắt (không liệt kê lan man), mỗi nguyên tắc kèm 1 đến 2 ví dụ
-thật (tên kênh, số view) làm bằng chứng; giữ mẫu cũ còn đúng, bỏ mẫu bị dữ liệu mới bác bỏ; mục 5 nói rõ Short nào của kênh
-thắng, thua và vì sao, rút ra 2 đến 4 bài học. Tổng 2 mục dưới 4.500 ký tự, tiếng Việt dễ hiểu, gạch đầu dòng, không dấu gạch dài,
-không bịa số liệu. Trả DUY NHẤT JSON: {{"muc_4_5": "nội dung markdown của 2 mục, bắt đầu bằng ## 4."}}"""
+Luật tách kênh (Trọng 27/12, nội dung tuỳ quốc gia): mục 4 có 2 phần. "### 4a. Theo từng kênh nguồn": mỗi kênh nguồn 1 gạch riêng
+(tên kênh, mẫu của kênh đó, ví dụ có số view), KHÔNG trộn mẫu kênh này vào kênh kia. "### 4b. Nguyên tắc chung": chỉ mẫu lặp lại ở
+từ 2 kênh nguồn khác nhau trở lên, ghi rõ kênh nào. Không dùng ví dụ ngoài thị trường {market}. Mục 5 chỉ nói từ số đo ở trên; rỗng
+thì ghi chưa có số đo, không suy đoán. Ghi ngày đúng hôm nay. Tổng 2 mục dưới 4.500 ký tự, tiếng Việt dễ hiểu, không dấu gạch
+dài, không bịa số liệu. Trả DUY NHẤT JSON: {{"muc_4_5": "nội dung markdown của 2 mục, bắt đầu bằng ## 4."}}"""
 
 
 def _db() -> dict:
@@ -459,17 +479,33 @@ def _save_db(db: dict) -> None:
     RESEARCH.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def same_market(c: dict) -> bool:
+    """Short của kênh nguồn cùng thị trường với kênh đang cố vấn: quốc gia kênh nguồn trùng, hoặc ngôn ngữ trùng và tiêu đề viết
+    đúng chữ của ngôn ngữ đó (Short Hindi, Anh lọt vào kết quả tìm ở Việt Nam thì bỏ). Trọng 27/12: nội dung tuỳ quốc gia."""
+    ch = CHANNELS[CHANNEL]
+    country, lang = (c.get("country") or "").upper(), (c.get("lang") or "").lower()
+    if country and country != ch["market"]:
+        return False
+    if lang and not lang.startswith(ch["lang"]):
+        return False
+    if ch["lang"] == "vi" and not re.search(r"[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]", (c.get("title") or "").lower()):
+        return False   # tiêu đề không có chữ tiếng Việt: không phải Short của thị trường Việt Nam
+    return bool(country or lang or ch["lang"] == "vi")
+
+
 def find_winners(n: int = 6, days: int = 60, tok: str | None = None) -> list[dict]:
     """Tìm Short cùng phân khúc nhiều view (YouTube Data API), chưa xem lần nào."""
     import requests
     import social_upload as SU
     H = {"Authorization": f"Bearer {tok or SU._yt_token()}"}
     seen = _db().get("seen", {})
+    ch = CHANNELS[CHANNEL]
     week = datetime.now(timezone.utc).isocalendar()[1]
-    qs = [QUERIES[(week * 4 + i) % len(QUERIES)] for i in range(4)]
+    qs = [ch["queries"][(week * 4 + i) % len(ch["queries"])] for i in range(4)]
+    region, lang = ch["market"], ch["lang"]
     after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     cands: dict[str, dict] = {}
-    for q, region, lang, min_views in qs:
+    for q, min_views in qs:
         r = requests.get("https://www.googleapis.com/youtube/v3/search", headers=H, timeout=60, params={
             "part": "snippet", "q": q, "type": "video", "videoDuration": "short", "order": "viewCount", "maxResults": 15,
             "publishedAfter": after, "regionCode": region, "relevanceLanguage": lang})
@@ -480,13 +516,22 @@ def find_winners(n: int = 6, days: int = 60, tok: str | None = None) -> list[dic
             continue
         vs = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=H, timeout=60, params={
             "part": "snippet,statistics,contentDetails", "id": ",".join(ids)}).json().get("items", [])
+        cc = {}
+        cids = sorted({v["snippet"]["channelId"] for v in vs})
+        if cids:
+            for c in requests.get("https://www.googleapis.com/youtube/v3/channels", headers=H, timeout=60, params={
+                    "part": "snippet", "id": ",".join(cids)}).json().get("items", []):
+                cc[c["id"]] = c.get("snippet", {}).get("country", "")
         for v in vs:
             m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"]["duration"])
             secs = (int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)) if m else 0
             views = int(v.get("statistics", {}).get("viewCount", 0))
-            if secs <= 180 and views >= min_views:
-                cands[v["id"]] = {"id": v["id"], "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
-                                  "views": views, "seconds": secs, "q": q}
+            sn = v["snippet"]
+            c = {"id": v["id"], "title": sn["title"], "channel": sn["channelTitle"], "channel_id": sn["channelId"],
+                 "country": cc.get(sn["channelId"], ""), "lang": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "",
+                 "views": views, "seconds": secs, "q": q}
+            if secs <= 180 and views >= min_views and same_market(c):
+                cands[v["id"]] = c
     return sorted(cands.values(), key=lambda x: -x["views"])[:n]
 
 
@@ -506,24 +551,39 @@ def research(n: int = 6, watch=None, ask=None, find=None) -> tuple[list[dict], b
     for c in find(n):
         try:
             note = watch(f"https://www.youtube.com/watch?v={c['id']}",
-                         WATCH_PROMPT.format(views=c["views"], channel=c["channel"], title=c["title"]))
+                         WATCH_PROMPT.format(views=c["views"], channel=c["channel"], title=c["title"],
+                                             target=CHANNELS[CHANNEL]["name"]))
         except Exception as ex:
             print(f"   không xem được {c['id']}: {str(ex)[:120]}"); continue
-        note = {**{k: c[k] for k in ("title", "channel", "views", "seconds")}, **(note or {})}
+        note = {**{k: c.get(k, "") for k in ("title", "channel", "channel_id", "country", "views", "seconds")}, **(note or {})}
         notes.append(note)
-        db.setdefault("seen", {})[c["id"]] = {"title": c["title"], "channel": c["channel"], "views": c["views"],
+        db.setdefault("seen", {})[c["id"]] = {"title": c["title"], "channel": c["channel"], "channel_id": c.get("channel_id", ""),
+                                              "country": c.get("country", ""), "views": c["views"],
                                               "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+        db.setdefault("by_source", {}).setdefault(c.get("channel_id") or c["channel"], {"channel": c["channel"], "notes": []})[
+            "notes"].append({k: note.get(k) for k in ("title", "views", "dang_mo", "hook_loi", "nhip", "ket", "vi_sao_thang")})
     _save_db(db)
     mine = advisor_ids()   # mục 5 chỉ dựa trên Short do bot cắt (Trọng 26/12), Short cũ không tính
     own_bot = {k: v for k, v in db.get("own", {}).items() if k in mine}
     if not notes and not own_bot:
         return notes, False
+    ch = CHANNELS[CHANNEL]
     pb = playbook()
-    out = (ask(SYNTH_PROMPT.format(playbook=pb, notes=json.dumps(notes, ensure_ascii=False, indent=1),
+    out = (ask(SYNTH_PROMPT.format(playbook=pb, name=ch["name"], market=ch["market"],
+                                   today=datetime.now(timezone.utc).strftime("%d/%m/%Y"),
+                                   by_source=json.dumps(db.get("by_source", {}), ensure_ascii=False, indent=1),
                                    own=json.dumps(own_bot, ensure_ascii=False, indent=1))) or {}).get("muc_4_5", "")
+    if not own_bot:   # chưa có số đo thật: mục 5 do máy viết, không để model đoán (lần 27/12 model bịa số và bài học)
+        out = out.split("\n## 5.")[0].rstrip() + "\n\n" + section5_empty()
     if not update_playbook(out):
         return notes, False
     return notes, True
+
+
+def section5_empty() -> str:
+    return ("## 5. Kết quả Short của kênh (bot measure cập nhật)\n\n"
+            "Luật Trọng 26/12: chỉ đo và rút kinh nghiệm từ Short do CHÍNH BOT cắt cho kênh này. Chưa có Short nào của bot đủ 48 giờ, "
+            "nên chưa có số đo và chưa có bài học. Không dùng số Short cũ để chấm.")
 
 
 def update_playbook(new45: str) -> bool:
@@ -585,27 +645,35 @@ def main(argv=None) -> int:
     x.add_argument("--shorts", default="out/shorts"); x.add_argument("--covers", default="out/covers"); x.add_argument("--out", default="out/previews")
     x = sp.add_parser("research", help="tự xem Short thành công cùng phân khúc, đúc kết lại sổ tay")
     x.add_argument("--n", type=int, default=6); x.add_argument("--telegram", action="store_true")
+    for x in sp.choices.values():
+        x.add_argument("--channel", help=f"kênh: {', '.join(CHANNELS)} (đo, research để trống = lần lượt từng kênh, tách riêng)")
     a = p.parse_args(argv)
+    chans = [a.channel] if a.channel else list(CHANNELS)
+    set_channel(a.channel)
 
     if a.cmd == "preview":
         return preview(Path(a.shorts), Path(a.covers), Path(a.out))
     if a.cmd == "measure":
-        rows = measure(a.hours_min, a.hours_max if not a.ids else 1e9, a.ids.split(",") if a.ids else None)
-        save_results(rows)
-        msg = report(rows); print(msg)
-        if a.telegram:
-            import insight_publish as PB
-            PB.tg_text(msg)
+        for ck in chans:   # kênh nào đo kênh nấy, ghi vào kho của kênh đó
+            set_channel(ck)
+            rows = measure(a.hours_min, a.hours_max if not a.ids else 1e9, a.ids.split(",") if a.ids else None)
+            save_results(rows)
+            msg = f"[{CHANNELS[ck]['name']}] " + report(rows); print(msg)
+            if a.telegram and rows:
+                import insight_publish as PB
+                PB.tg_text(msg)
         return 0
     if a.cmd == "research":
-        notes, updated = research(a.n)
-        lines = [f"🔎 Bot cố vấn Short đã xem {len(notes)} Short thành công cùng phân khúc"
-                 + (", sổ tay đã cập nhật." if updated else ", sổ tay giữ nguyên.")]
-        lines += [f"• {x['title'][:60]} ({x['channel']}, {x['views']:,} view): {str(x.get('vi_sao_thang', ''))[:140]}" for x in notes]
-        msg = "\n".join(lines); print(msg)
-        if a.telegram:
-            import insight_publish as PB
-            PB.tg_text(msg)
+        for ck in chans:   # mỗi kênh chỉ research Short cùng thị trường của nó
+            set_channel(ck)
+            notes, updated = research(a.n)
+            lines = [f"🔎 Bot cố vấn Short [{CHANNELS[ck]['name']}, thị trường {CHANNELS[ck]['market']}] đã xem {len(notes)} Short "
+                     "thành công" + (", sổ tay của kênh đã cập nhật." if updated else ", sổ tay giữ nguyên.")]
+            lines += [f"• {x['title'][:60]} ({x['channel']}, {x['views']:,} view): {str(x.get('vi_sao_thang', ''))[:140]}" for x in notes]
+            msg = "\n".join(lines); print(msg)
+            if a.telegram:
+                import insight_publish as PB
+                PB.tg_text(msg)
         return 0
     A = json.loads(Path(a.align).read_text(encoding="utf-8"))
     if a.cmd == "check":

@@ -4,7 +4,7 @@ name: Cắt Short từ video dài (short_cut.py)
 #   Bước 1 (chưa có plan): tải video của run, dò mốc câu, in danh sách câu đánh số + chương, lưu scripts/short-cuts/<tag>-align.json.
 #   Bước 2 (có plan): cắt Short + ảnh bìa theo scripts/short-cuts/<tag>.json, gửi Telegram từng Short và ảnh bìa.
 #   25/12 (Trọng duyệt 6 đề xuất): advise=yes và plan trống: bot cố vấn Short (short_advisor.py, đọc sổ tay
-#   scripts/short-cuts/_co-van/playbook.md) chọn đoạn, ghi scripts/short-cuts/<tag>-v2.json để soát; advise=cut thì cắt
+#   scripts/short-cuts/_co-van/<kênh>/playbook.md) chọn đoạn, ghi scripts/short-cuts/<tag>-v2.json để soát; advise=cut thì cắt
 #   luôn plan đó. Plan "v": 2 cắt bố cục fill (hình lấp 70% khung dọc theo rig-spec.json), phụ đề to, câu chốt lên đầu.
 on:
   workflow_dispatch:

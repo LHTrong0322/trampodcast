@@ -11,7 +11,7 @@
 | Dựng hình, nháp, bản chính | Mục 4 + Bước 2b đến 6 (video dài: bảng phân cảnh tay, Bước 2b) + `qc/qc_hinh.md` + `qc/kho_loi.md` |
 | SEO, đặt lịch | Bước 7 |
 | Viết kịch bản, bảng phân cảnh, tiêu đề + bìa VIDEO DÀI | Mục 3 phần "BOT CỐ VẤN VIDEO DÀI" + sổ tay `scripts/long-advisor/playbook.md` (đọc trọn trước khi viết) |
-| Cắt Short | Bước 7 phần "BOT CỐ VẤN SHORT" + sổ tay `scripts/short-cuts/_co-van/playbook.md` (đọc trọn trước khi chọn đoạn) |
+| Cắt Short | Bước 7 phần "BOT CỐ VẤN SHORT" + sổ tay `scripts/short-cuts/_co-van/<kênh>/playbook.md` (đọc trọn trước khi chọn đoạn) |
 | Sửa code | Mục 6, 12 |
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
@@ -505,7 +505,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Máy soát: `long_advisor.py check` thêm GỢI Ý về chữ bìa, tiêu đề lặp chữ bìa, tiêu đề quá 60 ký tự, `pinned_comment`, 2 câu đầu
   mô tả, tên chương. Học thêm video: `long-advisor.yml` mode `postprod`, script = id video cách nhau dấu phẩy.
 - BOT CỐ VẤN SHORT (Trọng duyệt 25/12, cả 6 đề xuất trong bản "Cố vấn cắt Short"; "cố vấn này cần hiểu thuật toán, hành vi user
-  và cách đọc + research những video thành công để đúc kết"): `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/playbook.md`.
+  và cách đọc + research những video thành công để đúc kết"): `short_advisor.py` + sổ tay `scripts/short-cuts/_co-van/<kênh>/playbook.md`.
   Lý do: Short kênh chỉ giữ 35 đến 45% người xem qua 2 giây đầu (Short tốt trên 70%). Short thắng mở bằng nghịch lý có con số;
   Short yếu mở bằng câu cần ngữ cảnh và hình chỉ chiếm khoảng 40% khung dọc.
   - Sổ tay (AI nào cắt Short cũng ĐỌC TRỌN trước khi chọn đoạn): mục 1 thuật toán Shorts, TikTok, Reels; mục 2 hành vi người xem;
@@ -513,7 +513,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
     Mục 4, 5 do bot tự viết lại: `short-advisor.yml` mỗi Chủ nhật 10:00 VN chạy `research` (tìm Short nhiều view cùng phân khúc
     bằng YouTube Data API, Gemini xem thẳng từng Short, đúc kết lại nguyên tắc kèm ví dụ thật), mỗi ngày 9:15 VN chạy `measure`
     (đo Short đăng 48 đến 96 giờ trước: tỷ lệ ở lại sau giây đầu = lượt xem thật / lượt xem, % xem trung bình; dưới 60% thì
-    báo Telegram "xem lại câu mở"). Đã xem lưu ở `scripts/short-cuts/_co-van/research.json`.
+    báo Telegram "xem lại câu mở"). Đã xem lưu ở `scripts/short-cuts/_co-van/<kênh>/research.json`.
     CHỈ SHORT DO BOT CẮT (Trọng 26/12: "Bot cố vấn short chỉ hoạt động khi video đầu tiên do bot cố vấn cắt thôi, còn lại những
     video từ trước thì chưa cần vì chưa có data thật kiểm chứng hiệu quả"): plan đăng của Short do bot cắt ghi `"advisor_cut": true`;
     `measure` và mục 5 sổ tay chỉ tính các Short này, không chấm hay rút luật từ Short cũ. Bộ đầu tiên: 7 Short Anthropic + bà Ba
@@ -523,6 +523,14 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
     (`long_advisor.py`, kho `scripts/long-advisor/`) chỉ học từ video dài. Không bot nào đọc sổ tay, số đo hay bài học của bot kia,
     không import nhau. Đường ống gọi Gemini dùng chung ở `advisor_gemini.py` (không giữ dữ liệu). `measure` của bot Short chỉ đo
     plan đăng có `youtube.item` là Short. Test chặn: `tests/test_advisor_tach_biet.py` (chung 2 bot), `tests/test_advisor_isolation.py` (phần Short).
+  - TÁCH TỪNG KÊNH (Trọng 27/12: "bot cố vấn short nhớ tách biệt từng kênh nha, đừng gộp kênh này với kênh kia dễ nhầm nhé vì
+    nội dung tuỳ quốc gia sẽ khác nhau"): mỗi kênh của Trọng khai trong `CHANNELS` của `short_advisor.py` (tên, thị trường, ngôn
+    ngữ, truy vấn research) và có kho riêng `scripts/short-cuts/_co-van/<kênh>/` (sổ tay, Short đã xem, số đo). Hiện có 1 kênh:
+    `smart-penguin-insights` (Việt Nam, tiếng Việt). Research của kênh chỉ nhận Short cùng thị trường (kênh nguồn cùng quốc gia,
+    tiêu đề đúng ngôn ngữ; Short Ấn Độ, Mỹ bị loại) và ghi theo TỪNG KÊNH NGUỒN (`by_source`), mục 4 sổ tay chia "4a theo từng kênh
+    nguồn" và "4b nguyên tắc chung" (chỉ mẫu lặp lại ở từ 2 kênh nguồn). Plan đăng Short ghi `"channel"`; `measure` chỉ đo Short
+    của đúng kênh. Chưa có số đo thì mục 5 do máy viết "chưa có số đo", không để model đoán. Lệnh: `--channel <kênh>` (để trống thì
+    đo, research lần lượt từng kênh, mỗi kênh một báo cáo). Thêm kênh mới: thêm vào `CHANNELS` trước, kênh lạ thì máy dừng.
   - 5 câu hỏi chọn đoạn (thiếu 1 là bỏ): (1) câu đầu tự đứng được; (2) câu đầu có con số, nghịch lý hoặc câu hỏi; (3) đủ mở, giữa,
     chốt; (4) hình 2 giây đầu có nhân vật, không mở trên bảng chữ, thẻ chương; (5) người mới hiểu được. Thường 4 đến 6 Short
     mỗi video dài 15 phút (tối đa 7).
@@ -692,7 +700,7 @@ Luật trong repo THẮNG thói quen và công cụ mặc định của bạn (v
 Mọi prompt (vẽ hình, đọc giọng) viết xong phải tự soát và nâng cấp (mục 4 "TỰ SOÁT PROMPT", prompt_review.py) rồi mới gửi.
 Flow: MỌI prompt vẽ (không riêng penguin) viết lần đầu xong phải deep thinking nâng cấp (mục 4 bước 2) rồi mới vẽ; mỗi prompt
 chỉ vẽ ĐÚNG 1 ảnh (chỉnh số ảnh mỗi lượt về 1), không vẽ đôi để so, để không hết credit Flow.
-Cắt Short: đọc trọn sổ tay bot cố vấn scripts/short-cuts/_co-van/playbook.md, viết plan "v": 2 theo 5 câu hỏi (Bước 7
+Cắt Short: đọc trọn sổ tay bot cố vấn scripts/short-cuts/_co-van/<kênh>/playbook.md, viết plan "v": 2 theo 5 câu hỏi (Bước 7
 "BOT CỐ VẤN SHORT"), chạy python short_advisor.py check cho tới khi 0 LỖI rồi mới cắt.
 Trả lời tiếng Việt. Báo tôi các việc đang dở trong PHOI-HOP.md trước khi làm tiếp.
 

@@ -42,21 +42,17 @@ khung điện thoại (phone_preview.py) trước khi gửi Trọng.
 
 ## 4. Mẫu rút từ Short thành công cùng phân khúc (bot research cập nhật)
 
-Cập nhật 20/01/2027 từ phân tích 6 Short tài chính/kể chuyện (6 triệu đến 19 triệu view):
+Làm lại từ đầu 27/12/2026 theo luật tách kênh của Trọng ("bot cố vấn short nhớ tách biệt từng kênh nha, đừng gộp kênh này với kênh
+kia dễ nhầm nhé vì nội dung tuỳ quốc gia sẽ khác nhau"). Bản trước rút mẫu từ Short Ấn Độ, Mỹ (tiếng Hindi, tiếng Anh) nên đã bỏ.
+Từ nay sổ tay này chỉ nhận Short của thị trường Việt Nam, ghi theo từng kênh nguồn.
 
-*   Nguyên tắc 1: Hook thị giác bằng kết quả nghịch lý hoặc con số sốc. Đưa ngay cảnh kết quả lên đầu để kích thích tò mò. Ví dụ: Cảnh cầm bạc lấy từ rác (Open Pot 2D, 7.3M view) hoặc xe hàng bán lúc nửa đêm (Rupaiya Tales, 6.6M view). Áp dụng: Đưa cảnh chim cánh cụt nhận túi tiền lớn hoặc bảng lương gây sốc lên 2 giây đầu.
-*   Nguyên tắc 2: Cấu trúc so sánh nhị phân hoặc chọn phe. Chia đôi thế giới thành hai lựa chọn đối lập để người xem tự thấy mình trong đó. Ví dụ: "Job vs Business" (ThoughtShine, 19.5M view). Áp dụng: Cắt đoạn đối thoại giữa một con chim cánh cụt tiết kiệm cực đoan và một con đầu tư mạo hiểm.
-*   Nguyên tắc 3: Nhịp dựng dồn dập (1 đến 2 giây/cảnh). Không để một khung hình tĩnh quá lâu, phải dùng đồ họa, biểu đồ hoặc zoom in/out liên tục. Ví dụ: CA Sakchi Jain (13.6M view) đổi cảnh và hiện icon app liên tục. Áp dụng: Khi chim cánh cụt giải thích khái niệm tài chính, phải hiện icon tiền, mũi tên, bảng biểu chạy theo lời nói.
-*   Nguyên tắc 4: Xác thực bằng clip thực tế hoặc bảng tính chi tiết ở cuối. Để tăng uy tín cho hoạt hình, hãy chèn bằng chứng thực tế. Ví dụ: Chèn clip thật người lái tàu (Animated Aryu, 10.3M view) hoặc bảng tính lợi nhuận chi tiết (Open Pot 2D). Áp dụng: Cuối Short về cổ phiếu, hãy chèn một bảng thống kê thật của thị trường Việt Nam.
-*   Nguyên tắc 5: Đánh vào tâm lý FOMO và giá trị tình bạn/gia đình. Lời dẫn thường bắt đầu bằng "Tưởng tượng nếu bạn..." hoặc "Gửi cái này cho bạn thân". Ví dụ: Fintech Neeraj (8.8M view). Áp dụng: Sử dụng lời thoại "Nếu bạn và bạn thân cùng đầu tư 10 triệu..." để tăng lượt chia sẻ.
+### 4a. Theo từng kênh nguồn
+(Chưa có. Lần research tới bot chỉ xem Short Việt Nam.)
+
+### 4b. Nguyên tắc chung
+(Chỉ ghi mẫu lặp lại ở từ 2 kênh nguồn Việt Nam trở lên.)
 
 ## 5. Kết quả Short của kênh (bot measure cập nhật)
 
-Dữ liệu đo lường đến ngày 20/01/2027:
-
-*   Trạng thái: 7 Short đầu tiên do bot cắt (advisor_cut: true) từ bộ Anthropic và bà Ba hiện đang trong giai đoạn đo lường 48 giờ. Chưa có số liệu cụ thể về tỷ lệ giữ chân (stay) và xem trung bình (avg_pct).
-*   Đối soát dữ liệu cũ: Các Short trước khi có bot chỉ đạt 34% đến 45% người xem ở lại sau giây đầu. Đây là mức báo động đỏ (dưới chuẩn 70% của các kênh triệu view).
-*   Bài học rút ra từ giai đoạn chuyển giao:
-    1. Lỗi nặng nhất là Hook quá chậm, lời dẫn mang tính dẫn nhập ("Chào các bạn", "Hôm nay chúng ta nói về...") khiến người xem vuốt đi ngay lập tức. Cần sửa ngay theo nguyên tắc 1 của mục 4.
-    2. Hình ảnh hoạt hình nếu để khung hình tĩnh quá 3 giây sẽ bị thuật toán đánh giá là nội dung chất lượng thấp. Phải ép nhịp dựng xuống dưới 2 giây/cảnh.
-    3. Thiếu tiêu đề cố định trên khung hình làm giảm tỷ lệ click từ kệ Shorts. Cần áp dụng tiêu đề nền vàng chữ đen cố định ở đỉnh khung hình như mẫu thành công của Animated Aryu.
+Luật Trọng 26/12: chỉ đo và rút kinh nghiệm từ Short do CHÍNH BOT cắt cho kênh này. Chưa có Short nào của bot đủ 48 giờ, nên chưa
+có số đo và chưa có bài học. Không dùng số Short cũ để chấm. Bộ đầu tiên: 7 Short (Anthropic 4, bà Ba 3) đăng 12 đến 16/01/2027.
