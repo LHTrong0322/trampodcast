@@ -1,11 +1,11 @@
 {
  "tag": "nvidia-1412-s04",
- "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 04 ngày 02/01 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 18:00 2026-12-29 | Trọng 27/12 (VN): thứ 3, 5, 7 đăng 1 Short, các ngày còn lại 2 Short; lịch mới 12:00 28/12/2026",
+ "approved_by": "Trọng 16/12 (VN): đặt lịch 7 Short Nvidia 18:00 mỗi ngày trống, Short 04 ngày 02/01 | Trọng 23/12 (VN): 1 Short/ngày trong 7 ngày, xen kẽ chủ đề; dời sang 18:00 2026-12-29 | Trọng 27/12 (VN): thứ 3, 5, 7 đăng 1 Short, các ngày còn lại 2 Short; lịch mới 12:00 28/12/2026 | Trọng 27/12 (VN): Short không được lên trước video dài của nó; dời sang 18:00 27/12/2026",
  "release": "shorts-nvidia-pudgy-1412",
  "file": "nvda-short-04-tu-co-toilet-den-nvidia-9x16.mp4",
  "youtube": {
   "item": "short1",
-  "publish_at": "2026-12-28T05:00:00Z",
+  "publish_at": "2026-12-27T11:00:00Z",
   "playlist": "Shorts insight",
   "title": "Từ cậu bé cọ toilet đến CEO đế chế chip AI Nvidia #Shorts",
   "description": "Cậu bé cọ nhà vệ sinh ở trường nội trú, rồi đi rửa bát ở quán Denny's.\nNhiều năm sau, cũng trên một bàn ăn Denny's, cậu lập ra Nvidia.\nChi tiết nào làm bạn nể nhất?\n\n#Shorts #kinhdoanh #nvidia",
@@ -24,16 +24,16 @@
    "kiến thức tài chính"
   ],
   "comment": "Chi tiết nào trong hành trình của Jensen Huang làm bạn ấn tượng nhất? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2026-12-28T05:05:00Z",
+  "comment_at": "2026-12-27T11:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s04.jpg",
   "update_seo": true
  },
  "facebook": {
   "item": "short1",
-  "publish_unix": 1798434000,
+  "publish_unix": 1798358400,
   "caption": "Từng cọ nhà vệ sinh ở trường nội trú và rửa bát quán Denny's, Jensen Huang khởi nghiệp Nvidia với 40 nghìn đô tiền ăn trưa 🐧 Mục tiêu từ ngày đầu: khiến cả ngành phải ghen tị.\n\nChi tiết nào trong hành trình của Jensen Huang làm bạn ấn tượng nhất? Comment cho mình biết nhé 👇\n\n#jensenhuang #tuduylamgiau #taichinhcanhan",
   "comment": "Chi tiết nào trong hành trình của Jensen Huang làm bạn ấn tượng nhất? Comment cho mình biết nhé 👇\n🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 https://t.me/SmartPanda0322",
-  "comment_at": "2026-12-28T05:05:00Z",
+  "comment_at": "2026-12-27T08:05:00Z",
   "thumb_late": "scripts/posts/thumbs/nvidia-1412-s04.jpg"
  },
  "tiktok": {
