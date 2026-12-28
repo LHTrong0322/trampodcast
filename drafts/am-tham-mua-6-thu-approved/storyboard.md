@@ -333,7 +333,7 @@
 **#111** (scene, set_tu_laundry_shop): Vì nó không đủ sang để khoe. Chẳng ai muốn chụp ảnh Tết bên cạnh cái máy giặt.
 - nhân vật: ong_tu_appraiser_moss · đồ vật: không · chữ: Không đủ sang để khoe | Ai chụp ảnh Tết với máy giặt?
 
-**#112** (scene, set_tu_boarding_rows): Chủ của chúng chẳng bao giờ trông ấn tượng. Khách hàng vững vàng nhất tôi từng thẩm định là một bác ở Bình Dương có 3 dãy trọ, 46 phòng, sáng nào cũng chạy chiếc xe máy cũ đi thu tiền điện nước, cả đời chưa từng được mời dự một buổi hội thảo doanh nhân nào.
+**#112** (scene, set_tu_boarding_rows): Chủ của chúng chẳng bao giờ trông ấn tượng. Khách hàng vững vàng nhất tôi từng thẩm định là một bác ở Bình Dương có 3 dãy trọ, 46 phòng. Sáng nào bác cũng chạy chiếc xe máy cũ đi thu tiền điện nước, cả đời chưa từng được mời dự một buổi hội thảo doanh nhân nào.
 - nhân vật: bac_chu_tro_sky · đồ vật: không · chữ: Bình Dương: 3 dãy trọ, 46 phòng | Chưa từng dự hội thảo doanh nhân
 
 **#113** (board, bảng giấy): Mua thứ không chụp ảnh được. Còn món tiếp theo, lần đầu mua bạn sẽ thấy rất sai.
