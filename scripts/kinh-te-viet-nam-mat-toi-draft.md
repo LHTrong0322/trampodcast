@@ -7,6 +7,7 @@
 - Người kể: giọng chính của kênh (Cánh cụt Giáo sư), ngôi "mình"
 - Thoại chen: Cánh cụt nhỏ (ngây thơ) hỏi, Cánh cụt Giáo sư đáp 1 câu gọn
 - Độ dài: khoảng 1.900 chữ lời đọc, khoảng 10 đến 11 phút (giọng 3,1 chữ mỗi giây)
+- Bản 2 (28/12): gọt lại từng câu theo lời anh dặn
 - Trạng thái: CHỜ "ok kịch bản"
 
 ## Tiêu đề
@@ -19,90 +20,90 @@ B. Mặt tối sau cú bùng nổ kinh tế Việt Nam
 ## Hook + lời hứa
 
 Lời đọc:
-Ai cũng nói Việt Nam là Trung Quốc tiếp theo: năm 2025 tăng 8%, trong khi nhiều nền kinh tế lớn chật vật lắm mới tăng nổi 2 đến 3%. 10 tháng đầu năm 2026, xuất nhập khẩu vượt 1.000 tỷ đô. Nhưng cứ 5 đô hàng Made in Vietnam rời cảng, thì 4 đô do doanh nghiệp nước ngoài xuất đi. Tăng trưởng chỉ cho biết bao nhiêu tiền chảy qua đất nước, không cho biết bao nhiêu tiền ở lại. Hết video này, bạn sẽ thấy 5 vết nứt nằm bên dưới cú bùng nổ ấy, và vì sao 5 năm tới mới là bài kiểm tra thật, cho cả nền kinh tế lẫn túi tiền của chính bạn.
+Cứ 5 đô hàng Made in Vietnam rời cảng, thì 4 đô do doanh nghiệp nước ngoài đứng tên. Nghe lạ, vì ai cũng nói Việt Nam là Trung Quốc tiếp theo. Năm 2025, kinh tế tăng 8%, trong lúc nhiều nước lớn chật vật mới được 2 đến 3%. 10 tháng đầu 2026, xuất nhập khẩu vượt 1.000 tỷ đô. Nhưng tăng trưởng giống dòng nước chảy qua nhà: nó cho biết nước chảy mạnh cỡ nào, chứ không cho biết bao nhiêu nước ở lại trong lu. Hết video này, bạn sẽ thấy 5 vết nứt nằm dưới cú bùng nổ ấy, và vì sao 5 năm tới mới là bài kiểm tra thật, cho cả đất nước lẫn túi tiền của chính bạn.
 
-Chữ trên hình: TĂNG 8% · 1.000 TỶ ĐÔ TRONG 10 THÁNG · 5 ĐÔ XUẤT KHẨU, 4 ĐÔ LÀ CỦA NƯỚC NGOÀI
+Chữ trên hình: TĂNG 8% · 1.000 TỶ ĐÔ TRONG 10 THÁNG · 5 ĐÔ XUẤT KHẨU, 4 ĐÔ DO NƯỚC NGOÀI ĐỨNG TÊN
 
 ## Mở đầu
 
 Lời đọc:
-Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Và vết nứt đầu tiên đang nằm ngay trong túi quần bạn.
+Chào mừng mọi người đã quay trở lại với Smart Penguin Insights. Và vết nứt đầu tiên đang nằm ngay trong túi quần của bạn.
 
 ## Phần 1: Nhà máy cho thuê
 
 Lời đọc:
-Nếu bạn đang cầm một chiếc điện thoại Samsung, rất có thể nó được lắp ráp ở Bắc Ninh hoặc Thái Nguyên. Nhìn dòng chữ Made in Vietnam, ai cũng dễ nghĩ: một công ty Việt làm ra nó, giữ lại tiền lời, rồi dùng số tiền đó xây đất nước. Thực tế không phải vậy.
-Năm 2026, doanh nghiệp có vốn nước ngoài, gọi tắt là FDI, chiếm khoảng 80% kim ngạch xuất khẩu của Việt Nam. Nghe lại lần nữa: cứ 5 đô hàng rời cảng, 4 đô thuộc về công ty Hàn Quốc, Singapore, Nhật Bản hay Trung Quốc. Riêng Samsung, một tập đoàn Hàn Quốc, mấy năm gần đây đã chiếm khoảng 14 đến 15% xuất khẩu của cả nước. Một công ty, gần một phần bảy xuất khẩu quốc gia.
-"Vậy là mình đang cho thuê nhà máy hả anh?" Gần đúng: mình cho thuê đất và sức lao động, họ mang công nghệ vào lắp ráp.
-Phải công bằng: những nhà máy ấy đã kéo rất nhiều người rời ruộng đồng, có lương tháng đều đặn. Đó là điều tốt. Nhưng với hàng công nghệ cao như điện thoại và linh kiện điện tử, chỉ khoảng 10 đến 20% giá trị thật sự được tạo ra ở Việt Nam. 80 đến 90% còn lại, gồm công nghệ, thiết kế, bản quyền và phần lời béo nhất, bay về Seoul, Tokyo, Thâm Quyến.
-"Giá trị tạo ra ở mình là sao ạ?" Là phần tiền sinh ra trên đất mình, sau khi trừ tiền mua linh kiện từ nước ngoài.
-Chừng nào doanh nghiệp Việt chưa tự làm được hàng công nghệ cao, mình vẫn đứng ở khâu được trả thấp nhất của cả dây chuyền. Mà muốn lắp ráp, trước hết phải có linh kiện. Vậy linh kiện ấy đến từ đâu? Câu trả lời mới là chỗ trớ trêu nhất.
+Nếu bạn đang cầm một chiếc Samsung, rất có thể nó vừa đi ra từ một nhà máy ở Bắc Ninh hoặc Thái Nguyên. Thấy dòng chữ Made in Vietnam, ai cũng dễ nghĩ: công ty Việt làm ra, tiền lời ở lại, rồi quay về xây đất nước. Không phải vậy.
+Năm 2026, doanh nghiệp có vốn nước ngoài, gọi tắt là FDI, chiếm khoảng 80% kim ngạch xuất khẩu. Cứ 5 đô hàng rời cảng, 4 đô mang tên một công ty Hàn Quốc, Singapore, Nhật Bản hay Trung Quốc. Riêng Samsung, mấy năm gần đây, đã gánh khoảng 14 đến 15% xuất khẩu cả nước. Một công ty, gần một phần bảy xuất khẩu của một quốc gia hơn 100 triệu dân.
+"Vậy là mình đang cho thuê nhà máy hả anh?" Gần đúng. Mình cho thuê đất và đôi tay, họ mang công nghệ vào lắp ráp.
+Phải công bằng: những nhà máy ấy đã đưa rất nhiều người rời ruộng đồng, có đồng lương đều mỗi tháng. Đó là thật, và là điều tốt. Nhưng nhìn kỹ chiếc điện thoại: chỉ khoảng 10 đến 20% giá trị của nó được tạo ra ở Việt Nam. 80 đến 90% còn lại là công nghệ, thiết kế, bản quyền và phần lời béo nhất. Phần đó bay về Seoul, Tokyo, Thâm Quyến.
+"Giá trị tạo ra ở mình là sao ạ?" Là phần tiền thật sự sinh ra trên đất mình, sau khi trừ hết tiền mua linh kiện ngoại.
+Chừng nào doanh nghiệp Việt chưa tự làm ra hàng công nghệ cao, mình vẫn đứng ở khâu được trả rẻ nhất của cả dây chuyền. Mà muốn lắp, trước hết phải có linh kiện. Vậy linh kiện ấy từ đâu tới? Câu trả lời mới là chỗ trớ trêu nhất.
 
 Chữ trên hình: MADE IN VIETNAM · FDI ≈ 80% XUẤT KHẨU · SAMSUNG ≈ 14 ĐẾN 15% · Ở LẠI VIỆT NAM: 10 ĐẾN 20% GIÁ TRỊ · BAY VỀ SEOUL, TOKYO, THÂM QUYẾN
 
 ## Phần 2: Người đứng giữa hai ông lớn
 
 Lời đọc:
-Trong 10 tháng, Việt Nam kiếm từ Mỹ 140 tỷ đô thặng dư, rồi trả lại gần như trọn số đó cho Trung Quốc. Ai cũng gọi Việt Nam là người thắng lớn của chiến lược China Plus One, tức các công ty dời bớt nhà máy khỏi Trung Quốc để né chiến tranh thương mại. Nhưng trớ trêu ở chỗ: Việt Nam không thay thế Trung Quốc. Việt Nam cần Trung Quốc để máy chạy được.
-Chỉ 9 tháng đầu năm 2026, mình nhập 187 tỷ đô hàng từ Trung Quốc. Tính cả 10 tháng, mình xuất siêu sang Mỹ 140 tỷ đô, nhưng nhập siêu từ Trung Quốc gần 135 tỷ đô. Hai con số gần như soi gương nhau.
+Trong 10 tháng, Việt Nam kiếm từ Mỹ 140 tỷ đô thặng dư, rồi trả lại gần trọn số đó cho Trung Quốc. Ai cũng gọi Việt Nam là người thắng lớn của China Plus One, tức chiến lược các công ty dời bớt nhà máy khỏi Trung Quốc để né thương chiến. Nhưng trớ trêu ở chỗ: Việt Nam không thay được Trung Quốc. Việt Nam cần Trung Quốc thì máy mới chạy.
+Chỉ 9 tháng đầu 2026, mình nhập 187 tỷ đô hàng từ Trung Quốc. Cả 10 tháng, mình xuất siêu sang Mỹ 140 tỷ đô, rồi nhập siêu từ Trung Quốc gần 135 tỷ đô. Hai con số gần như soi gương nhau: tiền vào cửa trước, lại ra cửa sau.
 "Xuất siêu là gì ạ?" Là bán cho người ta nhiều hơn mua của người ta. Nhập siêu thì ngược lại.
-Dòng chảy thế này: linh kiện, nguyên liệu, máy móc rời Trung Quốc, qua biên giới vào Việt Nam, lắp thành hàng trong nhà máy, rồi lên tàu sang Mỹ. Giới kinh tế gọi đây là nền kinh tế trung chuyển, connector economy. Vì sao nguy hiểm? Vì mình đứng kẹt giữa hai siêu cường. Trung Quốc chậm lại hay siết linh kiện, nhà máy ở đây đứng máy. Còn Mỹ bắt đầu nhận ra nhiều món hàng Việt thực chất là linh kiện Trung Quốc khoác áo mới, và thuế quan nhắm thẳng vào mình. Cuối năm 2026, Việt Nam phải đàm phán rất vất vả, đồng ý giảm thuế cho hàng công nghiệp Mỹ, chỉ để giữ được cửa vào túi tiền người tiêu dùng Mỹ.
-Khi cả nền kinh tế sống nhờ vai người đứng giữa hai đối thủ, mình không nắm được nhiều quyền với tương lai của chính mình. Nhưng nhà máy và cảng biển mới là phần nổi. Phần đáng lo hơn nằm trong két ngân hàng.
+Hình dung một chuyến hàng: linh kiện, nguyên liệu, máy móc rời Trung Quốc, qua biên giới vào Việt Nam, thành sản phẩm trong nhà máy, rồi lên tàu sang Mỹ. Giới kinh tế gọi đây là nền kinh tế trung chuyển, connector economy. Nguy ở đâu? Ở chỗ mình đứng kẹt giữa hai siêu cường. Trung Quốc chậm lại hay siết linh kiện, nhà máy ở đây đứng máy. Còn Mỹ đã bắt đầu nhìn ra nhiều món hàng Việt thực chất là linh kiện Trung Quốc khoác áo mới, và thuế quan chĩa thẳng vào mình. Cuối 2026, Việt Nam phải ngồi đàm phán rất vất vả, chấp nhận giảm thuế cho hàng công nghiệp Mỹ, chỉ để giữ cánh cửa vào túi tiền người tiêu dùng Mỹ.
+Làm người đứng giữa hai đối thủ, mình khó tự cầm lái tương lai của chính mình. Nhưng nhà máy và bến cảng mới là phần nổi. Phần chìm đáng lo hơn nằm trong két ngân hàng.
 
 Chữ trên hình: CHINA PLUS ONE · NHẬP TỪ TRUNG QUỐC: 187 TỶ ĐÔ / 9 THÁNG · VỚI MỸ: +140 TỶ ĐÔ · VỚI TRUNG QUỐC: -135 TỶ ĐÔ · CONNECTOR ECONOMY · KẸT GIỮA 2 SIÊU CƯỜNG
 
 ## Phần 3: Nghiện vốn vay
 
 Lời đọc:
-Để tăng 7 đến 8% mỗi năm, một nền kinh tế cần rất, rất nhiều tiền. Tiền làm cao tốc, nhà máy điện, chung cư, mở doanh nghiệp mới. Ở các nền kinh tế trưởng thành, doanh nghiệp huy động qua thị trường chứng khoán hoặc phát hành trái phiếu. Ở Việt Nam, hai thị trường đó còn khá nhỏ, nên gần như ai cũng trông cả vào một chỗ: vay ngân hàng.
-Năm 2026, Ngân hàng Nhà nước đặt mục tiêu tăng trưởng tín dụng khoảng 15% để giữ cho cỗ máy chạy, đồng thời cố ghìm dòng vay bất động sản rủi ro.
+Muốn tăng 7 đến 8% mỗi năm, một nền kinh tế phải có rất, rất nhiều tiền. Tiền làm cao tốc, nhà máy điện, chung cư, tiền mở công ty mới. Ở các nước phát triển, doanh nghiệp gọi vốn qua chứng khoán hoặc phát hành trái phiếu. Ở Việt Nam, hai thị trường đó còn nhỏ, nên gần như ai cũng gõ cùng một cánh cửa: ngân hàng.
+Năm 2026, Ngân hàng Nhà nước đặt mục tiêu tăng trưởng tín dụng khoảng 15% để cỗ máy không chững lại, đồng thời cố ghìm dòng vay bất động sản rủi ro.
 "Tăng trưởng tín dụng là gì ạ?" Là tổng tiền ngân hàng cho vay ra tăng thêm bao nhiêu phần trăm.
-Đây là bài toán đi trên dây. Bơm tiền dễ quá, người ta vay để lướt sóng đất, đổ vào dự án rủi ro, lạm phát nhích lên, năm 2026 dự kiến khoảng 4%, và nợ xấu bắt đầu chất đống. Siết lại quá, doanh nghiệp trong nước nghẹt thở, người dân thắt chặt chi tiêu. Trong khi đó, Nhà nước còn muốn chi rất mạnh cho hạ tầng, nên gần đây đã phát hành trái phiếu chính phủ ở mức kỷ lục.
-Thêm một tấm đệm mỏng nữa: dự trữ ngoại hối chỉ đủ khoảng 2,4 tháng nhập khẩu, trong khi giới kinh tế thường muốn ít nhất 3 tháng để yên tâm khi thế giới có khủng hoảng.
-"Dự trữ ngoại hối để làm gì vậy anh?" Là quỹ dự phòng bằng đô của cả nước, để vẫn trả được tiền hàng nhập khi có biến.
-Tức là về tài chính, mình không còn nhiều chỗ cho sai sót. Nhưng có một thứ không bao giờ hiện lên trên biểu đồ GDP lấp lánh: người bình thường đang sống ra sao.
+Đây là bài toán đi trên dây. Nới tay quá, người ta vay để lướt sóng đất, đổ tiền vào dự án rủi ro, lạm phát nhích lên, năm 2026 dự kiến khoảng 4%, và nợ xấu bắt đầu chất đống. Siết tay quá, doanh nghiệp trong nước nghẹt thở, người dân thắt lưng buộc bụng. Cùng lúc đó, Nhà nước lại muốn chi thật mạnh cho hạ tầng, nên vừa phát hành trái phiếu chính phủ ở mức kỷ lục.
+Và tấm đệm cuối cùng thì mỏng: dự trữ ngoại hối chỉ đủ khoảng 2,4 tháng nhập khẩu. Giới kinh tế thường muốn ít nhất 3 tháng mới yên tâm khi thế giới chao đảo.
+"Dự trữ ngoại hối để làm gì vậy anh?" Là quỹ dự phòng bằng đô của cả nước, để lỡ thế giới có khủng hoảng vẫn trả được tiền hàng nhập.
+Nói cách khác, về tài chính, mình không có nhiều chỗ để sai. Nhưng có một thứ không bao giờ hiện lên trên biểu đồ GDP lấp lánh: người bình thường đang sống ra sao.
 
-Chữ trên hình: GẦN NHƯ CHỈ CÓ 1 NGUỒN: VAY NGÂN HÀNG · TÍN DỤNG +15% (MỤC TIÊU 2026) · LẠM PHÁT ≈ 4% · TRÁI PHIẾU CHÍNH PHỦ KỶ LỤC · DỰ TRỮ 2,4 THÁNG < 3 THÁNG AN TOÀN
+Chữ trên hình: GẦN NHƯ CHỈ 1 CÁNH CỬA: NGÂN HÀNG · TÍN DỤNG +15% (MỤC TIÊU 2026) · LẠM PHÁT ≈ 4% · TRÁI PHIẾU CHÍNH PHỦ KỶ LỤC · DỰ TRỮ 2,4 THÁNG < 3 THÁNG AN TOÀN
 
 ## Phần 4: Người dân phía sau con số
 
 Lời đọc:
-Cứ 10 người Việt đi làm, thì khoảng 6 người không có hợp đồng, không có bảo hiểm xã hội. Vì mọi ánh đèn đều chiếu vào nhà máy FDI và con số xuất khẩu, nền kinh tế trong nước đang bị ép. Có ba thực tế ngay dưới mặt đất.
-Thứ nhất, chi tiêu hằng ngày yếu hơn kỳ vọng. Giá cả leo thang, vay khó hơn, nên các gia đình Việt chi tiêu dè dặt hơn. Một nền kinh tế lớn lên chủ yếu vì người Mỹ mua hàng của mình, còn chính người dân mình không mua bao nhiêu, là đang xây nhà trên nền đất yếu.
-Thứ hai, chính là con số lúc nãy: năm 2026 vẫn có khoảng 62% người lao động làm việc phi chính thức.
-"Phi chính thức là sao ạ?" Là đi làm không hợp đồng, không bảo hiểm, nghỉ ngày nào mất thu nhập ngày đó.
-Không hợp đồng, không lương hưu chắc chắn, không lưới an toàn. Và chỉ khoảng 3% lực lượng lao động làm trong lõi kinh tế số. Mình rất thích nói Việt Nam sẽ thành trung tâm công nghệ, nhưng phần lớn mọi người vẫn đang làm những việc truyền thống, thu nhập thấp.
-Thứ ba, và đây là chuyện của cả mấy chục năm tới: Việt Nam đang già trước khi kịp giàu. Năm 2026, mức sinh chỉ còn 1,9 con mỗi phụ nữ, thấp nhất trong 65 năm. Vì sao quan trọng? Vì món hàng hấp dẫn nhất Việt Nam chào bán cho thế giới xưa nay là lực lượng lao động trẻ, rẻ, khoẻ. Dân số già đi trước khi mình xây xong các ngành lương cao, công nghệ cao, thì lợi thế lớn nhất sẽ mất. Trung Quốc cũng đang vật lộn với đúng bài toán này, chỉ khác là Trung Quốc đã giàu lên rất nhiều trước khi dân số bắt đầu co lại.
-Nghe tới đây, chắc bạn đang hỏi: vậy kinh tế Việt Nam hết cửa rồi sao?
+Cứ 10 người Việt đi làm, khoảng 6 người không có hợp đồng, không có bảo hiểm xã hội. Ánh đèn đang rọi hết vào nhà máy FDI và con số xuất khẩu, còn kinh tế trong nước thì bị ép ở phía sau. Dưới mặt đất có ba sự thật.
+Một, chi tiêu hằng ngày yếu hơn kỳ vọng. Giá cả leo thang, vay khó hơn, các gia đình Việt bắt đầu chi dè sẻn. Một nền kinh tế lớn lên chủ yếu nhờ người Mỹ mua hàng, trong khi chính người dân mình không mua bao nhiêu, là đang xây nhà trên nền đất yếu.
+Hai, chính là con số lúc nãy: năm 2026 vẫn còn khoảng 62% người lao động làm việc phi chính thức.
+"Phi chính thức là sao ạ?" Là đi làm không hợp đồng, không bảo hiểm, nghỉ ngày nào mất tiền ngày đó.
+Không hợp đồng, không lương hưu chắc chắn, không tấm lưới nào đỡ khi ngã. Và chỉ khoảng 3% người lao động làm trong lõi kinh tế số. Mình rất thích nói Việt Nam sẽ thành trung tâm công nghệ, nhưng phần đông vẫn đang làm việc truyền thống, thu nhập thấp.
+Ba, và đây là chuyện của cả mấy chục năm tới: Việt Nam đang già trước khi kịp giàu. Năm 2026, mức sinh chỉ còn 1,9 con mỗi phụ nữ, thấp nhất trong 65 năm. Vì sao đáng lo? Vì thứ hấp dẫn nhất Việt Nam chào bán với thế giới xưa nay là lực lượng lao động trẻ, rẻ, khoẻ. Nếu dân số già đi trước khi mình kịp xây những ngành lương cao, công nghệ cao, mình sẽ mất lá bài mạnh nhất. Trung Quốc cũng đang vật lộn với đúng bài toán này, chỉ khác là Trung Quốc đã giàu lên rất nhiều trước khi dân số bắt đầu co lại.
+Nghe tới đây, chắc bạn đang tự hỏi: vậy kinh tế Việt Nam hết cửa rồi sao?
 
 Chữ trên hình: 6/10 NGƯỜI KHÔNG HỢP ĐỒNG, KHÔNG BHXH · CHI TIÊU YẾU HƠN KỲ VỌNG · 62% PHI CHÍNH THỨC · 3% KINH TẾ SỐ · MỨC SINH 1,9: THẤP NHẤT 65 NĂM · GIÀ TRƯỚC KHI GIÀU
 
 ## Phần 5: Bẫy lắp ráp
 
 Lời đọc:
-Việt Nam vẫn là một trong những nền kinh tế năng động và chăm chỉ nhất thế giới. Hàng tỷ đô vốn đầu tư nước ngoài vẫn đang đổ vào. Du lịch bùng nổ. Và Nhà nước biết rõ những vết nứt này: đang cắt bớt thủ tục, nâng cấp lưới điện, thu hút những ngành công nghệ cao như bán dẫn.
-Nhưng có một điều rất đơn giản: tăng trưởng không giống phát triển. Lúc này, Việt Nam đang đứng trong cái giới kinh tế gọi là bẫy lắp ráp. Mình rất giỏi lắp ráp đồ cho cả thế giới, bằng linh kiện Trung Quốc, nhà máy Hàn Quốc, và thẻ tín dụng của người Mỹ.
-"Bẫy lắp ráp là sao anh?" Là làm mãi khâu ráp nối lương thấp, không bước lên được khâu thiết kế và làm ra công nghệ.
-Bài kiểm tra 5 năm tới không phải là mình có đạt thêm một năm GDP 7 hay 8% nữa hay không. Bài kiểm tra thật là mình có tận dụng được lúc này để xây những tập đoàn Việt đủ lớn, đào tạo lực lượng lao động công nghệ cao, làm lành hệ thống ngân hàng, và biến những nhà máy nước ngoài thành của cải lâu dài cho chính người Việt hay không. Cả nước đang làm bài kiểm tra ấy. Và bạn cũng đang làm, dù có thể chưa để ý.
+Việt Nam vẫn là một trong những nền kinh tế năng động và chăm chỉ nhất thế giới. Hàng tỷ đô vốn ngoại vẫn đang đổ vào. Du lịch bùng nổ. Và Nhà nước nhìn rõ những vết nứt này: đang cắt bớt thủ tục, nâng cấp lưới điện, kéo về những ngành công nghệ cao như bán dẫn.
+Nhưng có một sự thật rất đơn giản: tăng trưởng không giống phát triển. Lúc này, Việt Nam đang đứng trong cái mà giới kinh tế gọi là bẫy lắp ráp. Mình lắp ráp đồ cho cả thế giới rất giỏi, bằng linh kiện Trung Quốc, nhà máy Hàn Quốc, và thẻ tín dụng của người Mỹ.
+"Bẫy lắp ráp là sao anh?" Là làm mãi khâu ráp nối lương thấp, mà không bước lên được khâu thiết kế, khâu làm ra công nghệ.
+Bài kiểm tra 5 năm tới không nằm ở chuyện mình có thêm một năm GDP 7 hay 8% nữa. Bài kiểm tra thật là: mình có tận dụng được lúc này để xây những tập đoàn Việt đủ lớn, đào tạo người lao động công nghệ cao, làm lành hệ thống ngân hàng, và biến những nhà máy nước ngoài thành của cải lâu dài cho người Việt hay không. Cả nước đang ngồi trong phòng thi ấy. Và bạn cũng vậy, dù có thể chưa để ý.
 
 Chữ trên hình: TĂNG TRƯỞNG ≠ PHÁT TRIỂN · BẪY LẮP RÁP · LINH KIỆN TRUNG QUỐC + NHÀ MÁY HÀN QUỐC + THẺ TÍN DỤNG MỸ · BÀI KIỂM TRA 5 NĂM
 
 ## Phần 6: Ví của bạn trong bài kiểm tra
 
 Lời đọc:
-Nền kinh tế có 5 năm để thoát bẫy lắp ráp, và từng người trẻ chúng ta cũng vậy. Những vết nứt bạn vừa nghe chạm thẳng vào ví của bạn.
-Nếu bạn đang làm ở khâu dễ bị thay thế, thì kỹ năng là thứ đưa bạn lên khâu được trả cao hơn, giống hệt bài toán của cả nước: ngoại ngữ, kỹ thuật, công nghệ, những thứ mà chính các nhà máy nước ngoài phải trả lương cao mới thuê được.
-Nếu bạn nằm trong 6 người không hợp đồng, không bảo hiểm, thì không ai trải lưới an toàn cho bạn. Bạn phải tự trải: một quỹ dự phòng bằng 3 đến 6 tháng chi tiêu, và bảo hiểm xã hội tự nguyện cho tuổi già.
-Cả nước còn chưa có đủ tấm đệm 3 tháng ngoại tệ, thì từng người càng không nên sống không có đệm. Nhưng đệm thôi là chưa đủ. Tiết kiệm chỉ giúp bạn sống sót qua biến cố; chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.
-Còn chuyện dân số già đi, nó có nghĩa là thế hệ của bạn sẽ có ít người trẻ hơn đứng sau gánh lương hưu. Đồng tiền bạn cho đi làm từ bây giờ chính là khoản lương hưu thứ hai bạn tự trả cho mình.
+Đất nước có 5 năm để thoát bẫy lắp ráp, và mỗi người trẻ chúng ta cũng vậy. Những vết nứt bạn vừa nghe không nằm đâu xa, chúng chạm thẳng vào ví của bạn.
+Nếu bạn đang làm ở khâu dễ bị thay thế, thì kỹ năng là cái thang đưa bạn lên khâu được trả cao hơn, y hệt bài toán của cả nước: ngoại ngữ, kỹ thuật, công nghệ, những thứ mà chính các nhà máy nước ngoài phải trả lương cao mới thuê được.
+Nếu bạn nằm trong 6 người không hợp đồng, không bảo hiểm, thì sẽ không ai trải lưới an toàn cho bạn. Bạn phải tự trải: một quỹ dự phòng bằng 3 đến 6 tháng chi tiêu, và bảo hiểm xã hội tự nguyện cho tuổi già.
+Cả nước còn chưa có đủ tấm đệm 3 tháng ngoại tệ, thì mỗi người càng không nên sống mà không có đệm. Nhưng có đệm thôi chưa đủ. Tiết kiệm chỉ giúp bạn sống sót qua biến cố; chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.
+Còn dân số già đi nghĩa là thế hệ của bạn sẽ có ít người trẻ hơn đứng sau gánh lương hưu. Đồng tiền bạn cho đi làm từ hôm nay chính là khoản lương hưu thứ hai bạn tự trả cho mình.
 
-Chữ trên hình: KỸ NĂNG = LÊN KHÂU CAO HƠN · QUỸ DỰ PHÒNG 3 ĐẾN 6 THÁNG · BHXH TỰ NGUYỆN · ĐỒNG TIỀN LÀM VIỆC CHO BẠN · LƯƠNG HƯU THỨ HAI
+Chữ trên hình: KỸ NĂNG = CÁI THANG LÊN KHÂU CAO HƠN · QUỸ DỰ PHÒNG 3 ĐẾN 6 THÁNG · BHXH TỰ NGUYỆN · ĐỒNG TIỀN LÀM VIỆC CHO BẠN · LƯƠNG HƯU THỨ HAI
 
 ## Kết
 
 Lời đọc:
-Quay lại con số lúc đầu: cứ 5 đô hàng Made in Vietnam, 4 đô thuộc về doanh nghiệp nước ngoài. Ngày con số ấy còn 3, rồi còn 2, đó mới là cú bùng nổ thật của người Việt.
-Còn bạn, bạn đang làm ở khâu nào của chuỗi: lắp ráp, hay đang học để bước lên khâu thiết kế? Kể cho mình nghe dưới phần bình luận nhé, và cho mình biết nền kinh tế nào bạn muốn mổ xẻ tiếp theo.
+Quay lại con số lúc đầu: cứ 5 đô hàng Made in Vietnam rời cảng, 4 đô do doanh nghiệp nước ngoài đứng tên. Ngày con số ấy còn 3, rồi còn 2, đó mới là cú bùng nổ thật của người Việt.
+Còn bạn, bạn đang đứng ở khâu nào của chuỗi: lắp ráp, hay đang học để bước lên khâu thiết kế? Kể cho mình nghe dưới phần bình luận nhé, và cho mình biết nền kinh tế nào bạn muốn mổ xẻ tiếp theo.
 
 Chữ trên hình: 4/5 → 3/5 → 2/5 · BẠN ĐANG Ở KHÂU NÀO?
 
@@ -134,9 +135,9 @@ Phần 6 dùng nguyên dòng lõi duy nhất trong kho lõi của kênh: "Tiết
 
 ## Short dự kiến (cắt thẳng từ video dài, mỗi Short mở bằng câu đầu phần)
 
-1. "Nếu bạn đang cầm một chiếc điện thoại Samsung, rất có thể nó được lắp ráp ở Bắc Ninh..." (phần 1, dừng ở câu hỏi "linh kiện ấy đến từ đâu?" rồi nối Short 2 thành P2).
-2. "Trong 10 tháng, Việt Nam kiếm từ Mỹ 140 tỷ đô thặng dư, rồi trả lại gần như trọn số đó cho Trung Quốc." (phần 2)
-3. "Cứ 10 người Việt đi làm, thì khoảng 6 người không có hợp đồng, không có bảo hiểm xã hội." (phần 4, nửa đầu, + 2 câu đầu phần 6)
+1. "Nếu bạn đang cầm một chiếc Samsung, rất có thể nó vừa đi ra từ một nhà máy ở Bắc Ninh..." (phần 1, dừng ở câu hỏi "linh kiện ấy đến từ đâu?" rồi nối Short 2 thành P2).
+2. "Trong 10 tháng, Việt Nam kiếm từ Mỹ 140 tỷ đô thặng dư, rồi trả lại gần trọn số đó cho Trung Quốc." (phần 2)
+3. "Cứ 10 người Việt đi làm, khoảng 6 người không có hợp đồng, không có bảo hiểm xã hội." (phần 4, nửa đầu, + 2 câu đầu phần 6)
 4. "Việt Nam đang già trước khi kịp giàu." (phần 4, đoạn mức sinh)
 Chỉ cắt những Short thật sự có giá trị sau khi xem bản dựng; đây chỉ là danh sách ứng viên.
 
