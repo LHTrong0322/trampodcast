@@ -282,6 +282,22 @@ jobs:
           git -c user.name="tram-podcast-bot" -c user.email="bot@users.noreply.github.com" commit -q -m "Nháp giọng free: lưu khung hình $(basename "$REQ_SCRIPT" .json)"
           for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git fetch -q origin main && git rebase -q origin/main || exit 1; done
 
+      - name: Tờ khung hình thật để AI tự soát (nhánh qc-frames)
+        # Trọng 28/12: "bạn làm xong hãy tự soát lại 1 lượt". Mỗi cảnh 1 khung gần cuối cảnh, đẩy lên nhánh qc-frames
+        # (1 commit, ghi đè) để máy Claude kéo về xem (máy Claude không tải được artifact). Xem QUY-TRINH-CHUNG Bước 2b.
+        if: success() && env.REQ_STORYBOARD != '1'
+        run: |
+          [ -f out/video.mp4 ] && [ -f out/rig-spec.json ] || exit 0
+          N=$(basename "$REQ_SCRIPT" .json)
+          python frame_sheets.py out/video.mp4 out/rig-spec.json "out/qc-frames/$N" || exit 0
+          W="${RUNNER_TEMP}/qcframes"
+          mkdir -p "$W" && cd "$W" && git init -q && git checkout -q -b qc-frames
+          git fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" qc-frames 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          rm -rf "$N" && mkdir -p "$N" && cp "$GITHUB_WORKSPACE/out/qc-frames/$N/"*.jpg "$N/"
+          echo "run ${GITHUB_RUN_ID}, $(date -u +%FT%TZ)" > "$N/RUN.txt"
+          git add -A && git -c user.name="tram-podcast-bot" -c user.email="bot@users.noreply.github.com" commit -q -m "Khung thật $N (run ${GITHUB_RUN_ID})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:qc-frames || true
+
       - name: Lưu món mới vẽ vào bộ đồ nghề (video sau dùng lại)
         if: always()
         run: bash save_kit.sh || true

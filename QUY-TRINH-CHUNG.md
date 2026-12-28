@@ -16,6 +16,26 @@
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
 
+THAY ĐỔI 28/12 (Trọng: "lỗi dựng cơ bản nè? sau làm kĩ hơn nhé", "soát lại 1 lượt trước khi gửi tôi bản phân cảnh, đừng có ỷ lại",
+"nhớ luôn fix kích thước nhân vật phù hợp với khung hình nhé"). Áp cho MỌI video dài, mọi AI:
+1. TỰ SOÁT BẢNG PHÂN CẢNH TRƯỚC KHI GỬI TRỌNG (bắt buộc, không ỷ vào việc Trọng duyệt để bắt lỗi):
+   `python3 board_long.py review <kịch bản> <bảng> out/rv` ra tờ vẽ ĐÚNG CỠ video, lỗi bố cục khoanh đỏ; MỞ XEM TỪNG TỜ, từng cảnh:
+   chữ/thẻ/đồ vật có đè mặt, thân nhân vật không, có lòi khung không, có chồng nhau không, nhân vật có vừa khung không, chữ trên hình
+   có khớp câu đọc không. Sửa hết, chạy lại, xem lại. Xong mới ghi biên bản:
+   `python3 board_long.py reviewed <kịch bản> <bảng> "đã xem N tờ, thấy..., sửa..."` (ghi `qc/board-review/<tên>.json`, máy chỉ ghi khi 0 lỗi).
+   Workflow DỪNG gửi bảng phân cảnh khi thiếu biên bản hoặc bảng / kịch bản sửa sau lần tự soát.
+2. Máy đo bố cục thật (`board_layout.py`, đo đúng như RigTest vẽ trên khung 1920x1080, tính cả máy quay đẩy vào):
+   `board_long.py check` báo LỖI khi chữ, thẻ, số, dấu, ghim, đồ vật đè MẶT nhân vật; chữ đè THÂN quá 4% diện tích món;
+   2 món chữ chồng nhau cùng lúc; món chữ lòi ngoài khung; món chữ nằm trong dải phụ đề (dưới 86% chiều cao).
+   Tờ bảng phân cảnh giờ vẽ đúng cỡ video (trước 28/12 thẻ bài chỉ vẽ thành 1 viên chữ nhỏ nên không thấy thẻ đè mặt).
+3. CỠ NHÂN VẬT vừa khung (máy tự áp lúc nạp bảng, `board_layout.fit_char`): thân nhìn thấy cao tối đa 68% khung (tính lúc máy quay
+   đã đẩy vào cuối cảnh), thấy trọn chân, đỉnh đầu cách mép trên 3%, thân không lòi mép trái phải. `check` in dòng `TỰ CHỈNH cỡ nhân vật`
+   cho mỗi nhân vật bị chỉnh: viết bảng mới thì đặt cỡ sẵn khoảng `h=0.74 đến 0.84, y=0.98` (tuỳ ảnh), đừng để máy phải chỉnh nhiều.
+4. DỰNG XONG CŨNG TỰ SOÁT: workflow đẩy tờ khung hình THẬT (mỗi cảnh 1 khung gần cuối cảnh) lên nhánh `qc-frames`
+   (`<tên kịch bản>/frames-*.jpg`). AI kéo về (`git fetch origin qc-frames`) xem từng tờ trước khi báo Trọng video xong.
+5. Dòng thời gian (`tl`) có mốc là chữ (vd "Mua tiệm", "Năm 2: hoàn vốn"): trước 28/12 RigTest tính chữ trừ chữ ra NaN nên mốc dồn
+   sai chỗ; giờ mốc không phải số thì chia đều.
+
 THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi đọc mục này trước, chi tiết ở các mục được nhắc):
 1. Video dài làm theo "bản thử 1" (Trọng chốt 15/12, bản Blender 2.5D bị loại): đọc trọn kịch bản, viết TAY bảng phân cảnh
    `boards/<tên>.py` bằng `board_kit.py`, dựng qua `board_long.py` + khuôn `RigTest`. Xem Bước 2b và mục 12.
@@ -393,7 +413,9 @@ python3 board_long.py sheets scripts/<ten>-approved.json boards/<ten>-approved.p
 ```json
 {"script": "scripts/<ten>-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH: <mô tả>, ngày <dd/mm>"}
 ```
-Workflow `dialogue-render.yml` soát lại, gửi Telegram các tờ (mỗi ô 1 cảnh: ảnh ghép thô, số #, câu nói nó phủ) và bản chữ
+TRƯỚC KHI ĐẨY `"storyboard": true` (Trọng 28/12, "đừng có ỷ lại"): tự soát bảng bằng mắt + ghi biên bản theo mục THAY ĐỔI 28/12
+(lệnh `board_long.py review` rồi `board_long.py reviewed`). Thiếu biên bản hoặc biên bản cũ thì workflow dừng, không gửi Trọng.
+Workflow `dialogue-render.yml` soát lại, gửi Telegram các tờ (mỗi ô 1 cảnh: ảnh vẽ đúng cỡ video, số #, câu nói nó phủ) và bản chữ
 `storyboard.md`, rồi ghi dấu bảng đã gửi vào `drafts/<ten>-approved/board-storyboard.json`. Không đọc giọng, không tốn lượt.
 - Trọng sửa (vd "#12 đổi sang phông văn phòng"): sửa đúng cảnh đó trong file bảng phân cảnh, chạy lại, gửi lại.
 - Trọng nhắn "duyệt phân cảnh" (hoặc ý tương đương rõ ràng): từ Bước 3 trở đi thêm `"storyboard_ok": "<dd/mm>"` (giữ `"board": true`).
@@ -719,6 +741,9 @@ Lệnh ngắn trong chat: `ok kịch bản` (đi tiếp dựng nháp), `sửa: .
 - [ ] Video dài: lời hứa trong 15 giây đầu, lời chào 1 câu sau lời hứa.
 - [ ] Video dài: bảng phân cảnh TAY `boards/<tên>.py` qua `board_long.py check` 0 lỗi, Trọng đã duyệt (Bước 2b) trước lượt dựng đầu tiên,
       dựng đúng bảng đã duyệt (`"board": true`).
+- [ ] Video dài: ĐÃ TỰ SOÁT từng tờ bảng phân cảnh (`board_long.py review`, khoanh đỏ 0 chỗ, nhân vật vừa khung, chữ không đè mặt, thân)
+      và ghi biên bản `board_long.py reviewed` TRƯỚC khi gửi Trọng (Trọng 28/12).
+- [ ] Video dài dựng xong: đã kéo nhánh `qc-frames` xem từng tờ khung thật trước khi báo Trọng (Trọng 28/12).
 - [ ] Mọi prompt vẽ hình và câu gửi đọc giọng đã qua bước TỰ SOÁT PROMPT (mục 4, `prompt_review.py`), log trước/sau đã commit (Trọng 19/12).
 - [ ] Flow: mọi prompt đã qua deep thinking nâng cấp (mục 4 bước 2, ghi ít nhất 3 điểm nâng cấp vào log) trước khi vẽ (Trọng 19/12).
 - [ ] Flow: mỗi prompt vẽ đúng 1 ảnh (số ảnh mỗi lượt = 1), không vẽ đôi hay vẽ lại chỉ để so (Trọng 19/12).

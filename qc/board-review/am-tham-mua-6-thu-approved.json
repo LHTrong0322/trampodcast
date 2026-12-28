@@ -1,0 +1,8 @@
+{
+ "script": "scripts/am-tham-mua-6-thu-approved.json",
+ "board": "boards/am-tham-mua-6-thu-approved.py",
+ "board_hash": "61434f93cd9978cf",
+ "fingerprint": "v2f9c77bc36c9df9",
+ "shots": 140,
+ "note": "Claude 28/12: đã xem đủ 12 tờ vẽ đúng cỡ video, 140 cảnh. Máy bắt 14 lỗi bố cục (6 thẻ đè mặt ông Tư và lòi khung ở cảnh 4 và 82, 3 ghim địa danh lòi mép trên, 2 dấu chồng nhau cảnh 30, chữ đè mặt người trẻ flex cảnh 39 và 51, 2 số chồng nhau cảnh 114, thẻ đè chữ cảnh 13 và 126), đã sửa hết. Mắt thấy thêm: thẻ 6 lá chen nhau, chữ Vỗ tay ngay sát chìa khoá cảnh 49, tay linh vật lòi mép phải cảnh 11, dòng thời gian chữ dồn sai chỗ cảnh 37 và 107: đã sửa. 109 cảnh nhân vật tự thu cho vừa khung (thấy trọn chân, cao tối đa 68%). Đổi 1/2 SỰ THẬT thành 50% SỰ THẬT."
+}

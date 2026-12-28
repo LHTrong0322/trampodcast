@@ -192,13 +192,17 @@ const MgView: React.FC<{m: Mg; W: number; H: number}> = ({m, W, H}) => {
   if (m.type === 'timeline') {
     const x0 = m.x0 * W, x1 = m.x1 * W, y = m.y * H;
     const p = easeOut(g / (m.dur ?? 1.2));
-    const years: number[] = m.years;
-    const y0 = years[0], yN = years[years.length - 1];
+    const years: (number | string)[] = m.years;
+    // 28/12: mốc chữ (vd "Mua tiệm", "Năm 2: hoàn vốn") trước đây tính (chữ - chữ) = NaN nên mốc dồn sai chỗ; mốc không phải số thì chia đều
+    const nums = years.map((v, i) => (Number.isFinite(Number(v)) ? Number(v) : NaN));
+    const allNum = nums.every((v) => Number.isFinite(v));
+    const pos = years.map((_, i) => (allNum ? nums[i] : i));
+    const y0 = pos[0], yN = pos[pos.length - 1];
     return (
       <div style={{position: 'absolute', inset: 0, opacity: o, zIndex: 18}}>
         <div style={{position: 'absolute', left: x0, top: y - 6, width: (x1 - x0) * p, height: 12, borderRadius: 6, background: INK}} />
         {years.map((yy, i) => {
-          const fx = (yy - y0) / (yN - y0);
+          const fx = (pos[i] - y0) / ((yN - y0) || 1);
           const on = p >= fx - 0.001;
           const kk = on ? Math.min(1, (p - fx) * 6 + 0.2) : 0;
           const end = i === 0 || i === years.length - 1;

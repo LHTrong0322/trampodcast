@@ -90,7 +90,7 @@ def board_path(script: str | Path) -> Path:
     return ROOT / "boards" / f"{stem}.py"
 
 
-def load_board(path: str | Path) -> list[dict]:
+def _raw_board(path: str | Path) -> list[dict]:
     path = ROOT / path if not Path(path).is_absolute() else Path(path)
     if path.suffix == ".json":
         d = json.loads(path.read_text(encoding="utf-8"))
@@ -100,6 +100,17 @@ def load_board(path: str | Path) -> list[dict]:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return [json.loads(json.dumps(s)) for s in mod.SHOTS]
+
+
+def load_board(path: str | Path) -> list[dict]:
+    """Nạp bảng phân cảnh, nhân vật tự chỉnh cho vừa khung (fit_board)."""
+    return fit_board(_raw_board(path))
+
+
+def fit_board(board: list[dict], notes: list[str] | None = None) -> list[dict]:
+    """Trọng 28/12: nhân vật luôn vừa khung (board_layout.fit_char): thấy trọn chân, không cao quá 68% khung."""
+    import board_layout as BL
+    return BL.fit_board(board, notes)
 
 
 def board_hash(path: str | Path) -> str:
@@ -256,7 +267,36 @@ def check(plan: dict, board: list[dict]) -> list[str]:
             for key in ("at",):
                 if it.get(key) and F.find(it[key], max(0, idx[k] - 30), min(len(F.n), nxt + 30)) is None:
                     err.append(f"cảnh {k + 1}: không thấy cụm {it[key]!r} quanh câu {sh['from']!r}")
+    err += layout_issues(board, F, idx)
     return err
+
+
+def _alive_fn(sh: dict, F: "Finder", lo: int, hi: int):
+    """2 món có cùng lúc trên hình không: theo vị trí chữ "at" (hiện) và "out_at" (rời) trong câu của cảnh."""
+    def span(it: dict) -> tuple[int, int]:
+        a = F.find(it["at"], max(0, lo - 30), min(len(F.n), hi + 30)) if it.get("at") else None
+        b = F.find(it["out_at"], lo, len(F.n)) if it.get("out_at") else None
+        return (a if a is not None else lo, b if b is not None else hi)
+
+    def alive(x: dict, y: dict) -> bool:
+        a, b = span(x), span(y)
+        return a[0] < b[1] and b[0] < a[1]
+    return alive
+
+
+def layout_issues(board: list[dict], F: "Finder | None" = None, idx: list | None = None) -> list[str]:
+    """Trọng 28/12 ("lỗi dựng cơ bản", thẻ số 6 đè mặt ông Tư): đo bố cục thật từng cảnh (board_layout.py) và chặn
+    chữ, thẻ, đồ vật đè mặt hoặc thân nhân vật, chữ đè chữ, chữ lòi ngoài khung, chữ trong dải phụ đề."""
+    import board_layout as BL
+    out = []
+    for k, sh in enumerate(board):
+        alive = None
+        if F is not None and idx is not None and idx[k] is not None:
+            nxt = next((j for j in idx[k + 1:] if j is not None), len(F.n))
+            alive = _alive_fn(sh, F, idx[k], nxt)
+        for msg, _box in BL.collisions(sh, alive):
+            out.append(f"cảnh {k + 1}: bố cục: {msg}")
+    return out
 
 
 def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn: list[str], head: dict | None = None) -> dict:
@@ -542,9 +582,13 @@ def _mg_text(m: dict) -> str:
     return str(m.get("text") or m.get("title") or "")
 
 
-def frame(sh: dict, w: int = 640) -> "Image.Image":
-    """Ảnh ghép thô 1 cảnh: bối cảnh, nhân vật, đồ vật, chữ đồ hoạ ở đúng chỗ (không có chuyển động)."""
+def frame(sh: dict, w: int = 640, boxes: list | None = None) -> "Image.Image":
+    """Ảnh tĩnh 1 cảnh vẽ ĐÚNG CỠ như video (khung 1920x1080 rồi thu nhỏ): bối cảnh, nhân vật, đồ vật, chữ đồ hoạ
+    (thẻ bài, số, dấu, ghim... to đúng như RigTest, Trọng 28/12: tờ cũ vẽ thẻ bài thành viên chữ nhỏ nên không thấy thẻ đè mặt).
+    Nhân vật vẽ ở cỡ cuối cảnh (máy quay đã đẩy vào). boxes: hộp lỗi bố cục khoanh đỏ (tờ tự soát)."""
     from PIL import Image, ImageDraw
+    import board_layout as BL
+    FW, FH = BL.W, BL.H
     h = w * 9 // 16
     if sh.get("kind") == "video" and sh.get("video"):
         im = Image.new("RGB", (w, h), "#20232E")
@@ -558,65 +602,40 @@ def frame(sh: dict, w: int = 640) -> "Image.Image":
         return im
     bgf = sh.get("set") or sh.get("bg")
     if bgf and (ROOT / bgf).exists():
-        im = Image.open(ROOT / bgf).convert("RGB").resize((w, h))
+        im = Image.open(ROOT / bgf).convert("RGB").resize((FW, FH))
         if sh.get("kind") == "board":
             from PIL import ImageFilter
-            im = Image.blend(im.filter(ImageFilter.GaussianBlur(6)), Image.new("RGB", (w, h), "#F6F1E7"), 0.75)
+            im = Image.blend(im.filter(ImageFilter.GaussianBlur(16)), Image.new("RGB", (FW, FH), "#FBF8F1"), 0.7)
     else:
-        im = Image.new("RGB", (w, h), "#F6F1E7")
-    items = sorted(sh.get("props", []) + sh.get("chars", []), key=lambda c: c.get("z", 0))
-    for c in items:
-        p = ROOT / c["src"]
-        if not p.exists():
+        im = Image.new("RGB", (FW, FH), "#FBF8F1")
+    im = im.convert("RGBA")
+    push = BL.push_of(sh)
+    z = 1 + (push or {}).get("z", 0)
+    ox, oy = (push or {}).get("x", 0.5) * FW, (push or {}).get("y", 0.5) * FH
+    layer = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
+    for c in sorted(sh.get("props", []), key=lambda c: c.get("z", 0)) + sorted(sh.get("chars", []), key=lambda c: c.get("z", 2)):
+        a = BL.actor(c, c in sh.get("chars", []), None)
+        if not a:
             continue
-        a = Image.open(p).convert("RGBA")
-        ph = max(8, int(c.get("h", 0.4) * h))
-        a = a.resize((max(8, a.width * ph // max(1, a.height)), ph))
+        b = a["box"]
+        b = (ox + (b[0] - ox) * z, oy + (b[1] - oy) * z, ox + (b[2] - ox) * z, oy + (b[3] - oy) * z)
+        src = Image.open(ROOT / c["src"]).convert("RGBA").resize((max(8, int(b[2] - b[0])), max(8, int(b[3] - b[1]))))
         if c.get("flip"):
-            a = a.transpose(Image.FLIP_LEFT_RIGHT)
-        cx = int(c.get("x", 0.5) * w)
-        if c in sh.get("chars", []):   # nhân vật: y = mép dưới
-            top = int(c.get("y", 1.03) * h) - ph
-        else:                          # đồ vật: y = tâm
-            top = int(c.get("y", 0.55) * h) - ph // 2
-        im.paste(a, (cx - a.width // 2, top), a)
-    d = ImageDraw.Draw(im)
+            src = src.transpose(Image.FLIP_LEFT_RIGHT)
+        layer.paste(src, (int(b[0]), int(b[1])), src)
+        if c.get("label") and c not in sh.get("chars", []):
+            BL.draw_mg(layer, {"type": "chip", "text": c["label"], "x": (b[0] + b[2]) / 2 / FW, "y": (b[3] + 30) / FH, "size": 34})
+    im.alpha_composite(layer)
     for m in sh.get("mg", []):
-        if m.get("type") == "logo" and (ROOT / str(m.get("src"))).exists():
-            a = Image.open(ROOT / m["src"]).convert("RGBA")
-            lh = max(8, int(m.get("h", 0.14) * h))
-            a = a.resize((max(8, a.width * lh // max(1, a.height)), lh))
-            im.paste(a, (int(m.get("x", 0.2) * w) - a.width // 2, int(m.get("y", 0.2) * h) - lh // 2), a)
-            continue
-        if m.get("type") == "arrow":
-            ax, ay = m.get("a", [0.3, 0.5])
-            bx, by = m.get("b", [0.6, 0.5])
-            d.line([(ax * w, ay * h), (bx * w, by * h)], fill="#D64545", width=4)
-            continue
-        txt = _mg_text(m)
-        if not txt:
-            continue
-        if m.get("type") == "chapter":
-            d.rectangle([0, h * 0.34, w, h * 0.66], fill="#1C1A2E")
-            d.text((w / 2, h * 0.42), str(m.get("kicker", "")), font=_font(20), fill="#F2B705", anchor="mm")
-            ttl, fs = str(m.get("title", "")), 26
-            while fs > 12 and d.textlength(ttl, font=_font(fs)) > w * 0.92:
-                fs -= 2
-            d.text((w / 2, h * 0.56), ttl, font=_font(fs), fill="#FFFFFF", anchor="mm")
-            continue
-        size = {"counter": 30, "bignum": 30, "stamp": 30}.get(m.get("type"), 16)
-        if m.get("type") in ("stamp", "chip") and m.get("size"):
-            size = max(12, round(m["size"] * w / 1920))  # theo đúng cỡ chữ trên khung 1920
-        f = _font(size)
-        x, y = m.get("x", 0.5) * w, m.get("y", 0.5) * h
-        bb = d.textbbox((x, y), txt, font=f, anchor="mm")
-        d.rounded_rectangle([bb[0] - 6, bb[1] - 4, bb[2] + 6, bb[3] + 4], radius=8,
-                            fill="#FFFFFF" if m.get("light") or m.get("panel") else (m.get("color") or "#1C1A2E"))
-        d.text((x, y), txt, font=f, fill="#1C1A2E" if m.get("light") or m.get("panel") else "#FFFFFF", anchor="mm")
-    return im
+        BL.draw_mg(im, m)
+    if boxes:
+        d = ImageDraw.Draw(im)
+        for b in boxes:
+            d.rectangle([b[0], b[1], b[2], b[3]], outline="#FF0000", width=10)
+    return im.convert("RGB").resize((w, h))
 
 
-def sheets(plan: dict, board: list[dict], out_dir: Path, per: int = 12) -> tuple[list[Path], Path]:
+def sheets(plan: dict, board: list[dict], out_dir: Path, per: int = 12, review: bool = False) -> tuple[list[Path], Path]:
     """Tờ bảng phân cảnh: mỗi ô 1 cảnh (ảnh ghép thô + số cảnh + câu mở cảnh + chữ trên hình). Kèm bản chữ storyboard.md."""
     from PIL import Image, ImageDraw
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -645,7 +664,15 @@ def sheets(plan: dict, board: list[dict], out_dir: Path, per: int = 12) -> tuple
             k = n + j
             x0 = 16 + (j % cols) * (cw + 16)
             y0 = 50 + 16 + (j // cols) * (ch + cap + 16)
-            sheet.paste(frame(sh, cw), (x0, y0))
+            bx = None
+            if review:
+                import board_layout as BL
+                nxt = next((j for j in idx[k + 1:] if j is not None), len(words))
+                found = BL.collisions(sh, _alive_fn(sh, F, idx[k], nxt) if idx[k] is not None else None)
+                bx = [b for _m, b in found]
+                for msg, _b in found:
+                    md.append(f"LỖI #{k + 1}: {msg}")
+            sheet.paste(frame(sh, cw, bx), (x0, y0))
             d.rectangle([x0, y0, x0 + 64, y0 + 34], fill="#F2B705")
             d.text((x0 + 8, y0 + 4), f"#{k + 1}", font=_font(22), fill="#1C1A2E")
             txt = lines[k]
@@ -686,6 +713,9 @@ def render(plan: dict, script: str, board_file: str | Path, out_dir: Path, voice
         raise RuntimeError("Bảng phân cảnh chưa dựng được:\n" + "\n".join(err[:30]))
     out_dir.mkdir(parents=True, exist_ok=True)
     if storyboard_only:
+        why = review_ok(script, str(board_file))
+        if why:   # Trọng 28/12: bảng phân cảnh phải được AI tự soát xong mới gửi Trọng
+            raise RuntimeError("DỪNG gửi bảng phân cảnh: " + why)
         files, md = sheets(plan, board, out_dir / "storyboard")
         print(f"Bảng phân cảnh tay: {len(board)} cảnh, {len(files)} tờ. CHƯA đọc giọng, CHƯA dựng video. Chờ Trọng duyệt.", flush=True)
         return {"storyboard": files, "md": md, "board_hash": board_hash(board_file)}
@@ -730,13 +760,65 @@ def render(plan: dict, script: str, board_file: str | Path, out_dir: Path, voice
     return {"long": long_path, "chapters": ch, "duration": dur, "spec": spec_path}
 
 
+REVIEW_DIR = ROOT / "qc" / "board-review"
+
+
+def review_path(script: str | Path) -> Path:
+    return REVIEW_DIR / f"{Path(script).stem}.json"
+
+
+def mark_reviewed(script: str, board_file: str, note: str) -> int:
+    """Trọng 28/12 ("soát lại 1 lượt trước khi gửi tôi bản phân cảnh, đừng có ỷ lại"): người viết bảng (AI) TỰ SOÁT
+    trước khi gửi Trọng: chạy `review` ra tờ khoanh đỏ, MỞ XEM TỪNG TỜ, sửa hết, rồi ghi biên bản bằng lệnh này
+    (kèm ghi chú đã xem gì, sửa gì). Máy chỉ ghi khi máy soát 0 lỗi. Workflow gửi bảng phân cảnh dừng nếu thiếu
+    biên bản, hoặc bảng / kịch bản đã sửa sau lần tự soát."""
+    import nhap
+    if len(note.strip()) < 40:
+        print("Ghi chú tự soát quá ngắn: ghi rõ đã xem những tờ nào, thấy lỗi gì, sửa gì (tối thiểu 40 ký tự).")
+        return 2
+    plan = json.loads((ROOT / script).read_text(encoding="utf-8"))
+    finish_outro(plan)
+    board = with_outro(plan, load_board(board_file))
+    err = check(plan, board)
+    if err:
+        print(f"Chưa ghi biên bản: máy soát còn {len(err)} lỗi, sửa hết trước:")
+        for e in err[:20]:
+            print("LỖI:", e)
+        return 1
+    REVIEW_DIR.mkdir(parents=True, exist_ok=True)
+    rec = {"script": script, "board": board_file, "board_hash": board_hash(board_file),
+           "fingerprint": nhap.fingerprint(ROOT / script), "shots": len(board), "note": note.strip()}
+    review_path(script).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("Đã ghi biên bản tự soát:", review_path(script).relative_to(ROOT))
+    return 0
+
+
+def review_ok(script: str, board_file: str) -> str | None:
+    """None = có biên bản tự soát khớp bảng và kịch bản hiện tại; còn lại là lý do dừng."""
+    import nhap
+    p = review_path(script)
+    if not p.exists():
+        return (f"chưa có biên bản tự soát {p.relative_to(ROOT)}. Chạy `python3 board_long.py review ...` ra tờ khoanh đỏ, "
+                "xem từng tờ, sửa hết, rồi `python3 board_long.py reviewed <kịch bản> <bảng> \"ghi chú đã xem, đã sửa\"`")
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    if rec.get("board_hash") != board_hash(board_file) or rec.get("fingerprint") != nhap.fingerprint(ROOT / script):
+        return "bảng phân cảnh hoặc kịch bản đã sửa sau lần tự soát: tự soát lại rồi ghi biên bản mới"
+    return None
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) < 3 or argv[0] not in ("check", "sheets"):
+    if len(argv) >= 3 and argv[0] == "reviewed":
+        return mark_reviewed(argv[1], argv[2], " ".join(argv[3:]))
+    if len(argv) < 3 or argv[0] not in ("check", "sheets", "review"):
         print(__doc__)
         return 2
     plan = json.loads((ROOT / argv[1]).read_text(encoding="utf-8"))
     finish_outro(plan)   # máy tự nối câu CTA + "Yêu quý các bạn..." vào cuối lúc dựng, soát giống vậy
     board = with_outro(plan, load_board(argv[2]))
+    fit_notes: list[str] = []
+    fit_board(_raw_board(argv[2]), fit_notes)
+    for w in fit_notes:   # Trọng 28/12: nhân vật to quá khung, máy tự thu nhỏ; ghi lại để người viết bảng biết và sửa số trong bảng
+        print("TỰ CHỈNH cỡ nhân vật:", w)
     err = check(plan, board)
     for e in err:
         print("LỖI:", e)
@@ -760,7 +842,7 @@ def main(argv: list[str]) -> int:
     if argv[0] == "check":
         print(f"{len(board)} cảnh, {len(err)} lỗi")
         return 1 if err else 0
-    files, md = sheets(plan, board, Path(argv[3] if len(argv) > 3 else "out/sb"))
+    files, md = sheets(plan, board, Path(argv[3] if len(argv) > 3 else "out/sb"), review=argv[0] == "review")
     print("Tờ:", *files, md, sep="\n  ")
     return 0
 
