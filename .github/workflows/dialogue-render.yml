@@ -126,7 +126,9 @@ jobs:
               import nhap
               req["voice"] = nhap.DRAFT_VOICE
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url", "resume_run", "storyboard", "board"):
+              # 28/12: "send_now": true = gửi Telegram ngay khi dựng xong (mặc định video dài bảng tay GIỮ LẠI chờ AI tự soát khung thật)
+              req["send_now"] = "1" if str(req.get("send_now")).lower() in ("1", "true", "yes") else ""
+              for k in ("script", "note", "voice", "visual", "draft", "fresh", "clone_url", "resume_run", "storyboard", "board", "send_now"):
                   v = str(req.get(k) or "").replace("\n", " ")
                   f.write(f"REQ_{k.upper()}={v}\n")
           print("Dựng:", req)
@@ -336,6 +338,11 @@ jobs:
                      f"{len(sheets)} tờ, mỗi ô = 1 cú hình: khung tham chiếu, câu lời đọc, hình, chuyển động.\n"
                      "Sửa: nhắn Claude số cú hình (#) + điều muốn đổi. Ổn thì nhắn 'duyệt phân cảnh'.\n") + cap
               SBD.send_telegram(sheets, Path("out/storyboard/storyboard.md"), cap)
+              raise SystemExit(0)
+          if os.environ.get("REQ_BOARD") and os.environ.get("REQ_SEND_NOW") != "1":
+              # Trọng 28/12 ("soát lại 1 lượt", "đừng có ỷ lại"): video dài dựng xong KHÔNG tự gửi Trọng. AI kéo nhánh qc-frames,
+              # soát khung thật từng cảnh, đạt rồi mới gửi bằng resend-video.yml (run_id của lượt này). Xem QUY-TRINH-CHUNG.
+              print(f"GIỮ LẠI video chờ AI tự soát khung thật. Đạt thì chạy resend-video.yml với run_id={os.environ.get('GITHUB_RUN_ID')}")
               raise SystemExit(0)
           shorts = sorted(Path("out").glob("short*.mp4"))
           if shorts:   # chế độ "shorts": gửi từng short

@@ -32,7 +32,9 @@ THAY ĐỔI 28/12 (Trọng: "lỗi dựng cơ bản nè? sau làm kĩ hơn nhé"
    đã đẩy vào cuối cảnh), thấy trọn chân, đỉnh đầu cách mép trên 3%, thân không lòi mép trái phải. `check` in dòng `TỰ CHỈNH cỡ nhân vật`
    cho mỗi nhân vật bị chỉnh: viết bảng mới thì đặt cỡ sẵn khoảng `h=0.74 đến 0.84, y=0.98` (tuỳ ảnh), đừng để máy phải chỉnh nhiều.
 4. DỰNG XONG CŨNG TỰ SOÁT: workflow đẩy tờ khung hình THẬT (mỗi cảnh 1 khung gần cuối cảnh) lên nhánh `qc-frames`
-   (`<tên kịch bản>/frames-*.jpg`). AI kéo về (`git fetch origin qc-frames`) xem từng tờ trước khi báo Trọng video xong.
+   (`<tên kịch bản>/frames-*.jpg`). AI kéo về (`git fetch origin +qc-frames:refs/remotes/origin/qc-frames`) xem từng tờ.
+   Video dài dựng bằng bảng tay KHÔNG tự gửi Telegram nữa (workflow in `GIỮ LẠI video chờ AI tự soát`): soát đạt thì AI chạy
+   `resend-video.yml` với `run_id` của lượt dựng để gửi Trọng, kèm link xem nhanh. Muốn gửi ngay không chờ soát: `"send_now": true` (chỉ khi Trọng bảo).
 5. Dòng thời gian (`tl`) có mốc là chữ (vd "Mua tiệm", "Năm 2: hoàn vốn"): trước 28/12 RigTest tính chữ trừ chữ ra NaN nên mốc dồn
    sai chỗ; giờ mốc không phải số thì chia đều. Mốc cuối dòng thời gian trước đây chỉ phóng tới 20% cỡ (gần như vô hình), chữ mốc
    bị xuống dòng từng chữ: đã sửa (mốc nào cũng đủ cỡ, chữ mốc không xuống dòng).
