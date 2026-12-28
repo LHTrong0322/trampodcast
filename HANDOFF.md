@@ -217,7 +217,7 @@ Xác minh nâng cao YouTube không làm giảm reach, đã xác minh. 8 luật d
   gh api 'repos/LHTrong0322/trampodcast/contents/insight/lessons.md?ref=podcast-data' -H 'Accept: application/vnd.github.raw'
   File gom: bot review (từ bản chuẩn 1915) + số liệu thật hằng tuần. Pipeline tự nạp file này khi AI viết kịch bản.
   Bot review dùng CLAUDE (CLAUDE_CODE_OAUTH_TOKEN, gói Pro, đã kiểm tra chạy OK), Gemini chỉ dự phòng.
-  growth-report.yml chạy 19:41 tối Chủ nhật: số liệu YouTube/Facebook thật, Claude phân tích, gửi Telegram, ghi lessons.md.
+  growth-report.yml chạy 19:41 tối Chủ nhật: số liệu YouTube/Facebook thật, Claude phân tích, gửi Telegram. Từ 28/12 CHỈ ĐỂ XEM, không vào lessons.md tới khi Trọng confirm.
   Lỗi hình ảnh review 1915 đã sửa 21/11: short trong vùng an toàn TikTok/Reels, danh sách mở đầu hiện từng dòng,
   biểu đồ giá giảm có chú thích trung tính. Ảnh bìa video: Trọng đã duyệt mẫu hiện tại, chưa đổi.
 - ĐĂNG LÊN MẠNG XÃ HỘI (21/11): luôn hỏi Trọng xác nhận trước khi đăng thật. Trọng muốn đăng CÔNG KHAI (không private).

@@ -301,6 +301,8 @@ git pull -q origin main
 git fetch -q origin podcast-data
 git show origin/podcast-data:insight/lessons.md     # bài học từ các video trước, BẮT BUỘC đọc
 ```
+Báo cáo tăng trưởng tuần (Telegram, `insight/performance.json`) CHỈ ĐỂ XEM (Trọng 28/12): không AI nào áp dụng vào kịch bản,
+tiêu đề, lịch hay luật cho tới khi Trọng confirm.
 Đọc `PHOI-HOP.md`, `DIEM-CAN-REVIEW.md`, `qc/kho_loi.md`, `qc/qc_script.md`, `qc/qc_hinh.md`.
 Ghi 1 dòng nhận việc vào `PHOI-HOP.md`, commit + push ngay (để AI kia thấy).
 

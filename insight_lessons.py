@@ -3,6 +3,7 @@
 Nguồn:
   1. Bot review chấm trước khi đăng (insight/reviews.json), chỉ tính video từ bản chuẩn STANDARD_TAG.
   2. Số liệu thật sau khi đăng (insight/performance.json, do growth_report.py cập nhật hằng tuần).
+     Đang TẮT từ 28/12 (APPLY_WEEKLY_REPORT), chờ Trọng confirm.
 Dùng ở đâu:
   * Pipeline tự nạp mẹo vào bước viết kịch bản (insight.py produce).
   * Phiên Claude viết kịch bản nháp trong chat PHẢI đọc file này trước (xem HANDOFF.md):
@@ -16,6 +17,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 STANDARD_TAG = "20261120-1915"
+# Trọng 28/12: báo cáo tuần CHỈ ĐỂ XEM, chưa áp dụng cho Claude hay quy trình. Chỉ đổi thành True khi Trọng confirm.
+APPLY_WEEKLY_REPORT = False
 NAMES = {"hook_3s": "Hook 3 giây đầu", "hinh_anh_ro_rang": "Hình ảnh rõ ràng", "mau_sac_brand": "Màu sắc thương hiệu",
          "nhip_do": "Nhịp độ", "phu_de": "Phụ đề", "du_lieu_lien_quan": "Dữ liệu đúng ý", "thumbnail": "Ảnh bìa", "short_9x16": "Video ngắn"}
 
@@ -52,7 +55,7 @@ def build(data_dir: Path) -> str:
         fixes = [f"- [{reviews[-1].get('tag')}] {x}" for x in (reviews[-1].get("can_sua") or [])]
         if fixes:
             out += ["### Việc cần sửa ở video gần nhất (phiên Claude sửa code nếu là lỗi hình ảnh)"] + fixes + [""]
-    if perf.get("lessons"):
+    if APPLY_WEEKLY_REPORT and perf.get("lessons"):
         out += [f"## Số liệu thật sau khi đăng (tuần {perf.get('week', '')})", perf.get("summary", ""), ""]
         out += ["### Bài học từ người xem thật"] + [f"- {x}" for x in perf["lessons"]] + [""]
         top = perf.get("top") or []

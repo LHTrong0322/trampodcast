@@ -130,7 +130,8 @@ def main(data_dir: Path):
             print(f"   ! {fn.__name__} lỗi: {str(ex)[:200]}")
     d = data_dir / "insight"
     d.mkdir(parents=True, exist_ok=True)
-    before = (d / "lessons.md").read_text(encoding="utf-8") if (d / "lessons.md").exists() else ""
+    # Bài học tuần trước lấy từ performance.json (lessons.md không còn chứa phần này khi báo cáo tuần chỉ để xem)
+    before = "\n".join(f"- {x}" for x in LS._load(d / "performance.json", {}).get("lessons") or [])
     an = claude_analyze(rows, before) if rows else {"summary": "Chưa có video công khai nào để đo.", "lessons": [], "top": [], "by": "-"}
     perf = {"week": datetime.now(VN).strftime("%d/%m/%Y"), "rows": rows, **an}
     (d / "performance.json").write_text(json.dumps(perf, ensure_ascii=False, indent=1), encoding="utf-8")
