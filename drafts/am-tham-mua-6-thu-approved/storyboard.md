@@ -23,7 +23,7 @@
 - nhân vật: ong_tu_appraiser_moss · đồ vật: không · chữ: Làm ra bao nhiêu | tiêu ít hơn bấy nhiêu
 
 **#8** (board, bảng giấy): Nhưng tiêu ít mới là một nửa sự thật. Nửa còn lại mới quan trọng: phần tiền dư ra sẽ biến thành cái gì.
-- nhân vật: ong_tu_appraiser_moss · đồ vật: không · chữ: 1/2 SỰ THẬT | Tiền dư ra biến thành cái gì?
+- nhân vật: ong_tu_appraiser_moss · đồ vật: không · chữ: 50% SỰ THẬT | Tiền dư ra biến thành cái gì?
 
 **#9** (scene, set_tu_boarding_rows): Phần lớn các bạn đang xem video đã rất cố gắng rồi. Có người mang cơm hộp đi làm cho đỡ tốn, có người tối về chạy thêm vài cuốc xe.
 - nhân vật: nguoi_tre_tham_lang_mint · đồ vật: không · chữ: Mang cơm hộp đi làm | Tối chạy thêm vài cuốc xe
