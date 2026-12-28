@@ -21,7 +21,7 @@ Mặt tối của kinh tế Việt Nam (không mạnh như chúng ta tưởng)
 ## Hook + lời hứa
 
 Lời đọc:
-Cứ 5 đô hàng Made in Vietnam rời cảng, thì 4 đô do doanh nghiệp nước ngoài đứng tên. Nghe lạ, vì ai cũng nói Việt Nam là Trung Quốc tiếp theo. Năm 2025, kinh tế tăng 8%, trong lúc nhiều nước lớn chật vật mới được 2 đến 3%. 10 tháng đầu 2026, xuất nhập khẩu vượt 1.000 tỷ đô. Nhưng con số tăng trưởng chỉ cho biết có bao nhiêu tiền chảy qua Việt Nam, chứ không cho biết bao nhiêu tiền thật sự ở lại trong tay người Việt. Hết video này, bạn sẽ thấy 5 điểm yếu nằm sau con số 8% ấy, và vì sao 5 năm tới sẽ quyết định Việt Nam thành cường quốc châu Á tiếp theo, hay mãi chỉ là nơi lắp ráp hàng thuê cho thế giới, kéo theo cả công việc và thu nhập của chính bạn.
+Cứ 5 đô hàng Made in Vietnam rời cảng, thì 4 đô do doanh nghiệp nước ngoài đứng tên. Nghe lạ, vì ai cũng nói Việt Nam là Trung Quốc tiếp theo. Năm 2025, kinh tế tăng 8%, trong lúc nhiều nước lớn chật vật mới được 2 đến 3%. 10 tháng đầu 2026, xuất nhập khẩu vượt 1.000 tỷ đô. Nhưng tăng trưởng chỉ cho biết bao nhiêu tiền chảy qua Việt Nam, không cho biết bao nhiêu tiền ở lại trong tay người Việt. Hết video này, bạn sẽ thấy 5 điểm yếu nằm sau con số 8% ấy, và vì sao 5 năm tới sẽ quyết định Việt Nam thành cường quốc châu Á tiếp theo, hay mãi chỉ là nơi lắp ráp hàng thuê cho thế giới, kéo theo cả công việc và thu nhập của chính bạn.
 
 Chữ trên hình: TĂNG 8% · 1.000 TỶ ĐÔ TRONG 10 THÁNG · 5 ĐÔ XUẤT KHẨU, 4 ĐÔ DO NƯỚC NGOÀI ĐỨNG TÊN
 
