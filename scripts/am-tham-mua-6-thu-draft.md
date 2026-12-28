@@ -19,7 +19,7 @@
 ## Hook + lời hứa
 
 Lời đọc:
-Một câu nói của bố vợ trong bữa cơm đã lấy của tôi hơn 800 triệu đồng. Ông ấy không hề biết. Tôi làm nghề thẩm định giá hơn 30 năm, cầm sổ đi định giá hơn 9.000 căn nhà, cửa hàng và gia tài, nên tôi biết tiền của người ta đi đâu, và ở lại đâu. Hết video này, bạn sẽ biết 6 thứ nên mua trong im lặng để 10 năm nữa bạn có thể nghỉ hưu trong âm thầm.
+Một câu nói của bố vợ trong bữa cơm đã lấy của tôi hơn 800 triệu đồng. Ông ấy không hề biết. Tôi làm nghề thẩm định giá hơn 30 năm, cầm sổ đi định giá hơn 9.000 tài sản, từ căn nhà tới cửa hàng, nên tôi biết tiền của người ta đi đâu, và ở lại đâu. Hết video này, bạn sẽ biết 6 thứ nên mua trong im lặng để 10 năm nữa bạn có thể nghỉ hưu trong âm thầm.
 
 Chữ trên hình: 1 CÂU NÓI = 800 TRIỆU
 
@@ -64,7 +64,7 @@ Chữ trên hình: THUẾ SĨ DIỆN · FLEX = LÀM MÀU = ĐÓNG THUẾ · NẠ
 
 Lời đọc:
 Chưa ai từng dừng xe trước cổng nhà bạn để trầm trồ một tài khoản chứng khoán. Không ai trong đám giỗ vỗ vai khen cháu vừa trả hết nợ. Việc làm bạn giàu lên nhận về 0 lời khen, còn việc làm bạn nghèo đi được vỗ tay ngay tại chỗ. Mà con người thì lặp lại những gì được ghi nhận. Người mua ô tô được khen cả tháng, người lặng lẽ bỏ 4 triệu vào quỹ đầu tư thì chẳng ai hỏi han. Cho hai người đó sống 10 năm như vậy, một người sẽ kiệt sức. Và người còn lại đang đi đúng đường.
-Nên nếu bạn thấy cô đơn trên con đường tiết kiệm và đầu tư, không ai like, không ai thả tim, thì bạn không sai. Bạn chỉ đang xây gia tài trong một căn phòng không có khán giả. Nghe vẫn trừu tượng? Để tôi đặt một con số lên bàn: nó sẽ làm bạn giật mình.
+Nên nếu bạn thấy cô đơn trên con đường tiết kiệm và đầu tư, không ai like, không ai thả tim, thì bạn không sai. Bạn chỉ đang xây tài sản trong một căn phòng không có khán giả. Nghe vẫn trừu tượng? Để tôi đặt một con số lên bàn: nó sẽ làm bạn giật mình.
 
 Chữ trên hình: LÀM GIÀU = 0 LỜI KHEN · TIÊU XÀI = VỖ TAY NGAY · 10 NĂM: 1 NGƯỜI KIỆT SỨC
 
@@ -121,7 +121,7 @@ Kiếm 200 nghìn một giờ mà tự dọn nhà là bạn đang lỗ 120 nghì
 Mua giờ với giá 80, bán lại với giá 200.
 Món thứ sáu là lý do cả video này tồn tại: quỹ dự phòng. Một khoản tiền mặt nhàm chán, rút được ngay, để ở một ngân hàng bạn không dùng để tiêu. Nhớ chỉ gửi tiết kiệm linh hoạt thôi nhé. Mục đích không phải là lấy lãi. Nó mua quyền từ chối: từ chối một hợp đồng ép giá, dám nghỉ một công việc đang bào mòn mình, và không bao giờ phải bán tháo thứ gì chỉ vì kẹt tiền.
 "Quỹ này có sinh lời đâu ông?" Nó không sinh lời. Nó mua quyền nói không.
-Mọi gia tài tôi từng định giá đều có lúc được gom từ một vụ bán tháo của người khác. Ai đó cần tiền gấp, và người có sẵn tiền là người đặt giá. Giá của tự do tính được ngay tối nay: chi phí sống mỗi tháng, nhân với số tháng bạn muốn không ai ép được mình. Tiêu 10 triệu một tháng, muốn yên 6 tháng: 60 triệu. Sáu món nghe thì nhiều, nhưng bước đầu tiên nhỏ hơn bạn nghĩ.
+Mọi tài sản lớn tôi từng định giá đều có lúc được gom từ một vụ bán tháo của người khác. Ai đó cần tiền gấp, và người có sẵn tiền là người đặt giá. Giá của tự do tính được ngay tối nay: chi phí sống mỗi tháng, nhân với số tháng bạn muốn không ai ép được mình. Tiêu 10 triệu một tháng, muốn yên 6 tháng: 60 triệu. Sáu món nghe thì nhiều, nhưng bước đầu tiên nhỏ hơn bạn nghĩ.
 
 Chữ trên hình: LÀM 200 NGHÌN/GIỜ, THUÊ 80 NGHÌN/GIỜ · 9 GIỜ = 9 TRIỆU ĐỂ TIẾT KIỆM 2 TRIỆU · QUỸ DỰ PHÒNG = QUYỀN NÓI KHÔNG · GỬI TIẾT KIỆM LINH HOẠT · 10 TRIỆU x 6 THÁNG = 60 TRIỆU
 
