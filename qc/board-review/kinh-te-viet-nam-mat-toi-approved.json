@@ -1,0 +1,8 @@
+{
+ "script": "scripts/kinh-te-viet-nam-mat-toi-approved.json",
+ "board": "boards/kinh-te-viet-nam-mat-toi-approved.py",
+ "board_hash": "788a4e735bfbf1d5",
+ "fingerprint": "v201338a0b9e760b",
+ "shots": 126,
+ "note": "đã xem 11 tờ, thấy: thẻ dấu hỏi ở cảnh 1, 13, 76, 122 xấu, 80 đến 90% chưa đỏ, mũi tên Seoul Tokyo Thâm Quyến lơ lửng, cờ nhỏ chen số, dây đi thăng bằng không bám toà nhà, thiếu dấu vết nứt 2, 4, 5; sửa: thay thẻ bằng số lớn, tô đỏ, thêm điện thoại và mũi tên tới đúng ghim, phóng cờ, vẽ dây nối hai toà nhà, thêm dấu vết nứt 2, 4, 5, phóng lu và robot"
+}

@@ -4933,6 +4933,171 @@
       "en": "open blue savings passbook with shield and key",
       "vector": true,
       "src": "google_flow_2712"
+    },
+    "pudgy_vn_factory_worker_sky": {
+      "vi": "công nhân lắp điện thoại ở nhà máy FDI (thân xanh trời, đồng phục xanh nhạt, mũ trùm tóc trắng, cầm điện thoại chưa vỏ và tua vít). dùng khi nói công nhân nhà máy, lắp ráp, tiền công",
+      "en": "sky blue factory worker penguin assembling a phone",
+      "vector": true,
+      "src": "google_flow_2812",
+      "person": true,
+      "who": "cong_nhan_vn",
+      "body": "sky blue"
+    },
+    "pudgy_vn_tightrope_banker_grey": {
+      "vi": "người điều hành ngân hàng nhà nước đi trên dây (thân xám ấm, vest than, cà vạt đỏ, kính tròn, cầm sào thăng bằng). dùng khi nói Ngân hàng Nhà nước giữ thăng bằng, nới hay siết tín dụng",
+      "en": "warm grey banker penguin on a tightrope with balancing pole",
+      "vector": true,
+      "src": "google_flow_2812",
+      "person": true,
+      "who": "nhnn",
+      "body": "warm grey"
+    },
+    "pudgy_vn_speculator_brown": {
+      "vi": "người vay ôm đất chờ giá (thân nâu sô cô la, áo sơ mi hoa, ôm cọc mốc đất cờ đỏ, cầm xấp tiền VND, nháy mắt). dùng khi nói đầu cơ đất, vay để ôm đất",
+      "en": "brown land speculator penguin hugging a plot stake and VND cash",
+      "vector": true,
+      "src": "google_flow_2812",
+      "person": true,
+      "who": "dau_co",
+      "body": "chocolate brown"
+    },
+    "pudgy_vn_shop_owner_coral": {
+      "vi": "chủ xưởng may nhỏ lo lắng (thân đỏ san hô, tạp dề jean, thước dây, lộn ví rỗng). dùng khi nói xưởng nhỏ, cửa hàng thiếu tiền, vay khó",
+      "en": "coral shop owner penguin with an empty wallet",
+      "vector": true,
+      "src": "google_flow_2812",
+      "person": true,
+      "who": "chu_xuong",
+      "body": "coral red"
+    },
+    "pudgy_vn_street_vendor_butter": {
+      "vi": "người bán hàng rong (thân vàng bơ, nón lá, áo bà ba nâu, quang gánh trái cây). dùng khi nói lao động phi chính thức, làm tự do, không hợp đồng",
+      "en": "butter yellow street vendor penguin with conical hat and shoulder pole",
+      "vector": true,
+      "src": "google_flow_2812",
+      "person": true,
+      "who": "hang_rong",
+      "body": "butter yellow"
+    },
+    "pudgy_vn_elder_pink": {
+      "vi": "cụ ông chống gậy (thân hồng phấn, lông mày bạc, áo len be). dùng khi nói dân số già, lương hưu, già trước khi giàu",
+      "en": "pale pink elderly penguin with a cane",
+      "vector": true,
+      "src": "google_flow_2812",
+      "person": true,
+      "who": "cu_ong",
+      "body": "pale rose pink"
+    },
+    "pudgy_vn_young_learner_lavender": {
+      "vi": "người trẻ Việt học kỹ năng (thân tím nhạt, hoodie tím, ba lô, laptop và sách). dùng khi nói học kỹ năng, lên khâu cao hơn, người trẻ tự lo",
+      "en": "lavender young penguin with laptop and books",
+      "vector": true,
+      "src": "google_flow_2812",
+      "person": true,
+      "who": "nguoi_tre",
+      "body": "lavender"
+    },
+    "prop_vn_smartphone": {
+      "vi": "điện thoại thông minh đời mới, không logo. dùng khi nói điện thoại Samsung, Made in Vietnam",
+      "en": "modern smartphone, no logo",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_lemonade_cup": {
+      "vi": "cốc nước chanh đá, nửa quả chanh, túi đường, chồng cốc. dùng khi giải thích giá trị tạo ra ở mình (cốc nước chanh 10 nghìn)",
+      "en": "lemonade cup with lemon, sugar and cups",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_piggy_bank": {
+      "vi": "heo đất sành đỏ vẽ hoa, nhét tờ tiền. dùng khi nói xuất siêu, heo đất đầy lên hay vơi đi",
+      "en": "red Vietnamese clay piggy bank",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_dollar_jar_low": {
+      "vi": "hũ thuỷ tinh chỉ còn vài tờ đô, vạch đỏ mức an toàn cao hơn. dùng khi nói dự trữ ngoại hối mỏng, 2,4 tháng",
+      "en": "glass jar with few dollars below a red safety line",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_component_crate": {
+      "vi": "thùng gỗ đầy linh kiện điện tử (bo mạch, chip, màn hình, pin). dùng khi nói linh kiện nhập từ Trung Quốc",
+      "en": "wooden crate full of electronic components",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_toy_robot_kit": {
+      "vi": "bộ đồ chơi robot lắp dở. dùng khi nói bẫy lắp ráp, ráp đồ của người khác",
+      "en": "half-assembled toy robot kit",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_cracked_growth": {
+      "vi": "mũi tên tăng trưởng xanh trên nền bê tông nứt. vật biểu tượng 5 vết nứt dưới cú bùng nổ",
+      "en": "green growth arrow on a cracked concrete slab",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_water_jar_lu": {
+      "vi": "lu nước sành nâu gần cạn, dòng nước chảy lướt qua. dùng khi nói nước chảy qua nhà mà không ở lại trong lu",
+      "en": "brown clay water jar with stream flowing past",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_bad_debt_pile": {
+      "vi": "chồng hồ sơ vay nghiêng sắp đổ, dấu X đỏ. dùng khi nói nợ xấu chất đống",
+      "en": "leaning pile of bad loan folders",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_labor_contract": {
+      "vi": "tờ hợp đồng, bút máy, sổ bìa xanh, dấu tick. dùng khi nói hợp đồng lao động, bảo hiểm xã hội",
+      "en": "labor contract with pen and blue booklet",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_skill_ladder": {
+      "vi": "cái thang gỗ, mỗi bậc một kỹ năng, ngôi sao trên cùng. dùng khi nói kỹ năng là cái thang lên khâu cao hơn",
+      "en": "wooden ladder of skill icons with a star on top",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_emergency_fund_jar": {
+      "vi": "hũ đầy tiền VND nắp chữ thập đỏ trên gối xanh. dùng khi nói quỹ dự phòng 3 đến 6 tháng",
+      "en": "jar full of VND with a first-aid lid",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_safety_net": {
+      "vi": "lưới an toàn kiểu xiếc, đồng xu vàng nảy. dùng khi nói lưới an toàn, không ai đỡ khi ốm đau mất việc",
+      "en": "circus safety net with a bouncing coin",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_empty_cradle": {
+      "vi": "nôi tre trống, chỉ có gối và gấu bông. dùng khi nói mức sinh thấp",
+      "en": "empty bamboo baby cradle with teddy bear",
+      "vector": true,
+      "src": "google_flow_2812"
+    },
+    "prop_vn_flag_vietnam": {
+      "vi": "cờ Việt Nam",
+      "en": "flag of Vietnam",
+      "vector": true,
+      "src": "code_2812"
+    },
+    "prop_vn_flag_china": {
+      "vi": "cờ Trung Quốc",
+      "en": "flag of China",
+      "vector": true,
+      "src": "code_2812"
+    },
+    "prop_vn_flag_usa": {
+      "vi": "cờ Mỹ",
+      "en": "flag of the United States",
+      "vector": true,
+      "src": "code_2812"
     }
   },
   "cameos": {
@@ -5160,6 +5325,50 @@
     "set_tu_appraisal_office": {
       "vi": "văn phòng thẩm định giá cũ: tủ hồ sơ, máy tính cũ, con dấu, bản đồ đất",
       "src": "google_flow_2712"
+    },
+    "set_vn_phone_factory": {
+      "vi": "nhà máy lắp ráp điện thoại ở khu công nghiệp Bắc Ninh, băng chuyền, bàn lắp có kính lúp",
+      "src": "google_flow_2812"
+    },
+    "set_vn_container_port": {
+      "vi": "cảng container Việt Nam lúc hoàng hôn, cẩu giàn, tàu container",
+      "src": "google_flow_2812"
+    },
+    "set_vn_border_trucks": {
+      "vi": "đoàn xe container trên đường đèo về cửa khẩu phía Bắc, núi đá vôi",
+      "src": "google_flow_2812"
+    },
+    "set_vn_bank_vault": {
+      "vi": "phòng két ngân hàng, cửa két tròn mở, chồng hồ sơ vay ở góc",
+      "src": "google_flow_2812"
+    },
+    "set_vn_tightrope_skyline": {
+      "vi": "trên cao giữa hai toà tháp thành phố Việt lúc chạng vạng (đã xoá dây, đặt nhân vật đi dây)",
+      "src": "google_flow_2812"
+    },
+    "set_vn_quiet_market": {
+      "vi": "quán vỉa hè và chợ vắng khách buổi chiều, ghế nhựa xếp chồng",
+      "src": "google_flow_2812"
+    },
+    "set_vn_highway_construction": {
+      "vi": "công trường cao tốc đang làm, cần cẩu, máy xúc, nhà ga sân bay ở xa",
+      "src": "google_flow_2812"
+    },
+    "set_vn_sidewalk_informal": {
+      "vi": "phố cổ Hà Nội buổi sáng, xe máy, hàng trà đá, dây điện",
+      "src": "google_flow_2812"
+    },
+    "set_vn_exam_hall": {
+      "vi": "phòng thi trường Việt, bàn gỗ, bảng xanh, đồng hồ treo tường",
+      "src": "google_flow_2812"
+    },
+    "set_vn_young_room_night": {
+      "vi": "phòng trọ nhỏ ban đêm, bàn học có laptop, cửa sổ nhìn ra đèn thành phố",
+      "src": "google_flow_2812"
+    },
+    "set_vn_rice_field_factory": {
+      "vi": "ruộng lúa xanh trước khu công nghiệp nhà xưởng mái xanh",
+      "src": "google_flow_2812"
     }
   }
 }
