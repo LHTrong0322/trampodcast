@@ -1,1 +1,1 @@
-{"script": "scripts/kinh-te-viet-nam-mat-toi-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH: Mặt tối của kinh tế Việt Nam, 126 cảnh, đã tự soát 11 tờ, tách câu 113 và 118 theo Trọng, ngày 29/12, soát lại sau khi tách câu"}
+{"script": "scripts/kinh-te-viet-nam-mat-toi-approved.json", "visual": "long", "board": true, "storyboard_ok": "29/12", "reserve_keys": 2, "note": "BẢN CHÍNH giọng Gemini: Mặt tối của kinh tế Việt Nam, Trọng bảo cứ dựng 29/12, giữ lại chờ tự soát"}
