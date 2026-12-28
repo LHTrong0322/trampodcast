@@ -1,0 +1,160 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "6",
+ "_ghi_chu": "7 Short cắt thẳng từ video dài 6 thứ lượt 4 (run 52330531146), đạo diễn chọn 29/12 dựa trên đề xuất bot cố vấn (6-thu-2812-v2.json). Hộp bánh quy (P1) nối Bà cụ Thái Bình (P2). Chờ Trọng duyệt, chưa đăng.",
+ "shorts": [
+  {
+   "slug": "hop-banh-quy-240-trieu",
+   "title": "20 NĂM CẤT 240 TRIỆU\\NMẤT HƠN MỘT NỬA",
+   "lines": [
+    [
+     22,
+     30
+    ]
+   ],
+   "part": "PHẦN 1",
+   "next": "XEM PHẦN 2: CON ĐƯỜNG KHÁC",
+   "story": true,
+   "payoff": "Kỷ luật cất tiền vào tủ vẫn thua lạm phát, cần một con đường khác.",
+   "cover": {
+    "frame": 8,
+    "white": "20 NĂM CẤT 240 TRIỆU",
+    "yellow": "MẤT HƠN MỘT NỬA",
+    "label": "HỘP BÁNH QUY SẮT"
+   },
+   "hook_type": "so_nguoc_doi"
+  },
+  {
+   "slug": "ba-cu-thai-binh-1-ty",
+   "title": "BÀ CỤ ĐỒ BỘ\\NÂM THẦM CÓ 1 TỶ",
+   "lines": [
+    [
+     61,
+     65
+    ]
+   ],
+   "part": "PHẦN 2",
+   "next": "",
+   "story": true,
+   "payoff": "Có tiền thật và vẻ ngoài có tiền là hai món hàng khác nhau.",
+   "cover": {
+    "frame": 20,
+    "white": "BÀ CỤ ĐỒ BỘ",
+    "yellow": "ÂM THẦM CÓ 1 TỶ",
+    "label": "KHÔNG AI BIẾT"
+   },
+   "hook_type": "so_nguoc_doi"
+  },
+  {
+   "slug": "thue-si-dien",
+   "title": "BẠN ĐANG ĐÓNG\\NTHUẾ SĨ DIỆN?",
+   "lines": [
+    [
+     32,
+     37
+    ],
+    [
+     39,
+     40
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "payoff": "Mua đồ để chứng minh với người coi thường bạn là đóng thuế, không phải ăn mừng.",
+   "cover": {
+    "frame": 22,
+    "white": "BẠN ĐANG ĐÓNG",
+    "yellow": "THUẾ SĨ DIỆN",
+    "label": "FLEX = ĐÓNG THUẾ"
+   },
+   "hook_type": "goi_nguoi_xem"
+  },
+  {
+   "slug": "cau-noi-800-trieu",
+   "title": "1 CÂU NÓI BỐ VỢ\\NGIÁ 800 TRIỆU",
+   "lines": [
+    [
+     0,
+     0
+    ],
+    [
+     72,
+     79
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "story": true,
+   "payoff": "Gồng mua đồ cho người khác nhìn, người duy nhất còn nhớ là chính mình.",
+   "cover": {
+    "frame": 1,
+    "white": "1 CÂU NÓI CỦA BỐ VỢ",
+    "yellow": "MẤT 800 TRIỆU",
+    "label": "CHUYỆN NĂM 1995"
+   },
+   "hook_type": "ket_qua_truoc"
+  },
+  {
+   "slug": "quy-chi-so-vn30",
+   "title": "VÀI TRIỆU LÀM CHỦ\\N30 DOANH NGHIỆP LỚN NHẤT",
+   "lines": [
+    [
+     82,
+     90
+    ]
+   ],
+   "part": "PHẦN 2",
+   "next": "",
+   "payoff": "Quỹ chỉ số VN30: phí rẻ, không phải chọn mã, khúc đẹp nhất là khúc cuối.",
+   "cover": {
+    "frame": 4,
+    "white": "VÀI TRIỆU ĐỒNG",
+    "yellow": "LÀM CHỦ 30 CÔNG TY",
+    "label": "QUỸ CHỈ SỐ VN30"
+   },
+   "hook_type": "so_nguoc_doi",
+   "story": true
+  },
+  {
+   "slug": "no-the-lai-30",
+   "title": "TRẢ NỢ THẺ\\NLÀ LỜI 30% CHẮC CHẮN",
+   "lines": [
+    [
+     93,
+     97
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "payoff": "Trả khoản lãi cao nhất trước, không phải khoản to nhất.",
+   "cover": {
+    "frame": 3,
+    "white": "TRẢ NỢ THẺ",
+    "yellow": "LỜI 30% CHẮC CHẮN",
+    "label": "LÃI THẺ 30%"
+   },
+   "hook_type": "so_nguoc_doi"
+  },
+  {
+   "slug": "mua-lai-thoi-gian",
+   "title": "TỰ DỌN NHÀ\\NLỖ 120 NGHÌN MỖI GIỜ",
+   "lines": [
+    [
+     113,
+     116
+    ]
+   ],
+   "part": "",
+   "next": "",
+   "payoff": "Mua giờ với giá 80, bán lại với giá 200.",
+   "cover": {
+    "frame": 2,
+    "white": "TỰ DỌN NHÀ",
+    "yellow": "LỖ 120K MỖI GIỜ",
+    "label": "MUA THỜI GIAN"
+   },
+   "hook_type": "so_nguoc_doi"
+  }
+ ]
+}
