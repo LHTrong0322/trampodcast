@@ -79,6 +79,10 @@ jobs:
           assert Path(req["script"]).exists(), f"không thấy kịch bản {req['script']}"
           # Trọng 07/12: "draft": true = bản nháp giọng free (nhap.py), không tốn lượt Gemini
           req["draft"] = "1" if str(req.get("draft")).lower() in ("1", "true", "yes") else ""
+          # Trọng 29/12 ("giọng xịn luôn, từ giờ không dựng giọng free nữa"): bỏ bản nháp giọng free cho mọi video.
+          if req["draft"]:
+              raise SystemExit('DỪNG: Trọng 29/12 "từ giờ không dựng giọng free nữa". Bỏ "draft" trong dung.json, '
+                               'dựng thẳng bản chính giọng Gemini (QUY-TRINH-CHUNG.md Bước 6).')
           req["fresh"] = "1" if str(req.get("fresh")).lower() in ("1", "true", "yes") else ""
           # 13/12: "resume_run": <id run trước bị cổng chặn> = lấy khung đã chấm của run đó, chỉ chấm và sửa tiếp chỗ hỏng
           req["resume_run"] = "".join(ch for ch in str(req.get("resume_run") or "") if ch.isdigit())

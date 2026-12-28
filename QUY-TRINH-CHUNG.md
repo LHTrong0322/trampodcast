@@ -16,6 +16,11 @@
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
 
+THAY ĐỔI 29/12 (Trọng: "giọng xịn luôn, từ giờ không dựng giọng free nữa"): BỎ bản nháp giọng free (Bước 3, 5) cho MỌI video.
+Bảng phân cảnh đã duyệt (hoặc Trọng bảo cứ dựng) thì dựng thẳng bản chính giọng Gemini (Bước 6), không chờ "duyệt nháp".
+`dung.json` có `"draft": true` là workflow `dialogue-render.yml` tự DỪNG ngay, không tốn lượt nào. Vẫn chừa key cho podcast
+(`"reserve_keys"`). Dựng xong vẫn tự soát khung thật (nhánh `qc-frames`) trước khi gửi Trọng như mục THAY ĐỔI 28/12.
+
 THAY ĐỔI 28/12 (Trọng: "lỗi dựng cơ bản nè? sau làm kĩ hơn nhé", "soát lại 1 lượt trước khi gửi tôi bản phân cảnh, đừng có ỷ lại",
 "nhớ luôn fix kích thước nhân vật phù hợp với khung hình nhé"). Áp cho MỌI video dài, mọi AI:
 1. TỰ SOÁT BẢNG PHÂN CẢNH TRƯỚC KHI GỬI TRỌNG (bắt buộc, không ỷ vào việc Trọng duyệt để bắt lỗi):
@@ -458,7 +463,7 @@ chuyển động) và bản chữ `storyboard.md`; khung được lưu vào `dra
   (đoạn hơn khoảng 24 giây không đổi hình, không bật món mới): thêm cảnh hoặc thẻ số ở đó. Muốn bot chấm sâu cả bảng: `long-advisor.yml`
   mode `advise` với script + board.
 
-### Bước 3: Bản nháp giọng free (VieNeu Hải Đăng, không tốn lượt Gemini)
+### Bước 3: Bản nháp giọng free (ĐÃ BỎ từ 29/12, Trọng: "từ giờ không dựng giọng free nữa"; chỉ giữ để đọc cách workflow chạy, dựng thì sang Bước 6)
 Ghi đè `render-requests/dung.json` (1 dòng):
 ```json
 {"script": "scripts/<ten>-approved.json", "visual": "long", "board": true, "draft": true, "storyboard_ok": "<dd/mm>", "note": "NHÁP giọng free: <mô tả>, ngày <dd/mm>"}
@@ -494,12 +499,12 @@ curl -s "https://api.github.com/repos/LHTrong0322/trampodcast/check-runs/<job_id
 ```
 Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.md với kết quả THẬT (run id, thành công/lỗi, nguyên nhân).
 
-### Bước 5: Trọng xem bản nháp
+### Bước 5: Trọng xem bản dựng (từ 29/12 là bản chính, không còn bản nháp)
 - Chê lời: sửa approved.json, chạy nháp lại.
 - Chê hình mà bot đã cho đạt: thêm 1 dòng vào "Ví dụ từ Trọng" trong `qc/qc_hinh.md`. Đạo diễn lại từ đầu: `"fresh": true`.
 - Chê kịch bản đã duyệt: thêm ví dụ vào `qc/qc_script.md`.
 
-### Bước 6: Bản chính giọng Gemini Ludo (CHỈ khi Trọng nhắn "duyệt nháp")
+### Bước 6: Bản chính giọng Gemini Ludo (từ 29/12 dựng thẳng sau bảng phân cảnh, không qua bản nháp)
 1. Kiểm key trước: chạy workflow `key-check.yml` (báo Telegram key nào còn lượt TTS + text).
    Soát câu gửi đọc giọng trước (Trọng 19/12): `python3 board_long.py check ...` in dòng "CẢNH BÁO giọng" (lời dặn lẫn trong câu đọc,
    chữ nước ngoài lạ, câu quá 45 từ, tên phần đọc một mình, giọng phòng thủ). Sửa được thì sửa trước khi thu (đổi chữ đã duyệt phải
