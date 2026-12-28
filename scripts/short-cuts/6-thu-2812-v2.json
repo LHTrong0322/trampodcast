@@ -1,0 +1,102 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "6",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 28/12/2026, chờ Trọng duyệt, chưa đăng.",
+ "shorts": [
+  {
+   "slug": "ty-phu-thai-binh",
+   "title": "BÀ CỤ THÁI BÌNH\\NẨN DANH 1 TỶ",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     61,
+     64
+    ],
+    [
+     65,
+     65
+    ]
+   ],
+   "payoff": "Độ giàu thật và vẻ ngoài có tiền là hai món hàng hoàn toàn khác nhau.",
+   "why": "Nghịch lý giữa bộ đồ bộ, nhà bừa với tài sản 1 tỷ đồng tạo khoảng trống tò mò lớn.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 9,
+    "ba_nhip": 10,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "story": true,
+   "cover": {
+    "frame": "L384.89:212",
+    "white": "BÀ CỤ ĐỒ BỘ",
+    "yellow": "CÓ TÀI SẢN 1 TỶ",
+    "label": "BÍ MẬT"
+   }
+  },
+  {
+   "slug": "thue-si-dien",
+   "title": "CÁI GIÁ ĐẮT\\NCỦA SĨ DIỆN",
+   "hook_type": "cau_hoi",
+   "lines": [
+    [
+     32,
+     35
+    ]
+   ],
+   "payoff": "Đừng đóng thuế sĩ diện để trả giá cho sự coi thường của người khác.",
+   "why": "Đánh thẳng vào tâm lý 'bị coi thường' và thuật ngữ 'flex' của Gen Z trong cảnh scene.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 9,
+    "ba_nhip": 8,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L169.34:142",
+    "white": "BẠN ĐANG ĐÓNG",
+    "yellow": "THUẾ SĨ DIỆN",
+    "label": "CẢNH BÁO"
+   }
+  },
+  {
+   "slug": "hop-banh-quy-sat",
+   "title": "240 TRIỆU\\NBỐC HƠI MỘT NỬA",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     21,
+     27
+    ],
+    [
+     30,
+     30
+    ]
+   ],
+   "payoff": "Kỷ luật thôi là chưa đủ, bạn cần một con đường đầu tư đúng để không bị lạm phát bào mòn.",
+   "why": "Câu chuyện cảm động về bà cụ tiết kiệm 20 năm nhưng kết quả lại là một nghịch lý đau lòng.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 8,
+    "ba_nhip": 10,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "story": true,
+   "cover": {
+    "frame": "L116.54:470",
+    "white": "CẤT TỦ 240 TRIỆU",
+    "yellow": "MẤT HẾT MỘT NỬA",
+    "label": "SAI LẦM"
+   }
+  }
+ ]
+}

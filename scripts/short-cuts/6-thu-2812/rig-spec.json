@@ -1,0 +1,5707 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "music_seed": 51,
+ "music_level": 0.6,
+ "duration": 967.14,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 4.28,
+   "kind": "scene",
+   "line": "Một câu nói của bố vợ trong bữa cơm đã lấy của tôi hơn 800 triệu đồng.",
+   "set": "assets/kit/sets_wide/set_tu_family_dinner_1995.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/bo_vo_grey.png",
+     "x": 0.66,
+     "y": 0.995,
+     "h": 0.78,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.1
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 800,
+     "x": 0.24,
+     "y": 0.22,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "1 câu nói",
+     "panel": true,
+     "size": 96,
+     "color": "#D64545",
+     "t": 2.6
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 4.28,
+   "dur": 1.84,
+   "kind": "scene",
+   "line": "Ông ấy không hề biết.",
+   "set": "assets/kit/sets_wide/set_tu_family_dinner_1995.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/bo_vo_grey.png",
+     "x": 0.62,
+     "y": 0.996,
+     "h": 0.791,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.83
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG HỀ BIẾT",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 64,
+     "color": "#1C1A2E",
+     "t": 4.58
+    }
+   ],
+   "push": {
+    "x": 0.62,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 6.12,
+   "dur": 9.68,
+   "kind": "scene",
+   "line": "Tôi làm nghề thẩm định giá hơn 30 năm, cầm sổ đi định giá hơn 9.000 tài sản, từ căn nhà tới cửa hàng, nên tôi biết tiền của người ta đi đâu, và ở lại đâu.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.66,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 2.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Thẩm định giá hơn 30 năm",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 50,
+     "t": 6.42
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 9000,
+     "x": 0.26,
+     "y": 0.42,
+     "dur": 1.2,
+     "label": "tài sản: nhà, cửa hàng",
+     "panel": true,
+     "size": 90,
+     "t": 9.6
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 15.8,
+   "dur": 6.76,
+   "kind": "board",
+   "line": "Hết video này, bạn sẽ biết 6 thứ nên mua trong im lặng để 10 năm nữa bạn có thể nghỉ hưu trong âm thầm.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.849,
+     "y": 0.997,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 3.29
+    }
+   ],
+   "mg": [
+    {
+     "type": "cards",
+     "n": 6,
+     "label": "món mua trong im lặng",
+     "x": 0.41,
+     "y": 0.3,
+     "gap": 0.13,
+     "t": 16.1
+    },
+    {
+     "type": "stamp",
+     "text": "NGHỈ HƯU TRONG ÂM THẦM",
+     "x": 0.41,
+     "y": 0.72,
+     "size": 54,
+     "color": "#2E9D5B",
+     "t": 20.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 22.56,
+   "dur": 4.64,
+   "kind": "video",
+   "line": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "video": "assets/brand/intro-phu-thuy-B-16x9.mp4"
+  },
+  {
+   "start": 27.2,
+   "dur": 4.94,
+   "kind": "scene",
+   "line": "Benjamin Franklin từng viết: thà nhịn đói đi ngủ, còn hơn sáng dậy mang nợ.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.68,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 4.75
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Thà nhịn đói đi ngủ",
+     "x": 0.28,
+     "y": 0.18,
+     "size": 50,
+     "t": 27.5
+    },
+    {
+     "type": "chip",
+     "text": "còn hơn sáng dậy mang nợ",
+     "x": 0.28,
+     "y": 0.3,
+     "size": 50,
+     "t": 30.54
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 32.14,
+   "dur": 6.32,
+   "kind": "scene",
+   "line": "Ở nhà mình thì câu đó quen hơn nhiều, bố mẹ nào cũng từng dặn: làm ra bao nhiêu thì tiêu ít hơn bấy nhiêu.",
+   "set": "assets/kit/sets_wide/set_tu_family_dinner_1995.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.68,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 5.48
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Làm ra bao nhiêu",
+     "x": 0.28,
+     "y": 0.18,
+     "size": 50,
+     "t": 32.44
+    },
+    {
+     "type": "chip",
+     "text": "tiêu ít hơn bấy nhiêu",
+     "x": 0.28,
+     "y": 0.3,
+     "size": 50,
+     "t": 36.84
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 38.46,
+   "dur": 6.7,
+   "kind": "board",
+   "line": "Nhưng tiêu ít mới là một nửa sự thật. Nửa còn lại mới quan trọng: phần tiền dư ra sẽ biến thành cái gì.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 6.21
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "50% SỰ THẬT",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 90,
+     "color": "#1C1A2E",
+     "t": 38.76
+    },
+    {
+     "type": "chip",
+     "text": "Tiền dư ra biến thành cái gì?",
+     "x": 0.38,
+     "y": 0.58,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 42.38
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 45.16,
+   "dur": 8.0,
+   "kind": "scene",
+   "line": "Phần lớn các bạn đang xem video đã rất cố gắng rồi. Có người mang cơm hộp đi làm cho đỡ tốn, có người tối về chạy thêm vài cuốc xe.",
+   "set": "assets/kit/sets_wide/set_tu_boarding_rows.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.66,
+     "y": 1.004,
+     "h": 0.78,
+     "rig": true,
+     "anim": "up",
+     "seed": 6.94
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mang cơm hộp đi làm",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 48,
+     "t": 49.19
+    },
+    {
+     "type": "chip",
+     "text": "Tối chạy thêm vài cuốc xe",
+     "x": 0.26,
+     "y": 0.28,
+     "size": 48,
+     "t": 51.56
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 53.16,
+   "dur": 4.96,
+   "kind": "board",
+   "line": "Vậy mà lương về chưa kịp ấm ví, cuối năm nhìn lại trong tay gần như chẳng có gì.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.8,
+     "y": 1.017,
+     "h": 0.72,
+     "rig": true,
+     "anim": "up",
+     "seed": 7.67
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 100,
+     "to": 0,
+     "x": 0.38,
+     "y": 0.4,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "cuối năm còn lại",
+     "panel": true,
+     "size": 110,
+     "color": "#D64545",
+     "t": 56.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 58.12,
+   "dur": 4.54,
+   "kind": "board",
+   "line": "Không phải vì bạn kém, mà vì chưa ai chỉ cho bạn nên cất tiền vào đâu.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 8.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không phải vì bạn kém",
+     "x": 0.38,
+     "y": 0.32,
+     "size": 56,
+     "t": 58.42
+    },
+    {
+     "type": "chip",
+     "text": "Chưa ai chỉ nên cất tiền vào đâu",
+     "x": 0.38,
+     "y": 0.5,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 60.18
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 62.66,
+   "dur": 3.5,
+   "kind": "board",
+   "line": "Bạn đang đổ nước vào một cái thùng thủng đáy, rồi tự trách mình khát.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_leaking_bucket.png",
+     "x": 0.42,
+     "y": 0.56,
+     "h": 0.62
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Thùng thủng đáy",
+     "x": 0.42,
+     "y": 0.14,
+     "size": 56,
+     "color": "#D64545",
+     "t": 62.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 66.16,
+   "dur": 6.2,
+   "kind": "board",
+   "line": "Cái thùng ấy thủng ở ba chỗ, và chỗ đầu tiên nằm ngay trong tủ nhà bạn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_leaking_bucket.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "cards",
+     "n": 3,
+     "label": "lỗ thủng",
+     "x": 0.7,
+     "y": 0.42,
+     "t": 66.46
+    },
+    {
+     "type": "chip",
+     "text": "Chỗ đầu tiên: trong tủ nhà bạn",
+     "x": 0.66,
+     "y": 0.8,
+     "size": 46,
+     "t": 70.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 72.36,
+   "dur": 8.68,
+   "kind": "board",
+   "line": "10 triệu cất trong tủ từ năm 2005, tới năm 2025 chỉ còn mua được lượng hàng bằng khoảng 3 triệu hồi đó.",
+   "props": [
+    {
+     "src": "assets/kit/props/money_stack_medium_vnd.png",
+     "x": 0.2,
+     "y": 0.6,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10,
+     "x": 0.42,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "năm 2005",
+     "panel": true,
+     "size": 88,
+     "t": 72.66
+    },
+    {
+     "type": "counter",
+     "from": 10,
+     "to": 3,
+     "x": 0.68,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "sức mua năm 2025",
+     "panel": true,
+     "size": 88,
+     "color": "#D64545",
+     "t": 79.18
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 81.04,
+   "dur": 3.28,
+   "kind": "board",
+   "line": "Tờ tiền không mất đi đâu, đếm lại vẫn đủ.",
+   "props": [
+    {
+     "src": "assets/kit/props/money_stack_medium_vnd.png",
+     "x": 0.4,
+     "y": 0.56,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Đếm lại vẫn đủ",
+     "x": 0.4,
+     "y": 0.18,
+     "size": 52,
+     "t": 81.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 84.32,
+   "dur": 9.26,
+   "kind": "board",
+   "line": "Cái mất đi là sức mua: hai mươi năm qua, bát phở, cân thịt, thứ gì cũng đắt lên hơn 3 lần, chỉ có tờ tiền trong tủ là đứng yên.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 12.05
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bát phở, cân thịt",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 50,
+     "t": 87.73
+    },
+    {
+     "type": "stamp",
+     "text": "x3",
+     "x": 0.36,
+     "y": 0.48,
+     "size": 120,
+     "color": "#D64545",
+     "t": 90.3
+    },
+    {
+     "type": "chip",
+     "text": "Chỉ tờ tiền đứng yên",
+     "x": 0.36,
+     "y": 0.7,
+     "size": 48,
+     "t": 91.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 93.58,
+   "dur": 2.1,
+   "kind": "board",
+   "line": "Sức mua là gì vậy ông?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.972,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 12.78
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Sức mua là gì vậy ông?",
+     "x": 0.36,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 93.88
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 95.68,
+   "dur": 3.82,
+   "kind": "board",
+   "line": "Là cùng tờ 100 nghìn, năm sau mua được ít đồ hơn năm nay.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 13.51
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cùng 100 nghìn",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 52,
+     "t": 95.98
+    },
+    {
+     "type": "arrow",
+     "a": [
+      0.36,
+      0.34
+     ],
+     "b": [
+      0.36,
+      0.5
+     ],
+     "dur": 0.8,
+     "t": 95.98
+    },
+    {
+     "type": "chip",
+     "text": "Năm sau mua được ít hơn",
+     "x": 0.36,
+     "y": 0.58,
+     "color": "#D64545",
+     "size": 48,
+     "t": 97.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 99.5,
+   "dur": 7.32,
+   "kind": "board",
+   "line": "Gửi ngân hàng thì đỡ hơn: kỳ hạn 12 tháng ở các ngân hàng lớn đang trả khoảng 6,8% một năm, nhỉnh hơn lạm phát một chút.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_passbook_flexible.png",
+     "x": 0.22,
+     "y": 0.58,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6.8,
+     "x": 0.56,
+     "y": 0.42,
+     "dur": 1.2,
+     "dec": 1,
+     "suffix": "%/năm",
+     "label": "gửi 12 tháng, ngân hàng lớn",
+     "panel": true,
+     "size": 90,
+     "color": "#2E9D5B",
+     "t": 103.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 106.82,
+   "dur": 6.28,
+   "kind": "board",
+   "line": "Còn tiền mặt cất tủ thì giống bao gạo để lâu trong bếp: nhìn bên ngoài vẫn đầy, nhưng mọt đã ăn dần từ bên trong.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_rice_sack_weevils.png",
+     "x": 0.4,
+     "y": 0.56,
+     "h": 0.62
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nhìn ngoài vẫn đầy",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 48,
+     "t": 107.12
+    },
+    {
+     "type": "chip",
+     "text": "Mọt ăn từ bên trong",
+     "x": 0.72,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 48,
+     "t": 111.5
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 113.1,
+   "dur": 2.76,
+   "kind": "board",
+   "line": "Con mọt ấy tên là lạm phát.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_rice_sack_weevils.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "LẠM PHÁT",
+     "x": 0.66,
+     "y": 0.42,
+     "size": 96,
+     "color": "#D64545",
+     "t": 113.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 115.86,
+   "dur": 2.04,
+   "kind": "scene",
+   "line": "Có một trải nghiệm tôi vẫn nhớ.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.62,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 16.43
+    }
+   ],
+   "push": {
+    "x": 0.62,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 117.9,
+   "dur": 3.88,
+   "kind": "scene",
+   "line": "Một bà cụ bán tạp hoá ở Nam Định mất năm 84 tuổi.",
+   "set": "assets/kit/sets_wide/set_tu_nam_dinh_grocery.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_cu_nam_dinh_lavender.png",
+     "x": 0.66,
+     "y": 0.985,
+     "h": 0.742,
+     "rig": true,
+     "anim": "up",
+     "seed": 17.16
+    }
+   ],
+   "mg": [
+    {
+     "type": "pin",
+     "title": "Nam Định",
+     "x": 0.24,
+     "y": 0.36,
+     "sub": "mất năm 84 tuổi",
+     "t": 120.18
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 121.78,
+   "dur": 6.36,
+   "kind": "scene",
+   "line": "Trong tủ thờ có một hộp bánh quy sắt, những xấp tiền buộc dây thun và một cuốn vở.",
+   "set": "assets/kit/sets_wide/set_tu_nam_dinh_grocery.jpg",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_biscuit_tin_cash.png",
+     "x": 0.6,
+     "y": 0.62,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hộp bánh quy sắt",
+     "x": 0.24,
+     "y": 0.16,
+     "size": 48,
+     "t": 122.08
+    },
+    {
+     "type": "chip",
+     "text": "Tiền buộc dây thun",
+     "x": 0.24,
+     "y": 0.28,
+     "size": 48,
+     "t": 125.47
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 128.14,
+   "dur": 9.1,
+   "kind": "board",
+   "line": "Từ năm 2005, tháng nào bà cũng ghi: cất thêm 1 triệu. Nét chữ run dần theo năm tháng, nhưng chưa tháng nào bỏ.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_biscuit_tin_cash.png",
+     "x": 0.74,
+     "y": 0.62,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "+1 TRIỆU",
+     "x": 0.36,
+     "y": 0.3,
+     "size": 90,
+     "color": "#1C1A2E",
+     "t": 128.44
+    },
+    {
+     "type": "chip",
+     "text": "Nét chữ run dần, chưa tháng nào bỏ",
+     "x": 0.36,
+     "y": 0.56,
+     "size": 44,
+     "t": 134.35
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 137.24,
+   "dur": 4.28,
+   "kind": "board",
+   "line": "Hai mươi năm chưa rút một lần, tổng cộng 240 triệu.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_biscuit_tin_cash.png",
+     "x": 0.74,
+     "y": 0.62,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 240,
+     "x": 0.36,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "20 năm, chưa rút lần nào",
+     "panel": true,
+     "size": 96,
+     "t": 139.7
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 141.52,
+   "dur": 3.02,
+   "kind": "scene",
+   "line": "Anh con trai hỏi tôi vậy là nhiều hay ít.",
+   "set": "assets/kit/sets_wide/set_tu_nam_dinh_grocery.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.64,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 20.08
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nhiều hay ít?",
+     "x": 0.26,
+     "y": 0.18,
+     "size": 56,
+     "t": 141.82
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 144.54,
+   "dur": 6.42,
+   "kind": "board",
+   "line": "Tôi phải đứng ngoài hành lang giải thích: tính theo sức mua những năm bà làm ra tiền, cái hộp chỉ còn giữ được chưa tới một nửa.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_biscuit_tin_cash.png",
+     "x": 0.74,
+     "y": 0.62,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 100,
+     "to": 45,
+     "x": 0.36,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "sức mua còn giữ được",
+     "panel": true,
+     "size": 104,
+     "color": "#D64545",
+     "t": 149.36
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 150.96,
+   "dur": 2.38,
+   "kind": "scene",
+   "line": "Anh ấy lặng đi rất lâu.",
+   "set": "assets/kit/sets_wide/set_tu_nam_dinh_grocery.jpg",
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 150.96,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 151.36,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 151.76,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 153.34,
+   "dur": 2.84,
+   "kind": "board",
+   "line": "Bà không hoang phí. Bà phi thường.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_cu_nam_dinh_lavender.png",
+     "x": 0.78,
+     "y": 1.002,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 22.27
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG HOANG PHÍ",
+     "x": 0.36,
+     "y": 0.24,
+     "size": 60,
+     "color": "#1C1A2E",
+     "t": 153.64
+    },
+    {
+     "type": "stamp",
+     "text": "PHI THƯỜNG",
+     "x": 0.36,
+     "y": 0.5,
+     "size": 70,
+     "color": "#2E9D5B",
+     "t": 154.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 156.18,
+   "dur": 6.68,
+   "kind": "board",
+   "line": "Bà chỉ dồn hai mươi năm kỷ luật vào một cái xô thủng đáy, và không ai nói cho bà biết còn có con đường khác tốt hơn nhiều.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_leaking_bucket.png",
+     "x": 0.38,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "20 năm kỷ luật vào xô thủng",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 44,
+     "color": "#D64545",
+     "t": 156.48
+    },
+    {
+     "type": "chip",
+     "text": "Không ai chỉ con đường khác",
+     "x": 0.72,
+     "y": 0.46,
+     "size": 44,
+     "t": 161.16
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 162.86,
+   "dur": 3.22,
+   "kind": "board",
+   "line": "Nhưng con mọt lạm phát vẫn chưa phải lỗ thủng lớn nhất.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_leaking_bucket.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lỗ thủng lớn nhất?",
+     "x": 0.68,
+     "y": 0.3,
+     "size": 54,
+     "t": 163.16
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 166.08,
+   "dur": 7.22,
+   "kind": "scene",
+   "line": "Lỗ thủng lớn nhất mang tên một người: người từng coi thường bạn. Và cái giá của nó có tên là sĩ diện.",
+   "set": "assets/kit/sets_wide/set_tu_tet_gathering.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_chu_tet_brown.png",
+     "x": 0.66,
+     "y": 0.994,
+     "h": 0.8,
+     "rig": true,
+     "anim": "up",
+     "seed": 24.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Người từng coi thường bạn",
+     "x": 0.26,
+     "y": 0.16,
+     "color": "#D64545",
+     "size": 48,
+     "t": 169.38
+    },
+    {
+     "type": "stamp",
+     "text": "SĨ DIỆN",
+     "x": 0.26,
+     "y": 0.34,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 171.7
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 173.3,
+   "dur": 5.82,
+   "kind": "board",
+   "line": "Có những người tiêu hàng trăm triệu mỗi năm chỉ để một người không có mặt phải nhìn thấy.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.78,
+     "y": 0.999,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 25.19
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tiêu hàng trăm triệu",
+     "x": 0.36,
+     "y": 0.28,
+     "size": 52,
+     "t": 173.6
+    },
+    {
+     "type": "chip",
+     "text": "cho một người không có mặt",
+     "x": 0.36,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 48,
+     "t": 177.06
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 179.12,
+   "dur": 7.58,
+   "kind": "scene",
+   "line": "Chắc bạn cũng có một người như thế. Bố mẹ người yêu chê bạn nghèo. Ông chú ngày Tết hỏi lương bao nhiêu rồi cười khẩy.",
+   "set": "assets/kit/sets_wide/set_tu_tet_gathering.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_chu_tet_brown.png",
+     "x": 0.64,
+     "y": 0.995,
+     "h": 0.82,
+     "rig": true,
+     "anim": "up",
+     "seed": 25.92
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bố mẹ người yêu chê nghèo",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 46,
+     "t": 182.42
+    },
+    {
+     "type": "chip",
+     "text": "Ông chú hỏi lương rồi cười khẩy",
+     "x": 0.26,
+     "y": 0.28,
+     "size": 46,
+     "t": 185.1
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 186.7,
+   "dur": 9.2,
+   "kind": "scene",
+   "line": "Từ hôm đó, bạn bắt đầu đóng một loại thuế. Gen Z gọi nó là flex, người lớn gọi là làm màu, còn tôi gọi nó là thuế sĩ diện.",
+   "set": "assets/kit/sets_wide/set_tu_bien_hoa_living.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.64,
+     "y": 0.986,
+     "h": 0.82,
+     "rig": true,
+     "anim": "up",
+     "seed": 26.65
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Flex",
+     "x": 0.24,
+     "y": 0.14,
+     "size": 52,
+     "t": 191.18
+    },
+    {
+     "type": "chip",
+     "text": "Làm màu",
+     "x": 0.24,
+     "y": 0.26,
+     "size": 52,
+     "t": 192.78
+    },
+    {
+     "type": "stamp",
+     "text": "THUẾ SĨ DIỆN",
+     "x": 0.26,
+     "y": 0.44,
+     "size": 72,
+     "color": "#D64545",
+     "t": 194.3
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 195.9,
+   "dur": 11.82,
+   "kind": "board",
+   "line": "Cơ chế thế này. Vừa được tăng lương, chưa tới 3 tháng sau, một thứ ai cũng nhìn thấy xuất hiện: chiếc xe, chiếc đồng hồ, cái điện thoại đời mới, chuyến du lịch đăng ảnh lên mạng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.8,
+     "y": 0.999,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 27.38
+    }
+   ],
+   "mg": [
+    {
+     "type": "timeline",
+     "x0": 0.08,
+     "x1": 0.72,
+     "y": 0.12,
+     "years": [
+      "Tăng lương",
+      "3 tháng sau"
+     ],
+     "dur": 1.6,
+     "t": 197.5
+    },
+    {
+     "type": "chip",
+     "text": "Xe, đồng hồ, điện thoại, du lịch",
+     "x": 0.38,
+     "y": 0.48,
+     "size": 46,
+     "t": 202.28
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 207.72,
+   "dur": 4.82,
+   "kind": "board",
+   "line": "Ta gọi đó là tự thưởng. Nhưng thật ra, đó là sĩ diện cá nhân.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.8,
+     "y": 0.999,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 28.11
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tự thưởng?",
+     "x": 0.38,
+     "y": 0.28,
+     "size": 56,
+     "t": 208.02
+    },
+    {
+     "type": "stamp",
+     "text": "SĨ DIỆN CÁ NHÂN",
+     "x": 0.38,
+     "y": 0.48,
+     "size": 64,
+     "color": "#D64545",
+     "t": 210.94
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 212.54,
+   "dur": 8.35,
+   "kind": "board",
+   "line": "Bạn đang sống đời tài chính như một nạn nhân chứ không phải chủ nhân của đồng tiền: tự bỏ tiền ra để chứng minh cho thiên hạ thấy cuộc sống của mình đang tốt lên.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.2,
+     "y": 0.994,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 28.84
+    },
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.84,
+     "y": 1.01,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 28.84
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nạn nhân",
+     "x": 0.4,
+     "y": 0.3,
+     "color": "#D64545",
+     "size": 54,
+     "t": 212.84
+    },
+    {
+     "type": "chip",
+     "text": "Chủ nhân",
+     "x": 0.62,
+     "y": 0.3,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 215.48
+    },
+    {
+     "type": "chip",
+     "text": "Bỏ tiền ra chứng minh với thiên hạ",
+     "x": 0.51,
+     "y": 0.15,
+     "size": 44,
+     "t": 218.24
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 220.89,
+   "dur": 2.45,
+   "kind": "scene",
+   "line": "Nhưng mua đồ để ăn mừng mà ông?",
+   "set": "assets/kit/sets_wide/set_tu_bien_hoa_living.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.7,
+     "y": 0.955,
+     "h": 0.756,
+     "rig": true,
+     "anim": "up",
+     "seed": 29.57
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mua đồ để ăn mừng mà ông?",
+     "x": 0.36,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 221.19
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 223.34,
+   "dur": 6.28,
+   "kind": "board",
+   "line": "Cái tôi của con gọi đó là ăn mừng. Còn ví tiền của con gọi đó là đóng thuế.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 30.3
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cái tôi: ăn mừng",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 54,
+     "t": 223.64
+    },
+    {
+     "type": "chip",
+     "text": "Ví tiền: đóng thuế",
+     "x": 0.38,
+     "y": 0.46,
+     "color": "#D64545",
+     "size": 54,
+     "t": 227.02
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 229.62,
+   "dur": 10.28,
+   "kind": "scene",
+   "line": "Mà đồ vật nào cũng có ngày mua. Có lần tôi kiểm kê tài sản cho một vụ ly hôn ở Biên Hoà: ô tô, xe tay ga, đồng hồ, dàn karaoke, gian bếp mới sửa.",
+   "set": "assets/kit/sets_wide/set_tu_bien_hoa_living.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.66,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 31.03
+    }
+   ],
+   "mg": [
+    {
+     "type": "pin",
+     "title": "Biên Hoà",
+     "x": 0.24,
+     "y": 0.36,
+     "sub": "kiểm kê tài sản vụ ly hôn",
+     "t": 234.0
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 239.9,
+   "dur": 6.48,
+   "kind": "scene",
+   "line": "Người vợ buột miệng: món đồ lớn nào trong nhà cũng xuất hiện trong vòng 4 tháng sau mỗi dịp họ hàng tới thăm nhà.",
+   "set": "assets/kit/sets_wide/set_tu_bien_hoa_living.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/chi_vo_bien_hoa_coral.png",
+     "x": 0.66,
+     "y": 0.954,
+     "h": 0.723,
+     "rig": true,
+     "anim": "up",
+     "seed": 31.76
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 4,
+     "x": 0.26,
+     "y": 0.24,
+     "dur": 1.2,
+     "suffix": " tháng",
+     "label": "sau mỗi dịp họ hàng tới",
+     "panel": true,
+     "size": 80,
+     "t": 243.26
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 246.38,
+   "dur": 2.36,
+   "kind": "board",
+   "line": "Tôi lật hoá đơn ra xem. Chị ấy nói đúng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/chi_vo_bien_hoa_coral.png",
+     "x": 0.8,
+     "y": 0.972,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 32.49
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "ĐÚNG",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 100,
+     "color": "#D64545",
+     "t": 247.56
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 248.74,
+   "dur": 11.46,
+   "kind": "board",
+   "line": "Chiếc ô tô về sau Tết đúng 11 tuần, cái Tết cả họ hỏi bao giờ mua xe. Xe tay ga về ngay sau khi em trai lên trưởng phòng. Gian bếp sửa sau buổi họp lớp 20 năm.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.828,
+     "y": 1.003,
+     "h": 0.7,
+     "rig": true,
+     "anim": "up",
+     "seed": 33.22
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ô tô: 11 tuần sau Tết",
+     "x": 0.38,
+     "y": 0.22,
+     "size": 46,
+     "t": 249.04
+    },
+    {
+     "type": "chip",
+     "text": "Xe tay ga: sau khi em trai lên trưởng phòng",
+     "x": 0.38,
+     "y": 0.36,
+     "size": 40,
+     "t": 254.8
+    },
+    {
+     "type": "chip",
+     "text": "Bếp mới: sau họp lớp 20 năm",
+     "x": 0.38,
+     "y": 0.5,
+     "size": 46,
+     "t": 257.63
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 260.2,
+   "dur": 12.4,
+   "kind": "board",
+   "line": "Mỗi món giá từ 90 triệu tới hơn 1 tỷ. Còn thứ chúng được mua để đổi lấy, vài câu trầm trồ của họ hàng, thì có giá trị bằng 0, vì khách về tới cổng là người ta đã quên.",
+   "chars": [
+    {
+     "src": "assets/kit/props/chi_vo_bien_hoa_coral.png",
+     "x": 0.84,
+     "y": 0.972,
+     "h": 0.7,
+     "rig": true,
+     "anim": "up",
+     "seed": 33.95
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.3,
+     "y": 0.38,
+     "dur": 1.2,
+     "suffix": " tỷ+",
+     "label": "tiền bỏ ra",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 260.5
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 0,
+     "x": 0.56,
+     "y": 0.38,
+     "dur": 1.2,
+     "label": "giá trị câu trầm trồ",
+     "panel": true,
+     "size": 90,
+     "t": 268.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 272.6,
+   "dur": 7.3,
+   "kind": "board",
+   "line": "Vậy sao ta không dừng lại được? Vì lỗ thủng thứ ba sẽ giữ hai lỗ kia mãi không được vá.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_leaking_bucket.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lỗ thủng thứ ba",
+     "x": 0.68,
+     "y": 0.32,
+     "color": "#D64545",
+     "size": 52,
+     "t": 275.62
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 279.9,
+   "dur": 9.04,
+   "kind": "board",
+   "line": "Chưa ai từng dừng xe trước cổng nhà bạn để trầm trồ một tài khoản chứng khoán. Không ai trong đám giỗ vỗ vai khen cháu vừa trả hết nợ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.78,
+     "y": 1.018,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 35.41
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không ai trầm trồ tài khoản chứng khoán",
+     "x": 0.38,
+     "y": 0.28,
+     "size": 44,
+     "t": 280.2
+    },
+    {
+     "type": "chip",
+     "text": "Không ai khen cháu vừa trả hết nợ",
+     "x": 0.38,
+     "y": 0.42,
+     "size": 44,
+     "t": 287.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 288.94,
+   "dur": 6.04,
+   "kind": "board",
+   "line": "Việc làm bạn giàu lên nhận về 0 lời khen, còn việc làm bạn nghèo đi được vỗ tay ngay tại chỗ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.18,
+     "y": 1.01,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 36.14
+    },
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.833,
+     "y": 0.994,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 36.14
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 0,
+     "x": 0.4,
+     "y": 0.38,
+     "dur": 1.2,
+     "label": "lời khen khi làm giàu",
+     "panel": true,
+     "size": 90,
+     "t": 289.24
+    },
+    {
+     "type": "chip",
+     "text": "Vỗ tay ngay",
+     "x": 0.56,
+     "y": 0.6,
+     "color": "#D64545",
+     "size": 52,
+     "t": 293.38
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 294.98,
+   "dur": 8.8,
+   "kind": "board",
+   "line": "Mà con người thì lặp lại những gì được ghi nhận. Người mua ô tô được khen cả tháng, người lặng lẽ bỏ 4 triệu vào quỹ đầu tư thì chẳng ai hỏi han.",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 36.87
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ô tô: được khen cả tháng",
+     "x": 0.36,
+     "y": 0.28,
+     "size": 46,
+     "t": 297.9
+    },
+    {
+     "type": "chip",
+     "text": "4 triệu vào quỹ: không ai hỏi",
+     "x": 0.36,
+     "y": 0.42,
+     "size": 46,
+     "t": 300.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 303.78,
+   "dur": 6.16,
+   "kind": "board",
+   "line": "Cho hai người đó sống 10 năm như vậy, một người sẽ kiệt sức. Và người còn lại đang đi đúng đường.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.2,
+     "y": 0.994,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 37.6
+    },
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.84,
+     "y": 1.01,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 37.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "10 NĂM",
+     "x": 0.51,
+     "y": 0.2,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 304.08
+    },
+    {
+     "type": "chip",
+     "text": "Kiệt sức",
+     "x": 0.4,
+     "y": 0.5,
+     "color": "#D64545",
+     "size": 52,
+     "t": 306.42
+    },
+    {
+     "type": "chip",
+     "text": "Đi đúng đường",
+     "x": 0.62,
+     "y": 0.5,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 308.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 309.94,
+   "dur": 6.78,
+   "kind": "scene",
+   "line": "Nên nếu bạn thấy cô đơn trên con đường tiết kiệm và đầu tư, không ai like, không ai thả tim, thì bạn không sai.",
+   "set": "assets/kit/sets_wide/set_tu_kitchen_dawn_study.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.66,
+     "y": 1.003,
+     "h": 0.76,
+     "rig": true,
+     "anim": "up",
+     "seed": 38.33
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không like, không thả tim",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 48,
+     "t": 312.86
+    },
+    {
+     "type": "stamp",
+     "text": "BẠN KHÔNG SAI",
+     "x": 0.26,
+     "y": 0.32,
+     "size": 62,
+     "color": "#2E9D5B",
+     "t": 315.12
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 316.72,
+   "dur": 3.52,
+   "kind": "scene",
+   "line": "Bạn chỉ đang xây tài sản trong một căn phòng không có khán giả.",
+   "set": "assets/kit/sets_wide/set_tu_kitchen_dawn_study.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.62,
+     "y": 1.005,
+     "h": 0.8,
+     "rig": true,
+     "anim": "up",
+     "seed": 39.06
+    }
+   ],
+   "push": {
+    "x": 0.62,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 320.24,
+   "dur": 5.84,
+   "kind": "board",
+   "line": "Nghe vẫn trừu tượng? Để tôi đặt một con số lên bàn: nó sẽ làm bạn giật mình.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 39.79
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "?",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 120,
+     "color": "#1C1A2E",
+     "t": 320.54
+    },
+    {
+     "type": "chip",
+     "text": "Một con số làm bạn giật mình",
+     "x": 0.38,
+     "y": 0.56,
+     "size": 48,
+     "t": 323.06
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 326.08,
+   "dur": 5.28,
+   "kind": "board",
+   "line": "Một chiếc ô tô trả góp có thể là cuộc nói chuyện đắt nhất đời bạn: gần 1 tỷ đồng.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.8,
+     "y": 0.999,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 40.52
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.38,
+     "y": 0.4,
+     "dur": 1.2,
+     "suffix": " tỷ",
+     "prefix": "gần ",
+     "label": "giá 1 cuộc nói chuyện",
+     "panel": true,
+     "size": 96,
+     "color": "#D64545",
+     "t": 329.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 331.36,
+   "dur": 8.54,
+   "kind": "board",
+   "line": "Chiếc xe 800 triệu, trả trước 160 triệu, góp 12 triệu mỗi tháng trong 6 năm. Tổng cộng hơn 1 tỷ ra khỏi túi.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.852,
+     "y": 0.973,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 41.25
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Xe 800 triệu",
+     "x": 0.36,
+     "y": 0.2,
+     "size": 50,
+     "t": 331.66
+    },
+    {
+     "type": "chip",
+     "text": "Trả trước 160 triệu",
+     "x": 0.36,
+     "y": 0.32,
+     "size": 50,
+     "t": 333.26
+    },
+    {
+     "type": "chip",
+     "text": "Góp 12 triệu/tháng x 6 năm",
+     "x": 0.36,
+     "y": 0.44,
+     "size": 50,
+     "t": 335.2
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.36,
+     "y": 0.66,
+     "dur": 1.2,
+     "suffix": " tỷ+",
+     "label": "ra khỏi túi",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 337.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 339.9,
+   "dur": 5.48,
+   "kind": "board",
+   "line": "6 năm sau, tôi định giá đúng chiếc xe ấy cho ngân hàng: khoảng 420 triệu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.82,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 41.98
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 800,
+     "to": 420,
+     "x": 0.38,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "giá xe sau 6 năm",
+     "panel": true,
+     "size": 96,
+     "color": "#D64545",
+     "t": 343.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 345.38,
+   "dur": 10.74,
+   "kind": "board",
+   "line": "Cũng 160 triệu đó, cũng 12 triệu mỗi tháng đó, nhưng bỏ vào làm chủ các doanh nghiệp thông qua quỹ chỉ số mà tôi sẽ giải thích ở phần sau, với mức lời dài hạn khoảng 9% một năm.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_vn30_basket.png",
+     "x": 0.22,
+     "y": 0.58,
+     "h": 0.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Làm chủ doanh nghiệp qua quỹ chỉ số",
+     "x": 0.6,
+     "y": 0.24,
+     "size": 44,
+     "t": 351.06
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 9,
+     "x": 0.6,
+     "y": 0.48,
+     "dur": 1.2,
+     "suffix": "%/năm",
+     "label": "lời dài hạn",
+     "panel": true,
+     "size": 86,
+     "color": "#2E9D5B",
+     "t": 354.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 356.12,
+   "dur": 9.74,
+   "kind": "board",
+   "line": "6 năm sau, tài khoản có khoảng 1,4 tỷ. Một bên cầm 420 triệu, một bên cầm 1,4 tỷ: chênh nhau gần 1 tỷ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.161,
+     "y": 0.995,
+     "h": 0.64,
+     "rig": true,
+     "anim": "up",
+     "seed": 43.44
+    },
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.875,
+     "y": 1.011,
+     "h": 0.64,
+     "rig": true,
+     "anim": "up",
+     "seed": 43.44
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 420,
+     "x": 0.36,
+     "y": 0.4,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "cầm xe",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 356.42
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1.4,
+     "x": 0.64,
+     "y": 0.4,
+     "dur": 1.2,
+     "dec": 1,
+     "suffix": " tỷ",
+     "label": "cầm tài khoản",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 356.42
+    },
+    {
+     "type": "stamp",
+     "text": "CHÊNH GẦN 1 TỶ",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 56,
+     "color": "#1C1A2E",
+     "t": 363.93
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 365.86,
+   "dur": 6.5,
+   "kind": "board",
+   "line": "Đó không phải giá của một chiếc xe. Đó là giá của một cuộc nói chuyện với một người thậm chí không có mặt.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_chu_tet_brown.png",
+     "x": 0.8,
+     "y": 1.007,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 44.17
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giá của 1 cuộc nói chuyện",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 52,
+     "t": 369.66
+    },
+    {
+     "type": "chip",
+     "text": "với người không có mặt",
+     "x": 0.38,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 48,
+     "t": 370.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 372.36,
+   "dur": 7.66,
+   "kind": "scene",
+   "line": "Hơn 30 năm định giá, tôi thấy độ giàu nhìn thấy và độ giàu thật gần như không liên quan gì tới nhau.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.64,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 44.9
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giàu nhìn thấy khác giàu thật",
+     "x": 0.26,
+     "y": 0.18,
+     "size": 50,
+     "t": 376.3
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 380.02,
+   "dur": 9.75,
+   "kind": "scene",
+   "line": "Năm 2025, tôi ngồi trong gian bếp lát gạch đỏ ở Thái Bình với một bà cụ mặc bộ đồ bộ, vừa rót trà vừa xin lỗi vì nhà bừa.",
+   "set": "assets/kit/sets_wide/set_tu_thai_binh_kitchen.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_cu_thai_binh_butter.png",
+     "x": 0.66,
+     "y": 0.99,
+     "h": 0.78,
+     "rig": true,
+     "anim": "up",
+     "seed": 45.63
+    }
+   ],
+   "mg": [
+    {
+     "type": "pin",
+     "title": "Thái Bình",
+     "x": 0.24,
+     "y": 0.36,
+     "sub": "năm 2025",
+     "t": 380.32
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 389.77,
+   "dur": 11.49,
+   "kind": "scene",
+   "line": "Chồng bà làm bưu tá 31 năm. Từ năm 2001, tháng nào ông cũng bỏ 500 nghìn vào vài mã cổ phiếu lớn, nhàm chán, lương lên thì góp thêm chút.",
+   "set": "assets/kit/sets_wide/set_tu_thai_binh_kitchen.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_cu_thai_binh_butter.png",
+     "x": 0.68,
+     "y": 0.99,
+     "h": 0.78,
+     "rig": true,
+     "anim": "up",
+     "seed": 46.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bưu tá 31 năm",
+     "x": 0.24,
+     "y": 0.16,
+     "size": 50,
+     "t": 390.07
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.26,
+     "y": 0.38,
+     "dur": 1.2,
+     "suffix": " nghìn/tháng",
+     "label": "từ năm 2001",
+     "panel": true,
+     "size": 70,
+     "t": 395.66
+    }
+   ],
+   "push": {
+    "x": 0.68,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 401.26,
+   "dur": 4.6,
+   "kind": "scene",
+   "line": "Giấy tờ bà cất trong túi ni lông trên nóc tủ: hơn 1 tỷ đồng.",
+   "set": "assets/kit/sets_wide/set_tu_thai_binh_kitchen.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.26,
+     "y": 0.3,
+     "dur": 1.2,
+     "suffix": " tỷ+",
+     "label": "túi ni lông trên nóc tủ",
+     "panel": true,
+     "size": 96,
+     "color": "#2E9D5B",
+     "t": 404.18
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 405.86,
+   "dur": 5.76,
+   "kind": "scene",
+   "line": "Cả xóm không ai biết. Nhà bên cạnh còn từng mang sang biếu bao gạo, vì thương hai ông bà túng thiếu.",
+   "set": "assets/kit/sets_wide/set_tu_thai_binh_kitchen.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ba_cu_thai_binh_butter.png",
+     "x": 0.66,
+     "y": 0.99,
+     "h": 0.78,
+     "rig": true,
+     "anim": "up",
+     "seed": 47.82
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hàng xóm còn biếu bao gạo",
+     "x": 0.26,
+     "y": 0.18,
+     "size": 46,
+     "t": 408.5
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 411.62,
+   "dur": 9.6,
+   "kind": "board",
+   "line": "Vẻ ngoài có tiền và có tiền thật là hai món hàng khác nhau. Món đầu dùng được ngay tối thứ Sáu. Món sau phải chờ 20 năm.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.18,
+     "y": 0.994,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 48.55
+    },
+    {
+     "src": "assets/kit/props/ba_cu_thai_binh_butter.png",
+     "x": 0.84,
+     "y": 0.998,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 48.55
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Dùng ngay tối thứ Sáu",
+     "x": 0.42,
+     "y": 0.26,
+     "size": 44,
+     "t": 418.0
+    },
+    {
+     "type": "chip",
+     "text": "Phải chờ 20 năm",
+     "x": 0.58,
+     "y": 0.44,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 419.62
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 421.22,
+   "dur": 3.7,
+   "kind": "board",
+   "line": "Vậy tại sao người thông minh vẫn chọn món đầu?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.78,
+     "y": 0.972,
+     "h": 0.72,
+     "rig": true,
+     "anim": "up",
+     "seed": 49.28
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "?",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 130,
+     "color": "#1C1A2E",
+     "t": 421.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 424.92,
+   "dur": 6.92,
+   "kind": "scene",
+   "line": "Im lặng nghe giống như thú nhận. Khi bạn âm thầm xây dựng, người từng coi thường bạn vẫn tin là họ đúng.",
+   "set": "assets/kit/sets_wide/set_tu_tet_gathering.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_chu_tet_brown.png",
+     "x": 0.66,
+     "y": 0.995,
+     "h": 0.82,
+     "rig": true,
+     "anim": "up",
+     "seed": 50.01
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Họ vẫn tin là họ đúng",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 48,
+     "t": 430.24
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 431.84,
+   "dur": 7.24,
+   "kind": "scene",
+   "line": "Và bạn phải ngồi đó, qua từng mâm cơm ngày Tết, nghe họ nói như thể đã biết bạn thành ra thế nào. Ấm ức lắm chứ.",
+   "set": "assets/kit/sets_wide/set_tu_tet_gathering.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_chu_tet_brown.png",
+     "x": 0.64,
+     "y": 0.996,
+     "h": 0.84,
+     "rig": true,
+     "anim": "up",
+     "seed": 50.74
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ấm ức lắm chứ",
+     "x": 0.26,
+     "y": 0.18,
+     "color": "#D64545",
+     "size": 52,
+     "t": 437.44
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 439.08,
+   "dur": 9.2,
+   "kind": "board",
+   "line": "Phần lớn chúng ta không chịu nổi cảm giác đó, nên ta gồng, ta mua một lời đính chính. Nó tốn gần 1 tỷ, và cảm giác hả hê kéo dài chừng 9 ngày.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.8,
+     "y": 0.999,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 51.47
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mua một lời đính chính",
+     "x": 0.38,
+     "y": 0.26,
+     "size": 50,
+     "t": 443.12
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.3,
+     "y": 0.52,
+     "dur": 1.2,
+     "prefix": "gần ",
+     "suffix": " tỷ",
+     "label": "giá",
+     "panel": true,
+     "size": 72,
+     "color": "#D64545",
+     "t": 444.84
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 9,
+     "x": 0.54,
+     "y": 0.52,
+     "dur": 1.2,
+     "suffix": " ngày",
+     "label": "hả hê",
+     "panel": true,
+     "size": 72,
+     "t": 446.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 448.28,
+   "dur": 9.56,
+   "kind": "board",
+   "line": "Lời coi thường chưa bao giờ là lời tiên tri về bạn. Nó chỉ là cái trần nhà trong trí tưởng tượng của người nói, và họ vô tình nói to lên ngay chỗ bạn đứng.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 52.2
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không phải lời tiên tri",
+     "x": 0.36,
+     "y": 0.28,
+     "size": 50,
+     "t": 448.58
+    },
+    {
+     "type": "chip",
+     "text": "Chỉ là trần nhà của người nói",
+     "x": 0.36,
+     "y": 0.44,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 452.48
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 457.84,
+   "dur": 2.18,
+   "kind": "scene",
+   "line": "Chính tôi cũng từng đóng thứ thuế ấy.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_regret_moss.png",
+     "x": 0.64,
+     "y": 0.972,
+     "h": 0.762,
+     "rig": true,
+     "anim": "up",
+     "seed": 52.93
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 460.02,
+   "dur": 3.9,
+   "kind": "scene",
+   "line": "Năm 1995, tôi 28 tuổi.",
+   "set": "assets/kit/sets_wide/set_tu_family_dinner_1995.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_young_dream_moss.png",
+     "x": 0.66,
+     "y": 0.987,
+     "h": 0.787,
+     "rig": true,
+     "anim": "up",
+     "seed": 53.66
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "1995",
+     "x": 0.22,
+     "y": 0.18,
+     "size": 90,
+     "color": "#1C1A2E",
+     "t": 460.32
+    },
+    {
+     "type": "chip",
+     "text": "28 tuổi",
+     "x": 0.22,
+     "y": 0.34,
+     "size": 50,
+     "t": 460.32
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 463.92,
+   "dur": 7.56,
+   "kind": "scene",
+   "line": "Trong bữa cơm, bố vợ gắp cho tôi miếng thịt rồi nói: suốt ngày đi đo đếm nhà người khác, bao giờ mới có nhà của mình.",
+   "set": "assets/kit/sets_wide/set_tu_family_dinner_1995.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/bo_vo_grey.png",
+     "x": 0.66,
+     "y": 0.996,
+     "h": 0.791,
+     "rig": true,
+     "anim": "up",
+     "seed": 54.39
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bao giờ mới có nhà của mình?",
+     "x": 0.28,
+     "y": 0.2,
+     "light": true,
+     "size": 46,
+     "t": 469.8
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 471.48,
+   "dur": 5.54,
+   "kind": "board",
+   "line": "11 tuần sau, tôi mua chiếc Dream Thái 27 triệu, hồi đó bằng gần 6 cây vàng.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_dream_motorbike.png",
+     "x": 0.34,
+     "y": 0.58,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 27,
+     "x": 0.74,
+     "y": 0.3,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "Dream Thái 1995",
+     "panel": true,
+     "size": 80,
+     "t": 474.16
+    },
+    {
+     "type": "chip",
+     "text": "Gần 6 cây vàng",
+     "x": 0.74,
+     "y": 0.56,
+     "color": "#F2B705",
+     "size": 48,
+     "t": 475.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 477.02,
+   "dur": 2.42,
+   "kind": "board",
+   "line": "Tôi không đủ tiền mua nó.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_young_dream_moss.png",
+     "x": 0.78,
+     "y": 1.002,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 55.85
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG ĐỦ TIỀN",
+     "x": 0.36,
+     "y": 0.34,
+     "size": 66,
+     "color": "#D64545",
+     "t": 477.32
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 479.44,
+   "dur": 5.0,
+   "kind": "scene",
+   "line": "Tôi chỉ muốn lần sau dắt xe vào sân, ông nhìn thấy và khen tôi.",
+   "set": "assets/kit/sets_wide/set_tu_courtyard_dream.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_young_dream_moss.png",
+     "x": 0.3,
+     "y": 0.987,
+     "h": 0.787,
+     "rig": true,
+     "anim": "up",
+     "seed": 56.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ông nhìn thấy và khen tôi",
+     "x": 0.66,
+     "y": 0.16,
+     "light": true,
+     "size": 46,
+     "t": 482.84
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 484.44,
+   "dur": 5.02,
+   "kind": "board",
+   "line": "Chỉ cần để nguyên 6 cây vàng ấy trong tủ, hôm nay đã là hơn 800 triệu đồng.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_gold_taels.png",
+     "x": 0.36,
+     "y": 0.5,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 800,
+     "x": 0.72,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " triệu+",
+     "label": "6 cây vàng hôm nay",
+     "panel": true,
+     "size": 86,
+     "color": "#F2B705",
+     "t": 487.86
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 489.46,
+   "dur": 5.36,
+   "kind": "scene",
+   "line": "Bố vợ tôi chưa từng nhắc tới chiếc xe, suốt hơn 20 năm, cho tới ngày ông mất.",
+   "set": "assets/kit/sets_wide/set_tu_courtyard_dream.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_regret_moss.png",
+     "x": 0.3,
+     "y": 0.972,
+     "h": 0.762,
+     "rig": true,
+     "anim": "up",
+     "seed": 58.04
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hơn 20 năm, chưa nhắc một lần",
+     "x": 0.66,
+     "y": 0.16,
+     "size": 46,
+     "t": 489.76
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 489.46,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 493.18,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 493.58,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 494.82,
+   "dur": 6.22,
+   "kind": "board",
+   "line": "Tôi đã gồng hết tiền dành dụm cho một người chưa từng hỏi tới, và người duy nhất còn nhớ chiếc xe ấy là tôi.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_regret_moss.png",
+     "x": 0.8,
+     "y": 0.988,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 58.77
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Người duy nhất còn nhớ chiếc xe",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 48,
+     "t": 498.3
+    },
+    {
+     "type": "stamp",
+     "text": "LÀ TÔI",
+     "x": 0.38,
+     "y": 0.48,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 499.44
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 501.04,
+   "dur": 10.88,
+   "kind": "board",
+   "line": "Bạn không cần bỏ thứ gì vào ngày mai. Giữ chiếc xe đang đi, giữ công việc đang làm. Chỉ cần thôi làm nạn nhân của đồng tiền, và trước Chủ nhật này, mua một thứ không ai nhìn thấy.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 59.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giữ xe đang đi",
+     "x": 0.36,
+     "y": 0.22,
+     "size": 48,
+     "t": 503.28
+    },
+    {
+     "type": "chip",
+     "text": "Giữ việc đang làm",
+     "x": 0.36,
+     "y": 0.34,
+     "size": 48,
+     "t": 504.66
+    },
+    {
+     "type": "chip",
+     "text": "Thôi làm nạn nhân của đồng tiền",
+     "x": 0.36,
+     "y": 0.5,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 507.26
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 511.92,
+   "dur": 2.16,
+   "kind": "board",
+   "line": "Đây là 6 thứ đó:",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.849,
+     "y": 0.997,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 60.23
+    }
+   ],
+   "mg": [
+    {
+     "type": "cards",
+     "n": 6,
+     "label": "món mua trong im lặng",
+     "x": 0.41,
+     "y": 0.3,
+     "gap": 0.13,
+     "t": 512.22
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 514.08,
+   "dur": 11.82,
+   "kind": "board",
+   "line": "Với vài triệu đồng, bạn có thể làm chủ một phần nhỏ của 30 doanh nghiệp lớn nhất sàn chứng khoán Việt Nam. Đó là món thứ nhất, cũng là quỹ chỉ số tôi hứa giải thích lúc nãy: chứng chỉ quỹ ETF mô phỏng rổ VN30.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_vn30_basket.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "MÓN 1",
+     "x": 0.76,
+     "y": 0.2,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 514.38
+    },
+    {
+     "type": "chip",
+     "text": "30 doanh nghiệp lớn nhất sàn",
+     "x": 0.74,
+     "y": 0.4,
+     "size": 44,
+     "t": 517.04
+    },
+    {
+     "type": "chip",
+     "text": "ETF VN30",
+     "x": 0.74,
+     "y": 0.54,
+     "color": "#2E9D5B",
+     "size": 56,
+     "t": 523.94
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 525.9,
+   "dur": 2.2,
+   "kind": "board",
+   "line": "Quỹ chỉ số là gì ạ?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.972,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 61.69
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Quỹ chỉ số là gì ạ?",
+     "x": 0.36,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 526.2
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 528.1,
+   "dur": 5.37,
+   "kind": "board",
+   "line": "Là một giỏ mua sẵn đủ 30 công ty lớn nhất sàn, bỏ tiền một lần là có phần ở cả 30.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_vn30_basket.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "1 giỏ = 30 công ty",
+     "x": 0.74,
+     "y": 0.3,
+     "size": 54,
+     "t": 528.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 533.47,
+   "dur": 8.74,
+   "kind": "board",
+   "line": "Quỹ này không ngồi đoán mã nào sẽ thắng. Nó cứ mua đủ cả 30 công ty theo đúng tỷ trọng của rổ VN30, nên phí rẻ, và bạn không phải tự chọn cổ phiếu.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_vn30_basket.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không đoán mã",
+     "x": 0.62,
+     "y": 0.22,
+     "size": 50,
+     "t": 533.77
+    },
+    {
+     "type": "chip",
+     "text": "Mua đủ 30 theo tỷ trọng",
+     "x": 0.62,
+     "y": 0.36,
+     "size": 46,
+     "t": 538.08
+    },
+    {
+     "type": "chip",
+     "text": "Phí rẻ",
+     "x": 0.62,
+     "y": 0.5,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 539.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 542.21,
+   "dur": 9.03,
+   "kind": "board",
+   "line": "Ngân hàng bạn gửi tiền, hãng sữa bạn uống, hàng trăm nghìn người ở đó đi làm mỗi sáng, một phần là làm cho bạn, với chi phí chưa tới 1% mỗi năm.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_vn30_basket.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ngân hàng bạn gửi tiền",
+     "x": 0.62,
+     "y": 0.2,
+     "size": 46,
+     "t": 542.51
+    },
+    {
+     "type": "chip",
+     "text": "Hãng sữa bạn uống",
+     "x": 0.62,
+     "y": 0.32,
+     "size": 46,
+     "t": 543.7
+    },
+    {
+     "type": "chip",
+     "text": "Họ đi làm, một phần là cho bạn",
+     "x": 0.62,
+     "y": 0.44,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 548.0
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.62,
+     "y": 0.66,
+     "dur": 1.2,
+     "prefix": "< ",
+     "suffix": "%/năm",
+     "label": "chi phí",
+     "panel": true,
+     "size": 70,
+     "color": "#2E9D5B",
+     "t": 549.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 551.24,
+   "dur": 8.2,
+   "kind": "board",
+   "line": "20 năm qua, VN-Index đi từ khoảng 300 lên khoảng 1.700 điểm, tức gần 9% mỗi năm, chưa tính cổ tức.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_up.png",
+     "x": 0.809,
+     "y": 1.014,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 64.61
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 300,
+     "to": 1700,
+     "x": 0.36,
+     "y": 0.34,
+     "dur": 1.2,
+     "label": "VN-Index 2006 đến 2026",
+     "panel": true,
+     "size": 96,
+     "color": "#2E9D5B",
+     "t": 554.78
+    },
+    {
+     "type": "chip",
+     "text": "Gần 9% mỗi năm",
+     "x": 0.36,
+     "y": 0.6,
+     "size": 50,
+     "t": 556.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 559.44,
+   "dur": 13.6,
+   "kind": "board",
+   "line": "Mà lời 9% thì cứ khoảng 8 năm tiền lại gấp đôi. 10 triệu bỏ vào năm 22 tuổi, tới 70 tuổi thành hơn 600 triệu, và hơn một nửa số tăng đó đến trong đúng 8 năm cuối.",
+   "chars": [
+    {
+     "src": "assets/mascot/money.png",
+     "x": 0.866,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/money_mouth.png",
+     "seed": 65.34
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "8 NĂM = x2",
+     "x": 0.36,
+     "y": 0.3,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 559.74
+    },
+    {
+     "type": "counter",
+     "from": 10,
+     "to": 600,
+     "x": 0.36,
+     "y": 0.6,
+     "dur": 1.2,
+     "suffix": " triệu+",
+     "label": "10 triệu năm 22 tuổi, tới 70 tuổi",
+     "panel": true,
+     "size": 72,
+     "color": "#2E9D5B",
+     "t": 567.12
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 573.04,
+   "dur": 6.9,
+   "kind": "board",
+   "line": "Người chờ tới lúc thấy mình sẵn sàng đã vứt đi đúng khúc đẹp nhất của đường cong, khúc không bao giờ mua lại được.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_up.png",
+     "x": 0.809,
+     "y": 1.014,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 66.07
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hơn nửa số tăng đến trong 8 năm cuối",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 44,
+     "t": 573.34
+    },
+    {
+     "type": "chip",
+     "text": "Chờ sẵn sàng là mất khúc đẹp nhất",
+     "x": 0.36,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 44,
+     "t": 576.16
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 579.94,
+   "dur": 4.3,
+   "kind": "board",
+   "line": "Mua cả một đế chế. Rồi cứ để họ nghĩ bạn chẳng có gì.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_vn30_basket.png",
+     "x": 0.38,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Để họ nghĩ bạn chẳng có gì",
+     "x": 0.74,
+     "y": 0.3,
+     "size": 44,
+     "t": 582.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 584.24,
+   "dur": 4.94,
+   "kind": "board",
+   "line": "Món thứ hai nghe chẳng giống đầu tư chút nào: trả dứt một khoản nợ lãi cao.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_credit_card_chain.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "MÓN 2",
+     "x": 0.76,
+     "y": 0.2,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 584.54
+    },
+    {
+     "type": "chip",
+     "text": "Trả dứt nợ lãi cao",
+     "x": 0.74,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 50,
+     "t": 587.58
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 589.18,
+   "dur": 4.77,
+   "kind": "board",
+   "line": "Ở Việt Nam, thẻ tín dụng đang tính lãi khoảng 20 tới 40% một năm.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_credit_card_chain.png",
+     "x": 0.26,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 20,
+     "to": 40,
+     "x": 0.62,
+     "y": 0.36,
+     "dur": 1.2,
+     "suffix": "%/năm",
+     "label": "lãi thẻ tín dụng",
+     "panel": true,
+     "size": 86,
+     "color": "#D64545",
+     "t": 591.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 593.95,
+   "dur": 10.15,
+   "kind": "board",
+   "line": "Trả hết một khoản nợ thẻ lãi 30% không phải là trả hoá đơn. Đó là khoản lời 30% chắc chắn, không rủi ro, mà không quỹ nào dám hứa với bạn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_credit_card_chain.png",
+     "x": 0.26,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "LỜI 30% CHẮC CHẮN",
+     "x": 0.62,
+     "y": 0.3,
+     "size": 58,
+     "color": "#2E9D5B",
+     "t": 598.8
+    },
+    {
+     "type": "chip",
+     "text": "Không quỹ nào dám hứa",
+     "x": 0.62,
+     "y": 0.48,
+     "size": 46,
+     "t": 602.0
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 604.1,
+   "dur": 8.79,
+   "kind": "board",
+   "line": "Còn nếu 20 triệu nợ thẻ mà mỗi tháng chỉ trả tối thiểu 5%, bạn mất hơn 7 năm mới xong, và tiền lãi gần bằng thêm một lần khoản nợ.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.852,
+     "y": 0.973,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 69.72
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nợ 20 triệu, trả tối thiểu 5%",
+     "x": 0.36,
+     "y": 0.22,
+     "size": 46,
+     "t": 604.4
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 7,
+     "x": 0.3,
+     "y": 0.5,
+     "dur": 1.2,
+     "suffix": " năm+",
+     "label": "mới trả xong",
+     "panel": true,
+     "size": 76,
+     "color": "#D64545",
+     "t": 608.88
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 17,
+     "x": 0.56,
+     "y": 0.5,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "tiền lãi",
+     "panel": true,
+     "size": 76,
+     "color": "#D64545",
+     "t": 610.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 612.89,
+   "dur": 2.95,
+   "kind": "board",
+   "line": "Vậy con trả khoản nợ to nhất trước cho nhẹ đầu?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.972,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 70.45
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trả khoản nợ to nhất trước?",
+     "x": 0.36,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 613.19
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 615.84,
+   "dur": 2.74,
+   "kind": "board",
+   "line": "Không. Trả khoản lãi cao nhất trước.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 71.18
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG",
+     "x": 0.38,
+     "y": 0.26,
+     "size": 90,
+     "color": "#D64545",
+     "t": 616.14
+    },
+    {
+     "type": "chip",
+     "text": "Trả khoản lãi cao nhất trước",
+     "x": 0.38,
+     "y": 0.48,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 617.21
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 618.58,
+   "dur": 4.74,
+   "kind": "board",
+   "line": "Số dư chỉ là độ to của vết thương. Lãi suất mới là tốc độ chảy máu.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 71.91
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Số dư: độ to vết thương",
+     "x": 0.36,
+     "y": 0.3,
+     "size": 50,
+     "t": 618.88
+    },
+    {
+     "type": "chip",
+     "text": "Lãi suất: tốc độ chảy máu",
+     "x": 0.36,
+     "y": 0.46,
+     "color": "#D64545",
+     "size": 50,
+     "t": 621.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 623.32,
+   "dur": 5.1,
+   "kind": "scene",
+   "line": "Còn món tiếp theo thì rẻ hơn cả, và tôi đã mua nó lúc 5 giờ sáng.",
+   "set": "assets/kit/sets_wide/set_tu_kitchen_dawn_study.jpg",
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "5:00",
+     "x": 0.22,
+     "y": 0.2,
+     "size": 96,
+     "color": "#1C1A2E",
+     "t": 626.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 628.42,
+   "dur": 7.44,
+   "kind": "scene",
+   "line": "Vài triệu tiền sách đã nhân đôi giá trị của tôi. Đó là món thứ ba: mua năng lực, đừng mua danh hiệu.",
+   "set": "assets/kit/sets_wide/set_tu_kitchen_dawn_study.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.3,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 73.37
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "MÓN 3",
+     "x": 0.7,
+     "y": 0.16,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 632.12
+    },
+    {
+     "type": "chip",
+     "text": "Mua năng lực, đừng mua danh hiệu",
+     "x": 0.68,
+     "y": 0.32,
+     "size": 42,
+     "t": 633.06
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 635.86,
+   "dur": 8.08,
+   "kind": "board",
+   "line": "Bằng cấp thì ai cũng nhìn thấy, đắt và đông người tranh. Kỹ năng thì rẻ, vô hình và hiếm, vì không ai vỗ tay cho nó.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 74.1
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bằng cấp: đắt, đông người tranh",
+     "x": 0.36,
+     "y": 0.28,
+     "size": 46,
+     "t": 636.16
+    },
+    {
+     "type": "chip",
+     "text": "Kỹ năng: rẻ, vô hình, hiếm",
+     "x": 0.36,
+     "y": 0.44,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 639.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 643.94,
+   "dur": 8.78,
+   "kind": "scene",
+   "line": "Tôi học định giá doanh nghiệp ở bàn ăn trong bếp với bốn cuốn sách, mỗi sáng dậy sớm một tiếng trước giờ đi làm, suốt hai năm, khoảng 500 giờ.",
+   "set": "assets/kit/sets_wide/set_tu_kitchen_dawn_study.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.3,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 74.83
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.7,
+     "y": 0.3,
+     "dur": 1.2,
+     "suffix": " giờ",
+     "label": "1 tiếng mỗi sáng x 2 năm",
+     "panel": true,
+     "size": 86,
+     "t": 651.12
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 652.72,
+   "dur": 8.56,
+   "kind": "board",
+   "line": "Kỹ năng đó nhân đôi giá công của tôi, và các văn phòng luật bắt đầu gọi thẳng cho tôi. Trong 500 giờ đó, tôi chưa từng khoe một giờ nào.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 75.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "GIÁ CÔNG x2",
+     "x": 0.38,
+     "y": 0.28,
+     "size": 72,
+     "color": "#2E9D5B",
+     "t": 653.02
+    },
+    {
+     "type": "chip",
+     "text": "Chưa khoe một giờ nào",
+     "x": 0.38,
+     "y": 0.5,
+     "size": 48,
+     "t": 658.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 661.28,
+   "dur": 11.78,
+   "kind": "scene",
+   "line": "Món thứ tư là một cỗ máy nhỏ chạy cả khi bạn ngủ. Dãy phòng trọ cho công nhân, tiệm giặt sấy cạnh khu trọ sinh viên, máy ảnh, flycam, kho đồ cho thuê như lều trại, máy chiếu.",
+   "set": "assets/kit/sets_wide/set_tu_boarding_rows.jpg",
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "MÓN 4",
+     "x": 0.22,
+     "y": 0.16,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 661.58
+    },
+    {
+     "type": "chip",
+     "text": "Phòng trọ",
+     "x": 0.22,
+     "y": 0.32,
+     "size": 46,
+     "t": 664.9
+    },
+    {
+     "type": "chip",
+     "text": "Giặt sấy",
+     "x": 0.22,
+     "y": 0.43,
+     "size": 46,
+     "t": 666.82
+    },
+    {
+     "type": "chip",
+     "text": "Máy ảnh, flycam",
+     "x": 0.22,
+     "y": 0.54,
+     "size": 46,
+     "t": 668.9
+    },
+    {
+     "type": "chip",
+     "text": "Đồ cho thuê",
+     "x": 0.22,
+     "y": 0.65,
+     "size": 46,
+     "t": 670.17
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 673.06,
+   "dur": 5.72,
+   "kind": "scene",
+   "line": "Lấy tiệm giặt sấy làm ví dụ. Một tiệm lãi đều 20 triệu mỗi tháng, tức 240 triệu một năm,",
+   "set": "assets/kit/sets_wide/set_tu_laundry_shop.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 20,
+     "x": 0.24,
+     "y": 0.24,
+     "dur": 1.2,
+     "suffix": " triệu/tháng",
+     "label": "lãi đều",
+     "panel": true,
+     "size": 72,
+     "color": "#2E9D5B",
+     "t": 675.96
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 240,
+     "x": 0.24,
+     "y": 0.5,
+     "dur": 1.2,
+     "suffix": " triệu/năm",
+     "label": "tiền lãi",
+     "panel": true,
+     "size": 72,
+     "color": "#2E9D5B",
+     "t": 677.18
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 678.78,
+   "dur": 5.04,
+   "kind": "scene",
+   "line": "thường được sang lại với giá chưa tới 500 triệu, chỉ bằng khoảng 2 năm tiền lãi của chính nó.",
+   "set": "assets/kit/sets_wide/set_tu_laundry_shop.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.24,
+     "y": 0.26,
+     "dur": 1.2,
+     "prefix": "< ",
+     "suffix": " triệu",
+     "label": "giá sang lại",
+     "panel": true,
+     "size": 78,
+     "t": 680.02
+    },
+    {
+     "type": "stamp",
+     "text": "2 NĂM HOÀN VỐN",
+     "x": 0.24,
+     "y": 0.56,
+     "size": 58,
+     "color": "#2E9D5B",
+     "t": 682.04
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 683.82,
+   "dur": 9.26,
+   "kind": "board",
+   "line": "Nghĩa là bạn bỏ vốn ra mua, rồi chính cái tiệm tự trả lại đủ số vốn đó cho bạn sau chừng 2 năm. Từ năm thứ ba trở đi, 20 triệu mỗi tháng là tiền của bạn.",
+   "chars": [
+    {
+     "src": "assets/mascot/money.png",
+     "x": 0.866,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/money_mouth.png",
+     "seed": 78.48
+    }
+   ],
+   "mg": [
+    {
+     "type": "timeline",
+     "x0": 0.08,
+     "x1": 0.72,
+     "y": 0.12,
+     "years": [
+      "Mua tiệm",
+      "Năm 2: hoàn vốn",
+      "Năm 3+: tiền của bạn"
+     ],
+     "dur": 1.6,
+     "t": 684.66
+    },
+    {
+     "type": "chip",
+     "text": "20 triệu mỗi tháng là của bạn",
+     "x": 0.36,
+     "y": 0.56,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 689.48
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 693.08,
+   "dur": 7.32,
+   "kind": "board",
+   "line": "Cùng số tiền ấy gửi ngân hàng, mỗi năm bạn nhận khoảng 33 triệu tiền lãi. Cái tiệm trả bạn 240 triệu.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_passbook_flexible.png",
+     "x": 0.2,
+     "y": 0.6,
+     "h": 0.34
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 33,
+     "x": 0.46,
+     "y": 0.4,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "gửi ngân hàng/năm",
+     "panel": true,
+     "size": 80,
+     "t": 693.38
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 240,
+     "x": 0.72,
+     "y": 0.4,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "tiệm trả/năm",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 697.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 700.4,
+   "dur": 5.23,
+   "kind": "scene",
+   "line": "Đổi lại, bạn phải chịu khó trông máy, giữ khách, sửa ống nước lúc nửa đêm.",
+   "set": "assets/kit/sets_wide/set_tu_laundry_shop.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trông máy, giữ khách",
+     "x": 0.24,
+     "y": 0.18,
+     "size": 48,
+     "t": 700.7
+    },
+    {
+     "type": "chip",
+     "text": "Sửa ống nước lúc nửa đêm",
+     "x": 0.24,
+     "y": 0.3,
+     "size": 48,
+     "t": 704.03
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 705.63,
+   "dur": 2.93,
+   "kind": "scene",
+   "line": "Lời vậy sao người ta bán rẻ thế ông?",
+   "set": "assets/kit/sets_wide/set_tu_laundry_shop.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.7,
+     "y": 0.955,
+     "h": 0.756,
+     "rig": true,
+     "anim": "up",
+     "seed": 80.67
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lời vậy sao bán rẻ thế ông?",
+     "x": 0.36,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 705.93
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 708.56,
+   "dur": 4.46,
+   "kind": "scene",
+   "line": "Vì nó không đủ sang để khoe. Chẳng ai muốn chụp ảnh Tết bên cạnh cái máy giặt.",
+   "set": "assets/kit/sets_wide/set_tu_laundry_shop.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.66,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 81.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không đủ sang để khoe",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 50,
+     "t": 708.86
+    },
+    {
+     "type": "chip",
+     "text": "Ai chụp ảnh Tết với máy giặt?",
+     "x": 0.26,
+     "y": 0.28,
+     "size": 44,
+     "t": 711.12
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 713.02,
+   "dur": 15.06,
+   "kind": "scene",
+   "line": "Chủ của chúng chẳng bao giờ trông ấn tượng. Khách hàng vững vàng nhất tôi từng thẩm định là một bác ở Bình Dương có 3 dãy trọ, 46 phòng. Sáng nào bác cũng chạy chiếc xe máy cũ đi thu tiền điện nước, cả đời chưa từng được mời dự một buổi hội thảo doanh nhân nào.",
+   "set": "assets/kit/sets_wide/set_tu_boarding_rows.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/bac_chu_tro_sky.png",
+     "x": 0.66,
+     "y": 0.981,
+     "h": 0.711,
+     "rig": true,
+     "anim": "up",
+     "seed": 82.13
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bình Dương: 3 dãy trọ, 46 phòng",
+     "x": 0.28,
+     "y": 0.16,
+     "size": 44,
+     "t": 718.6
+    },
+    {
+     "type": "chip",
+     "text": "Chưa từng dự hội thảo doanh nhân",
+     "x": 0.28,
+     "y": 0.28,
+     "size": 44,
+     "t": 726.2
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 728.08,
+   "dur": 6.1,
+   "kind": "board",
+   "line": "Mua thứ không chụp ảnh được. Còn món tiếp theo, lần đầu mua bạn sẽ thấy rất sai.",
+   "chars": [
+    {
+     "src": "assets/kit/props/bac_chu_tro_sky.png",
+     "x": 0.8,
+     "y": 0.998,
+     "h": 0.72,
+     "rig": true,
+     "anim": "up",
+     "seed": 82.86
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG CHỤP ẢNH ĐƯỢC",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 56,
+     "color": "#1C1A2E",
+     "t": 728.38
+    },
+    {
+     "type": "chip",
+     "text": "Món tiếp theo: lần đầu thấy rất sai",
+     "x": 0.38,
+     "y": 0.5,
+     "size": 44,
+     "t": 732.58
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 734.18,
+   "dur": 17.24,
+   "kind": "board",
+   "line": "Kiếm 200 nghìn một giờ mà tự dọn nhà là bạn đang lỗ 120 nghìn mỗi giờ. Đó là món thứ năm: mua lại thời gian. Thuê người dọn nhà khoảng 80 nghìn một giờ, thuê người làm sổ sách, để dành giờ của mình cho việc chỉ mình làm được.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.852,
+     "y": 0.973,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 83.59
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "MÓN 5",
+     "x": 0.36,
+     "y": 0.14,
+     "size": 64,
+     "color": "#1C1A2E",
+     "t": 741.24
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 200,
+     "x": 0.26,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " nghìn/giờ",
+     "label": "bạn kiếm",
+     "panel": true,
+     "size": 66,
+     "color": "#2E9D5B",
+     "t": 734.48
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 80,
+     "x": 0.57,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " nghìn/giờ",
+     "label": "thuê dọn nhà",
+     "panel": true,
+     "size": 66,
+     "t": 745.62
+    },
+    {
+     "type": "chip",
+     "text": "Tự dọn: lỗ 120 nghìn/giờ",
+     "x": 0.41,
+     "y": 0.7,
+     "color": "#D64545",
+     "size": 46,
+     "t": 737.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 751.42,
+   "dur": 13.36,
+   "kind": "scene",
+   "line": "Tôi tự làm sổ sách thuế cho văn phòng tới năm 46 tuổi. 9 giờ mỗi tháng, theo giá công của tôi đáng khoảng 9 triệu, chỉ để khỏi trả 2 triệu tiền dịch vụ kế toán. Tôi làm thế suốt 11 năm.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.66,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 84.32
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 9,
+     "x": 0.24,
+     "y": 0.24,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "9 giờ mỗi tháng theo giá công",
+     "panel": true,
+     "size": 70,
+     "color": "#D64545",
+     "t": 758.18
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2,
+     "x": 0.24,
+     "y": 0.5,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "tiền thuê kế toán",
+     "panel": true,
+     "size": 70,
+     "t": 760.02
+    },
+    {
+     "type": "chip",
+     "text": "Suốt 11 năm",
+     "x": 0.24,
+     "y": 0.72,
+     "size": 46,
+     "t": 763.18
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 764.78,
+   "dur": 2.3,
+   "kind": "scene",
+   "line": "Tự làm cho đỡ tốn mà ông?",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.7,
+     "y": 0.955,
+     "h": 0.756,
+     "rig": true,
+     "anim": "up",
+     "seed": 85.05
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tự làm cho đỡ tốn mà ông?",
+     "x": 0.36,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 765.08
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 767.08,
+   "dur": 6.28,
+   "kind": "board",
+   "line": "Không đỡ đâu con. Thời gian của con đắt hơn. Mua giờ với giá 80, bán lại với giá 200.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 85.78
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Thời gian của con đắt hơn",
+     "x": 0.38,
+     "y": 0.28,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 768.76
+    },
+    {
+     "type": "chip",
+     "text": "Mua giờ giá 80, bán lại giá 200",
+     "x": 0.38,
+     "y": 0.46,
+     "size": 46,
+     "t": 770.54
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 773.36,
+   "dur": 10.22,
+   "kind": "board",
+   "line": "Món thứ sáu là lý do cả video này tồn tại: quỹ dự phòng. Một khoản tiền mặt nhàm chán, rút được ngay, để ở một ngân hàng bạn không dùng để tiêu.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_passbook_flexible.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "MÓN 6",
+     "x": 0.76,
+     "y": 0.18,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 773.66
+    },
+    {
+     "type": "stamp",
+     "text": "QUỸ DỰ PHÒNG",
+     "x": 0.74,
+     "y": 0.36,
+     "size": 56,
+     "color": "#2E9D5B",
+     "t": 776.36
+    },
+    {
+     "type": "chip",
+     "text": "Rút được ngay",
+     "x": 0.74,
+     "y": 0.54,
+     "size": 46,
+     "t": 779.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 783.58,
+   "dur": 3.48,
+   "kind": "board",
+   "line": "Nhớ chỉ gửi tiết kiệm linh hoạt thôi nhé. Mục đích không phải là lấy lãi.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_passbook_flexible.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Gửi tiết kiệm linh hoạt",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 48,
+     "color": "#2E9D5B",
+     "t": 783.88
+    },
+    {
+     "type": "chip",
+     "text": "Không phải để lấy lãi",
+     "x": 0.7,
+     "y": 0.42,
+     "size": 46,
+     "t": 785.46
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 787.06,
+   "dur": 9.23,
+   "kind": "board",
+   "line": "Nó mua quyền từ chối: từ chối một hợp đồng ép giá, dám nghỉ một công việc đang bào mòn mình, và không bao giờ phải bán tháo thứ gì chỉ vì kẹt tiền.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.861,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 87.97
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Từ chối hợp đồng ép giá",
+     "x": 0.36,
+     "y": 0.22,
+     "size": 46,
+     "t": 790.04
+    },
+    {
+     "type": "chip",
+     "text": "Dám nghỉ việc bào mòn mình",
+     "x": 0.36,
+     "y": 0.36,
+     "size": 46,
+     "t": 791.16
+    },
+    {
+     "type": "chip",
+     "text": "Không phải bán tháo vì kẹt tiền",
+     "x": 0.36,
+     "y": 0.5,
+     "size": 46,
+     "t": 794.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 796.29,
+   "dur": 2.23,
+   "kind": "board",
+   "line": "Quỹ này có sinh lời đâu ông?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.972,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 88.7
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Quỹ này có sinh lời đâu ông?",
+     "x": 0.36,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 796.59
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 798.52,
+   "dur": 4.2,
+   "kind": "board",
+   "line": "Nó không sinh lời. Nó mua quyền nói không.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 89.43
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "QUYỀN NÓI KHÔNG",
+     "x": 0.38,
+     "y": 0.36,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 800.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 802.72,
+   "dur": 10.06,
+   "kind": "scene",
+   "line": "Mọi tài sản lớn tôi từng định giá đều có lúc được gom từ một vụ bán tháo của người khác. Ai đó cần tiền gấp, và người có sẵn tiền là người đặt giá.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.64,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 90.16
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Gom từ vụ bán tháo của người khác",
+     "x": 0.28,
+     "y": 0.18,
+     "size": 44,
+     "t": 806.62
+    },
+    {
+     "type": "chip",
+     "text": "Người có sẵn tiền đặt giá",
+     "x": 0.28,
+     "y": 0.3,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 811.18
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 812.78,
+   "dur": 10.9,
+   "kind": "board",
+   "line": "Giá của tự do tính được ngay tối nay: chi phí sống mỗi tháng, nhân với số tháng bạn muốn không ai ép được mình. Tiêu 10 triệu một tháng, muốn yên 6 tháng: 60 triệu.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.852,
+     "y": 0.973,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 90.89
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chi phí sống/tháng x số tháng muốn yên",
+     "x": 0.36,
+     "y": 0.22,
+     "size": 42,
+     "t": 813.08
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 60,
+     "x": 0.36,
+     "y": 0.5,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "10 triệu/tháng x 6 tháng",
+     "panel": true,
+     "size": 90,
+     "color": "#2E9D5B",
+     "t": 822.08
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 823.68,
+   "dur": 4.3,
+   "kind": "board",
+   "line": "Sáu món nghe thì nhiều, nhưng bước đầu tiên nhỏ hơn bạn nghĩ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.8,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 91.62
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bước đầu nhỏ hơn bạn nghĩ",
+     "x": 0.38,
+     "y": 0.36,
+     "size": 50,
+     "t": 825.74
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 827.98,
+   "dur": 8.9,
+   "kind": "board",
+   "line": "Chỉ 3 việc trước Chủ nhật này là đủ để bắt đầu. Một: lấy tờ giấy, viết ra thứ bạn có trừ đi thứ bạn nợ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.82,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 92.35
+    }
+   ],
+   "mg": [
+    {
+     "type": "cards",
+     "n": 3,
+     "label": "việc trước Chủ nhật",
+     "x": 0.38,
+     "y": 0.3,
+     "t": 828.28
+    },
+    {
+     "type": "chip",
+     "text": "1. Viết ra: có trừ nợ",
+     "x": 0.38,
+     "y": 0.72,
+     "size": 48,
+     "t": 831.88
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 836.88,
+   "dur": 13.3,
+   "kind": "board",
+   "line": "Con số đó có thể làm bạn chạnh lòng. Không sao cả. Tôi đã tính con số ấy cho hơn 9.000 gia đình, và người về sau xây được cơ nghiệp chưa bao giờ là người có con số đẹp hơn, mà là người vẫn chịu viết nó ra.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.82,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 93.08
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không sao cả",
+     "x": 0.38,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 839.72
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 9000,
+     "x": 0.38,
+     "y": 0.5,
+     "dur": 1.2,
+     "label": "gia đình ông Tư đã tính",
+     "panel": true,
+     "size": 80,
+     "t": 842.38
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 850.18,
+   "dur": 12.42,
+   "kind": "board",
+   "line": "Hai: cài lệnh chuyển tiền tự động vào ngày nhận lương, vào một trong 6 món trên. 500 nghìn cũng được. Đừng chờ có tiền nhiều mới bắt đầu, vì thói quen sẽ giúp bạn đến gần với thành công hơn.",
+   "chars": [
+    {
+     "src": "assets/mascot/money.png",
+     "x": 0.866,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/money_mouth.png",
+     "seed": 93.81
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "2. Tự động chuyển ngày nhận lương",
+     "x": 0.36,
+     "y": 0.24,
+     "size": 46,
+     "t": 850.48
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.36,
+     "y": 0.48,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "cũng được",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 855.4
+    },
+    {
+     "type": "chip",
+     "text": "Đừng chờ có tiền nhiều",
+     "x": 0.36,
+     "y": 0.72,
+     "size": 46,
+     "t": 857.1
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 862.6,
+   "dur": 13.82,
+   "kind": "board",
+   "line": "Ba: mua một thứ trong im lặng, và không kể với ai. Nhất là người bạn muốn chứng minh nhất. Vì giây phút khoe ra, tài sản lại biến thành đồ để flex, và ta lại bắt đầu đóng thuế sĩ diện.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.8,
+     "y": 1.017,
+     "h": 0.72,
+     "rig": true,
+     "anim": "up",
+     "seed": 94.54
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "3. Mua 1 món, không kể ai",
+     "x": 0.38,
+     "y": 0.24,
+     "size": 48,
+     "t": 862.9
+    },
+    {
+     "type": "chip",
+     "text": "Nhất là người bạn muốn chứng minh",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 44,
+     "t": 867.48
+    },
+    {
+     "type": "stamp",
+     "text": "KHOE = ĐÓNG THUẾ SĨ DIỆN",
+     "x": 0.38,
+     "y": 0.58,
+     "size": 46,
+     "color": "#D64545",
+     "t": 874.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 876.42,
+   "dur": 2.5,
+   "kind": "scene",
+   "line": "Giờ tôi muốn đưa bạn tới một nơi cuối cùng.",
+   "set": "assets/kit/sets_wide/set_tu_morning_tea_peace.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.3,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 95.27
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 878.92,
+   "dur": 8.42,
+   "kind": "scene",
+   "line": "Nơi đó là một buổi sáng, 10 năm nữa. Bạn thức dậy, pha ấm trà, và chẳng cần chứng minh gì với ai.",
+   "set": "assets/kit/sets_wide/set_tu_morning_tea_peace.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.3,
+     "y": 1.003,
+     "h": 0.76,
+     "rig": true,
+     "anim": "up",
+     "seed": 96.0
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "10 NĂM NỮA",
+     "x": 0.7,
+     "y": 0.16,
+     "size": 70,
+     "color": "#2E9D5B",
+     "t": 879.22
+    },
+    {
+     "type": "chip",
+     "text": "Chẳng cần chứng minh gì với ai",
+     "x": 0.7,
+     "y": 0.32,
+     "size": 44,
+     "t": 885.02
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 887.34,
+   "dur": 6.38,
+   "kind": "scene",
+   "line": "Không phải vì bạn đã giàu hơn ông chú ngày Tết, mà vì câu nói của ông ấy không còn chạm được vào ví tiền của bạn nữa.",
+   "set": "assets/kit/sets_wide/set_tu_tet_gathering.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_chu_tet_brown.png",
+     "x": 0.66,
+     "y": 0.994,
+     "h": 0.8,
+     "rig": true,
+     "anim": "up",
+     "seed": 96.73
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Câu nói không còn chạm vào ví bạn",
+     "x": 0.28,
+     "y": 0.18,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 891.42
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 887.34,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 891.42,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 891.82,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 893.72,
+   "dur": 11.96,
+   "kind": "scene",
+   "line": "Tôi mất hơn 800 triệu mới hiểu ra điều đó. Bố vợ tôi quên câu nói ấy chỉ một tuần sau bữa cơm. Còn tôi mang nó theo suốt bao năm, và trả giá cho nó bằng chính tiền dành dụm của mình.",
+   "set": "assets/kit/sets_wide/set_tu_courtyard_dream.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_regret_moss.png",
+     "x": 0.3,
+     "y": 0.972,
+     "h": 0.762,
+     "rig": true,
+     "anim": "up",
+     "seed": 97.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bố vợ quên sau 1 tuần",
+     "x": 0.68,
+     "y": 0.16,
+     "size": 46,
+     "t": 899.06
+    },
+    {
+     "type": "chip",
+     "text": "Tôi mang theo suốt bao năm",
+     "x": 0.68,
+     "y": 0.28,
+     "color": "#D64545",
+     "size": 46,
+     "t": 901.2
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 905.68,
+   "dur": 8.36,
+   "kind": "board",
+   "line": "Những người từng coi thường bạn phần lớn cũng đã quên từ lâu. Chỉ có bạn là vẫn đang đóng thuế sĩ diện cho họ, tháng này qua tháng khác.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_chu_tet_brown.png",
+     "x": 0.18,
+     "y": 1.001,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 98.19
+    },
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.833,
+     "y": 0.994,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 98.19
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "HỌ QUÊN SAU 1 TUẦN",
+     "x": 0.5,
+     "y": 0.26,
+     "size": 52,
+     "color": "#1C1A2E",
+     "t": 905.98
+    },
+    {
+     "type": "chip",
+     "text": "Bạn trả giá cả chục năm",
+     "x": 0.5,
+     "y": 0.46,
+     "color": "#D64545",
+     "size": 46,
+     "t": 911.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 914.04,
+   "dur": 11.1,
+   "kind": "board",
+   "line": "Những người tôi biết đi được tới ngày tự do đều kể một điều giống nhau. Ngày con số lộ ra, ngày họ hàng sững sờ, thỉnh thoảng có tới thật. Nhưng lúc ấy họ không còn cần nó nữa.",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.82,
+     "y": 1.005,
+     "h": 0.74,
+     "rig": true,
+     "anim": "up",
+     "seed": 98.92
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ngày con số lộ ra",
+     "x": 0.38,
+     "y": 0.24,
+     "size": 48,
+     "t": 918.24
+    },
+    {
+     "type": "chip",
+     "text": "Lúc ấy họ không còn cần nó nữa",
+     "x": 0.38,
+     "y": 0.38,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 923.48
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 925.14,
+   "dur": 7.68,
+   "kind": "board",
+   "line": "Vì đâu đó ở năm thứ 10, mua trong im lặng, không tiếng vỗ tay, họ đã thôi làm nạn nhân của đồng tiền và trở thành chủ nhân của nó.",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_flex_teal.png",
+     "x": 0.18,
+     "y": 0.994,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 99.65
+    },
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.84,
+     "y": 1.01,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 99.65
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nạn nhân",
+     "x": 0.38,
+     "y": 0.32,
+     "color": "#D64545",
+     "size": 54,
+     "t": 925.44
+    },
+    {
+     "type": "arrow",
+     "a": [
+      0.45,
+      0.32
+     ],
+     "b": [
+      0.57,
+      0.32
+     ],
+     "dur": 0.8,
+     "t": 931.22
+    },
+    {
+     "type": "chip",
+     "text": "Chủ nhân",
+     "x": 0.64,
+     "y": 0.32,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 931.22
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 932.82,
+   "dur": 10.58,
+   "kind": "board",
+   "line": "Đó mới là tự do tài chính. Tiết kiệm chỉ giúp bạn sống sót qua biến cố. Chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_passbook_flexible.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.38
+    },
+    {
+     "src": "assets/kit/props/prop_tu_vn30_basket.png",
+     "x": 0.76,
+     "y": 0.58,
+     "h": 0.38,
+     "t": 940.08
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tiết kiệm: sống sót qua biến cố",
+     "x": 0.5,
+     "y": 0.18,
+     "size": 44,
+     "t": 934.79
+    },
+    {
+     "type": "chip",
+     "text": "Quỹ dự phòng + đầu tư đều đặn",
+     "x": 0.5,
+     "y": 0.32,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 938.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 943.4,
+   "dur": 6.66,
+   "kind": "scene",
+   "line": "Ngày bạn nghỉ hưu trong âm thầm, sẽ chẳng có ai vỗ tay. Và bạn cũng không cần ai vỗ tay nữa.",
+   "set": "assets/kit/sets_wide/set_tu_morning_tea_peace.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/nguoi_tre_tham_lang_mint.png",
+     "x": 0.3,
+     "y": 1.003,
+     "h": 0.76,
+     "rig": true,
+     "anim": "up",
+     "seed": 101.11
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "NGHỈ HƯU TRONG ÂM THẦM",
+     "x": 0.68,
+     "y": 0.18,
+     "size": 52,
+     "color": "#2E9D5B",
+     "t": 943.7
+    },
+    {
+     "type": "chip",
+     "text": "Không cần ai vỗ tay",
+     "x": 0.68,
+     "y": 0.34,
+     "size": 46,
+     "t": 947.54
+    }
+   ],
+   "push": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 950.06,
+   "dur": 9.96,
+   "kind": "scene",
+   "line": "Câu nói 800 triệu của tôi đã qua rồi. Còn bạn, trong 6 món đó, món nào bạn sẽ mua trong im lặng đầu tiên? Viết vào bình luận, chỉ đừng kể bao nhiêu tiền.",
+   "set": "assets/kit/sets_wide/set_tu_appraisal_office.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/ong_tu_appraiser_moss.png",
+     "x": 0.64,
+     "y": 0.99,
+     "h": 0.783,
+     "rig": true,
+     "anim": "up",
+     "seed": 101.84
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bạn sẽ mua món nào đầu tiên?",
+     "x": 0.28,
+     "y": 0.18,
+     "size": 48,
+     "t": 954.86
+    },
+    {
+     "type": "chip",
+     "text": "Viết vào bình luận",
+     "x": 0.28,
+     "y": 0.3,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 957.78
+    }
+   ],
+   "push": {
+    "x": 0.64,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 960.02,
+   "dur": 7.12,
+   "kind": "video",
+   "line": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé! Yêu quý các bạn.",
+   "video": "assets/brand/outro-dang-ky-16x9.mp4"
+  }
+ ]
+}
