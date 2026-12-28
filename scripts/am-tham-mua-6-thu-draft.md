@@ -19,7 +19,7 @@
 ## Hook + lời hứa
 
 Lời đọc:
-Một câu nói của bố vợ trong bữa cơm đã lấy của tôi hơn 800 triệu đồng. Ông ấy không hề biết. Tôi làm nghề thẩm định giá hơn 30 năm, cầm sổ đi định giá hơn 9.000 tài sản, từ căn nhà tới cửa hàng, nên tôi biết tiền của người ta đi đâu, và ở lại đâu. Hết video này, bạn sẽ biết 6 thứ nên mua trong im lặng để 10 năm nữa bạn có thể nghỉ hưu trong âm thầm.
+Một câu nói của bố vợ trong bữa cơm đã lấy của tôi hơn 800 triệu đồng. Ông ấy không hề biết. Tôi làm nghề thẩm định giá hơn 30 năm, cầm sổ đi định giá hơn 9.000 tài sản, từ căn nhà tới cửa hàng, nên tôi biết tiền của người giàu đi đâu, và ở lại đâu. Hết video này, bạn sẽ biết 6 thứ nên mua trong im lặng để 10 năm nữa bạn có thể nghỉ hưu trong âm thầm.
 
 Chữ trên hình: 1 CÂU NÓI = 800 TRIỆU
 
