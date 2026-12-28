@@ -18,7 +18,7 @@
    "story": true,
    "payoff": "Kỷ luật cất tiền vào tủ vẫn thua lạm phát, cần một con đường khác.",
    "cover": {
-    "frame": 8,
+    "frame": 3,
     "white": "20 NĂM CẤT 240 TRIỆU",
     "yellow": "MẤT HƠN MỘT NỬA",
     "label": "HỘP BÁNH QUY SẮT"
@@ -39,7 +39,7 @@
    "story": true,
    "payoff": "Có tiền thật và vẻ ngoài có tiền là hai món hàng khác nhau.",
    "cover": {
-    "frame": 20,
+    "frame": 4,
     "white": "BÀ CỤ ĐỒ BỘ",
     "yellow": "ÂM THẦM CÓ 1 TỶ",
     "label": "KHÔNG AI BIẾT"
@@ -63,7 +63,7 @@
    "next": "",
    "payoff": "Mua đồ để chứng minh với người coi thường bạn là đóng thuế, không phải ăn mừng.",
    "cover": {
-    "frame": 22,
+    "frame": 2,
     "white": "BẠN ĐANG ĐÓNG",
     "yellow": "THUẾ SĨ DIỆN",
     "label": "FLEX = ĐÓNG THUẾ"
@@ -108,7 +108,7 @@
    "next": "",
    "payoff": "Quỹ chỉ số VN30: phí rẻ, không phải chọn mã, khúc đẹp nhất là khúc cuối.",
    "cover": {
-    "frame": 4,
+    "frame": 2,
     "white": "VÀI TRIỆU ĐỒNG",
     "yellow": "LÀM CHỦ 30 CÔNG TY",
     "label": "QUỸ CHỈ SỐ VN30"
@@ -129,7 +129,7 @@
    "next": "",
    "payoff": "Trả khoản lãi cao nhất trước, không phải khoản to nhất.",
    "cover": {
-    "frame": 3,
+    "frame": 1.5,
     "white": "TRẢ NỢ THẺ",
     "yellow": "LỜI 30% CHẮC CHẮN",
     "label": "LÃI THẺ 30%"
@@ -149,7 +149,7 @@
    "next": "",
    "payoff": "Mua giờ với giá 80, bán lại với giá 200.",
    "cover": {
-    "frame": 2,
+    "frame": 1,
     "white": "TỰ DỌN NHÀ",
     "yellow": "LỖ 120K MỖI GIỜ",
     "label": "MUA THỜI GIAN"

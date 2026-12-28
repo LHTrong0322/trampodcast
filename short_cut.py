@@ -929,7 +929,8 @@ def cover_frame(frame, n: int, shorts: Path, prefix: str, video: Path | None, tm
         # Trọng 26/12: trước đây bố cục fill kéo khung 4:3 này thành 1080x1350 (méo, cao quá, đẩy nhãn đỏ ra khỏi ảnh)
         return im.crop((x, 0, x + w, h)).resize((1080, 810), Image.LANCZOS)
     f = _short_file(shorts, prefix, n)
-    im = _grab(f, _media_dur(f) * (float(frame) - 0.5) / 6, tmp)
+    pos = min(6.0, max(0.5, float(frame)))   # 29/12: frame là phần sáu của Short (1..6); số ngoài khoảng thì kẹp lại, không chết
+    im = _grab(f, _media_dur(f) * (pos - 0.5) / 6, tmp)
     if aspect == "fill":   # dải 4:3 cao 810 giữa khung hình fill (330..1680): 480..1290
         return im.crop((0, 480, 1080, 1290))
     return im.crop((0, fg_y, 1080, fg_y + fg_h))

@@ -169,6 +169,15 @@ def check_plan(plan: dict, A: list[dict]) -> list[tuple[int, str, str]]:
         if words > 10:
             out.append((k, "CẢNH BÁO", f"chữ tiêu đề trên khung {words} chữ, nên 6 đến 8 chữ"))
         cv = sh.get("cover") or {}
+        fr = cv.get("frame", 3)
+        if not (isinstance(fr, str) and fr.startswith("L")):
+            try:
+                ok = 0.5 <= float(fr) <= 6.5
+            except (TypeError, ValueError):
+                ok = False
+            if not ok:   # 29/12: frame=8 (tưởng là giây) làm bước ảnh bìa chết giữa chừng sau khi đã cắt xong Short
+                out.append((k, "LỖI", f"cover.frame {fr!r} sai: số 1 đến 6 là phần sáu của Short (1 = đầu, 6 = cuối), "
+                                      "hoặc \"L<giây video dài>:<px>\""))
         for key, cap in (("white", 22), ("yellow", 20), ("label", 16)):   # Trọng 26/12: chữ bìa dài thì phải thu nhỏ,
             for ln in str(cv.get(key, "")).split("\n"):                     # lên lưới kênh điện thoại sẽ khó đọc
                 if len(ln) > cap:
