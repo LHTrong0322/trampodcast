@@ -204,13 +204,16 @@ const MgView: React.FC<{m: Mg; W: number; H: number}> = ({m, W, H}) => {
         {years.map((yy, i) => {
           const fx = (pos[i] - y0) / ((yN - y0) || 1);
           const on = p >= fx - 0.001;
-          const kk = on ? Math.min(1, (p - fx) * 6 + 0.2) : 0;
+          // 28/12 (khung thật video Âm thầm mua 6 thứ): mốc cuối có fx = 1 nên (p - fx) luôn = 0, mốc cuối chỉ to 20%.
+          // Tính theo thời gian chạy tiếp sau khi đường kẻ xong, mốc nào cũng phóng đủ cỡ.
+          const lin = g / (m.dur ?? 1.2);
+          const kk = on ? Math.min(1, 0.2 + Math.max(0, lin - fx) * 6) : 0;
           const end = i === 0 || i === years.length - 1;
           return (
             <div key={i} style={{position: 'absolute', left: x0 + (x1 - x0) * fx, top: y, transform: `translate(-50%, -50%) scale(${kk})`, textAlign: 'center'}}>
               <div style={{width: end ? 40 : 24, height: end ? 40 : 24, borderRadius: 999, background: end ? GOLD : '#FFFFFF', border: `6px solid ${INK}`, margin: '0 auto'}} />
               <div style={{position: 'absolute', top: end ? 50 : 40, left: '50%', transform: 'translateX(-50%)', fontFamily: FONT, fontWeight: end ? 900 : 700,
-                fontSize: end ? 50 : 34, color: INK}}>{yy}</div>
+                fontSize: end ? 50 : 34, color: INK, whiteSpace: 'nowrap'}}>{yy}</div>
             </div>
           );
         })}

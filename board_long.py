@@ -346,7 +346,13 @@ def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn
                 t = st + default_d
             else:
                 return None
-            return round(min(max(t, st), en - 0.3), 2)
+            # 28/12 (khung thật video Âm thầm mua 6 thứ): món neo vào chữ cuối câu bật ra sát lúc cắt cảnh, số đếm chưa
+            # chạy xong (500 giờ mới tới 216), nhãn chưa kịp hiện. Món phải hiện ít nhất 1,6 giây trước khi hết cảnh.
+            last = en - min(1.6, max(0.3, (en - st) * 0.5))
+            if t > last + 0.05:
+                warn.append(f"cảnh {k + 1}: món {item.get('type') or Path(str(item.get('src', ''))).stem} neo chữ sát cuối cảnh, "
+                            f"cho hiện sớm hơn {t - last:.1f} giây để kịp nhìn")
+            return round(min(max(t, st), last), 2)
 
         def out_of(item: dict) -> None:
             oa = item.pop("out_at", None)
