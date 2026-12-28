@@ -1,1 +1,1 @@
-{"script": "scripts/am-tham-mua-6-thu-approved.json", "visual": "long", "board": true, "storyboard_ok": "28/12", "note": "BẢN CHÍNH SỬA 2 (28/12): Âm thầm mua 6 thứ, sửa lỗi tự soát khung thật: số đếm hiện kịp trước khi cắt cảnh, dòng thời gian đủ cỡ, chữ mốc không xuống dòng"}
+{"script": "scripts/am-tham-mua-6-thu-approved.json", "visual": "long", "board": true, "storyboard_ok": "28/12", "note": "BẢN CHÍNH SỬA 3 (28/12): Âm thầm mua 6 thứ, số đếm luôn chạy tới số cuối trước khi cắt cảnh, dòng thời gian đủ cỡ"}

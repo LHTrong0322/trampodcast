@@ -385,6 +385,11 @@ def build_spec(plan: dict, board: list[dict], heard: list, duration: float, warn
             m = {k2: v for k2, v in m.items() if v is not None}
             m["t"] = when(m, 0.3)
             out_of(m)
+            if m.get("type") in ("counter", "bignum") and m.get("t") is not None:
+                # 28/12: số đếm phải chạy TỚI SỐ CUỐI trước khi cắt cảnh (cảnh ngắn thì đếm nhanh hơn)
+                room = (m.get("out") or en) - m["t"] - 0.3
+                if room < m.get("dur", 1.2):
+                    m["dur"] = round(max(0.35, room), 2)
             mgs.append(m)
         if chars:
             s["chars"] = chars

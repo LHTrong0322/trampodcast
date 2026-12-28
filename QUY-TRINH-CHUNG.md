@@ -39,6 +39,7 @@ THAY ĐỔI 28/12 (Trọng: "lỗi dựng cơ bản nè? sau làm kĩ hơn nhé"
 6. Món neo vào chữ CUỐI câu (số đếm, nhãn) trước đây bật ra sát lúc cắt cảnh: số chưa chạy xong (500 giờ mới tới 216), nhãn chưa kịp
    hiện. Giờ máy cho món hiện sớm nhất là 1,6 giây trước khi hết cảnh (`board_long.build_spec`), log in dòng `Cảnh báo: ... neo chữ sát
    cuối cảnh`. Viết bảng thì neo `at` vào chữ đầu hoặc giữa câu nói về con số, đừng neo vào chữ cuối câu.
+   Số đếm còn được rút ngắn thời gian đếm khi cảnh ngắn, để luôn chạy tới số cuối trước khi cắt cảnh.
    Hai lỗi 5 và 6 chỉ thấy được ở khung thật (nhánh `qc-frames`), vì vậy bước tự soát sau khi dựng là bắt buộc.
 
 THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi đọc mục này trước, chi tiết ở các mục được nhắc):

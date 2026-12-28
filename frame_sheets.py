@@ -46,7 +46,7 @@ def make(video: Path, spec: Path, out_dir: Path, per: int = 12, cols: int = 3) -
         d.text((14, 10), f"Khung thật sau khi dựng · cảnh {n + 1} đến {n + len(part)} / {len(shots)}", font=_font(24), fill="#1C1A2E")
         for j, s in enumerate(part):
             k = n + j
-            t = s["start"] + max(0.2, min(s["dur"] - 0.35, s["dur"] * 0.9))
+            t = s["start"] + max(0.2, s["dur"] - 0.3)   # khung cuối cảnh: lúc mọi món đã hiện, số đã đếm xong
             f = tmp / f"{k + 1:03d}.jpg"
             x0 = 14 + (j % cols) * (cw + 14)
             y0 = 46 + 14 + (j // cols) * (ch + cap + 14)
