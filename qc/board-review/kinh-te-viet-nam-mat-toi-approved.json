@@ -1,8 +1,8 @@
 {
  "script": "scripts/kinh-te-viet-nam-mat-toi-approved.json",
  "board": "boards/kinh-te-viet-nam-mat-toi-approved.py",
- "board_hash": "788a4e735bfbf1d5",
+ "board_hash": "8a1743ba00d7db1a",
  "fingerprint": "v2d50dfadf11ac8e",
- "shots": 126,
- "note": "đã xem 11 tờ sau khi tách câu 113 và 118 (chỉ đổi dấu), tờ 10 cảnh 109 và 114 vẫn khớp lời, không lệch hình; trước đó đã sửa thẻ dấu hỏi, số đỏ, cờ, dây đi thăng bằng, dấu vết nứt 2, 4, 5"
+ "shots": 125,
+ "note": "đã xem lại tờ 9 sau khi gộp cảnh Du lịch bùng nổ vào cảnh vốn ngoại (125 cảnh), chip hiện đúng câu; các tờ khác không đổi so với lượt soát trước"
 }
