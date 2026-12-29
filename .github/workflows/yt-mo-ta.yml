@@ -1,0 +1,37 @@
+name: Mô tả YouTube (đọc / thay riêng mô tả)
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Trống = chỉ đọc danh sách. Có = file {id: mô tả mới} trong repo để thay"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /yt_mo_ta.py
+            /scripts/mo-ta-short/
+          sparse-checkout-cone-mode: false
+      - run: pip install -q requests
+      - name: Chạy
+        env:
+          FILE: ${{ github.event.inputs.file }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: if [ -n "$FILE" ]; then python yt_mo_ta.py apply "$FILE"; else python yt_mo_ta.py list; fi
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.file == ''
+        with:
+          name: yt-mo-ta
+          path: yt-mo-ta.json
