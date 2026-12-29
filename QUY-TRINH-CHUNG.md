@@ -20,6 +20,10 @@ THAY ĐỔI 29/12 (Trọng: "giọng xịn luôn, từ giờ không dựng giọ
 Bảng phân cảnh đã duyệt (hoặc Trọng bảo cứ dựng) thì dựng thẳng bản chính giọng Gemini (Bước 6), không chờ "duyệt nháp".
 `dung.json` có `"draft": true` là workflow `dialogue-render.yml` tự DỪNG ngay, không tốn lượt nào. Vẫn chừa key cho podcast
 (`"reserve_keys"`). Dựng xong vẫn tự soát khung thật (nhánh `qc-frames`) trước khi gửi Trọng như mục THAY ĐỔI 28/12.
+Tự soát khung thật video kinh tế VN (29/12) tìm ra 3 lỗi phụ đề và cắt cảnh, 2 lỗi đã sửa gốc trong code:
+(a) phụ đề né đường kẻ không đầu mũi tên (sợi dây) nên bị đẩy lên đè thân nhân vật: `short_cut.overlay_boxes` không tính nét không đầu;
+(b) 2 cụm phụ đề in chồng giờ nhau: `short_cut.long_sub_ass` cho cụm trước tắt trước khi cụm sau hiện (test `tests/test_board_subtitles.py`);
+(c) cảnh riêng cho câu 3 chữ có lúc cắt trễ, chớp chưa tới 1 giây sau khi đã đọc xong: chưa rõ gốc, viết bảng thì gộp câu rất ngắn vào cảnh trước, neo chip bằng `at`.
 
 THAY ĐỔI 28/12 (Trọng: "lỗi dựng cơ bản nè? sau làm kĩ hơn nhé", "soát lại 1 lượt trước khi gửi tôi bản phân cảnh, đừng có ỷ lại",
 "nhớ luôn fix kích thước nhân vật phù hợp với khung hình nhé"). Áp cho MỌI video dài, mọi AI:
