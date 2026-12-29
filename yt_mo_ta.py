@@ -44,7 +44,10 @@ def all_ids(H):
         ids += [i["contentDetails"]["videoId"] for i in d["items"]]
         page = d.get("nextPageToken")
         if not page:
-            return ids
+            break
+    # 29/12: YouTube trả trang bị lặp và sót bài, nên gộp thêm id trong file lịch rồi bỏ trùng
+    ids += [json.loads(p.read_text(encoding="utf-8")).get("yt_id") for p in Path("scripts/posts").glob("*.state.json")]
+    return list(dict.fromkeys(i for i in ids if i))
 
 
 def main():

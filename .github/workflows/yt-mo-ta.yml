@@ -21,6 +21,7 @@ jobs:
           sparse-checkout: |
             /yt_mo_ta.py
             /scripts/mo-ta-short/
+            /scripts/posts/*.state.json
           sparse-checkout-cone-mode: false
       - run: pip install -q requests
       - name: Chạy
