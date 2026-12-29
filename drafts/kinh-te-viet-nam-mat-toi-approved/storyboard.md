@@ -1,6 +1,6 @@
 # Bảng phân cảnh: Mặt tối của kinh tế Việt Nam (không mạnh như chúng ta tưởng)
 
-126 cảnh. Mỗi cảnh: câu nói nó phủ, bối cảnh, nhân vật, chữ.
+125 cảnh. Mỗi cảnh: câu nói nó phủ, bối cảnh, nhân vật, chữ.
 
 **#1** (scene, set_vn_container_port): Cứ 5 đô hàng Made in Vietnam rời cảng, thì có đến 4 đô chảy về túi các doanh nghiệp nước ngoài.
 - nhân vật: không · đồ vật: không · chữ: 5 đô | 4 đô
@@ -289,91 +289,88 @@
 **#96** (scene, set_vn_container_port): Việt Nam vẫn là một trong những nền kinh tế năng động và chăm chỉ nhất thế giới.
 - nhân vật: không · đồ vật: không · chữ: NĂNG ĐỘNG | Chăm chỉ nhất thế giới
 
-**#97** (scene, set_vn_rice_field_factory): Hàng tỷ đô vốn ngoại vẫn đang đổ vào.
-- nhân vật: không · đồ vật: không · chữ: Vốn ngoại vẫn đổ vào
+**#97** (scene, set_vn_rice_field_factory): Hàng tỷ đô vốn ngoại vẫn đang đổ vào. Du lịch bùng nổ.
+- nhân vật: không · đồ vật: không · chữ: Vốn ngoại vẫn đổ vào | Du lịch bùng nổ
 
-**#98** (scene, set_vn_sidewalk_informal): Du lịch bùng nổ.
-- nhân vật: không · đồ vật: không · chữ: Du lịch bùng nổ
-
-**#99** (board, bảng giấy): Và Nhà nước nhìn rõ những vết nứt này: đang cắt bớt thủ tục, nâng cấp lưới điện, kéo về những ngành công nghệ cao như bán dẫn.
+**#98** (board, bảng giấy): Và Nhà nước nhìn rõ những vết nứt này: đang cắt bớt thủ tục, nâng cấp lưới điện, kéo về những ngành công nghệ cao như bán dẫn.
 - nhân vật: magnifier · đồ vật: không · chữ: Cắt bớt thủ tục | Nâng cấp lưới điện | Kéo về bán dẫn
 
-**#100** (board, bảng giấy): Nhưng có một sự thật rất đơn giản: tăng trưởng không giống phát triển.
+**#99** (board, bảng giấy): Nhưng có một sự thật rất đơn giản: tăng trưởng không giống phát triển.
 - nhân vật: explain · đồ vật: không · chữ: TĂNG TRƯỞNG KHÁC PHÁT TRIỂN
 
-**#101** (board, bảng giấy): Tăng trưởng là nền kinh tế làm ra nhiều hàng hơn.
+**#100** (board, bảng giấy): Tăng trưởng là nền kinh tế làm ra nhiều hàng hơn.
 - nhân vật: không · đồ vật: prop_vn_component_crate · chữ: Tăng trưởng: làm ra nhiều hàng hơn
 
-**#102** (board, bảng giấy): Phát triển là người dân giàu lên và tự làm ra được công nghệ của mình.
+**#101** (board, bảng giấy): Phát triển là người dân giàu lên và tự làm ra được công nghệ của mình.
 - nhân vật: pudgy_vn_young_learner_lavender · đồ vật: không · chữ: Phát triển: dân giàu lên | Tự làm ra công nghệ
 
-**#103** (board, bảng giấy): Lúc này, Việt Nam đang đứng trong cái mà giới kinh tế gọi là bẫy lắp ráp.
+**#102** (board, bảng giấy): Lúc này, Việt Nam đang đứng trong cái mà giới kinh tế gọi là bẫy lắp ráp.
 - nhân vật: không · đồ vật: prop_vn_toy_robot_kit · chữ: BẪY LẮP RÁP
 
-**#104** (board, bảng giấy): Mình lắp ráp đồ cho cả thế giới rất giỏi, bằng linh kiện Trung Quốc, nhà máy Hàn Quốc, và thẻ tín dụng của người Mỹ.
+**#103** (board, bảng giấy): Mình lắp ráp đồ cho cả thế giới rất giỏi, bằng linh kiện Trung Quốc, nhà máy Hàn Quốc, và thẻ tín dụng của người Mỹ.
 - nhân vật: không · đồ vật: prop_vn_flag_china, prop_vn_flag_usa, prop_vn_toy_robot_kit · chữ: Linh kiện Trung Quốc | Nhà máy Hàn Quốc | Thẻ tín dụng người Mỹ
 
-**#105** (board, bảng giấy): Bẫy lắp ráp là sao anh?
+**#104** (board, bảng giấy): Bẫy lắp ráp là sao anh?
 - nhân vật: canh_cut_nho_peach · đồ vật: không · chữ: Bẫy lắp ráp là sao anh?
 
-**#106** (board, bảng giấy): Là cả đời chỉ được ráp đồ chơi của người khác, mà không bao giờ được tự tạo ra món đồ chơi của riêng mình.
+**#105** (board, bảng giấy): Là cả đời chỉ được ráp đồ chơi của người khác, mà không bao giờ được tự tạo ra món đồ chơi của riêng mình.
 - nhân vật: không · đồ vật: prop_vn_toy_robot_kit · chữ: Ráp đồ của người khác | Không tự tạo ra đồ của mình
 
-**#107** (board, bảng giấy): Người vẽ thì giàu lên, người ráp thì vẫn chỉ có vài xu tiền lẻ.
+**#106** (board, bảng giấy): Người vẽ thì giàu lên, người ráp thì vẫn chỉ có vài xu tiền lẻ.
 - nhân vật: pudgy_vn_factory_worker_sky · đồ vật: không · chữ: Người vẽ: giàu lên | Người ráp: vài xu tiền lẻ
 
-**#108** (scene, set_vn_exam_hall): Bài kiểm tra 5 năm tới không nằm ở chuyện mình có thêm một năm GDP 7 hay 8% nữa.
+**#107** (scene, set_vn_exam_hall): Bài kiểm tra 5 năm tới không nằm ở chuyện mình có thêm một năm GDP 7 hay 8% nữa.
 - nhân vật: không · đồ vật: không · chữ: Không phải thêm 1 năm GDP 7 hay 8%
 
-**#109** (scene, set_vn_exam_hall): Bài kiểm tra thật là: mình có tận dụng được lúc này để xây những tập đoàn Việt đủ lớn, đào tạo người lao động công nghệ cao, làm cho ngân hàng khoẻ lại, bớt nợ xấu. Và biến những nhà máy nước ngoài thành của cải lâu dài cho người Việt hay không.
+**#108** (scene, set_vn_exam_hall): Bài kiểm tra thật là: mình có tận dụng được lúc này để xây những tập đoàn Việt đủ lớn, đào tạo người lao động công nghệ cao, làm cho ngân hàng khoẻ lại, bớt nợ xấu. Và biến những nhà máy nước ngoài thành của cải lâu dài cho người Việt hay không.
 - nhân vật: không · đồ vật: không · chữ: Tập đoàn Việt đủ lớn | Lao động công nghệ cao | Ngân hàng khoẻ, bớt nợ xấu | Nhà máy ngoại thành của cải Việt
 
-**#110** (scene, set_vn_exam_hall): Cả nước đang ngồi trong phòng thi ấy.
+**#109** (scene, set_vn_exam_hall): Cả nước đang ngồi trong phòng thi ấy.
 - nhân vật: pudgy_vn_young_learner_lavender · đồ vật: không · chữ: PHÒNG THI
 
-**#111** (scene, set_vn_exam_hall): Và bạn cũng vậy, chỉ là bạn chưa để ý thôi.
+**#110** (scene, set_vn_exam_hall): Và bạn cũng vậy, chỉ là bạn chưa để ý thôi.
 - nhân vật: pudgy_vn_young_learner_lavender · đồ vật: không · chữ: Bạn cũng đang ngồi thi
 
-**#112** (scene, set_vn_young_room_night): Đất nước có 5 năm để thoát bẫy thu nhập trung bình, và mỗi người trẻ chúng ta cũng vậy.
+**#111** (scene, set_vn_young_room_night): Đất nước có 5 năm để thoát bẫy thu nhập trung bình, và mỗi người trẻ chúng ta cũng vậy.
 - nhân vật: pudgy_vn_young_learner_lavender · đồ vật: không · chữ: 5 năm
 
-**#113** (scene, set_vn_young_room_night): Những vết nứt bạn vừa nghe không nằm đâu xa, chúng chạm thẳng vào ví của bạn.
+**#112** (scene, set_vn_young_room_night): Những vết nứt bạn vừa nghe không nằm đâu xa, chúng chạm thẳng vào ví của bạn.
 - nhân vật: pudgy_vn_young_learner_lavender · đồ vật: không · chữ: Chạm thẳng vào ví bạn
 
-**#114** (board, bảng giấy): Nếu bạn đang làm ở khâu dễ bị thay thế, thì kỹ năng là cái thang đưa bạn lên khâu được trả cao hơn. Y hệt bài toán của cả nước: ngoại ngữ, kỹ thuật, công nghệ, những thứ mà chính các nhà máy nước ngoài phải trả lương cao mới thuê được.
+**#113** (board, bảng giấy): Nếu bạn đang làm ở khâu dễ bị thay thế, thì kỹ năng là cái thang đưa bạn lên khâu được trả cao hơn. Y hệt bài toán của cả nước: ngoại ngữ, kỹ thuật, công nghệ, những thứ mà chính các nhà máy nước ngoài phải trả lương cao mới thuê được.
 - nhân vật: không · đồ vật: prop_vn_skill_ladder · chữ: KỸ NĂNG = CÁI THANG | Ngoại ngữ | Kỹ thuật | Công nghệ
 
-**#115** (board, bảng giấy): Nếu bạn nằm trong 6 người không hợp đồng, không bảo hiểm, thì sẽ không ai trải lưới an toàn bảo vệ cho bạn.
+**#114** (board, bảng giấy): Nếu bạn nằm trong 6 người không hợp đồng, không bảo hiểm, thì sẽ không ai trải lưới an toàn bảo vệ cho bạn.
 - nhân vật: không · đồ vật: prop_vn_safety_net · chữ: Không ai trải lưới cho bạn
 
-**#116** (board, bảng giấy): Bạn phải tự trải: một quỹ dự phòng bằng 3 đến 6 tháng chi tiêu, và bảo hiểm xã hội tự nguyện cho tuổi già.
+**#115** (board, bảng giấy): Bạn phải tự trải: một quỹ dự phòng bằng 3 đến 6 tháng chi tiêu, và bảo hiểm xã hội tự nguyện cho tuổi già.
 - nhân vật: không · đồ vật: prop_vn_emergency_fund_jar · chữ: 3 đến 6 tháng | BHXH tự nguyện
 
-**#117** (board, bảng giấy): Cả nước còn chưa có đủ tấm đệm 3 tháng ngoại tệ, thì mỗi người càng không nên sống mà không có đệm.
+**#116** (board, bảng giấy): Cả nước còn chưa có đủ tấm đệm 3 tháng ngoại tệ, thì mỗi người càng không nên sống mà không có đệm.
 - nhân vật: không · đồ vật: prop_vn_dollar_jar_low, prop_vn_emergency_fund_jar · chữ: Đừng sống không có đệm
 
-**#118** (board, bảng giấy): Nhưng có đệm thôi chưa đủ.
+**#117** (board, bảng giấy): Nhưng có đệm thôi chưa đủ.
 - nhân vật: point · đồ vật: không · chữ: CHƯA ĐỦ
 
-**#119** (board, bảng giấy): Tiết kiệm chỉ giúp bạn sống sót qua biến cố; chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.
+**#118** (board, bảng giấy): Tiết kiệm chỉ giúp bạn sống sót qua biến cố; chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.
 - nhân vật: chart_up · đồ vật: không · chữ: Tiết kiệm: sống sót qua biến cố | Quỹ dự phòng làm nền | Học đầu tư đều đặn | TIỀN LÀM VIỆC CHO BẠN
 
-**#120** (board, bảng giấy): Còn dân số già đi nghĩa là thế hệ của bạn sẽ có ít người trẻ hơn đứng sau gánh lương hưu.
+**#119** (board, bảng giấy): Còn dân số già đi nghĩa là thế hệ của bạn sẽ có ít người trẻ hơn đứng sau gánh lương hưu.
 - nhân vật: pudgy_vn_elder_pink · đồ vật: không · chữ: Ít người trẻ gánh lương hưu
 
-**#121** (scene, set_vn_young_room_night): Đồng tiền bạn cho đi làm từ hôm nay chính là khoản lương hưu thứ hai bạn tự trả cho mình.
+**#120** (scene, set_vn_young_room_night): Đồng tiền bạn cho đi làm từ hôm nay chính là khoản lương hưu thứ hai bạn tự trả cho mình.
 - nhân vật: pudgy_vn_young_learner_lavender · đồ vật: không · chữ: LƯƠNG HƯU THỨ HAI
 
-**#122** (scene, set_vn_container_port): Quay lại con số lúc đầu: cứ 5 đô hàng Made in Vietnam rời cảng, 4 đô do doanh nghiệp nước ngoài đứng tên.
+**#121** (scene, set_vn_container_port): Quay lại con số lúc đầu: cứ 5 đô hàng Made in Vietnam rời cảng, 4 đô do doanh nghiệp nước ngoài đứng tên.
 - nhân vật: không · đồ vật: không · chữ: 5 đô | 4 đô
 
-**#123** (board, bảng giấy): Ngày con số ấy còn 3, rồi còn 2, đó mới là cú bùng nổ thật của người Việt.
+**#122** (board, bảng giấy): Ngày con số ấy còn 3, rồi còn 2, đó mới là cú bùng nổ thật của người Việt.
 - nhân vật: không · đồ vật: prop_vn_cracked_growth · chữ: 4/5 | 3/5 | 2/5 | Cú bùng nổ thật của người Việt
 
-**#124** (scene, set_vn_phone_factory): Còn bạn, bạn đang đứng ở khâu nào của chuỗi: lắp ráp, hay đang học để bước lên khâu thiết kế?
+**#123** (scene, set_vn_phone_factory): Còn bạn, bạn đang đứng ở khâu nào của chuỗi: lắp ráp, hay đang học để bước lên khâu thiết kế?
 - nhân vật: pudgy_vn_factory_worker_sky · đồ vật: không · chữ: Lắp ráp? | Hay lên khâu thiết kế?
 
-**#125** (board, bảng giấy): Kể cho mình nghe dưới phần bình luận nhé, và cho mình biết nền kinh tế nào bạn muốn mổ xẻ tiếp theo.
+**#124** (board, bảng giấy): Kể cho mình nghe dưới phần bình luận nhé, và cho mình biết nền kinh tế nào bạn muốn mổ xẻ tiếp theo.
 - nhân vật: point · đồ vật: không · chữ: Bạn ở khâu nào? | Nền kinh tế nào mổ xẻ tiếp?
 
-**#126** (video, outro-dang-ky-16x9): Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé! Yêu quý các bạn.
+**#125** (video, outro-dang-ky-16x9): Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé! Yêu quý các bạn.
