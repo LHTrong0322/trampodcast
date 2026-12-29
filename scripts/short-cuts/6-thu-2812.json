@@ -2,7 +2,7 @@
  "v": 2,
  "layout": "fill",
  "prefix": "6",
- "_ghi_chu": "7 Short cắt thẳng từ video dài 6 thứ lượt 4 (run 52330531146), đạo diễn chọn 29/12 dựa trên đề xuất bot cố vấn (6-thu-2812-v2.json). Hộp bánh quy (P1) nối Bà cụ Thái Bình (P2). Chờ Trọng duyệt, chưa đăng.",
+ "_ghi_chu": "7 Short cắt thẳng từ video dài 6 thứ lượt 4 (run 52330531146), đạo diễn chọn 29/12 dựa trên đề xuất bot cố vấn (6-thu-2812-v2.json). Hộp bánh quy (P1) nối Bà cụ Thái Bình (P2). Chờ Trọng duyệt, chưa đăng. 29/12 15:53 VN: Trọng duyệt cả 7 Short; bìa 5, 6, 7 bỏ dòng chữ trắng to.",
  "shorts": [
   {
    "slug": "hop-banh-quy-240-trieu",
@@ -109,7 +109,7 @@
    "payoff": "Quỹ chỉ số VN30: phí rẻ, không phải chọn mã, khúc đẹp nhất là khúc cuối.",
    "cover": {
     "frame": 2,
-    "white": "VÀI TRIỆU ĐỒNG",
+    "white": "",
     "yellow": "LÀM CHỦ 30 CÔNG TY",
     "label": "QUỸ CHỈ SỐ VN30"
    },
@@ -130,7 +130,7 @@
    "payoff": "Trả khoản lãi cao nhất trước, không phải khoản to nhất.",
    "cover": {
     "frame": 1.5,
-    "white": "TRẢ NỢ THẺ",
+    "white": "",
     "yellow": "LỜI 30% CHẮC CHẮN",
     "label": "LÃI THẺ 30%"
    },
@@ -150,7 +150,7 @@
    "payoff": "Mua giờ với giá 80, bán lại với giá 200.",
    "cover": {
     "frame": 1,
-    "white": "TỰ DỌN NHÀ",
+    "white": "",
     "yellow": "LỖ 120K MỖI GIỜ",
     "label": "MUA THỜI GIAN"
    },
