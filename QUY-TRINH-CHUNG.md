@@ -662,11 +662,13 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Máy tự: cảnh báo lịch trùng trong 2 tiếng, tính Chapters, ghi `scripts/posts/<tag>.json`, bình luận ghim sau giờ công khai 5 phút.
   Trước khi chạy, thêm vào kịch bản đã duyệt (chỉ trường SEO, không đụng lời đọc): `seo_tags` (3 đến 5 thẻ RIÊNG đúng chủ đề),
   `seo_description` (đoạn mở mô tả có từ khoá chính), `seo_takeaways`, `hashtags`. Mô tả viết riêng cho TỪNG video, đạt vidIQ trên 90.
-  Luật mô tả SHORT (Trọng 24/12, thay mọi luật cũ về mô tả Short): viết ngắn như Short triệu view cùng lĩnh vực, 100 đến 250 ký tự.
-  (1) câu 1 là tình huống hoặc con số gây sốc; (2) câu 2 là cú lật, không kể hết đoạn kết; (3) 1 câu hỏi dễ trả lời;
-  (4) dòng cuối đúng 3 hashtag theo luật bên dưới. KHÔNG link, KHÔNG Telegram (để ở bình luận), KHÔNG "Video giải thích...",
-  KHÔNG "Bài học / Phù hợp với...", không giới thiệu kênh. Từ khoá để trong ô Thẻ. Không chấm mô tả Short theo mốc vidIQ 90.
-  Sửa mô tả Short đã lên lịch hoặc đã đăng: sửa trong Studio, đừng chạy `update_seo` khi tiêu đề trong plan khác tiêu đề thật (sẽ bị ghi đè).
+  Luật mô tả SHORT (Trọng 29/12, thay luật 24/12 viết 2 đến 3 câu): mô tả YouTube của Short CHỈ có hashtag, không một câu chữ, không link.
+  Đúng 1 dòng, khoảng 8 đến 12 hashtag: `#Shorts` + 1 đến 3 thẻ đúng chủ đề của tập + các thẻ tệp khán giả của kênh (tài chính cá nhân,
+  đầu tư, chứng khoán, kinh doanh...). Chỉ dùng thẻ đúng nội dung, không nhồi thẻ lạc đề. Bộ mẫu theo từng nhóm: `scripts/mo-ta-short/2026-12-29.json`.
+  Các file `scripts/*_shorts_plans.py` cũ còn ghép câu chữ + link vào mô tả: đừng chép phần đó cho loạt Short mới.
+  Facebook vẫn theo luật 27/12: không hashtag nào.
+  Sửa mô tả bài đã lên lịch hoặc đã đăng: workflow `yt-mo-ta.yml` (file dạng {id: mô tả}), chỉ đụng mô tả, giữ nguyên tiêu đề và thẻ thật.
+  Đừng chạy `update_seo` khi tiêu đề trong plan khác tiêu đề thật (sẽ bị ghi đè).
   Luật mô tả YouTube (Trọng 16/12, từ 24/12 CHỈ áp dụng cho video dài): viết như đang train cho Gemini bên YouTube hiểu rõ ngữ cảnh để phân phối tới càng nhiều người xem càng tốt (không nhồi từ khoá rời rạc): nêu rõ chủ đề, thực thể/nhân vật, câu chuyện/con số cốt lõi, vấn đề người xem quan tâm, bài học áp dụng và tệp khán giả phù hợp (người mới đầu tư, chứng khoán, crypto, kinh doanh). Với video dài, viết kỹ ngay trong `seo_description` và `seo_takeaways` của kịch bản trước khi chạy `publish_plan.py`.
   Quy trình 3 bước bắt buộc khi viết mô tả video dài:
   (1) **Quét nhu cầu tìm kiếm thật**: dùng `search_web` hoặc gọi YouTube Autocomplete (`https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&hl=vi&gl=VN&q=<từ_khoá>`) để nhặt 5 đến 10 cụm từ/câu hỏi người Việt đang tìm nhiều nhất quanh chủ đề video.
@@ -675,9 +677,8 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   Thẻ 3 lớp (luật 07/12): thẻ riêng chi tiết đứng đầu, rồi lớp chung của mảng, rồi lớp thông dụng (bộ 13 tag xanh).
   MỌI thẻ, kể cả thẻ riêng, phải từ 60 điểm vidIQ; tag đã đo dưới 60 (`WEAK_TAGS` trong publish_plan.py) máy tự loại. Chỉ pick các cụm ngắn 2 đến 4 từ (tối đa 28 ký tự) có lượng tìm kiếm lớn (`warren buffett`, `đầu tư chứng khoán`, `cổ phiếu`, `tâm lý đầu tư`); KHÔNG đưa cụm dài 5+ từ vào ô Tags (dễ dưới 30 điểm vidIQ), các cụm dài chỉ để trong Mô tả.
   Khoảng 12 đến 15 thẻ, tối đa 460 ký tự. Mô tả video dài trên 90 điểm, hashtag từ 80 điểm. `publish_plan.py` tự chèn thêm tối đa 3 cụm `tripled keywords` (xuất hiện ở cả Tiêu đề + Mô tả + Tags) để tối ưu điểm Search và vidIQ.
-  Luật 3 hashtag (Trọng 16/12, áp dụng cho CẢ video dài lẫn Short):
+  Luật 3 hashtag (Trọng 16/12, từ 29/12 CHỈ cho video dài; Short theo "Luật mô tả SHORT" ở trên):
   - **Video dài**: 1 Chủ đề/Thực thể lớn (ưu tiên cụm có trong YouTube Suggest) + 2 Ô chuyên môn sạch (`#taichinhcanhan`, `#dautuchungkhoan`, `#kinhdoanh`, `#tietkiem`, `#dautu`).
-  - **Short**: `#Shorts` + 1 tag siêu rộng để thuật toán đẩy tệp lớn (`#kinhdoanh`, `#dautuchungkhoan`, `#taichinhcanhan`) + 1 tag đúng ngách của tập đó (`#nvidia`, `#warrenbuffett`, `#ai`).
   - **Tránh tag nhiễu / tag tên kênh**: không dùng `#smartpenguininsights`, từ ghép quá hẹp, hoặc tag dễ dính nội dung rác (`#lamgiau`, `#kiemtien`). Sau 7 đến 14 ngày xem lại YouTube Studio (Phạm vi tiếp cận / Reach) để giữ bộ hashtag kéo view thật tốt nhất.
 - Lên lịch, sửa SEO, dời giờ: `social_schedule.py` / `social-schedule.yml` (`post`, `update_seo`, `retime`, `replace`, `now`).
   Đây là việc ĐĂNG BÀI: chỉ làm khi Trọng nhắn rõ giờ đăng.
