@@ -309,9 +309,11 @@ SHOTS = [
     # ===== PHẦN 5: BẪY LẮP RÁP =====
     sc("Việt Nam vẫn là một trong những nền kinh tế năng động", "set_vn_container_port",
        mg=[stamp("NĂNG ĐỘNG", 0.26, 0.18, size=64, color=GREEN), chip("Chăm chỉ nhất thế giới", 0.26, 0.34, at="chăm chỉ", size=46)]),
+    # 29/12 (khung thật): câu "Du lịch bùng nổ." chỉ 3 chữ, cảnh riêng của nó cắt trễ, chớp 0,6 giây sau khi đã đọc xong.
+    # Gộp vào cảnh trước: chip hiện đúng lúc đọc.
     sc("Hàng tỷ đô vốn ngoại vẫn đang đổ vào", "set_vn_rice_field_factory",
-       mg=[chip("Vốn ngoại vẫn đổ vào", 0.26, 0.16, color=GREEN, size=50)]),
-    sc("Du lịch bùng nổ", "set_vn_sidewalk_informal", mg=[chip("Du lịch bùng nổ", 0.26, 0.16, color=GREEN, size=54)]),
+       mg=[chip("Vốn ngoại vẫn đổ vào", 0.26, 0.16, color=GREEN, size=50),
+           chip("Du lịch bùng nổ", 0.26, 0.28, at="Du lịch bùng nổ", color=GREEN, size=50)]),
     bd("Và Nhà nước nhìn rõ những vết nứt này", [M("magnifier")],
        mg=[chip("Cắt bớt thủ tục", 0.36, 0.2, at="cắt bớt thủ tục", color=GREEN, size=48),
            chip("Nâng cấp lưới điện", 0.36, 0.34, at="nâng cấp lưới điện", color=GREEN, size=48),

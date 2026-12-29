@@ -12,3 +12,23 @@ def test_build_subtitles_skips_video_and_splits_chunks():
     assert cues[0]["start"] == 0.0
     assert abs(cues[-1]["end"] - 4.0) < 0.02
     assert all("outro" not in c["text"] for c in cues)
+
+
+def test_noHead_arrow_does_not_push_subtitle_up():
+    """29/12: sợi dây (mũi tên không đầu) ở đáy khung không được đẩy phụ đề lên đè thân nhân vật."""
+    import short_cut as S
+    spec = {"width": 1920, "height": 1080, "shots": [{"start": 0, "dur": 5, "mg": [
+        {"type": "arrow", "a": [0.17, 0.835], "b": [0.85, 0.835], "noHead": True}]}]}
+    assert S.overlay_boxes(spec) == []
+    spec["shots"][0]["mg"][0].pop("noHead")
+    assert len(S.overlay_boxes(spec)) == 1
+
+
+def test_cues_never_overlap_in_time():
+    """29/12 (cảnh 79 "ngGiá cả leo thangng."): câu sau bắt đầu trước khi câu trước hết thì cụm trước phải tắt sớm."""
+    import short_cut as S
+    A = [{"start": 0.0, "end": 3.0, "text": "Một, chi tiêu hằng ngày yếu hơn kỳ vọng."},
+         {"start": 2.6, "end": 5.0, "text": "Giá cả leo thang."}]
+    _txt, placed = S.long_sub_ass(A, {"width": 1920, "height": 1080, "shots": []})
+    for (a0, b0, *_), (a1, *_r) in zip(placed, placed[1:]):
+        assert b0 <= a1 + 1e-9

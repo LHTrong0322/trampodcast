@@ -707,6 +707,10 @@ def overlay_boxes(spec: dict) -> list[dict]:
             elif typ == "timeline":
                 box = (float(m.get("x0", 0.08)) * W - 60, float(m.get("y", 0.12)) * H - 60,
                        float(m.get("x1", 0.72)) * W + 60, float(m.get("y", 0.12)) * H + 60)
+            elif typ == "arrow" and m.get("noHead"):
+                # 29/12 (video kinh tế VN, cảnh đi trên dây): đường kẻ không đầu mũi tên chỉ là nét trang trí (sợi dây, vạch chia),
+                # phụ đề chạy ngang qua nét mảnh vẫn đọc rõ. Né nó thì phụ đề bị đẩy lên đè ngang thân nhân vật: không tính là vật cần né.
+                box = None
             elif typ == "arrow":
                 (ax, ay), (bx, by) = m.get("a", [0, 0]), m.get("b", [0, 0])
                 box = (min(ax, bx) * W - 20, min(ay, by) * H - 20, max(ax, bx) * W + 20, max(ay, by) * H + 20)
@@ -798,12 +802,18 @@ def long_sub_ass(A: list[dict], spec: dict) -> tuple[str, list]:
              sub_style(SUB_MARGIN_V),
              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     placed = []
-    for r in A:
-        for a, b, c in line_cues(float(r["start"]), float(r["end"]), r["text"]):
-            yb, hits = place_cue(c, a, b, boxes, scale)
-            placed.append((a, b, c, yb, hits))
-            # \an2 + \pos: mép dưới phụ đề ở yb, căn giữa ngang, mọi thông số chữ giữ nguyên dòng Sub của Short
-            lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\an2\\pos({LONG_CANVAS_W // 2},{yb:.0f})}}{c}")
+    cues = [q for r in A for q in line_cues(float(r["start"]), float(r["end"]), r["text"])]
+    # 29/12 (video kinh tế VN cảnh 79: "ngGiá cả leo thangng."): mốc câu dò bằng khoảng lặng có lúc cho câu sau bắt đầu trước khi
+    # câu trước hết, 2 cụm in chồng lên nhau. Cụm nào cũng phải tắt trước khi cụm kế tiếp hiện.
+    for i in range(len(cues) - 1):
+        a, b, c = cues[i]
+        if b > cues[i + 1][0]:
+            cues[i] = (a, max(a + 0.05, cues[i + 1][0]), c)
+    for a, b, c in cues:
+        yb, hits = place_cue(c, a, b, boxes, scale)
+        placed.append((a, b, c, yb, hits))
+        # \an2 + \pos: mép dưới phụ đề ở yb, căn giữa ngang, mọi thông số chữ giữ nguyên dòng Sub của Short
+        lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\an2\\pos({LONG_CANVAS_W // 2},{yb:.0f})}}{c}")
     return "\n".join(lines) + "\n", placed
 
 
