@@ -17,6 +17,10 @@ on:
       name:
         description: "tên file trên nhánh tiktok-upload (vd kinh-doanh-nho-2312.mp4)"
         required: true
+      file:
+        description: "tên mp4 cần lấy khi artifact có nhiều video (vd Short của short-cut.yml); trống = file lớn nhất"
+        required: false
+        default: ""
       max_mb:
         description: "dung lượng tối đa (MB), dưới 100"
         required: false
@@ -55,11 +59,14 @@ jobs:
         env:
           NAME: ${{ github.event.inputs.name }}
           MAX_MB: ${{ github.event.inputs.max_mb }}
+          PICK_IN: ${{ github.event.inputs.file }}
         run: |
+          PICK="$(echo "$PICK_IN" | tr -cd 'A-Za-z0-9._-')"
           NAME="$(echo "$NAME" | tr -cd 'A-Za-z0-9._-')"
           case "$NAME" in *.mp4) ;; *) NAME="$NAME.mp4";; esac
           MAX_MB="$(echo "$MAX_MB" | tr -cd '0-9')"; MAX_MB="${MAX_MB:-90}"; [ "$MAX_MB" -ge 99 ] && MAX_MB=95
-          SRC="$(find got -name '*.mp4' -printf '%s %p\n' | sort -n | tail -1 | cut -d' ' -f2-)"
+          if [ -n "$PICK" ]; then SRC="$(find got -name "$PICK" | head -1)"
+          else SRC="$(find got -name '*.mp4' -printf '%s %p\n' | sort -n | tail -1 | cut -d' ' -f2-)"; fi
           [ -n "$SRC" ] || { echo "Không thấy mp4 trong artifact"; exit 1; }
           LIM=$((MAX_MB*1024*1024))
           SIZE=$(stat -c%s "$SRC")
