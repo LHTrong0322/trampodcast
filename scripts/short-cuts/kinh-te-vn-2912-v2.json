@@ -3,7 +3,7 @@
  "layout": "fill",
  "prefix": "kinhte",
  "channel": "smart-penguin-insights",
- "_ghi_chu": "Claude chọn tay 30/12 theo sổ tay bot cố vấn Short + 5 câu hỏi + luật chất lượng hơn số lượng (Trọng 22/12). Video dài run 52491028917 (Trọng duyệt 30/12). Bỏ: đoạn Ngân hàng Nhà nước đi trên dây (câu mở không có số hay nghịch lý, dài trên 80 giây), đoạn bẫy lắp ráp (trùng ý Short 1). Chờ Trọng duyệt Short và bìa, CHƯA đặt lịch.",
+ "_ghi_chu": "Claude chọn tay 30/12 theo sổ tay bot cố vấn Short + 5 câu hỏi + luật chất lượng hơn số lượng (Trọng 22/12). Video dài run 52491028917 (Trọng duyệt 30/12). Bỏ: đoạn Ngân hàng Nhà nước đi trên dây (câu mở không có số hay nghịch lý, dài trên 80 giây), đoạn bẫy lắp ráp (trùng ý Short 1). Chờ Trọng duyệt Short và bìa, CHƯA đặt lịch. 30/12: câu 75 lấy hình từ 06:46 (cảnh người bán hàng rong có 6/10), vì cắt đúng giây bắt đầu câu thì 0,5 giây đầu Short 3 còn dính cảnh trước.",
  "shorts": [
   {
    "slug": "5-do-4-do-nuoc-ngoai",
@@ -54,7 +54,7 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": "L178.0:240",
+    "frame": "L179.0:240",
     "white": "KIẾM 140 TỶ TỪ MỸ",
     "yellow": "TRẢ CHO TRUNG QUỐC",
     "label": "KẸT GIỮA 2 NƯỚC"
@@ -108,11 +108,14 @@
    "part": "",
    "next": "",
    "cover": {
-    "frame": "L473.5:300",
+    "frame": "L474.8:300",
     "white": "1,9 CON MỖI MẸ",
     "yellow": "GIÀ TRƯỚC KHI GIÀU",
     "label": "THẤP NHẤT 65 NĂM"
    }
   }
- ]
+ ],
+ "video_from": {
+  "75": 406.0
+ }
 }
