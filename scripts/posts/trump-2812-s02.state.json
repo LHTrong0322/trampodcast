@@ -1,10 +1,14 @@
 {
  "yt_id": "CzsQlGU0Qug",
  "fb_id": "1196365226220516",
- "comments_done": [],
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
  "fb_caption_clean": true,
  "thumb_late_tries": 0,
  "thumb_late_done": "scripts/posts/thumbs/trump-2812-s02.jpg",
  "tiktok_vidiq_post": "2e837598-a005-48df-b1ac-44e6b3dcf731",
- "tiktok_scheduled_for": "2027-01-04T11:00:00Z"
+ "tiktok_scheduled_for": "2027-01-04T11:00:00Z",
+ "asr_removed": true
 }
