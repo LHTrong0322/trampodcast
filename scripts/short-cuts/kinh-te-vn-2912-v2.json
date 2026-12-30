@@ -9,46 +9,110 @@
    "slug": "5-do-4-do-nuoc-ngoai",
    "title": "5 ĐÔ XUẤT KHẨU\\N4 ĐÔ CỦA NƯỚC NGOÀI",
    "hook_type": "so_nguoc_doi",
-   "lines": [[12, 14], [20, 26]],
+   "lines": [
+    [
+     12,
+     14
+    ],
+    [
+     20,
+     26
+    ]
+   ],
    "payoff": "Chừng nào doanh nghiệp Việt chưa tự làm ra hàng công nghệ cao, mình vẫn đứng ở khâu được trả rẻ nhất.",
    "why": "Mở bằng con số ngược đời 4 trên 5 đô, có Samsung 1/7 xuất khẩu, cốc nước chanh 10 nghìn ai cũng hiểu, khép bằng câu chốt.",
    "part": "",
    "next": "",
-   "cover": {"frame": 3, "white": "MADE IN VIETNAM", "yellow": "4/5 LÀ NƯỚC NGOÀI", "label": "CỐC CHANH 10K"}
+   "cover": {
+    "frame": "L134.0:480",
+    "white": "MADE IN VIETNAM",
+    "yellow": "4/5 LÀ NƯỚC NGOÀI",
+    "label": "CỐC CHANH 10K"
+   }
   },
   {
    "slug": "kiem-140-ty-tra-trung-quoc",
    "title": "KIẾM 140 TỶ TỪ MỸ\\NTRẢ CHO TRUNG QUỐC",
    "hook_type": "so_nguoc_doi",
-   "lines": [[28, 28], [30, 34], [40, 44]],
+   "lines": [
+    [
+     28,
+     28
+    ],
+    [
+     30,
+     34
+    ],
+    [
+     40,
+     44
+    ]
+   ],
    "story": true,
    "payoff": "Làm người đứng giữa hai đối thủ, mình khó tự cầm lái tương lai của chính mình.",
    "why": "Nghịch lý 140 tỷ vào cửa trước, ra cửa sau, rồi cái giá của việc kẹt giữa Mỹ và Trung Quốc, có đàm phán thuế cuối 2026.",
    "part": "",
    "next": "",
-   "cover": {"frame": 2, "white": "KIẾM 140 TỶ TỪ MỸ", "yellow": "TRẢ CHO TRUNG QUỐC", "label": "KẸT GIỮA 2 NƯỚC"}
+   "cover": {
+    "frame": "L178.0:240",
+    "white": "KIẾM 140 TỶ TỪ MỸ",
+    "yellow": "TRẢ CHO TRUNG QUỐC",
+    "label": "KẸT GIỮA 2 NƯỚC"
+   }
   },
   {
    "slug": "6-tren-10-khong-hop-dong",
    "title": "6/10 NGƯỜI VIỆT ĐI LÀM\\NKHÔNG CÓ HỢP ĐỒNG",
    "hook_type": "so_nguoc_doi",
-   "lines": [[75, 75], [82, 85], [113, 114]],
+   "lines": [
+    [
+     75,
+     75
+    ],
+    [
+     82,
+     85
+    ],
+    [
+     113,
+     114
+    ]
+   ],
    "payoff": "Không ai trải lưới cho bạn thì bạn tự trải: quỹ dự phòng 3 đến 6 tháng chi tiêu và bảo hiểm xã hội tự nguyện.",
    "why": "Con số chạm đời sống (6 trên 10 người), Cánh cụt hỏi phi chính thức là gì, rồi việc cụ thể người xem làm được ngay.",
    "part": "",
    "next": "",
-   "cover": {"frame": 2, "white": "6/10 NGƯỜI ĐI LÀM", "yellow": "KHÔNG HỢP ĐỒNG", "label": "ỐM LÀ MẤT TIỀN"}
+   "cover": {
+    "frame": "L409.5:240",
+    "white": "6/10 NGƯỜI ĐI LÀM",
+    "yellow": "KHÔNG HỢP ĐỒNG",
+    "label": "ỐM LÀ MẤT TIỀN"
+   }
   },
   {
    "slug": "gia-truoc-khi-giau",
    "title": "VIỆT NAM ĐANG GIÀ\\NTRƯỚC KHI KỊP GIÀU",
    "hook_type": "so_nguoc_doi",
-   "lines": [[89, 93], [118, 119]],
+   "lines": [
+    [
+     89,
+     93
+    ],
+    [
+     118,
+     119
+    ]
+   ],
    "payoff": "Đồng tiền bạn cho đi làm từ hôm nay chính là khoản lương hưu thứ hai bạn tự trả cho mình.",
    "why": "Mức sinh 1,9 con thấp nhất 65 năm, so với Trung Quốc giàu trước khi già, rồi kéo về lương hưu của chính người xem.",
    "part": "",
    "next": "",
-   "cover": {"frame": 2, "white": "1,9 CON MỖI MẸ", "yellow": "GIÀ TRƯỚC KHI GIÀU", "label": "THẤP NHẤT 65 NĂM"}
+   "cover": {
+    "frame": "L473.5:300",
+    "white": "1,9 CON MỖI MẸ",
+    "yellow": "GIÀ TRƯỚC KHI GIÀU",
+    "label": "THẤP NHẤT 65 NĂM"
+   }
   }
  ]
 }
