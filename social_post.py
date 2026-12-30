@@ -27,6 +27,11 @@ def fetch_release(tag: str, out: Path, artifact: dict | None = None, release: st
     if artifact:   # 12/12: video dựng bằng workflow lab (vd hybrid-brand-render) chỉ nằm ở Artifacts, không có Release: lấy thẳng từ run
         subprocess.run(["gh", "run", "download", str(artifact["run_id"]), "-R", repo, "-n", artifact["name"], "-D", str(out)], check=True)
         mp4 = sorted(out.rglob("*.mp4"))
+        if file:   # 30/12: Short cắt sẵn chỉ nằm ở Artifacts của short-cut.yml (repo công khai, không dùng Release): plan ghi "artifact" + "file"
+            hit = [p for p in mp4 if p.name == file]
+            if not hit:
+                raise RuntimeError(f"Artifact {artifact['name']} của run {artifact['run_id']} không có {file}")
+            return {"long": None, "thumb": None, "seo": {}, **{f"short{i}": hit[0] for i in range(1, 6)}}
         if not mp4:
             raise RuntimeError(f"Artifact {artifact['name']} của run {artifact['run_id']} không có file mp4")
         return {"long": mp4[0], "thumb": None, "seo": {}, **{f"short{i}": None for i in range(1, 6)}}
