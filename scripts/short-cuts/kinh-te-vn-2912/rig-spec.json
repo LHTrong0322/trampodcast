@@ -1,0 +1,5036 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "music_seed": 67,
+ "music_level": 0.6,
+ "duration": 676.39,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 5.43,
+   "kind": "scene",
+   "line": "Cứ 5 đô hàng Made in Vietnam rời cảng, thì có đến 4 đô chảy về túi các doanh nghiệp nước ngoài.",
+   "set": "assets/kit/sets_wide/set_vn_container_port.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 5,
+     "x": 0.2,
+     "y": 0.26,
+     "dur": 1.2,
+     "suffix": " đô",
+     "label": "hàng rời cảng",
+     "panel": true,
+     "size": 90,
+     "t": 0.3
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 4,
+     "x": 0.2,
+     "y": 0.58,
+     "dur": 1.2,
+     "suffix": " đô",
+     "label": "về túi doanh nghiệp nước ngoài",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 2.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 5.43,
+   "dur": 5.09,
+   "kind": "scene",
+   "line": "Nghe lạ thật, vì ai cũng nói Việt Nam đang trở thành con rồng châu á tiếp theo.",
+   "set": "assets/kit/sets_wide/set_vn_container_port.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.954,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.83
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Con rồng châu Á tiếp theo?",
+     "x": 0.3,
+     "y": 0.2,
+     "size": 52,
+     "t": 8.52
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 10.52,
+   "dur": 6.18,
+   "kind": "board",
+   "line": "Năm 2025, kinh tế tăng 8%, trong lúc nhiều nước lớn chật vật mới được 2 đến 3%.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_up.png",
+     "x": 0.809,
+     "y": 1.014,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 2.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 8,
+     "x": 0.3,
+     "y": 0.38,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "Việt Nam 2025",
+     "panel": true,
+     "size": 120,
+     "color": "#2E9D5B",
+     "t": 12.62
+    },
+    {
+     "type": "counter",
+     "from": 2,
+     "to": 3,
+     "x": 0.56,
+     "y": 0.38,
+     "dur": 1.2,
+     "suffix": "%",
+     "prefix": "2 đến ",
+     "label": "nhiều nước lớn",
+     "panel": true,
+     "size": 80,
+     "t": 15.1
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 16.7,
+   "dur": 5.02,
+   "kind": "board",
+   "line": "10 tháng đầu 2026, xuất nhập khẩu vượt 1.000 tỷ đô.",
+   "chars": [
+    {
+     "src": "assets/mascot/money.png",
+     "x": 0.866,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/money_mouth.png",
+     "seed": 3.29
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1000,
+     "x": 0.4,
+     "y": 0.4,
+     "dur": 1.2,
+     "suffix": " tỷ đô",
+     "label": "xuất nhập khẩu 10 tháng 2026",
+     "panel": true,
+     "size": 110,
+     "color": "#2E9D5B",
+     "t": 20.12
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 21.72,
+   "dur": 7.3,
+   "kind": "board",
+   "line": "Nhưng tăng trưởng giống dòng nước chảy qua nhà: nó cho biết nước chảy mạnh cỡ nào, chứ không cho biết bao nhiêu nước ở lại trong lu.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_water_jar_lu.png",
+     "x": 0.34,
+     "y": 0.56,
+     "h": 0.72
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nước chảy mạnh cỡ nào",
+     "x": 0.76,
+     "y": 0.3,
+     "size": 44,
+     "t": 22.02
+    },
+    {
+     "type": "chip",
+     "text": "Bao nhiêu nước ở lại trong lu?",
+     "x": 0.76,
+     "y": 0.46,
+     "color": "#D64545",
+     "size": 44,
+     "t": 26.82
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 29.02,
+   "dur": 9.18,
+   "kind": "board",
+   "line": "Hết video này, bạn sẽ thấy 5 vết nứt nằm dưới cú bùng nổ ấy, và vì sao 5 năm tới mới là bài kiểm tra thật, cho cả đất nước lẫn túi tiền của chính bạn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_cracked_growth.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "5 VẾT NỨT",
+     "x": 0.74,
+     "y": 0.26,
+     "size": 74,
+     "color": "#D64545",
+     "t": 29.32
+    },
+    {
+     "type": "chip",
+     "text": "Bài kiểm tra 5 năm tới",
+     "x": 0.74,
+     "y": 0.46,
+     "size": 46,
+     "t": 35.16
+    },
+    {
+     "type": "chip",
+     "text": "Túi tiền của chính bạn",
+     "x": 0.74,
+     "y": 0.58,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 36.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 38.2,
+   "dur": 3.62,
+   "kind": "video",
+   "line": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "video": "assets/brand/intro-phu-thuy-B-16x9.mp4"
+  },
+  {
+   "start": 41.82,
+   "dur": 4.22,
+   "kind": "board",
+   "line": "Và vết nứt đầu tiên đang nằm ngay trong túi quần của bạn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_smartphone.png",
+     "x": 0.4,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "VẾT NỨT 1",
+     "x": 0.72,
+     "y": 0.36,
+     "size": 70,
+     "color": "#D64545",
+     "t": 42.12
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 46.04,
+   "dur": 5.92,
+   "kind": "scene",
+   "line": "Nếu bạn đang cầm một chiếc điện thoại Samsung, rất có thể nó vừa đi ra từ một nhà máy ở Bắc Ninh hoặc Thái Nguyên.",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 6.94
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Samsung",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 56,
+     "t": 46.34
+    },
+    {
+     "type": "pin",
+     "title": "Bắc Ninh, Thái Nguyên",
+     "x": 0.27,
+     "y": 0.44,
+     "sub": "nhà máy điện thoại",
+     "t": 50.34
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 51.96,
+   "dur": 5.72,
+   "kind": "board",
+   "line": "Thấy dòng chữ Made in Vietnam, ai cũng dễ nghĩ: công ty Việt làm ra, tiền lời sẽ dùng để xây dựng đất nước.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_smartphone.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.5
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.44,
+     "y": 0.4,
+     "h": 0.22
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Made in Vietnam",
+     "x": 0.7,
+     "y": 0.22,
+     "size": 54,
+     "t": 52.26
+    },
+    {
+     "type": "chip",
+     "text": "Công ty Việt làm ra?",
+     "x": 0.7,
+     "y": 0.36,
+     "size": 48,
+     "t": 54.76
+    },
+    {
+     "type": "chip",
+     "text": "Tiền lời xây đất nước?",
+     "x": 0.7,
+     "y": 0.48,
+     "size": 48,
+     "t": 55.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 57.68,
+   "dur": 1.16,
+   "kind": "board",
+   "line": "Không phải vậy.",
+   "chars": [
+    {
+     "src": "assets/mascot/warn.png",
+     "x": 0.841,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 8.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG PHẢI VẬY",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 86,
+     "color": "#D64545",
+     "t": 57.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 58.84,
+   "dur": 7.11,
+   "kind": "board",
+   "line": "Năm 2026, doanh nghiệp có vốn nước ngoài, gọi tắt là FDI, chiếm khoảng 80% giá trị hàng xuất khẩu.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 9.13
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "FDI = vốn nước ngoài",
+     "x": 0.36,
+     "y": 0.2,
+     "size": 50,
+     "t": 61.92
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 80,
+     "x": 0.36,
+     "y": 0.48,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "giá trị hàng xuất khẩu",
+     "panel": true,
+     "size": 130,
+     "color": "#D64545",
+     "t": 63.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 65.95,
+   "dur": 6.82,
+   "kind": "scene",
+   "line": "Cứ 5 đô hàng rời cảng, thì có đến 4 đô mang tên một công ty Hàn Quốc, Singapore, Nhật Bản hay Trung Quốc.",
+   "set": "assets/kit/sets_wide/set_vn_container_port.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 4,
+     "x": 0.27,
+     "y": 0.22,
+     "dur": 1.2,
+     "suffix": "/5 đô",
+     "label": "mang tên công ty nước ngoài",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 68.34
+    },
+    {
+     "type": "chip",
+     "text": "Hàn Quốc",
+     "x": 0.2,
+     "y": 0.5,
+     "size": 44,
+     "t": 69.88
+    },
+    {
+     "type": "chip",
+     "text": "Singapore",
+     "x": 0.36,
+     "y": 0.5,
+     "size": 44,
+     "t": 70.68
+    },
+    {
+     "type": "chip",
+     "text": "Nhật Bản",
+     "x": 0.2,
+     "y": 0.62,
+     "size": 44,
+     "t": 71.17
+    },
+    {
+     "type": "chip",
+     "text": "Trung Quốc",
+     "x": 0.36,
+     "y": 0.62,
+     "size": 44,
+     "t": 71.17
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 72.77,
+   "dur": 5.27,
+   "kind": "board",
+   "line": "Riêng Samsung, mấy năm gần đây, đã gánh khoảng 14 đến 15% xuất khẩu cả nước.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_smartphone.png",
+     "x": 0.22,
+     "y": 0.58,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Samsung",
+     "x": 0.56,
+     "y": 0.2,
+     "size": 56,
+     "t": 73.07
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 15,
+     "x": 0.56,
+     "y": 0.46,
+     "dur": 1.2,
+     "prefix": "14 đến ",
+     "suffix": "%",
+     "label": "xuất khẩu cả nước",
+     "panel": true,
+     "size": 96,
+     "t": 75.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 78.04,
+   "dur": 5.16,
+   "kind": "board",
+   "line": "Một công ty, gần một phần bảy xuất khẩu của một quốc gia hơn 100 triệu dân.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.24,
+     "y": 0.42,
+     "h": 0.24
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "1/7",
+     "x": 0.56,
+     "y": 0.3,
+     "size": 130,
+     "color": "#D64545",
+     "t": 78.34
+    },
+    {
+     "type": "chip",
+     "text": "Hơn 100 triệu dân",
+     "x": 0.56,
+     "y": 0.56,
+     "size": 48,
+     "t": 81.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 83.2,
+   "dur": 2.58,
+   "kind": "scene",
+   "line": "Vậy là mình đang cho thuê nhà máy hả anh?",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.954,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 12.05
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mình cho thuê nhà máy hả anh?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 83.5
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 85.78,
+   "dur": 6.85,
+   "kind": "board",
+   "line": "Gần đúng. Giống như nhà mình cho bạn mượn sân, mình ngồi phụ ráp đồ chơi, nhưng bộ đồ chơi là của bạn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_toy_robot_kit.png",
+     "x": 0.34,
+     "y": 0.56,
+     "h": 0.68
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mượn sân nhà mình",
+     "x": 0.74,
+     "y": 0.24,
+     "size": 46,
+     "t": 88.54
+    },
+    {
+     "type": "chip",
+     "text": "Ráp đồ chơi của bạn",
+     "x": 0.74,
+     "y": 0.38,
+     "size": 46,
+     "t": 90.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 92.63,
+   "dur": 3.63,
+   "kind": "board",
+   "line": "Ráp xong, bạn ôm về nhà, còn mình được vài xu tiền công.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 13.51
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bạn ôm đồ chơi về",
+     "x": 0.34,
+     "y": 0.26,
+     "size": 50,
+     "t": 92.93
+    },
+    {
+     "type": "chip",
+     "text": "Mình: vài xu tiền công",
+     "x": 0.34,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 50,
+     "t": 94.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 96.26,
+   "dur": 5.56,
+   "kind": "scene",
+   "line": "Phải công bằng: những nhà máy ấy đã đưa rất nhiều người rời ruộng đồng, có đồng lương đều mỗi tháng.",
+   "set": "assets/kit/sets_wide/set_vn_rice_field_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 14.24
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Rời ruộng đồng",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 50,
+     "t": 99.16
+    },
+    {
+     "type": "chip",
+     "text": "Lương đều mỗi tháng",
+     "x": 0.26,
+     "y": 0.28,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 100.22
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 101.82,
+   "dur": 2.26,
+   "kind": "scene",
+   "line": "Đó là thật, và là điều tốt.",
+   "set": "assets/kit/sets_wide/set_vn_rice_field_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.7,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 14.97
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "ĐIỀU TỐT",
+     "x": 0.26,
+     "y": 0.24,
+     "size": 70,
+     "color": "#2E9D5B",
+     "t": 102.12
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 104.08,
+   "dur": 6.1,
+   "kind": "board",
+   "line": "Nhưng nhìn kỹ chiếc điện thoại: chỉ khoảng 10 đến 20% giá trị của nó được tạo ra ở Việt Nam.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_smartphone.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 20,
+     "x": 0.56,
+     "y": 0.4,
+     "dur": 1.2,
+     "prefix": "10 đến ",
+     "suffix": "%",
+     "label": "giá trị làm ra ở Việt Nam",
+     "panel": true,
+     "size": 96,
+     "color": "#D64545",
+     "t": 106.58
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 110.18,
+   "dur": 6.02,
+   "kind": "board",
+   "line": "80 đến 90% còn lại là công nghệ, thiết kế, bản quyền và phần lời béo nhất.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_smartphone.png",
+     "x": 0.2,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 90,
+     "x": 0.5,
+     "y": 0.26,
+     "dur": 1.2,
+     "prefix": "80 đến ",
+     "suffix": "%",
+     "label": "bay ra nước ngoài",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 110.48
+    },
+    {
+     "type": "chip",
+     "text": "Công nghệ, thiết kế, bản quyền",
+     "x": 0.52,
+     "y": 0.5,
+     "size": 44,
+     "t": 112.26
+    },
+    {
+     "type": "chip",
+     "text": "Phần lời béo nhất",
+     "x": 0.52,
+     "y": 0.62,
+     "color": "#D64545",
+     "size": 48,
+     "t": 114.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 116.2,
+   "dur": 2.9,
+   "kind": "board",
+   "line": "Phần đó bay về Seoul, Tokyo, Thâm Quyến.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_smartphone.png",
+     "x": 0.16,
+     "y": 0.58,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "arrow",
+     "a": [
+      0.25,
+      0.5
+     ],
+     "b": [
+      0.55,
+      0.36
+     ],
+     "dur": 0.8,
+     "bend": -0.2,
+     "t": 116.5
+    },
+    {
+     "type": "pin",
+     "title": "Seoul",
+     "x": 0.56,
+     "y": 0.24,
+     "t": 117.29
+    },
+    {
+     "type": "arrow",
+     "a": [
+      0.25,
+      0.56
+     ],
+     "b": [
+      0.73,
+      0.52
+     ],
+     "dur": 0.8,
+     "bend": -0.1,
+     "t": 117.65
+    },
+    {
+     "type": "pin",
+     "title": "Tokyo",
+     "x": 0.74,
+     "y": 0.4,
+     "t": 117.65
+    },
+    {
+     "type": "arrow",
+     "a": [
+      0.25,
+      0.62
+     ],
+     "b": [
+      0.59,
+      0.74
+     ],
+     "dur": 0.8,
+     "t": 117.65
+    },
+    {
+     "type": "pin",
+     "title": "Thâm Quyến",
+     "x": 0.6,
+     "y": 0.62,
+     "t": 117.65
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 119.1,
+   "dur": 2.73,
+   "kind": "board",
+   "line": "Giá trị tạo ra ở mình là sao ạ?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 17.89
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giá trị tạo ra ở mình là sao?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 119.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 121.83,
+   "dur": 5.51,
+   "kind": "board",
+   "line": "Giống bán cốc nước chanh 10 nghìn: chanh, đường, cốc đều phải đi mua, mất 8 nghìn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_lemonade_cup.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10,
+     "x": 0.7,
+     "y": 0.2,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "giá cốc nước chanh",
+     "panel": true,
+     "size": 70,
+     "t": 122.13
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 8,
+     "x": 0.7,
+     "y": 0.48,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "chanh, đường, cốc phải mua",
+     "panel": true,
+     "size": 70,
+     "color": "#D64545",
+     "t": 125.74
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 127.34,
+   "dur": 3.25,
+   "kind": "board",
+   "line": "Phần mình thật sự làm ra chỉ là 2 nghìn còn lại.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_lemonade_cup.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2,
+     "x": 0.7,
+     "y": 0.36,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "phần mình làm ra",
+     "panel": true,
+     "size": 110,
+     "color": "#2E9D5B",
+     "t": 128.99
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 130.59,
+   "dur": 5.51,
+   "kind": "scene",
+   "line": "Chừng nào doanh nghiệp Việt chưa tự làm ra hàng công nghệ cao, mình vẫn đứng ở khâu được trả rẻ nhất của cả dây chuyền.",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 20.08
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Khâu được trả rẻ nhất",
+     "x": 0.27,
+     "y": 0.18,
+     "color": "#D64545",
+     "size": 50,
+     "t": 134.5
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 136.1,
+   "dur": 8.26,
+   "kind": "board",
+   "line": "Mà muốn lắp, trước hết phải có linh kiện. Vậy linh kiện ấy từ đâu tới? Câu trả lời mới là chỗ trớ trêu nhất.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_component_crate.png",
+     "x": 0.38,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Linh kiện từ đâu tới?",
+     "x": 0.74,
+     "y": 0.3,
+     "size": 48,
+     "t": 140.02
+    },
+    {
+     "type": "stamp",
+     "text": "TRỚ TRÊU",
+     "x": 0.74,
+     "y": 0.5,
+     "size": 60,
+     "color": "#D64545",
+     "t": 142.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 144.36,
+   "dur": 7.24,
+   "kind": "board",
+   "line": "Trong 10 tháng, Việt Nam kiếm từ Mỹ 140 tỷ đô thặng dư, rồi trả lại gần trọn số đó cho Trung Quốc.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.3,
+     "y": 0.66,
+     "h": 0.26
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.7,
+     "y": 0.66,
+     "h": 0.26
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 140,
+     "x": 0.36,
+     "y": 0.4,
+     "dur": 1.2,
+     "prefix": "+",
+     "suffix": " tỷ đô",
+     "label": "kiếm từ Mỹ",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 146.66
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 135,
+     "x": 0.64,
+     "y": 0.4,
+     "dur": 1.2,
+     "prefix": "-",
+     "suffix": " tỷ đô",
+     "label": "trả lại Trung Quốc",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 148.88
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 151.6,
+   "dur": 7.5,
+   "kind": "scene",
+   "line": "Ai cũng gọi Việt Nam là người thắng lớn của China Plus One, tức chiến lược các công ty dời bớt nhà máy khỏi Trung Quốc để né chiến tranh thương mại.",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "China Plus One",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 56,
+     "t": 153.68
+    },
+    {
+     "type": "chip",
+     "text": "Dời nhà máy khỏi Trung Quốc",
+     "x": 0.27,
+     "y": 0.3,
+     "size": 46,
+     "t": 155.9
+    },
+    {
+     "type": "chip",
+     "text": "Né chiến tranh thương mại",
+     "x": 0.27,
+     "y": 0.42,
+     "size": 46,
+     "t": 157.5
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 159.1,
+   "dur": 3.9,
+   "kind": "board",
+   "line": "Nhưng trớ trêu ở chỗ: Việt Nam không thay thế được Trung Quốc.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.3,
+     "y": 0.4,
+     "h": 0.24
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.7,
+     "y": 0.4,
+     "h": 0.24
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG THAY THẾ ĐƯỢC",
+     "x": 0.5,
+     "y": 0.66,
+     "size": 58,
+     "color": "#D64545",
+     "t": 161.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 163.0,
+   "dur": 3.44,
+   "kind": "board",
+   "line": "Việt Nam cần linh kiện từ Trung Quốc thì máy mới chạy được.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_component_crate.png",
+     "x": 0.34,
+     "y": 0.56,
+     "h": 0.56
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.72,
+     "y": 0.42,
+     "h": 0.2
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "VẾT NỨT 2",
+     "x": 0.72,
+     "y": 0.18,
+     "size": 60,
+     "color": "#D64545",
+     "t": 163.3
+    },
+    {
+     "type": "chip",
+     "text": "Có linh kiện, máy mới chạy",
+     "x": 0.72,
+     "y": 0.64,
+     "size": 44,
+     "t": 164.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 166.44,
+   "dur": 6.38,
+   "kind": "board",
+   "line": "Chỉ trong 9 tháng đầu 2026, mình nhập 187 tỷ đô hàng từ Trung Quốc.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_component_crate.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.46
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.72,
+     "y": 0.22,
+     "h": 0.14
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 187,
+     "x": 0.6,
+     "y": 0.48,
+     "dur": 1.2,
+     "suffix": " tỷ đô",
+     "label": "nhập từ Trung Quốc, 9 tháng 2026",
+     "panel": true,
+     "size": 100,
+     "color": "#D64545",
+     "t": 169.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 172.82,
+   "dur": 7.22,
+   "kind": "board",
+   "line": "Cả 10 tháng, mình xuất siêu sang Mỹ 140 tỷ đô, rồi nhập siêu từ Trung Quốc gần 135 tỷ đô.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.36,
+     "y": 0.24,
+     "h": 0.22
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.64,
+     "y": 0.24,
+     "h": 0.22
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 140,
+     "x": 0.36,
+     "y": 0.5,
+     "dur": 1.2,
+     "prefix": "+",
+     "suffix": " tỷ",
+     "label": "xuất siêu sang Mỹ",
+     "panel": true,
+     "size": 86,
+     "color": "#2E9D5B",
+     "t": 175.24
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 135,
+     "x": 0.64,
+     "y": 0.5,
+     "dur": 1.2,
+     "prefix": "-",
+     "suffix": " tỷ",
+     "label": "nhập siêu từ Trung Quốc",
+     "panel": true,
+     "size": 86,
+     "color": "#D64545",
+     "t": 178.24
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 180.04,
+   "dur": 7.49,
+   "kind": "board",
+   "line": "Hai con số gần như soi gương nhau: tiền vào cửa trước, lại ra cửa sau, chảy sang Trung Quốc để mua linh kiện.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 25.92
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tiền vào cửa trước",
+     "x": 0.36,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "size": 52,
+     "t": 183.12
+    },
+    {
+     "type": "arrow",
+     "a": [
+      0.36,
+      0.34
+     ],
+     "b": [
+      0.36,
+      0.48
+     ],
+     "dur": 0.8,
+     "t": 180.34
+    },
+    {
+     "type": "chip",
+     "text": "Ra cửa sau",
+     "x": 0.36,
+     "y": 0.56,
+     "color": "#D64545",
+     "size": 52,
+     "t": 184.28
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 187.53,
+   "dur": 1.95,
+   "kind": "board",
+   "line": "Xuất siêu là gì ạ?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 26.65
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Xuất siêu là gì ạ?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 187.83
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 189.48,
+   "dur": 4.42,
+   "kind": "board",
+   "line": "Là mình bán đồ cho bạn nhiều hơn mua đồ của bạn, nên heo đất của mình đầy lên.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_piggy_bank.png",
+     "x": 0.4,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bán nhiều hơn mua",
+     "x": 0.76,
+     "y": 0.26,
+     "size": 48,
+     "t": 189.78
+    },
+    {
+     "type": "stamp",
+     "text": "HEO ĐẦY",
+     "x": 0.76,
+     "y": 0.44,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 192.3
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 193.9,
+   "dur": 4.4,
+   "kind": "board",
+   "line": "Nhập siêu thì ngược lại: mua nhiều hơn bán, heo đất vơi đi.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_piggy_bank.png",
+     "x": 0.4,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mua nhiều hơn bán",
+     "x": 0.76,
+     "y": 0.26,
+     "size": 48,
+     "t": 194.2
+    },
+    {
+     "type": "stamp",
+     "text": "HEO VƠI",
+     "x": 0.76,
+     "y": 0.44,
+     "size": 64,
+     "color": "#D64545",
+     "t": 196.7
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 198.3,
+   "dur": 8.98,
+   "kind": "scene",
+   "line": "Hình dung một chuyến hàng: linh kiện, nguyên liệu, máy móc rời Trung Quốc, qua biên giới vào Việt Nam, thành sản phẩm trong nhà máy, rồi lên tàu sang Mỹ.",
+   "set": "assets/kit/sets_wide/set_vn_border_trucks.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Linh kiện rời Trung Quốc",
+     "x": 0.27,
+     "y": 0.12,
+     "size": 44,
+     "t": 201.89
+    },
+    {
+     "type": "chip",
+     "text": "Qua biên giới",
+     "x": 0.27,
+     "y": 0.23,
+     "size": 44,
+     "t": 202.46
+    },
+    {
+     "type": "chip",
+     "text": "Vào nhà máy",
+     "x": 0.27,
+     "y": 0.34,
+     "size": 44,
+     "t": 204.63
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 207.28,
+   "dur": 4.06,
+   "kind": "scene",
+   "line": "Giới kinh tế gọi đây là nền kinh tế trung chuyển, connector economy.",
+   "set": "assets/kit/sets_wide/set_vn_container_port.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lên tàu sang Mỹ",
+     "x": 0.27,
+     "y": 0.16,
+     "size": 48,
+     "t": 207.58
+    },
+    {
+     "type": "stamp",
+     "text": "CONNECTOR ECONOMY",
+     "x": 0.3,
+     "y": 0.32,
+     "size": 54,
+     "color": "#1C1A2E",
+     "t": 209.74
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 211.34,
+   "dur": 4.0,
+   "kind": "board",
+   "line": "Nguy ở đâu? Ở chỗ mình đứng kẹt giữa hai siêu cường.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.22,
+     "y": 0.42,
+     "h": 0.28
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.78,
+     "y": 0.42,
+     "h": 0.28
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "?",
+     "x": 0.5,
+     "y": 0.26,
+     "size": 120,
+     "color": "#1C1A2E",
+     "t": 211.64
+    },
+    {
+     "type": "chip",
+     "text": "Kẹt giữa 2 siêu cường",
+     "x": 0.5,
+     "y": 0.6,
+     "color": "#D64545",
+     "size": 50,
+     "t": 213.74
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 215.34,
+   "dur": 3.9,
+   "kind": "scene",
+   "line": "Trung Quốc chậm lại hay siết linh kiện, nhà máy lập tức ngừng hoạt động.",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 31.03
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Siết linh kiện",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 50,
+     "t": 215.64
+    },
+    {
+     "type": "stamp",
+     "text": "NGỪNG MÁY",
+     "x": 0.27,
+     "y": 0.32,
+     "size": 64,
+     "color": "#D64545",
+     "t": 217.64
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 215.34,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 218.33,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 218.73,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 219.24,
+   "dur": 8.34,
+   "kind": "board",
+   "line": "Còn Mỹ đã bắt đầu nhìn ra nhiều món hàng Việt thực chất là linh kiện Trung Quốc khoác áo mới, và thuế quan chĩa thẳng vào mình.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_component_crate.png",
+     "x": 0.24,
+     "y": 0.6,
+     "h": 0.4
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.74,
+     "y": 0.24,
+     "h": 0.16
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Linh kiện Trung Quốc khoác áo mới",
+     "x": 0.6,
+     "y": 0.44,
+     "size": 40,
+     "t": 223.93
+    },
+    {
+     "type": "stamp",
+     "text": "THUẾ QUAN",
+     "x": 0.6,
+     "y": 0.62,
+     "size": 60,
+     "color": "#D64545",
+     "t": 225.22
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 227.58,
+   "dur": 8.36,
+   "kind": "board",
+   "line": "Cuối 2026, Việt Nam phải ngồi đàm phán rất vất vả, chấp nhận giảm thuế cho hàng công nghiệp Mỹ, chỉ để giữ cánh cửa vào thị trường tiêu dùng Mỹ.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.3,
+     "y": 0.36,
+     "h": 0.28
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.7,
+     "y": 0.36,
+     "h": 0.28
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giảm thuế cho hàng Mỹ",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 48,
+     "t": 231.8
+    },
+    {
+     "type": "chip",
+     "text": "Giữ cửa vào thị trường Mỹ",
+     "x": 0.5,
+     "y": 0.72,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 233.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 235.94,
+   "dur": 4.68,
+   "kind": "board",
+   "line": "Làm người đứng giữa hai đối thủ, mình khó tự cầm lái tương lai của chính mình.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.2,
+     "y": 0.38,
+     "h": 0.24
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.26
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.8,
+     "y": 0.38,
+     "h": 0.24
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Khó tự cầm lái tương lai",
+     "x": 0.5,
+     "y": 0.66,
+     "color": "#D64545",
+     "size": 48,
+     "t": 238.54
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 240.62,
+   "dur": 2.92,
+   "kind": "scene",
+   "line": "Nhưng nhà máy và bến cảng mới là phần nổi.",
+   "set": "assets/kit/sets_wide/set_vn_container_port.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Phần nổi",
+     "x": 0.26,
+     "y": 0.18,
+     "size": 56,
+     "t": 240.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 243.54,
+   "dur": 3.22,
+   "kind": "scene",
+   "line": "Phần chìm đáng lo hơn nằm trong két ngân hàng.",
+   "set": "assets/kit/sets_wide/set_vn_bank_vault.jpg",
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "VẾT NỨT 3",
+     "x": 0.26,
+     "y": 0.2,
+     "size": 64,
+     "color": "#D64545",
+     "t": 243.84
+    },
+    {
+     "type": "chip",
+     "text": "Két ngân hàng",
+     "x": 0.26,
+     "y": 0.38,
+     "size": 48,
+     "t": 245.16
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 246.76,
+   "dur": 5.04,
+   "kind": "scene",
+   "line": "Muốn tăng 7 đến 8% mỗi năm, một nền kinh tế phải có rất, rất nhiều tiền.",
+   "set": "assets/kit/sets_wide/set_vn_highway_construction.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 8,
+     "x": 0.26,
+     "y": 0.24,
+     "dur": 1.2,
+     "prefix": "7 đến ",
+     "suffix": "%/năm",
+     "label": "muốn tăng trưởng",
+     "panel": true,
+     "size": 70,
+     "t": 247.06
+    },
+    {
+     "type": "chip",
+     "text": "Cần rất, rất nhiều tiền",
+     "x": 0.27,
+     "y": 0.48,
+     "color": "#D64545",
+     "size": 46,
+     "t": 250.2
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 251.8,
+   "dur": 4.42,
+   "kind": "scene",
+   "line": "Tiền làm cao tốc, nhà máy điện, chung cư, tiền mở công ty mới.",
+   "set": "assets/kit/sets_wide/set_vn_highway_construction.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cao tốc",
+     "x": 0.2,
+     "y": 0.14,
+     "size": 46,
+     "t": 252.36
+    },
+    {
+     "type": "chip",
+     "text": "Nhà máy điện",
+     "x": 0.36,
+     "y": 0.14,
+     "size": 46,
+     "t": 253.14
+    },
+    {
+     "type": "chip",
+     "text": "Chung cư",
+     "x": 0.2,
+     "y": 0.26,
+     "size": 46,
+     "t": 254.04
+    },
+    {
+     "type": "chip",
+     "text": "Công ty mới",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 46,
+     "t": 254.62
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 256.22,
+   "dur": 4.18,
+   "kind": "board",
+   "line": "Ở các nước phát triển, doanh nghiệp gọi vốn qua chứng khoán hoặc phát hành trái phiếu.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 36.87
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chứng khoán",
+     "x": 0.26,
+     "y": 0.3,
+     "size": 50,
+     "t": 256.52
+    },
+    {
+     "type": "chip",
+     "text": "Trái phiếu",
+     "x": 0.48,
+     "y": 0.3,
+     "size": 50,
+     "t": 258.8
+    },
+    {
+     "type": "chip",
+     "text": "Ngân hàng",
+     "x": 0.37,
+     "y": 0.46,
+     "size": 50,
+     "t": 256.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 260.4,
+   "dur": 6.82,
+   "kind": "scene",
+   "line": "Ở Việt Nam, hai thị trường đó còn nhỏ, nên gần như ai cũng gõ cùng một cánh cửa: ngân hàng.",
+   "set": "assets/kit/sets_wide/set_vn_bank_vault.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chứng khoán, trái phiếu: còn nhỏ",
+     "x": 0.27,
+     "y": 0.16,
+     "size": 42,
+     "t": 260.7
+    },
+    {
+     "type": "stamp",
+     "text": "1 CÁNH CỬA: NGÂN HÀNG",
+     "x": 0.28,
+     "y": 0.32,
+     "size": 48,
+     "color": "#D64545",
+     "t": 263.82
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 267.22,
+   "dur": 8.32,
+   "kind": "scene",
+   "line": "Năm 2026, Ngân hàng Nhà nước đặt mục tiêu tăng trưởng tín dụng khoảng 15% để cỗ máy không chững lại, đồng thời hạn chế cho vay để mua đất, mua nhà kiếm lời nhanh.",
+   "set": "assets/kit/sets_wide/set_vn_bank_vault.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 15,
+     "x": 0.27,
+     "y": 0.24,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "mục tiêu tín dụng 2026",
+     "panel": true,
+     "size": 100,
+     "color": "#2E9D5B",
+     "t": 270.18
+    },
+    {
+     "type": "chip",
+     "text": "Hạn chế vay mua đất kiếm lời",
+     "x": 0.27,
+     "y": 0.5,
+     "size": 42,
+     "t": 273.14
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 275.54,
+   "dur": 2.06,
+   "kind": "scene",
+   "line": "Tăng trưởng tín dụng là gì ạ?",
+   "set": "assets/kit/sets_wide/set_vn_bank_vault.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.954,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 39.06
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tăng trưởng tín dụng là gì ạ?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 275.84
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 277.6,
+   "dur": 3.7,
+   "kind": "board",
+   "line": "Là năm nay ngân hàng cho mọi người mượn tiền nhiều hơn năm ngoái.",
+   "chars": [
+    {
+     "src": "assets/mascot/money.png",
+     "x": 0.866,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/money_mouth.png",
+     "seed": 39.79
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Năm nay cho mượn nhiều hơn",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 48,
+     "t": 277.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 281.3,
+   "dur": 6.34,
+   "kind": "board",
+   "line": "Tăng 15% nghĩa là năm ngoái cho mượn 100 đồng, năm nay cho mượn 115 đồng.",
+   "chars": [
+    {
+     "src": "assets/mascot/calculator.png",
+     "x": 0.852,
+     "y": 0.973,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 40.52
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 100,
+     "x": 0.28,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " đồng",
+     "label": "năm ngoái",
+     "panel": true,
+     "size": 80,
+     "t": 281.6
+    },
+    {
+     "type": "counter",
+     "from": 100,
+     "to": 115,
+     "x": 0.54,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " đồng",
+     "label": "năm nay",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 285.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 287.64,
+   "dur": 6.04,
+   "kind": "scene",
+   "line": "Hãy hình dung Ngân hàng Nhà nước như một người đi trên sợi dây căng giữa hai toà nhà, tay cầm cây sào giữ thăng bằng.",
+   "set": "assets/kit/sets_wide/set_vn_tightrope_skyline.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_tightrope_banker_grey.png",
+     "x": 0.5,
+     "y": 0.82,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 41.25
+    }
+   ],
+   "mg": [
+    {
+     "type": "arrow",
+     "a": [
+      0.17,
+      0.835
+     ],
+     "b": [
+      0.85,
+      0.835
+     ],
+     "dur": 0.01,
+     "noHead": true,
+     "t": 287.94
+    },
+    {
+     "type": "chip",
+     "text": "Giữ thăng bằng",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 50,
+     "t": 292.08
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 293.68,
+   "dur": 3.42,
+   "kind": "scene",
+   "line": "Nghiêng về một bên là bơm tiền quá tay.",
+   "set": "assets/kit/sets_wide/set_vn_tightrope_skyline.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_tightrope_banker_grey.png",
+     "x": 0.62,
+     "y": 0.82,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 41.98
+    }
+   ],
+   "mg": [
+    {
+     "type": "arrow",
+     "a": [
+      0.17,
+      0.835
+     ],
+     "b": [
+      0.85,
+      0.835
+     ],
+     "dur": 0.01,
+     "noHead": true,
+     "t": 293.98
+    },
+    {
+     "type": "chip",
+     "text": "Bơm tiền quá tay",
+     "x": 0.24,
+     "y": 0.16,
+     "color": "#D64545",
+     "size": 52,
+     "t": 293.98
+    }
+   ],
+   "push": {
+    "x": 0.62,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 297.1,
+   "dur": 9.18,
+   "kind": "scene",
+   "line": "Tiền rẻ, vay dễ, người ta không vay để mở xưởng, mà vay để ôm đất chờ giá lên, đổ vào những dự án đầu cơ không tạo ra giá trị.",
+   "set": "assets/kit/sets_wide/set_vn_sidewalk_informal.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_speculator_brown.png",
+     "x": 0.7,
+     "y": 0.961,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 42.71
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không mở xưởng",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 48,
+     "t": 299.42
+    },
+    {
+     "type": "chip",
+     "text": "Ôm đất chờ giá lên",
+     "x": 0.26,
+     "y": 0.28,
+     "color": "#D64545",
+     "size": 48,
+     "t": 301.46
+    },
+    {
+     "type": "chip",
+     "text": "Đầu cơ không tạo ra giá trị",
+     "x": 0.27,
+     "y": 0.4,
+     "size": 42,
+     "t": 304.54
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 306.28,
+   "dur": 12.04,
+   "kind": "board",
+   "line": "Tiền nhiều lên mà hàng không nhiều thêm, thì giá cả bị đẩy lên: lạm phát năm 2026 dự kiến khoảng 4%, tức tờ 100 nghìn đầu năm, cuối năm chỉ còn mua được lượng hàng chừng 96 nghìn.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_down.png",
+     "x": 0.821,
+     "y": 1.022,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/chart_down_mouth.png",
+     "seed": 43.44
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 4,
+     "x": 0.28,
+     "y": 0.3,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "lạm phát 2026 dự kiến",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 312.56
+    },
+    {
+     "type": "counter",
+     "from": 100,
+     "to": 96,
+     "x": 0.54,
+     "y": 0.3,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "tờ 100 nghìn cuối năm",
+     "panel": true,
+     "size": 74,
+     "color": "#D64545",
+     "t": 316.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 318.32,
+   "dur": 7.44,
+   "kind": "board",
+   "line": "Rồi tới lúc giá đất không lên nữa, những khoản vay ấy không trả nổi, và nợ xấu bắt đầu chất thành đống trong két ngân hàng.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_bad_debt_pile.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.62
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giá đất đứng im",
+     "x": 0.72,
+     "y": 0.26,
+     "size": 46,
+     "t": 318.62
+    },
+    {
+     "type": "chip",
+     "text": "Vay không trả nổi",
+     "x": 0.72,
+     "y": 0.38,
+     "size": 46,
+     "t": 321.32
+    },
+    {
+     "type": "stamp",
+     "text": "NỢ XẤU",
+     "x": 0.72,
+     "y": 0.56,
+     "size": 72,
+     "color": "#D64545",
+     "t": 322.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 325.76,
+   "dur": 2.95,
+   "kind": "scene",
+   "line": "Nghiêng về bên kia là siết quá tay.",
+   "set": "assets/kit/sets_wide/set_vn_tightrope_skyline.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_tightrope_banker_grey.png",
+     "x": 0.38,
+     "y": 0.82,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "flip": true,
+     "seed": 44.9
+    }
+   ],
+   "mg": [
+    {
+     "type": "arrow",
+     "a": [
+      0.17,
+      0.835
+     ],
+     "b": [
+      0.85,
+      0.835
+     ],
+     "dur": 0.01,
+     "noHead": true,
+     "t": 326.06
+    },
+    {
+     "type": "chip",
+     "text": "Siết quá tay",
+     "x": 0.76,
+     "y": 0.16,
+     "color": "#D64545",
+     "size": 52,
+     "t": 326.06
+    }
+   ],
+   "push": {
+    "x": 0.38,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 328.71,
+   "dur": 11.15,
+   "kind": "scene",
+   "line": "Vay khó, lãi cao, những xưởng may, cửa hàng, công ty nhỏ đang cần tiền để nhập hàng, trả lương bỗng thiếu tiền, phải làm nhỏ lại, phải cho bớt người nghỉ việc.",
+   "set": "assets/kit/sets_wide/set_vn_quiet_market.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_shop_owner_coral.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 45.63
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Vay khó, lãi cao",
+     "x": 0.26,
+     "y": 0.14,
+     "size": 48,
+     "t": 329.01
+    },
+    {
+     "type": "chip",
+     "text": "Thiếu tiền nhập hàng, trả lương",
+     "x": 0.27,
+     "y": 0.26,
+     "size": 42,
+     "t": 336.16
+    },
+    {
+     "type": "chip",
+     "text": "Cho bớt người nghỉ việc",
+     "x": 0.27,
+     "y": 0.38,
+     "color": "#D64545",
+     "size": 44,
+     "t": 338.26
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 339.86,
+   "dur": 5.28,
+   "kind": "scene",
+   "line": "Người đi làm sợ mất việc nên ít tiêu tiền hơn, chợ vắng, quán ăn ít khách.",
+   "set": "assets/kit/sets_wide/set_vn_quiet_market.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Sợ mất việc, ít tiêu",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 48,
+     "t": 340.16
+    },
+    {
+     "type": "chip",
+     "text": "Chợ vắng, quán ít khách",
+     "x": 0.26,
+     "y": 0.28,
+     "color": "#D64545",
+     "size": 48,
+     "t": 342.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   },
+   "grade": [
+    {
+     "t": 339.86,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 342.9,
+     "sat": 1.1,
+     "bright": 1.04
+    },
+    {
+     "t": 343.3,
+     "sat": 0.35,
+     "bright": 0.86
+    }
+   ]
+  },
+  {
+   "start": 345.14,
+   "dur": 5.84,
+   "kind": "scene",
+   "line": "Mà khi doanh nghiệp gần như chỉ vay được tiền từ ngân hàng, ngân hàng siết lại là họ hết chỗ xoay tiền.",
+   "set": "assets/kit/sets_wide/set_vn_bank_vault.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_shop_owner_coral.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 47.09
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hết chỗ xoay tiền",
+     "x": 0.26,
+     "y": 0.18,
+     "color": "#D64545",
+     "size": 50,
+     "t": 349.38
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 350.98,
+   "dur": 7.34,
+   "kind": "scene",
+   "line": "Cùng lúc đó, Nhà nước lại cần rất nhiều tiền: muốn chi thật mạnh cho cao tốc, sân bay, nhà máy điện để theo kịp đà tăng trưởng.",
+   "set": "assets/kit/sets_wide/set_vn_highway_construction.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cao tốc, sân bay, nhà máy điện",
+     "x": 0.27,
+     "y": 0.16,
+     "size": 44,
+     "t": 355.08
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 358.32,
+   "dur": 6.32,
+   "kind": "scene",
+   "line": "Tiền làm những công trình ấy phần lớn là tiền đi vay: Nhà nước vừa phát hành trái phiếu chính phủ, ở mức kỷ lục.",
+   "set": "assets/kit/sets_wide/set_vn_highway_construction.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Phần lớn là tiền đi vay",
+     "x": 0.27,
+     "y": 0.16,
+     "size": 46,
+     "t": 358.62
+    },
+    {
+     "type": "stamp",
+     "text": "TRÁI PHIẾU KỶ LỤC",
+     "x": 0.28,
+     "y": 0.32,
+     "size": 54,
+     "color": "#D64545",
+     "t": 363.04
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 364.64,
+   "dur": 7.56,
+   "kind": "scene",
+   "line": "Vì vậy mỗi lần nới hay siết đều phải tính rất kỹ: lệch một chút về bên nào, người dân và doanh nghiệp cũng chịu thiệt.",
+   "set": "assets/kit/sets_wide/set_vn_tightrope_skyline.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_tightrope_banker_grey.png",
+     "x": 0.5,
+     "y": 0.82,
+     "h": 0.6,
+     "rig": true,
+     "anim": "up",
+     "seed": 49.28
+    }
+   ],
+   "mg": [
+    {
+     "type": "arrow",
+     "a": [
+      0.17,
+      0.835
+     ],
+     "b": [
+      0.85,
+      0.835
+     ],
+     "dur": 0.01,
+     "noHead": true,
+     "t": 364.94
+    },
+    {
+     "type": "chip",
+     "text": "Lệch một chút là thiệt",
+     "x": 0.5,
+     "y": 0.1,
+     "color": "#D64545",
+     "size": 48,
+     "t": 368.33
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 372.2,
+   "dur": 5.41,
+   "kind": "board",
+   "line": "Và tấm đệm cuối cùng thì mỏng: dự trữ ngoại hối chỉ đủ khoảng 2,4 tháng nhập khẩu.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_dollar_jar_low.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2.4,
+     "x": 0.66,
+     "y": 0.36,
+     "dur": 1.2,
+     "dec": 1,
+     "suffix": " tháng",
+     "label": "dự trữ ngoại hối đủ nhập khẩu",
+     "panel": true,
+     "size": 96,
+     "color": "#D64545",
+     "t": 376.01
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 377.61,
+   "dur": 4.43,
+   "kind": "board",
+   "line": "Giới kinh tế thường muốn ít nhất 3 tháng mới yên tâm khi thế giới chao đảo.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_dollar_jar_low.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 3,
+     "x": 0.66,
+     "y": 0.36,
+     "dur": 1.2,
+     "suffix": " tháng",
+     "label": "mức an toàn tối thiểu",
+     "panel": true,
+     "size": 96,
+     "color": "#2E9D5B",
+     "t": 379.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 382.04,
+   "dur": 2.36,
+   "kind": "board",
+   "line": "Dự trữ ngoại hối để làm gì vậy anh?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 51.47
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Dự trữ ngoại hối để làm gì?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 382.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 384.4,
+   "dur": 3.2,
+   "kind": "board",
+   "line": "Giống ống heo mẹ cất để phòng lúc ốm đau.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_piggy_bank.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.54
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ống heo phòng lúc ốm đau",
+     "x": 0.74,
+     "y": 0.3,
+     "size": 44,
+     "t": 384.7
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 387.6,
+   "dur": 4.88,
+   "kind": "board",
+   "line": "Cả nước cũng có một ống heo bằng đô, để lỡ có chuyện vẫn mua được đồ từ nước ngoài.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_dollar_jar_low.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ống heo bằng đô",
+     "x": 0.74,
+     "y": 0.26,
+     "size": 48,
+     "t": 387.9
+    },
+    {
+     "type": "chip",
+     "text": "Để vẫn mua được đồ nước ngoài",
+     "x": 0.74,
+     "y": 0.4,
+     "size": 40,
+     "t": 390.88
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 392.48,
+   "dur": 3.38,
+   "kind": "board",
+   "line": "Ống heo của mình bây giờ chỉ đủ dùng chừng 2 tháng rưỡi.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_dollar_jar_low.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "2 THÁNG RƯỠI",
+     "x": 0.74,
+     "y": 0.36,
+     "size": 64,
+     "color": "#D64545",
+     "t": 392.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 395.86,
+   "dur": 3.96,
+   "kind": "board",
+   "line": "Nói cách khác, về tài chính, mình không có nhiều nguồn lực để sai.",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 54.39
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không có nhiều nguồn lực để sai",
+     "x": 0.36,
+     "y": 0.34,
+     "color": "#D64545",
+     "size": 46,
+     "t": 398.22
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 399.82,
+   "dur": 5.66,
+   "kind": "board",
+   "line": "Nhưng có một thứ không bao giờ hiện lên trên biểu đồ GDP lấp lánh: người dân đang sống ra sao.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_cracked_growth.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Biểu đồ GDP lấp lánh",
+     "x": 0.74,
+     "y": 0.26,
+     "size": 46,
+     "t": 400.12
+    },
+    {
+     "type": "chip",
+     "text": "Người dân sống ra sao?",
+     "x": 0.74,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 46,
+     "t": 403.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 405.48,
+   "dur": 5.32,
+   "kind": "scene",
+   "line": "Cứ 10 người Việt đi làm, khoảng 6 người không có hợp đồng, không có bảo hiểm xã hội.",
+   "set": "assets/kit/sets_wide/set_vn_sidewalk_informal.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_street_vendor_butter.png",
+     "x": 0.7,
+     "y": 0.961,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 55.85
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "VẾT NỨT 4",
+     "x": 0.24,
+     "y": 0.16,
+     "size": 56,
+     "color": "#D64545",
+     "t": 405.78
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6,
+     "x": 0.26,
+     "y": 0.44,
+     "dur": 1.2,
+     "suffix": "/10",
+     "label": "người đi làm không hợp đồng, không BHXH",
+     "panel": true,
+     "size": 96,
+     "color": "#D64545",
+     "t": 407.36
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 410.8,
+   "dur": 6.7,
+   "kind": "scene",
+   "line": "Ánh đèn đang rọi hết vào nhà máy FDI và con số xuất khẩu, còn kinh tế trong nước thì bị ép ở phía sau.",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ánh đèn: FDI, xuất khẩu",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 48,
+     "t": 411.1
+    },
+    {
+     "type": "chip",
+     "text": "Kinh tế trong nước bị ép phía sau",
+     "x": 0.27,
+     "y": 0.28,
+     "color": "#D64545",
+     "size": 42,
+     "t": 415.86
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 417.5,
+   "dur": 1.92,
+   "kind": "board",
+   "line": "Dưới mặt đất có ba sự thật.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_cracked_growth.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 3,
+     "x": 0.72,
+     "y": 0.36,
+     "dur": 1.2,
+     "suffix": " sự thật",
+     "label": "nằm dưới mặt đất",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 417.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 419.42,
+   "dur": 3.04,
+   "kind": "scene",
+   "line": "Một, chi tiêu hằng ngày yếu hơn kỳ vọng.",
+   "set": "assets/kit/sets_wide/set_vn_quiet_market.jpg",
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "1",
+     "x": 0.18,
+     "y": 0.18,
+     "size": 110,
+     "color": "#1C1A2E",
+     "t": 419.72
+    },
+    {
+     "type": "chip",
+     "text": "Chi tiêu yếu hơn kỳ vọng",
+     "x": 0.27,
+     "y": 0.4,
+     "size": 46,
+     "t": 419.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 422.46,
+   "dur": 5.02,
+   "kind": "scene",
+   "line": "Giá cả leo thang, vay khó hơn, các gia đình Việt bắt đầu thắt lưng buộc bụng.",
+   "set": "assets/kit/sets_wide/set_vn_quiet_market.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_shop_owner_coral.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 58.77
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giá cả leo thang",
+     "x": 0.26,
+     "y": 0.14,
+     "size": 48,
+     "t": 422.76
+    },
+    {
+     "type": "chip",
+     "text": "Thắt lưng buộc bụng",
+     "x": 0.26,
+     "y": 0.26,
+     "color": "#D64545",
+     "size": 48,
+     "t": 425.88
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 427.48,
+   "dur": 9.76,
+   "kind": "board",
+   "line": "Một nền kinh tế lớn lên chủ yếu nhờ người Mỹ mua hàng, trong khi chính người dân mình không mua bao nhiêu, là đang xây nhà trên nền đất yếu: người Mỹ mua ít đi là mình hụt hơi ngay.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.22,
+     "y": 0.32,
+     "h": 0.18
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.22,
+     "y": 0.62,
+     "h": 0.18
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Người Mỹ mua nhiều",
+     "x": 0.58,
+     "y": 0.28,
+     "size": 48,
+     "t": 427.78
+    },
+    {
+     "type": "chip",
+     "text": "Người dân mình mua ít",
+     "x": 0.58,
+     "y": 0.44,
+     "size": 48,
+     "t": 431.98
+    },
+    {
+     "type": "stamp",
+     "text": "NỀN ĐẤT YẾU",
+     "x": 0.58,
+     "y": 0.64,
+     "size": 58,
+     "color": "#D64545",
+     "t": 434.16
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 437.24,
+   "dur": 7.9,
+   "kind": "scene",
+   "line": "Hai, chính là con số lúc nãy: năm 2026 vẫn còn khoảng 62% người lao động làm việc phi chính thức.",
+   "set": "assets/kit/sets_wide/set_vn_sidewalk_informal.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_street_vendor_butter.png",
+     "x": 0.7,
+     "y": 0.961,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 60.23
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "2",
+     "x": 0.16,
+     "y": 0.18,
+     "size": 110,
+     "color": "#1C1A2E",
+     "t": 437.54
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 62,
+     "x": 0.27,
+     "y": 0.52,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "lao động phi chính thức 2026",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 442.1
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 445.14,
+   "dur": 2.22,
+   "kind": "scene",
+   "line": "Phi chính thức là sao ạ?",
+   "set": "assets/kit/sets_wide/set_vn_sidewalk_informal.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.72,
+     "y": 0.954,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 60.96
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Phi chính thức là sao ạ?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 445.44
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 447.36,
+   "dur": 2.78,
+   "kind": "board",
+   "line": "Là đi làm mà không có tờ giấy hứa của chủ.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_labor_contract.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG CÓ",
+     "x": 0.36,
+     "y": 0.56,
+     "size": 80,
+     "color": "#D64545",
+     "rot": -12,
+     "t": 447.66
+    },
+    {
+     "type": "chip",
+     "text": "Tờ giấy hứa của chủ",
+     "x": 0.76,
+     "y": 0.3,
+     "size": 44,
+     "t": 447.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 450.14,
+   "dur": 4.8,
+   "kind": "board",
+   "line": "Ốm một ngày là mất tiền ngày đó, về già cũng không có lương hưu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_street_vendor_butter.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 62.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ốm 1 ngày: mất tiền ngày đó",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 44,
+     "t": 450.44
+    },
+    {
+     "type": "chip",
+     "text": "Về già: không lương hưu",
+     "x": 0.36,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 46,
+     "t": 453.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 454.94,
+   "dur": 5.26,
+   "kind": "board",
+   "line": "Không hợp đồng, không lương hưu chắc chắn, không tấm lưới nào đỡ khi ốm đau hay mất việc.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_safety_net.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG LƯỚI ĐỠ",
+     "x": 0.74,
+     "y": 0.36,
+     "size": 56,
+     "color": "#D64545",
+     "t": 457.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 460.2,
+   "dur": 3.68,
+   "kind": "board",
+   "line": "Và chỉ khoảng 3% người lao động làm các công việc công nghệ số.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_young_learner_lavender.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 63.88
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 3,
+     "x": 0.36,
+     "y": 0.38,
+     "dur": 1.2,
+     "suffix": "%",
+     "label": "việc làm công nghệ số",
+     "panel": true,
+     "size": 110,
+     "color": "#D64545",
+     "t": 461.02
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 463.88,
+   "dur": 6.14,
+   "kind": "scene",
+   "line": "Mình rất thích nói Việt Nam sẽ thành trung tâm công nghệ, nhưng phần đông vẫn đang làm việc truyền thống, thu nhập thấp.",
+   "set": "assets/kit/sets_wide/set_vn_sidewalk_informal.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_street_vendor_butter.png",
+     "x": 0.7,
+     "y": 0.961,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 64.61
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trung tâm công nghệ?",
+     "x": 0.26,
+     "y": 0.16,
+     "size": 50,
+     "t": 464.18
+    },
+    {
+     "type": "chip",
+     "text": "Phần đông: việc truyền thống, lương thấp",
+     "x": 0.28,
+     "y": 0.28,
+     "size": 40,
+     "t": 467.16
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 470.02,
+   "dur": 5.26,
+   "kind": "board",
+   "line": "Ba, và đây là chuyện của cả mấy chục năm tới: Việt Nam đang già trước khi kịp giàu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_elder_pink.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 65.34
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "3",
+     "x": 0.2,
+     "y": 0.2,
+     "size": 110,
+     "color": "#1C1A2E",
+     "t": 470.32
+    },
+    {
+     "type": "stamp",
+     "text": "VẾT NỨT 5",
+     "x": 0.42,
+     "y": 0.2,
+     "size": 56,
+     "color": "#D64545",
+     "t": 470.32
+    },
+    {
+     "type": "stamp",
+     "text": "GIÀ TRƯỚC KHI GIÀU",
+     "x": 0.38,
+     "y": 0.48,
+     "size": 56,
+     "color": "#D64545",
+     "t": 473.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 475.28,
+   "dur": 6.68,
+   "kind": "board",
+   "line": "Năm 2026, mức sinh chỉ còn 1,9 con mỗi phụ nữ, thấp nhất trong 65 năm.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_empty_cradle.png",
+     "x": 0.32,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1.9,
+     "x": 0.72,
+     "y": 0.3,
+     "dur": 1.2,
+     "dec": 1,
+     "suffix": " con",
+     "label": "mỗi phụ nữ, năm 2026",
+     "panel": true,
+     "size": 96,
+     "color": "#D64545",
+     "t": 477.74
+    },
+    {
+     "type": "chip",
+     "text": "Thấp nhất 65 năm",
+     "x": 0.72,
+     "y": 0.56,
+     "size": 46,
+     "t": 479.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 481.96,
+   "dur": 1.96,
+   "kind": "board",
+   "line": "Vì sao đáng lo?",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 66.8
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "?",
+     "x": 0.38,
+     "y": 0.36,
+     "size": 130,
+     "color": "#1C1A2E",
+     "t": 482.26
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 483.92,
+   "dur": 5.76,
+   "kind": "scene",
+   "line": "Vì thứ hấp dẫn nhất Việt Nam chào bán với thế giới xưa nay là lực lượng lao động trẻ, rẻ và khoẻ.",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 67.53
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trẻ",
+     "x": 0.2,
+     "y": 0.16,
+     "size": 56,
+     "t": 488.08
+    },
+    {
+     "type": "chip",
+     "text": "Rẻ",
+     "x": 0.32,
+     "y": 0.16,
+     "size": 56,
+     "t": 488.08
+    },
+    {
+     "type": "chip",
+     "text": "Khoẻ",
+     "x": 0.44,
+     "y": 0.16,
+     "size": 56,
+     "t": 488.08
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 489.68,
+   "dur": 7.86,
+   "kind": "board",
+   "line": "Nếu dân số già đi trước khi mình kịp xây những ngành lương cao, công nghệ cao, mình sẽ mất lá bài mạnh nhất: nhân công trẻ và rẻ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_elder_pink.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 68.26
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ngành lương cao, công nghệ cao",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 42,
+     "t": 492.52
+    },
+    {
+     "type": "stamp",
+     "text": "MẤT LÁ BÀI MẠNH NHẤT",
+     "x": 0.38,
+     "y": 0.46,
+     "size": 50,
+     "color": "#D64545",
+     "t": 494.54
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 497.54,
+   "dur": 6.64,
+   "kind": "board",
+   "line": "Trung Quốc cũng đang vật lộn với đúng bài toán này, chỉ khác là Trung Quốc đã giàu lên rất nhiều trước khi dân số bắt đầu co lại.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.24,
+     "y": 0.42,
+     "h": 0.24
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cùng bài toán",
+     "x": 0.6,
+     "y": 0.3,
+     "size": 50,
+     "t": 497.84
+    },
+    {
+     "type": "chip",
+     "text": "Nhưng giàu lên trước khi già",
+     "x": 0.6,
+     "y": 0.46,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 501.04
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 504.18,
+   "dur": 4.76,
+   "kind": "board",
+   "line": "Nghe tới đây, chắc bạn đang tự hỏi: vậy kinh tế Việt Nam hết cửa rồi sao?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 69.72
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hết cửa rồi sao?",
+     "x": 0.36,
+     "y": 0.3,
+     "light": true,
+     "size": 56,
+     "t": 507.34
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 508.94,
+   "dur": 4.64,
+   "kind": "scene",
+   "line": "Việt Nam vẫn là một trong những nền kinh tế năng động và chăm chỉ nhất thế giới.",
+   "set": "assets/kit/sets_wide/set_vn_container_port.jpg",
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "NĂNG ĐỘNG",
+     "x": 0.26,
+     "y": 0.18,
+     "size": 64,
+     "color": "#2E9D5B",
+     "t": 509.24
+    },
+    {
+     "type": "chip",
+     "text": "Chăm chỉ nhất thế giới",
+     "x": 0.26,
+     "y": 0.34,
+     "size": 46,
+     "t": 511.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 513.58,
+   "dur": 3.44,
+   "kind": "scene",
+   "line": "Hàng tỷ đô vốn ngoại vẫn đang đổ vào. Du lịch bùng nổ.",
+   "set": "assets/kit/sets_wide/set_vn_rice_field_factory.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Vốn ngoại vẫn đổ vào",
+     "x": 0.26,
+     "y": 0.16,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 513.88
+    },
+    {
+     "type": "chip",
+     "text": "Du lịch bùng nổ",
+     "x": 0.26,
+     "y": 0.28,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 515.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 517.02,
+   "dur": 7.5,
+   "kind": "board",
+   "line": "Và Nhà nước nhìn rõ những vết nứt này: đang cắt bớt thủ tục, nâng cấp lưới điện, kéo về những ngành công nghệ cao như bán dẫn.",
+   "chars": [
+    {
+     "src": "assets/mascot/magnifier.png",
+     "x": 0.86,
+     "y": 0.97,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 71.91
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cắt bớt thủ tục",
+     "x": 0.36,
+     "y": 0.2,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 519.84
+    },
+    {
+     "type": "chip",
+     "text": "Nâng cấp lưới điện",
+     "x": 0.36,
+     "y": 0.34,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 521.02
+    },
+    {
+     "type": "chip",
+     "text": "Kéo về bán dẫn",
+     "x": 0.36,
+     "y": 0.48,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 522.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 524.52,
+   "dur": 5.44,
+   "kind": "board",
+   "line": "Nhưng có một sự thật rất đơn giản: tăng trưởng không giống phát triển.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 72.64
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "TĂNG TRƯỞNG KHÁC PHÁT TRIỂN",
+     "x": 0.38,
+     "y": 0.32,
+     "size": 52,
+     "color": "#1C1A2E",
+     "t": 527.86
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 529.96,
+   "dur": 2.84,
+   "kind": "board",
+   "line": "Tăng trưởng là nền kinh tế làm ra nhiều hàng hơn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_component_crate.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tăng trưởng: làm ra nhiều hàng hơn",
+     "x": 0.7,
+     "y": 0.3,
+     "size": 40,
+     "t": 530.26
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 532.8,
+   "dur": 4.42,
+   "kind": "board",
+   "line": "Phát triển là người dân giàu lên và tự làm ra được công nghệ của mình.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_young_learner_lavender.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 74.1
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Phát triển: dân giàu lên",
+     "x": 0.36,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 533.1
+    },
+    {
+     "type": "chip",
+     "text": "Tự làm ra công nghệ",
+     "x": 0.36,
+     "y": 0.4,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 535.06
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 537.22,
+   "dur": 4.82,
+   "kind": "board",
+   "line": "Lúc này, Việt Nam đang đứng trong cái mà giới kinh tế gọi là bẫy lắp ráp.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_toy_robot_kit.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "BẪY LẮP RÁP",
+     "x": 0.74,
+     "y": 0.34,
+     "size": 64,
+     "color": "#D64545",
+     "t": 540.44
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 542.04,
+   "dur": 6.08,
+   "kind": "board",
+   "line": "Mình lắp ráp đồ cho cả thế giới rất giỏi, bằng linh kiện Trung Quốc, nhà máy Hàn Quốc, và thẻ tín dụng của người Mỹ.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_china.png",
+     "x": 0.2,
+     "y": 0.3,
+     "h": 0.14
+    },
+    {
+     "src": "assets/kit/props/prop_vn_flag_usa.png",
+     "x": 0.2,
+     "y": 0.62,
+     "h": 0.14
+    },
+    {
+     "src": "assets/kit/props/prop_vn_toy_robot_kit.png",
+     "x": 0.74,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Linh kiện Trung Quốc",
+     "x": 0.44,
+     "y": 0.3,
+     "size": 42,
+     "t": 544.7
+    },
+    {
+     "type": "chip",
+     "text": "Nhà máy Hàn Quốc",
+     "x": 0.44,
+     "y": 0.46,
+     "size": 42,
+     "t": 545.8
+    },
+    {
+     "type": "chip",
+     "text": "Thẻ tín dụng người Mỹ",
+     "x": 0.44,
+     "y": 0.62,
+     "size": 42,
+     "t": 546.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 548.12,
+   "dur": 2.0,
+   "kind": "board",
+   "line": "Bẫy lắp ráp là sao anh?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 76.29
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bẫy lắp ráp là sao anh?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 50,
+     "t": 548.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 550.12,
+   "dur": 5.44,
+   "kind": "board",
+   "line": "Là cả đời chỉ được ráp đồ chơi của người khác, mà không bao giờ được tự tạo ra món đồ chơi của riêng mình.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_toy_robot_kit.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ráp đồ của người khác",
+     "x": 0.74,
+     "y": 0.26,
+     "size": 46,
+     "t": 550.42
+    },
+    {
+     "type": "chip",
+     "text": "Không tự tạo ra đồ của mình",
+     "x": 0.74,
+     "y": 0.4,
+     "color": "#D64545",
+     "size": 42,
+     "t": 553.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 555.56,
+   "dur": 4.06,
+   "kind": "board",
+   "line": "Người vẽ thì giàu lên, người ráp thì vẫn chỉ có vài xu tiền lẻ.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 77.75
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Người vẽ: giàu lên",
+     "x": 0.36,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 555.86
+    },
+    {
+     "type": "chip",
+     "text": "Người ráp: vài xu tiền lẻ",
+     "x": 0.36,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 48,
+     "t": 557.24
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 559.62,
+   "dur": 4.78,
+   "kind": "scene",
+   "line": "Bài kiểm tra 5 năm tới không nằm ở chuyện mình có thêm một năm GDP 7 hay 8% nữa.",
+   "set": "assets/kit/sets_wide/set_vn_exam_hall.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không phải thêm 1 năm GDP 7 hay 8%",
+     "x": 0.3,
+     "y": 0.14,
+     "size": 42,
+     "t": 559.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 564.4,
+   "dur": 13.58,
+   "kind": "scene",
+   "line": "Bài kiểm tra thật là: mình có tận dụng được lúc này để xây những tập đoàn Việt đủ lớn, đào tạo người lao động công nghệ cao, làm cho ngân hàng khoẻ lại, bớt nợ xấu. Và biến những nhà máy nước ngoài thành của cải lâu dài cho người Việt hay không.",
+   "set": "assets/kit/sets_wide/set_vn_exam_hall.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tập đoàn Việt đủ lớn",
+     "x": 0.28,
+     "y": 0.12,
+     "size": 42,
+     "t": 567.88
+    },
+    {
+     "type": "chip",
+     "text": "Lao động công nghệ cao",
+     "x": 0.28,
+     "y": 0.23,
+     "size": 42,
+     "t": 569.08
+    },
+    {
+     "type": "chip",
+     "text": "Ngân hàng khoẻ, bớt nợ xấu",
+     "x": 0.28,
+     "y": 0.34,
+     "size": 42,
+     "t": 571.74
+    },
+    {
+     "type": "chip",
+     "text": "Nhà máy ngoại thành của cải Việt",
+     "x": 0.29,
+     "y": 0.45,
+     "color": "#2E9D5B",
+     "size": 40,
+     "t": 575.75
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 577.98,
+   "dur": 1.64,
+   "kind": "scene",
+   "line": "Cả nước đang ngồi trong phòng thi ấy.",
+   "set": "assets/kit/sets_wide/set_vn_exam_hall.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_young_learner_lavender.png",
+     "x": 0.7,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 79.94
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "PHÒNG THI",
+     "x": 0.26,
+     "y": 0.2,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 578.28
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 579.62,
+   "dur": 3.56,
+   "kind": "scene",
+   "line": "Và bạn cũng vậy, chỉ là bạn chưa để ý thôi.",
+   "set": "assets/kit/sets_wide/set_vn_exam_hall.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_young_learner_lavender.png",
+     "x": 0.66,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 80.67
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bạn cũng đang ngồi thi",
+     "x": 0.26,
+     "y": 0.18,
+     "size": 50,
+     "t": 579.84
+    }
+   ],
+   "push": {
+    "x": 0.66,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 583.18,
+   "dur": 5.54,
+   "kind": "scene",
+   "line": "Đất nước có 5 năm để thoát bẫy thu nhập trung bình, và mỗi người trẻ chúng ta cũng vậy.",
+   "set": "assets/kit/sets_wide/set_vn_young_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_young_learner_lavender.png",
+     "x": 0.22,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 81.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 5,
+     "x": 0.66,
+     "y": 0.2,
+     "dur": 1.2,
+     "suffix": " năm",
+     "label": "thoát bẫy thu nhập trung bình",
+     "panel": true,
+     "size": 86,
+     "t": 583.48
+    }
+   ],
+   "push": {
+    "x": 0.22,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 588.72,
+   "dur": 4.58,
+   "kind": "scene",
+   "line": "Những vết nứt bạn vừa nghe không nằm đâu xa, chúng chạm thẳng vào ví của bạn.",
+   "set": "assets/kit/sets_wide/set_vn_young_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_young_learner_lavender.png",
+     "x": 0.22,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 82.13
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chạm thẳng vào ví bạn",
+     "x": 0.66,
+     "y": 0.18,
+     "color": "#D64545",
+     "size": 50,
+     "t": 591.7
+    }
+   ],
+   "push": {
+    "x": 0.22,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 593.3,
+   "dur": 13.58,
+   "kind": "board",
+   "line": "Nếu bạn đang làm ở khâu dễ bị thay thế, thì kỹ năng là cái thang đưa bạn lên khâu được trả cao hơn. Y hệt bài toán của cả nước: ngoại ngữ, kỹ thuật, công nghệ, những thứ mà chính các nhà máy nước ngoài phải trả lương cao mới thuê được.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_skill_ladder.png",
+     "x": 0.3,
+     "y": 0.52,
+     "h": 0.76
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KỸ NĂNG = CÁI THANG",
+     "x": 0.68,
+     "y": 0.2,
+     "size": 50,
+     "color": "#2E9D5B",
+     "t": 595.76
+    },
+    {
+     "type": "chip",
+     "text": "Ngoại ngữ",
+     "x": 0.68,
+     "y": 0.38,
+     "size": 46,
+     "t": 601.12
+    },
+    {
+     "type": "chip",
+     "text": "Kỹ thuật",
+     "x": 0.68,
+     "y": 0.49,
+     "size": 46,
+     "t": 601.9
+    },
+    {
+     "type": "chip",
+     "text": "Công nghệ",
+     "x": 0.68,
+     "y": 0.6,
+     "size": 46,
+     "t": 602.54
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 606.88,
+   "dur": 6.22,
+   "kind": "board",
+   "line": "Nếu bạn nằm trong 6 người không hợp đồng, không bảo hiểm, thì sẽ không ai trải lưới an toàn bảo vệ cho bạn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_safety_net.png",
+     "x": 0.36,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không ai trải lưới cho bạn",
+     "x": 0.74,
+     "y": 0.3,
+     "color": "#D64545",
+     "size": 44,
+     "t": 610.74
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 613.1,
+   "dur": 6.06,
+   "kind": "board",
+   "line": "Bạn phải tự trải: một quỹ dự phòng bằng 3 đến 6 tháng chi tiêu, và bảo hiểm xã hội tự nguyện cho tuổi già.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_emergency_fund_jar.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6,
+     "x": 0.68,
+     "y": 0.26,
+     "dur": 1.2,
+     "prefix": "3 đến ",
+     "suffix": " tháng",
+     "label": "quỹ dự phòng = chi tiêu",
+     "panel": true,
+     "size": 72,
+     "color": "#2E9D5B",
+     "t": 615.9
+    },
+    {
+     "type": "chip",
+     "text": "BHXH tự nguyện",
+     "x": 0.68,
+     "y": 0.54,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 617.56
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 619.16,
+   "dur": 6.34,
+   "kind": "board",
+   "line": "Cả nước còn chưa có đủ tấm đệm 3 tháng ngoại tệ, thì mỗi người càng không nên sống mà không có đệm.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_dollar_jar_low.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.44
+    },
+    {
+     "src": "assets/kit/props/prop_vn_emergency_fund_jar.png",
+     "x": 0.76,
+     "y": 0.58,
+     "h": 0.44
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Đừng sống không có đệm",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 48,
+     "t": 623.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 625.5,
+   "dur": 2.24,
+   "kind": "board",
+   "line": "Nhưng có đệm thôi chưa đủ.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.861,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 85.78
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "CHƯA ĐỦ",
+     "x": 0.38,
+     "y": 0.36,
+     "size": 90,
+     "color": "#D64545",
+     "t": 625.8
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 627.74,
+   "dur": 8.26,
+   "kind": "board",
+   "line": "Tiết kiệm chỉ giúp bạn sống sót qua biến cố; chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.",
+   "chars": [
+    {
+     "src": "assets/mascot/chart_up.png",
+     "x": 0.809,
+     "y": 1.014,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 86.51
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tiết kiệm: sống sót qua biến cố",
+     "x": 0.36,
+     "y": 0.2,
+     "size": 44,
+     "t": 628.04
+    },
+    {
+     "type": "chip",
+     "text": "Quỹ dự phòng làm nền",
+     "x": 0.36,
+     "y": 0.34,
+     "size": 46,
+     "t": 631.78
+    },
+    {
+     "type": "chip",
+     "text": "Học đầu tư đều đặn",
+     "x": 0.36,
+     "y": 0.46,
+     "size": 46,
+     "t": 632.58
+    },
+    {
+     "type": "stamp",
+     "text": "TIỀN LÀM VIỆC CHO BẠN",
+     "x": 0.38,
+     "y": 0.64,
+     "size": 48,
+     "color": "#2E9D5B",
+     "t": 634.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 636.0,
+   "dur": 5.46,
+   "kind": "board",
+   "line": "Còn dân số già đi nghĩa là thế hệ của bạn sẽ có ít người trẻ hơn đứng sau gánh lương hưu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_elder_pink.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 87.24
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ít người trẻ gánh lương hưu",
+     "x": 0.36,
+     "y": 0.3,
+     "color": "#D64545",
+     "size": 44,
+     "t": 638.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 641.46,
+   "dur": 5.3,
+   "kind": "scene",
+   "line": "Đồng tiền bạn cho đi làm từ hôm nay chính là khoản lương hưu thứ hai bạn tự trả cho mình.",
+   "set": "assets/kit/sets_wide/set_vn_young_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_young_learner_lavender.png",
+     "x": 0.22,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 87.97
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "LƯƠNG HƯU THỨ HAI",
+     "x": 0.66,
+     "y": 0.22,
+     "size": 54,
+     "color": "#2E9D5B",
+     "t": 644.14
+    }
+   ],
+   "push": {
+    "x": 0.22,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 646.76,
+   "dur": 6.32,
+   "kind": "scene",
+   "line": "Quay lại con số lúc đầu: cứ 5 đô hàng Made in Vietnam rời cảng, 4 đô do doanh nghiệp nước ngoài đứng tên.",
+   "set": "assets/kit/sets_wide/set_vn_container_port.jpg",
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 5,
+     "x": 0.2,
+     "y": 0.26,
+     "dur": 1.2,
+     "suffix": " đô",
+     "label": "hàng rời cảng",
+     "panel": true,
+     "size": 90,
+     "t": 647.06
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 4,
+     "x": 0.2,
+     "y": 0.58,
+     "dur": 1.2,
+     "suffix": " đô",
+     "label": "nước ngoài đứng tên",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 650.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 653.08,
+   "dur": 5.04,
+   "kind": "board",
+   "line": "Ngày con số ấy còn 3, rồi còn 2, đó mới là cú bùng nổ thật của người Việt.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_cracked_growth.png",
+     "x": 0.24,
+     "y": 0.58,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "4/5",
+     "x": 0.48,
+     "y": 0.3,
+     "size": 80,
+     "color": "#D64545",
+     "t": 653.38
+    },
+    {
+     "type": "stamp",
+     "text": "3/5",
+     "x": 0.64,
+     "y": 0.3,
+     "size": 80,
+     "color": "#F2B705",
+     "t": 653.86
+    },
+    {
+     "type": "stamp",
+     "text": "2/5",
+     "x": 0.8,
+     "y": 0.3,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 654.7
+    },
+    {
+     "type": "chip",
+     "text": "Cú bùng nổ thật của người Việt",
+     "x": 0.64,
+     "y": 0.56,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 656.27
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 658.12,
+   "dur": 5.96,
+   "kind": "scene",
+   "line": "Còn bạn, bạn đang đứng ở khâu nào của chuỗi: lắp ráp, hay đang học để bước lên khâu thiết kế?",
+   "set": "assets/kit/sets_wide/set_vn_phone_factory.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/pudgy_vn_factory_worker_sky.png",
+     "x": 0.72,
+     "y": 0.961,
+     "h": 0.654,
+     "rig": true,
+     "anim": "up",
+     "seed": 90.16
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lắp ráp?",
+     "x": 0.24,
+     "y": 0.16,
+     "size": 54,
+     "t": 660.8
+    },
+    {
+     "type": "chip",
+     "text": "Hay lên khâu thiết kế?",
+     "x": 0.27,
+     "y": 0.3,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 662.48
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 664.08,
+   "dur": 5.18,
+   "kind": "board",
+   "line": "Kể cho mình nghe dưới phần bình luận nhé, và cho mình biết nền kinh tế nào bạn muốn mổ xẻ tiếp theo.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.861,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 90.89
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bạn ở khâu nào?",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 54,
+     "t": 664.38
+    },
+    {
+     "type": "chip",
+     "text": "Nền kinh tế nào mổ xẻ tiếp?",
+     "x": 0.36,
+     "y": 0.42,
+     "size": 46,
+     "t": 666.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 669.26,
+   "dur": 7.13,
+   "kind": "video",
+   "line": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé! Yêu quý các bạn.",
+   "video": "assets/brand/outro-dang-ky-16x9.mp4"
+  }
+ ]
+}
