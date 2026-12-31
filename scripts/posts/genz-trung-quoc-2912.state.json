@@ -3,7 +3,11 @@
  "thumb_ok": true,
  "fb_id": "1496619941833001",
  "fb_caption_clean": true,
- "comments_done": [],
+ "comments_done": [
+  "youtube",
+  "facebook"
+ ],
  "tiktok_vidiq_post": "f57520bc-905a-4ddd-ba73-75cbed697c24",
- "fb_thumb_ok": true
+ "fb_thumb_ok": true,
+ "asr_removed": true
 }
