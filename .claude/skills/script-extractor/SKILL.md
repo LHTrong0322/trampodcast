@@ -26,6 +26,8 @@ Module ở `script_extractor/` (đọc `script_extractor/README.md` khi cần ch
 Trọng dán khối "Clone kịch bản:" hoặc muốn làm kịch bản theo video có sẵn: đọc `script_extractor/MASTER_PROMPT_CLONE.md`
 phần B và làm đủ 7 bước. Video tiếng Anh: mặc định DỊCH 100% sang tiếng Việt (Trọng chốt 06/12, không có vấn đề),
 kiểm đủ ý thay cho overlap. Video tiếng Việt: học khung, viết lời mới, `./se overlap` phải ĐẠT (dưới 10% trùng).
+Viết hoặc dịch xong, TRƯỚC khi gửi Trọng: lượt đạo diễn rà lại từng câu, viết lại câu chưa ổn cho có giá trị nhất với người xem
+(Trọng 31/12, bắt buộc, chi tiết `QUY-TRINH-CHUNG.md` mục THAY ĐỔI 31/12).
 
 ## Quy tắc
 - Tuyệt đối không bịa transcript. Lỗi thì báo lỗi, không đoán nội dung.

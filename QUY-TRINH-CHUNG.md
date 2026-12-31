@@ -16,6 +16,15 @@
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
 
+THAY ĐỔI 31/12 (Trọng: "tôi cần sau khi dịch xong kịch bản như này bạn hãy dóng vai đạo diễn thêm lần nữa, rà soát từ câu chữ
+đoạn nào chưa oke thì viết sao cho nó value với user nhất nhé"): LƯỢT ĐẠO DIỄN RÀ LẠI là bước BẮT BUỘC cho MỌI kịch bản (clone, dịch,
+viết mới), làm SAU khi viết hoặc dịch xong và TRƯỚC khi gửi Trọng duyệt (Bước 1). Cách làm: đọc lại từng câu như người xem lần đầu;
+câu nào chung chung, khẩu hiệu, văn hoa, hoặc chỉ nói "nên làm" mà không nói "làm thế nào" thì viết lại thành việc làm được ngay,
+ví dụ đời thường Việt Nam, hoặc con số dễ hình dung; lời hứa ở hook và các vòng mở ("nguyên tắc 50 sẽ làm bạn rưng rưng") phải
+được trả đủ sức ở chỗ hứa; câu lặp ý thì cắt. Ghi vào nháp mục "Lượt đạo diễn rà lại" liệt kê từng chỗ đã sửa (trước, sau), số mới
+tự tính lại, chi tiết nhân vật mới thêm. Chạy lại cửa `long_advisor.py check` sau khi rà. Đã rà lần đầu: video 50 nguyên tắc tiền bạc
+(_299Qz-YoDI, 31/12, 18 chỗ sửa).
+
 THAY ĐỔI 29/12 (Trọng: "giọng xịn luôn, từ giờ không dựng giọng free nữa"): BỎ bản nháp giọng free (Bước 3, 5) cho MỌI video.
 Bảng phân cảnh đã duyệt (hoặc Trọng bảo cứ dựng) thì dựng thẳng bản chính giọng Gemini (Bước 6), không chờ "duyệt nháp".
 `dung.json` có `"draft": true` là workflow `dialogue-render.yml` tự DỪNG ngay, không tốn lượt nào. Vẫn chừa key cho podcast
@@ -352,6 +361,7 @@ Video dài (Trọng 25/12): trước khi gửi, đọc trọn sổ tay `scripts/
 `python3 long_advisor.py check --draft scripts/<ten>-draft.md` tới khi 0 LỖI (cảnh báo nào không sửa thì ghi lý do trong nháp),
 và đưa 2 đến 3 cặp tiêu đề + chữ bìa khác kiểu nhau (luật 9, để Trọng chọn và thử A/B). Muốn bot chấm sâu: `long-advisor.yml`
 mode `advise`.
+TRƯỚC KHI GỬI: làm lượt đạo diễn rà lại từng câu (THAY ĐỔI 31/12 ở đầu file), ghi mục "Lượt đạo diễn rà lại" vào nháp.
 Gửi nháp cho Trọng rồi DỪNG. Chỉ đi tiếp khi Trọng nhắn "ok kịch bản".
 
 ### Bước 2: Ghi kịch bản đã duyệt (JSON) + kiểm

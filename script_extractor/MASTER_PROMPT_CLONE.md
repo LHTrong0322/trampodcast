@@ -109,6 +109,9 @@ Theo đúng định dạng Bước 1 của skill smart-penguin-video (giống `s
 Lưu: `script_extractor/rewritten_scripts/<YYYYMMDD>-<ten-ngan>-draft.md`.
 
 ### Bước 6: Tự kiểm trước khi gửi Trọng
+Trước mọi phép kiểm dưới đây: LƯỢT ĐẠO DIỄN RÀ LẠI (Trọng 31/12, bắt buộc cho cả dịch 100% lẫn học khung): đóng vai đạo diễn,
+đọc lại từng câu, câu nào chưa ổn (chung chung, văn hoa, chỉ khuyên mà không chỉ cách) thì viết lại cho có giá trị nhất với người xem,
+ghi mục "Lượt đạo diễn rà lại" vào nháp. Chi tiết: `QUY-TRINH-CHUNG.md`, mục THAY ĐỔI 31/12.
 Chế độ dịch 100%: bỏ qua lệnh overlap; thay bằng đối chiếu đủ ý: đi lần lượt từng đoạn `timestamps.srt` của bản gốc,
 mỗi ý phải có trong bản dịch. Báo "đủ N/N ý", chỗ nào cố ý bỏ (chào hỏi, quảng cáo nhà tài trợ của kênh gốc) thì liệt kê.
 
