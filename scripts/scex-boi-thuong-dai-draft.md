@@ -208,3 +208,10 @@ File: thư mục scex-dang-lich trong thư mục dự án (scex-thumb-1.jpg đ�
 5. SAU NGÀY NÀY TIỀN CRYPTO CỦA BẠN Ở ĐÂU?: tờ lịch khoanh 24/6.
 6. SÀN MẤT TIỀN, BẠN PHẢI CHỨNG MINH: cánh cụt thám tử.
 7. ĐIỀU KHOẢN BỊ GIẤU: hợp đồng bị che đen, nhãn ĐÃ CHE.
+
+### Bìa 1 viết lại cho thân thiện (anh chọn ý bìa 1, 01/01)
+Cùng hình: cánh cụt chủ tiệm màu san hô ôm hộp tiền trống, toát mồ hôi; cánh cụt hacker lấp ló sau lưng; phông két sắt sáng hơn; chữ viết thường, nhãn xanh bạc hà (file scex-thumb-1a.jpg đến scex-thumb-1d.jpg).
+- 1A: "Gửi sàn 1 tỷ, / đền lại 500K?" + nhãn "hợp đồng viết vậy đó"
+- 1B: "Ủa, mất 1 tỷ / mà đền 500K?" + nhãn "đọc kỹ rồi hẵng nạp"
+- 1C: "1 tỷ của tui / còn 500K thôi" + nhãn "nếu sàn bị hack"
+- 1D: "Sàn bị hack... / 1 tỷ = 500K" + nhãn "bạn có biết chưa?"
