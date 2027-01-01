@@ -215,3 +215,5 @@ Cùng hình: cánh cụt chủ tiệm màu san hô ôm hộp tiền trống, to�
 - 1B: "Ủa, mất 1 tỷ / mà đền 500K?" + nhãn "đọc kỹ rồi hẵng nạp"
 - 1C: "1 tỷ của tui / còn 500K thôi" + nhãn "nếu sàn bị hack"
 - 1D: "Sàn bị hack... / 1 tỷ = 500K" + nhãn "bạn có biết chưa?"
+
+**BÌA CHÍNH ĐÃ CHỐT (anh, 01/01 23:40 VN): Bìa 1C** "1 tỷ của tui / còn 500K thôi", nhãn "nếu sàn bị hack" (file scex-thumb-1c.jpg). Tiêu đề đi cặp: "Điều khoản sàn crypto Việt không muốn bạn đọc".
