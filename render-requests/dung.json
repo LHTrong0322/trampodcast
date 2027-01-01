@@ -1,1 +1,1 @@
-{"script": "scripts/scex-boi-thuong-dai-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "BẢNG PHÂN CẢNH: Điều khoản sàn crypto Việt không muốn bạn đọc (SCEX), 120 cảnh, chờ Trọng duyệt trước khi dựng, ngày 02/01"}
+{"script": "scripts/scex-boi-thuong-dai-approved.json", "visual": "long", "board": true, "storyboard_ok": "02/01", "reserve_keys": 2, "note": "BẢN CHÍNH: Điều khoản sàn crypto Việt không muốn bạn đọc (SCEX), Trọng duyệt bảng phân cảnh 02/01, giọng Gemini, phụ đề giữa đáy, chữ trên hình nằm ngang không đè nhân vật"}
