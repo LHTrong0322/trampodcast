@@ -16,6 +16,12 @@
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
 
+THAY ĐỔI 01/01/2027 (Trọng xem video 50 nguyên tắc: "rà soát lại những đoạn chữ lệch (xéo thay vì nằm ngang) và chữ đè lên nhân vật"):
+  - Chữ trên hình luôn nằm ngang: con dấu (stamp) không còn xoay, board_kit.stamp bỏ rot, RigTest và board_layout mặc định 0 độ.
+  - Phụ đề video dài không đè thân nhân vật: short_cut.place_cue đo thân thật (board_layout.body_cover), dời phụ đề sang khoảng
+    trống cạnh nhân vật (chia 2 dòng nếu cần). Còn đè thì KIỂM PHỤ ĐỀ báo lỗi. Bảng phân cảnh nên chừa 1 góc dưới trống cạnh nhân vật.
+  - board_long check báo lỗi hình nhân vật, đồ vật PNG không có nền trong suốt.
+
 THAY ĐỔI 31/12 (Trọng: "tôi cần sau khi dịch xong kịch bản như này bạn hãy dóng vai đạo diễn thêm lần nữa, rà soát từ câu chữ
 đoạn nào chưa oke thì viết sao cho nó value với user nhất nhé"): LƯỢT ĐẠO DIỄN RÀ LẠI là bước BẮT BUỘC cho MỌI kịch bản (clone, dịch,
 viết mới), làm SAU khi viết hoặc dịch xong và TRƯỚC khi gửi Trọng duyệt (Bước 1). Cách làm: đọc lại từng câu như người xem lần đầu;

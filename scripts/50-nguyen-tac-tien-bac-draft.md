@@ -64,8 +64,8 @@ Nguyên tắc số 13: trả lương cho chính mình trước. Ngày lương v�
 Nguyên tắc số 14: đừng đuổi theo tiền nhanh. Meme coin, khoá học làm giàu sau một đêm, tất cả đều nuôi sự nóng vội. Tài sản thật lớn lên như một cái cây, không nổ như pháo hoa. Tới nguyên tắc 30, mình sẽ nói kỹ chuyện này.
 Nguyên tắc số 15: tự động hoá việc làm giàu. Kỷ luật là tốt, tự động còn tốt hơn. Cài lệnh chuyển tiền tự động vào sáng ngày lương về, trước cả lúc bạn kịp mở app mua sắm. Coi nó như một hoá đơn trả cho chính bạn 10 năm sau.
 Nguyên tắc số 16: đừng để mức sống tăng theo lương. Thảo được tăng lương từ 12 lên 20 triệu. Nếu chi tiêu cũng tăng từ 8 lên 16 triệu, phần dư vẫn chỉ 4 triệu. Nếu chi tiêu giữ ở 9 triệu, phần dư nhảy lên 11 triệu, gần gấp 3. Không cần bỏ niềm vui, chỉ cần tách niềm vui ra khỏi việc mua sắm.
-Nguyên tắc số 17: tiền là công cụ, không phải chiếc cúp để khoe. Người nghèo mua đồ để được thấy. Người giàu mua đồ để được tự do. Chiếc túi hiệu 20 triệu khoe được một tuần. Còn 20 triệu nằm trong quỹ khẩn cấp thì nuôi bạn hơn 2 tháng nếu chẳng may mất việc.
-Nguyên tắc số 18: chơi với người nghĩ lớn hơn. Cách nghĩ về tiền lây như cảm cúm. Người giàu nói về cơ hội và ý tưởng, người nghèo nói về người khác và giá cả. Thử nghe lại xem, tuần qua bạn nói chuyện gì nhiều nhất?
+Nguyên tắc số 17: tiền là công cụ, không phải chiếc cúp để khoe. Người nghèo mua đồ để flex với người khác. Người giàu mua đồ để được tự do. Chiếc túi hiệu 20 triệu khoe được một tuần. Còn 20 triệu nằm trong quỹ khẩn cấp thì nuôi bạn hơn 2 tháng nếu chẳng may mất việc.
+Nguyên tắc số 18: chơi với người nghĩ lớn hơn. Cách nghĩ về tiền lây như cảm cúm. Người giàu nói về cơ hội và ý tưởng, người nghèo nói xấu người khác và giá cả. Thử nghe lại xem, tuần qua bạn nói chuyện gì nhiều nhất?
 Nhưng cắt chi tiêu giỏi đến mấy cũng có giới hạn. Muốn đi xa hơn, Thảo phải nhìn sang vế bên kia của phép tính.
 
 Chữ trên hình: TRẢ CHO MÌNH TRƯỚC: 1,2 TRIỆU = 10% · CÁI CÂY, KHÔNG PHẢI PHÁO HOA · CHUYỂN TỰ ĐỘNG SAU NGÀY LƯƠNG · LƯƠNG 12 → 20 TRIỆU · DƯ 4 TRIỆU vs DƯ 11 TRIỆU · TÚI HIỆU 20 TRIỆU vs 2 THÁNG QUỸ KHẨN CẤP
@@ -137,7 +137,7 @@ Lời đọc:
 Nguyên tắc số 45: tạo ra trước khi tiêu thụ. Sáng mở mắt là lướt, xem, mua, bình luận, là bạn đang làm giàu cho người khác. Trước khi lướt, hãy làm ra một thứ: một bài chia sẻ, một món đồ cũ đăng bán, một trang ghi chép.
 Nguyên tắc số 46: coi thất bại là học phí. Rất nhiều triệu phú từng phá sản trước khi thành công. Thất bại thì mổ xẻ nó, chỉnh lại, rồi làm tiếp.
 Nguyên tắc số 47: dựng môi trường giúp mình. Môi trường dắt bạn mạnh hơn ý chí. Bỏ theo dõi những trang khoe của, theo dõi những kênh dạy kiến thức. Khi lựa chọn đúng thành lựa chọn dễ, bạn thắng cả những ngày chẳng có chút động lực nào.
-Nguyên tắc số 48: luôn thích nghi. Mười năm trước, ít ai nghĩ bán hàng qua livestream lại nuôi được cả một cửa hàng. Cách kiếm tiền hôm qua có thể không còn chạy hôm nay. Đừng sợ thay đổi, hãy sợ đứng yên.
+Nguyên tắc số 48: luôn thích nghi. Mười năm trước, ít ai nghĩ bán hàng qua livestream lại nuôi được cả một cửa hàng. Cách kiếm tiền hôm qua có thể không còn hiệu quả hôm nay. Đừng sợ thay đổi, hãy sợ đứng yên.
 Nguyên tắc số 49: tự định nghĩa giàu là gì. Với người này là có cửa hàng riêng, với người kia là có thời gian lo cho gia đình. Không tự định nghĩa, bạn sẽ chạy theo giấc mơ của người khác. Giàu thật sự là tự do chọn dùng thời gian cho việc gì, với ai.
 Nguyên tắc số 50: đừng bao giờ quên vì sao mình bắt đầu. Thảo muốn giàu vì năm 22 tuổi, mẹ nằm viện, Thảo phải gọi 6 cuộc điện thoại mới vay đủ 20 triệu tiền viện phí. Từ hôm đó, Thảo chỉ muốn một điều: lần sau mẹ ốm, không phải gọi cho ai nữa. Lý do của bạn có thể khác, nhưng hãy viết nó ra giấy và dán ở chỗ bạn nhìn thấy mỗi ngày. Những ngày muốn bỏ cuộc, tờ giấy ấy sẽ giữ bạn lại. Tiền chỉ là công cụ, và công cụ chỉ tốt bằng đôi tay cầm nó.
 

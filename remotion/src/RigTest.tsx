@@ -324,7 +324,7 @@ const MgView: React.FC<{m: Mg; W: number; H: number}> = ({m, W, H}) => {
   if (m.type === 'stamp') {
     const kk = sp(f, fps, m.t, {damping: 10, stiffness: 260, mass: 0.6});
     return (
-      <div style={at(m.x, m.y, {transform: `translate(-50%, -50%) rotate(${m.rot ?? -9}deg) scale(${2.4 - 1.4 * Math.min(1, kk)})`,
+      <div style={at(m.x, m.y, {transform: `translate(-50%, -50%) rotate(${m.rot ?? 0}deg) scale(${2.4 - 1.4 * Math.min(1, kk)})`,
         opacity: Math.min(1, kk * 2) * fadeOut(f, fps, m.out)})}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: m.size ?? 130, color: m.color ?? RED, border: `12px solid ${m.color ?? RED}`,
           borderRadius: 24, padding: '4px 40px', letterSpacing: '0.04em', background: 'rgba(255,255,255,0.88)', whiteSpace: 'nowrap'}}>{m.text}</div>

@@ -60,7 +60,9 @@ def num(to, x=0.42, y=0.5, at=None, **kw):
 
 
 def stamp(text, x=0.16, y=0.2, at=None, **kw):
-    """Con dấu đóng xuống (năm, KHÔNG, x2...). kw: size, color, rot."""
+    """Con dấu đóng xuống (năm, KHÔNG, x2...). kw: size, color.
+    Trọng 01/01/2027 ("rà soát lại những đoạn chữ lệch (xéo thay vì nằm ngang)"): chữ trên hình luôn nằm ngang, bỏ rot."""
+    kw.pop("rot", None)
     return {"type": "stamp", "text": text, "x": x, "y": y, "at": at, "size": kw.pop("size", 110), "color": kw.pop("color", INK), **kw}
 
 

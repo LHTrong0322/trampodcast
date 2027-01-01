@@ -94,7 +94,7 @@ def mg_boxes(m: dict) -> list[tuple[float, float, float, float]]:
         s = m.get("size", 130)
         w = text_w(m.get("text", ""), s) * 1.04 + 80 + 24
         h = s * 1.3 + 8 + 24
-        return [_rot_box(x, y, w, h, m.get("rot", -9))]
+        return [_rot_box(x, y, w, h, m.get("rot", 0))]
     if t == "cards":
         n, gap = int(m.get("n", 3)), m.get("gap", 0.16)
         out = []
@@ -374,7 +374,7 @@ def draw_mg(im, m: dict) -> None:
         td = ImageDraw.Draw(tile)
         td.rounded_rectangle([6, 6, w - 6, h - 6], radius=24, fill=(255, 255, 255, 225), outline=col, width=12)
         td.text((w / 2, h / 2), m.get("text", ""), font=_font(s), fill=col, anchor="mm")
-        tile = tile.rotate(-m.get("rot", -9), expand=True, resample=Image.BICUBIC)   # CSS rotate dương = chiều kim đồng hồ, PIL ngược lại
+        tile = tile.rotate(-m.get("rot", 0), expand=True, resample=Image.BICUBIC)   # CSS rotate dương = chiều kim đồng hồ, PIL ngược lại
         im.paste(tile, (int(x - tile.width / 2), int(y - tile.height / 2)), tile)
     elif t == "cards":
         n, gap = int(m.get("n", 3)), m.get("gap", 0.16)

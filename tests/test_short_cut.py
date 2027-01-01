@@ -80,7 +80,7 @@ def test_phu_de_video_dai_ne_the_ten_va_tu_kiem():
     assert S.sub_check(placed) == []
     scale = 1920 / S.LONG_CANVAS_W
     boxes = S.overlay_boxes(spec)
-    for a, b, c, yb, _ in placed:
+    for a, b, c, yb, *_ in placed:
         sb = S._sub_box(c, yb)
         for o in boxes:
             if o["t0"] < b and o["t1"] > a:

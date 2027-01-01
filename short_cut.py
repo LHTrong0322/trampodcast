@@ -728,12 +728,33 @@ def overlay_boxes(spec: dict) -> list[dict]:
     return out
 
 
-def _sub_box(text: str, y_bottom: float) -> tuple[float, float, float, float]:
-    """Khung phụ đề trên khung 1080x608, căn giữa, mép dưới ở y_bottom."""
-    w = _sub_font().getlength(text) + 12
-    n = max(1, math.ceil(w / SUB_WRAP_W))
-    bw = min(w, SUB_WRAP_W)
-    return ((LONG_CANVAS_W - bw) / 2, y_bottom - n * SUB_LINE_H, (LONG_CANVAS_W + bw) / 2, y_bottom)
+def _sub_box(text: str, y_bottom: float, cx: float = LONG_CANVAS_W / 2) -> tuple[float, float, float, float]:
+    """Khung phụ đề trên khung 1080x608, giữa ngang ở cx, mép dưới ở y_bottom. Chữ có \\N (xuống dòng tay) thì đo từng dòng."""
+    parts = text.split("\\N")
+    if len(parts) > 1:
+        bw = max(_sub_font().getlength(x) for x in parts) + 12
+        n = len(parts)
+    else:
+        w = _sub_font().getlength(text) + 12
+        n = max(1, math.ceil(w / SUB_WRAP_W))
+        bw = min(w, SUB_WRAP_W)
+    return (cx - bw / 2, y_bottom - n * SUB_LINE_H, cx + bw / 2, y_bottom)
+
+
+def _wrap2(text: str, maxw: float) -> str | None:
+    """Chia cụm phụ đề thành tối đa 2 dòng vừa bề ngang maxw (đơn vị khung 1080). Không vừa thì None."""
+    if _sub_font().getlength(text) + 12 <= maxw:
+        return text
+    ws = text.split()
+    best = None
+    for i in range(1, len(ws)):
+        a, b = " ".join(ws[:i]), " ".join(ws[i:])
+        if _dangles(ws[i - 1]):
+            continue
+        m = max(_sub_font().getlength(a), _sub_font().getlength(b)) + 12
+        if m <= maxw and (best is None or m < best[0]):
+            best = (m, a + "\\N" + b)
+    return best[1] if best else None
 
 
 def _hit(a, b, pad: float = 6) -> float:
@@ -742,35 +763,92 @@ def _hit(a, b, pad: float = 6) -> float:
     return w * h if w > 0 and h > 0 else 0.0
 
 
-def place_cue(text: str, t0: float, t1: float, boxes: list[dict], scale: float) -> tuple[float, list[str]]:
-    """Chọn chỗ đặt phụ đề (mép dưới, đơn vị khung 1080x608) không đè chữ/đồ hoạ đang hiện. Thứ tự thử: sát đáy,
-    ngay trên vật đè, sát đỉnh khung. Trả (y_bottom, các vật vẫn đè nếu không chỗ nào trống)."""
+# Trọng 01/01/2027 (video 50 nguyên tắc tiền bạc: "rà soát lại ... chữ đè lên nhân vật"): phụ đề video dài không được nằm
+# đè lên thân nhân vật. Đo thân thật (điểm ảnh có màu, board_layout.body_cover), phủ quá 3% khung phụ đề là đè.
+CHAR_COVER_MAX = 0.03
+
+
+def char_actors(spec: dict) -> list[dict]:
+    """Nhân vật từng cảnh (hộp ảnh + mặt nạ thân, tính cả máy quay đẩy) kèm giờ hiện, toạ độ px của video 1920x1080."""
+    import board_layout as BLY
+    out = []
+    for sh in spec.get("shots", []):
+        if sh.get("kind") == "video":
+            continue
+        s0 = float(sh.get("start", 0)); s1 = s0 + float(sh.get("dur", 0))
+        push = BLY.push_of(sh)
+        for c in sh.get("chars", []) or []:
+            if not c.get("src"):
+                continue
+            try:
+                act = BLY.actor(c, True, push)
+            except Exception:
+                act = None
+            if not act:
+                continue
+            t0 = float(c.get("t") if c.get("t") is not None else s0)
+            t1 = min(s1, float(c["out"])) if c.get("out") is not None else s1
+            out.append({"t0": t0, "t1": t1, "act": act, "what": act["name"]})
+    return out
+
+
+def place_cue(text: str, t0: float, t1: float, boxes: list[dict], scale: float,
+              chars: list[dict] | None = None) -> tuple[float, list[str], float, str]:
+    """Chọn chỗ đặt phụ đề (mép dưới, đơn vị khung 1080x608) không đè chữ/đồ hoạ đang hiện và không đè thân nhân vật.
+    Thứ tự thử: sát đáy giữa khung; sát đáy ở khoảng trống bên cạnh nhân vật (chia 2 dòng nếu cần); ngay trên vật đè,
+    ngay dưới vật đè, sát đỉnh khung. Trả (y_bottom, các vật vẫn đè, x giữa, chữ đã chia dòng)."""
+    import board_layout as BLY
     live = [dict(b, cb=tuple(v / scale for v in b["box"])) for b in boxes if b["t0"] < t1 - 0.05 and b["t1"] > t0 + 0.05]
-    tries = [LONG_CANVAS_H - LONG_SUB_BOTTOM]
+    acts = [a for a in (chars or []) if a["t0"] < t1 - 0.05 and a["t1"] > t0 + 0.05]
+    k = 1920 / LONG_CANVAS_W   # board_layout đo trên khung 1920x1080
+
+    def hits_of(sb):
+        hit = sum(_hit(sb, b["cb"]) for b in live)
+        names = [b["what"] for b in live if _hit(sb, b["cb"]) > 0]
+        for a in acts:
+            cov = BLY.body_cover(tuple(v * k for v in sb), a["act"])
+            if cov > CHAR_COVER_MAX:
+                hit += cov * (sb[2] - sb[0]) * (sb[3] - sb[1])
+                names.append(a["what"])
+        return hit, names
+
+    # ô trống ngang bên trái / bên phải nhân vật (đơn vị khung 1080)
+    xs = []
+    if acts:
+        x0 = min(a["act"]["box"][0] for a in acts) / k
+        x1 = max(a["act"]["box"][2] for a in acts) / k
+        for lo, hi in ((16, x0 - 8), (x1 + 8, LONG_CANVAS_W - 16)):
+            if hi - lo >= 260:
+                xs.append(((lo + hi) / 2, hi - lo))
+    bottom = LONG_CANVAS_H - LONG_SUB_BOTTOM
+    cand = [(bottom, LONG_CANVAS_W / 2, text)]
+    for cx, span in xs:
+        t2 = _wrap2(text, span)
+        if t2:
+            cand.append((bottom, cx, t2))
     h = _sub_box(text, 0)[3] - _sub_box(text, 0)[1]
     for b in sorted(live, key=lambda b: -b["cb"][1]):
-        tries.append(b["cb"][1] - 10)          # ngay trên vật đè
+        cand.append((b["cb"][1] - 10, LONG_CANVAS_W / 2, text))          # ngay trên vật đè
     for b in sorted(live, key=lambda b: -b["cb"][3]):
-        tries.append(b["cb"][3] + 10 + h)      # ngay dưới vật đè
-    tries.append(LONG_SUB_BOTTOM + h)
-    best, best_hit = tries[0], None
-    for yb in tries:
-        if yb - h < 8 or yb > LONG_CANVAS_H - 8:
+        cand.append((b["cb"][3] + 10 + h, LONG_CANVAS_W / 2, text))      # ngay dưới vật đè
+    cand.append((LONG_SUB_BOTTOM + h, LONG_CANVAS_W / 2, text))
+    best, best_hit, best_names = cand[0], None, []
+    for yb, cx, tx in cand:
+        sb = _sub_box(tx, yb, cx)
+        if sb[1] < 8 or yb > LONG_CANVAS_H - 8:
             continue
-        sb = _sub_box(text, yb)
-        hit = sum(_hit(sb, b["cb"]) for b in live)
+        hit, names = hits_of(sb)
         if hit == 0:
-            return yb, []
+            return yb, [], cx, tx
         if best_hit is None or hit < best_hit:
-            best, best_hit = yb, hit
-    sb = _sub_box(text, best)
-    return best, [b["what"] for b in live if _hit(sb, b["cb"]) > 0]
+            best, best_hit, best_names = (yb, cx, tx), hit, names
+    return best[0], best_names, best[1], best[2]
 
 
 def sub_check(cues: list[tuple[float, float, str, float, list[str]]]) -> list[str]:
     """Tự kiểm phụ đề trước khi gửi: đè chữ trên hình, cụm kết thúc bằng từ treo, cụm quá 2 dòng."""
     bad = []
-    for a, b, c, _y, hits in cues:
+    for a, b, c, _y, hits, *_ in cues:
         if hits:
             bad.append(f"{ts(a)} phụ đề \"{c}\" vẫn đè: {', '.join(hits)}")
         ws = c.split()
@@ -809,11 +887,12 @@ def long_sub_ass(A: list[dict], spec: dict) -> tuple[str, list]:
         a, b, c = cues[i]
         if b > cues[i + 1][0]:
             cues[i] = (a, max(a + 0.05, cues[i + 1][0]), c)
+    chars = char_actors(spec)
     for a, b, c in cues:
-        yb, hits = place_cue(c, a, b, boxes, scale)
-        placed.append((a, b, c, yb, hits))
-        # \an2 + \pos: mép dưới phụ đề ở yb, căn giữa ngang, mọi thông số chữ giữ nguyên dòng Sub của Short
-        lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\an2\\pos({LONG_CANVAS_W // 2},{yb:.0f})}}{c}")
+        yb, hits, cx, tx = place_cue(c, a, b, boxes, scale, chars)
+        placed.append((a, b, c, yb, hits, cx))
+        # \an2 + \pos: mép dưới phụ đề ở yb, giữa ngang ở cx (né nhân vật), mọi thông số chữ giữ nguyên dòng Sub của Short
+        lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\an2\\pos({cx:.0f},{yb:.0f})}}{tx}")
     return "\n".join(lines) + "\n", placed
 
 
@@ -828,7 +907,7 @@ def burn_long_subs(video: Path, spec_path: Path, out: Path) -> Path:
     ass = Path(out).with_suffix(".ass")
     ass.write_text(text, encoding="utf-8")
     bad = sub_check(placed)
-    moved = sum(1 for p in placed if p[3] != LONG_CANVAS_H - LONG_SUB_BOTTOM)
+    moved = sum(1 for p in placed if p[3] != LONG_CANVAS_H - LONG_SUB_BOTTOM or abs(p[5] - LONG_CANVAS_W / 2) > 1)
     rep = Path(out).with_name(Path(out).stem + "-sub-check.txt")
     rep.write_text("\n".join(bad) + ("\n" if bad else ""), encoding="utf-8")
     print(f"KIỂM PHỤ ĐỀ: {len(placed)} cụm, {moved} cụm dời chỗ để né chữ trên hình, {len(bad)} lỗi còn lại", flush=True)
