@@ -54,7 +54,7 @@ def tiktok_caption(plan: dict) -> str | None:
         return SU.strip_links(tt["caption"])[:2200]
     fb = plan.get("facebook") or {}
     if fb.get("caption") and str(fb.get("item", "")).startswith("short"):
-        return SU.strip_links(fb["caption"])[:2200]
+        return SU.strip_links(fb.get("caption_cu") or fb["caption"])[:2200]
     return None
 
 
