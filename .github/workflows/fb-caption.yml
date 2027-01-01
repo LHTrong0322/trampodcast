@@ -1,0 +1,34 @@
+name: Đổi caption Facebook bài đã hẹn
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "File {mã bài: title}, vd scripts/fb-caption/2027-01-01.json"
+        required: true
+      only:
+        description: "Chỉ đổi 1 mã bài (để thử). Trống = cả file"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /fb_caption.py
+            /scripts/fb-caption/
+            /scripts/posts/*.json
+          sparse-checkout-cone-mode: false
+      - run: pip install -q requests
+      - env:
+          FILE: ${{ github.event.inputs.file }}
+          ONLY: ${{ github.event.inputs.only }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python fb_caption.py "$FILE" "$ONLY"
