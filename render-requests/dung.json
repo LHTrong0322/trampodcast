@@ -1,1 +1,1 @@
-{"script": "scripts/50-nguyen-tac-tien-bac-approved.json", "visual": "long", "board": true, "storyboard": true, "reserve_keys": 2, "note": "BẢNG PHÂN CẢNH chờ anh Trọng duyệt: 50 nguyên tắc tiền bạc, 231 cảnh, 22 hình mới vẽ Google Flow 01/01, đã tự soát 20 tờ"}
+{"script": "scripts/50-nguyen-tac-tien-bac-approved.json", "visual": "long", "board": true, "storyboard_ok": "01/01", "reserve_keys": 2, "note": "BẢN CHÍNH giọng Gemini: 50 nguyên tắc tiền bạc, Trọng duyệt bảng phân cảnh 231 cảnh 01/01, giữ lại chờ tự soát"}
