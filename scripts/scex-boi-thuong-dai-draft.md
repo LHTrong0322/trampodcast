@@ -1,4 +1,4 @@
-# Những lưu ý dành cho anh em đầu tư crypto năm 2027 (kịch bản video dài, bản anh viết lại)
+# Điều khoản sàn crypto Việt không muốn bạn đọc (kịch bản video dài, bản anh viết lại)
 
 - Nguồn ý: reel Facebook anh gửi (bãi giữ xe thu phí, mất xe đền bằng giá vé) + điều khoản SCEX bản 25/11 và 30/12/2026
 - Dạng: video dài
@@ -12,8 +12,8 @@
 
 ## Tiêu đề
 
-Anh tạm đặt: Những lưu ý dành cho anh em đầu tư crypto năm 2027
-(Gợi ý tiêu đề gây tò mò thêm đang gửi anh ở chat chính.)
+ĐÃ CHỐT (anh, 01/01 23:18 VN): Điều khoản sàn crypto Việt không muốn bạn đọc
+(Tiêu đề tạm trước đó: Những lưu ý dành cho anh em đầu tư crypto năm 2027.)
 
 ## Hook + lời hứa
 
@@ -198,8 +198,13 @@ Chữ trên hình: THÁNG 11: 500 NGHÌN · TỪ 30/12: BẠN CHỨNG MINH ĐƯ�
 
 Với hợp đồng này, bạn sẽ để bao nhiêu phần trăm tài sản crypto của mình trên sàn SCEX? Viết con số và lý do nhé.
 
-## Ảnh bìa (3 cặp tiêu đề + chữ bìa để thử A/B)
+## Ảnh bìa (7 bản cho anh chọn, đi cặp với tiêu đề đã chốt)
 
-1. Tiêu đề 1 + bìa: thumb_stat "0,05%", thumb_text "mất 1 tỷ, đền bao nhiêu?", thumb_tag "HỢP ĐỒNG SCEX"; hình cánh cụt chủ bãi giơ tấm vé 5 nghìn trước bãi trống.
-2. Tiêu đề 2 + bìa: thumb_before "Đền 500 nghìn", thumb_after "Đền ???", thumb_tag "BẢN SỬA 30/12".
-3. Tiêu đề 3 + bìa: thumb_stat "5 cái bẫy", thumb_text "trước khi nạp tiền", thumb_tag "SÀN HỢP PHÁP ĐẦU TIÊN".
+File: thư mục scex-dang-lich trong thư mục dự án (scex-thumb-1.jpg đến scex-thumb-7.jpg, bảng xem nhanh scex-thumb-tong-hop.jpg, script make_scex_thumbs.py). Hình từ bộ đồ nghề kênh (nhân vật Pudgy, đạo cụ, phông vẽ sẵn), không ảnh stock, không @handle.
+1. GỬI SÀN 1 TỶ, ĐỀN 500K: cánh cụt hacker trước két sắt báo động.
+2. SÀN LÀM MẤT, ĐỀN 0,05% tiền của bạn: cánh cụt nhìn két rỗng, sàn giao dịch đỏ.
+3. ĐỌC KỸ DÒNG NÀY trước khi nạp tiền: trang hợp đồng khoanh đỏ + kính lúp.
+4. HOLD CÀNG LÂU ĐỀN 0Đ: cánh cụt ôm kim cương (diamond hands).
+5. SAU NGÀY NÀY TIỀN CRYPTO CỦA BẠN Ở ĐÂU?: tờ lịch khoanh 24/6.
+6. SÀN MẤT TIỀN, BẠN PHẢI CHỨNG MINH: cánh cụt thám tử.
+7. ĐIỀU KHOẢN BỊ GIẤU: hợp đồng bị che đen, nhãn ĐÃ CHE.
