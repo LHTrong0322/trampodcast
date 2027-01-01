@@ -985,6 +985,30 @@
       "en": "Japanese zen temple room, tatami, rock garden",
       "vector": true,
       "src": "google_flow_1512"
+    },
+    "scex_server_room_alarm": {
+      "vi": "phòng máy chủ tối, đèn báo động đỏ, tủ rack mở, màn hình ổ khoá vỡ. dùng khi nói sàn bị hack, sự cố bảo mật",
+      "en": "dark server room with red alarm lights and a broken lock screen",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "scex_exchange_lobby": {
+      "vi": "sảnh sàn giao dịch sáng sủa, bảng nến lớn, cổng kiểm soát. dùng khi nói sàn crypto trong nước, văn phòng sàn",
+      "en": "bright exchange lobby with a big candle chart screen and turnstiles",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "scex_arbitration_room": {
+      "vi": "phòng trọng tài/xử kiện gỗ ấm, ba ghế chủ toạ. dùng khi nói trọng tài, kiện tụng, giải quyết tranh chấp",
+      "en": "warm wooden arbitration hearing room",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "scex_parking_lot_night": {
+      "vi": "bãi giữ xe máy ban đêm kiểu Việt, chòi bảo vệ xanh, ghế nhựa. dùng khi nói bãi giữ xe, gửi xe",
+      "en": "Vietnamese motorbike parking lot at night with a guard booth",
+      "vector": true,
+      "src": "google_flow_0101"
     }
   },
   "props": {
@@ -5179,6 +5203,60 @@
       "en": "tall stack of colorful books with a cup of tea",
       "vector": true,
       "src": "google_flow_0101"
+    },
+    "prop_scex_contract_fine_print": {
+      "vi": "chồng hợp đồng dày chữ nhỏ, vòng đỏ khoanh một điều khoản, kính lúp. dùng khi nói điều khoản, đọc kỹ hợp đồng, chữ nhỏ",
+      "en": "thick contract stack with a red circled clause and magnifier",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "prop_scex_parking_ticket": {
+      "vi": "vé giữ xe giấy vàng có dấu đỏ. dùng khi nói vé xe, tiền giữ xe, đền bằng giá vé",
+      "en": "yellow paper parking ticket with a red stamp",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "prop_scex_sh_scooter": {
+      "vi": "xe tay ga màu kem kiểu SH. dùng khi nói chiếc xe máy đắt tiền, tài sản gửi giữ",
+      "en": "cream premium scooter",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "scex_minh_piggy_teal": {
+      "vi": "Minh, nhà đầu tư trẻ (thân xanh teal, kính tròn, áo sơ mi trắng) ôm heo đất đầy tiền. dùng khi nói Minh gửi tiền, tiết kiệm, vốn",
+      "en": "teal investor penguin Minh hugging a piggy bank",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "minh",
+      "body": "teal"
+    },
+    "scex_minh_phone_teal": {
+      "vi": "Minh (thân xanh teal, kính tròn) lo lắng cầm điện thoại. dùng khi nói Minh đọc tin, lo mất tiền, kiểm tra tài khoản sàn",
+      "en": "worried teal penguin Minh holding a phone",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "minh",
+      "body": "teal"
+    },
+    "scex_manager_grey": {
+      "vi": "ông chủ/quản lý sàn (thân xám ấm, vest đen cà vạt đỏ) ôm cọc tiền. dùng khi nói sàn giao dịch, chủ bãi, bên thu phí",
+      "en": "warm grey manager penguin in a black suit holding cash",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "quan_ly_san",
+      "body": "warm grey"
+    },
+    "scex_guard_orange": {
+      "vi": "bảo vệ bãi xe (thân cam ấm, mũ xanh lá, áo phản quang) giơ tờ vé. dùng khi nói bãi giữ xe, người giữ xe, đền bằng vé",
+      "en": "warm orange parking guard penguin holding a ticket",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "bao_ve",
+      "body": "warm orange"
     }
   },
   "cameos": {

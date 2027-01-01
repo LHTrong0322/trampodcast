@@ -98,6 +98,7 @@ VOICE_OK = {
     "mindset", "deal", "trend", "check", "list", "top", "fomo", "fud", "hodl", "shark", "short", "long", "trader",
     "trading", "holder", "whale", "freelancer", "freelance", "shipper", "grab", "voucher", "sale", "combo", "kpi",
     "email", "web", "lab", "viral", "golf", "podcast", "livestream", "ceo", "cfo", "fed", "cpi", "gdp", "usd", "vnd", "s&p", "nasdaq", "dow", "game", "games", "chatbot", "robot",
+    "hack", "hacker", "holders", "user", "cash", "binance", "bybit", "scex",
 }
 INSTR = re.compile(r"[\[\]{}]|\((?:[^()]*\b(?:đọc|giọng|nhấn|ngừng|pause|read|tone|voice)\b[^()]*)\)|"
                    r"\b(director'?s? notes?|audio profile|read (this|all|slowly)|speak(ing)? (slowly|fast)|"

@@ -1,0 +1,8 @@
+{
+ "script": "scripts/scex-boi-thuong-dai-approved.json",
+ "board": "boards/scex-boi-thuong-dai-approved.py",
+ "board_hash": "07462c4fae2070e5",
+ "fingerprint": "v2cd91f60c2a0eca",
+ "shots": 120,
+ "note": "Đã xem hết 10 tờ 120 cảnh. Sửa: số trung tính (1 tỷ, 5 nghìn, phí 500 nghìn, vốn 10.000 tỷ, 30 ngày, 6 tháng, 15 triệu, 300 và 30 triệu) đổi từ xanh sang màu mực, 0 đồng đổi sang đỏ; cảnh 73 và 81 bỏ khiên có dấu tick (trái nghĩa câu cảnh báo) thay bằng phòng máy chủ và két rỗng; cảnh 85 bỏ ổ khoá lặp, dùng phông bãi xe; cảnh 67 đống xu và cảnh 68 kính lúp phóng to; cảnh 97 ba nhãn xếp dọc hết đè nhau. Chữ nằm ngang, không đè nhân vật, nhân vật thấy trọn chân. Còn 1 cảnh báo câu dài 50 từ ở phần 2 (chữ Trọng đã duyệt, giữ nguyên)."
+}
