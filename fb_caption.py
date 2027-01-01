@@ -1,68 +1,69 @@
 """Đổi caption Facebook của bài đã hẹn (Trọng 01/01/2027: caption = 1 title ngắn 2 đến 6 từ).
-python fb_caption.py <file {mã bài: title}> [chỉ 1 mã]  Đọc trước, đổi, đọc lại để kiểm. Không đụng giờ đăng."""
+python fb_caption.py <file {mã bài: title}> [1 mã | LIST]   LIST = chỉ đọc, không đổi gì.
+Sửa Reel đã hẹn trong Business Suite làm Reel đổi mã, fb_id trong state có thể cũ, nên tìm bài theo giờ hẹn + câu đầu."""
 import json, os, sys, time
 import requests
 
 API = "https://graph.facebook.com/v25.0/"
-TOK = os.environ["FB_PAGE_TOKEN"].strip()
-FIELDS = "description,title,published,scheduled_publish_time"
+TOK, PAGE = os.environ["FB_PAGE_TOKEN"].strip(), os.environ["FB_PAGE_ID"].strip()
 
 
-def doc(i):
-    r = requests.get(API + i, params={"fields": FIELDS, "access_token": TOK}, timeout=30)
-    return r.json() if r.ok else {"loi": r.text[:250]}
+def dang_hen():
+    ra, url = [], API + PAGE + "/scheduled_posts"
+    p = {"fields": "id,message,scheduled_publish_time,attachments{target}", "limit": 50, "access_token": TOK}
+    while url:
+        r = requests.get(url, params=p, timeout=60)
+        if not r.ok:
+            sys.exit("Không đọc được danh sách: " + r.text[:300])
+        j = r.json(); ra += j.get("data", [])
+        url, p = (j.get("paging") or {}).get("next"), None
+    return ra
 
 
-def liet_ke():
-    """Chỉ đọc: thử từng mã trong lịch + danh sách bài đang hẹn trên Trang."""
-    page = os.environ["FB_PAGE_ID"].strip()
-    for ma in json.load(open(sys.argv[1], encoding="utf-8")):
-        i = json.load(open(f"scripts/posts/{ma}.state.json", encoding="utf-8"))["fb_id"]
-        for f in ("id", FIELDS):
-            r = requests.get(API + i, params={"fields": f, "access_token": TOK}, timeout=30)
-            print("MÃ", ma, i, r.status_code, json.dumps(r.json(), ensure_ascii=False)[:420])
-    for canh, f in (("scheduled_posts", "id,message,scheduled_publish_time,attachments{target,type}"),
-                    ("video_reels", "id,description,published,scheduled_publish_time,status"), ("videos", FIELDS)):
-        url, p, n = API + page + "/" + canh, {"fields": f, "limit": 50, "access_token": TOK}, 0
-        while url and n < 4:
-            r = requests.get(url, params=p, timeout=60); j = r.json(); n += 1
-            if not r.ok:
-                print("LIST", canh, "LỖI", r.text[:300]); break
-            for x in j.get("data", []):
-                print("LIST", canh, json.dumps(x, ensure_ascii=False)[:700])
-            url, p = (j.get("paging") or {}).get("next"), None
+def video_id(x):
+    return (((x.get("attachments") or {}).get("data") or [{}])[0].get("target") or {}).get("id")
 
 
-if len(sys.argv) > 2 and sys.argv[2] == "LIST":
-    liet_ke(); sys.exit()
+def tim(ds, fb, t):
+    dau = fb["caption"][:25]
+    k = [x for x in ds if x.get("scheduled_publish_time") == fb["publish_unix"]
+         and ((x.get("message") or "").startswith(dau) or x.get("message") == t)]
+    return k[0] if len(k) == 1 else None
+
 
 ds = json.load(open(sys.argv[1], encoding="utf-8"))
 mot = sys.argv[2] if len(sys.argv) > 2 else ""
-ok, hong, lien = 0, [], 0
-for ma, t in ds.items():
-    if mot and ma != mot:
+if mot and mot != "LIST":
+    ds = {mot: ds[mot]}
+plan = {m: json.load(open(f"scripts/posts/{m}.json", encoding="utf-8"))["facebook"] for m in ds}
+truoc, lien = dang_hen(), 0
+print("Đang hẹn trên Trang:", len(truoc))
+for m, t in ds.items() if mot != "LIST" else []:
+    x = tim(truoc, plan[m], t)
+    if not x:
+        print("KHÔNG THẤY", m); continue
+    print("CŨ", m, json.dumps(x, ensure_ascii=False))
+    if x.get("message") == t:
         continue
-    plan = json.load(open(f"scripts/posts/{ma}.json", encoding="utf-8"))
-    i = json.load(open(f"scripts/posts/{ma}.state.json", encoding="utf-8"))["fb_id"]
-    cu = doc(i)
-    print("CŨ", ma, json.dumps(cu, ensure_ascii=False))
-    data = {"access_token": TOK, "description": t}
-    if plan["facebook"].get("item") == "long":
-        data["name"] = t
-    loi = cu.get("loi")
-    if not loi and (cu.get("description") != t or ("name" in data and cu.get("title") != t)):
-        r = requests.post(API + i, data=data, timeout=60)
-        loi = None if r.ok else r.text[:250]
-        time.sleep(1.5)
-    moi = {} if loi else doc(i)
-    gio = moi.get("scheduled_publish_time") == cu.get("scheduled_publish_time") or moi.get("published")
-    if not loi and moi.get("description") == t and gio and ("name" not in data or moi.get("title") == t):
-        ok, lien = ok + 1, 0
-        print("OK", ma, json.dumps(moi, ensure_ascii=False))
+    if plan[m].get("item") == "long":   # video dài có ô tiêu đề riêng
+        r = requests.post(API + video_id(x), data={"access_token": TOK, "description": t, "name": t}, timeout=60)
     else:
-        hong.append(ma); lien += 1
-        print("HỎNG", ma, loi or json.dumps(moi, ensure_ascii=False))
-        if lien == 3:
-            print("DỪNG: 3 bài lỗi liên tiếp"); break
-print(f"XONG: {ok} đúng, {len(hong)} hỏng {hong}")
-sys.exit(bool(hong))
+        r = requests.post(API + x["id"], data={"access_token": TOK, "message": t}, timeout=60)
+    lien = 0 if r.ok else lien + 1
+    print("GỬI", m, r.status_code, "" if r.ok else r.text[:300])
+    if lien == 3:
+        print("DỪNG: 3 bài lỗi liên tiếp"); break
+    time.sleep(1)
+if mot != "LIST":
+    time.sleep(5)
+sau, dung = dang_hen(), 0   # đọc lại từ Facebook
+for m, t in ds.items():
+    x = tim(sau, plan[m], t)
+    dat = bool(x) and x["message"] == t
+    dung += dat
+    them = ""
+    if x and plan[m].get("item") == "long":
+        them = requests.get(API + video_id(x), params={"fields": "title,description", "access_token": TOK}, timeout=30).text[:300]
+    print("ĐÚNG" if dat else "CHƯA", m, "|", x["message"][:60] if x else "không thấy bài", "|", video_id(x) if x else "", them)
+print(f"KẾT QUẢ: {dung}/{len(ds)} đúng, Trang đang hẹn {len(sau)} bài")
+sys.exit(mot != "LIST" and dung != len(ds))
