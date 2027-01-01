@@ -1,1 +1,1 @@
-{"script": "scripts/50-nguyen-tac-tien-bac-approved.json", "visual": "long", "board": true, "storyboard_ok": "01/01", "reserve_keys": 2, "note": "BẢN CHÍNH lượt 2: 50 nguyên tắc tiền bạc, Trọng sửa 3 câu + chữ nằm ngang + phụ đề né nhân vật (01/01), giữ lại chờ tự soát"}
+{"script": "scripts/50-nguyen-tac-tien-bac-approved.json", "visual": "long", "board": true, "storyboard": true, "reserve_keys": 2, "note": "Lưu khung bảng phân cảnh lượt 3 (phụ đề né nhân vật, đồ vật)"}
