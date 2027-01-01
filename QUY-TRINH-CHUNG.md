@@ -18,8 +18,10 @@ Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệ
 
 THAY ĐỔI 01/01/2027 (Trọng xem video 50 nguyên tắc: "rà soát lại những đoạn chữ lệch (xéo thay vì nằm ngang) và chữ đè lên nhân vật"):
   - Chữ trên hình luôn nằm ngang: con dấu (stamp) không còn xoay, board_kit.stamp bỏ rot, RigTest và board_layout mặc định 0 độ.
-  - Phụ đề video dài không đè thân nhân vật: short_cut.place_cue đo thân thật (board_layout.body_cover), dời phụ đề sang khoảng
-    trống cạnh nhân vật (chia 2 dòng nếu cần). Còn đè thì KIỂM PHỤ ĐỀ báo lỗi. Bảng phân cảnh nên chừa 1 góc dưới trống cạnh nhân vật.
+  - "Chữ đè nhân vật" là luật cho CHỮ TRÊN HÌNH (nhãn, thẻ số, con dấu, tiêu đề), KHÔNG phải phụ đề. Trọng (cùng ngày, lượt 3):
+    "sao sub né 1 bên vậy bro? ... chữ trong video chứ tôi không nói vietsub, sub đè lên người là no problem". Phụ đề video dài
+    luôn giữa ngang, sát đáy, được phép đè lên người nhân vật; chỉ dời lên/xuống khi đè chữ hoặc đồ hoạ trên hình
+    (short_cut.place_cue). Chữ trên hình thì không được đè thân nhân vật: board_long check báo, tự soát bằng mắt trước khi gửi.
   - board_long check báo lỗi hình nhân vật, đồ vật PNG không có nền trong suốt.
 
 THAY ĐỔI 31/12 (Trọng: "tôi cần sau khi dịch xong kịch bản như này bạn hãy dóng vai đạo diễn thêm lần nữa, rà soát từ câu chữ

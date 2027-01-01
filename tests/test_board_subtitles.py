@@ -34,17 +34,15 @@ def test_cues_never_overlap_in_time():
         assert b0 <= a1 + 1e-9
 
 
-def test_subtitle_avoids_character_body():
-    """01/01/2027 (video 50 nguyên tắc: "chữ đè lên nhân vật"): phụ đề dời sang khoảng trống cạnh nhân vật, không đè thân."""
+def test_subtitle_stays_centered_over_character():
+    """01/01/2027 (Trọng, lượt 3: "sub đè lên người là no problem"): phụ đề video dài luôn giữa ngang khung, sát đáy,
+    không né nhân vật sang một bên."""
     import short_cut as S
-    import board_layout as BLY
     spec = {"width": 1920, "height": 1080, "shots": [{"start": 0, "dur": 5, "kind": "board",
-            "chars": [{"src": "assets/mascot/think.png", "x": 0.82, "y": 1.04, "h": 0.56}]}]}
+            "chars": [{"src": "assets/mascot/think.png", "x": 0.5, "y": 1.04, "h": 0.56}]}]}
     A = [{"start": 0.0, "end": 4.0, "text": "Bạn bấm vào video này, nghĩa là 80% đó bạn đi rồi."}]
     _txt, placed = S.long_sub_ass(A, spec)
-    acts = S.char_actors(spec)
     for a, b, c, yb, hits, cx in placed:
         assert hits == []
-        assert cx < S.LONG_CANVAS_W / 2
-    assert acts and all(BLY.body_cover(tuple(v * 1920 / 1080 for v in S._sub_box("x", p[3], p[5])), acts[0]["act"]) <= S.CHAR_COVER_MAX
-                        for p in placed)
+        assert abs(cx - S.LONG_CANVAS_W / 2) < 1
+        assert yb == S.LONG_CANVAS_H - S.LONG_SUB_BOTTOM

@@ -763,86 +763,38 @@ def _hit(a, b, pad: float = 6) -> float:
     return w * h if w > 0 and h > 0 else 0.0
 
 
-# Trọng 01/01/2027 (video 50 nguyên tắc tiền bạc: "rà soát lại ... chữ đè lên nhân vật"): phụ đề video dài không được nằm
-# đè lên thân nhân vật (và đồ vật). Đo thân thật (điểm ảnh có màu, board_layout.body_cover), phủ quá 3% khung phụ đề là đè.
-CHAR_COVER_MAX = 0.03
-
-
-def char_actors(spec: dict) -> list[dict]:
-    """Nhân vật và đồ vật từng cảnh (hộp ảnh + mặt nạ thân, tính cả máy quay đẩy) kèm giờ hiện, toạ độ px của video 1920x1080."""
-    import board_layout as BLY
-    out = []
-    for sh in spec.get("shots", []):
-        if sh.get("kind") == "video":
-            continue
-        s0 = float(sh.get("start", 0)); s1 = s0 + float(sh.get("dur", 0))
-        push = BLY.push_of(sh)
-        for c, is_char in [(c, True) for c in sh.get("chars", []) or []] + [(p, False) for p in sh.get("props", []) or []]:
-            if not c.get("src"):
-                continue
-            try:
-                act = BLY.actor(c, is_char, push)
-            except Exception:
-                act = None
-            if not act:
-                continue
-            t0 = float(c.get("t") if c.get("t") is not None else s0)
-            t1 = min(s1, float(c["out"])) if c.get("out") is not None else s1
-            out.append({"t0": t0, "t1": t1, "act": act, "what": act["name"]})
-    return out
+# Trọng 01/01/2027 (video 50 nguyên tắc tiền bạc, lượt 3: "sao sub né 1 bên vậy bro? ... chữ trong video chứ tôi không nói
+# vietsub, sub đè lên người là no problem"): phụ đề video dài KHÔNG né nhân vật, KHÔNG dời sang bên cạnh. Phụ đề luôn nằm giữa
+# ngang khung, sát đáy; chỉ dời lên/xuống khi đè chữ hoặc đồ hoạ trên hình (thẻ số, nhãn, con dấu). "Chữ đè nhân vật" là luật
+# cho CHỮ TRÊN HÌNH (board_long check), không phải cho phụ đề.
 
 
 def place_cue(text: str, t0: float, t1: float, boxes: list[dict], scale: float,
               chars: list[dict] | None = None) -> tuple[float, list[str], float, str]:
-    """Chọn chỗ đặt phụ đề (mép dưới, đơn vị khung 1080x608) không đè chữ/đồ hoạ đang hiện và không đè thân nhân vật.
-    Thứ tự thử: sát đáy giữa khung; sát đáy ở khoảng trống bên cạnh nhân vật (chia 2 dòng nếu cần); ngay trên vật đè,
-    ngay dưới vật đè, sát đỉnh khung. Trả (y_bottom, các vật vẫn đè, x giữa, chữ đã chia dòng)."""
-    import board_layout as BLY
+    """Chọn chỗ đặt phụ đề (mép dưới, đơn vị khung 1080x608) không đè chữ/đồ hoạ đang hiện. Luôn giữa ngang khung.
+    Thứ tự thử: sát đáy, ngay trên vật đè, ngay dưới vật đè, sát đỉnh khung. Nhân vật không tính (chars bỏ qua).
+    Trả (y_bottom, các vật vẫn đè, x giữa, chữ)."""
     live = [dict(b, cb=tuple(v / scale for v in b["box"])) for b in boxes if b["t0"] < t1 - 0.05 and b["t1"] > t0 + 0.05]
-    acts = [a for a in (chars or []) if a["t0"] < t1 - 0.05 and a["t1"] > t0 + 0.05]
-    k = 1920 / LONG_CANVAS_W   # board_layout đo trên khung 1920x1080
-
-    def hits_of(sb):
-        hit = sum(_hit(sb, b["cb"]) for b in live)
-        names = [b["what"] for b in live if _hit(sb, b["cb"]) > 0]
-        for a in acts:
-            cov = BLY.body_cover(tuple(v * k for v in sb), a["act"])
-            if cov > CHAR_COVER_MAX:
-                hit += cov * (sb[2] - sb[0]) * (sb[3] - sb[1])
-                names.append(a["what"])
-        return hit, names
-
-    # ô trống ngang bên trái / bên phải nhân vật (đơn vị khung 1080)
-    xs = []
-    if acts:
-        x0 = min(a["act"]["box"][0] for a in acts) / k
-        x1 = max(a["act"]["box"][2] for a in acts) / k
-        for lo, hi in ((16, x0 - 8), (x1 + 8, LONG_CANVAS_W - 16)):
-            if hi - lo >= 260:
-                xs.append(((lo + hi) / 2, hi - lo))
-    bottom = LONG_CANVAS_H - LONG_SUB_BOTTOM
-    cand = [(bottom, LONG_CANVAS_W / 2, text)]
-    for cx, span in xs:
-        t2 = _wrap2(text, span)
-        if t2:
-            cand.append((bottom, cx, t2))
+    cx = LONG_CANVAS_W / 2
+    tries = [LONG_CANVAS_H - LONG_SUB_BOTTOM]
     h = _sub_box(text, 0)[3] - _sub_box(text, 0)[1]
     for b in sorted(live, key=lambda b: -b["cb"][1]):
-        cand.append((b["cb"][1] - 10, LONG_CANVAS_W / 2, text))          # ngay trên vật đè
+        tries.append(b["cb"][1] - 10)          # ngay trên vật đè
     for b in sorted(live, key=lambda b: -b["cb"][3]):
-        cand.append((b["cb"][3] + 10 + h, LONG_CANVAS_W / 2, text))      # ngay dưới vật đè
-    cand.append((LONG_SUB_BOTTOM + h, LONG_CANVAS_W / 2, text))
-    best, best_hit, best_names = cand[0], None, []
-    for yb, cx, tx in cand:
-        sb = _sub_box(tx, yb, cx)
-        if sb[1] < 8 or yb > LONG_CANVAS_H - 8:
+        tries.append(b["cb"][3] + 10 + h)      # ngay dưới vật đè
+    tries.append(LONG_SUB_BOTTOM + h)
+    best, best_hit = tries[0], None
+    for yb in tries:
+        if yb - h < 8 or yb > LONG_CANVAS_H - 8:
             continue
-        hit, names = hits_of(sb)
+        sb = _sub_box(text, yb, cx)
+        hit = sum(_hit(sb, b["cb"]) for b in live)
         if hit == 0:
-            return yb, [], cx, tx
+            return yb, [], cx, text
         if best_hit is None or hit < best_hit:
-            best, best_hit, best_names = (yb, cx, tx), hit, names
-    return best[0], best_names, best[1], best[2]
+            best, best_hit = yb, hit
+    sb = _sub_box(text, best, cx)
+    return best, [b["what"] for b in live if _hit(sb, b["cb"]) > 0], cx, text
 
 
 def sub_check(cues: list[tuple[float, float, str, float, list[str]]]) -> list[str]:
@@ -887,11 +839,10 @@ def long_sub_ass(A: list[dict], spec: dict) -> tuple[str, list]:
         a, b, c = cues[i]
         if b > cues[i + 1][0]:
             cues[i] = (a, max(a + 0.05, cues[i + 1][0]), c)
-    chars = char_actors(spec)
     for a, b, c in cues:
-        yb, hits, cx, tx = place_cue(c, a, b, boxes, scale, chars)
+        yb, hits, cx, tx = place_cue(c, a, b, boxes, scale)
         placed.append((a, b, c, yb, hits, cx))
-        # \an2 + \pos: mép dưới phụ đề ở yb, giữa ngang ở cx (né nhân vật), mọi thông số chữ giữ nguyên dòng Sub của Short
+        # \an2 + \pos: mép dưới phụ đề ở yb, luôn giữa ngang khung, mọi thông số chữ giữ nguyên dòng Sub của Short
         lines.append(f"Dialogue: 1,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\an2\\pos({cx:.0f},{yb:.0f})}}{tx}")
     return "\n".join(lines) + "\n", placed
 
