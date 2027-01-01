@@ -79,7 +79,7 @@ def tiktok_handoff(plan: dict, rel: dict, st: dict) -> str | None:
         import insight_publish as PB
         PB.tg_video(Path(rel[item]), f"🎵 TIKTOK: đăng {thu} {vn:%d/%m} lúc {vn:%H:%M}. Tải video này, caption ở tin nhắn tiếp theo.")
         PB.tg_text(cap)
-        tk = SU.cta_comment(seed=f"{plan.get('tag', '')}-tiktok-{item}")
+        tk = SU.cta_comment(fb.get("comment") or y.get("comment") or "")
         PB.tg_text(f"💬 Bình luận TikTok (đăng xong dán vào bình luận rồi ghim):\n\n{tk}")
     except Exception as ex:
         return f"TikTok: gửi Telegram lỗi {str(ex)[:120]}"
@@ -122,7 +122,7 @@ def fb_long_upload(page: str, tok: str, path: Path, fb: dict) -> str:
 
 def short_comment(plan: dict, posts: Path = Path("scripts/posts")) -> dict | None:
     """Trọng 23/11: short đăng lên YouTube LUÔN phải có bình luận. Kế hoạch không ghi thì máy tự tạo:
-    câu hỏi kéo thảo luận + link Telegram (26/11: không gắn link YouTube, bị ẩn), đăng 5 phút sau giờ công khai."""
+    câu hỏi mồi bàn luận, không link (Trọng 01/01/2027), đăng 5 phút sau giờ công khai."""
     y = plan.get("youtube") or {}
     if not y.get("publish_at") or y.get("comment"):   # 26/11: mọi video (dài + short) đều có bình luận
         return None
@@ -358,7 +358,9 @@ def comments():
             text = c["comment"].replace("{YT_URL}", yt_url)
             if "{LONG_URL}" in text:
                 text = text.replace("{LONG_URL}", long_url(plan.get("tag", "")) or yt_url)
-            text = SU.cta_comment(text, seed=f"{plan.get('tag', '')}-{key}-{c.get('item', '')}")   # Trọng 26/11: mọi bình luận kéo về Telegram, không link YouTube
+            text = SU.cta_comment(text)   # Trọng 01/01/2027: câu mồi bàn luận, không kéo về Telegram
+            if key == "facebook" and text == SU.BAIT_COMMENT:   # Facebook không có câu riêng: dùng câu hỏi của bản YouTube
+                text = SU.cta_comment((plan.get("youtube") or {}).get("comment", ""))
             ok, err = False, ""
             try:
                 if key == "youtube" and st.get("yt_id"):

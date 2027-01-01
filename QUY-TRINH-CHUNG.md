@@ -81,7 +81,7 @@ THAY ĐỔI 13 ĐẾN 15/12 (AI nào vắng mấy ngày này: `git pull` rồi �
 13. Đồng bộ trọn quy trình cho AG (Trọng 16/12: "tôi cần đồng bộ quy trình dựng video hiện tại cho AG"): luật trong repo THẮNG mặc định
     riêng của từng AI (công cụ vẽ có sẵn, cách dựng quen tay). Bổ sung: mục 4 thêm luật ẢNH THẬT trước, không ảnh stock, và thứ tự nguồn vẽ
     ghi rõ cho mọi AI (Google Flow trên Chrome của Trọng trước, công cụ vẽ có sẵn trong app AI KHÔNG nằm trong chuỗi); Bước 7 thêm
-    "Luật đăng bài" (bình luận Telegram, caption không link...). Phiên chat nào chưa đọc repo (vd chat clone kịch bản) thì chưa được làm video.
+    "Luật đăng bài" (bình luận mồi, caption không link...). Phiên chat nào chưa đọc repo (vd chat clone kịch bản) thì chưa được làm video.
 14. TỰ SOÁT VÀ NÂNG CẤP PROMPT TRƯỚC KHI GỬI (Trọng chốt 19/12: "nghĩ xong promt thì thêm bước review kĩ để tìm cách nâng cấp
     nó lên rồi mới gửi"): MỌI prompt (vẽ hình Flow/Codex/ai_image, câu gửi đọc giọng, prompt sinh khác) viết xong phải đọc lại theo
     checklist, viết lại cho tốt hơn, chạy `prompt_review.py`, rồi mới gửi. Riêng Google Flow: MỌI prompt (không riêng penguin) phải qua
@@ -549,8 +549,8 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
   2. Mô tả: 2 câu đầu nhắc lại nghịch lý có số của hook (vẫn viết cho AI của YouTube đọc, luật 19/12); chương mở bằng 0:00, tên
      chương là nhịp chuyện 2 đến 6 chữ (lấy từ `heading`); 3 đến 5 hashtag; thẻ có tên nhân vật + "câu chuyện", "tiểu sử", "giàu cỡ
      nào", tên công ty, người liên quan.
-  3. `pinned_comment` trong kịch bản: hỏi người xem CHỌN 1 trong các lựa chọn có trong video + 1 câu hẹn video kế tiếp; bình luận
-     Telegram vẫn đăng như luật 26/11. Trọng tự ghim (API không ghim được).
+  3. `pinned_comment` trong kịch bản: hỏi người xem CHỌN 1 trong các lựa chọn có trong video + 1 câu hẹn video kế tiếp,
+     không kéo về Telegram (Trọng 01/01/2027). Trọng tự ghim (API không ghim được).
   4. Câu cuối trước outro nhắc tên 1 video dài cùng cụm để xem tiếp; màn hình kết thúc trỏ đúng video đó (Trọng gắn trong Studio).
   5. Giờ đăng: kênh Việt thành công đăng 19:00 giờ VN; lịch kênh mình (thứ 3, 5, 7) do Trọng chốt, chỉ đề xuất, không tự đổi.
   Máy soát: `long_advisor.py check` thêm GỢI Ý về chữ bìa, tiêu đề lặp chữ bìa, tiêu đề quá 60 ký tự, `pinned_comment`, 2 câu đầu
@@ -661,7 +661,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
      Cách dễ: `gh release create shorts-<tag> --prerelease --title "Short <tag> chờ duyệt" --notes "Không đăng"` rồi
      `gh release upload shorts-<tag> out/shorts/*.mp4 out/covers/*.jpg --clobber`, gửi Trọng link trang release + đường dẫn thư mục trên Mac.
      Trọng chê đoạn nào thì sửa `lines`/`trim` rồi `--only <số>` cắt lại đúng Short đó. Chỉ đặt lịch khi Trọng nhắn rõ giờ đăng.
-  6. Lịch đăng: mẫu `scripts/buffett_shorts_plans.py` (mỗi Short có Related video, bình luận Telegram). Đăng là việc của Trọng duyệt (luật 2).
+  6. Lịch đăng: mẫu `scripts/buffett_shorts_plans.py` (mỗi Short có Related video, bình luận mồi; bỏ dòng Telegram trong mẫu cũ). Đăng là việc của Trọng duyệt (luật 2).
   Ảnh bìa Short kiểu cũ trong pipeline: `short_covers.py` (ghi `PHẦN 1/2/3`).
 - Thumbnail 16:9: `viral_thumbs.py`, `thumb_preview.py`, `rethumb.py`. Chữ to, không dòng phụ rườm rà,
   tránh góc dưới phải (YouTube hiện thời lượng ở đó).
@@ -695,9 +695,10 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
 - Đồng bộ TikTok (luật 12/12, bổ sung đồng bộ tiêu đề 15/12 Trọng chốt): LUÔN LUÔN đồng bộ TikTok (qua vidIQ, tài khoản `_000rBMsglcGS3J4706N717ICAW4au_F7cIu`, mã bài lưu vào `tiktok_vidiq_post` trong `scripts/posts/<tag>.state.json`) với MỌI thay đổi của YouTube (lên lịch mới cho cả video dài và Short, đổi tiêu đề, dời giờ, thay bản mới, xoá bài). Tiêu đề (title) trên TikTok (dòng đầu tiên của `tiktok_caption` / tiêu đề bài đăng trên vidIQ) PHẢI giống hệt `youtube.title` đã chốt; khi sửa tiêu đề YouTube (`update_seo`), phải đồng bộ lại tiêu đề bên TikTok. AI nào không có kết nối vidIQ thì ghi ngay `CẦN CLAUDE` vào `PHOI-HOP.md` kèm mã bài + giờ mới / tiêu đề mới và báo rõ cho Trọng.
 - LỊCH SHORT SMART PENGUIN (Trọng chốt 27/12/2026, thay nhịp xen kẽ 24/12): thứ 3, 5, 7 (ngày video dài 12:00) đăng 1 Short lúc 18:00; chủ nhật, thứ 2, 4, 6 đăng 2 Short lúc 12:00 và 18:00. Short mới nối tiếp sau bài cuối đang hẹn, không để 2 bài cùng chủ đề sát nhau. Short KHÔNG BAO GIỜ lên trước video dài của nó (Trọng 27/12): dời video dài thì phải soát và dời cả Short cùng chủ đề.
 - LUẬT ĐĂNG BÀI (mọi video dài + Short, YouTube / Facebook / TikTok; đăng hay đặt lịch vẫn chỉ khi Trọng nhắn rõ giờ):
-  - Mỗi video có 1 bình luận kêu gọi kèm link Telegram `https://t.me/SmartPanda0322` (không phải link YouTube). YouTube: bình luận ghim
-    (`comment` + `comment_at` trong `scripts/posts/<tag>.json`); TikTok qua vidIQ không tự bình luận được thì đưa Trọng câu để dán.
-  - Facebook: KHÔNG để link trong caption (bị bóp reach); link để ở bình luận đầu, không bình luận được thì đăng không link.
+  - Mỗi video có 1 bình luận CHIM MỒI để người xem bàn luận ngay dưới video, KHÔNG kéo về Telegram, không link (Trọng 01/01/2027, thay luật 26/11;
+    áp cả video đã lên lịch). Viết câu hỏi riêng theo nội dung: bắt chọn phe, xin con số hoặc chuyện của họ. Máy tự gỡ câu Telegram còn sót
+    (`social_upload.cta_comment`). YouTube: bình luận ghim (`comment` + `comment_at` trong `scripts/posts/<tag>.json`); TikTok qua vidIQ không tự bình luận được thì đưa Trọng câu để dán.
+  - Facebook: KHÔNG để link trong caption (bị bóp reach), bình luận đầu cũng là câu mồi, không link.
   - TikTok: caption không có link, chỉ nhắc tên kênh YouTube; giữ nhãn nội dung AI. Caption giống caption YouTube Short / Facebook Reel
     đã duyệt thì coi như Trọng đã duyệt. Điều khoản nhạc của TikTok Trọng luôn đồng ý, không cần hỏi lại.
   - Short YouTube nào cũng có Related video (về video dài, hoặc Short phần sau P2, P3...); video dài nối sang video dài khác khi YouTube cho.

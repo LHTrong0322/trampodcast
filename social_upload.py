@@ -60,37 +60,31 @@ def fb_comment(object_id: str, text: str) -> tuple[bool, str]:
         return False, str(ex)[:200]
 
 
-# Trọng 26/11: bình luận gắn link YouTube đầy đủ bị ẩn hết. Từ nay MỌI video trên YouTube, Facebook, TikTok
-# đều có bình luận call to action kéo người xem về Telegram (không còn link YouTube trong bình luận).
-# Trọng 27/11: chỉ dùng đúng 1 câu call to action này cho mọi bình luận.
-TELEGRAM_CTAS = [
-    "🐧 Cả nhà join group Telegram để nhận nhiều insights sớm hơn nhé 👉 {tg}",
-]
-TELEGRAM_CTA = TELEGRAM_CTAS[0].format(tg=TELEGRAM)
-YT_TELEGRAM_CTA = TELEGRAM_CTA
-
-
-def pick_cta(seed: str = "") -> str:
-    import hashlib
-    i = int(hashlib.md5(str(seed).encode()).hexdigest(), 16) % len(TELEGRAM_CTAS) if seed else 0
-    return TELEGRAM_CTAS[i].format(tg=TELEGRAM)
+# Trọng 01/01/2027: bình luận của kênh là câu chim mồi để người xem bàn luận ngay dưới video, KHÔNG kéo về Telegram nữa
+# (thay luật 26/11 và 27/11). Áp cho cả video đã lên lịch: câu Telegram còn trong kế hoạch cũ bị gỡ lúc đăng.
+BAIT_COMMENT = "Bạn đồng ý hay không đồng ý với video này? Nói lý do của bạn ở dưới nhé 👇"
+_YT_LINK = re.compile(r"youtu\.be|youtube\.com|\{(?:YT_URL|LONG_URL)\}", re.I)
+_TG_LINK = re.compile(r"telegram|\bt\.me/", re.I)
 
 
 def cta_comment(text: str = "", seed: str = "") -> str:
-    """Bình luận mọi nền tảng: bỏ dòng có link YouTube, luôn kết bằng 1 câu call to action Telegram (đổi theo video)."""
-    import re
-    keep = [ln for ln in text.splitlines()
-            if ln.strip() and not re.search(r"youtu\.be|youtube\.com|\{(YT_URL|LONG_URL)\}", ln, re.I)]
-    if "t.me/smartpanda0322" not in "\n".join(keep).lower():
-        keep.append(pick_cta(seed or text))
-    return "\n".join(keep)
+    """Bình luận mọi nền tảng: bỏ dòng có link YouTube và câu kéo về Telegram, giữ câu hỏi mồi bàn luận.
+    Không còn chữ nào thì dùng câu mồi chung. `seed` giữ lại cho các chỗ gọi cũ."""
+    keep = []
+    for ln in (text or "").splitlines():
+        if _YT_LINK.search(ln):
+            continue
+        ln = " ".join(c for c in re.split(r"(?<=[.!?…])\s+", ln.strip()) if not _TG_LINK.search(c)).strip()
+        if ln:
+            keep.append(ln)
+    return "\n".join(keep) or BAIT_COMMENT
 
 
 yt_comment_text = cta_comment
 
 
 def fb_link_comment(yt_url: str | None = None, seed: str = "") -> str:
-    """Bình luận đầu Facebook (Trọng 26/11): call to action Telegram, không gắn link YouTube."""
+    """Bình luận đầu Facebook: câu mồi bàn luận, không link."""
     return cta_comment(seed=seed or str(yt_url or ""))
 
 

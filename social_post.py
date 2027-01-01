@@ -115,7 +115,7 @@ def main():
                     SU.yt_thumb(tok, long_id, rel["thumb"])
                 yt_add(tok, yt_playlist(tok, a.playlist), long_id)
                 report.append(f"YouTube video dài ({a.privacy}): https://youtu.be/{long_id}")
-                if a.privacy == "public":   # Trọng 26/11: mọi video đều có bình luận kéo về Telegram
+                if a.privacy == "public":   # mọi video đều có bình luận mồi bàn luận (Trọng 01/01/2027)
                     r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads", params={"part": "snippet"},
                                       headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}, timeout=60,
                                       data=json.dumps({"snippet": {"videoId": long_id, "topLevelComment": {"snippet": {"textOriginal": SU.cta_comment(seo.get("pinned_comment", ""), seed=f"{long_id}")}}}}))
