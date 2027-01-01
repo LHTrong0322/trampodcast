@@ -8,7 +8,7 @@
 - Câu chuyện khung: Minh, 28 tuổi, nhân viên văn phòng ở Hà Nội, 4 năm DCA gom được 300 triệu tiền coin, tháng 6 phải chuyển về sàn hợp pháp
 - Câu hỏi lớn xuyên video: Minh có nên gửi 300 triệu vào "bãi xe" này không, và nếu mất thì được đền bao nhiêu?
 - Giọng: chê thẳng, tự tin, mọi ý chê bám điều khoản có thật
-- Độ dài: khoảng 10 phút (khoảng 1.950 chữ, giọng 3,1 chữ mỗi giây); đã qua cửa soát nháp video dài (0 lỗi)
+- Độ dài: khoảng 10 phút rưỡi (khoảng 1.950 chữ, giọng 3,1 chữ mỗi giây); đã qua cửa soát nháp video dài (0 lỗi)
 - Trạng thái: CHỜ "ok kịch bản"
 
 ## Tiêu đề (chọn 1, đi cặp với chữ bìa)
