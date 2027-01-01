@@ -7,7 +7,7 @@ on:
         description: "File {mã bài: title}, vd scripts/fb-caption/2027-01-01.json"
         required: true
       only:
-        description: "Chỉ đổi 1 mã bài (để thử). Trống = cả file"
+        description: "Chỉ đổi 1 mã bài (để thử). LIST = chỉ đọc danh sách. Trống = cả file"
         required: false
         default: ""
 
@@ -30,5 +30,6 @@ jobs:
       - env:
           FILE: ${{ github.event.inputs.file }}
           ONLY: ${{ github.event.inputs.only }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python fb_caption.py "$FILE" "$ONLY"

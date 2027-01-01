@@ -13,6 +13,29 @@ def doc(i):
     return r.json() if r.ok else {"loi": r.text[:250]}
 
 
+def liet_ke():
+    """Chỉ đọc: thử từng mã trong lịch + danh sách bài đang hẹn trên Trang."""
+    page = os.environ["FB_PAGE_ID"].strip()
+    for ma in json.load(open(sys.argv[1], encoding="utf-8")):
+        i = json.load(open(f"scripts/posts/{ma}.state.json", encoding="utf-8"))["fb_id"]
+        for f in ("id", FIELDS):
+            r = requests.get(API + i, params={"fields": f, "access_token": TOK}, timeout=30)
+            print("MÃ", ma, i, r.status_code, json.dumps(r.json(), ensure_ascii=False)[:420])
+    for canh, f in (("scheduled_posts", "id,message,scheduled_publish_time,attachments{target,type}"),
+                    ("video_reels", "id,description,published,scheduled_publish_time,status"), ("videos", FIELDS)):
+        url, p, n = API + page + "/" + canh, {"fields": f, "limit": 50, "access_token": TOK}, 0
+        while url and n < 4:
+            r = requests.get(url, params=p, timeout=60); j = r.json(); n += 1
+            if not r.ok:
+                print("LIST", canh, "LỖI", r.text[:300]); break
+            for x in j.get("data", []):
+                print("LIST", canh, json.dumps(x, ensure_ascii=False)[:700])
+            url, p = (j.get("paging") or {}).get("next"), None
+
+
+if len(sys.argv) > 2 and sys.argv[2] == "LIST":
+    liet_ke(); sys.exit()
+
 ds = json.load(open(sys.argv[1], encoding="utf-8"))
 mot = sys.argv[2] if len(sys.argv) > 2 else ""
 ok, hong, lien = 0, [], 0
