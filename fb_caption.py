@@ -64,6 +64,11 @@ for m, t in ds.items():
     them = ""
     if x and plan[m].get("item") == "long":
         them = requests.get(API + video_id(x), params={"fields": "title,description", "access_token": TOK}, timeout=30).text[:300]
+    if mot == "LIST":   # mã trong state có khớp mã thật, và mã thật có đọc được không
+        st = json.load(open(f"scripts/posts/{m}.state.json", encoding="utf-8")).get("fb_id")
+        v = video_id(x) if x else None
+        r = requests.get(API + str(v), params={"fields": "id", "access_token": TOK}, timeout=30) if v else None
+        print("MÃ", m, v, r.status_code if r is not None else "-", "KHỚP" if v == st else "LỆCH")
     print("ĐÚNG" if dat else "CHƯA", m, "|", x["message"][:60] if x else "không thấy bài", "|", video_id(x) if x else "", them)
 print(f"KẾT QUẢ: {dung}/{len(ds)} đúng, Trang đang hẹn {len(sau)} bài")
 sys.exit(mot != "LIST" and dung != len(ds))
