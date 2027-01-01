@@ -5098,6 +5098,87 @@
       "en": "flag of the United States",
       "vector": true,
       "src": "code_2812"
+    },
+    "pudgy_50nt_thao_milktea_pink": {
+      "vi": "Thảo, cô gái 24 tuổi làm văn phòng ở Sài Gòn, lương 12 triệu (thân hồng phấn, kẹp tóc ngôi sao vàng, áo sơ mi bạc hà, túi đeo chéo nâu), nhấp ly trà sữa trân châu thích thú. dùng khi nói trà sữa mỗi chiều, chi tiêu nhỏ, thói quen tiêu vặt",
+      "en": "soft pink office girl penguin Thao with yellow star hair clip, mint blouse, brown crossbody bag, sipping brown sugar milk tea happily",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "thao",
+      "body": "pink"
+    },
+    "pudgy_50nt_thao_phone_worried_pink": {
+      "vi": "Thảo, cô gái 24 tuổi làm văn phòng ở Sài Gòn, lương 12 triệu (thân hồng phấn, kẹp tóc ngôi sao vàng, áo sơ mi bạc hà, túi đeo chéo nâu), nhìn điện thoại lo lắng, tay chạm má. dùng khi nói xem số dư, cuối tháng hết tiền, lo tiền",
+      "en": "soft pink office girl penguin Thao with yellow star hair clip, mint blouse, brown crossbody bag, looking at phone worried, flipper on cheek",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "thao",
+      "body": "pink"
+    },
+    "pudgy_50nt_thao_saving_happy_pink": {
+      "vi": "Thảo, cô gái 24 tuổi làm văn phòng ở Sài Gòn, lương 12 triệu (thân hồng phấn, kẹp tóc ngôi sao vàng, áo sơ mi bạc hà, túi đeo chéo nâu), ôm heo đất đỏ có tờ 500 nghìn, cười tự tin. dùng khi nói tiết kiệm được, quỹ dự phòng, thành công",
+      "en": "soft pink office girl penguin Thao with yellow star hair clip, mint blouse, brown crossbody bag, hugging red piggy bank with VND notes, confident smile",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "thao",
+      "body": "pink"
+    },
+    "pudgy_50nt_thao_hospital_call_pink": {
+      "vi": "Thảo, cô gái 24 tuổi làm văn phòng ở Sài Gòn, lương 12 triệu (thân hồng phấn, kẹp tóc ngôi sao vàng, áo sơ mi bạc hà, túi đeo chéo nâu), áp điện thoại lên tai, mắt rưng rưng, tay cầm hoá đơn viện phí. dùng khi nói mẹ nằm viện, gọi điện vay tiền, tình huống khẩn cấp",
+      "en": "soft pink office girl penguin Thao with yellow star hair clip, mint blouse, brown crossbody bag, phone to ear, teary eyes, holding hospital bill",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "thao",
+      "body": "pink"
+    },
+    "pudgy_50nt_thao_writing_note_pink": {
+      "vi": "Thảo, cô gái 24 tuổi làm văn phòng ở Sài Gòn, lương 12 triệu (thân hồng phấn, kẹp tóc ngôi sao vàng, áo sơ mi bạc hà, túi đeo chéo nâu), viết lên giấy nhớ vàng bằng bút xanh, bình tĩnh quyết tâm. dùng khi nói viết mục tiêu ra giấy, lý do tiết kiệm, lập kế hoạch",
+      "en": "soft pink office girl penguin Thao with yellow star hair clip, mint blouse, brown crossbody bag, writing on yellow sticky note with blue pen, calm focus",
+      "vector": true,
+      "src": "google_flow_0101",
+      "person": true,
+      "who": "thao",
+      "body": "pink"
+    },
+    "prop_50nt_milk_tea_cup": {
+      "vi": "ly trà sữa trân châu đường nâu, ống hút hồng. dùng khi nói trà sữa, chi tiêu nhỏ mỗi ngày, tiền lẻ",
+      "en": "brown sugar bubble milk tea cup with pink straw",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "prop_50nt_designer_handbag": {
+      "vi": "túi xách hiệu da kem khoá vàng, thẻ giá trống. dùng khi nói đồ hiệu, mua để khoe, tiêu sĩ diện",
+      "en": "cream luxury handbag with gold chain and blank price tag",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "prop_50nt_sticky_note_blank": {
+      "vi": "tờ giấy nhớ vàng trống ghim trên bảng bần. dùng khi nói viết mục tiêu, ghi nhớ, dán chỗ nhìn mỗi ngày",
+      "en": "blank yellow sticky note pinned on cork board",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "prop_50nt_money_snowball": {
+      "vi": "quả cầu tuyết dính đầy tiền và đồng xu đang lăn lớn dần. dùng khi nói lãi kép, tiền đẻ ra tiền, quả cầu tuyết",
+      "en": "snowball covered in banknotes and coins rolling and growing",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "prop_50nt_compound_curve": {
+      "vi": "thẻ biểu đồ đường xanh gần như phẳng rồi vút lên, chồng xu cao dần. dùng khi nói lãi kép, đường cong tăng trưởng, những năm đầu chậm",
+      "en": "graph card with flat then hockey-stick green line and growing coin stacks",
+      "vector": true,
+      "src": "google_flow_0101"
+    },
+    "prop_50nt_book_stack": {
+      "vi": "chồng khoảng 15 cuốn sách nhiều màu và tách trà. dùng khi nói đọc sách, học hỏi, đầu tư vào bản thân",
+      "en": "tall stack of colorful books with a cup of tea",
+      "vector": true,
+      "src": "google_flow_0101"
     }
   },
   "cameos": {
@@ -5369,6 +5450,50 @@
     "set_vn_rice_field_factory": {
       "vi": "ruộng lúa xanh trước khu công nghiệp nhà xưởng mái xanh",
       "src": "google_flow_2812"
+    },
+    "set_50nt_hcm_office_desk": {
+      "vi": "văn phòng Sài Gòn buổi chiều, bàn trắng có laptop và ly trà sữa, cửa kính nhìn ra toà nhà",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_hospital_corridor": {
+      "vi": "hành lang bệnh viện tường xanh nhạt, dãy ghế chờ xanh, ô cửa thanh toán viện phí",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_rented_room_night": {
+      "vi": "phòng trọ nhỏ ban đêm, giường chăn hoa, giá treo đồ, đèn bàn ấm, quạt treo tường",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_phone_shop": {
+      "vi": "cửa hàng điện thoại sáng trưng, tủ kính, tường ốp lưng, bóng bay khuyến mãi",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_street_beer": {
+      "vi": "quán nhậu vỉa hè Sài Gòn ban đêm, ghế nhựa đỏ, bia, đồ nướng, đèn dây, xe máy",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_wet_market": {
+      "vi": "chợ sáng Việt Nam, mái bạt sọc, rổ rau trái cây, nón lá treo, cân nhỏ",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_stock_screen_red": {
+      "vi": "phòng giao dịch chứng khoán, màn hình lớn nến đỏ cắm đầu, ghế trống",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_bank_counter": {
+      "vi": "chi nhánh ngân hàng, quầy giao dịch kính, máy lấy số thứ tự, tông xanh trắng",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_classroom": {
+      "vi": "lớp học kỹ năng buổi tối cho người đi làm, bảng trắng biểu đồ đi lên, bàn có laptop",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_boutique_mall": {
+      "vi": "cửa hàng đồ hiệu trong trung tâm thương mại, kệ kính túi xách giày cao gót, sàn đá bóng",
+      "src": "google_flow_0101"
+    },
+    "set_50nt_living_room": {
+      "vi": "phòng khách căn hộ nhỏ ban ngày, sofa xám, bàn có sổ và máy tính bỏ túi",
+      "src": "google_flow_0101"
     }
   }
 }

@@ -158,6 +158,23 @@ class Finder:
         return None
 
 
+_ALPHA: dict = {}
+
+
+def _has_alpha(p: Path) -> bool:
+    """True khi PNG có kênh trong suốt thật (góc ảnh trong suốt)."""
+    if p not in _ALPHA:
+        from PIL import Image
+        im = Image.open(p)
+        if im.mode not in ("RGBA", "LA", "PA") and "transparency" not in im.info:
+            _ALPHA[p] = False
+        else:
+            a = im.convert("RGBA").getchannel("A")
+            w, h = a.size
+            _ALPHA[p] = min(a.getpixel((1, 1)), a.getpixel((w - 2, 1))) < 128
+    return _ALPHA[p]
+
+
 def _files(sh: dict) -> list[str]:
     out = [sh.get(k) for k in ("set", "bg", "video")]
     for c in sh.get("chars", []) + sh.get("props", []):
@@ -247,6 +264,12 @@ def check(plan: dict, board: list[dict]) -> list[str]:
         for f in _files(sh):
             if not (ROOT / f).exists():
                 err.append(f"cảnh {k}: thiếu file {f}")
+        # 01/01/2027: assets/mascot/reference.png là ảnh RGB nền xanh, lên phim thành ô vuông xanh sau linh vật.
+        # Nhân vật và đồ vật (chars, props) phải là PNG có nền trong suốt.
+        for c in sh.get("chars", []) + sh.get("props", []):
+            f = c.get("src")
+            if f and str(f).endswith(".png") and (ROOT / f).exists() and not _has_alpha(ROOT / f):
+                err.append(f"cảnh {k}: {f} không có nền trong suốt (sẽ hiện thành ô vuông nền màu), đổi hình khác hoặc tách nền")
         if not sh.get("from"):
             err.append(f"cảnh {k}: thiếu \"from\"")
     F = Finder(script_words(plan))

@@ -1,0 +1,8 @@
+{
+ "script": "scripts/50-nguyen-tac-tien-bac-approved.json",
+ "board": "boards/50-nguyen-tac-tien-bac-approved.py",
+ "board_hash": "6b10de7b1abc0e1c",
+ "fingerprint": "v2ca1d07f0f8e570",
+ "shots": 231,
+ "note": "đã xem đủ 20 tờ, 231 cảnh. Sửa: cảnh 149 linh vật reference nền xanh đổi sang board (thêm luật máy soát bắt PNG không trong suốt); nhà ống cảnh 121, 131, 172, 217 phóng to; dấu cảnh 7, 84, 126, 164 dời khỏi mặt và đạo cụ"
+}
