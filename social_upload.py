@@ -52,6 +52,7 @@ def strip_links(text: str) -> str:
 
 
 def fb_comment(object_id: str, text: str) -> tuple[bool, str]:
+    return False, "đã tắt"   # Trọng 01/01/2027: Facebook không cần bình luận
     try:
         r = requests.post(f"https://graph.facebook.com/{FB_VER}/{object_id}/comments",
                           data={"access_token": os.environ["FB_PAGE_TOKEN"].strip(), "message": text}, timeout=60)

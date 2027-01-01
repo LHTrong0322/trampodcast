@@ -344,7 +344,7 @@ def comments():
         st = json.loads(sp.read_text(encoding="utf-8"))
         done = st.setdefault("comments_done", [])
         yt_url = f"https://youtu.be/{st['yt_id']}" if st.get("yt_id") else "kênh YouTube Smart Penguin Insights"
-        for key in ("youtube", "facebook"):
+        for key in ("youtube",):   # Trọng 01/01/2027: Facebook không cần bình luận (bật lại thì lọc bài cũ kẻo đăng bù hàng loạt)
             c = plan.get(key) or {}
             if key == "youtube" and plan.get("youtube"):
                 c = {**c, **(short_comment(plan) or {})}

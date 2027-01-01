@@ -699,7 +699,7 @@ Kiểm 5 đến 10 phút một lần. Xong hoặc lỗi: CẬP NHẬT PHOI-HOP.m
     áp cả video đã lên lịch). Viết câu hỏi riêng theo nội dung: bắt chọn phe, xin con số hoặc chuyện của họ. Máy tự gỡ câu Telegram còn sót
     (`social_upload.cta_comment`). YouTube: bình luận ghim (`comment` + `comment_at` trong `scripts/posts/<tag>.json`); TikTok qua vidIQ không tự bình luận được thì đưa Trọng câu để dán.
   - Facebook: caption (`facebook.caption`) CHỈ là 1 title ngắn 2 đến 6 từ, nói như người thật: không đoạn kể, không câu "Comment cho mình biết nhé", không hashtag, không link; video dài thì `facebook.title` cũng đúng title đó (Trọng 01/01/2027). TikTok ghi caption riêng ở `tiktok.caption`, không mượn caption Facebook.
-  - Facebook: KHÔNG để link trong caption (bị bóp reach), bình luận đầu cũng là câu mồi, không link.
+  - Facebook: KHÔNG để link trong caption (bị bóp reach). KHÔNG bình luận gì trên Facebook, không đưa Trọng câu dán tay (Trọng 01/01/2027); luật câu mồi chỉ còn cho YouTube, TikTok.
   - TikTok: caption không có link, chỉ nhắc tên kênh YouTube; giữ nhãn nội dung AI. Caption giống caption YouTube Short / Facebook Reel
     đã duyệt thì coi như Trọng đã duyệt. Điều khoản nhạc của TikTok Trọng luôn đồng ý, không cần hỏi lại.
   - Short YouTube nào cũng có Related video (về video dài, hoặc Short phần sau P2, P3...); video dài nối sang video dài khác khi YouTube cho.
