@@ -1,8 +1,8 @@
 {
  "script": "scripts/50-nguyen-tac-tien-bac-approved.json",
  "board": "boards/50-nguyen-tac-tien-bac-approved.py",
- "board_hash": "b2933b9b34f4afa2",
+ "board_hash": "47730342c6148358",
  "fingerprint": "v2ce07606bbca846",
  "shots": 231,
- "note": "lượt 2 sau góp ý Trọng 01/01: sửa 3 câu, con dấu nằm ngang, phụ đề né thân nhân vật; soát lại cảnh 7, 57, 87, 93, 157, 164, 219 và dấu trên toàn bảng"
+ "note": "lượt 3: phụ đề né cả đồ vật; xếp lại cảnh 110, 159, 182, 183, 184, 225 chừa góc dưới cho phụ đề; thử đặt phụ đề 231 cảnh còn 0 chỗ đè"
 }

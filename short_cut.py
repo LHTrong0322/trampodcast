@@ -764,12 +764,12 @@ def _hit(a, b, pad: float = 6) -> float:
 
 
 # Trọng 01/01/2027 (video 50 nguyên tắc tiền bạc: "rà soát lại ... chữ đè lên nhân vật"): phụ đề video dài không được nằm
-# đè lên thân nhân vật. Đo thân thật (điểm ảnh có màu, board_layout.body_cover), phủ quá 3% khung phụ đề là đè.
+# đè lên thân nhân vật (và đồ vật). Đo thân thật (điểm ảnh có màu, board_layout.body_cover), phủ quá 3% khung phụ đề là đè.
 CHAR_COVER_MAX = 0.03
 
 
 def char_actors(spec: dict) -> list[dict]:
-    """Nhân vật từng cảnh (hộp ảnh + mặt nạ thân, tính cả máy quay đẩy) kèm giờ hiện, toạ độ px của video 1920x1080."""
+    """Nhân vật và đồ vật từng cảnh (hộp ảnh + mặt nạ thân, tính cả máy quay đẩy) kèm giờ hiện, toạ độ px của video 1920x1080."""
     import board_layout as BLY
     out = []
     for sh in spec.get("shots", []):
@@ -777,11 +777,11 @@ def char_actors(spec: dict) -> list[dict]:
             continue
         s0 = float(sh.get("start", 0)); s1 = s0 + float(sh.get("dur", 0))
         push = BLY.push_of(sh)
-        for c in sh.get("chars", []) or []:
+        for c, is_char in [(c, True) for c in sh.get("chars", []) or []] + [(p, False) for p in sh.get("props", []) or []]:
             if not c.get("src"):
                 continue
             try:
-                act = BLY.actor(c, True, push)
+                act = BLY.actor(c, is_char, push)
             except Exception:
                 act = None
             if not act:
