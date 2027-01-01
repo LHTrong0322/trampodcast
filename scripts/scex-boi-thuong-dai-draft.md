@@ -8,7 +8,7 @@
 - Câu chuyện khung: Minh, 28 tuổi, nhân viên văn phòng ở Hà Nội, 4 năm DCA gom được 300 triệu tiền coin
 - Bản 3 (01/01 23:12 VN): lời đọc là NGUYÊN VĂN bản anh viết lại, em chỉ vá vài chỗ sót chữ (liệt kê ở mục "Chỗ em đã vá"). Bản trước của em lưu ở lịch sử git.
 - Độ dài: khoảng 10 phút rưỡi (máy đếm 10,6 phút), đã qua cửa soát nháp video dài (0 lỗi)
-- Trạng thái: CHỜ anh chốt kịch bản ("ok kịch bản"), chưa làm bảng phân cảnh
+- Trạng thái: ĐÃ DUYỆT 01/01 23:41 VN (anh: sửa câu "Minh làm 4 việc" theo gợi ý, giữ nguyên đoạn người thân ở nước ngoài). Tiếp: bảng phân cảnh cho anh duyệt.
 
 ## Tiêu đề
 
@@ -114,7 +114,7 @@ Chữ trên hình: KHÔNG RA TOÀ · TRỌNG TÀI QUỐC TẾ VIỆT NAM · MINH
 
 Lời đọc:
 Không có sàn crypto nào hoàn hảo. Sàn nước ngoài cũng có thể sập, nhưng các sàn lớn như Binance và Bybit thì bồi thường 100% cho user, ít nhất cho đến hiện tại. Nhưng từ tháng 6 này, anh em dùng sàn không phép còn có thể bị phạt. Nên câu hỏi không phải là có dùng sàn hợp pháp hay không, mà là gửi vào đó bao nhiêu và giữ mình an toàn thế nào.
-Minh làm 4 việc. Một, chỉ để trên sàn số tiền cần giao dịch. Phần giữ dài hạn thì tự giữ trong ví cá nhân, luật hiện không bắt phải chuyển hết về sàn nếu bạn chỉ giữ chứ không mua bán.
+Việc Minh làm là chỉ để trên sàn số tiền cần giao dịch. Phần giữ dài hạn thì tự giữ trong ví cá nhân, luật hiện không bắt phải chuyển hết về sàn nếu bạn chỉ giữ chứ không mua bán.
 "Ví cá nhân là gì anh?" Là ví chỉ mình bạn giữ chìa khoá, sàn không đụng vào được, nhưng mất chìa là mất luôn, nên chép chìa ra giấy cất kỹ.
 Từ 300 triệu, Minh chuyển về sàn khoảng 30 triệu để giao dịch. 270 triệu còn lại Minh tự giữ. Nếu bãi có chuyện, Minh mất cùng lắm một phần mười, chứ không phải cả chì lẫn chài.
 Tầm này sướng nhất chắc là anh em có người thân ở nước ngoài, nơi anh em có thể uỷ quyền ví để người thân giữ tài sản, mua bán và cash out hộ luôn. Mình thì không có nên chỉ biết ước hihi
