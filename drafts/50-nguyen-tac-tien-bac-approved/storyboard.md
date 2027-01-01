@@ -20,7 +20,7 @@
 **#6** (video, intro-phu-thuy-B-16x9): Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.
 
 **#7** (scene, set_50nt_hcm_office_desk): Thảo 24 tuổi, lương 12 triệu, vậy mà cứ tới ngày 25 là tài khoản gần như về 0.
-- nhân vật: pudgy_50nt_thao_milktea_pink · đồ vật: không · chữ: Thảo, 24 tuổi, nhân viên văn phòng | 12 triệu | NGÀY 25: VỀ 0
+- nhân vật: pudgy_50nt_thao_milktea_pink · đồ vật: không · chữ: 12 triệu | Thảo, 24 tuổi, dân văn phòng | NGÀY 25: VỀ 0
 
 **#8** (scene, set_50nt_hcm_office_desk): Thảo không mua gì to tát, chỉ là ly trà sữa mỗi chiều và vài đơn săn sale lúc nửa đêm.
 - nhân vật: pudgy_50nt_thao_phone_worried_pink · đồ vật: prop_50nt_milk_tea_cup · chữ: Trà sữa mỗi chiều | Săn sale nửa đêm
@@ -259,8 +259,8 @@
 **#86** (board, bảng giấy): Nguyên tắc số 17: tiền là công cụ, không phải chiếc cúp để khoe.
 - nhân vật: cool · đồ vật: không · chữ: 17/50 | Tiền là công cụ, không phải cúp
 
-**#87** (scene, set_50nt_boutique_mall): Người nghèo mua đồ để được thấy.
-- nhân vật: nguoi_tre_flex_teal · đồ vật: không · chữ: Mua để được thấy
+**#87** (scene, set_50nt_boutique_mall): Người nghèo mua đồ để flex với người khác.
+- nhân vật: nguoi_tre_flex_teal · đồ vật: không · chữ: Mua để flex
 
 **#88** (scene, set_kdn_park_afternoon): Người giàu mua đồ để được tự do.
 - nhân vật: pudgy_vn_young_learner_lavender · đồ vật: không · chữ: Mua để được tự do
@@ -277,8 +277,8 @@
 **#92** (board, bảng giấy): Cách nghĩ về tiền lây như cảm cúm.
 - nhân vật: sweat · đồ vật: không · chữ: Lây như cảm cúm
 
-**#93** (board, bảng giấy): Người giàu nói về cơ hội và ý tưởng, người nghèo nói về người khác và giá cả.
-- nhân vật: idea · đồ vật: không · chữ: Cơ hội, ý tưởng | Người khác, giá cả
+**#93** (board, bảng giấy): Người giàu nói về cơ hội và ý tưởng, người nghèo nói xấu người khác và giá cả.
+- nhân vật: idea · đồ vật: không · chữ: Cơ hội, ý tưởng | Nói xấu người khác, giá cả
 
 **#94** (board, bảng giấy): Thử nghe lại xem, tuần qua bạn nói chuyện gì nhiều nhất?
 - nhân vật: think · đồ vật: không · chữ: Tuần qua bạn nói gì nhiều nhất?
@@ -643,7 +643,7 @@
 **#214** (board, bảng giấy): Nguyên tắc số 48: luôn thích nghi.
 - nhân vật: không · đồ vật: prop_kdn_stomping_in_place · chữ: 48/50 | Luôn thích nghi
 
-**#215** (scene, set_50nt_phone_shop): Mười năm trước, ít ai nghĩ bán hàng qua livestream lại nuôi được cả một cửa hàng. Cách kiếm tiền hôm qua có thể không còn chạy hôm nay. Đừng sợ thay đổi, hãy sợ đứng yên.
+**#215** (scene, set_50nt_phone_shop): Mười năm trước, ít ai nghĩ bán hàng qua livestream lại nuôi được cả một cửa hàng. Cách kiếm tiền hôm qua có thể không còn hiệu quả hôm nay. Đừng sợ thay đổi, hãy sợ đứng yên.
 - nhân vật: không · đồ vật: prop_vn_smartphone · chữ: Livestream nuôi cả cửa hàng | ĐỪNG ĐỨNG YÊN
 
 **#216** (board, bảng giấy): Nguyên tắc số 49: tự định nghĩa giàu là gì.
