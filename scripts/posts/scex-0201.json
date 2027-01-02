@@ -1,6 +1,6 @@
 {
  "tag": "scex-0201",
- "approved_by": "CHƯA DUYỆT: Trọng duyệt bản chính lượt 3 ngày 02/01 (đoạn đầu về nhịp cũ) và bảo làm hậu kỳ; giờ đăng 12:00 thứ Bảy 09/01, bìa 1C có logo SCEX, mô tả, thẻ và 4 Short đang chờ Trọng duyệt. Chưa đăng.",
+ "approved_by": "Trọng 03/01 00:11 (VN): \"Duyệt, đặt lịch\" cho video dài 12:00 thứ Bảy 09/01 (bìa 1C có logo SCEX) và 4 Short 12:00 29/01, 18:00 29/01, 18:00 30/01, 12:00 31/01. Video dài là bản chính lượt 3 (run 53304317172).",
  "youtube": {
   "item": "long",
   "publish_at": "2027-01-09T05:00:00Z",
@@ -24,10 +24,19 @@
    "ví crypto"
   ],
   "thumb": "scripts/posts/thumbs/scex-0201.jpg",
-  "comment_at": "2027-01-09T05:05:00Z"
+  "comment_at": "2027-01-09T05:05:00Z",
+  "comment": "Với hợp đồng này, bạn chọn cách nào: để hết trên sàn SCEX, để khoảng 10% như Minh, hay chưa chuyển đồng nào? Viết lựa chọn của bạn nhé. Video sau mình nói tiếp cách tự giữ coin an toàn."
  },
  "artifact": {
   "run_id": 53304317172,
   "name": "dialogue-video"
- }
+ },
+ "facebook": {
+  "item": "long",
+  "publish_unix": 1799470800,
+  "title": "Điều khoản sàn crypto Việt",
+  "caption": "Điều khoản sàn crypto Việt",
+  "thumb": "scripts/posts/thumbs/scex-0201.jpg"
+ },
+ "tiktok_caption": "Điều khoản sàn crypto Việt không muốn bạn đọc\nGửi sàn 1 tỷ, sàn bị hack, bạn được đền bao nhiêu? Hợp đồng SCEX tháng 11 trả lời: 500 nghìn.\n\nVới hợp đồng này, bạn chọn cách nào: để hết trên sàn SCEX, để khoảng 10% như Minh, hay chưa chuyển đồng nào? Viết lựa chọn của bạn nhé.\n\nXem thêm trên YouTube: Smart Penguin Insights\n#crypto #cryptovietnam #dautu #taichinhcanhan #scex"
 }

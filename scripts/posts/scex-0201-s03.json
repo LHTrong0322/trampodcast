@@ -1,0 +1,37 @@
+{
+ "tag": "scex-0201-s03",
+ "approved_by": "Trọng 03/01 00:11 (VN): \"Duyệt, đặt lịch\" cho video dài 12:00 thứ Bảy 09/01 (bìa 1C có logo SCEX) và 4 Short 12:00 29/01, 18:00 29/01, 18:00 30/01, 12:00 31/01. Video dài là bản chính lượt 3 (run 53304317172).",
+ "artifact": {
+  "run_id": 53310419208,
+  "name": "short-cut-scex-0201"
+ },
+ "file": "scex-03-tu-chung-minh-moi-duoc-den-9x16.mp4",
+ "advisor_cut": true,
+ "channel": "smart-penguin-insights",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-30T11:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Mất tiền trên sàn, tự đi làm thám tử #Shorts",
+  "description": "#Shorts #scex #cryptovietnam #sancrypto #crypto #tiendientu #dautu #taichinhcanhan #kienthuctaichinh",
+  "tags": [
+   "SCEX",
+   "hợp đồng SCEX",
+   "bồi thường sàn crypto",
+   "sàn crypto việt nam",
+   "crypto việt nam"
+  ],
+  "comment": "Nếu mất tiền trên sàn, bạn có đủ bằng chứng để tự chứng minh không? Comment thật nhé 👇",
+  "comment_at": "2027-01-30T11:05:00Z",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s03.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1801306800,
+  "caption": "Tự đi làm thám tử",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s03.jpg"
+ },
+ "tiktok": {
+  "caption": "Mất tiền trên sàn, tự đi làm thám tử\n\nSàn giữ bằng chứng, sàn chấm bằng chứng, còn khách phải tự chứng minh: lúc thu phí thì tự động, lúc mất tiền thì tự bơi.\n\nNếu mất tiền trên sàn, bạn có đủ bằng chứng để tự chứng minh không? Comment thật nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#crypto #cryptovietnam #dautu"
+ }
+}

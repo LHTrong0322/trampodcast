@@ -1,0 +1,37 @@
+{
+ "tag": "scex-0201-s04",
+ "approved_by": "Trọng 03/01 00:11 (VN): \"Duyệt, đặt lịch\" cho video dài 12:00 thứ Bảy 09/01 (bìa 1C có logo SCEX) và 4 Short 12:00 29/01, 18:00 29/01, 18:00 30/01, 12:00 31/01. Video dài là bản chính lượt 3 (run 53304317172).",
+ "artifact": {
+  "run_id": 53310419208,
+  "name": "short-cut-scex-0201"
+ },
+ "file": "scex-04-san-bi-hack-ai-den-9x16.mp4",
+ "advisor_cut": true,
+ "channel": "smart-penguin-insights",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-31T05:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Sàn bị hack, ai đền cho bạn? #Shorts",
+  "description": "#Shorts #sancrypto #hack #bybit #cryptovietnam #crypto #tiendientu #dautu #taichinhcanhan",
+  "tags": [
+   "sàn crypto bị hack",
+   "Bybit",
+   "SCEX",
+   "bồi thường sàn crypto",
+   "crypto việt nam"
+  ],
+  "comment": "Sàn bị hack thì bạn tin sàn nào sẽ đền đủ cho user? Comment tên sàn nhé 👇",
+  "comment_at": "2027-01-31T05:05:00Z",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s04.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1801371600,
+  "caption": "Sàn bị hack, ai đền?",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s04.jpg"
+ },
+ "tiktok": {
+  "caption": "Sàn bị hack, ai đền cho bạn?\n\nHợp đồng SCEX miễn trách nhiệm khi bị tấn công mạng, còn Bybit bị hack 1,5 tỷ đô vẫn bù 100% trong chưa tới 3 ngày.\n\nSàn bị hack thì bạn tin sàn nào sẽ đền đủ cho user? Comment tên sàn nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#crypto #cryptovietnam #dautu"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "tag": "scex-0201-s02",
+ "approved_by": "Trọng 03/01 00:11 (VN): \"Duyệt, đặt lịch\" cho video dài 12:00 thứ Bảy 09/01 (bìa 1C có logo SCEX) và 4 Short 12:00 29/01, 18:00 29/01, 18:00 30/01, 12:00 31/01. Video dài là bản chính lượt 3 (run 53304317172).",
+ "artifact": {
+  "run_id": 53310419208,
+  "name": "short-cut-scex-0201"
+ },
+ "file": "scex-02-han-chot-24-6-chi-de-10-9x16.mp4",
+ "advisor_cut": true,
+ "channel": "smart-penguin-insights",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-29T11:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Hạn chót 24/6: để bao nhiêu trên sàn? #Shorts",
+  "description": "#Shorts #luatcrypto #cryptovietnam #sancrypto #crypto #vilanh #dautu #taichinhcanhan #kienthuctaichinh",
+  "tags": [
+   "luật crypto việt nam",
+   "sàn crypto được cấp phép",
+   "ví lạnh",
+   "crypto việt nam",
+   "SCEX"
+  ],
+  "comment": "Bạn sẽ chuyển bao nhiêu phần trăm tài sản về sàn được cấp phép trước 24/6? Comment nhé 👇",
+  "comment_at": "2027-01-29T11:05:00Z",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s02.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1801220400,
+  "caption": "Hạn chót 24/6",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s02.jpg"
+ },
+ "tiktok": {
+  "caption": "Hạn chót 24/6: để bao nhiêu trên sàn?\n\nChỉ để trên sàn số tiền cần giao dịch, phần giữ dài hạn tự giữ trong ví cá nhân: sàn có chuyện thì mất cùng lắm một phần mười.\n\nBạn sẽ chuyển bao nhiêu phần trăm tài sản về sàn được cấp phép trước 24/6? Comment nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#crypto #cryptovietnam #dautu"
+ }
+}

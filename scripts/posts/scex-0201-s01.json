@@ -1,0 +1,37 @@
+{
+ "tag": "scex-0201-s01",
+ "approved_by": "Trọng 03/01 00:11 (VN): \"Duyệt, đặt lịch\" cho video dài 12:00 thứ Bảy 09/01 (bìa 1C có logo SCEX) và 4 Short 12:00 29/01, 18:00 29/01, 18:00 30/01, 12:00 31/01. Video dài là bản chính lượt 3 (run 53304317172).",
+ "artifact": {
+  "run_id": 53310419208,
+  "name": "short-cut-scex-0201"
+ },
+ "file": "scex-01-gui-1-ty-den-500-nghin-9x16.mp4",
+ "advisor_cut": true,
+ "channel": "smart-penguin-insights",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-29T05:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Gửi sàn 1 tỷ, sàn đền 500 nghìn #Shorts",
+  "description": "#Shorts #scex #cryptovietnam #sancrypto #crypto #tiendientu #dautu #taichinhcanhan #kienthuctaichinh",
+  "tags": [
+   "SCEX",
+   "sàn crypto việt nam",
+   "hợp đồng SCEX",
+   "bồi thường sàn crypto",
+   "crypto việt nam"
+  ],
+  "comment": "Nếu có 1 tỷ, bạn để trên sàn bao nhiêu sau khi biết điều khoản này? Comment con số nhé 👇",
+  "comment_at": "2027-01-29T05:05:00Z",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s01.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1801198800,
+  "caption": "Gửi sàn 1 tỷ đền 500 nghìn",
+  "thumb_late": "scripts/posts/thumbs/scex-0201-s01.jpg"
+ },
+ "tiktok": {
+  "caption": "Gửi sàn 1 tỷ, sàn đền 500 nghìn\n\nBản tháng 11 đền tối đa bằng phí tháng trước, holder có thể được đền 0 đồng; bản 30/12 gỡ trần nhưng không treo con số nào thay.\n\nNếu có 1 tỷ, bạn để trên sàn bao nhiêu sau khi biết điều khoản này? Comment con số nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#crypto #cryptovietnam #dautu"
+ }
+}
