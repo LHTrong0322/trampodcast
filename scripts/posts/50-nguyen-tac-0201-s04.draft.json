@@ -1,0 +1,38 @@
+{
+ "tag": "50-nguyen-tac-0201-s04",
+ "approved_by": "Trọng 02/01 20:31 (VN) duyệt 6 Short khung lớn (\"tôi duyệt nhé\"). CHƯA DUYỆT GIỜ: giờ dưới đây chỉ là đề xuất, video dài chưa đặt lịch (chờ Trọng chọn bìa). Short không lên trước video dài.",
+ "artifact": {
+  "run_id": 53287417846,
+  "name": "short-cut-50-nguyen-tac-0201"
+ },
+ "file": "50nt-04-luot-dien-thoai-8-thang-9x16.mp4",
+ "advisor_cut": true,
+ "channel": "smart-penguin-insights",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-27T05:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Lướt điện thoại 4 tiếng bằng 8 tháng đi làm #Shorts",
+  "description": "#Shorts #quanlythoigian #phattrienbanthan #taichinhcanhan #quanlytaichinh #tietkiem #taichinh #dautu #kienthuctaichinh #tudotaichinh",
+  "tags": [
+   "quản lý thời gian",
+   "phát triển bản thân",
+   "tài chính cá nhân",
+   "giá trị thời gian",
+   "kỹ năng"
+  ],
+  "comment": "Màn hình điện thoại hôm qua của bạn báo bao nhiêu giờ? Dám comment không 👇",
+  "comment_at": "2027-01-27T05:05:00Z",
+  "related": "video dài 50 nguyên tắc (gắn trong Studio sau khi có id)",
+  "thumb_late": "scripts/posts/thumbs/50-nguyen-tac-0201-s04.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1801026000,
+  "caption": "4 tiếng lướt mỗi ngày",
+  "thumb_late": "scripts/posts/thumbs/50-nguyen-tac-0201-s04.jpg"
+ },
+ "tiktok": {
+  "caption": "Lướt điện thoại 4 tiếng bằng 8 tháng đi làm\n\nNgười giàu mua thời gian, người nghèo bán nó.\n\nMàn hình điện thoại hôm qua của bạn báo bao nhiêu giờ? Dám comment không 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#taichinhcanhan #tietkiem #dautu"
+ }
+}

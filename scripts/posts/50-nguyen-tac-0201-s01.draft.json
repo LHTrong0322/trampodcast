@@ -1,0 +1,38 @@
+{
+ "tag": "50-nguyen-tac-0201-s01",
+ "approved_by": "Trọng 02/01 20:31 (VN) duyệt 6 Short khung lớn (\"tôi duyệt nhé\"). CHƯA DUYỆT GIỜ: giờ dưới đây chỉ là đề xuất, video dài chưa đặt lịch (chờ Trọng chọn bìa). Short không lên trước video dài.",
+ "artifact": {
+  "run_id": 53287417846,
+  "name": "short-cut-50-nguyen-tac-0201"
+ },
+ "file": "50nt-01-luong-12-trieu-ngay-25-ve-0-9x16.mp4",
+ "advisor_cut": true,
+ "channel": "smart-penguin-insights",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-25T05:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "Lương 12 triệu mà ngày 25 đã về 0 #Shorts",
+  "description": "#Shorts #quanlychitieu #tietkiem #taichinhcanhan #quanlytaichinh #taichinh #dautu #kienthuctaichinh #tudotaichinh",
+  "tags": [
+   "quản lý chi tiêu",
+   "tài chính cá nhân",
+   "tiết kiệm",
+   "trà sữa",
+   "quản lý tài chính"
+  ],
+  "comment": "Tháng này bạn còn bao nhiêu tiền tới ngày 25? Comment thật nhé, mình không phán xét 👇",
+  "comment_at": "2027-01-25T05:05:00Z",
+  "related": "video dài 50 nguyên tắc (gắn trong Studio sau khi có id)",
+  "thumb_late": "scripts/posts/thumbs/50-nguyen-tac-0201-s01.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1800853200,
+  "caption": "Lương 12 triệu về 0",
+  "thumb_late": "scripts/posts/thumbs/50-nguyen-tac-0201-s01.jpg"
+ },
+ "tiktok": {
+  "caption": "Lương 12 triệu mà ngày 25 đã về 0\n\nTối nay mở app ngân hàng, khoanh 3 khoản không nhớ đã tiêu: đó là chỗ tiền đang rò ra.\n\nTháng này bạn còn bao nhiêu tiền tới ngày 25? Comment thật nhé, mình không phán xét 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#taichinhcanhan #tietkiem #dautu"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "tag": "50-nguyen-tac-0201-s03",
+ "approved_by": "Trọng 02/01 20:31 (VN) duyệt 6 Short khung lớn (\"tôi duyệt nhé\"). CHƯA DUYỆT GIỜ: giờ dưới đây chỉ là đề xuất, video dài chưa đặt lịch (chờ Trọng chọn bìa). Short không lên trước video dài.",
+ "artifact": {
+  "run_id": 53288782240,
+  "name": "short-cut-50-nguyen-tac-0201"
+ },
+ "file": "50nt-03-20-tuoi-19-ty-35-tuoi-8-ty-9x16.mp4",
+ "advisor_cut": true,
+ "channel": "smart-penguin-insights",
+ "youtube": {
+  "item": "short1",
+  "publish_at": "2027-01-26T11:00:00Z",
+  "playlist": "Shorts insight",
+  "title": "20 tuổi có 19 tỷ, 35 tuổi chỉ 8 tỷ #Shorts",
+  "description": "#Shorts #laikep #dautu #quychiso #dautuchungkhoan #taichinhcanhan #taichinh #kienthuctaichinh #tudotaichinh",
+  "tags": [
+   "lãi kép",
+   "đầu tư sớm",
+   "quỹ chỉ số",
+   "đầu tư tài chính",
+   "tài chính cá nhân"
+  ],
+  "comment": "Bạn bắt đầu đầu tư năm bao nhiêu tuổi? Chưa bắt đầu thì ghi số 0 nhé 👇",
+  "comment_at": "2027-01-26T11:05:00Z",
+  "related": "video dài 50 nguyên tắc (gắn trong Studio sau khi có id)",
+  "thumb_late": "scripts/posts/thumbs/50-nguyen-tac-0201-s03.jpg"
+ },
+ "facebook": {
+  "item": "short1",
+  "publish_unix": 1800961200,
+  "caption": "Trễ 15 năm mất 11 tỷ",
+  "thumb_late": "scripts/posts/thumbs/50-nguyen-tac-0201-s03.jpg"
+ },
+ "tiktok": {
+  "caption": "20 tuổi có 19 tỷ, 35 tuổi chỉ 8 tỷ\n\nTiền lớn lên theo tốc độ của kỷ luật, không theo tốc độ của sự hào hứng.\n\nBạn bắt đầu đầu tư năm bao nhiêu tuổi? Chưa bắt đầu thì ghi số 0 nhé 👇\n\nXem bản đầy đủ trên YouTube: Smart Penguin Insights\n\n#taichinhcanhan #tietkiem #dautu"
+ }
+}
