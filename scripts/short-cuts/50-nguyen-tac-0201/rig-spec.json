@@ -4,11 +4,11 @@
  "height": 1080,
  "music_seed": 3,
  "music_level": 0.6,
- "duration": 1076.74,
+ "duration": 1076.42,
  "shots": [
   {
    "start": 0.0,
-   "dur": 6.54,
+   "dur": 6.56,
    "kind": "scene",
    "line": "Chỉ một quyết định là bạn đã đi được 80% quãng đường làm giàu: đừng cố flex để ra vẻ người giàu làm gì.",
    "set": "assets/kit/sets_wide/set_kdn_saigon_rush_hour.jpg",
@@ -44,7 +44,7 @@
      "y": 0.66,
      "size": 110,
      "color": "#D64545",
-     "t": 3.72
+     "t": 3.68
     }
    ],
    "push": {
@@ -54,8 +54,8 @@
    }
   },
   {
-   "start": 6.54,
-   "dur": 5.82,
+   "start": 6.56,
+   "dur": 5.76,
    "kind": "scene",
    "line": "Người giàu thật thường đi xe cũ, mặc áo bình thường, còn tài khoản thì lớn lên lặng lẽ mỗi tháng.",
    "set": "assets/kit/sets_wide/set_kdn_neighborhood_alley.jpg",
@@ -76,7 +76,7 @@
      "text": "Xe cũ, áo bình thường",
      "x": 0.26,
      "y": 0.2,
-     "t": 7.52
+     "t": 7.5
     },
     {
      "type": "chip",
@@ -94,8 +94,8 @@
    }
   },
   {
-   "start": 12.36,
-   "dur": 3.44,
+   "start": 12.32,
+   "dur": 3.48,
    "kind": "board",
    "line": "Bạn bấm vào video này, nghĩa là 80% đó bạn đi rồi.",
    "chars": [
@@ -125,7 +125,7 @@
      "panel": true,
      "size": 110,
      "color": "#2E9D5B",
-     "t": 12.66
+     "t": 12.62
     }
    ],
    "push": {
@@ -188,7 +188,7 @@
   },
   {
    "start": 19.56,
-   "dur": 7.52,
+   "dur": 7.54,
    "kind": "board",
    "line": "Hết video này, bạn sẽ có đủ 50 nguyên tắc ấy, và nguyên tắc số 11 cùng nguyên tắc số 38 có thể đổi cuộc đời bạn ngay sau video này.",
    "chars": [
@@ -228,7 +228,7 @@
      "text": "Đổi đời ngay sau video",
      "x": 0.3,
      "y": 0.62,
-     "t": 25.48
+     "t": 25.5
     }
    ],
    "push": {
@@ -238,15 +238,15 @@
    }
   },
   {
-   "start": 27.08,
-   "dur": 4.46,
+   "start": 27.1,
+   "dur": 4.44,
    "kind": "video",
    "line": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
    "video": "assets/brand/intro-phu-thuy-B-16x9.mp4"
   },
   {
    "start": 31.54,
-   "dur": 6.8,
+   "dur": 6.86,
    "kind": "scene",
    "line": "Thảo 24 tuổi, lương 12 triệu, vậy mà cứ tới ngày 25 là tài khoản gần như về 0.",
    "set": "assets/kit/sets_wide/set_50nt_hcm_office_desk.jpg",
@@ -299,8 +299,8 @@
    }
   },
   {
-   "start": 38.34,
-   "dur": 5.8,
+   "start": 38.4,
+   "dur": 5.74,
    "kind": "scene",
    "line": "Thảo không mua gì to tát, chỉ là ly trà sữa mỗi chiều và vài đơn săn sale lúc nửa đêm.",
    "set": "assets/kit/sets_wide/set_50nt_hcm_office_desk.jpg",
@@ -336,7 +336,7 @@
      "text": "Săn sale nửa đêm",
      "x": 0.26,
      "y": 0.34,
-     "t": 42.34
+     "t": 42.32
     }
    ],
    "push": {
@@ -427,7 +427,7 @@
   },
   {
    "start": 49.08,
-   "dur": 4.8,
+   "dur": 4.62,
    "kind": "board",
    "line": "Ly trà sữa 45 nghìn mỗi ngày là hơn 16 triệu một năm.",
    "props": [
@@ -475,8 +475,8 @@
    }
   },
   {
-   "start": 53.88,
-   "dur": 1.64,
+   "start": 53.7,
+   "dur": 2.02,
    "kind": "board",
    "line": "Không cần ghi từng đồng như kế toán.",
    "chars": [
@@ -499,7 +499,7 @@
      "text": "Không cần làm kế toán",
      "x": 0.3,
      "y": 0.24,
-     "t": 54.18
+     "t": 54.0
     }
    ],
    "push": {
@@ -509,8 +509,8 @@
    }
   },
   {
-   "start": 55.52,
-   "dur": 6.52,
+   "start": 55.72,
+   "dur": 6.32,
    "kind": "scene",
    "line": "Tối nay, mở app ngân hàng, xem lại 30 ngày qua, khoanh 3 khoản bạn không nhớ mình đã tiêu.",
    "set": "assets/kit/sets_wide/set_50nt_rented_room_night.jpg",
@@ -551,7 +551,7 @@
   },
   {
    "start": 62.04,
-   "dur": 2.44,
+   "dur": 2.36,
    "kind": "board",
    "line": "Đó là chỗ tiền đang rò ra.",
    "chars": [
@@ -593,8 +593,8 @@
    }
   },
   {
-   "start": 64.48,
-   "dur": 2.84,
+   "start": 64.4,
+   "dur": 2.88,
    "kind": "board",
    "line": "Nguyên tắc số 2: tiêu ít hơn số mình kiếm.",
    "chars": [
@@ -622,7 +622,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 64.78
+     "t": 64.7
     },
     {
      "type": "chip",
@@ -630,7 +630,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 64.78
+     "t": 64.7
     }
    ],
    "push": {
@@ -640,8 +640,8 @@
    }
   },
   {
-   "start": 67.32,
-   "dur": 3.88,
+   "start": 67.28,
+   "dur": 3.92,
    "kind": "board",
    "line": "Lương 50 triệu mà tiêu 55 triệu thì vẫn nghèo.",
    "chars": [
@@ -670,7 +670,7 @@
      "label": "lương",
      "panel": true,
      "size": 80,
-     "t": 67.62
+     "t": 67.58
     },
     {
      "type": "counter",
@@ -704,7 +704,7 @@
   },
   {
    "start": 71.2,
-   "dur": 4.2,
+   "dur": 4.22,
    "kind": "board",
    "line": "Lương 10 triệu mà tiêu 8 triệu đã đứng trên đường giàu.",
    "chars": [
@@ -754,7 +754,7 @@
      "x": 0.3,
      "y": 0.66,
      "color": "#2E9D5B",
-     "t": 73.8
+     "t": 73.82
     }
    ],
    "push": {
@@ -764,8 +764,8 @@
    }
   },
   {
-   "start": 75.4,
-   "dur": 8.06,
+   "start": 75.42,
+   "dur": 8.36,
    "kind": "scene",
    "line": "Không cần cắt niềm vui, chỉ cần cắt khoản vô nghĩa: gói app 3 tháng không mở, phí giao hàng cho món đi bộ 5 phút là mua được.",
    "set": "assets/kit/sets_wide/set_50nt_phone_shop.jpg",
@@ -786,7 +786,7 @@
      "text": "App 3 tháng không mở",
      "x": 0.26,
      "y": 0.2,
-     "t": 79.3
+     "t": 79.22
     },
     {
      "type": "chip",
@@ -803,8 +803,8 @@
    }
   },
   {
-   "start": 83.46,
-   "dur": 4.2,
+   "start": 83.78,
+   "dur": 3.94,
    "kind": "board",
    "line": "Nguyên tắc số 3: phân biệt nợ tốt và nợ xấu.",
    "chars": [
@@ -833,7 +833,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 83.76
+     "t": 84.08
     },
     {
      "type": "chip",
@@ -841,7 +841,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 83.76
+     "t": 84.08
     }
    ],
    "push": {
@@ -851,7 +851,7 @@
    }
   },
   {
-   "start": 87.66,
+   "start": 87.72,
    "dur": 5.78,
    "kind": "board",
    "line": "Nợ tốt là vay để mua tài sản đẻ ra tiền: vốn mở tiệm, khoá học giúp bạn tăng lương.",
@@ -870,21 +870,21 @@
      "x": 0.26,
      "y": 0.2,
      "color": "#2E9D5B",
-     "t": 87.96
+     "t": 88.02
     },
     {
      "type": "chip",
      "text": "Vốn mở tiệm",
      "x": 0.24,
      "y": 0.38,
-     "t": 90.9
+     "t": 91.1
     },
     {
      "type": "chip",
      "text": "Khoá học tăng lương",
      "x": 0.26,
      "y": 0.52,
-     "t": 91.84
+     "t": 91.9
     }
    ],
    "push": {
@@ -894,8 +894,8 @@
    }
   },
   {
-   "start": 93.44,
-   "dur": 5.98,
+   "start": 93.5,
+   "dur": 5.92,
    "kind": "board",
    "line": "Nợ xấu là vay để mua thứ mất giá ngay khi cầm về: điện thoại trả góp, chuyến du lịch cuối tuần.",
    "props": [
@@ -913,7 +913,7 @@
      "x": 0.26,
      "y": 0.2,
      "color": "#D64545",
-     "t": 93.74
+     "t": 93.8
     },
     {
      "type": "chip",
@@ -938,7 +938,7 @@
   },
   {
    "start": 99.42,
-   "dur": 3.12,
+   "dur": 2.94,
    "kind": "board",
    "line": "Người nghèo vay để được sướng.",
    "chars": [
@@ -973,8 +973,8 @@
    }
   },
   {
-   "start": 102.54,
-   "dur": 3.78,
+   "start": 102.36,
+   "dur": 3.84,
    "kind": "board",
    "line": "Nguyên tắc số 4: có quỹ khẩn cấp trước khi đầu tư.",
    "chars": [
@@ -1002,7 +1002,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 102.84
+     "t": 102.66
     },
     {
      "type": "chip",
@@ -1010,7 +1010,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 102.84
+     "t": 102.66
     }
    ],
    "push": {
@@ -1020,8 +1020,8 @@
    }
   },
   {
-   "start": 106.32,
-   "dur": 6.54,
+   "start": 106.2,
+   "dur": 7.06,
    "kind": "scene",
    "line": "Xe hỏng, nằm viện, bị cắt giảm, lúc đó không có tiền mặt là phải quẹt thẻ, hoặc bán khoản đầu tư đúng lúc giá thấp nhất.",
    "set": "assets/kit/sets_wide/set_50nt_hospital_corridor.jpg",
@@ -1039,21 +1039,21 @@
      "text": "Xe hỏng",
      "x": 0.22,
      "y": 0.18,
-     "t": 106.62
+     "t": 106.5
     },
     {
      "type": "chip",
      "text": "Nằm viện",
      "x": 0.22,
      "y": 0.3,
-     "t": 107.24
+     "t": 107.26
     },
     {
      "type": "chip",
      "text": "Bị cắt giảm",
      "x": 0.22,
      "y": 0.42,
-     "t": 107.92
+     "t": 107.9
     },
     {
      "type": "chip",
@@ -1061,7 +1061,7 @@
      "x": 0.26,
      "y": 0.6,
      "color": "#D64545",
-     "t": 110.3
+     "t": 110.28
     }
    ],
    "push": {
@@ -1071,8 +1071,8 @@
    }
   },
   {
-   "start": 112.86,
-   "dur": 6.3,
+   "start": 113.26,
+   "dur": 5.82,
    "kind": "board",
    "line": "Thảo tiêu 8 triệu một tháng thì cần 24 đến 48 triệu, đủ sống 3 đến 6 tháng.",
    "chars": [
@@ -1098,7 +1098,7 @@
      "label": "chi tiêu mỗi tháng",
      "panel": true,
      "size": 80,
-     "t": 113.16
+     "t": 113.56
     },
     {
      "type": "chip",
@@ -1113,7 +1113,7 @@
      "text": "Đủ sống 3 đến 6 tháng",
      "x": 0.26,
      "y": 0.64,
-     "t": 117.18
+     "t": 117.26
     }
    ],
    "push": {
@@ -1123,8 +1123,8 @@
    }
   },
   {
-   "start": 119.16,
-   "dur": 2.98,
+   "start": 119.08,
+   "dur": 3.04,
    "kind": "board",
    "line": "Nó không hấp dẫn, nhưng nó là áo giáp.",
    "props": [
@@ -1142,7 +1142,7 @@
      "x": 0.28,
      "y": 0.3,
      "color": "#2E9D5B",
-     "t": 120.65
+     "t": 120.6
     }
    ],
    "push": {
@@ -1152,7 +1152,7 @@
    }
   },
   {
-   "start": 122.14,
+   "start": 122.12,
    "dur": 2.96,
    "kind": "board",
    "line": "Nguyên tắc số 5: đầu tư sớm và đầu tư đều.",
@@ -1181,7 +1181,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 122.44
+     "t": 122.42
     },
     {
      "type": "chip",
@@ -1189,7 +1189,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 122.44
+     "t": 122.42
     }
    ],
    "push": {
@@ -1199,8 +1199,8 @@
    }
   },
   {
-   "start": 125.1,
-   "dur": 9.2,
+   "start": 125.08,
+   "dur": 9.02,
    "kind": "board",
    "line": "Bắt đầu từ năm 20 tuổi, mỗi tháng bỏ 3 triệu vào một quỹ chỉ số tăng trung bình 10% mỗi năm, tới 60 tuổi bạn có gần 19 tỷ đồng.",
    "props": [
@@ -1217,14 +1217,14 @@
      "text": "Từ 20 tuổi, 3 triệu mỗi tháng",
      "x": 0.3,
      "y": 0.2,
-     "t": 125.4
+     "t": 125.38
     },
     {
      "type": "chip",
      "text": "Quỹ chỉ số, 10% mỗi năm",
      "x": 0.28,
      "y": 0.34,
-     "t": 128.37
+     "t": 128.38
     },
     {
      "type": "counter",
@@ -1239,7 +1239,7 @@
      "panel": true,
      "size": 110,
      "color": "#2E9D5B",
-     "t": 132.4
+     "t": 132.42
     }
    ],
    "push": {
@@ -1249,8 +1249,8 @@
    }
   },
   {
-   "start": 134.3,
-   "dur": 6.0,
+   "start": 134.1,
+   "dur": 6.38,
    "kind": "board",
    "line": "Đợi tới 35 tuổi, bỏ gấp đôi, 6 triệu mỗi tháng, tới 60 tuổi chỉ được gần 8 tỷ.",
    "props": [
@@ -1267,7 +1267,7 @@
      "text": "Từ 35 tuổi, 6 triệu mỗi tháng",
      "x": 0.3,
      "y": 0.2,
-     "t": 134.6
+     "t": 134.4
     },
     {
      "type": "counter",
@@ -1282,7 +1282,7 @@
      "panel": true,
      "size": 110,
      "color": "#D64545",
-     "t": 138.7
+     "t": 138.88
     }
    ],
    "push": {
@@ -1292,8 +1292,8 @@
    }
   },
   {
-   "start": 140.3,
-   "dur": 4.17,
+   "start": 140.48,
+   "dur": 4.05,
    "kind": "board",
    "line": "Bỏ vào nhiều hơn mà nhận về chưa tới một nửa, chỉ vì thiếu 15 năm.",
    "chars": [
@@ -1317,7 +1317,7 @@
      "y": 0.3,
      "size": 110,
      "color": "#D64545",
-     "t": 142.87
+     "t": 142.93
     }
    ],
    "push": {
@@ -1327,8 +1327,8 @@
    }
   },
   {
-   "start": 144.47,
-   "dur": 1.81,
+   "start": 144.53,
+   "dur": 2.01,
    "kind": "scene",
    "line": "Lãi kép là sao anh?",
    "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
@@ -1351,7 +1351,7 @@
      "y": 0.2,
      "light": true,
      "size": 50,
-     "t": 144.77
+     "t": 144.83
     }
    ],
    "push": {
@@ -1361,8 +1361,8 @@
    }
   },
   {
-   "start": 146.28,
-   "dur": 5.76,
+   "start": 146.54,
+   "dur": 5.7,
    "kind": "board",
    "line": "Là tiền lãi lại đẻ ra lãi, giống quả cầu tuyết lăn càng xa càng to.",
    "chars": [
@@ -1393,7 +1393,7 @@
      "text": "Quả cầu tuyết lăn càng xa càng to",
      "x": 0.34,
      "y": 0.18,
-     "t": 148.76
+     "t": 149.02
     }
    ],
    "push": {
@@ -1403,8 +1403,8 @@
    }
   },
   {
-   "start": 152.04,
-   "dur": 6.44,
+   "start": 152.24,
+   "dur": 6.48,
    "kind": "board",
    "line": "Nhớ con số 19 tỷ này nhé, vì tới nguyên tắc 22 sẽ có một khoản đầu tư còn lời hơn cả nó.",
    "chars": [
@@ -1432,7 +1432,7 @@
      "suffix": " tỷ",
      "panel": true,
      "size": 110,
-     "t": 152.34
+     "t": 152.54
     },
     {
      "type": "stamp",
@@ -1441,7 +1441,7 @@
      "y": 0.64,
      "size": 110,
      "color": "#F2B705",
-     "t": 154.28
+     "t": 154.54
     }
    ],
    "push": {
@@ -1451,7 +1451,7 @@
    }
   },
   {
-   "start": 158.48,
+   "start": 158.72,
    "dur": 2.64,
    "kind": "board",
    "line": "Nguyên tắc số 6: học trước khi nhảy.",
@@ -1478,7 +1478,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 158.78
+     "t": 159.02
     },
     {
      "type": "chip",
@@ -1486,7 +1486,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 158.78
+     "t": 159.02
     }
    ],
    "push": {
@@ -1496,8 +1496,8 @@
    }
   },
   {
-   "start": 161.12,
-   "dur": 2.34,
+   "start": 161.36,
+   "dur": 2.32,
    "kind": "board",
    "line": "Đừng bỏ tiền theo hội nhóm phím hàng.",
    "props": [
@@ -1516,7 +1516,7 @@
      "y": 0.3,
      "size": 110,
      "color": "#D64545",
-     "t": 161.42
+     "t": 161.66
     }
    ],
    "push": {
@@ -1526,8 +1526,8 @@
    }
   },
   {
-   "start": 163.46,
-   "dur": 9.88,
+   "start": 163.68,
+   "dur": 9.96,
    "kind": "board",
    "line": "Thử một phép kiểm tra đơn giản: nếu không giải thích được cho mẹ mình hiểu công ty đó kiếm tiền bằng cách nào trong 1 phút và nhóm người nào sẽ mua sau mình, thì đừng bỏ tiền vào.",
    "chars": [
@@ -1549,21 +1549,21 @@
      "text": "Giải thích cho mẹ trong 1 phút",
      "x": 0.32,
      "y": 0.2,
-     "t": 166.44
+     "t": 166.66
     },
     {
      "type": "chip",
      "text": "Công ty kiếm tiền bằng cách nào?",
      "x": 0.32,
      "y": 0.34,
-     "t": 167.82
+     "t": 168.06
     },
     {
      "type": "chip",
      "text": "Ai sẽ mua sau mình?",
      "x": 0.28,
      "y": 0.48,
-     "t": 170.34
+     "t": 170.6
     },
     {
      "type": "stamp",
@@ -1572,7 +1572,7 @@
      "y": 0.7,
      "size": 110,
      "color": "#D64545",
-     "t": 171.56
+     "t": 172.04
     }
    ],
    "push": {
@@ -1582,8 +1582,8 @@
    }
   },
   {
-   "start": 173.34,
-   "dur": 4.14,
+   "start": 173.64,
+   "dur": 4.1,
    "kind": "scene",
    "line": "Nhưng với lương 12 triệu, Thảo lấy đâu ra tiền để mà đầu tư?",
    "set": "assets/kit/sets_wide/set_50nt_hcm_office_desk.jpg",
@@ -1604,7 +1604,7 @@
      "text": "Lấy đâu ra tiền đầu tư?",
      "x": 0.28,
      "y": 0.22,
-     "t": 175.32
+     "t": 175.58
     }
    ],
    "push": {
@@ -1614,8 +1614,8 @@
    }
   },
   {
-   "start": 177.48,
-   "dur": 3.4,
+   "start": 177.74,
+   "dur": 3.46,
    "kind": "board",
    "line": "Nguyên tắc số 7: đừng sống bằng một nguồn thu nhập.",
    "chars": [
@@ -1644,7 +1644,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 177.78
+     "t": 178.04
     },
     {
      "type": "chip",
@@ -1652,7 +1652,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 177.78
+     "t": 178.04
     }
    ],
    "push": {
@@ -1662,8 +1662,8 @@
    }
   },
   {
-   "start": 180.88,
-   "dur": 4.84,
+   "start": 181.2,
+   "dur": 4.8,
    "kind": "board",
    "line": "Một nguồn thu là một sợi dây treo cả cuộc đời bạn, dây đứt là rơi hết.",
    "props": [
@@ -1680,7 +1680,7 @@
      "text": "1 nguồn thu = 1 sợi dây",
      "x": 0.3,
      "y": 0.22,
-     "t": 181.18
+     "t": 181.5
     },
     {
      "type": "stamp",
@@ -1689,7 +1689,7 @@
      "y": 0.56,
      "size": 110,
      "color": "#D64545",
-     "t": 183.94
+     "t": 184.04
     }
    ],
    "push": {
@@ -1699,8 +1699,8 @@
    }
   },
   {
-   "start": 185.72,
-   "dur": 5.38,
+   "start": 186.0,
+   "dur": 4.94,
    "kind": "board",
    "line": "Người giàu có nhiều dòng tiền: lương, việc làm thêm, tiền cho thuê, cổ tức.",
    "chars": [
@@ -1723,14 +1723,14 @@
      "text": "Lương",
      "x": 0.18,
      "y": 0.2,
-     "t": 187.68
+     "t": 187.84
     },
     {
      "type": "chip",
      "text": "Làm thêm",
      "x": 0.36,
      "y": 0.2,
-     "t": 188.44
+     "t": 188.68
     },
     {
      "type": "chip",
@@ -1745,7 +1745,7 @@
      "x": 0.38,
      "y": 0.34,
      "color": "#2E9D5B",
-     "t": 189.5
+     "t": 189.34
     }
    ],
    "push": {
@@ -1755,8 +1755,8 @@
    }
   },
   {
-   "start": 191.1,
-   "dur": 4.48,
+   "start": 190.94,
+   "dur": 4.67,
    "kind": "scene",
    "line": "Bắt đầu nhỏ cũng được, bán hàng online cuối tuần hay dạy kèm buổi tối.",
    "set": "assets/kit/sets_wide/set_50nt_classroom.jpg",
@@ -1777,14 +1777,14 @@
      "text": "Bán online cuối tuần",
      "x": 0.26,
      "y": 0.2,
-     "t": 192.2
+     "t": 192.88
     },
     {
      "type": "chip",
      "text": "Dạy kèm buổi tối",
      "x": 0.26,
      "y": 0.34,
-     "t": 193.98
+     "t": 194.01
     }
    ],
    "push": {
@@ -1794,8 +1794,8 @@
    }
   },
   {
-   "start": 195.58,
-   "dur": 4.93,
+   "start": 195.61,
+   "dur": 5.07,
    "kind": "board",
    "line": "Dòng tiền 1 triệu mỗi tháng thôi cũng là tấm lưới đỡ bạn khi sợi dây lương bị đứt.",
    "props": [
@@ -1819,7 +1819,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 195.88
+     "t": 195.91
     },
     {
      "type": "chip",
@@ -1827,7 +1827,7 @@
      "x": 0.26,
      "y": 0.6,
      "color": "#2E9D5B",
-     "t": 198.04
+     "t": 198.3
     }
    ],
    "push": {
@@ -1837,8 +1837,8 @@
    }
   },
   {
-   "start": 200.51,
-   "dur": 1.93,
+   "start": 200.68,
+   "dur": 1.68,
    "kind": "scene",
    "line": "Cổ tức là gì ạ?",
    "set": "assets/kit/sets_wide/sushi_counter.jpg",
@@ -1861,7 +1861,7 @@
      "y": 0.2,
      "light": true,
      "size": 50,
-     "t": 200.81
+     "t": 200.98
     }
    ],
    "push": {
@@ -1871,8 +1871,8 @@
    }
   },
   {
-   "start": 202.44,
-   "dur": 3.92,
+   "start": 202.36,
+   "dur": 3.86,
    "kind": "board",
    "line": "Là công ty làm ăn có lãi rồi chia lại một phần cho người giữ cổ phiếu.",
    "chars": [
@@ -1902,7 +1902,7 @@
      "text": "Lãi chia cho người giữ cổ phiếu",
      "x": 0.36,
      "y": 0.2,
-     "t": 204.2
+     "t": 204.12
     }
    ],
    "push": {
@@ -1912,8 +1912,8 @@
    }
   },
   {
-   "start": 206.36,
-   "dur": 3.16,
+   "start": 206.22,
+   "dur": 3.4,
    "kind": "scene",
    "line": "Nguyên tắc số 8: giữ lịch sử tín dụng sạch.",
    "set": "assets/kit/sets_wide/set_50nt_bank_counter.jpg",
@@ -1940,7 +1940,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 206.66
+     "t": 206.52
     },
     {
      "type": "chip",
@@ -1948,7 +1948,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 206.66
+     "t": 206.52
     }
    ],
    "push": {
@@ -1958,8 +1958,8 @@
    }
   },
   {
-   "start": 209.52,
-   "dur": 4.91,
+   "start": 209.62,
+   "dur": 4.71,
    "kind": "board",
    "line": "Mọi khoản vay, mọi thẻ tín dụng của bạn đều nằm trên CIC, tức Trung tâm Thông tin tín dụng.",
    "props": [
@@ -1978,14 +1978,14 @@
      "y": 0.28,
      "size": 110,
      "color": "#1C1A2E",
-     "t": 211.82
+     "t": 211.74
     },
     {
      "type": "chip",
      "text": "Trung tâm Thông tin tín dụng",
      "x": 0.32,
      "y": 0.5,
-     "t": 212.83
+     "t": 212.73
     }
    ],
    "push": {
@@ -1995,8 +1995,8 @@
    }
   },
   {
-   "start": 214.43,
-   "dur": 4.53,
+   "start": 214.33,
+   "dur": 4.69,
    "kind": "board",
    "line": "Trễ hạn hơn 90 ngày là thành nợ xấu, và vết đó nằm lại 5 năm.",
    "chars": [
@@ -2026,7 +2026,7 @@
      "panel": true,
      "size": 90,
      "color": "#D64545",
-     "t": 214.73
+     "t": 214.63
     },
     {
      "type": "stamp",
@@ -2035,7 +2035,7 @@
      "y": 0.62,
      "size": 110,
      "color": "#D64545",
-     "t": 217.36
+     "t": 217.42
     }
    ],
    "push": {
@@ -2045,8 +2045,8 @@
    }
   },
   {
-   "start": 218.96,
-   "dur": 5.98,
+   "start": 219.02,
+   "dur": 5.88,
    "kind": "board",
    "line": "Trả đúng hạn, dùng dưới 30% hạn mức thẻ, và đừng bao giờ đứng tên vay hộ ai.",
    "chars": [
@@ -2068,7 +2068,7 @@
      "text": "Trả đúng hạn",
      "x": 0.24,
      "y": 0.2,
-     "t": 219.26
+     "t": 219.32
     },
     {
      "type": "chip",
@@ -2076,7 +2076,7 @@
      "x": 0.26,
      "y": 0.34,
      "color": "#2E9D5B",
-     "t": 220.6
+     "t": 220.52
     },
     {
      "type": "stamp",
@@ -2085,7 +2085,7 @@
      "y": 0.62,
      "size": 110,
      "color": "#D64545",
-     "t": 223.32
+     "t": 223.24
     }
    ],
    "push": {
@@ -2095,8 +2095,8 @@
    }
   },
   {
-   "start": 224.94,
-   "dur": 2.6,
+   "start": 224.9,
+   "dur": 2.54,
    "kind": "board",
    "line": "Nguyên tắc số 9: hiểu thuế từ sớm.",
    "chars": [
@@ -2124,7 +2124,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 225.24
+     "t": 225.2
     },
     {
      "type": "chip",
@@ -2132,7 +2132,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 225.24
+     "t": 225.2
     }
    ],
    "push": {
@@ -2142,8 +2142,8 @@
    }
   },
   {
-   "start": 227.54,
-   "dur": 3.08,
+   "start": 227.44,
+   "dur": 3.1,
    "kind": "board",
    "line": "Người giàu không trốn thuế, họ hiểu luật.",
    "props": [
@@ -2161,7 +2161,7 @@
      "x": 0.28,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 229.08
+     "t": 228.99
     }
    ],
    "push": {
@@ -2171,8 +2171,8 @@
    }
   },
   {
-   "start": 230.62,
-   "dur": 8.5,
+   "start": 230.54,
+   "dur": 8.54,
    "kind": "board",
    "line": "Từ năm 2026, mỗi người được trừ 15,5 triệu một tháng trước khi tính thuế thu nhập cá nhân, mỗi người phụ thuộc được trừ thêm 6,2 triệu.",
    "chars": [
@@ -2202,7 +2202,7 @@
      "label": "giảm trừ bản thân mỗi tháng",
      "panel": true,
      "size": 90,
-     "t": 230.92
+     "t": 230.84
     },
     {
      "type": "counter",
@@ -2216,7 +2216,7 @@
      "label": "mỗi người phụ thuộc",
      "panel": true,
      "size": 90,
-     "t": 237.52
+     "t": 237.48
     }
    ],
    "push": {
@@ -2226,8 +2226,8 @@
    }
   },
   {
-   "start": 239.12,
-   "dur": 3.46,
+   "start": 239.08,
+   "dur": 3.4,
    "kind": "board",
    "line": "Lương Thảo 12 triệu, sau khi trừ chưa phải đóng đồng thuế nào.",
    "chars": [
@@ -2248,7 +2248,7 @@
      "x": 0.28,
      "y": 0.26,
      "color": "#2E9D5B",
-     "t": 240.98
+     "t": 240.88
     }
    ],
    "push": {
@@ -2258,8 +2258,8 @@
    }
   },
   {
-   "start": 242.58,
-   "dur": 7.52,
+   "start": 242.48,
+   "dur": 7.6,
    "kind": "board",
    "line": "Còn ai lương cao hơn mà không đăng ký người phụ thuộc, không tự quyết toán thuế, là năm nào cũng nộp thừa mà không đòi lại.",
    "chars": [
@@ -2282,14 +2282,14 @@
      "text": "Không đăng ký người phụ thuộc",
      "x": 0.32,
      "y": 0.2,
-     "t": 244.14
+     "t": 244.04
     },
     {
      "type": "chip",
      "text": "Không tự quyết toán",
      "x": 0.28,
      "y": 0.34,
-     "t": 245.38
+     "t": 245.28
     },
     {
      "type": "stamp",
@@ -2298,7 +2298,7 @@
      "y": 0.62,
      "size": 110,
      "color": "#D64545",
-     "t": 248.08
+     "t": 247.98
     }
    ],
    "push": {
@@ -2308,8 +2308,8 @@
    }
   },
   {
-   "start": 250.1,
-   "dur": 3.26,
+   "start": 250.08,
+   "dur": 3.18,
    "kind": "board",
    "line": "Nguyên tắc số 10: học cách nói không.",
    "chars": [
@@ -2337,7 +2337,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 250.4
+     "t": 250.38
     },
     {
      "type": "chip",
@@ -2345,7 +2345,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 250.4
+     "t": 250.38
     }
    ],
    "push": {
@@ -2355,8 +2355,8 @@
    }
   },
   {
-   "start": 253.36,
-   "dur": 8.64,
+   "start": 253.26,
+   "dur": 8.66,
    "kind": "scene",
    "line": "Nhiều người nghèo không phải vì kiếm ít, mà vì không dám từ chối: buổi nhậu tiêu bằng tiền chưa có, khoản cho vay biết chắc không đòi được.",
    "set": "assets/kit/sets_wide/set_50nt_street_beer.jpg",
@@ -2377,14 +2377,14 @@
      "text": "Nhậu bằng tiền chưa có",
      "x": 0.26,
      "y": 0.2,
-     "t": 257.6
+     "t": 257.5
     },
     {
      "type": "chip",
      "text": "Cho vay biết chắc mất",
      "x": 0.26,
      "y": 0.34,
-     "t": 259.68
+     "t": 259.6
     }
    ],
    "push": {
@@ -2394,8 +2394,8 @@
    }
   },
   {
-   "start": 262.0,
-   "dur": 6.38,
+   "start": 261.92,
+   "dur": 6.36,
    "kind": "board",
    "line": "Mỗi buổi nhậu 300 nghìn, tuần 2 buổi, một năm là hơn 30 triệu, đủ một quỹ khẩn cấp.",
    "props": [
@@ -2418,7 +2418,7 @@
      "label": "x 2 buổi mỗi tuần",
      "panel": true,
      "size": 80,
-     "t": 262.3
+     "t": 262.22
     },
     {
      "type": "counter",
@@ -2433,14 +2433,14 @@
      "panel": true,
      "size": 100,
      "color": "#D64545",
-     "t": 265.44
+     "t": 265.34
     },
     {
      "type": "chip",
      "text": "= 1 quỹ khẩn cấp",
      "x": 0.66,
      "y": 0.2,
-     "t": 266.66
+     "t": 266.58
     }
    ],
    "push": {
@@ -2450,8 +2450,8 @@
    }
   },
   {
-   "start": 268.38,
-   "dur": 5.7,
+   "start": 268.28,
+   "dur": 5.72,
    "kind": "board",
    "line": "Nguyên tắc số 11, nguyên tắc mình hứa từ đầu video: quý thời gian hơn quý tiền.",
    "chars": [
@@ -2479,7 +2479,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 268.68
+     "t": 268.58
     },
     {
      "type": "chip",
@@ -2487,7 +2487,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 268.68
+     "t": 268.58
     },
     {
      "type": "stamp",
@@ -2496,7 +2496,7 @@
      "y": 0.3,
      "size": 80,
      "color": "#F2B705",
-     "t": 268.68
+     "t": 268.58
     }
    ],
    "push": {
@@ -2506,8 +2506,8 @@
    }
   },
   {
-   "start": 274.08,
-   "dur": 3.66,
+   "start": 274.0,
+   "dur": 3.64,
    "kind": "board",
    "line": "Tiền mất còn kiếm lại được, thời gian mất thì không ai trả.",
    "props": [
@@ -2525,7 +2525,7 @@
      "x": 0.26,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 274.38
+     "t": 274.3
     },
     {
      "type": "chip",
@@ -2533,7 +2533,7 @@
      "x": 0.26,
      "y": 0.4,
      "color": "#D64545",
-     "t": 276.08
+     "t": 275.96
     }
    ],
    "push": {
@@ -2543,8 +2543,8 @@
    }
   },
   {
-   "start": 277.74,
-   "dur": 2.28,
+   "start": 277.64,
+   "dur": 2.3,
    "kind": "scene",
    "line": "Thảo lướt điện thoại 4 tiếng mỗi ngày.",
    "set": "assets/kit/sets_wide/set_50nt_rented_room_night.jpg",
@@ -2571,7 +2571,7 @@
      "label": "mỗi ngày",
      "panel": true,
      "size": 90,
-     "t": 278.04
+     "t": 277.94
     }
    ],
    "push": {
@@ -2581,7 +2581,7 @@
    }
   },
   {
-   "start": 280.02,
+   "start": 279.94,
    "dur": 4.34,
    "kind": "board",
    "line": "Một năm là hơn 1.400 giờ, bằng hơn 8 tháng đi làm.",
@@ -2607,7 +2607,7 @@
      "panel": true,
      "size": 90,
      "color": "#D64545",
-     "t": 280.32
+     "t": 280.24
     },
     {
      "type": "chip",
@@ -2615,7 +2615,7 @@
      "x": 0.28,
      "y": 0.62,
      "color": "#D64545",
-     "t": 282.76
+     "t": 282.68
     }
    ],
    "push": {
@@ -2625,7 +2625,7 @@
    }
   },
   {
-   "start": 284.36,
+   "start": 284.28,
    "dur": 8.06,
    "kind": "board",
    "line": "Chỉ cần lấy lại 1 trong 4 tiếng đó, mỗi năm Thảo có thêm hơn 360 giờ, đủ để học xong một kỹ năng mới hoặc làm thêm một nghề tay trái.",
@@ -2662,14 +2662,14 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 287.64
+     "t": 287.56
     },
     {
      "type": "chip",
      "text": "Kỹ năng mới, nghề tay trái",
      "x": 0.28,
      "y": 0.64,
-     "t": 290.14
+     "t": 290.06
     }
    ],
    "push": {
@@ -2679,8 +2679,8 @@
    }
   },
   {
-   "start": 292.42,
-   "dur": 4.12,
+   "start": 292.34,
+   "dur": 4.1,
    "kind": "board",
    "line": "Nguyên tắc số 12: tiền chạy theo giá trị.",
    "chars": [
@@ -2708,7 +2708,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 292.72
+     "t": 292.64
     },
     {
      "type": "chip",
@@ -2716,7 +2716,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 292.72
+     "t": 292.64
     }
    ],
    "push": {
@@ -2726,8 +2726,8 @@
    }
   },
   {
-   "start": 296.54,
-   "dur": 4.88,
+   "start": 296.44,
+   "dur": 4.86,
    "kind": "board",
    "line": "Đừng hỏi làm sao kiếm tiền, hãy hỏi mình giải quyết được vấn đề gì cho ai.",
    "chars": [
@@ -2751,7 +2751,7 @@
      "x": 0.3,
      "y": 0.26,
      "color": "#2E9D5B",
-     "t": 298.32
+     "t": 298.28
     }
    ],
    "push": {
@@ -2761,8 +2761,8 @@
    }
   },
   {
-   "start": 301.42,
-   "dur": 4.45,
+   "start": 301.3,
+   "dur": 4.48,
    "kind": "scene",
    "line": "Cô bán xôi đầu ngõ kiếm được tiền vì giải quyết bữa sáng nhanh cho cả trăm người đi làm.",
    "set": "assets/kit/sets_wide/set_kdn_rice_stall_gate.jpg",
@@ -2783,7 +2783,7 @@
      "text": "Bữa sáng nhanh cho cả trăm người",
      "x": 0.3,
      "y": 0.2,
-     "t": 304.0
+     "t": 303.9
     }
    ],
    "push": {
@@ -2793,8 +2793,8 @@
    }
   },
   {
-   "start": 305.87,
-   "dur": 2.34,
+   "start": 305.78,
+   "dur": 2.35,
    "kind": "board",
    "line": "Giúp 10 người, bạn kiếm chút ít.",
    "chars": [
@@ -2821,7 +2821,7 @@
      "label": "người: chút ít",
      "panel": true,
      "size": 90,
-     "t": 306.17
+     "t": 306.08
     }
    ],
    "push": {
@@ -2831,7 +2831,7 @@
    }
   },
   {
-   "start": 308.21,
+   "start": 308.13,
    "dur": 3.41,
    "kind": "board",
    "line": "Giúp 10.000 người, bạn có cả gia tài.",
@@ -2860,7 +2860,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 308.51
+     "t": 308.43
     }
    ],
    "push": {
@@ -2870,8 +2870,8 @@
    }
   },
   {
-   "start": 311.62,
-   "dur": 6.86,
+   "start": 311.54,
+   "dur": 6.84,
    "kind": "board",
    "line": "Nhưng có tiền về rồi, giữ lại được mới khó. Và cách giữ đơn giản nhất lại là cách gần như không ai làm.",
    "chars": [
@@ -2893,7 +2893,7 @@
      "text": "Giữ lại mới khó",
      "x": 0.28,
      "y": 0.26,
-     "t": 313.18
+     "t": 313.1
     }
    ],
    "push": {
@@ -2903,8 +2903,8 @@
    }
   },
   {
-   "start": 318.48,
-   "dur": 3.61,
+   "start": 318.38,
+   "dur": 3.8,
    "kind": "scene",
    "line": "Nguyên tắc số 13: trả lương cho chính mình trước.",
    "set": "assets/kit/sets_wide/set_50nt_living_room.jpg",
@@ -2931,7 +2931,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 318.78
+     "t": 318.68
     },
     {
      "type": "chip",
@@ -2939,7 +2939,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 318.78
+     "t": 318.68
     }
    ],
    "push": {
@@ -2949,8 +2949,8 @@
    }
   },
   {
-   "start": 322.09,
-   "dur": 6.03,
+   "start": 322.18,
+   "dur": 5.86,
    "kind": "board",
    "line": "Ngày lương về, người đầu tiên được trả phải là bạn, không phải chủ nhà hay khoản trả góp.",
    "props": [
@@ -2967,7 +2967,7 @@
      "text": "Bạn trước, chủ nhà sau",
      "x": 0.28,
      "y": 0.24,
-     "t": 325.84
+     "t": 325.74
     }
    ],
    "push": {
@@ -2977,7 +2977,7 @@
    }
   },
   {
-   "start": 328.12,
+   "start": 328.04,
    "dur": 3.28,
    "kind": "board",
    "line": "Đợi cuối tháng mới tiết kiệm thì cuối tháng chẳng bao giờ còn gì.",
@@ -2997,7 +2997,7 @@
      "y": 0.3,
      "size": 110,
      "color": "#D64545",
-     "t": 329.8
+     "t": 329.72
     }
    ],
    "push": {
@@ -3007,8 +3007,8 @@
    }
   },
   {
-   "start": 331.4,
-   "dur": 5.02,
+   "start": 331.32,
+   "dur": 5.0,
    "kind": "board",
    "line": "Thảo chuyển ngay 1,2 triệu, đúng 10% lương, sang một tài khoản riêng.",
    "chars": [
@@ -3036,7 +3036,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 331.7
+     "t": 331.62
     }
    ],
    "push": {
@@ -3046,7 +3046,7 @@
    }
   },
   {
-   "start": 336.42,
+   "start": 336.32,
    "dur": 5.88,
    "kind": "board",
    "line": "Một tuần chẳng thấy khác gì, nhưng 10 năm sau, thói quen nhỏ ấy đổi cả đời Thảo.",
@@ -3064,7 +3064,7 @@
      "text": "1 tuần: chưa thấy gì",
      "x": 0.26,
      "y": 0.22,
-     "t": 336.72
+     "t": 336.62
     },
     {
      "type": "chip",
@@ -3072,7 +3072,7 @@
      "x": 0.26,
      "y": 0.38,
      "color": "#2E9D5B",
-     "t": 338.62
+     "t": 338.52
     }
    ],
    "push": {
@@ -3082,8 +3082,8 @@
    }
   },
   {
-   "start": 342.3,
-   "dur": 2.58,
+   "start": 342.2,
+   "dur": 2.6,
    "kind": "board",
    "line": "Nguyên tắc số 14: đừng đuổi theo tiền nhanh.",
    "chars": [
@@ -3111,7 +3111,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 342.6
+     "t": 342.5
     },
     {
      "type": "chip",
@@ -3119,7 +3119,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 342.6
+     "t": 342.5
     }
    ],
    "push": {
@@ -3129,8 +3129,8 @@
    }
   },
   {
-   "start": 344.88,
-   "dur": 4.68,
+   "start": 344.8,
+   "dur": 4.82,
    "kind": "board",
    "line": "Meme coin, khoá học làm giàu sau một đêm, tất cả đều nuôi sự nóng vội.",
    "props": [
@@ -3147,14 +3147,14 @@
      "text": "Meme coin",
      "x": 0.22,
      "y": 0.2,
-     "t": 345.18
+     "t": 345.1
     },
     {
      "type": "chip",
      "text": "Làm giàu sau 1 đêm",
      "x": 0.26,
      "y": 0.34,
-     "t": 345.82
+     "t": 345.74
     },
     {
      "type": "stamp",
@@ -3163,7 +3163,7 @@
      "y": 0.6,
      "size": 110,
      "color": "#D64545",
-     "t": 347.96
+     "t": 348.02
     }
    ],
    "push": {
@@ -3173,8 +3173,8 @@
    }
   },
   {
-   "start": 349.56,
-   "dur": 4.19,
+   "start": 349.62,
+   "dur": 4.04,
    "kind": "board",
    "line": "Tài sản thật lớn lên như một cái cây, không nổ như pháo hoa.",
    "props": [
@@ -3192,7 +3192,7 @@
      "x": 0.3,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 352.15
+     "t": 352.06
     }
    ],
    "push": {
@@ -3202,8 +3202,8 @@
    }
   },
   {
-   "start": 353.75,
-   "dur": 2.11,
+   "start": 353.66,
+   "dur": 2.1,
    "kind": "board",
    "line": "Tới nguyên tắc 30, mình sẽ nói kỹ chuyện này.",
    "chars": [
@@ -3228,7 +3228,7 @@
      "y": 0.3,
      "size": 110,
      "color": "#F2B705",
-     "t": 354.05
+     "t": 353.96
     }
    ],
    "push": {
@@ -3238,8 +3238,8 @@
    }
   },
   {
-   "start": 355.86,
-   "dur": 4.07,
+   "start": 355.76,
+   "dur": 4.08,
    "kind": "board",
    "line": "Nguyên tắc số 15: tự động hoá việc làm giàu.",
    "chars": [
@@ -3268,7 +3268,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 356.16
+     "t": 356.06
     },
     {
      "type": "chip",
@@ -3276,7 +3276,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 356.16
+     "t": 356.06
     }
    ],
    "push": {
@@ -3286,8 +3286,8 @@
    }
   },
   {
-   "start": 359.93,
-   "dur": 3.25,
+   "start": 359.84,
+   "dur": 3.28,
    "kind": "board",
    "line": "Kỷ luật là tốt, tự động còn tốt hơn.",
    "chars": [
@@ -3309,7 +3309,7 @@
      "text": "Kỷ luật: tốt",
      "x": 0.24,
      "y": 0.24,
-     "t": 360.23
+     "t": 360.14
     },
     {
      "type": "chip",
@@ -3317,7 +3317,7 @@
      "x": 0.26,
      "y": 0.4,
      "color": "#2E9D5B",
-     "t": 361.56
+     "t": 361.5
     }
    ],
    "push": {
@@ -3327,8 +3327,8 @@
    }
   },
   {
-   "start": 363.18,
-   "dur": 4.96,
+   "start": 363.12,
+   "dur": 4.88,
    "kind": "scene",
    "line": "Cài lệnh chuyển tiền tự động vào sáng ngày lương về, trước cả lúc bạn kịp mở app mua sắm.",
    "set": "assets/kit/sets_wide/set_50nt_rented_room_night.jpg",
@@ -3349,14 +3349,14 @@
      "text": "Sáng ngày lương",
      "x": 0.24,
      "y": 0.2,
-     "t": 364.9
+     "t": 364.82
     },
     {
      "type": "chip",
      "text": "Trước khi mở app mua sắm",
      "x": 0.3,
      "y": 0.34,
-     "t": 366.16
+     "t": 366.06
     }
    ],
    "push": {
@@ -3366,8 +3366,8 @@
    }
   },
   {
-   "start": 368.14,
-   "dur": 3.56,
+   "start": 368.0,
+   "dur": 3.74,
    "kind": "board",
    "line": "Coi nó như một hoá đơn trả cho chính bạn 10 năm sau.",
    "props": [
@@ -3384,7 +3384,7 @@
      "text": "Hoá đơn trả cho bạn 10 năm sau",
      "x": 0.32,
      "y": 0.26,
-     "t": 368.44
+     "t": 368.3
     }
    ],
    "push": {
@@ -3394,8 +3394,8 @@
    }
   },
   {
-   "start": 371.7,
-   "dur": 3.88,
+   "start": 371.74,
+   "dur": 3.74,
    "kind": "board",
    "line": "Nguyên tắc số 16: đừng để mức sống tăng theo lương.",
    "chars": [
@@ -3424,7 +3424,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 372.0
+     "t": 372.04
     },
     {
      "type": "chip",
@@ -3432,7 +3432,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 372.0
+     "t": 372.04
     }
    ],
    "push": {
@@ -3442,8 +3442,8 @@
    }
   },
   {
-   "start": 375.58,
-   "dur": 2.74,
+   "start": 375.48,
+   "dur": 2.76,
    "kind": "board",
    "line": "Thảo được tăng lương từ 12 lên 20 triệu.",
    "chars": [
@@ -3470,7 +3470,7 @@
      "panel": true,
      "size": 100,
      "color": "#2E9D5B",
-     "t": 375.88
+     "t": 375.78
     }
    ],
    "push": {
@@ -3480,8 +3480,8 @@
    }
   },
   {
-   "start": 378.32,
-   "dur": 4.14,
+   "start": 378.24,
+   "dur": 4.12,
    "kind": "board",
    "line": "Nếu chi tiêu cũng tăng từ 8 lên 16 triệu, phần dư vẫn chỉ 4 triệu.",
    "props": [
@@ -3505,7 +3505,7 @@
      "panel": true,
      "size": 80,
      "color": "#D64545",
-     "t": 378.62
+     "t": 378.54
     },
     {
      "type": "counter",
@@ -3518,7 +3518,7 @@
      "label": "vẫn chỉ dư",
      "panel": true,
      "size": 80,
-     "t": 380.86
+     "t": 380.76
     }
    ],
    "push": {
@@ -3528,7 +3528,7 @@
    }
   },
   {
-   "start": 382.46,
+   "start": 382.36,
    "dur": 5.14,
    "kind": "board",
    "line": "Nếu chi tiêu giữ ở 9 triệu, phần dư nhảy lên 11 triệu, gần gấp 3.",
@@ -3552,7 +3552,7 @@
      "label": "chi tiêu",
      "panel": true,
      "size": 80,
-     "t": 382.76
+     "t": 382.66
     },
     {
      "type": "counter",
@@ -3566,7 +3566,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 384.54
+     "t": 384.46
     },
     {
      "type": "stamp",
@@ -3575,7 +3575,7 @@
      "y": 0.42,
      "size": 80,
      "color": "#2E9D5B",
-     "t": 386.0
+     "t": 385.9
     }
    ],
    "push": {
@@ -3585,8 +3585,8 @@
    }
   },
   {
-   "start": 387.6,
-   "dur": 3.82,
+   "start": 387.5,
+   "dur": 3.84,
    "kind": "board",
    "line": "Không cần bỏ niềm vui, chỉ cần tách niềm vui ra khỏi việc mua sắm.",
    "chars": [
@@ -3608,7 +3608,7 @@
      "text": "Tách niềm vui khỏi mua sắm",
      "x": 0.32,
      "y": 0.26,
-     "t": 389.36
+     "t": 389.28
     }
    ],
    "push": {
@@ -3618,8 +3618,8 @@
    }
   },
   {
-   "start": 391.42,
-   "dur": 4.7,
+   "start": 391.34,
+   "dur": 4.66,
    "kind": "board",
    "line": "Nguyên tắc số 17: tiền là công cụ, không phải chiếc cúp để khoe.",
    "chars": [
@@ -3648,7 +3648,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 391.72
+     "t": 391.64
     },
     {
      "type": "chip",
@@ -3656,7 +3656,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 391.72
+     "t": 391.64
     }
    ],
    "push": {
@@ -3666,8 +3666,8 @@
    }
   },
   {
-   "start": 396.12,
-   "dur": 2.94,
+   "start": 396.0,
+   "dur": 2.98,
    "kind": "scene",
    "line": "Người nghèo mua đồ để flex với người khác.",
    "set": "assets/kit/sets_wide/set_50nt_boutique_mall.jpg",
@@ -3689,7 +3689,7 @@
      "x": 0.26,
      "y": 0.24,
      "color": "#D64545",
-     "t": 396.42
+     "t": 396.3
     }
    ],
    "push": {
@@ -3699,8 +3699,8 @@
    }
   },
   {
-   "start": 399.06,
-   "dur": 2.22,
+   "start": 398.98,
+   "dur": 2.4,
    "kind": "scene",
    "line": "Người giàu mua đồ để được tự do.",
    "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
@@ -3722,7 +3722,7 @@
      "x": 0.26,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 399.36
+     "t": 399.28
     }
    ],
    "push": {
@@ -3732,8 +3732,8 @@
    }
   },
   {
-   "start": 401.28,
-   "dur": 2.96,
+   "start": 401.38,
+   "dur": 2.76,
    "kind": "board",
    "line": "Chiếc túi hiệu 20 triệu khoe được một tuần.",
    "props": [
@@ -3757,7 +3757,7 @@
      "panel": true,
      "size": 90,
      "color": "#D64545",
-     "t": 401.58
+     "t": 401.68
     }
    ],
    "push": {
@@ -3767,8 +3767,8 @@
    }
   },
   {
-   "start": 404.24,
-   "dur": 5.8,
+   "start": 404.14,
+   "dur": 5.86,
    "kind": "board",
    "line": "Còn 20 triệu nằm trong quỹ khẩn cấp thì nuôi bạn hơn 2 tháng nếu chẳng may mất việc.",
    "props": [
@@ -3792,7 +3792,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 404.54
+     "t": 404.44
     },
     {
      "type": "chip",
@@ -3800,7 +3800,7 @@
      "x": 0.28,
      "y": 0.6,
      "color": "#2E9D5B",
-     "t": 407.22
+     "t": 407.14
     }
    ],
    "push": {
@@ -3810,8 +3810,8 @@
    }
   },
   {
-   "start": 410.04,
-   "dur": 3.44,
+   "start": 410.0,
+   "dur": 3.38,
    "kind": "scene",
    "line": "Nguyên tắc số 18: chơi với người nghĩ lớn hơn.",
    "set": "assets/kit/sets_wide/saigon_sidewalk_coffee.jpg",
@@ -3838,7 +3838,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 410.34
+     "t": 410.3
     },
     {
      "type": "chip",
@@ -3846,7 +3846,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 410.34
+     "t": 410.3
     }
    ],
    "push": {
@@ -3856,8 +3856,8 @@
    }
   },
   {
-   "start": 413.48,
-   "dur": 2.9,
+   "start": 413.38,
+   "dur": 3.06,
    "kind": "board",
    "line": "Cách nghĩ về tiền lây như cảm cúm.",
    "chars": [
@@ -3879,7 +3879,7 @@
      "text": "Lây như cảm cúm",
      "x": 0.28,
      "y": 0.26,
-     "t": 413.78
+     "t": 413.68
     }
    ],
    "push": {
@@ -3889,8 +3889,8 @@
    }
   },
   {
-   "start": 416.38,
-   "dur": 4.84,
+   "start": 416.44,
+   "dur": 4.7,
    "kind": "board",
    "line": "Người giàu nói về cơ hội và ý tưởng, người nghèo nói xấu người khác và giá cả.",
    "chars": [
@@ -3913,7 +3913,7 @@
      "x": 0.24,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 416.68
+     "t": 416.74
     },
     {
      "type": "chip",
@@ -3921,7 +3921,7 @@
      "x": 0.3,
      "y": 0.42,
      "color": "#D64545",
-     "t": 418.78
+     "t": 418.7
     }
    ],
    "push": {
@@ -3931,7 +3931,7 @@
    }
   },
   {
-   "start": 421.22,
+   "start": 421.14,
    "dur": 3.28,
    "kind": "board",
    "line": "Thử nghe lại xem, tuần qua bạn nói chuyện gì nhiều nhất?",
@@ -3955,7 +3955,7 @@
      "text": "Tuần qua bạn nói gì nhiều nhất?",
      "x": 0.34,
      "y": 0.26,
-     "t": 421.52
+     "t": 421.44
     }
    ],
    "push": {
@@ -3965,7 +3965,7 @@
    }
   },
   {
-   "start": 424.5,
+   "start": 424.42,
    "dur": 6.92,
    "kind": "board",
    "line": "Nhưng cắt chi tiêu giỏi đến mấy cũng có giới hạn. Muốn đi xa hơn, Thảo phải nhìn sang vế bên kia của phép tính.",
@@ -3988,7 +3988,7 @@
      "text": "Cắt chi tiêu có giới hạn",
      "x": 0.3,
      "y": 0.24,
-     "t": 426.4
+     "t": 426.32
     },
     {
      "type": "arrow",
@@ -4001,7 +4001,7 @@
       0.55
      ],
      "dur": 0.8,
-     "t": 429.52
+     "t": 429.42
     }
    ],
    "push": {
@@ -4011,8 +4011,8 @@
    }
   },
   {
-   "start": 431.42,
-   "dur": 4.78,
+   "start": 431.34,
+   "dur": 4.92,
    "kind": "board",
    "line": "Nguyên tắc số 19: kiếm nhiều hơn, không chỉ tiết kiệm nhiều hơn.",
    "chars": [
@@ -4041,7 +4041,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 431.72
+     "t": 431.64
     },
     {
      "type": "chip",
@@ -4049,7 +4049,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 431.72
+     "t": 431.64
     }
    ],
    "push": {
@@ -4059,8 +4059,8 @@
    }
   },
   {
-   "start": 436.2,
-   "dur": 3.12,
+   "start": 436.26,
+   "dur": 2.72,
    "kind": "board",
    "line": "Tiết kiệm có trần, thu nhập thì không.",
    "props": [
@@ -4078,7 +4078,7 @@
      "x": 0.26,
      "y": 0.24,
      "color": "#D64545",
-     "t": 436.5
+     "t": 436.56
     },
     {
      "type": "chip",
@@ -4086,7 +4086,7 @@
      "x": 0.28,
      "y": 0.4,
      "color": "#2E9D5B",
-     "t": 437.76
+     "t": 437.62
     }
    ],
    "push": {
@@ -4096,8 +4096,8 @@
    }
   },
   {
-   "start": 439.32,
-   "dur": 2.56,
+   "start": 438.98,
+   "dur": 2.8,
    "kind": "board",
    "line": "Người giàu không hỏi làm sao bớt được 100 nghìn.",
    "chars": [
@@ -4126,7 +4126,7 @@
      "suffix": " nghìn?",
      "panel": true,
      "size": 80,
-     "t": 439.62
+     "t": 439.28
     }
    ],
    "push": {
@@ -4136,7 +4136,7 @@
    }
   },
   {
-   "start": 441.88,
+   "start": 441.78,
    "dur": 7.06,
    "kind": "scene",
    "line": "Họ hỏi làm sao kiếm thêm 1 triệu: học kỹ năng mới, làm thêm, xin tăng lương, mở một việc kinh doanh nhỏ.",
@@ -4165,14 +4165,14 @@
      "panel": true,
      "size": 80,
      "color": "#2E9D5B",
-     "t": 442.18
+     "t": 442.08
     },
     {
      "type": "chip",
      "text": "Học kỹ năng, làm thêm, xin tăng lương",
      "x": 0.32,
      "y": 0.5,
-     "t": 444.08
+     "t": 443.98
     }
    ],
    "push": {
@@ -4182,8 +4182,8 @@
    }
   },
   {
-   "start": 448.94,
-   "dur": 3.76,
+   "start": 448.84,
+   "dur": 3.7,
    "kind": "board",
    "line": "Nguyên tắc số 20: lãi kép có trong mọi thứ.",
    "chars": [
@@ -4211,7 +4211,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 449.24
+     "t": 449.14
     },
     {
      "type": "chip",
@@ -4219,7 +4219,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 449.24
+     "t": 449.14
     }
    ],
    "push": {
@@ -4229,8 +4229,8 @@
    }
   },
   {
-   "start": 452.7,
-   "dur": 3.4,
+   "start": 452.54,
+   "dur": 3.46,
    "kind": "scene",
    "line": "Mỗi ngày đọc 10 trang sách, một năm là khoảng 15 cuốn.",
    "set": "assets/kit/sets_wide/set_50nt_classroom.jpg",
@@ -4254,7 +4254,7 @@
      "label": "mỗi năm",
      "panel": true,
      "size": 90,
-     "t": 454.5
+     "t": 454.4
     }
    ],
    "push": {
@@ -4264,8 +4264,8 @@
    }
   },
   {
-   "start": 456.1,
-   "dur": 5.0,
+   "start": 456.0,
+   "dur": 5.18,
    "kind": "board",
    "line": "Mỗi ngày giỏi lên 1%, một năm sau bạn giỏi gấp hơn 37 lần.",
    "props": [
@@ -4290,7 +4290,7 @@
      "panel": true,
      "size": 100,
      "color": "#2E9D5B",
-     "t": 459.5
+     "t": 459.42
     }
    ],
    "push": {
@@ -4300,8 +4300,8 @@
    }
   },
   {
-   "start": 461.1,
-   "dur": 4.68,
+   "start": 461.18,
+   "dur": 4.38,
    "kind": "board",
    "line": "Lúc đầu gần như không thấy gì, rồi một ngày khác biệt hiện ra rất rõ.",
    "props": [
@@ -4318,7 +4318,7 @@
      "text": "Rồi một ngày hiện ra rất rõ",
      "x": 0.3,
      "y": 0.18,
-     "t": 462.86
+     "t": 462.78
     }
    ],
    "push": {
@@ -4328,8 +4328,8 @@
    }
   },
   {
-   "start": 465.78,
-   "dur": 3.28,
+   "start": 465.56,
+   "dur": 3.38,
    "kind": "board",
    "line": "Nguyên tắc số 21: đừng để cảm xúc cầm tiền.",
    "chars": [
@@ -4357,7 +4357,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 466.08
+     "t": 465.86
     },
     {
      "type": "chip",
@@ -4365,7 +4365,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 466.08
+     "t": 465.86
     }
    ],
    "push": {
@@ -4375,7 +4375,7 @@
    }
   },
   {
-   "start": 469.06,
+   "start": 468.94,
    "dur": 5.96,
    "kind": "scene",
    "line": "Thị trường giảm thì bán tháo, có thưởng thì tiêu sạch, thấy người khác hào hứng thì nhảy theo.",
@@ -4398,21 +4398,21 @@
      "x": 0.24,
      "y": 0.2,
      "color": "#D64545",
-     "t": 469.36
+     "t": 469.24
     },
     {
      "type": "chip",
      "text": "Có thưởng thì tiêu sạch",
      "x": 0.26,
      "y": 0.34,
-     "t": 470.98
+     "t": 470.88
     },
     {
      "type": "chip",
      "text": "Thấy người ta hào hứng thì nhảy",
      "x": 0.3,
      "y": 0.48,
-     "t": 472.48
+     "t": 472.36
     }
    ],
    "push": {
@@ -4422,8 +4422,8 @@
    }
   },
   {
-   "start": 475.02,
-   "dur": 4.5,
+   "start": 474.9,
+   "dur": 4.56,
    "kind": "board",
    "line": "Người thắng không phải người thông minh nhất, mà là người giữ cảm xúc tốt nhất.",
    "chars": [
@@ -4447,7 +4447,7 @@
      "x": 0.3,
      "y": 0.26,
      "color": "#2E9D5B",
-     "t": 477.58
+     "t": 477.48
     }
    ],
    "push": {
@@ -4457,8 +4457,8 @@
    }
   },
   {
-   "start": 479.52,
-   "dur": 3.54,
+   "start": 479.46,
+   "dur": 3.58,
    "kind": "board",
    "line": "Mẹo làm chủ cảm xúc ấy, mình để dành ở nguyên tắc 33.",
    "chars": [
@@ -4483,7 +4483,7 @@
      "y": 0.3,
      "size": 110,
      "color": "#F2B705",
-     "t": 479.82
+     "t": 479.76
     }
    ],
    "push": {
@@ -4493,8 +4493,8 @@
    }
   },
   {
-   "start": 483.06,
-   "dur": 3.2,
+   "start": 483.04,
+   "dur": 2.87,
    "kind": "board",
    "line": "Nguyên tắc số 22: đầu tư vào chính mình.",
    "chars": [
@@ -4520,7 +4520,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 483.36
+     "t": 483.34
     },
     {
      "type": "chip",
@@ -4528,7 +4528,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 483.36
+     "t": 483.34
     }
    ],
    "push": {
@@ -4538,8 +4538,8 @@
    }
   },
   {
-   "start": 486.26,
-   "dur": 5.94,
+   "start": 485.91,
+   "dur": 6.21,
    "kind": "board",
    "line": "Còn nhớ con số 19 tỷ ở nguyên tắc 5 chứ? Khoản đầu tư còn lời hơn chính là bạn.",
    "chars": [
@@ -4567,7 +4567,7 @@
      "suffix": " tỷ",
      "panel": true,
      "size": 90,
-     "t": 486.56
+     "t": 486.21
     },
     {
      "type": "chip",
@@ -4575,7 +4575,7 @@
      "x": 0.26,
      "y": 0.6,
      "color": "#2E9D5B",
-     "t": 490.6
+     "t": 490.52
     }
    ],
    "push": {
@@ -4585,8 +4585,8 @@
    }
   },
   {
-   "start": 492.2,
-   "dur": 5.3,
+   "start": 492.12,
+   "dur": 5.22,
    "kind": "scene",
    "line": "Một khoá học 5 triệu giúp bạn tăng lương 3 triệu mỗi tháng, chỉ 2 tháng là hoàn vốn.",
    "set": "assets/kit/sets_wide/set_50nt_classroom.jpg",
@@ -4613,7 +4613,7 @@
      "label": "khoá học",
      "panel": true,
      "size": 70,
-     "t": 492.5
+     "t": 492.42
     },
     {
      "type": "counter",
@@ -4628,7 +4628,7 @@
      "panel": true,
      "size": 70,
      "color": "#2E9D5B",
-     "t": 493.96
+     "t": 493.88
     },
     {
      "type": "chip",
@@ -4636,7 +4636,7 @@
      "x": 0.3,
      "y": 0.42,
      "color": "#2E9D5B",
-     "t": 495.9
+     "t": 495.74
     }
    ],
    "push": {
@@ -4646,8 +4646,8 @@
    }
   },
   {
-   "start": 497.5,
-   "dur": 2.1,
+   "start": 497.34,
+   "dur": 1.9,
    "kind": "scene",
    "line": "Hoàn vốn là gì ạ?",
    "set": "assets/kit/sets_wide/set_50nt_classroom.jpg",
@@ -4670,7 +4670,7 @@
      "y": 0.2,
      "light": true,
      "size": 50,
-     "t": 497.8
+     "t": 497.64
     }
    ],
    "push": {
@@ -4680,8 +4680,8 @@
    }
   },
   {
-   "start": 499.6,
-   "dur": 4.38,
+   "start": 499.24,
+   "dur": 4.66,
    "kind": "board",
    "line": "Là đã kiếm lại đủ số tiền bỏ ra, từ đó trở đi toàn là lời.",
    "chars": [
@@ -4713,7 +4713,7 @@
      "x": 0.36,
      "y": 0.2,
      "color": "#2E9D5B",
-     "t": 502.38
+     "t": 502.3
     }
    ],
    "push": {
@@ -4723,8 +4723,8 @@
    }
   },
   {
-   "start": 503.98,
-   "dur": 3.64,
+   "start": 503.9,
+   "dur": 3.68,
    "kind": "board",
    "line": "Nguyên tắc số 23: biết trì hoãn sự sướng.",
    "chars": [
@@ -4752,7 +4752,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 504.28
+     "t": 504.2
     },
     {
      "type": "chip",
@@ -4760,7 +4760,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 504.28
+     "t": 504.2
     }
    ],
    "push": {
@@ -4770,8 +4770,8 @@
    }
   },
   {
-   "start": 507.62,
-   "dur": 5.06,
+   "start": 507.58,
+   "dur": 5.02,
    "kind": "board",
    "line": "Đồ đặt 2 giờ là tới, đăng ảnh 2 giây là có like, nên kiên nhẫn thành thứ hiếm.",
    "props": [
@@ -4788,14 +4788,14 @@
      "text": "Đồ tới sau 2 giờ",
      "x": 0.24,
      "y": 0.2,
-     "t": 507.92
+     "t": 507.88
     },
     {
      "type": "chip",
      "text": "Like sau 2 giây",
      "x": 0.24,
      "y": 0.34,
-     "t": 509.7
+     "t": 509.62
     },
     {
      "type": "chip",
@@ -4803,7 +4803,7 @@
      "x": 0.28,
      "y": 0.52,
      "color": "#F2B705",
-     "t": 511.08
+     "t": 511.0
     }
    ],
    "push": {
@@ -4813,7 +4813,7 @@
    }
   },
   {
-   "start": 512.68,
+   "start": 512.6,
    "dur": 6.3,
    "kind": "board",
    "line": "Bỏ qua món đồ hôm nay để đầu tư ngày mai là đổi sự thoải mái tạm thời lấy tự do lâu dài.",
@@ -4832,7 +4832,7 @@
      "x": 0.26,
      "y": 0.22,
      "color": "#D64545",
-     "t": 512.98
+     "t": 512.9
     },
     {
      "type": "chip",
@@ -4840,7 +4840,7 @@
      "x": 0.24,
      "y": 0.38,
      "color": "#2E9D5B",
-     "t": 517.38
+     "t": 517.3
     }
    ],
    "push": {
@@ -4850,7 +4850,7 @@
    }
   },
   {
-   "start": 518.98,
+   "start": 518.9,
    "dur": 3.2,
    "kind": "board",
    "line": "Nguyên tắc số 24: nghĩ đường dài.",
@@ -4879,7 +4879,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 519.28
+     "t": 519.2
     },
     {
      "type": "chip",
@@ -4887,7 +4887,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 519.28
+     "t": 519.2
     }
    ],
    "push": {
@@ -4897,8 +4897,8 @@
    }
   },
   {
-   "start": 522.18,
-   "dur": 5.7,
+   "start": 522.1,
+   "dur": 5.74,
    "kind": "board",
    "line": "Trước mỗi quyết định tiền bạc, hãy hỏi một câu: 10 năm nữa việc này còn quan trọng không?",
    "props": [
@@ -4915,7 +4915,7 @@
      "text": "10 năm nữa còn quan trọng không?",
      "x": 0.34,
      "y": 0.26,
-     "t": 524.5
+     "t": 524.44
     }
    ],
    "push": {
@@ -4925,8 +4925,8 @@
    }
   },
   {
-   "start": 527.88,
-   "dur": 3.58,
+   "start": 527.84,
+   "dur": 3.56,
    "kind": "board",
    "line": "Nguyên tắc số 25: vừa xây vừa giữ.",
    "chars": [
@@ -4954,7 +4954,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 528.18
+     "t": 528.14
     },
     {
      "type": "chip",
@@ -4962,7 +4962,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 528.18
+     "t": 528.14
     }
    ],
    "push": {
@@ -4972,8 +4972,8 @@
    }
   },
   {
-   "start": 531.46,
-   "dur": 3.94,
+   "start": 531.4,
+   "dur": 3.92,
    "kind": "board",
    "line": "Giàu lên là một chuyện, giữ được giàu là chuyện khác.",
    "props": [
@@ -4990,7 +4990,7 @@
      "text": "Giàu lên",
      "x": 0.22,
      "y": 0.22,
-     "t": 531.76
+     "t": 531.7
     },
     {
      "type": "chip",
@@ -4998,7 +4998,7 @@
      "x": 0.24,
      "y": 0.36,
      "color": "#2E9D5B",
-     "t": 533.2
+     "t": 533.22
     }
    ],
    "push": {
@@ -5008,8 +5008,8 @@
    }
   },
   {
-   "start": 535.4,
-   "dur": 7.6,
+   "start": 535.32,
+   "dur": 8.06,
    "kind": "board",
    "line": "Có bảo hiểm, không bỏ hết trứng vào một giỏ, giấy tờ rõ ràng, và không bao giờ đưa tiền cho người hứa lãi 5% mỗi tháng.",
    "chars": [
@@ -5031,21 +5031,21 @@
      "text": "Bảo hiểm",
      "x": 0.2,
      "y": 0.14,
-     "t": 535.7
+     "t": 535.62
     },
     {
      "type": "chip",
      "text": "Không bỏ hết trứng 1 giỏ",
      "x": 0.28,
      "y": 0.27,
-     "t": 537.21
+     "t": 537.14
     },
     {
      "type": "chip",
      "text": "Giấy tờ rõ ràng",
      "x": 0.22,
      "y": 0.4,
-     "t": 538.36
+     "t": 538.28
     },
     {
      "type": "chip",
@@ -5053,7 +5053,7 @@
      "x": 0.3,
      "y": 0.6,
      "color": "#D64545",
-     "t": 541.4
+     "t": 541.78
     }
    ],
    "push": {
@@ -5063,8 +5063,8 @@
    }
   },
   {
-   "start": 543.0,
-   "dur": 3.04,
+   "start": 543.38,
+   "dur": 2.72,
    "kind": "board",
    "line": "Xây tường trước, rồi mới xây tháp.",
    "chars": [
@@ -5094,7 +5094,7 @@
      "text": "Tường trước, tháp sau",
      "x": 0.34,
      "y": 0.2,
-     "t": 543.3
+     "t": 543.68
     }
    ],
    "push": {
@@ -5104,8 +5104,8 @@
    }
   },
   {
-   "start": 546.04,
-   "dur": 5.58,
+   "start": 546.1,
+   "dur": 5.12,
    "kind": "board",
    "line": "Tới đây là nửa chặng đường. 25 nguyên tắc sau khó hơn, vì chúng đòi bạn đổi cách nghĩ.",
    "chars": [
@@ -5134,14 +5134,14 @@
      "panel": true,
      "size": 100,
      "color": "#2E9D5B",
-     "t": 546.34
+     "t": 546.4
     },
     {
      "type": "chip",
      "text": "25 nguyên tắc sau khó hơn",
      "x": 0.28,
      "y": 0.62,
-     "t": 548.46
+     "t": 548.32
     }
    ],
    "push": {
@@ -5151,8 +5151,8 @@
    }
   },
   {
-   "start": 551.62,
-   "dur": 6.18,
+   "start": 551.22,
+   "dur": 6.3,
    "kind": "scene",
    "line": "Mở màn là một kỹ năng người Việt mình rất giỏi ở chợ, nhưng lại quên mất khi bước vào văn phòng.",
    "set": "assets/kit/sets_wide/set_50nt_wet_market.jpg",
@@ -5173,7 +5173,7 @@
      "text": "Giỏi ở chợ, quên ở văn phòng",
      "x": 0.3,
      "y": 0.22,
-     "t": 554.03
+     "t": 553.72
     }
    ],
    "push": {
@@ -5183,8 +5183,8 @@
    }
   },
   {
-   "start": 557.8,
-   "dur": 3.19,
+   "start": 557.52,
+   "dur": 3.14,
    "kind": "board",
    "line": "Nguyên tắc số 26: mặc cả mọi thứ.",
    "chars": [
@@ -5213,7 +5213,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 558.1
+     "t": 557.82
     },
     {
      "type": "chip",
@@ -5221,7 +5221,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 558.1
+     "t": 557.82
     }
    ],
    "push": {
@@ -5231,8 +5231,8 @@
    }
   },
   {
-   "start": 560.99,
-   "dur": 3.53,
+   "start": 560.66,
+   "dur": 3.86,
    "kind": "scene",
    "line": "Ra chợ, ai cũng dám trả giá mớ rau 10 nghìn.",
    "set": "assets/kit/sets_wide/set_50nt_wet_market.jpg",
@@ -5259,7 +5259,7 @@
      "label": "mớ rau: vẫn trả giá",
      "panel": true,
      "size": 80,
-     "t": 561.29
+     "t": 560.96
     }
    ],
    "push": {
@@ -5270,7 +5270,7 @@
   },
   {
    "start": 564.52,
-   "dur": 4.62,
+   "dur": 4.52,
    "kind": "scene",
    "line": "Nhưng lúc nhận lương hay ký hợp đồng thuê nhà, phần lớn chúng ta im lặng gật đầu.",
    "set": "assets/kit/sets_wide/set_50nt_hcm_office_desk.jpg",
@@ -5300,7 +5300,7 @@
      "y": 0.6,
      "size": 70,
      "color": "#D64545",
-     "t": 567.54
+     "t": 567.44
     }
    ],
    "push": {
@@ -5310,8 +5310,8 @@
    }
   },
   {
-   "start": 569.14,
-   "dur": 5.0,
+   "start": 569.04,
+   "dur": 5.02,
    "kind": "board",
    "line": "Trước khi mua hay ký bất cứ thứ gì, hãy hỏi: có cách nào tốt hơn không?",
    "chars": [
@@ -5334,7 +5334,7 @@
      "text": "Có cách nào tốt hơn không?",
      "x": 0.32,
      "y": 0.26,
-     "t": 571.56
+     "t": 571.92
     }
    ],
    "push": {
@@ -5344,7 +5344,7 @@
    }
   },
   {
-   "start": 574.14,
+   "start": 574.06,
    "dur": 4.52,
    "kind": "board",
    "line": "Deal lương thêm 2 triệu mỗi tháng là 24 triệu mỗi năm.",
@@ -5375,7 +5375,7 @@
      "label": "mỗi tháng",
      "panel": true,
      "size": 80,
-     "t": 574.44
+     "t": 574.36
     },
     {
      "type": "counter",
@@ -5389,7 +5389,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 576.8
+     "t": 576.72
     }
    ],
    "push": {
@@ -5399,8 +5399,8 @@
    }
   },
   {
-   "start": 578.66,
-   "dur": 3.94,
+   "start": 578.58,
+   "dur": 3.98,
    "kind": "board",
    "line": "Nguyên tắc số 27: đừng so hành trình của mình với người khác.",
    "chars": [
@@ -5429,7 +5429,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 578.96
+     "t": 578.88
     },
     {
      "type": "chip",
@@ -5437,7 +5437,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 578.96
+     "t": 578.88
     }
    ],
    "push": {
@@ -5447,7 +5447,7 @@
    }
   },
   {
-   "start": 582.6,
+   "start": 582.56,
    "dur": 2.24,
    "kind": "board",
    "line": "Trên mạng, đời ai cũng như phim.",
@@ -5465,7 +5465,7 @@
      "text": "Đời ai cũng như phim",
      "x": 0.28,
      "y": 0.24,
-     "t": 582.9
+     "t": 582.86
     }
    ],
    "push": {
@@ -5475,8 +5475,8 @@
    }
   },
   {
-   "start": 584.84,
-   "dur": 4.64,
+   "start": 584.8,
+   "dur": 4.6,
    "kind": "board",
    "line": "Có người xuất phát với căn nhà bố mẹ cho, có người đi lên từ con số 0.",
    "props": [
@@ -5493,14 +5493,14 @@
      "text": "Nhà bố mẹ cho",
      "x": 0.24,
      "y": 0.22,
-     "t": 585.14
+     "t": 585.1
     },
     {
      "type": "chip",
      "text": "Đi lên từ số 0",
      "x": 0.24,
      "y": 0.38,
-     "t": 587.88
+     "t": 587.8
     }
    ],
    "push": {
@@ -5510,7 +5510,7 @@
    }
   },
   {
-   "start": 589.48,
+   "start": 589.4,
    "dur": 3.58,
    "kind": "board",
    "line": "Người duy nhất bạn cần giàu hơn là chính bạn của hôm qua.",
@@ -5534,7 +5534,7 @@
      "x": 0.28,
      "y": 0.26,
      "color": "#2E9D5B",
-     "t": 591.46
+     "t": 591.38
     }
    ],
    "push": {
@@ -5544,8 +5544,8 @@
    }
   },
   {
-   "start": 593.06,
-   "dur": 3.54,
+   "start": 592.98,
+   "dur": 3.56,
    "kind": "board",
    "line": "Nguyên tắc số 28: thuộc lòng con số của mình.",
    "chars": [
@@ -5571,7 +5571,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 593.36
+     "t": 593.28
     },
     {
      "type": "chip",
@@ -5579,7 +5579,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 593.36
+     "t": 593.28
     }
    ],
    "push": {
@@ -5589,7 +5589,7 @@
    }
   },
   {
-   "start": 596.6,
+   "start": 596.54,
    "dur": 2.2,
    "kind": "board",
    "line": "Thứ được đo thì lớn lên.",
@@ -5607,7 +5607,7 @@
      "text": "Đo được thì lớn lên",
      "x": 0.28,
      "y": 0.24,
-     "t": 596.9
+     "t": 596.84
     }
    ],
    "push": {
@@ -5617,8 +5617,8 @@
    }
   },
   {
-   "start": 598.8,
-   "dur": 5.74,
+   "start": 598.74,
+   "dur": 5.66,
    "kind": "board",
    "line": "Mỗi cuối tháng, ghi 4 con số: thu nhập, chi tiêu, số đã đầu tư, và tài sản ròng.",
    "chars": [
@@ -5638,21 +5638,21 @@
      "text": "Thu nhập",
      "x": 0.2,
      "y": 0.18,
-     "t": 600.48
+     "t": 600.9
     },
     {
      "type": "chip",
      "text": "Chi tiêu",
      "x": 0.2,
      "y": 0.3,
-     "t": 601.88
+     "t": 601.84
     },
     {
      "type": "chip",
      "text": "Số đã đầu tư",
      "x": 0.22,
      "y": 0.42,
-     "t": 602.74
+     "t": 602.66
     },
     {
      "type": "chip",
@@ -5660,7 +5660,7 @@
      "x": 0.22,
      "y": 0.54,
      "color": "#2E9D5B",
-     "t": 602.94
+     "t": 602.8
     }
    ],
    "push": {
@@ -5670,8 +5670,8 @@
    }
   },
   {
-   "start": 604.54,
-   "dur": 2.0,
+   "start": 604.4,
+   "dur": 1.68,
    "kind": "scene",
    "line": "Tài sản ròng là gì anh?",
    "set": "assets/kit/sets_wide/set_50nt_living_room.jpg",
@@ -5694,7 +5694,7 @@
      "y": 0.2,
      "light": true,
      "size": 50,
-     "t": 604.84
+     "t": 604.7
     }
    ],
    "push": {
@@ -5704,8 +5704,8 @@
    }
   },
   {
-   "start": 606.54,
-   "dur": 3.52,
+   "start": 606.08,
+   "dur": 3.94,
    "kind": "board",
    "line": "Là tất cả những gì bạn có, trừ đi tất cả những gì bạn nợ.",
    "chars": [
@@ -5736,7 +5736,7 @@
      "text": "Có trừ nợ",
      "x": 0.34,
      "y": 0.18,
-     "t": 606.84
+     "t": 606.38
     }
    ],
    "push": {
@@ -5746,8 +5746,8 @@
    }
   },
   {
-   "start": 610.06,
-   "dur": 3.74,
+   "start": 610.02,
+   "dur": 3.62,
    "kind": "board",
    "line": "Nguyên tắc số 29: phân biệt tài sản và tiêu sản.",
    "chars": [
@@ -5776,7 +5776,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 610.36
+     "t": 610.32
     },
     {
      "type": "chip",
@@ -5784,7 +5784,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 610.36
+     "t": 610.32
     }
    ],
    "push": {
@@ -5794,8 +5794,8 @@
    }
   },
   {
-   "start": 613.8,
-   "dur": 1.84,
+   "start": 613.64,
+   "dur": 1.81,
    "kind": "board",
    "line": "Tài sản bỏ tiền vào túi bạn.",
    "props": [
@@ -5813,7 +5813,7 @@
      "x": 0.28,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 614.1
+     "t": 613.94
     }
    ],
    "push": {
@@ -5823,8 +5823,8 @@
    }
   },
   {
-   "start": 615.64,
-   "dur": 2.62,
+   "start": 615.45,
+   "dur": 2.63,
    "kind": "board",
    "line": "Tiêu sản móc tiền ra khỏi túi bạn.",
    "props": [
@@ -5842,7 +5842,7 @@
      "x": 0.3,
      "y": 0.24,
      "color": "#D64545",
-     "t": 615.94
+     "t": 615.75
     }
    ],
    "push": {
@@ -5852,8 +5852,8 @@
    }
   },
   {
-   "start": 618.26,
-   "dur": 4.28,
+   "start": 618.08,
+   "dur": 4.1,
    "kind": "scene",
    "line": "Chiếc xe trả góp, đồ công nghệ đời mới là tiêu sản.",
    "set": "assets/kit/sets_wide/set_50nt_boutique_mall.jpg",
@@ -5873,7 +5873,7 @@
      "y": 0.26,
      "size": 110,
      "color": "#D64545",
-     "t": 618.56
+     "t": 618.38
     }
    ],
    "push": {
@@ -5883,8 +5883,8 @@
    }
   },
   {
-   "start": 622.54,
-   "dur": 3.56,
+   "start": 622.18,
+   "dur": 3.71,
    "kind": "board",
    "line": "Cổ phiếu, nhà cho thuê, việc kinh doanh là tài sản.",
    "props": [
@@ -5901,21 +5901,21 @@
      "text": "Cổ phiếu",
      "x": 0.2,
      "y": 0.18,
-     "t": 622.84
+     "t": 622.48
     },
     {
      "type": "chip",
      "text": "Nhà cho thuê",
      "x": 0.22,
      "y": 0.3,
-     "t": 623.54
+     "t": 623.32
     },
     {
      "type": "chip",
      "text": "Việc kinh doanh",
      "x": 0.22,
      "y": 0.42,
-     "t": 624.44
+     "t": 624.24
     },
     {
      "type": "stamp",
@@ -5924,7 +5924,7 @@
      "y": 0.64,
      "size": 110,
      "color": "#2E9D5B",
-     "t": 624.5
+     "t": 624.29
     }
    ],
    "push": {
@@ -5934,8 +5934,8 @@
    }
   },
   {
-   "start": 626.1,
-   "dur": 5.0,
+   "start": 625.89,
+   "dur": 4.99,
    "kind": "board",
    "line": "Trước mỗi lần mua, hãy hỏi: thứ này làm ra tiền, hay ngốn tiền của mình?",
    "chars": [
@@ -5957,7 +5957,7 @@
      "text": "Làm ra tiền hay ngốn tiền?",
      "x": 0.32,
      "y": 0.26,
-     "t": 628.2
+     "t": 627.98
     }
    ],
    "push": {
@@ -5967,8 +5967,8 @@
    }
   },
   {
-   "start": 631.1,
-   "dur": 3.26,
+   "start": 630.88,
+   "dur": 3.14,
    "kind": "board",
    "line": "Nguyên tắc số 30: làm chủ sự kiên nhẫn.",
    "chars": [
@@ -5996,7 +5996,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 631.4
+     "t": 631.18
     },
     {
      "type": "chip",
@@ -6004,7 +6004,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 631.4
+     "t": 631.18
     }
    ],
    "push": {
@@ -6014,8 +6014,8 @@
    }
   },
   {
-   "start": 634.36,
-   "dur": 4.48,
+   "start": 634.02,
+   "dur": 4.62,
    "kind": "board",
    "line": "Quay lại con số 19 tỷ: 10 năm đầu, khoản đó mới được khoảng 600 triệu.",
    "props": [
@@ -6038,7 +6038,7 @@
      "label": "sau 10 năm đầu",
      "panel": true,
      "size": 80,
-     "t": 637.24
+     "t": 637.04
     }
    ],
    "push": {
@@ -6048,8 +6048,8 @@
    }
   },
   {
-   "start": 638.84,
-   "dur": 3.0,
+   "start": 638.64,
+   "dur": 2.92,
    "kind": "board",
    "line": "Hơn 15 tỷ đổ về trong 15 năm cuối.",
    "props": [
@@ -6074,7 +6074,7 @@
      "panel": true,
      "size": 100,
      "color": "#2E9D5B",
-     "t": 639.14
+     "t": 638.94
     }
    ],
    "push": {
@@ -6084,8 +6084,8 @@
    }
   },
   {
-   "start": 641.84,
-   "dur": 3.22,
+   "start": 641.56,
+   "dur": 3.32,
    "kind": "board",
    "line": "Ai dừng ở năm thứ 10 sẽ không bao giờ thấy phần đó.",
    "chars": [
@@ -6110,7 +6110,7 @@
      "y": 0.3,
      "size": 110,
      "color": "#D64545",
-     "t": 642.14
+     "t": 641.86
     }
    ],
    "push": {
@@ -6120,8 +6120,8 @@
    }
   },
   {
-   "start": 645.06,
-   "dur": 3.86,
+   "start": 644.88,
+   "dur": 3.76,
    "kind": "board",
    "line": "Tiền lớn lên theo tốc độ của kỷ luật, không theo tốc độ của sự hào hứng.",
    "chars": [
@@ -6144,7 +6144,7 @@
      "x": 0.24,
      "y": 0.22,
      "color": "#2E9D5B",
-     "t": 645.36
+     "t": 645.18
     },
     {
      "type": "chip",
@@ -6152,7 +6152,7 @@
      "x": 0.3,
      "y": 0.38,
      "color": "#D64545",
-     "t": 647.32
+     "t": 647.04
     }
    ],
    "push": {
@@ -6162,8 +6162,8 @@
    }
   },
   {
-   "start": 648.92,
-   "dur": 3.68,
+   "start": 648.64,
+   "dur": 3.74,
    "kind": "board",
    "line": "Nguyên tắc số 31: luôn học về kinh tế.",
    "chars": [
@@ -6191,7 +6191,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 649.22
+     "t": 648.94
     },
     {
      "type": "chip",
@@ -6199,7 +6199,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 649.22
+     "t": 648.94
     }
    ],
    "push": {
@@ -6209,8 +6209,8 @@
    }
   },
   {
-   "start": 652.6,
-   "dur": 5.68,
+   "start": 652.38,
+   "dur": 5.76,
    "kind": "board",
    "line": "Không cần thành nhà kinh tế học, chỉ cần hiểu vì sao có lạm phát, vì sao lãi suất lên xuống.",
    "props": [
@@ -6227,14 +6227,14 @@
      "text": "Vì sao có lạm phát?",
      "x": 0.26,
      "y": 0.22,
-     "t": 655.66
+     "t": 655.46
     },
     {
      "type": "chip",
      "text": "Vì sao lãi suất lên xuống?",
      "x": 0.3,
      "y": 0.36,
-     "t": 656.68
+     "t": 656.54
     }
    ],
    "push": {
@@ -6244,8 +6244,8 @@
    }
   },
   {
-   "start": 658.28,
-   "dur": 5.9,
+   "start": 658.14,
+   "dur": 5.84,
    "kind": "scene",
    "line": "Biết lãi suất có thể tăng, bạn sẽ không vay mua nhà theo lãi thả nổi mà chưa tính trước mình trả nổi bao nhiêu.",
    "set": "assets/kit/sets_wide/set_50nt_bank_counter.jpg",
@@ -6267,14 +6267,14 @@
      "x": 0.28,
      "y": 0.2,
      "color": "#D64545",
-     "t": 661.31
+     "t": 661.11
     },
     {
      "type": "chip",
      "text": "Tính trước trả nổi bao nhiêu",
      "x": 0.3,
      "y": 0.34,
-     "t": 662.46
+     "t": 662.24
     }
    ],
    "push": {
@@ -6284,7 +6284,7 @@
    }
   },
   {
-   "start": 664.18,
+   "start": 663.98,
    "dur": 7.04,
    "kind": "board",
    "line": "Hiểu luật chơi rồi, câu hỏi lớn hơn là: làm sao để tiền vẫn chảy về, ngay cả khi bạn ngừng làm việc?",
@@ -6307,7 +6307,7 @@
      "text": "Tiền tự chảy về khi bạn nghỉ?",
      "x": 0.32,
      "y": 0.26,
-     "t": 667.68
+     "t": 667.46
     }
    ],
    "push": {
@@ -6317,8 +6317,8 @@
    }
   },
   {
-   "start": 671.22,
-   "dur": 4.12,
+   "start": 671.02,
+   "dur": 4.14,
    "kind": "board",
    "line": "Nguyên tắc số 32: xây thứ kiếm tiền cả khi bạn ngủ.",
    "chars": [
@@ -6346,7 +6346,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 671.52
+     "t": 671.32
     },
     {
      "type": "chip",
@@ -6354,7 +6354,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 671.52
+     "t": 671.32
     }
    ],
    "push": {
@@ -6364,8 +6364,8 @@
    }
   },
   {
-   "start": 675.34,
-   "dur": 7.86,
+   "start": 675.16,
+   "dur": 7.84,
    "kind": "scene",
    "line": "Một phòng trọ cho thuê 3 triệu mỗi tháng, một khoá học online bán được nhiều lần, lúc đầu tốn rất nhiều công, nhưng chạy rồi thì trả tiền cho bạn mãi.",
    "set": "assets/kit/sets_wide/set_50nt_rented_room_night.jpg",
@@ -6382,14 +6382,14 @@
      "panel": true,
      "size": 80,
      "color": "#2E9D5B",
-     "t": 675.64
+     "t": 675.46
     },
     {
      "type": "chip",
      "text": "Khoá học online bán nhiều lần",
      "x": 0.3,
      "y": 0.5,
-     "t": 677.82
+     "t": 677.6
     },
     {
      "type": "chip",
@@ -6397,7 +6397,7 @@
      "x": 0.3,
      "y": 0.64,
      "color": "#2E9D5B",
-     "t": 681.26
+     "t": 681.06
     }
    ],
    "push": {
@@ -6407,8 +6407,8 @@
    }
   },
   {
-   "start": 683.2,
-   "dur": 1.96,
+   "start": 683.0,
+   "dur": 2.38,
    "kind": "scene",
    "line": "Thu nhập thụ động là sao anh?",
    "set": "assets/kit/sets_wide/set_kdn_park_afternoon.jpg",
@@ -6431,7 +6431,7 @@
      "y": 0.2,
      "light": true,
      "size": 50,
-     "t": 683.5
+     "t": 683.3
     }
    ],
    "push": {
@@ -6441,8 +6441,8 @@
    }
   },
   {
-   "start": 685.16,
-   "dur": 6.3,
+   "start": 685.38,
+   "dur": 5.98,
    "kind": "board",
    "line": "Là tiền tự chảy về mà không cần ngồi làm từng giờ, giống cây ăn quả trồng một lần, hái được nhiều mùa.",
    "chars": [
@@ -6473,7 +6473,7 @@
      "text": "Trồng một lần, hái nhiều mùa",
      "x": 0.36,
      "y": 0.18,
-     "t": 689.5
+     "t": 689.43
     }
    ],
    "push": {
@@ -6483,8 +6483,8 @@
    }
   },
   {
-   "start": 691.46,
-   "dur": 8.1,
+   "start": 691.36,
+   "dur": 8.16,
    "kind": "board",
    "line": "Nguyên tắc số 33: dựa vào hệ thống, đừng dựa vào may mắn. Đây chính là mẹo làm chủ cảm xúc mình hứa ở nguyên tắc 21.",
    "chars": [
@@ -6512,7 +6512,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 691.76
+     "t": 691.66
     },
     {
      "type": "chip",
@@ -6520,7 +6520,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 691.76
+     "t": 691.66
     },
     {
      "type": "stamp",
@@ -6529,7 +6529,7 @@
      "y": 0.3,
      "size": 80,
      "color": "#F2B705",
-     "t": 696.78
+     "t": 696.88
     }
    ],
    "push": {
@@ -6539,8 +6539,8 @@
    }
   },
   {
-   "start": 699.56,
-   "dur": 5.26,
+   "start": 699.52,
+   "dur": 5.24,
    "kind": "board",
    "line": "Đặt luật từ trước, ví dụ món gì trên 2 triệu thì đợi 72 giờ rồi mới mua.",
    "props": [
@@ -6563,7 +6563,7 @@
      "suffix": " triệu",
      "panel": true,
      "size": 80,
-     "t": 699.86
+     "t": 699.82
     },
     {
      "type": "counter",
@@ -6576,7 +6576,7 @@
      "label": "đợi rồi mới mua",
      "panel": true,
      "size": 90,
-     "t": 702.92
+     "t": 702.84
     }
    ],
    "push": {
@@ -6586,8 +6586,8 @@
    }
   },
   {
-   "start": 704.82,
-   "dur": 6.08,
+   "start": 704.76,
+   "dur": 6.24,
    "kind": "board",
    "line": "Có luật rồi, luật quyết thay cảm xúc. May mắn giúp bạn một lần, hệ thống giúp bạn mãi mãi.",
    "chars": [
@@ -6618,7 +6618,7 @@
      "text": "May mắn: 1 lần",
      "x": 0.3,
      "y": 0.18,
-     "t": 708.34
+     "t": 708.36
     },
     {
      "type": "chip",
@@ -6626,7 +6626,7 @@
      "x": 0.32,
      "y": 0.32,
      "color": "#2E9D5B",
-     "t": 709.3
+     "t": 709.4
     }
    ],
    "push": {
@@ -6636,8 +6636,8 @@
    }
   },
   {
-   "start": 710.9,
-   "dur": 4.76,
+   "start": 711.0,
+   "dur": 4.68,
    "kind": "board",
    "line": "Nguyên tắc số 34: đừng để nợ điều khiển cảm xúc.",
    "chars": [
@@ -6665,7 +6665,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 711.2
+     "t": 711.3
     },
     {
      "type": "chip",
@@ -6673,7 +6673,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 711.2
+     "t": 711.3
     }
    ],
    "push": {
@@ -6683,8 +6683,8 @@
    }
   },
   {
-   "start": 715.66,
-   "dur": 3.76,
+   "start": 715.68,
+   "dur": 3.7,
    "kind": "board",
    "line": "Xấu hổ không trả được nợ, kế hoạch mới trả được.",
    "props": [
@@ -6702,7 +6702,7 @@
      "x": 0.28,
      "y": 0.22,
      "color": "#D64545",
-     "t": 715.96
+     "t": 715.98
     },
     {
      "type": "chip",
@@ -6710,7 +6710,7 @@
      "x": 0.26,
      "y": 0.38,
      "color": "#2E9D5B",
-     "t": 717.82
+     "t": 717.78
     }
    ],
    "push": {
@@ -6720,8 +6720,8 @@
    }
   },
   {
-   "start": 719.42,
-   "dur": 6.46,
+   "start": 719.38,
+   "dur": 6.42,
    "kind": "board",
    "line": "Liệt kê từng khoản, trả khoản lãi cao nhất trước, thường là thẻ tín dụng lãi 20 đến 40% một năm.",
    "props": [
@@ -6738,7 +6738,7 @@
      "text": "Trả lãi cao nhất trước",
      "x": 0.28,
      "y": 0.2,
-     "t": 721.1
+     "t": 721.02
     },
     {
      "type": "counter",
@@ -6752,7 +6752,7 @@
      "panel": true,
      "size": 90,
      "color": "#D64545",
-     "t": 723.92
+     "t": 723.84
     }
    ],
    "push": {
@@ -6762,8 +6762,8 @@
    }
   },
   {
-   "start": 725.88,
-   "dur": 3.98,
+   "start": 725.8,
+   "dur": 4.1,
    "kind": "board",
    "line": "Khi nhìn nợ bằng con số thay vì nỗi sợ, nó mất quyền lực với bạn.",
    "chars": [
@@ -6785,7 +6785,7 @@
      "text": "Nhìn bằng con số, không bằng nỗi sợ",
      "x": 0.34,
      "y": 0.26,
-     "t": 726.18
+     "t": 726.1
     }
    ],
    "push": {
@@ -6795,8 +6795,8 @@
    }
   },
   {
-   "start": 729.86,
-   "dur": 6.3,
+   "start": 729.9,
+   "dur": 6.16,
    "kind": "board",
    "line": "Tới đây là 34 nguyên tắc. Nhưng 16 nguyên tắc còn lại mới là mạnh nhất, nhất là nguyên tắc số 39.",
    "chars": [
@@ -6824,7 +6824,7 @@
      "kicker": "ĐÃ XONG",
      "panel": true,
      "size": 90,
-     "t": 730.16
+     "t": 730.2
     },
     {
      "type": "stamp",
@@ -6833,7 +6833,7 @@
      "y": 0.64,
      "size": 84,
      "color": "#F2B705",
-     "t": 734.56
+     "t": 734.46
     }
    ],
    "push": {
@@ -6843,8 +6843,8 @@
    }
   },
   {
-   "start": 736.16,
-   "dur": 4.54,
+   "start": 736.06,
+   "dur": 4.7,
    "kind": "board",
    "line": "Nguyên tắc số 35: nghĩ như nhà đầu tư, không như người tiêu dùng.",
    "chars": [
@@ -6872,7 +6872,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 736.46
+     "t": 736.36
     },
     {
      "type": "chip",
@@ -6880,7 +6880,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 736.46
+     "t": 736.36
     }
    ],
    "push": {
@@ -6890,8 +6890,8 @@
    }
   },
   {
-   "start": 740.7,
-   "dur": 6.06,
+   "start": 740.76,
+   "dur": 5.92,
    "kind": "scene",
    "line": "Thay vì mua chiếc điện thoại 30 triệu, nhà đầu tư bỏ 30 triệu vào cổ phiếu của chính công ty làm ra nó.",
    "set": "assets/kit/sets_wide/set_50nt_phone_shop.jpg",
@@ -6916,7 +6916,7 @@
      "panel": true,
      "size": 80,
      "color": "#D64545",
-     "t": 741.0
+     "t": 741.06
     },
     {
      "type": "counter",
@@ -6930,7 +6930,7 @@
      "panel": true,
      "size": 80,
      "color": "#2E9D5B",
-     "t": 743.48
+     "t": 743.42
     }
    ],
    "push": {
@@ -6940,8 +6940,8 @@
    }
   },
   {
-   "start": 746.76,
-   "dur": 4.46,
+   "start": 746.68,
+   "dur": 4.38,
    "kind": "board",
    "line": "Một thứ mất giá ngay khi bóc hộp, thứ kia âm thầm lớn lên nhiều năm.",
    "props": [
@@ -6959,7 +6959,7 @@
      "x": 0.24,
      "y": 0.2,
      "color": "#D64545",
-     "t": 747.06
+     "t": 746.98
     },
     {
      "type": "chip",
@@ -6967,7 +6967,7 @@
      "x": 0.24,
      "y": 0.34,
      "color": "#2E9D5B",
-     "t": 749.58
+     "t": 749.46
     }
    ],
    "push": {
@@ -6977,8 +6977,8 @@
    }
   },
   {
-   "start": 751.22,
-   "dur": 4.6,
+   "start": 751.06,
+   "dur": 4.76,
    "kind": "board",
    "line": "Bạn vẫn có thể mua điện thoại, chỉ là hãy mua bằng tiền lãi của khoản đầu tư.",
    "chars": [
@@ -7001,7 +7001,7 @@
      "x": 0.3,
      "y": 0.26,
      "color": "#2E9D5B",
-     "t": 753.7
+     "t": 753.62
     }
    ],
    "push": {
@@ -7012,7 +7012,7 @@
   },
   {
    "start": 755.82,
-   "dur": 3.26,
+   "dur": 3.24,
    "kind": "board",
    "line": "Nguyên tắc số 36: đừng gắn mình với đồ vật.",
    "chars": [
@@ -7059,8 +7059,8 @@
    }
   },
   {
-   "start": 759.08,
-   "dur": 8.74,
+   "start": 759.06,
+   "dur": 8.86,
    "kind": "board",
    "line": "Xe, quần áo, nhà cửa đều có thể mất, còn kiến thức và kỹ năng thì không. Dùng đồ vật, nhưng đừng để đồ vật dùng mình.",
    "props": [
@@ -7078,7 +7078,7 @@
      "x": 0.26,
      "y": 0.22,
      "color": "#D64545",
-     "t": 759.38
+     "t": 759.36
     },
     {
      "type": "chip",
@@ -7086,7 +7086,7 @@
      "x": 0.3,
      "y": 0.38,
      "color": "#2E9D5B",
-     "t": 762.86
+     "t": 762.8
     },
     {
      "type": "chip",
@@ -7103,8 +7103,8 @@
    }
   },
   {
-   "start": 767.82,
-   "dur": 3.28,
+   "start": 767.92,
+   "dur": 3.2,
    "kind": "board",
    "line": "Nguyên tắc số 37: luôn giữ tiền mặt.",
    "chars": [
@@ -7133,7 +7133,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 768.12
+     "t": 768.22
     },
     {
      "type": "chip",
@@ -7141,7 +7141,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 768.12
+     "t": 768.22
     }
    ],
    "push": {
@@ -7151,8 +7151,8 @@
    }
   },
   {
-   "start": 771.1,
-   "dur": 4.38,
+   "start": 771.12,
+   "dur": 3.94,
    "kind": "board",
    "line": "Rất nhiều người giàu tài sản mà nghèo tiền mặt, cần 50 triệu gấp là không có.",
    "props": [
@@ -7169,7 +7169,7 @@
      "text": "Giàu tài sản, nghèo tiền mặt",
      "x": 0.3,
      "y": 0.22,
-     "t": 771.4
+     "t": 771.42
     },
     {
      "type": "counter",
@@ -7183,7 +7183,7 @@
      "panel": true,
      "size": 80,
      "color": "#D64545",
-     "t": 773.7
+     "t": 773.46
     }
    ],
    "push": {
@@ -7193,8 +7193,8 @@
    }
   },
   {
-   "start": 775.48,
-   "dur": 6.62,
+   "start": 775.06,
+   "dur": 6.82,
    "kind": "scene",
    "line": "Tháng 3 năm 2020, dịch bùng lên, VN-Index rơi xuống khoảng 660 điểm.",
    "set": "assets/kit/sets_wide/set_50nt_stock_screen_red.jpg",
@@ -7214,7 +7214,7 @@
      "y": 0.18,
      "size": 110,
      "color": "#1C1A2E",
-     "t": 775.78
+     "t": 775.36
     },
     {
      "type": "counter",
@@ -7228,7 +7228,7 @@
      "panel": true,
      "size": 80,
      "color": "#D64545",
-     "t": 780.26
+     "t": 780.18
     }
    ],
    "push": {
@@ -7238,8 +7238,8 @@
    }
   },
   {
-   "start": 782.1,
-   "dur": 3.42,
+   "start": 781.88,
+   "dur": 3.62,
    "kind": "board",
    "line": "Chưa đầy 2 năm sau, nó vượt 1.500 điểm.",
    "props": [
@@ -7264,7 +7264,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 782.4
+     "t": 782.18
     }
    ],
    "push": {
@@ -7274,8 +7274,8 @@
    }
   },
   {
-   "start": 785.52,
-   "dur": 2.88,
+   "start": 785.5,
+   "dur": 2.38,
    "kind": "scene",
    "line": "Vậy lúc sập thì tiền mặt để làm gì ạ?",
    "set": "assets/kit/sets_wide/set_50nt_stock_screen_red.jpg",
@@ -7298,7 +7298,7 @@
      "y": 0.2,
      "light": true,
      "size": 50,
-     "t": 785.82
+     "t": 785.8
     }
    ],
    "push": {
@@ -7308,8 +7308,8 @@
    }
   },
   {
-   "start": 788.4,
-   "dur": 3.02,
+   "start": 787.88,
+   "dur": 3.4,
    "kind": "board",
    "line": "Để đi mua, trong lúc người khác phải bán.",
    "chars": [
@@ -7341,7 +7341,7 @@
      "x": 0.34,
      "y": 0.18,
      "color": "#2E9D5B",
-     "t": 788.7
+     "t": 788.18
     }
    ],
    "push": {
@@ -7351,8 +7351,8 @@
    }
   },
   {
-   "start": 791.42,
-   "dur": 6.8,
+   "start": 791.28,
+   "dur": 6.7,
    "kind": "board",
    "line": "Và giữ được kỷ luật sẽ nhẹ như không, nếu bạn nắm được nguyên tắc mình hứa từ đầu: nguyên tắc số 38.",
    "chars": [
@@ -7377,7 +7377,7 @@
      "y": 0.3,
      "size": 110,
      "color": "#F2B705",
-     "t": 795.76
+     "t": 796.04
     }
    ],
    "push": {
@@ -7387,7 +7387,7 @@
    }
   },
   {
-   "start": 798.22,
+   "start": 797.98,
    "dur": 4.74,
    "kind": "board",
    "line": "Nguyên tắc số 38: tạo thói quen để giàu lên tự động.",
@@ -7414,7 +7414,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 798.52
+     "t": 798.28
     },
     {
      "type": "chip",
@@ -7422,7 +7422,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 798.52
+     "t": 798.28
     }
    ],
    "push": {
@@ -7432,8 +7432,8 @@
    }
   },
   {
-   "start": 802.96,
-   "dur": 3.32,
+   "start": 802.72,
+   "dur": 3.3,
    "kind": "board",
    "line": "Người giàu không dựa vào ý chí, họ dựa vào thói quen.",
    "chars": [
@@ -7457,7 +7457,7 @@
      "x": 0.26,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 804.68
+     "t": 804.42
     }
    ],
    "push": {
@@ -7467,8 +7467,8 @@
    }
   },
   {
-   "start": 806.28,
-   "dur": 3.96,
+   "start": 806.02,
+   "dur": 4.08,
    "kind": "board",
    "line": "Người nghèo dựa vào tâm trạng, mà tâm trạng thì mỗi ngày một khác.",
    "chars": [
@@ -7492,7 +7492,7 @@
      "x": 0.32,
      "y": 0.24,
      "color": "#D64545",
-     "t": 806.58
+     "t": 806.32
     }
    ],
    "push": {
@@ -7502,8 +7502,8 @@
    }
   },
   {
-   "start": 810.24,
-   "dur": 3.98,
+   "start": 810.1,
+   "dur": 3.86,
    "kind": "scene",
    "line": "Thảo bắt đầu bằng 5 phút mỗi tối, mở app xem hôm nay đã tiêu gì.",
    "set": "assets/kit/sets_wide/set_50nt_rented_room_night.jpg",
@@ -7530,7 +7530,7 @@
      "label": "mỗi tối xem đã tiêu gì",
      "panel": true,
      "size": 90,
-     "t": 810.54
+     "t": 810.4
     }
    ],
    "push": {
@@ -7540,8 +7540,8 @@
    }
   },
   {
-   "start": 814.22,
-   "dur": 5.76,
+   "start": 813.96,
+   "dur": 5.82,
    "kind": "board",
    "line": "3 tháng sau, 7 ly trà sữa mỗi tuần còn 2 ly, mà Thảo không hề thấy mình phải nhịn.",
    "chars": [
@@ -7576,14 +7576,14 @@
      "panel": true,
      "size": 100,
      "color": "#2E9D5B",
-     "t": 816.64
+     "t": 816.48
     },
     {
      "type": "chip",
      "text": "Không thấy phải nhịn",
      "x": 0.26,
      "y": 0.48,
-     "t": 818.16
+     "t": 818.0
     }
    ],
    "push": {
@@ -7593,8 +7593,8 @@
    }
   },
   {
-   "start": 819.98,
-   "dur": 2.76,
+   "start": 819.78,
+   "dur": 3.18,
    "kind": "board",
    "line": "Nguyên tắc số 39: biết giá của thời gian.",
    "chars": [
@@ -7622,7 +7622,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 820.28
+     "t": 820.08
     },
     {
      "type": "chip",
@@ -7630,7 +7630,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 820.28
+     "t": 820.08
     },
     {
      "type": "stamp",
@@ -7639,7 +7639,7 @@
      "y": 0.3,
      "size": 80,
      "color": "#F2B705",
-     "t": 820.28
+     "t": 820.08
     }
    ],
    "push": {
@@ -7649,8 +7649,8 @@
    }
   },
   {
-   "start": 822.74,
-   "dur": 7.42,
+   "start": 822.96,
+   "dur": 7.06,
    "kind": "board",
    "line": "Bạn kiếm 200 nghìn một giờ, vậy bỏ 3 tiếng đi săn mã giảm 50 nghìn là bạn đang lỗ 550 nghìn.",
    "chars": [
@@ -7678,14 +7678,14 @@
      "suffix": " nghìn/giờ",
      "panel": true,
      "size": 60,
-     "t": 823.04
+     "t": 823.26
     },
     {
      "type": "chip",
      "text": "3 giờ săn mã giảm 50 nghìn",
      "x": 0.3,
      "y": 0.36,
-     "t": 826.32
+     "t": 826.16
     },
     {
      "type": "counter",
@@ -7699,7 +7699,7 @@
      "panel": true,
      "size": 70,
      "color": "#D64545",
-     "t": 828.16
+     "t": 828.0
     }
    ],
    "push": {
@@ -7709,8 +7709,8 @@
    }
   },
   {
-   "start": 830.16,
-   "dur": 5.18,
+   "start": 830.02,
+   "dur": 5.0,
    "kind": "board",
    "line": "Việc gì không phục vụ mục tiêu của mình thì thuê người, tự động hoá, hoặc bỏ hẳn.",
    "chars": [
@@ -7732,21 +7732,21 @@
      "text": "Thuê người",
      "x": 0.2,
      "y": 0.2,
-     "t": 832.52
+     "t": 832.36
     },
     {
      "type": "chip",
      "text": "Tự động hoá",
      "x": 0.22,
      "y": 0.34,
-     "t": 833.34
+     "t": 833.16
     },
     {
      "type": "chip",
      "text": "Bỏ hẳn",
      "x": 0.2,
      "y": 0.48,
-     "t": 833.74
+     "t": 833.42
     }
    ],
    "push": {
@@ -7756,8 +7756,8 @@
    }
   },
   {
-   "start": 835.34,
-   "dur": 2.74,
+   "start": 835.02,
+   "dur": 2.92,
    "kind": "board",
    "line": "Người giàu mua thời gian, người nghèo bán nó.",
    "props": [
@@ -7775,7 +7775,7 @@
      "x": 0.26,
      "y": 0.22,
      "color": "#2E9D5B",
-     "t": 835.64
+     "t": 835.32
     },
     {
      "type": "chip",
@@ -7783,7 +7783,7 @@
      "x": 0.26,
      "y": 0.38,
      "color": "#D64545",
-     "t": 836.71
+     "t": 836.48
     }
    ],
    "push": {
@@ -7793,8 +7793,8 @@
    }
   },
   {
-   "start": 838.08,
-   "dur": 2.82,
+   "start": 837.94,
+   "dur": 2.8,
    "kind": "board",
    "line": "Nguyên tắc số 40: xây uy tín.",
    "chars": [
@@ -7822,7 +7822,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 838.38
+     "t": 838.24
     },
     {
      "type": "chip",
@@ -7830,7 +7830,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 838.38
+     "t": 838.24
     }
    ],
    "push": {
@@ -7840,8 +7840,8 @@
    }
   },
   {
-   "start": 840.9,
-   "dur": 6.26,
+   "start": 840.74,
+   "dur": 6.36,
    "kind": "scene",
    "line": "Tiền chảy về phía người được tin. Đúng hẹn, sòng phẳng, nói được làm được, cửa sẽ tự mở.",
    "set": "assets/kit/sets_wide/set_kdn_tech_office.jpg",
@@ -7862,14 +7862,14 @@
      "text": "Đúng hẹn, sòng phẳng",
      "x": 0.26,
      "y": 0.2,
-     "t": 843.42
+     "t": 843.26
     },
     {
      "type": "chip",
      "text": "Nói được làm được",
      "x": 0.26,
      "y": 0.34,
-     "t": 845.02
+     "t": 844.88
     }
    ],
    "push": {
@@ -7879,8 +7879,8 @@
    }
   },
   {
-   "start": 847.16,
-   "dur": 3.14,
+   "start": 847.1,
+   "dur": 3.12,
    "kind": "board",
    "line": "Một khách hài lòng kéo tới 10 khách nữa.",
    "chars": [
@@ -7909,7 +7909,7 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 847.46
+     "t": 847.4
     }
    ],
    "push": {
@@ -7919,8 +7919,8 @@
    }
   },
   {
-   "start": 850.3,
-   "dur": 4.68,
+   "start": 850.22,
+   "dur": 4.54,
    "kind": "board",
    "line": "Nguyên tắc số 41: đừng sợ suy thoái, hãy chuẩn bị cho nó.",
    "chars": [
@@ -7949,7 +7949,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 850.6
+     "t": 850.52
     },
     {
      "type": "chip",
@@ -7957,7 +7957,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 850.6
+     "t": 850.52
     }
    ],
    "push": {
@@ -7967,8 +7967,8 @@
    }
   },
   {
-   "start": 854.98,
-   "dur": 6.88,
+   "start": 854.76,
+   "dur": 6.92,
    "kind": "scene",
    "line": "Năm 2022, VN-Index rơi từ hơn 1.500 xuống dưới 900 điểm trong chưa đầy một năm.",
    "set": "assets/kit/sets_wide/set_50nt_stock_screen_red.jpg",
@@ -7988,7 +7988,7 @@
      "y": 0.18,
      "size": 110,
      "color": "#1C1A2E",
-     "t": 855.28
+     "t": 855.06
     },
     {
      "type": "counter",
@@ -8003,7 +8003,7 @@
      "panel": true,
      "size": 90,
      "color": "#D64545",
-     "t": 859.54
+     "t": 859.36
     }
    ],
    "push": {
@@ -8013,7 +8013,7 @@
    }
   },
   {
-   "start": 861.86,
+   "start": 861.68,
    "dur": 1.56,
    "kind": "board",
    "line": "Người hoảng thì bán.",
@@ -8032,7 +8032,7 @@
      "x": 0.26,
      "y": 0.24,
      "color": "#D64545",
-     "t": 862.16
+     "t": 861.98
     }
    ],
    "push": {
@@ -8042,8 +8042,8 @@
    }
   },
   {
-   "start": 863.42,
-   "dur": 3.61,
+   "start": 863.24,
+   "dur": 3.68,
    "kind": "board",
    "line": "Người có sẵn tiền mặt mua được hàng tốt với giá rẻ nhất nhiều năm.",
    "props": [
@@ -8061,7 +8061,7 @@
      "x": 0.34,
      "y": 0.24,
      "color": "#2E9D5B",
-     "t": 863.72
+     "t": 863.54
     }
    ],
    "push": {
@@ -8071,8 +8071,8 @@
    }
   },
   {
-   "start": 867.03,
-   "dur": 1.79,
+   "start": 866.92,
+   "dur": 1.8,
    "kind": "scene",
    "line": "Suy thoái là gì vậy anh?",
    "set": "assets/kit/sets_wide/set_50nt_hcm_office_desk.jpg",
@@ -8095,7 +8095,7 @@
      "y": 0.2,
      "light": true,
      "size": 50,
-     "t": 867.33
+     "t": 867.22
     }
    ],
    "push": {
@@ -8105,8 +8105,8 @@
    }
   },
   {
-   "start": 868.82,
-   "dur": 5.22,
+   "start": 868.72,
+   "dur": 5.14,
    "kind": "board",
    "line": "Là lúc cả nền kinh tế đi chậm lại, công ty bán ít hàng, nhiều người mất việc.",
    "chars": [
@@ -8137,7 +8137,7 @@
      "text": "Bán ít hàng, nhiều người mất việc",
      "x": 0.38,
      "y": 0.18,
-     "t": 871.82
+     "t": 871.5
     }
    ],
    "push": {
@@ -8147,8 +8147,8 @@
    }
   },
   {
-   "start": 874.04,
-   "dur": 6.1,
+   "start": 873.86,
+   "dur": 5.54,
    "kind": "board",
    "line": "Suy thoái không xoá tài sản. Nó chuyển tài sản từ người sợ hãi sang người đã chuẩn bị.",
    "chars": [
@@ -8172,7 +8172,7 @@
      "x": 0.2,
      "y": 0.3,
      "color": "#D64545",
-     "t": 877.68
+     "t": 877.36
     },
     {
      "type": "arrow",
@@ -8185,7 +8185,7 @@
       0.42
      ],
      "dur": 0.8,
-     "t": 878.54
+     "t": 877.8
     },
     {
      "type": "chip",
@@ -8193,7 +8193,7 @@
      "x": 0.6,
      "y": 0.3,
      "color": "#2E9D5B",
-     "t": 878.54
+     "t": 877.8
     }
    ],
    "push": {
@@ -8203,8 +8203,8 @@
    }
   },
   {
-   "start": 880.14,
-   "dur": 4.78,
+   "start": 879.4,
+   "dur": 5.26,
    "kind": "board",
    "line": "Nguyên tắc số 42: biết ơn ngay cả khi đang làm giàu.",
    "chars": [
@@ -8232,7 +8232,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 880.44
+     "t": 879.7
     },
     {
      "type": "chip",
@@ -8240,7 +8240,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 880.44
+     "t": 879.7
     }
    ],
    "push": {
@@ -8250,8 +8250,8 @@
    }
   },
   {
-   "start": 884.92,
-   "dur": 4.94,
+   "start": 884.66,
+   "dur": 4.88,
    "kind": "board",
    "line": "Cày, đạt được, rồi vẫn thấy trống rỗng, đó là cái bẫy của việc đuổi theo tiền.",
    "chars": [
@@ -8275,7 +8275,7 @@
      "x": 0.3,
      "y": 0.26,
      "color": "#D64545",
-     "t": 887.98
+     "t": 887.68
     }
    ],
    "push": {
@@ -8285,8 +8285,8 @@
    }
   },
   {
-   "start": 889.86,
-   "dur": 7.46,
+   "start": 889.54,
+   "dur": 7.48,
    "kind": "board",
    "line": "Mỗi tối ghi ra 3 điều mình đã có hôm nay. Người thấy đủ thì ít bị kéo đi mua sắm cho đỡ buồn.",
    "chars": [
@@ -8313,14 +8313,14 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 890.16
+     "t": 889.84
     },
     {
      "type": "chip",
      "text": "Thấy đủ, ít mua cho đỡ buồn",
      "x": 0.3,
      "y": 0.6,
-     "t": 893.38
+     "t": 893.06
     }
    ],
    "push": {
@@ -8330,8 +8330,8 @@
    }
   },
   {
-   "start": 897.32,
-   "dur": 3.66,
+   "start": 897.02,
+   "dur": 3.6,
    "kind": "board",
    "line": "Nguyên tắc số 43: dạy lại người khác điều bạn học.",
    "chars": [
@@ -8359,7 +8359,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 897.62
+     "t": 897.32
     },
     {
      "type": "chip",
@@ -8367,7 +8367,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 897.62
+     "t": 897.32
     }
    ],
    "push": {
@@ -8377,8 +8377,8 @@
    }
   },
   {
-   "start": 900.98,
-   "dur": 2.4,
+   "start": 900.62,
+   "dur": 2.45,
    "kind": "board",
    "line": "Phần lớn chúng ta chưa từng được ai dạy về tiền.",
    "chars": [
@@ -8401,7 +8401,7 @@
      "text": "Chưa ai dạy về tiền",
      "x": 0.28,
      "y": 0.24,
-     "t": 901.28
+     "t": 900.92
     }
    ],
    "push": {
@@ -8411,8 +8411,8 @@
    }
   },
   {
-   "start": 903.38,
-   "dur": 3.66,
+   "start": 903.07,
+   "dur": 3.65,
    "kind": "scene",
    "line": "Dạy con về lãi kép, rủ bạn bè cùng đầu tư đều.",
    "set": "assets/kit/sets_wide/set_50nt_living_room.jpg",
@@ -8433,14 +8433,14 @@
      "text": "Dạy con lãi kép",
      "x": 0.24,
      "y": 0.2,
-     "t": 903.68
+     "t": 903.37
     },
     {
      "type": "chip",
      "text": "Rủ bạn đầu tư đều",
      "x": 0.26,
      "y": 0.34,
-     "t": 904.98
+     "t": 904.67
     }
    ],
    "push": {
@@ -8450,7 +8450,7 @@
    }
   },
   {
-   "start": 907.04,
+   "start": 906.72,
    "dur": 4.42,
    "kind": "board",
    "line": "Nếu video này có ích, hãy gửi nó cho một người bạn đang loay hoay với tiền.",
@@ -8474,7 +8474,7 @@
      "x": 0.28,
      "y": 0.26,
      "color": "#2E9D5B",
-     "t": 908.76
+     "t": 908.44
     }
    ],
    "push": {
@@ -8484,7 +8484,7 @@
    }
   },
   {
-   "start": 911.46,
+   "start": 911.14,
    "dur": 2.86,
    "kind": "board",
    "line": "Nguyên tắc số 44: đừng ghen tị, hãy học.",
@@ -8511,7 +8511,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 911.76
+     "t": 911.44
     },
     {
      "type": "chip",
@@ -8519,7 +8519,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 911.76
+     "t": 911.44
     }
    ],
    "push": {
@@ -8529,8 +8529,8 @@
    }
   },
   {
-   "start": 914.32,
-   "dur": 6.22,
+   "start": 914.0,
+   "dur": 6.2,
    "kind": "board",
    "line": "Ghen tị hỏi sao không phải mình. Khôn ngoan hỏi họ đã làm cách nào.",
    "chars": [
@@ -8553,7 +8553,7 @@
      "x": 0.26,
      "y": 0.22,
      "color": "#D64545",
-     "t": 914.62
+     "t": 914.3
     },
     {
      "type": "chip",
@@ -8561,7 +8561,7 @@
      "x": 0.26,
      "y": 0.38,
      "color": "#2E9D5B",
-     "t": 917.26
+     "t": 916.98
     }
    ],
    "push": {
@@ -8571,8 +8571,8 @@
    }
   },
   {
-   "start": 920.54,
-   "dur": 6.1,
+   "start": 920.2,
+   "dur": 6.12,
    "kind": "board",
    "line": "6 nguyên tắc cuối nghe nhẹ nhất, nhưng nguyên tắc số 50 đơn giản tới mức có thể làm bạn rưng rưng.",
    "chars": [
@@ -8600,7 +8600,7 @@
      "kicker": "ĐÃ XONG",
      "panel": true,
      "size": 90,
-     "t": 920.84
+     "t": 920.5
     },
     {
      "type": "stamp",
@@ -8609,7 +8609,7 @@
      "y": 0.62,
      "size": 110,
      "color": "#F2B705",
-     "t": 922.7
+     "t": 922.4
     }
    ],
    "push": {
@@ -8619,8 +8619,8 @@
    }
   },
   {
-   "start": 926.64,
-   "dur": 4.02,
+   "start": 926.32,
+   "dur": 4.1,
    "kind": "board",
    "line": "Nguyên tắc số 45: tạo ra trước khi tiêu thụ.",
    "chars": [
@@ -8648,7 +8648,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 926.94
+     "t": 926.62
     },
     {
      "type": "chip",
@@ -8656,7 +8656,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 926.94
+     "t": 926.62
     }
    ],
    "push": {
@@ -8666,8 +8666,8 @@
    }
   },
   {
-   "start": 930.66,
-   "dur": 5.5,
+   "start": 930.42,
+   "dur": 5.42,
    "kind": "board",
    "line": "Sáng mở mắt là lướt, xem, mua, bình luận, là bạn đang làm giàu cho người khác.",
    "props": [
@@ -8684,7 +8684,7 @@
      "text": "Lướt, xem, mua",
      "x": 0.24,
      "y": 0.22,
-     "t": 930.96
+     "t": 930.72
     },
     {
      "type": "chip",
@@ -8692,7 +8692,7 @@
      "x": 0.28,
      "y": 0.38,
      "color": "#D64545",
-     "t": 934.56
+     "t": 934.24
     }
    ],
    "push": {
@@ -8702,8 +8702,8 @@
    }
   },
   {
-   "start": 936.16,
-   "dur": 6.3,
+   "start": 935.84,
+   "dur": 6.34,
    "kind": "board",
    "line": "Trước khi lướt, hãy làm ra một thứ: một bài chia sẻ, một món đồ cũ đăng bán, một trang ghi chép.",
    "chars": [
@@ -8723,21 +8723,21 @@
      "text": "1 bài chia sẻ",
      "x": 0.22,
      "y": 0.2,
-     "t": 938.9
+     "t": 938.6
     },
     {
      "type": "chip",
      "text": "1 món đồ cũ đăng bán",
      "x": 0.26,
      "y": 0.34,
-     "t": 940.02
+     "t": 939.72
     },
     {
      "type": "chip",
      "text": "1 trang ghi chép",
      "x": 0.24,
      "y": 0.48,
-     "t": 940.86
+     "t": 940.58
     }
    ],
    "push": {
@@ -8747,8 +8747,8 @@
    }
   },
   {
-   "start": 942.46,
-   "dur": 3.84,
+   "start": 942.18,
+   "dur": 3.82,
    "kind": "board",
    "line": "Nguyên tắc số 46: coi thất bại là học phí.",
    "chars": [
@@ -8776,7 +8776,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 942.76
+     "t": 942.48
     },
     {
      "type": "chip",
@@ -8784,7 +8784,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 942.76
+     "t": 942.48
     }
    ],
    "push": {
@@ -8794,8 +8794,8 @@
    }
   },
   {
-   "start": 946.3,
-   "dur": 6.88,
+   "start": 946.0,
+   "dur": 6.86,
    "kind": "board",
    "line": "Rất nhiều triệu phú từng phá sản trước khi thành công. Thất bại thì mổ xẻ nó, chỉnh lại, rồi làm tiếp.",
    "props": [
@@ -8814,14 +8814,14 @@
      "y": 0.26,
      "size": 110,
      "color": "#D64545",
-     "t": 946.6
+     "t": 946.3
     },
     {
      "type": "chip",
      "text": "Mổ xẻ, chỉnh lại, làm tiếp",
      "x": 0.32,
      "y": 0.56,
-     "t": 950.6
+     "t": 950.29
     }
    ],
    "push": {
@@ -8831,8 +8831,8 @@
    }
   },
   {
-   "start": 953.18,
-   "dur": 3.58,
+   "start": 952.86,
+   "dur": 3.56,
    "kind": "board",
    "line": "Nguyên tắc số 47: dựng môi trường giúp mình.",
    "chars": [
@@ -8861,7 +8861,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 953.48
+     "t": 953.16
     },
     {
      "type": "chip",
@@ -8869,7 +8869,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 953.48
+     "t": 953.16
     }
    ],
    "push": {
@@ -8879,8 +8879,8 @@
    }
   },
   {
-   "start": 956.76,
-   "dur": 11.0,
+   "start": 956.42,
+   "dur": 11.02,
    "kind": "board",
    "line": "Môi trường dắt bạn mạnh hơn ý chí. Bỏ theo dõi những trang khoe của, theo dõi những kênh dạy kiến thức. Khi lựa chọn đúng thành lựa chọn dễ, bạn thắng cả những ngày chẳng có chút động lực nào.",
    "props": [
@@ -8898,7 +8898,7 @@
      "x": 0.3,
      "y": 0.22,
      "color": "#D64545",
-     "t": 959.34
+     "t": 959.04
     },
     {
      "type": "chip",
@@ -8906,14 +8906,14 @@
      "x": 0.3,
      "y": 0.36,
      "color": "#2E9D5B",
-     "t": 961.06
+     "t": 960.74
     },
     {
      "type": "chip",
      "text": "Đúng thành dễ",
      "x": 0.24,
      "y": 0.6,
-     "t": 962.98
+     "t": 962.68
     }
    ],
    "push": {
@@ -8923,8 +8923,8 @@
    }
   },
   {
-   "start": 967.76,
-   "dur": 2.87,
+   "start": 967.44,
+   "dur": 3.26,
    "kind": "board",
    "line": "Nguyên tắc số 48: luôn thích nghi.",
    "props": [
@@ -8947,7 +8947,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 968.06
+     "t": 967.74
     },
     {
      "type": "chip",
@@ -8955,7 +8955,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 968.06
+     "t": 967.74
     }
    ],
    "push": {
@@ -8965,8 +8965,8 @@
    }
   },
   {
-   "start": 970.63,
-   "dur": 11.25,
+   "start": 970.7,
+   "dur": 10.9,
    "kind": "scene",
    "line": "Mười năm trước, ít ai nghĩ bán hàng qua livestream lại nuôi được cả một cửa hàng. Cách kiếm tiền hôm qua có thể không còn hiệu quả hôm nay. Đừng sợ thay đổi, hãy sợ đứng yên.",
    "set": "assets/kit/sets_wide/set_50nt_phone_shop.jpg",
@@ -8984,7 +8984,7 @@
      "text": "Livestream nuôi cả cửa hàng",
      "x": 0.3,
      "y": 0.22,
-     "t": 973.28
+     "t": 972.98
     },
     {
      "type": "stamp",
@@ -8993,7 +8993,7 @@
      "y": 0.6,
      "size": 110,
      "color": "#F2B705",
-     "t": 980.28
+     "t": 980.0
     }
    ],
    "push": {
@@ -9003,8 +9003,8 @@
    }
   },
   {
-   "start": 981.88,
-   "dur": 3.7,
+   "start": 981.6,
+   "dur": 3.68,
    "kind": "board",
    "line": "Nguyên tắc số 49: tự định nghĩa giàu là gì.",
    "chars": [
@@ -9033,7 +9033,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 982.18
+     "t": 981.9
     },
     {
      "type": "chip",
@@ -9041,7 +9041,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 982.18
+     "t": 981.9
     }
    ],
    "push": {
@@ -9051,8 +9051,8 @@
    }
   },
   {
-   "start": 985.58,
-   "dur": 13.56,
+   "start": 985.28,
+   "dur": 13.54,
    "kind": "board",
    "line": "Với người này là có cửa hàng riêng, với người kia là có thời gian lo cho gia đình. Không tự định nghĩa, bạn sẽ chạy theo giấc mơ của người khác. Giàu thật sự là tự do chọn dùng thời gian cho việc gì, với ai.",
    "props": [
@@ -9069,14 +9069,14 @@
      "text": "Cửa hàng riêng",
      "x": 0.24,
      "y": 0.2,
-     "t": 985.88
+     "t": 985.58
     },
     {
      "type": "chip",
      "text": "Thời gian cho gia đình",
      "x": 0.28,
      "y": 0.34,
-     "t": 988.52
+     "t": 988.2
     },
     {
      "type": "chip",
@@ -9084,7 +9084,7 @@
      "x": 0.34,
      "y": 0.5,
      "color": "#D64545",
-     "t": 990.26
+     "t": 989.94
     },
     {
      "type": "stamp",
@@ -9093,7 +9093,7 @@
      "y": 0.7,
      "size": 110,
      "color": "#2E9D5B",
-     "t": 994.27
+     "t": 993.95
     }
    ],
    "push": {
@@ -9103,8 +9103,8 @@
    }
   },
   {
-   "start": 999.14,
-   "dur": 5.06,
+   "start": 998.82,
+   "dur": 4.92,
    "kind": "scene",
    "line": "Nguyên tắc số 50: đừng bao giờ quên vì sao mình bắt đầu.",
    "set": "assets/kit/sets_wide/set_50nt_hospital_corridor.jpg",
@@ -9131,7 +9131,7 @@
      "kicker": "NGUYÊN TẮC",
      "panel": true,
      "size": 84,
-     "t": 999.44
+     "t": 999.12
     },
     {
      "type": "chip",
@@ -9139,7 +9139,7 @@
      "x": 0.26,
      "y": 0.5,
      "size": 54,
-     "t": 999.44
+     "t": 999.12
     }
    ],
    "push": {
@@ -9149,8 +9149,8 @@
    }
   },
   {
-   "start": 1004.2,
-   "dur": 7.64,
+   "start": 1003.74,
+   "dur": 7.8,
    "kind": "scene",
    "line": "Thảo muốn giàu vì năm 22 tuổi, mẹ nằm viện, Thảo phải gọi 6 cuộc điện thoại mới vay đủ 20 triệu tiền viện phí.",
    "set": "assets/kit/sets_wide/set_50nt_hospital_corridor.jpg",
@@ -9171,7 +9171,7 @@
      "text": "Mẹ nằm viện",
      "x": 0.24,
      "y": 0.18,
-     "t": 1006.76
+     "t": 1006.44
     },
     {
      "type": "counter",
@@ -9184,7 +9184,7 @@
      "label": "vay tiền",
      "panel": true,
      "size": 80,
-     "t": 1008.12
+     "t": 1007.8
     },
     {
      "type": "counter",
@@ -9198,7 +9198,7 @@
      "panel": true,
      "size": 80,
      "color": "#D64545",
-     "t": 1009.68
+     "t": 1009.36
     }
    ],
    "push": {
@@ -9208,25 +9208,25 @@
    },
    "grade": [
     {
-     "t": 1004.2,
+     "t": 1003.74,
      "sat": 1.1,
      "bright": 1.04
     },
     {
-     "t": 1006.76,
+     "t": 1006.44,
      "sat": 1.1,
      "bright": 1.04
     },
     {
-     "t": 1007.16,
+     "t": 1006.84,
      "sat": 0.35,
      "bright": 0.86
     }
    ]
   },
   {
-   "start": 1011.84,
-   "dur": 4.4,
+   "start": 1011.54,
+   "dur": 4.38,
    "kind": "scene",
    "line": "Từ hôm đó, Thảo chỉ muốn một điều: lần sau mẹ ốm, không phải gọi cho ai nữa.",
    "set": "assets/kit/sets_wide/set_50nt_hospital_corridor.jpg",
@@ -9247,7 +9247,7 @@
      "text": "Lần sau không phải gọi ai",
      "x": 0.3,
      "y": 0.22,
-     "t": 1014.64
+     "t": 1014.32
     }
    ],
    "push": {
@@ -9257,7 +9257,7 @@
    }
   },
   {
-   "start": 1016.24,
+   "start": 1015.92,
    "dur": 5.28,
    "kind": "board",
    "line": "Lý do của bạn có thể khác, nhưng hãy viết nó ra giấy và dán ở chỗ bạn nhìn thấy mỗi ngày.",
@@ -9286,7 +9286,7 @@
      "text": "Viết ra giấy, dán chỗ nhìn mỗi ngày",
      "x": 0.36,
      "y": 0.2,
-     "t": 1018.54
+     "t": 1018.22
     }
    ],
    "push": {
@@ -9296,8 +9296,8 @@
    }
   },
   {
-   "start": 1021.52,
-   "dur": 3.08,
+   "start": 1021.2,
+   "dur": 3.12,
    "kind": "board",
    "line": "Những ngày muốn bỏ cuộc, tờ giấy ấy sẽ giữ bạn lại.",
    "props": [
@@ -9314,7 +9314,7 @@
      "text": "Tờ giấy giữ bạn lại",
      "x": 0.28,
      "y": 0.26,
-     "t": 1022.9
+     "t": 1022.58
     }
    ],
    "push": {
@@ -9324,8 +9324,8 @@
    }
   },
   {
-   "start": 1024.6,
-   "dur": 3.9,
+   "start": 1024.32,
+   "dur": 3.86,
    "kind": "board",
    "line": "Tiền chỉ là công cụ, và công cụ chỉ tốt bằng đôi tay cầm nó.",
    "chars": [
@@ -9347,7 +9347,7 @@
      "text": "Tốt bằng đôi tay cầm nó",
      "x": 0.3,
      "y": 0.26,
-     "t": 1026.9
+     "t": 1026.58
     }
    ],
    "push": {
@@ -9357,7 +9357,7 @@
    }
   },
   {
-   "start": 1028.5,
+   "start": 1028.18,
    "dur": 4.16,
    "kind": "scene",
    "line": "Thảo bây giờ lương 20 triệu, vẫn đi làm mỗi sáng như bao người.",
@@ -9385,7 +9385,7 @@
      "label": "lương",
      "panel": true,
      "size": 80,
-     "t": 1028.8
+     "t": 1028.48
     }
    ],
    "push": {
@@ -9395,8 +9395,8 @@
    }
   },
   {
-   "start": 1032.66,
-   "dur": 8.9,
+   "start": 1032.34,
+   "dur": 8.98,
    "kind": "board",
    "line": "Nhưng mỗi tháng, 11 triệu tự chảy vào tài khoản đầu tư trước khi Thảo kịp nghĩ tới chuyện tiêu, và một quỹ khẩn cấp đủ 6 tháng nằm yên làm áo giáp.",
    "chars": [
@@ -9431,14 +9431,14 @@
      "panel": true,
      "size": 90,
      "color": "#2E9D5B",
-     "t": 1032.96
+     "t": 1032.64
     },
     {
      "type": "chip",
      "text": "Quỹ khẩn cấp 6 tháng",
      "x": 0.26,
      "y": 0.48,
-     "t": 1038.55
+     "t": 1038.24
     }
    ],
    "push": {
@@ -9448,8 +9448,8 @@
    }
   },
   {
-   "start": 1041.56,
-   "dur": 1.34,
+   "start": 1041.32,
+   "dur": 1.26,
    "kind": "board",
    "line": "Thảo không trông giàu hơn ai.",
    "chars": [
@@ -9470,8 +9470,8 @@
    }
   },
   {
-   "start": 1042.9,
-   "dur": 5.44,
+   "start": 1042.58,
+   "dur": 5.48,
    "kind": "scene",
    "line": "Nhưng lần tới mẹ ốm, Thảo không cần gọi cho ai nữa. Đó mới là giàu thật.",
    "set": "assets/kit/sets_wide/set_50nt_hospital_corridor.jpg",
@@ -9493,7 +9493,7 @@
      "x": 0.28,
      "y": 0.22,
      "color": "#2E9D5B",
-     "t": 1043.2
+     "t": 1042.88
     },
     {
      "type": "stamp",
@@ -9502,7 +9502,7 @@
      "y": 0.56,
      "size": 110,
      "color": "#2E9D5B",
-     "t": 1046.74
+     "t": 1046.46
     }
    ],
    "push": {
@@ -9512,8 +9512,8 @@
    }
   },
   {
-   "start": 1048.34,
-   "dur": 2.32,
+   "start": 1048.06,
+   "dur": 2.28,
    "kind": "board",
    "line": "Đó là 20% còn lại của quãng đường.",
    "chars": [
@@ -9543,7 +9543,7 @@
      "panel": true,
      "size": 110,
      "color": "#2E9D5B",
-     "t": 1048.64
+     "t": 1048.36
     }
    ],
    "push": {
@@ -9553,7 +9553,7 @@
    }
   },
   {
-   "start": 1050.66,
+   "start": 1050.34,
    "dur": 9.3,
    "kind": "board",
    "line": "Tiết kiệm chỉ giúp bạn sống sót qua biến cố. Chỉ khi giữ quỹ dự phòng làm nền và học đầu tư đều đặn, đồng tiền mới thật sự làm việc cho bạn.",
@@ -9571,7 +9571,7 @@
      "text": "Tiết kiệm: sống sót",
      "x": 0.26,
      "y": 0.22,
-     "t": 1050.96
+     "t": 1050.64
     },
     {
      "type": "chip",
@@ -9579,7 +9579,7 @@
      "x": 0.3,
      "y": 0.38,
      "color": "#2E9D5B",
-     "t": 1054.58
+     "t": 1054.26
     },
     {
      "type": "chip",
@@ -9587,7 +9587,7 @@
      "x": 0.28,
      "y": 0.54,
      "color": "#2E9D5B",
-     "t": 1058.36
+     "t": 1058.04
     }
    ],
    "push": {
@@ -9597,7 +9597,7 @@
    }
   },
   {
-   "start": 1059.96,
+   "start": 1059.64,
    "dur": 9.12,
    "kind": "board",
    "line": "Còn bạn, trong 50 nguyên tắc, nguyên tắc nào bạn đang làm tốt nhất, và nguyên tắc nào bạn sẽ bắt đầu ngay tối nay? Viết số của nó vào phần bình luận nhé.",
@@ -9621,14 +9621,14 @@
      "text": "Bạn làm tốt nguyên tắc số mấy?",
      "x": 0.32,
      "y": 0.22,
-     "t": 1060.26
+     "t": 1059.94
     },
     {
      "type": "chip",
      "text": "Bắt đầu số nào tối nay?",
      "x": 0.3,
      "y": 0.36,
-     "t": 1065.82
+     "t": 1065.5
     },
     {
      "type": "chip",
@@ -9636,7 +9636,7 @@
      "x": 0.28,
      "y": 0.56,
      "color": "#F2B705",
-     "t": 1067.48
+     "t": 1067.16
     }
    ],
    "push": {
@@ -9646,7 +9646,7 @@
    }
   },
   {
-   "start": 1069.08,
+   "start": 1068.76,
    "dur": 7.66,
    "kind": "video",
    "line": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé! Yêu quý các bạn.",
