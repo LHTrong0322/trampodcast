@@ -1,0 +1,120 @@
+   0  00:00.00  Gửi sàn 1 tỷ,   (câu chưa hết, đừng dừng Short ở đây)
+   1  00:01.21  bỗng 1 ngày đẹp trời mấy anh hacker ghé thăm,   (câu chưa hết, đừng dừng Short ở đây)
+   2  00:03.52  sàn đền bạn đúng 500 nghìn.
+   3  00:06.49  Đây không phải truyện cười.
+   4  00:08.14  Đây là công thức bồi thường mà SCEX, sàn crypto hợp pháp đầu tiên của Việt Nam,   (câu chưa hết, đừng dừng Short ở đây)
+   5  00:13.28  tự tay viết vào hợp đồng mở tài khoản hồi tháng 11.
+   6  00:16.16  Và chỉ còn vài tháng nữa, muốn mua bán crypto hợp pháp, bạn gần như buộc phải gửi tiền vào những sàn như thế.
+   7  00:21.86  Hết video này, bạn sẽ biết cơ chế bồi thường của những sàn crypto Việt Nam.
+   8  00:25.95  Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.
+   9  00:30.16  Bạn mở một bãi giữ xe, thu 5 nghìn một lượt.
+  10  00:33.01  Một đêm, trộm dắt mất chiếc SH của khách.
+  11  00:36.32  Bạn đền khách đúng 5 nghìn, bằng tiền vé.
+  12  00:38.98  Khách chửi, bạn chỉ vào tấm vé: trong đó ghi rõ rồi mà.
+  13  00:43.46  Nghe vô lý đúng không?
+  14  00:45.86  Nhưng đó gần như chính là điều khoản bồi thường trong hợp đồng SCEX, sàn crypto đầu tiên được cấp phép.
+  15  00:51.38  Sàn chỉ đền tối đa bằng số thấp hơn giữa hai con số: số dư tài sản của bạn, và tổng phí bạn đã trả cho sàn trong tháng liền trước.
+  16  00:58.88  Ví dụ: Bạn có 1 tỷ trên sàn, tháng trước trả 500 nghìn tiền phí.
+  17  01:03.62  Số thấp hơn là 500 nghìn.
+  18  01:05.29  Sàn làm mất 1 tỷ, đền tối đa 500 nghìn.
+  19  01:08.64  Đúng 0,05% số tiền của bạn.
+  20  01:11.80  Vậy là mất nguyên chiếc xe SH, chỉ được trả lại mấy đồng lẻ hả anh?
+  21  01:15.24  Đúng rồi, mà em bắt buộc chỉ được gửi xe ở đấy. Gửi chỗ khác là bị sờ gáy ngay.
+  22  01:20.60  Còn tệ hơn nữa.
+  23  01:21.73  Công thức này phạt nặng nhất đúng nhóm người hiền lành nhất: các holders.
+  24  01:25.52  Tháng trước bạn không đặt lệnh nào, phí bạn trả bằng 0.
+  25  01:28.92  Số thấp hơn giữa 1 tỷ và 0 là bao nhiêu? Là 0.
+  26  01:33.12  Giữ coin càng lâu, càng ít giao dịch, thì lúc sàn bị hack, bạn càng được đền ít.
+  27  01:38.02  Chưa hết.
+  28  01:39.28  Bản tháng 11 chỉ nhận đền khi sàn bất cẩn nghiêm trọng, cố ý làm sai, gian lận, hoặc vi phạm nghiêm trọng và kéo dài.
+  29  01:47.03  Sàn chỉ sơ suất bình thường thôi, thì bạn nhận đúng cái nịt.
+  30  01:51.42  Bạn có thể nghĩ: sàn nào chẳng viết hợp đồng có lợi cho mình, tránh ra là xong.
+  31  01:55.30  Nhưng lần này, bạn sẽ khó mà tránh ra được.
+  32  01:58.48  Ngày 24/6/2027 là hạn chót.
+  33  02:02.58  Từ ngày đó, người Việt mua bán crypto ngoài sàn được Bộ Tài chính cấp phép là có thể bị phạt.
+  34  02:07.78  Sàn được cấp phép đầu tiên chính là SCEX, nhận giấy phép số 01 hôm 24/12, vốn điều lệ 10.000 tỷ đồng.
+  35  02:14.45  Nói theo kiểu bãi xe: cả thành phố sắp cấm đậu xe ngoài đường, và bãi đầu tiên được mở lại là bãi in tấm vé "mất xe đền 5 nghìn".
+  36  02:23.11  Minh là một ví dụ. 28 tuổi, nhân viên văn phòng ở Hà Nội, lương 15 triệu.
+  37  02:28.50  4 năm nay, mỗi tháng Minh trích 3 đến 5 triệu mua Bitcoin và Ethereum, giờ được khoảng 300 triệu,   (câu chưa hết, đừng dừng Short ở đây)
+  38  02:34.26  đang nằm trên sàn nước ngoài.
+  39  02:36.56  Tháng 6, Minh phải quyết định: chuyển về đâu.
+  40  02:39.86  Điều trớ trêu là chính luật chơi nhà nước đặt ra cho sàn đã ghi rõ: sàn phải giải quyết và bồi thường thiệt hại khi nhà đầu tư mất tiền, mất tài sản mã hoá do hệ thống bảo mật mất an toàn, bị xâm nhập, bị lừa đảo.
+  41  02:51.38  Luật bảo phải đền. Hợp đồng của sàn đầu tiên lại bảo đền bằng tiền phí giao dịch.
+  42  02:56.46  Rồi ngày 30/12, SCEX sửa hợp đồng. Câu hỏi là: sửa tới đâu?
+  43  03:01.62  SCEX bỏ trần bồi thường ngày 30/12, và đó là tin tốt thật.
+  44  03:06.86  Công thức "đền bằng phí tháng trước" bị xoá. Giới hạn "chỉ đền khi bất cẩn nghiêm trọng" cũng bị xoá.
+  45  03:12.52  Bản mới ghi: sàn bồi thường thiệt hại trực tiếp, thực tế và chứng minh được khi sàn vi phạm, mức đền theo quy định pháp luật hoặc theo thoả thuận.
+  46  03:21.08  Hồ sơ hợp lệ thì tối đa 30 ngày làm việc phải trả.
+  47  03:24.88  Nghe đẹp.
+  48  03:25.56  Nhưng đọc kỹ thì cái trần 500 nghìn bị gỡ đi, mà không có con số nào được treo lên thay.
+  49  03:31.32  Không có quỹ dự phòng, không có cam kết đền 100%, không có mức tối thiểu.
+  50  03:36.08  Chỉ có một câu: theo pháp luật hoặc theo thoả thuận.
+  51  03:39.73  Bản mới còn loại trừ hẳn một nhóm thiệt hại: mất lợi nhuận, mất cơ hội đầu tư, thiệt hại gián tiếp.
+  52  03:45.70  Ví dụ đời thường: Bitcoin đang chạy,   (câu chưa hết, đừng dừng Short ở đây)
+  53  03:47.86  Minh muốn chốt lời thì app đứng hình 2 tiếng,   (câu chưa hết, đừng dừng Short ở đây)
+  54  03:50.80  lúc vào lại được thì giá đã rơi 10%.
+  55  03:53.51  Khoản lời bốc hơi đó là mất cơ hội. Sàn không đền.
+  56  03:57.17  Vậy bỏ trần rồi thì mất bao nhiêu được đền bấy nhiêu hả anh?
+  57  04:01.20  Không. Bỏ trần chỉ có nghĩa là tấm vé không còn in sẵn con số 5 nghìn.
+  58  04:05.72  Còn được đền bao nhiêu thì vẫn là ẩn số.
+  59  04:09.73  Muốn được đền, bạn phải tự chứng minh thiệt hại và tự chứng minh sàn có lỗi.
+  60  04:14.06  Bản mới bắt khách khiếu nại và nộp chứng cứ trong "thời hạn hợp lý" kể từ khi phát hiện sự việc.
+  61  04:20.58  Hợp lý là 7 ngày hay 30 ngày? Hợp đồng không ghi con số nào.
+  62  04:25.11  Sàn thì được quyền tự điều tra, tự yêu cầu giấy tờ, và chỉ đền khi đủ căn cứ xác định lỗi thuộc về sàn.
+  63  04:32.43  Thử nghĩ tới lúc Minh mất tiền.
+  64  04:34.02  Nhật ký hệ thống, lịch sử đăng nhập, dấu vết kẻ gian, tất cả nằm trong máy chủ của sàn, không nằm trong điện thoại của Minh.
+  65  04:41.22  Người giữ bằng chứng là sàn. Người chấm bằng chứng cũng là sàn. Người phải chứng minh lại là Minh.
+  66  04:47.52  Lúc thu phí, sàn thu tự động từng lệnh, không cần ai chứng minh gì.
+  67  04:51.34  Lúc mất tiền, khách phải tự đi làm thám tử.
+  68  04:53.74  Nhưng tự chứng minh còn là may. Có một kiểu mất tiền mà hợp đồng gần như khép cửa luôn, và đó lại là kiểu đáng sợ nhất.
+  69  05:01.62  Với sàn crypto, nỗi sợ số một là bị hack.
+  70  05:05.35  Vậy mà trong danh sách điều khoản, có điều miễn trách nhiệm cho sự cố ngoài khả năng kiểm soát, trong đó có tấn công mạng.
+  71  05:12.47  Trộm cạy khoá vào bãi xe, bảo vệ thì bảo: cái này ngoài khả năng kiểm soát.
+  72  05:18.35  Chính phần cảnh báo rủi ro của SCEX cũng nói thẳng: sàn có bảo mật, có tách ví nóng ví lạnh, nhưng các biện pháp này không loại trừ hoàn toàn nguy cơ mất tài sản.
+  73  05:27.00  Giao dịch phát sinh do lỗi hệ thống còn có thể bị huỷ hoặc điều chỉnh, kể cả khi màn hình đã báo khớp lệnh.
+  74  05:33.12  So với một vụ có thật: tháng 2/2025, Bybit, một sàn nước ngoài, bị hack 1,5 tỷ đô, vụ hack crypto lớn nhất lịch sử.
+  75  05:41.52  Chưa tới 3 ngày sau, sàn tuyên bố đã bù đủ 100% tài sản khách, rút tiền bình thường.
+  76  05:47.03  Không ai bắt Bybit làm vậy. Họ làm vì nếu không làm, sàn chết.
+  77  05:51.48  Còn hợp đồng của sàn hợp pháp đầu tiên ở Việt Nam thì viết sẵn cửa thoát cho sàn còn nhà đầu tư thì phải tự bơi.
+  78  05:57.70  Gửi tiết kiệm ngân hàng, ngân hàng có sập thì bạn vẫn còn bảo hiểm tiền gửi đỡ tối đa 125 triệu.
+  79  06:04.58  Còn coin trên sàn thì hợp đồng ghi rõ: tài sản mã hoá không thuộc phạm vi bảo hiểm tiền gửi.
+  80  06:10.24  Điều khoản còn nói thêm: nếu sàn có mua bảo hiểm an ninh mạng, thì cũng không có nghĩa là bạn được đền tự động.
+  81  06:15.58  Bãi xe có mua bảo hiểm, nhưng tiền bảo hiểm là của bãi.
+  82  06:19.37  Và chính SCEX cũng dặn khách một câu: nhà đầu tư chỉ nên giao dịch bằng số tiền có thể chấp nhận mất.
+  83  06:25.95  Ở bãi xe bình thường, bạn muốn lấy xe lúc nào thì lấy.
+  84  06:29.19  Nhưng bãi này thì khác.
+  85  06:30.75  Tuỳ loại coin, bạn có thể không được rút ra ví cá nhân, cũng có thể không được chuyển sang sàn nước ngoài.
+  86  06:36.23  Giá trên sàn xấu, coin bị tạm ngừng giao dịch hay bị huỷ niêm yết, bạn có thể bị kẹt lại.
+  87  06:40.88  Huỷ niêm yết là sao anh?
+  88  06:43.18  Là coin bị gỡ khỏi sàn, trên đó không mua bán được nữa.
+  89  06:46.69  6 tháng không phát sinh giao dịch, tài khoản có thể bị khoá, phải làm thủ tục kích hoạt lại.
+  90  06:51.45  Có dấu hiệu bất thường, tài khoản có thể bị hạn chế hoặc phong toả.
+  91  06:55.65  Và sàn có quyền bán tài sản của bạn để trừ các nghĩa vụ tài chính, thuế, phí theo hợp đồng.
+  92  07:01.56  Tức là Minh gửi tiền DCA 4 năm vào đây rồi để yên như thói quen cũ,   (câu chưa hết, đừng dừng Short ở đây)
+  93  07:05.90  6 tháng sau quay lại có thể thấy tài khoản của Minh bị khoá và tài sản bị bán tháo để trừ phí, thuế.
+  94  07:11.86  Đòi mà sàn không chịu, bạn không kiện ra toà được.
+  95  07:15.60  Hợp đồng ghi: thương lượng không thành thì tranh chấp đưa ra Trung tâm Trọng tài Quốc tế Việt Nam.
+  96  07:21.58  Trọng tài xử nhanh hơn toà, nhưng tốn phí, tốn luật sư, và một khi đã phán là gần như không kháng cáo được.
+  97  07:28.29  Một bên là Minh, lương 15 triệu. Bên kia là một sàn vốn 10.000 tỷ, có cả phòng pháp chế.
+  98  07:34.73  Ai chịu được lâu hơn thì bạn tự hiểu.
+  99  07:37.30  Vậy là mình ký vào tờ giấy mà ai thắng đã biết trước rồi hả anh?
+ 100  07:41.11  Gần như vậy, nếu mình ký mà không đọc.
+ 101  07:44.54  Không có sàn crypto nào hoàn hảo.
+ 102  07:46.51  Sàn nước ngoài cũng có thể sập, nhưng các sàn lớn như Binance và Bybit thì bồi thường 100% cho user, ít nhất cho đến hiện tại.
+ 103  07:54.00  Nhưng từ tháng 6 này, anh em dùng sàn không phép còn có thể bị phạt.
+ 104  07:58.37  Nên câu hỏi không phải là có dùng sàn hợp pháp hay không, mà là gửi vào đó bao nhiêu và giữ mình an toàn thế nào.
+ 105  08:05.10  Việc Minh làm là chỉ để trên sàn số tiền cần giao dịch.
+ 106  08:08.68  Phần giữ dài hạn thì tự giữ trong ví cá nhân, luật hiện không bắt phải chuyển hết về sàn nếu bạn chỉ giữ chứ không mua bán.
+ 107  08:14.68  Ví cá nhân là gì anh?
+ 108  08:16.22  Là ví chỉ mình bạn giữ chìa khoá, sàn không đụng vào được, nhưng mất chìa là mất luôn, nên chép chìa ra giấy cất kỹ.
+ 109  08:24.24  Từ 300 triệu, Minh chuyển về sàn khoảng 30 triệu để giao dịch.
+ 110  08:28.34  270 triệu còn lại Minh tự giữ.
+ 111  08:30.66  Nếu bãi có chuyện, Minh mất cùng lắm một phần mười, chứ không phải cả chì lẫn chài.
+ 112  08:35.68  Tầm này sướng nhất chắc là anh em có người thân ở nước ngoài, nơi anh em có thể uỷ quyền ví để người thân giữ tài sản, mua bán và cash out hộ luôn.
+ 113  08:44.98  Mình thì không có nên chỉ biết ước hihi   (câu chưa hết, đừng dừng Short ở đây)
+ 114  08:47.85  Quay lại câu hỏi đầu video. Gửi 1 tỷ vào bãi này, sàn làm mất sạch, bạn được đền bao nhiêu?
+ 115  08:54.16  Tháng 11, câu trả lời là 500 nghìn.
+ 116  08:56.32  Từ 30/12, câu trả lời là: bạn chứng minh được bao nhiêu, thì được đền bấy nhiêu.
+ 117  09:02.03  Bỏ trần là một bước đúng. Nhưng một sàn muốn người Việt yên tâm gửi tiền thì phải viết ra con số mình dám đền, chứ không chỉ xoá đi con số mình đã lỡ viết.
+ 118  09:11.52  Còn bạn, với hợp đồng này, bạn sẽ để bao nhiêu phần trăm tài sản crypto của mình trên sàn? Viết con số của bạn vào phần bình luận nhé.
+ 119  09:19.32  Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé! Yêu quý các bạn.

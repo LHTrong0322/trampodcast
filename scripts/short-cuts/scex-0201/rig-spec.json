@@ -1,0 +1,4953 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "music_seed": 23,
+ "music_level": 0.6,
+ "duration": 566.47,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 1.24,
+   "kind": "board",
+   "line": "Gửi sàn 1 tỷ,",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.1
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.32,
+     "y": 0.14,
+     "h": 0.08,
+     "t": 0.3
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.32,
+     "y": 0.44,
+     "dur": 0.64,
+     "suffix": " tỷ",
+     "label": "gửi lên sàn",
+     "panel": true,
+     "size": 130,
+     "color": "#1C1A2E",
+     "t": 0.3
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 1.24,
+   "dur": 2.48,
+   "kind": "scene",
+   "line": "bỗng 1 ngày đẹp trời mấy anh hacker ghé thăm,",
+   "set": "assets/kit/sets_wide/scex_server_room_alarm.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/hacker_mask.png",
+     "x": 0.7,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 1.83
+    }
+   ],
+   "push": {
+    "x": 0.7,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 3.72,
+   "dur": 2.62,
+   "kind": "board",
+   "line": "sàn đền bạn đúng 500 nghìn.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 2.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.32,
+     "y": 0.14,
+     "h": 0.08,
+     "t": 4.02
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.32,
+     "y": 0.44,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "sàn đền lại",
+     "panel": true,
+     "size": 110,
+     "color": "#D64545",
+     "t": 4.02
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 6.34,
+   "dur": 1.8,
+   "kind": "board",
+   "line": "Đây không phải truyện cười.",
+   "chars": [
+    {
+     "src": "assets/mascot/facepalm.png",
+     "x": 0.86,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/facepalm_mouth.png",
+     "seed": 3.29
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG PHẢI TRUYỆN CƯỜI",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 70,
+     "color": "#D64545",
+     "t": 6.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 8.14,
+   "dur": 5.0,
+   "kind": "scene",
+   "line": "Đây là công thức bồi thường mà SCEX, sàn crypto hợp pháp đầu tiên của Việt Nam,",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 4.02
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.13,
+     "h": 0.09,
+     "t": 8.44
+    },
+    {
+     "type": "chip",
+     "text": "Sàn crypto hợp pháp đầu tiên",
+     "x": 0.27,
+     "y": 0.3,
+     "size": 44,
+     "t": 10.87
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 13.14,
+   "dur": 2.82,
+   "kind": "board",
+   "line": "tự tay viết vào hợp đồng mở tài khoản hồi tháng 11.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.34,
+     "y": 0.56,
+     "h": 0.66
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.72,
+     "y": 0.14,
+     "h": 0.075,
+     "t": 13.44
+    },
+    {
+     "type": "chip",
+     "text": "Hợp đồng mở tài khoản",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 48,
+     "t": 13.44
+    },
+    {
+     "type": "chip",
+     "text": "Tháng 11",
+     "x": 0.72,
+     "y": 0.44,
+     "size": 48,
+     "t": 14.55
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 15.96,
+   "dur": 6.22,
+   "kind": "board",
+   "line": "Và chỉ còn vài tháng nữa, muốn mua bán crypto hợp pháp, bạn gần như buộc phải gửi tiền vào những sàn như thế.",
+   "props": [
+    {
+     "src": "assets/kit/props/calendar.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Vài tháng nữa",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 52,
+     "t": 16.26
+    },
+    {
+     "type": "chip",
+     "text": "Gần như buộc gửi vào sàn như thế",
+     "x": 0.7,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 40,
+     "t": 19.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 22.18,
+   "dur": 3.82,
+   "kind": "board",
+   "line": "Hết video này, bạn sẽ biết cơ chế bồi thường của những sàn crypto Việt Nam.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.861,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 6.21
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cơ chế bồi thường",
+     "x": 0.36,
+     "y": 0.28,
+     "size": 56,
+     "t": 23.8
+    },
+    {
+     "type": "chip",
+     "text": "của sàn crypto Việt Nam",
+     "x": 0.36,
+     "y": 0.42,
+     "size": 48,
+     "t": 24.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 26.0,
+   "dur": 4.16,
+   "kind": "video",
+   "line": "Chào mừng mọi người đã quay trở lại với Smart Penguin Insights.",
+   "video": "assets/brand/intro-phu-thuy-B-16x9.mp4"
+  },
+  {
+   "start": 30.16,
+   "dur": 3.16,
+   "kind": "scene",
+   "line": "Bạn mở một bãi giữ xe, thu 5 nghìn một lượt.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 7.67
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 5,
+     "x": 0.27,
+     "y": 0.22,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "một lượt gửi xe",
+     "panel": true,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 31.68
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 33.32,
+   "dur": 3.22,
+   "kind": "scene",
+   "line": "Một đêm, trộm dắt mất chiếc SH của khách.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/hacker_mask.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.62,
+     "rig": true,
+     "anim": "up",
+     "seed": 8.4
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_sh_scooter.png",
+     "x": 0.32,
+     "y": 0.64,
+     "h": 0.46
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 36.54,
+   "dur": 2.44,
+   "kind": "board",
+   "line": "Bạn đền khách đúng 5 nghìn, bằng tiền vé.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 9.13
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_parking_ticket.png",
+     "x": 0.32,
+     "y": 0.6,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Đền bằng tiền vé",
+     "x": 0.32,
+     "y": 0.16,
+     "color": "#D64545",
+     "size": 50,
+     "t": 37.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 38.98,
+   "dur": 4.48,
+   "kind": "scene",
+   "line": "Khách chửi, bạn chỉ vào tấm vé: trong đó ghi rõ rồi mà.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 9.86
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trong vé ghi rõ rồi mà",
+     "x": 0.27,
+     "y": 0.2,
+     "size": 50,
+     "t": 41.86
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 43.46,
+   "dur": 2.2,
+   "kind": "board",
+   "line": "Nghe vô lý đúng không?",
+   "chars": [
+    {
+     "src": "assets/mascot/shrug.png",
+     "x": 0.83,
+     "y": 0.985,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/shrug_mouth.png",
+     "seed": 10.59
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "VÔ LÝ",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 110,
+     "color": "#D64545",
+     "t": 43.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 45.66,
+   "dur": 5.72,
+   "kind": "scene",
+   "line": "Nhưng đó gần như chính là điều khoản bồi thường trong hợp đồng SCEX, sàn crypto đầu tiên được cấp phép.",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 11.32
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 48.2
+    },
+    {
+     "type": "chip",
+     "text": "Hợp đồng SCEX",
+     "x": 0.27,
+     "y": 0.24,
+     "size": 50,
+     "t": 48.2
+    },
+    {
+     "type": "chip",
+     "text": "Sàn đầu tiên được cấp phép",
+     "x": 0.27,
+     "y": 0.36,
+     "size": 44,
+     "t": 49.33
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 51.38,
+   "dur": 7.58,
+   "kind": "board",
+   "line": "Sàn chỉ đền tối đa bằng số thấp hơn giữa hai con số: số dư tài sản của bạn, và tổng phí bạn đã trả cho sàn trong tháng liền trước.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.2,
+     "y": 0.62,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.2,
+     "y": 0.14,
+     "h": 0.075,
+     "t": 51.68
+    },
+    {
+     "type": "chip",
+     "text": "Số dư tài sản của bạn",
+     "x": 0.62,
+     "y": 0.26,
+     "size": 46,
+     "t": 54.48
+    },
+    {
+     "type": "chip",
+     "text": "Phí trả cho sàn tháng trước",
+     "x": 0.62,
+     "y": 0.4,
+     "size": 46,
+     "t": 56.28
+    },
+    {
+     "type": "stamp",
+     "text": "LẤY SỐ THẤP HƠN",
+     "x": 0.62,
+     "y": 0.6,
+     "size": 56,
+     "color": "#D64545",
+     "t": 51.68
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 58.96,
+   "dur": 4.66,
+   "kind": "board",
+   "line": "Ví dụ: Bạn có 1 tỷ trên sàn, tháng trước trả 500 nghìn tiền phí.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.78,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 12.78
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.56,
+     "y": 0.12,
+     "h": 0.065,
+     "t": 59.26
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.32,
+     "y": 0.24,
+     "dur": 1.2,
+     "suffix": " tỷ",
+     "label": "trên sàn",
+     "panel": true,
+     "size": 90,
+     "color": "#1C1A2E",
+     "t": 59.26
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.32,
+     "y": 0.56,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "phí tháng trước",
+     "panel": true,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 62.02
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 63.62,
+   "dur": 1.46,
+   "kind": "board",
+   "line": "Số thấp hơn là 500 nghìn.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.861,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 13.51
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "500 NGHÌN",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 100,
+     "color": "#D64545",
+     "t": 63.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 65.08,
+   "dur": 3.76,
+   "kind": "scene",
+   "line": "Sàn làm mất 1 tỷ, đền tối đa 500 nghìn.",
+   "set": "assets/kit/sets_wide/scex_server_room_alarm.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 14.24
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.5,
+     "y": 0.1,
+     "h": 0.065,
+     "t": 65.38
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.27,
+     "y": 0.22,
+     "dur": 1.2,
+     "prefix": "-",
+     "suffix": " tỷ",
+     "label": "sàn làm mất",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 65.38
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.27,
+     "y": 0.54,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "sàn đền",
+     "panel": true,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 66.8
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 68.84,
+   "dur": 2.74,
+   "kind": "board",
+   "line": "Đúng 0,05% số tiền của bạn.",
+   "chars": [
+    {
+     "src": "assets/mascot/shock.png",
+     "x": 0.87,
+     "y": 0.975,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 14.97
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "0,05%",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 150,
+     "color": "#D64545",
+     "t": 69.14
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 71.58,
+   "dur": 4.0,
+   "kind": "scene",
+   "line": "Vậy là mất nguyên chiếc xe SH, chỉ được trả lại mấy đồng lẻ hả anh?",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.954,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 15.7
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mất chiếc SH, được trả mấy đồng lẻ?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 48,
+     "t": 71.88
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 75.58,
+   "dur": 5.02,
+   "kind": "scene",
+   "line": "Đúng rồi, mà em bắt buộc chỉ được gửi xe ở đấy. Gửi chỗ khác là bị sờ gáy ngay.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 16.43
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bắt buộc gửi ở đây",
+     "x": 0.27,
+     "y": 0.18,
+     "size": 50,
+     "t": 75.88
+    },
+    {
+     "type": "chip",
+     "text": "Gửi chỗ khác là bị sờ gáy",
+     "x": 0.27,
+     "y": 0.32,
+     "color": "#D64545",
+     "size": 46,
+     "t": 79.0
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 80.6,
+   "dur": 1.16,
+   "kind": "board",
+   "line": "Còn tệ hơn nữa.",
+   "chars": [
+    {
+     "src": "assets/mascot/warn.png",
+     "x": 0.841,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 17.16
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "TỆ HƠN NỮA",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 100,
+     "color": "#D64545",
+     "t": 80.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 81.76,
+   "dur": 3.76,
+   "kind": "board",
+   "line": "Công thức này phạt nặng nhất đúng nhóm người hiền lành nhất: các holders.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_piggy_teal.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 17.89
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Người hiền lành nhất",
+     "x": 0.32,
+     "y": 0.26,
+     "size": 50,
+     "t": 83.78
+    },
+    {
+     "type": "chip",
+     "text": "Holders",
+     "x": 0.32,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 64,
+     "t": 83.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 85.52,
+   "dur": 3.4,
+   "kind": "board",
+   "line": "Tháng trước bạn không đặt lệnh nào, phí bạn trả bằng 0.",
+   "props": [
+    {
+     "src": "assets/kit/props/calendar.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không đặt lệnh nào",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 50,
+     "t": 85.82
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 0,
+     "x": 0.7,
+     "y": 0.52,
+     "dur": 1.2,
+     "suffix": " đồng",
+     "label": "phí tháng trước",
+     "panel": true,
+     "size": 80,
+     "color": "#D64545",
+     "t": 87.32
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 88.92,
+   "dur": 4.2,
+   "kind": "board",
+   "line": "Số thấp hơn giữa 1 tỷ và 0 là bao nhiêu? Là 0.",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 19.35
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "1 tỷ hay 0?",
+     "x": 0.36,
+     "y": 0.24,
+     "size": 60,
+     "t": 89.22
+    },
+    {
+     "type": "stamp",
+     "text": "0",
+     "x": 0.36,
+     "y": 0.5,
+     "size": 170,
+     "color": "#D64545",
+     "t": 91.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 93.12,
+   "dur": 5.24,
+   "kind": "board",
+   "line": "Giữ coin càng lâu, càng ít giao dịch, thì lúc sàn bị hack, bạn càng được đền ít.",
+   "props": [
+    {
+     "src": "assets/kit/props/hourglass.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Giữ càng lâu, ít giao dịch",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 44,
+     "t": 94.78
+    },
+    {
+     "type": "chip",
+     "text": "Bị hack: đền càng ít",
+     "x": 0.7,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 48,
+     "t": 96.76
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 98.36,
+   "dur": 0.92,
+   "kind": "board",
+   "line": "Chưa hết.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.861,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 20.81
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "CHƯA HẾT",
+     "x": 0.38,
+     "y": 0.38,
+     "size": 110,
+     "color": "#1C1A2E",
+     "t": 98.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 99.28,
+   "dur": 7.96,
+   "kind": "board",
+   "line": "Bản tháng 11 chỉ nhận đền khi sàn bất cẩn nghiêm trọng, cố ý làm sai, gian lận, hoặc vi phạm nghiêm trọng và kéo dài.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.2,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bất cẩn nghiêm trọng",
+     "x": 0.62,
+     "y": 0.2,
+     "size": 44,
+     "t": 101.68
+    },
+    {
+     "type": "chip",
+     "text": "Cố ý làm sai",
+     "x": 0.62,
+     "y": 0.32,
+     "size": 44,
+     "t": 103.0
+    },
+    {
+     "type": "chip",
+     "text": "Gian lận",
+     "x": 0.62,
+     "y": 0.44,
+     "size": 44,
+     "t": 104.28
+    },
+    {
+     "type": "chip",
+     "text": "Vi phạm nghiêm trọng, kéo dài",
+     "x": 0.62,
+     "y": 0.56,
+     "size": 42,
+     "t": 105.12
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 107.24,
+   "dur": 4.18,
+   "kind": "board",
+   "line": "Sàn chỉ sơ suất bình thường thôi, thì bạn nhận đúng cái nịt.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_rubber_band.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.44
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Sơ suất bình thường",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 48,
+     "t": 107.54
+    },
+    {
+     "type": "stamp",
+     "text": "ĐÚNG CÁI NỊT",
+     "x": 0.7,
+     "y": 0.5,
+     "size": 64,
+     "color": "#D64545",
+     "t": 109.7
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 111.42,
+   "dur": 3.88,
+   "kind": "board",
+   "line": "Bạn có thể nghĩ: sàn nào chẳng viết hợp đồng có lợi cho mình, tránh ra là xong.",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 23.0
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Sàn nào chẳng viết có lợi cho mình",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 42,
+     "t": 111.72
+    },
+    {
+     "type": "chip",
+     "text": "Tránh ra là xong?",
+     "x": 0.36,
+     "y": 0.4,
+     "size": 52,
+     "t": 113.7
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 115.3,
+   "dur": 3.18,
+   "kind": "scene",
+   "line": "Nhưng lần này, bạn sẽ khó mà tránh ra được.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 23.73
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÓ MÀ TRÁNH",
+     "x": 0.28,
+     "y": 0.24,
+     "size": 64,
+     "color": "#D64545",
+     "t": 115.6
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 118.48,
+   "dur": 4.1,
+   "kind": "board",
+   "line": "Ngày 24/6/2027 là hạn chót.",
+   "props": [
+    {
+     "src": "assets/kit/props/calendar.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "24/6/2027",
+     "x": 0.7,
+     "y": 0.3,
+     "size": 90,
+     "color": "#D64545",
+     "t": 118.78
+    },
+    {
+     "type": "chip",
+     "text": "Hạn chót",
+     "x": 0.7,
+     "y": 0.5,
+     "size": 56,
+     "t": 118.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 122.58,
+   "dur": 5.2,
+   "kind": "board",
+   "line": "Từ ngày đó, người Việt mua bán crypto ngoài sàn được Bộ Tài chính cấp phép là có thể bị phạt.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_trump_banned_phone.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ngoài sàn Bộ Tài chính cấp phép",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 40,
+     "t": 125.12
+    },
+    {
+     "type": "chip",
+     "text": "Có thể bị phạt",
+     "x": 0.7,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 52,
+     "t": 126.18
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 127.78,
+   "dur": 6.82,
+   "kind": "scene",
+   "line": "Sàn được cấp phép đầu tiên chính là SCEX, nhận giấy phép số 01 hôm 24/12, vốn điều lệ 10.000 tỷ đồng.",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 25.92
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 128.08
+    },
+    {
+     "type": "chip",
+     "text": "Giấy phép số 01, ngày 24/12",
+     "x": 0.27,
+     "y": 0.24,
+     "size": 42,
+     "t": 130.99
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10000,
+     "x": 0.27,
+     "y": 0.48,
+     "dur": 1.2,
+     "suffix": " tỷ đồng",
+     "label": "vốn điều lệ",
+     "panel": true,
+     "size": 66,
+     "color": "#1C1A2E",
+     "t": 132.82
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 134.6,
+   "dur": 8.71,
+   "kind": "scene",
+   "line": "Nói theo kiểu bãi xe: cả thành phố sắp cấm đậu xe ngoài đường, và bãi đầu tiên được mở lại là bãi in tấm vé \"mất xe đền 5 nghìn\".",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 26.65
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Cả thành phố cấm đậu ngoài đường",
+     "x": 0.28,
+     "y": 0.16,
+     "size": 40,
+     "t": 137.08
+    },
+    {
+     "type": "chip",
+     "text": "Bãi đầu tiên: mất xe đền 5 nghìn",
+     "x": 0.28,
+     "y": 0.3,
+     "color": "#D64545",
+     "size": 40,
+     "t": 141.0
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 143.31,
+   "dur": 5.19,
+   "kind": "scene",
+   "line": "Minh là một ví dụ. 28 tuổi, nhân viên văn phòng ở Hà Nội, lương 15 triệu.",
+   "set": "assets/kit/sets_wide/set_vn_young_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_piggy_teal.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 27.38
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Minh, 28 tuổi",
+     "x": 0.27,
+     "y": 0.16,
+     "size": 50,
+     "t": 145.18
+    },
+    {
+     "type": "chip",
+     "text": "Nhân viên văn phòng, Hà Nội",
+     "x": 0.28,
+     "y": 0.29,
+     "size": 42,
+     "t": 146.88
+    },
+    {
+     "type": "chip",
+     "text": "Lương 15 triệu",
+     "x": 0.27,
+     "y": 0.42,
+     "size": 50,
+     "t": 146.9
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 148.5,
+   "dur": 5.76,
+   "kind": "board",
+   "line": "4 năm nay, mỗi tháng Minh trích 3 đến 5 triệu mua Bitcoin và Ethereum, giờ được khoảng 300 triệu,",
+   "props": [
+    {
+     "src": "assets/kit/props/btc_coin.png",
+     "x": 0.2,
+     "y": 0.4,
+     "h": 0.26
+    },
+    {
+     "src": "assets/kit/props/eth_coin.png",
+     "x": 0.2,
+     "y": 0.72,
+     "h": 0.26
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "3 đến 5 triệu mỗi tháng",
+     "x": 0.6,
+     "y": 0.24,
+     "size": 48,
+     "t": 148.8
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 300,
+     "x": 0.6,
+     "y": 0.52,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "sau 4 năm",
+     "panel": true,
+     "size": 90,
+     "color": "#2E9D5B",
+     "t": 152.66
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 154.26,
+   "dur": 2.3,
+   "kind": "board",
+   "line": "đang nằm trên sàn nước ngoài.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 28.84
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Đang trên sàn nước ngoài",
+     "x": 0.32,
+     "y": 0.3,
+     "size": 50,
+     "t": 154.56
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 156.56,
+   "dur": 3.3,
+   "kind": "board",
+   "line": "Tháng 6, Minh phải quyết định: chuyển về đâu.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 29.57
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tháng 6",
+     "x": 0.32,
+     "y": 0.24,
+     "size": 56,
+     "t": 156.86
+    },
+    {
+     "type": "chip",
+     "text": "Chuyển về đâu?",
+     "x": 0.32,
+     "y": 0.4,
+     "color": "#D64545",
+     "size": 60,
+     "t": 158.26
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 159.86,
+   "dur": 11.52,
+   "kind": "board",
+   "line": "Điều trớ trêu là chính luật chơi nhà nước đặt ra cho sàn đã ghi rõ: sàn phải giải quyết và bồi thường thiệt hại khi nhà đầu tư mất tiền, mất tài sản mã hoá do hệ thống bảo mật mất an toàn, bị xâm nhập, bị lừa đảo.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.2,
+     "y": 0.34,
+     "h": 0.22
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Luật: sàn phải bồi thường",
+     "x": 0.62,
+     "y": 0.2,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 164.96
+    },
+    {
+     "type": "chip",
+     "text": "Bảo mật mất an toàn",
+     "x": 0.62,
+     "y": 0.34,
+     "size": 44,
+     "t": 168.84
+    },
+    {
+     "type": "chip",
+     "text": "Bị xâm nhập",
+     "x": 0.62,
+     "y": 0.46,
+     "size": 44,
+     "t": 169.78
+    },
+    {
+     "type": "chip",
+     "text": "Bị lừa đảo",
+     "x": 0.62,
+     "y": 0.58,
+     "size": 44,
+     "t": 169.78
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 171.38,
+   "dur": 5.08,
+   "kind": "board",
+   "line": "Luật bảo phải đền. Hợp đồng của sàn đầu tiên lại bảo đền bằng tiền phí giao dịch.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_flag_vietnam.png",
+     "x": 0.2,
+     "y": 0.3,
+     "h": 0.2
+    },
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.2,
+     "y": 0.7,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Luật: phải đền",
+     "x": 0.6,
+     "y": 0.3,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 171.68
+    },
+    {
+     "type": "chip",
+     "text": "Hợp đồng: đền bằng tiền phí",
+     "x": 0.6,
+     "y": 0.48,
+     "color": "#D64545",
+     "size": 46,
+     "t": 172.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 176.46,
+   "dur": 5.28,
+   "kind": "board",
+   "line": "Rồi ngày 30/12, SCEX sửa hợp đồng. Câu hỏi là: sửa tới đâu?",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.72,
+     "y": 0.14,
+     "h": 0.075,
+     "t": 176.76
+    },
+    {
+     "type": "stamp",
+     "text": "30/12",
+     "x": 0.72,
+     "y": 0.34,
+     "size": 100,
+     "color": "#1C1A2E",
+     "t": 176.76
+    },
+    {
+     "type": "chip",
+     "text": "Sửa tới đâu?",
+     "x": 0.72,
+     "y": 0.56,
+     "size": 56,
+     "t": 180.14
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 181.74,
+   "dur": 5.12,
+   "kind": "scene",
+   "line": "SCEX bỏ trần bồi thường ngày 30/12, và đó là tin tốt thật.",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 32.49
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 182.04
+    },
+    {
+     "type": "stamp",
+     "text": "BỎ TRẦN",
+     "x": 0.27,
+     "y": 0.3,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 182.04
+    },
+    {
+     "type": "chip",
+     "text": "Tin tốt thật",
+     "x": 0.27,
+     "y": 0.48,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 185.26
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 186.86,
+   "dur": 5.66,
+   "kind": "board",
+   "line": "Công thức \"đền bằng phí tháng trước\" bị xoá. Giới hạn \"chỉ đền khi bất cẩn nghiêm trọng\" cũng bị xoá.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.2,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Xoá: đền bằng phí tháng trước",
+     "x": 0.62,
+     "y": 0.3,
+     "size": 44,
+     "t": 187.16
+    },
+    {
+     "type": "chip",
+     "text": "Xoá: chỉ đền khi bất cẩn nặng",
+     "x": 0.62,
+     "y": 0.46,
+     "size": 44,
+     "t": 189.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 192.52,
+   "dur": 8.82,
+   "kind": "board",
+   "line": "Bản mới ghi: sàn bồi thường thiệt hại trực tiếp, thực tế và chứng minh được khi sàn vi phạm, mức đền theo quy định pháp luật hoặc theo thoả thuận.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.2,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Thiệt hại trực tiếp, thực tế",
+     "x": 0.62,
+     "y": 0.24,
+     "size": 44,
+     "t": 194.48
+    },
+    {
+     "type": "chip",
+     "text": "Chứng minh được",
+     "x": 0.62,
+     "y": 0.38,
+     "size": 46,
+     "t": 196.42
+    },
+    {
+     "type": "chip",
+     "text": "Theo pháp luật hoặc thoả thuận",
+     "x": 0.62,
+     "y": 0.52,
+     "size": 42,
+     "t": 198.82
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 201.34,
+   "dur": 3.5,
+   "kind": "board",
+   "line": "Hồ sơ hợp lệ thì tối đa 30 ngày làm việc phải trả.",
+   "props": [
+    {
+     "src": "assets/kit/props/hourglass.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 30,
+     "x": 0.7,
+     "y": 0.38,
+     "dur": 1.2,
+     "suffix": " ngày",
+     "label": "ngày làm việc",
+     "panel": true,
+     "size": 100,
+     "color": "#1C1A2E",
+     "t": 201.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 204.84,
+   "dur": 0.72,
+   "kind": "board",
+   "line": "Nghe đẹp.",
+   "chars": [
+    {
+     "src": "assets/mascot/happy.png",
+     "x": 0.854,
+     "y": 0.968,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 35.41
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nghe đẹp",
+     "x": 0.38,
+     "y": 0.36,
+     "color": "#2E9D5B",
+     "size": 70,
+     "t": 205.14
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 205.56,
+   "dur": 6.0,
+   "kind": "board",
+   "line": "Nhưng đọc kỹ thì cái trần 500 nghìn bị gỡ đi, mà không có con số nào được treo lên thay.",
+   "props": [
+    {
+     "src": "assets/kit/props/magnifier.png",
+     "x": 0.26,
+     "y": 0.54,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trần 500 nghìn: gỡ",
+     "x": 0.66,
+     "y": 0.28,
+     "size": 50,
+     "t": 205.86
+    },
+    {
+     "type": "stamp",
+     "text": "KHÔNG CÓ SỐ THAY",
+     "x": 0.66,
+     "y": 0.48,
+     "size": 60,
+     "color": "#D64545",
+     "t": 209.42
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 211.56,
+   "dur": 4.52,
+   "kind": "board",
+   "line": "Không có quỹ dự phòng, không có cam kết đền 100%, không có mức tối thiểu.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_empty_safe.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Không quỹ dự phòng",
+     "x": 0.66,
+     "y": 0.24,
+     "size": 48,
+     "t": 211.86
+    },
+    {
+     "type": "chip",
+     "text": "Không cam kết đền 100%",
+     "x": 0.66,
+     "y": 0.38,
+     "size": 46,
+     "t": 213.26
+    },
+    {
+     "type": "chip",
+     "text": "Không mức tối thiểu",
+     "x": 0.66,
+     "y": 0.52,
+     "size": 48,
+     "t": 214.48
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 216.08,
+   "dur": 3.44,
+   "kind": "board",
+   "line": "Chỉ có một câu: theo pháp luật hoặc theo thoả thuận.",
+   "chars": [
+    {
+     "src": "assets/mascot/shrug.png",
+     "x": 0.83,
+     "y": 0.985,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/shrug_mouth.png",
+     "seed": 37.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Theo pháp luật hoặc theo thoả thuận",
+     "x": 0.36,
+     "y": 0.34,
+     "size": 44,
+     "t": 217.58
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 219.52,
+   "dur": 6.18,
+   "kind": "board",
+   "line": "Bản mới còn loại trừ hẳn một nhóm thiệt hại: mất lợi nhuận, mất cơ hội đầu tư, thiệt hại gián tiếp.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.2,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mất tiền lời",
+     "x": 0.62,
+     "y": 0.26,
+     "color": "#D64545",
+     "size": 50,
+     "t": 222.32
+    },
+    {
+     "type": "chip",
+     "text": "Mất cơ hội đầu tư",
+     "x": 0.62,
+     "y": 0.4,
+     "color": "#D64545",
+     "size": 50,
+     "t": 223.16
+    },
+    {
+     "type": "chip",
+     "text": "Thiệt hại gián tiếp",
+     "x": 0.62,
+     "y": 0.54,
+     "color": "#D64545",
+     "size": 50,
+     "t": 224.1
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 225.7,
+   "dur": 2.16,
+   "kind": "board",
+   "line": "Ví dụ đời thường: Bitcoin đang chạy,",
+   "props": [
+    {
+     "src": "assets/kit/props/btc_coin.png",
+     "x": 0.3,
+     "y": 0.5,
+     "h": 0.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bitcoin đang chạy",
+     "x": 0.7,
+     "y": 0.36,
+     "color": "#2E9D5B",
+     "size": 54,
+     "t": 226.0
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 227.86,
+   "dur": 2.78,
+   "kind": "board",
+   "line": "Minh muốn chốt lời thì app đứng hình 2 tiếng,",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 39.79
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Muốn chốt lời",
+     "x": 0.32,
+     "y": 0.2,
+     "size": 50,
+     "t": 228.16
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2,
+     "x": 0.32,
+     "y": 0.44,
+     "dur": 1.09,
+     "suffix": " tiếng",
+     "label": "app đứng hình",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 229.25
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 230.64,
+   "dur": 2.82,
+   "kind": "board",
+   "line": "lúc vào lại được thì giá đã rơi 10%.",
+   "props": [
+    {
+     "src": "assets/kit/props/phone_down.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10,
+     "x": 0.7,
+     "y": 0.38,
+     "dur": 1.2,
+     "prefix": "-",
+     "suffix": "%",
+     "label": "giá đã rơi",
+     "panel": true,
+     "size": 110,
+     "color": "#D64545",
+     "t": 230.94
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 233.46,
+   "dur": 3.74,
+   "kind": "board",
+   "line": "Khoản lời bốc hơi đó là mất cơ hội. Sàn không đền.",
+   "chars": [
+    {
+     "src": "assets/mascot/sad.png",
+     "x": 0.87,
+     "y": 0.968,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/sad_mouth.png",
+     "seed": 41.25
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mất cơ hội",
+     "x": 0.38,
+     "y": 0.26,
+     "size": 56,
+     "t": 233.76
+    },
+    {
+     "type": "stamp",
+     "text": "SÀN KHÔNG ĐỀN",
+     "x": 0.38,
+     "y": 0.46,
+     "size": 70,
+     "color": "#D64545",
+     "t": 235.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 237.2,
+   "dur": 4.0,
+   "kind": "scene",
+   "line": "Vậy bỏ trần rồi thì mất bao nhiêu được đền bấy nhiêu hả anh?",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.954,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 41.98
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Mất bao nhiêu được đền bấy nhiêu?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 48,
+     "t": 237.5
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 241.2,
+   "dur": 4.52,
+   "kind": "board",
+   "line": "Không. Bỏ trần chỉ có nghĩa là tấm vé không còn in sẵn con số 5 nghìn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_parking_ticket.png",
+     "x": 0.3,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG",
+     "x": 0.7,
+     "y": 0.26,
+     "size": 80,
+     "color": "#D64545",
+     "t": 241.5
+    },
+    {
+     "type": "chip",
+     "text": "Vé không in sẵn 5 nghìn nữa",
+     "x": 0.7,
+     "y": 0.46,
+     "size": 44,
+     "t": 244.1
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 245.72,
+   "dur": 4.08,
+   "kind": "board",
+   "line": "Còn được đền bao nhiêu thì vẫn là ẩn số.",
+   "props": [
+    {
+     "src": "assets/kit/props/question.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "ẨN SỐ",
+     "x": 0.7,
+     "y": 0.38,
+     "size": 110,
+     "color": "#D64545",
+     "t": 246.02
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 249.8,
+   "dur": 4.26,
+   "kind": "board",
+   "line": "Muốn được đền, bạn phải tự chứng minh thiệt hại và tự chứng minh sàn có lỗi.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 44.17
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tự chứng minh thiệt hại",
+     "x": 0.32,
+     "y": 0.26,
+     "size": 48,
+     "t": 250.1
+    },
+    {
+     "type": "chip",
+     "text": "Tự chứng minh sàn có lỗi",
+     "x": 0.32,
+     "y": 0.4,
+     "color": "#D64545",
+     "size": 48,
+     "t": 252.46
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 254.06,
+   "dur": 6.52,
+   "kind": "board",
+   "line": "Bản mới bắt khách khiếu nại và nộp chứng cứ trong \"thời hạn hợp lý\" kể từ khi phát hiện sự việc.",
+   "props": [
+    {
+     "src": "assets/kit/props/hourglass.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Khiếu nại, nộp chứng cứ",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 48,
+     "t": 254.36
+    },
+    {
+     "type": "chip",
+     "text": "Trong thời hạn hợp lý",
+     "x": 0.7,
+     "y": 0.42,
+     "size": 48,
+     "t": 257.14
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 260.58,
+   "dur": 4.53,
+   "kind": "board",
+   "line": "Hợp lý là 7 ngày hay 30 ngày? Hợp đồng không ghi con số nào.",
+   "props": [
+    {
+     "src": "assets/kit/props/calendar.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "7 ngày?",
+     "x": 0.62,
+     "y": 0.26,
+     "size": 56,
+     "t": 260.88
+    },
+    {
+     "type": "chip",
+     "text": "30 ngày?",
+     "x": 0.8,
+     "y": 0.26,
+     "size": 56,
+     "t": 261.78
+    },
+    {
+     "type": "stamp",
+     "text": "KHÔNG GHI SỐ",
+     "x": 0.7,
+     "y": 0.48,
+     "size": 66,
+     "color": "#D64545",
+     "t": 263.51
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 265.11,
+   "dur": 7.19,
+   "kind": "scene",
+   "line": "Sàn thì được quyền tự điều tra, tự yêu cầu giấy tờ, và chỉ đền khi đủ căn cứ xác định lỗi thuộc về sàn.",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 46.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 265.41
+    },
+    {
+     "type": "chip",
+     "text": "Tự điều tra",
+     "x": 0.27,
+     "y": 0.25,
+     "size": 50,
+     "t": 265.41
+    },
+    {
+     "type": "chip",
+     "text": "Tự đòi giấy tờ",
+     "x": 0.27,
+     "y": 0.37,
+     "size": 50,
+     "t": 267.32
+    },
+    {
+     "type": "chip",
+     "text": "Đủ căn cứ mới đền",
+     "x": 0.27,
+     "y": 0.49,
+     "color": "#D64545",
+     "size": 50,
+     "t": 269.54
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 272.3,
+   "dur": 1.72,
+   "kind": "scene",
+   "line": "Thử nghĩ tới lúc Minh mất tiền.",
+   "set": "assets/kit/sets_wide/set_vn_young_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 47.09
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 274.02,
+   "dur": 7.2,
+   "kind": "scene",
+   "line": "Nhật ký hệ thống, lịch sử đăng nhập, dấu vết kẻ gian, tất cả nằm trong máy chủ của sàn, không nằm trong điện thoại của Minh.",
+   "set": "assets/kit/sets_wide/scex_server_room_alarm.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nhật ký hệ thống",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 48,
+     "t": 274.32
+    },
+    {
+     "type": "chip",
+     "text": "Lịch sử đăng nhập",
+     "x": 0.24,
+     "y": 0.32,
+     "size": 48,
+     "t": 275.32
+    },
+    {
+     "type": "chip",
+     "text": "Dấu vết kẻ gian",
+     "x": 0.24,
+     "y": 0.44,
+     "size": 48,
+     "t": 276.3
+    },
+    {
+     "type": "chip",
+     "text": "Nằm trong máy chủ của sàn",
+     "x": 0.26,
+     "y": 0.58,
+     "color": "#D64545",
+     "size": 44,
+     "t": 278.04
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 281.22,
+   "dur": 6.3,
+   "kind": "board",
+   "line": "Người giữ bằng chứng là sàn. Người chấm bằng chứng cũng là sàn. Người phải chứng minh lại là Minh.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.22,
+     "y": 0.97,
+     "h": 0.54,
+     "rig": true,
+     "anim": "up",
+     "seed": 48.55
+    },
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.8,
+     "y": 0.97,
+     "h": 0.54,
+     "rig": true,
+     "anim": "up",
+     "seed": 48.55
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.22,
+     "y": 0.2,
+     "h": 0.065,
+     "t": 281.52
+    },
+    {
+     "type": "chip",
+     "text": "Giữ bằng chứng: sàn",
+     "x": 0.51,
+     "y": 0.12,
+     "size": 40,
+     "t": 281.52
+    },
+    {
+     "type": "chip",
+     "text": "Chấm bằng chứng: sàn",
+     "x": 0.51,
+     "y": 0.22,
+     "size": 40,
+     "t": 283.24
+    },
+    {
+     "type": "chip",
+     "text": "Phải chứng minh: Minh",
+     "x": 0.51,
+     "y": 0.32,
+     "color": "#D64545",
+     "size": 40,
+     "t": 285.2
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 287.52,
+   "dur": 3.82,
+   "kind": "board",
+   "line": "Lúc thu phí, sàn thu tự động từng lệnh, không cần ai chứng minh gì.",
+   "props": [
+    {
+     "src": "assets/kit/props/coin_fee_big.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.66
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Thu phí: tự động từng lệnh",
+     "x": 0.7,
+     "y": 0.36,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 287.82
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 291.34,
+   "dur": 2.4,
+   "kind": "board",
+   "line": "Lúc mất tiền, khách phải tự đi làm thám tử.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 50.01
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/magnifier.png",
+     "x": 0.5,
+     "y": 0.6,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "TỰ LÀM THÁM TỬ",
+     "x": 0.3,
+     "y": 0.26,
+     "size": 60,
+     "color": "#D64545",
+     "t": 291.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 293.74,
+   "dur": 7.82,
+   "kind": "board",
+   "line": "Nhưng tự chứng minh còn là may. Có một kiểu mất tiền mà hợp đồng gần như khép cửa luôn, và đó lại là kiểu đáng sợ nhất.",
+   "chars": [
+    {
+     "src": "assets/mascot/warn.png",
+     "x": 0.841,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 50.74
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tự chứng minh còn là may",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 48,
+     "t": 294.04
+    },
+    {
+     "type": "chip",
+     "text": "Kiểu mất tiền đáng sợ nhất",
+     "x": 0.36,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 48,
+     "t": 299.96
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 301.56,
+   "dur": 3.68,
+   "kind": "scene",
+   "line": "Với sàn crypto, nỗi sợ số một là bị hack.",
+   "set": "assets/kit/sets_wide/scex_server_room_alarm.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/hacker_mask.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 51.47
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "NỖI SỢ SỐ 1",
+     "x": 0.27,
+     "y": 0.22,
+     "size": 70,
+     "color": "#D64545",
+     "t": 301.86
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 305.24,
+   "dur": 7.23,
+   "kind": "board",
+   "line": "Vậy mà trong danh sách điều khoản, có điều miễn trách nhiệm cho sự cố ngoài khả năng kiểm soát, trong đó có tấn công mạng.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.2,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Miễn trách nhiệm",
+     "x": 0.62,
+     "y": 0.24,
+     "size": 48,
+     "t": 307.42
+    },
+    {
+     "type": "chip",
+     "text": "Ngoài khả năng kiểm soát",
+     "x": 0.62,
+     "y": 0.38,
+     "size": 46,
+     "t": 308.98
+    },
+    {
+     "type": "chip",
+     "text": "Có cả tấn công mạng",
+     "x": 0.62,
+     "y": 0.52,
+     "color": "#D64545",
+     "size": 48,
+     "t": 310.87
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 312.47,
+   "dur": 5.77,
+   "kind": "scene",
+   "line": "Trộm cạy khoá vào bãi xe, bảo vệ thì bảo: cái này ngoài khả năng kiểm soát.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 52.93
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trộm cạy khoá vào bãi",
+     "x": 0.27,
+     "y": 0.16,
+     "size": 46,
+     "t": 312.77
+    },
+    {
+     "type": "chip",
+     "text": "Bảo vệ: ngoài khả năng kiểm soát",
+     "x": 0.29,
+     "y": 0.3,
+     "color": "#D64545",
+     "size": 40,
+     "t": 315.16
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 318.24,
+   "dur": 8.76,
+   "kind": "scene",
+   "line": "Chính phần cảnh báo rủi ro của SCEX cũng nói thẳng: sàn có bảo mật, có tách ví nóng ví lạnh, nhưng các biện pháp này không loại trừ hoàn toàn nguy cơ mất tài sản.",
+   "set": "assets/kit/sets_wide/scex_server_room_alarm.jpg",
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.26,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 318.54
+    },
+    {
+     "type": "chip",
+     "text": "Có bảo mật, ví nóng ví lạnh",
+     "x": 0.26,
+     "y": 0.25,
+     "size": 44,
+     "t": 322.49
+    },
+    {
+     "type": "chip",
+     "text": "Không loại trừ hoàn toàn",
+     "x": 0.26,
+     "y": 0.38,
+     "color": "#D64545",
+     "size": 46,
+     "t": 324.38
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 327.0,
+   "dur": 6.12,
+   "kind": "board",
+   "line": "Giao dịch phát sinh do lỗi hệ thống còn có thể bị huỷ hoặc điều chỉnh, kể cả khi màn hình đã báo khớp lệnh.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_vn_smartphone.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lệnh có thể bị huỷ, điều chỉnh",
+     "x": 0.66,
+     "y": 0.28,
+     "color": "#D64545",
+     "size": 42,
+     "t": 329.14
+    },
+    {
+     "type": "chip",
+     "text": "Dù màn hình đã báo khớp",
+     "x": 0.66,
+     "y": 0.44,
+     "size": 44,
+     "t": 331.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 333.12,
+   "dur": 8.4,
+   "kind": "board",
+   "line": "So với một vụ có thật: tháng 2/2025, Bybit, một sàn nước ngoài, bị hack 1,5 tỷ đô, vụ hack crypto lớn nhất lịch sử.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 55.12
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/BYBIT.png",
+     "x": 0.36,
+     "y": 0.13,
+     "h": 0.08,
+     "t": 333.42
+    },
+    {
+     "type": "chip",
+     "text": "Tháng 2/2025",
+     "x": 0.36,
+     "y": 0.29,
+     "size": 52,
+     "t": 334.51
+    },
+    {
+     "type": "stamp",
+     "text": "BỊ HACK 1,5 TỶ ĐÔ",
+     "x": 0.36,
+     "y": 0.46,
+     "size": 66,
+     "color": "#D64545",
+     "t": 338.18
+    },
+    {
+     "type": "chip",
+     "text": "Vụ hack crypto lớn nhất lịch sử",
+     "x": 0.36,
+     "y": 0.62,
+     "size": 42,
+     "t": 339.92
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 341.52,
+   "dur": 5.7,
+   "kind": "board",
+   "line": "Chưa tới 3 ngày sau, sàn tuyên bố đã bù đủ 100% tài sản khách, rút tiền bình thường.",
+   "props": [
+    {
+     "src": "assets/kit/props/shield.png",
+     "x": 0.28,
+     "y": 0.54,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/BYBIT.png",
+     "x": 0.7,
+     "y": 0.12,
+     "h": 0.07,
+     "t": 341.82
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 3,
+     "x": 0.7,
+     "y": 0.34,
+     "dur": 1.2,
+     "suffix": " ngày",
+     "label": "bù lại cho khách",
+     "panel": true,
+     "size": 80,
+     "t": 341.82
+    },
+    {
+     "type": "stamp",
+     "text": "100%",
+     "x": 0.7,
+     "y": 0.62,
+     "size": 90,
+     "color": "#2E9D5B",
+     "t": 344.26
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 347.22,
+   "dur": 4.19,
+   "kind": "board",
+   "line": "Không ai bắt Bybit làm vậy. Họ làm vì nếu không làm, sàn chết.",
+   "chars": [
+    {
+     "src": "assets/mascot/point.png",
+     "x": 0.861,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/point_mouth.png",
+     "seed": 56.58
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/BYBIT.png",
+     "x": 0.36,
+     "y": 0.13,
+     "h": 0.07,
+     "t": 347.52
+    },
+    {
+     "type": "chip",
+     "text": "Không ai bắt",
+     "x": 0.36,
+     "y": 0.3,
+     "size": 54,
+     "t": 347.52
+    },
+    {
+     "type": "chip",
+     "text": "Không làm thì sàn chết",
+     "x": 0.36,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 52,
+     "t": 349.81
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 351.41,
+   "dur": 6.29,
+   "kind": "scene",
+   "line": "Còn hợp đồng của sàn hợp pháp đầu tiên ở Việt Nam thì viết sẵn cửa thoát cho sàn còn nhà đầu tư thì phải tự bơi.",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 57.31
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 351.71
+    },
+    {
+     "type": "chip",
+     "text": "Cửa thoát cho sàn",
+     "x": 0.27,
+     "y": 0.25,
+     "size": 50,
+     "t": 354.98
+    },
+    {
+     "type": "chip",
+     "text": "Nhà đầu tư tự bơi",
+     "x": 0.27,
+     "y": 0.38,
+     "color": "#D64545",
+     "size": 50,
+     "t": 356.1
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 357.7,
+   "dur": 6.88,
+   "kind": "scene",
+   "line": "Gửi tiết kiệm ngân hàng, ngân hàng có sập thì bạn vẫn còn bảo hiểm tiền gửi đỡ tối đa 125 triệu.",
+   "set": "assets/kit/sets_wide/set_50nt_bank_counter.jpg",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_tu_passbook_flexible.png",
+     "x": 0.24,
+     "y": 0.62,
+     "h": 0.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 125,
+     "x": 0.7,
+     "y": 0.24,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "bảo hiểm tiền gửi",
+     "panel": true,
+     "size": 80,
+     "color": "#2E9D5B",
+     "t": 362.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 364.58,
+   "dur": 5.9,
+   "kind": "board",
+   "line": "Còn coin trên sàn thì hợp đồng ghi rõ: tài sản mã hoá không thuộc phạm vi bảo hiểm tiền gửi.",
+   "props": [
+    {
+     "src": "assets/kit/props/btc_coin.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.26,
+     "y": 0.18,
+     "h": 0.075,
+     "t": 364.88
+    },
+    {
+     "type": "stamp",
+     "text": "KHÔNG BẢO HIỂM",
+     "x": 0.68,
+     "y": 0.38,
+     "size": 70,
+     "color": "#D64545",
+     "t": 368.14
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 370.48,
+   "dur": 5.1,
+   "kind": "board",
+   "line": "Điều khoản còn nói thêm: nếu sàn có mua bảo hiểm an ninh mạng, thì cũng không có nghĩa là bạn được đền tự động.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_empty_safe.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Sàn mua bảo hiểm an ninh mạng",
+     "x": 0.66,
+     "y": 0.28,
+     "size": 42,
+     "t": 372.7
+    },
+    {
+     "type": "chip",
+     "text": "Bạn vẫn không được đền tự động",
+     "x": 0.66,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 42,
+     "t": 373.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 375.58,
+   "dur": 3.86,
+   "kind": "scene",
+   "line": "Bãi xe có mua bảo hiểm, nhưng tiền bảo hiểm là của bãi.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 60.23
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tiền bảo hiểm là của bãi",
+     "x": 0.27,
+     "y": 0.2,
+     "color": "#D64545",
+     "size": 46,
+     "t": 377.58
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 379.44,
+   "dur": 6.38,
+   "kind": "board",
+   "line": "Và chính SCEX cũng dặn khách một câu: nhà đầu tư chỉ nên giao dịch bằng số tiền có thể chấp nhận mất.",
+   "chars": [
+    {
+     "src": "assets/mascot/warn.png",
+     "x": 0.841,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 60.96
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.36,
+     "y": 0.12,
+     "h": 0.075,
+     "t": 379.74
+    },
+    {
+     "type": "chip",
+     "text": "Chỉ giao dịch bằng số tiền",
+     "x": 0.36,
+     "y": 0.28,
+     "size": 48,
+     "t": 382.46
+    },
+    {
+     "type": "chip",
+     "text": "có thể chấp nhận mất",
+     "x": 0.36,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 52,
+     "t": 384.22
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 385.82,
+   "dur": 3.4,
+   "kind": "scene",
+   "line": "Ở bãi xe bình thường, bạn muốn lấy xe lúc nào thì lấy.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_guard_orange.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 61.69
+    }
+   ],
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_sh_scooter.png",
+     "x": 0.5,
+     "y": 0.66,
+     "h": 0.38
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Lấy xe lúc nào cũng được",
+     "x": 0.26,
+     "y": 0.18,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 387.62
+    }
+   ],
+   "push": {
+    "x": 0.76,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 389.22,
+   "dur": 1.53,
+   "kind": "scene",
+   "line": "Nhưng bãi này thì khác.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "BÃI NÀY KHÁC",
+     "x": 0.3,
+     "y": 0.22,
+     "size": 70,
+     "color": "#D64545",
+     "t": 389.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 390.75,
+   "dur": 5.33,
+   "kind": "board",
+   "line": "Tuỳ loại coin, bạn có thể không được rút ra ví cá nhân, cũng có thể không được chuyển sang sàn nước ngoài.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_ledger_nano.png",
+     "x": 0.22,
+     "y": 0.6,
+     "h": 0.4
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/LEDGER.png",
+     "x": 0.22,
+     "y": 0.2,
+     "h": 0.1,
+     "t": 391.05
+    },
+    {
+     "type": "chip",
+     "text": "Có thể không rút ra ví cá nhân",
+     "x": 0.62,
+     "y": 0.28,
+     "color": "#D64545",
+     "size": 42,
+     "t": 393.37
+    },
+    {
+     "type": "chip",
+     "text": "Có thể không chuyển ra nước ngoài",
+     "x": 0.62,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 42,
+     "t": 394.48
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 396.08,
+   "dur": 4.8,
+   "kind": "board",
+   "line": "Giá trên sàn xấu, coin bị tạm ngừng giao dịch hay bị huỷ niêm yết, bạn có thể bị kẹt lại.",
+   "props": [
+    {
+     "src": "assets/kit/props/phone_down.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Tạm ngừng giao dịch",
+     "x": 0.66,
+     "y": 0.22,
+     "size": 46,
+     "t": 397.84
+    },
+    {
+     "type": "chip",
+     "text": "Huỷ niêm yết",
+     "x": 0.66,
+     "y": 0.36,
+     "size": 46,
+     "t": 399.07
+    },
+    {
+     "type": "stamp",
+     "text": "BỊ KẸT",
+     "x": 0.66,
+     "y": 0.56,
+     "size": 80,
+     "color": "#D64545",
+     "t": 399.28
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 400.88,
+   "dur": 2.3,
+   "kind": "board",
+   "line": "Huỷ niêm yết là sao anh?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 64.61
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Huỷ niêm yết là sao?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 48,
+     "t": 401.18
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 403.18,
+   "dur": 3.51,
+   "kind": "board",
+   "line": "Là coin bị gỡ khỏi sàn, trên đó không mua bán được nữa.",
+   "props": [
+    {
+     "src": "assets/kit/props/btc_coin.png",
+     "x": 0.28,
+     "y": 0.5,
+     "h": 0.36
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Coin bị gỡ khỏi sàn",
+     "x": 0.68,
+     "y": 0.28,
+     "size": 50,
+     "t": 403.48
+    },
+    {
+     "type": "chip",
+     "text": "Không mua bán được nữa",
+     "x": 0.68,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 48,
+     "t": 405.09
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 406.69,
+   "dur": 4.76,
+   "kind": "board",
+   "line": "6 tháng không phát sinh giao dịch, tài khoản có thể bị khoá, phải làm thủ tục kích hoạt lại.",
+   "props": [
+    {
+     "src": "assets/kit/props/calendar.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6,
+     "x": 0.68,
+     "y": 0.26,
+     "dur": 1.2,
+     "suffix": " tháng",
+     "label": "không giao dịch",
+     "panel": true,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 406.99
+    },
+    {
+     "type": "chip",
+     "text": "Tài khoản có thể bị khoá",
+     "x": 0.68,
+     "y": 0.54,
+     "color": "#D64545",
+     "size": 44,
+     "t": 409.46
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 411.45,
+   "dur": 3.99,
+   "kind": "board",
+   "line": "Có dấu hiệu bất thường, tài khoản có thể bị hạn chế hoặc phong toả.",
+   "props": [
+    {
+     "src": "assets/kit/props/lock.png",
+     "x": 0.26,
+     "y": 0.54,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Hạn chế hoặc phong toả",
+     "x": 0.68,
+     "y": 0.36,
+     "color": "#D64545",
+     "size": 48,
+     "t": 413.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 415.44,
+   "dur": 6.12,
+   "kind": "scene",
+   "line": "Và sàn có quyền bán tài sản của bạn để trừ các nghĩa vụ tài chính, thuế, phí theo hợp đồng.",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 67.53
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 415.74
+    },
+    {
+     "type": "chip",
+     "text": "Sàn được bán tài sản của bạn",
+     "x": 0.28,
+     "y": 0.25,
+     "size": 42,
+     "t": 415.74
+    },
+    {
+     "type": "chip",
+     "text": "Để trừ phí, thuế",
+     "x": 0.27,
+     "y": 0.38,
+     "color": "#D64545",
+     "size": 48,
+     "t": 418.06
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 421.56,
+   "dur": 4.34,
+   "kind": "scene",
+   "line": "Tức là Minh gửi tiền DCA 4 năm vào đây rồi để yên như thói quen cũ,",
+   "set": "assets/kit/sets_wide/set_vn_young_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 68.26
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 421.86
+    },
+    {
+     "type": "chip",
+     "text": "DCA 4 năm",
+     "x": 0.27,
+     "y": 0.25,
+     "size": 56,
+     "t": 421.86
+    },
+    {
+     "type": "chip",
+     "text": "Để yên như thói quen cũ",
+     "x": 0.27,
+     "y": 0.38,
+     "size": 44,
+     "t": 424.3
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 425.9,
+   "dur": 6.13,
+   "kind": "board",
+   "line": "6 tháng sau quay lại có thể thấy tài khoản của Minh bị khoá và tài sản bị bán tháo để trừ phí, thuế.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.76,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 68.99
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.32,
+     "y": 0.12,
+     "h": 0.075,
+     "t": 426.2
+    },
+    {
+     "type": "stamp",
+     "text": "TÀI KHOẢN BỊ KHOÁ",
+     "x": 0.32,
+     "y": 0.32,
+     "size": 58,
+     "color": "#D64545",
+     "t": 428.02
+    },
+    {
+     "type": "chip",
+     "text": "Tài sản bị bán để trừ phí, thuế",
+     "x": 0.32,
+     "y": 0.5,
+     "color": "#D64545",
+     "size": 40,
+     "t": 429.54
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 432.03,
+   "dur": 3.57,
+   "kind": "board",
+   "line": "Đòi mà sàn không chịu, bạn không kiện ra toà được.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.68,
+     "y": 0.2,
+     "h": 0.075,
+     "t": 432.33
+    },
+    {
+     "type": "chip",
+     "text": "Không kiện ra toà được",
+     "x": 0.68,
+     "y": 0.36,
+     "color": "#D64545",
+     "size": 48,
+     "t": 434.0
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 435.6,
+   "dur": 5.98,
+   "kind": "scene",
+   "line": "Hợp đồng ghi: thương lượng không thành thì tranh chấp đưa ra Trung tâm Trọng tài Quốc tế Việt Nam.",
+   "set": "assets/kit/sets_wide/scex_arbitration_room.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Trung tâm Trọng tài Quốc tế Việt Nam",
+     "x": 0.5,
+     "y": 0.12,
+     "size": 44,
+     "t": 439.18
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 441.58,
+   "dur": 6.62,
+   "kind": "scene",
+   "line": "Trọng tài xử nhanh hơn toà, nhưng tốn phí, tốn luật sư, và một khi đã phán là gần như không kháng cáo được.",
+   "set": "assets/kit/sets_wide/scex_arbitration_room.jpg",
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Nhanh hơn toà",
+     "x": 0.5,
+     "y": 0.1,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 441.88
+    },
+    {
+     "type": "chip",
+     "text": "Tốn phí, tốn luật sư",
+     "x": 0.5,
+     "y": 0.2,
+     "color": "#D64545",
+     "size": 44,
+     "t": 443.62
+    },
+    {
+     "type": "chip",
+     "text": "Gần như không kháng cáo",
+     "x": 0.5,
+     "y": 0.3,
+     "color": "#D64545",
+     "size": 44,
+     "t": 446.6
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 448.2,
+   "dur": 6.9,
+   "kind": "board",
+   "line": "Một bên là Minh, lương 15 triệu. Bên kia là một sàn vốn 10.000 tỷ, có cả phòng pháp chế.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.18,
+     "y": 0.97,
+     "h": 0.56,
+     "rig": true,
+     "anim": "up",
+     "seed": 71.91
+    },
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.82,
+     "y": 0.97,
+     "h": 0.56,
+     "rig": true,
+     "anim": "up",
+     "seed": 71.91
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.82,
+     "y": 0.14,
+     "h": 0.065,
+     "t": 448.5
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 15,
+     "x": 0.5,
+     "y": 0.2,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "lương Minh",
+     "panel": true,
+     "size": 70,
+     "color": "#1C1A2E",
+     "t": 448.5
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10000,
+     "x": 0.5,
+     "y": 0.52,
+     "dur": 1.2,
+     "suffix": " tỷ",
+     "label": "vốn sàn, có phòng pháp chế",
+     "panel": true,
+     "size": 64,
+     "color": "#D64545",
+     "t": 452.71
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 455.1,
+   "dur": 2.16,
+   "kind": "board",
+   "line": "Ai chịu được lâu hơn thì bạn tự hiểu.",
+   "chars": [
+    {
+     "src": "assets/mascot/shrug.png",
+     "x": 0.83,
+     "y": 0.985,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/shrug_mouth.png",
+     "seed": 72.64
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ai chịu được lâu hơn?",
+     "x": 0.36,
+     "y": 0.34,
+     "size": 56,
+     "t": 455.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 457.26,
+   "dur": 3.96,
+   "kind": "scene",
+   "line": "Vậy là mình ký vào tờ giấy mà ai thắng đã biết trước rồi hả anh?",
+   "set": "assets/kit/sets_wide/scex_arbitration_room.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.954,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 73.37
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ai thắng đã biết trước rồi hả anh?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 48,
+     "t": 457.56
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 461.22,
+   "dur": 3.32,
+   "kind": "board",
+   "line": "Gần như vậy, nếu mình ký mà không đọc.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_contract_fine_print.png",
+     "x": 0.3,
+     "y": 0.56,
+     "h": 0.6
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "ĐỌC TRƯỚC KHI KÝ",
+     "x": 0.7,
+     "y": 0.38,
+     "size": 60,
+     "color": "#D64545",
+     "t": 461.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 464.54,
+   "dur": 1.97,
+   "kind": "board",
+   "line": "Không có sàn crypto nào hoàn hảo.",
+   "chars": [
+    {
+     "src": "assets/mascot/think.png",
+     "x": 0.87,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/think_mouth.png",
+     "seed": 74.83
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "KHÔNG SÀN NÀO HOÀN HẢO",
+     "x": 0.38,
+     "y": 0.36,
+     "size": 60,
+     "color": "#1C1A2E",
+     "t": 464.84
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 466.51,
+   "dur": 7.81,
+   "kind": "board",
+   "line": "Sàn nước ngoài cũng có thể sập, nhưng các sàn lớn như Binance và Bybit thì bồi thường 100% cho user, ít nhất cho đến hiện tại.",
+   "props": [
+    {
+     "src": "assets/kit/props/shield.png",
+     "x": 0.22,
+     "y": 0.56,
+     "h": 0.46
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Sàn nước ngoài cũng có thể sập",
+     "x": 0.66,
+     "y": 0.2,
+     "size": 42,
+     "t": 466.81
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/BINANCE.png",
+     "x": 0.52,
+     "y": 0.38,
+     "h": 0.075,
+     "t": 469.78
+    },
+    {
+     "type": "logo",
+     "src": "assets/logos/BYBIT.png",
+     "x": 0.82,
+     "y": 0.38,
+     "h": 0.075,
+     "t": 470.38
+    },
+    {
+     "type": "chip",
+     "text": "Đã từng đền 100% cho user",
+     "x": 0.66,
+     "y": 0.56,
+     "color": "#2E9D5B",
+     "size": 42,
+     "t": 470.82
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 474.32,
+   "dur": 4.18,
+   "kind": "board",
+   "line": "Nhưng từ tháng 6 này, anh em dùng sàn không phép còn có thể bị phạt.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_trump_banned_phone.png",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Dùng sàn không phép",
+     "x": 0.68,
+     "y": 0.28,
+     "size": 48,
+     "t": 474.62
+    },
+    {
+     "type": "chip",
+     "text": "Có thể bị phạt",
+     "x": 0.68,
+     "y": 0.42,
+     "color": "#D64545",
+     "size": 52,
+     "t": 476.9
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 478.5,
+   "dur": 6.6,
+   "kind": "board",
+   "line": "Nên câu hỏi không phải là có dùng sàn hợp pháp hay không, mà là gửi vào đó bao nhiêu và giữ mình an toàn thế nào.",
+   "chars": [
+    {
+     "src": "assets/mascot/explain.png",
+     "x": 0.843,
+     "y": 0.977,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "talk": "assets/mascot/talk/explain_mouth.png",
+     "seed": 77.02
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Gửi vào đó bao nhiêu?",
+     "x": 0.36,
+     "y": 0.26,
+     "size": 52,
+     "t": 481.8
+    },
+    {
+     "type": "chip",
+     "text": "Giữ mình an toàn thế nào?",
+     "x": 0.36,
+     "y": 0.42,
+     "color": "#2E9D5B",
+     "size": 50,
+     "t": 483.5
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 485.1,
+   "dur": 3.58,
+   "kind": "scene",
+   "line": "Việc Minh làm là chỉ để trên sàn số tiền cần giao dịch.",
+   "set": "assets/kit/sets_wide/set_vn_young_room_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 77.75
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.28,
+     "y": 0.12,
+     "h": 0.075,
+     "t": 485.4
+    },
+    {
+     "type": "chip",
+     "text": "Trên sàn: tiền cần giao dịch",
+     "x": 0.28,
+     "y": 0.27,
+     "size": 44,
+     "t": 485.4
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 488.68,
+   "dur": 6.0,
+   "kind": "board",
+   "line": "Phần giữ dài hạn thì tự giữ trong ví cá nhân, luật hiện không bắt phải chuyển hết về sàn nếu bạn chỉ giữ chứ không mua bán.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_ledger_nano.png",
+     "x": 0.24,
+     "y": 0.6,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/LEDGER.png",
+     "x": 0.24,
+     "y": 0.2,
+     "h": 0.1,
+     "t": 488.98
+    },
+    {
+     "type": "chip",
+     "text": "Dài hạn: tự giữ trong ví cá nhân",
+     "x": 0.66,
+     "y": 0.26,
+     "color": "#2E9D5B",
+     "size": 42,
+     "t": 488.98
+    },
+    {
+     "type": "chip",
+     "text": "Chỉ giữ thì không bắt chuyển về sàn",
+     "x": 0.66,
+     "y": 0.42,
+     "size": 40,
+     "t": 491.62
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 494.68,
+   "dur": 1.66,
+   "kind": "board",
+   "line": "Ví cá nhân là gì anh?",
+   "chars": [
+    {
+     "src": "assets/kit/props/canh_cut_nho_peach.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 79.21
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Ví cá nhân là gì?",
+     "x": 0.34,
+     "y": 0.2,
+     "light": true,
+     "size": 48,
+     "t": 494.98
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 496.34,
+   "dur": 7.9,
+   "kind": "board",
+   "line": "Là ví chỉ mình bạn giữ chìa khoá, sàn không đụng vào được, nhưng mất chìa là mất luôn, nên chép chìa ra giấy cất kỹ.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_ledger_nano.png",
+     "x": 0.2,
+     "y": 0.27,
+     "h": 0.22
+    },
+    {
+     "src": "assets/kit/props/prop_scex_seed_phrase_card.png",
+     "x": 0.24,
+     "y": 0.69,
+     "h": 0.4,
+     "t": 501.72
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chỉ bạn giữ chìa",
+     "x": 0.64,
+     "y": 0.2,
+     "size": 48,
+     "t": 496.64
+    },
+    {
+     "type": "chip",
+     "text": "Sàn không đụng vào được",
+     "x": 0.64,
+     "y": 0.32,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 498.77
+    },
+    {
+     "type": "chip",
+     "text": "Mất chìa là mất luôn",
+     "x": 0.64,
+     "y": 0.44,
+     "color": "#D64545",
+     "size": 46,
+     "t": 500.12
+    },
+    {
+     "type": "chip",
+     "text": "Chép 12 từ khôi phục ra giấy, cất kỹ",
+     "x": 0.64,
+     "y": 0.56,
+     "size": 42,
+     "t": 501.72
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 504.24,
+   "dur": 4.1,
+   "kind": "board",
+   "line": "Từ 300 triệu, Minh chuyển về sàn khoảng 30 triệu để giao dịch.",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.78,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 80.67
+    }
+   ],
+   "mg": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 300,
+     "x": 0.32,
+     "y": 0.22,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "tổng tài sản",
+     "panel": true,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 504.54
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 30,
+     "x": 0.32,
+     "y": 0.54,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "để trên sàn SCEX",
+     "panel": true,
+     "size": 80,
+     "color": "#1C1A2E",
+     "t": 506.38
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 508.34,
+   "dur": 2.32,
+   "kind": "board",
+   "line": "270 triệu còn lại Minh tự giữ.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_ledger_nano.png",
+     "x": 0.26,
+     "y": 0.6,
+     "h": 0.42
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/LEDGER.png",
+     "x": 0.26,
+     "y": 0.2,
+     "h": 0.1,
+     "t": 508.64
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 270,
+     "x": 0.68,
+     "y": 0.38,
+     "dur": 1.2,
+     "suffix": " triệu",
+     "label": "tự giữ trong ví cá nhân",
+     "panel": true,
+     "size": 90,
+     "color": "#2E9D5B",
+     "t": 508.64
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 510.66,
+   "dur": 5.26,
+   "kind": "scene",
+   "line": "Nếu bãi có chuyện, Minh mất cùng lắm một phần mười, chứ không phải cả chì lẫn chài.",
+   "set": "assets/kit/sets_wide/scex_parking_lot_night.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.72,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 82.13
+    }
+   ],
+   "mg": [
+    {
+     "type": "stamp",
+     "text": "MẤT CÙNG LẮM 10%",
+     "x": 0.28,
+     "y": 0.2,
+     "size": 56,
+     "color": "#D64545",
+     "t": 512.8
+    },
+    {
+     "type": "chip",
+     "text": "Không mất cả chì lẫn chài",
+     "x": 0.27,
+     "y": 0.38,
+     "color": "#2E9D5B",
+     "size": 44,
+     "t": 514.32
+    }
+   ],
+   "push": {
+    "x": 0.72,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 515.92,
+   "dur": 9.06,
+   "kind": "board",
+   "line": "Tầm này sướng nhất chắc là anh em có người thân ở nước ngoài, nơi anh em có thể uỷ quyền ví để người thân giữ tài sản, mua bán và cash out hộ luôn.",
+   "props": [
+    {
+     "src": "assets/kit/props/globe_with_flags.png",
+     "x": 0.3,
+     "y": 0.55,
+     "h": 0.56
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Có người thân ở nước ngoài",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 44,
+     "t": 516.22
+    },
+    {
+     "type": "chip",
+     "text": "Uỷ quyền ví cho người thân",
+     "x": 0.7,
+     "y": 0.44,
+     "size": 44,
+     "t": 520.4
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 524.98,
+   "dur": 2.68,
+   "kind": "board",
+   "line": "Mình thì không có nên chỉ biết ước hihi",
+   "chars": [
+    {
+     "src": "assets/mascot/sweat.png",
+     "x": 0.866,
+     "y": 0.975,
+     "h": 0.56,
+     "rig": true,
+     "anim": "right",
+     "z": 5,
+     "tilt": 0.8,
+     "seed": 83.59
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 527.66,
+   "dur": 6.5,
+   "kind": "board",
+   "line": "Quay lại câu hỏi đầu video. Gửi 1 tỷ vào bãi này, sàn làm mất sạch, bạn được đền bao nhiêu?",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_minh_phone_teal.png",
+     "x": 0.78,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 84.32
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.32,
+     "y": 0.12,
+     "h": 0.08,
+     "t": 527.96
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 1,
+     "x": 0.32,
+     "y": 0.34,
+     "dur": 1.2,
+     "suffix": " tỷ",
+     "label": "gửi vào sàn SCEX",
+     "panel": true,
+     "size": 90,
+     "color": "#1C1A2E",
+     "t": 527.96
+    },
+    {
+     "type": "chip",
+     "text": "Mất sạch, đền bao nhiêu?",
+     "x": 0.32,
+     "y": 0.6,
+     "color": "#D64545",
+     "size": 48,
+     "t": 532.48
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 534.16,
+   "dur": 2.16,
+   "kind": "board",
+   "line": "Tháng 11, câu trả lời là 500 nghìn.",
+   "props": [
+    {
+     "src": "assets/kit/props/prop_scex_parking_ticket.png",
+     "x": 0.28,
+     "y": 0.58,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.7,
+     "y": 0.14,
+     "h": 0.075,
+     "t": 534.46
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 500,
+     "x": 0.7,
+     "y": 0.42,
+     "dur": 1.2,
+     "suffix": " nghìn",
+     "label": "tháng 11",
+     "panel": true,
+     "size": 90,
+     "color": "#D64545",
+     "t": 534.46
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 536.32,
+   "dur": 5.8,
+   "kind": "board",
+   "line": "Từ 30/12, câu trả lời là: bạn chứng minh được bao nhiêu, thì được đền bấy nhiêu.",
+   "props": [
+    {
+     "src": "assets/kit/props/magnifier.png",
+     "x": 0.26,
+     "y": 0.54,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Chứng minh được bao nhiêu",
+     "x": 0.66,
+     "y": 0.3,
+     "size": 46,
+     "t": 536.62
+    },
+    {
+     "type": "chip",
+     "text": "thì đền bấy nhiêu",
+     "x": 0.66,
+     "y": 0.44,
+     "size": 46,
+     "t": 540.52
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 542.12,
+   "dur": 9.4,
+   "kind": "scene",
+   "line": "Bỏ trần là một bước đúng. Nhưng một sàn muốn người Việt yên tâm gửi tiền thì phải viết ra con số mình dám đền, chứ không chỉ xoá đi con số mình đã lỡ viết.",
+   "set": "assets/kit/sets_wide/scex_exchange_lobby.jpg",
+   "chars": [
+    {
+     "src": "assets/kit/props/scex_manager_grey.png",
+     "x": 0.74,
+     "y": 0.97,
+     "h": 0.66,
+     "rig": true,
+     "anim": "up",
+     "seed": 86.51
+    }
+   ],
+   "mg": [
+    {
+     "type": "logo",
+     "src": "assets/logos/SCEX.png",
+     "x": 0.27,
+     "y": 0.11,
+     "h": 0.075,
+     "t": 542.42
+    },
+    {
+     "type": "chip",
+     "text": "Bỏ trần: bước đúng",
+     "x": 0.27,
+     "y": 0.25,
+     "color": "#2E9D5B",
+     "size": 48,
+     "t": 542.42
+    },
+    {
+     "type": "chip",
+     "text": "Cần viết ra con số dám đền",
+     "x": 0.28,
+     "y": 0.38,
+     "size": 44,
+     "t": 547.78
+    }
+   ],
+   "push": {
+    "x": 0.74,
+    "y": 0.5,
+    "z": 0.08
+   }
+  },
+  {
+   "start": 551.52,
+   "dur": 7.8,
+   "kind": "board",
+   "line": "Còn bạn, với hợp đồng này, bạn sẽ để bao nhiêu phần trăm tài sản crypto của mình trên sàn? Viết con số của bạn vào phần bình luận nhé.",
+   "props": [
+    {
+     "src": "assets/kit/props/pie_chart.png",
+     "x": 0.28,
+     "y": 0.56,
+     "h": 0.5
+    }
+   ],
+   "mg": [
+    {
+     "type": "chip",
+     "text": "Bạn để bao nhiêu % trên sàn?",
+     "x": 0.68,
+     "y": 0.28,
+     "size": 46,
+     "t": 551.82
+    },
+    {
+     "type": "chip",
+     "text": "Viết con số vào bình luận",
+     "x": 0.68,
+     "y": 0.44,
+     "color": "#2E9D5B",
+     "size": 46,
+     "t": 557.48
+    }
+   ],
+   "push": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.04
+   }
+  },
+  {
+   "start": 559.32,
+   "dur": 7.15,
+   "kind": "video",
+   "line": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé! Yêu quý các bạn.",
+   "video": "assets/brand/outro-dang-ky-16x9.mp4"
+  }
+ ]
+}

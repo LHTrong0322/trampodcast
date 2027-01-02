@@ -1,0 +1,200 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "scex",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 02/01/2027, chờ Trọng duyệt, chưa đăng.",
+ "shorts": [
+  {
+   "slug": "mat-1-ty-den-500-ngan",
+   "title": "MẤT 1 TỶ\\NĐỀN 500 NGÀN",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     15,
+     21
+    ]
+   ],
+   "payoff": "Sàn crypto hợp pháp nhưng chỉ đền bù 0,05% số tiền thiệt hại.",
+   "why": "Nghịch lý con số 1 tỷ và 500 nghìn tạo khoảng trống tò mò cực lớn ngay từ cảnh nhân vật kể chuyện.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    18,
+    18
+   ],
+   "cover": {
+    "frame": "L66.79:264",
+    "white": "GỬI SÀN 1 TỶ",
+    "yellow": "ĐỀN 500 NGÀN?",
+    "label": "TIN SỐC"
+   }
+  },
+  {
+   "slug": "bai-xe-den-tien-ve",
+   "title": "BÃI XE LẠ\\NĐỀN TIỀN VÉ",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     9,
+     14
+    ]
+   ],
+   "payoff": "Điều khoản bồi thường của sàn crypto thực tế cũng vô lý như bãi xe mất SH đền tiền vé.",
+   "why": "Hình ảnh trộm dắt xe SH và câu chốt đền 5 nghìn đánh thẳng vào tâm lý sợ mất mát của Gen Z.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 9,
+    "hinh_dong": 10,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    10,
+    10
+   ],
+   "cover": {
+    "frame": "L34.49:296",
+    "white": "MẤT XE SH",
+    "yellow": "ĐỀN 5 NGÀN",
+    "label": "VÔ LÝ"
+   }
+  },
+  {
+   "slug": "cam-san-ngoai-tu-thang-6",
+   "title": "CẤM GIAO DỊCH\\NSÀN NƯỚC NGOÀI",
+   "hook_type": "goi_nguoi_xem",
+   "lines": [
+    [
+     31,
+     35
+    ]
+   ],
+   "payoff": "Từ 24/06/2027, người Việt buộc phải dùng các sàn có điều khoản bồi thường gây tranh cãi.",
+   "why": "Cảnh báo về thời hạn chót và việc cấm đậu xe ngoài đường tạo sự cấp bách cho người xem.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 9,
+    "ba_nhip": 8,
+    "hinh_dong": 9,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    35,
+    35
+   ],
+   "cover": {
+    "frame": "L138.69:194",
+    "white": "HẠN CHÓT 24/6",
+    "yellow": "CẤM CRYPTO?",
+    "label": "LUẬT MỚI"
+   }
+  },
+  {
+   "slug": "tu-di-lam-tham-tu",
+   "title": "TỰ CHỨNG MINH\\NMỚI ĐƯỢC ĐỀN",
+   "hook_type": "cau_hoi",
+   "lines": [
+    [
+     63,
+     67
+    ]
+   ],
+   "payoff": "Sàn giữ bằng chứng nhưng khách hàng phải tự đi làm thám tử để được bồi thường.",
+   "why": "Cảnh nhân vật Minh mất tiền gợi sự đồng cảm, chi tiết sàn vừa đá bóng vừa thổi còi tạo sự bất bình.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 8,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    63,
+    63
+   ],
+   "cover": {
+    "frame": "L273.23:480",
+    "white": "MẤT TIỀN CRYPTO",
+    "yellow": "TỰ TÌM LỖI?",
+    "label": "KHÓ HIỂU"
+   }
+  },
+  {
+   "slug": "hack-la-mien-trach-nhiem",
+   "title": "SÀN BỊ HACK\\NĐƯỢC MIỄN TỘI?",
+   "hook_type": "cau_hoi",
+   "lines": [
+    [
+     69,
+     72
+    ]
+   ],
+   "payoff": "Sàn viết sẵn điều khoản miễn trách nhiệm cho tấn công mạng, dù là rủi ro lớn nhất.",
+   "why": "Câu nói trộm cạy khoá nhưng bảo vệ bảo ngoài tầm kiểm soát là một ví dụ cực kỳ dễ viral.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 9,
+    "ba_nhip": 9,
+    "hinh_dong": 10,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    71,
+    71
+   ],
+   "cover": {
+    "frame": "L315.24:212",
+    "white": "SÀN BỊ HACK",
+    "yellow": "KHÔNG ĐỀN?",
+    "label": "CẢNH BÁO"
+   }
+  },
+  {
+   "slug": "bi-quyet-giu-10-phan-tram",
+   "title": "CHỈ ĐỂ 10%\\NTRÊN SÀN CRYPTO",
+   "hook_type": "ket_qua_truoc",
+   "lines": [
+    [
+     105,
+     111
+    ]
+   ],
+   "payoff": "Chỉ nên để số tiền cần giao dịch trên sàn, còn lại hãy tự giữ bằng ví cá nhân.",
+   "why": "Giải pháp thực tế giúp người xem thoát khỏi nỗi lo mất sạch vốn khi gửi vào sàn hợp pháp.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 9,
+    "ba_nhip": 10,
+    "hinh_dong": 10,
+    "nguoi_moi": 9
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    111,
+    111
+   ],
+   "cover": {
+    "frame": "L513.06:197",
+    "white": "CHỈ ĐỂ 10%",
+    "yellow": "TRÊN SÀN",
+    "label": "MẸO HAY"
+   }
+  }
+ ]
+}
