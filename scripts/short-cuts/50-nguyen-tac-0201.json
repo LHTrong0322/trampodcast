@@ -4,9 +4,9 @@
  "prefix": "50nt",
  "channel": "smart-penguin-insights",
  "advisor_cut": true,
- "_ghi_chu": "Claude chọn tay 02/01/2027 theo sổ tay bot cố vấn Short + 5 câu hỏi + luật chất lượng hơn số lượng. Video dài run 53167589307 (Trọng duyệt 02/01). Bỏ các đoạn chỉ là 1 câu số liệu, đoạn hỏi đáp thuật ngữ, đoạn VN-Index (trùng ý tiền mặt, cần biết chỉ số). Câu 27 lấy hình cảnh nguyên tắc 5 (có linh vật) vì cảnh gốc không có nhân vật. Chờ Trọng duyệt Short và bìa, CHƯA đặt lịch.",
+ "_ghi_chu": "Claude chọn tay 02/01/2027 theo sổ tay bot cố vấn Short + 5 câu hỏi + luật chất lượng hơn số lượng. Video dài run 53167589307 (Trọng duyệt 02/01). Bỏ các đoạn chỉ là 1 câu số liệu, đoạn hỏi đáp thuật ngữ, đoạn VN-Index (trùng ý tiền mặt, cần biết chỉ số). Câu 27 lấy hình cảnh nguyên tắc 5 (có linh vật) vì cảnh gốc không có nhân vật. Chờ Trọng duyệt Short và bìa, CHƯA đặt lịch. 02/01 chiều: cắt lại Short 2, 3, 5 sau khi xem thử điện thoại: Short 3 câu 27 lấy hình cảnh nguyên tắc 5 từ 02:02 (cảnh gốc chỉ có quả cầu tuyết), Short 5 bỏ mở bằng câu túi hiệu (2 giây đầu không có nhân vật), bìa Short 2, 3 lấy khung có nhân vật.",
  "video_from": {
-  "27": 124.0
+  "27": 122.2
  },
  "shorts": [
   {
@@ -51,7 +51,7 @@
    "payoff": "Không cần bỏ niềm vui, chỉ cần tách niềm vui ra khỏi việc mua sắm.",
    "why": "Nghịch lý 50 triệu vẫn nghèo, 10 triệu đã giàu, rồi phép tính tăng lương 12 lên 20 triệu: giữ chi tiêu thì phần dư gần gấp 3.",
    "cover": {
-    "frame": "L70.9:480",
+    "frame": "L67.0:480",
     "white": "LƯƠNG 50 TRIỆU",
     "yellow": "VẪN NGHÈO",
     "label": "10 TRIỆU LẠI DƯ"
@@ -65,6 +65,10 @@
    "lines": [
     [
      27,
+     27
+    ],
+    [
+     28,
      29
     ],
     [
@@ -76,7 +80,7 @@
    "payoff": "Tiền lớn lên theo tốc độ của kỷ luật, không theo tốc độ của sự hào hứng.",
    "why": "Đối đầu 2 người bắt đầu đầu tư ở 20 và 35 tuổi, người bỏ gấp đôi lại nhận chưa tới một nửa, rồi cú bất ngờ: hơn 15 tỷ đổ về trong 15 năm cuối.",
    "cover": {
-    "frame": "L144.2:480",
+    "frame": "L125.0:480",
     "white": "BỎ GẤP ĐÔI",
     "yellow": "NHẬN CHƯA TỚI NỬA",
     "label": "THIẾU 15 NĂM"
@@ -136,11 +140,7 @@
     "label": "MUA ĐỂ FLEX"
    },
    "part": "",
-   "next": "",
-   "cold_open": [
-    88,
-    88
-   ]
+   "next": ""
   },
   {
    "slug": "giau-that-la-gi",
