@@ -70,19 +70,14 @@ def hoi(frm, text, set_=None):
 
 SHOTS = [
     # ===== HOOK + LỜI HỨA =====
-    # Trọng 02/01: tăng nhịp đoạn gửi 1 tỷ, sàn đền 500 nghìn, mỗi hình khoảng 1 giây cho cà khịa vui hơn
+    # Trọng 02/01 tối: "đoạn đầu đang quá nhanh, back lại tốc độ như ban đầu": về lại 3 cảnh như bản đầu, giữ logo SCEX
     bd("Gửi sàn 1 tỷ", [ch(MINH_LO, 0.74, 0.72)],
        mg=[lg("SCEX", 0.32, 0.14, 0.08),
-           num(1, 0.32, 0.44, suffix=" tỷ", label="gửi lên sàn", panel=True, size=130, color=INK, dur=0.6)]),
-    bd("bỗng 1 ngày đẹp trời", [M("happy", x=0.78)],
-       mg=[chip("Một ngày đẹp trời", 0.36, 0.38, size=60, color=GREEN)]),
-    sc("mấy anh hacker ghé thăm", MAY, [ch(HACK, 0.7, 0.66)],
-       mg=[stamp("HACK!", 0.27, 0.24, size=120, color=RED)]),
-    sc("sàn đền bạn", SAN, [ch(BOSS, 0.74, 0.72)],
-       mg=[lg("SCEX", 0.27, 0.12), chip("Sàn đền bạn...", 0.27, 0.3, size=56)]),
-    bd("đúng 500 nghìn", [ch(BOSS, 0.8, 0.62)], props=[P(VE, 0.58, 0.62, 0.34)],
-       mg=[num(500000, 0.3, 0.3, frm=1000000000, suffix=" đ", label="1 tỷ còn lại đúng chừng này", panel=True, size=96, color=RED, dur=0.8),
-           stamp("CÒN 500K", 0.3, 0.62, size=90, color=RED)]),
+           num(1, 0.32, 0.44, suffix=" tỷ", label="gửi lên sàn", panel=True, size=130, color=INK)]),
+    sc("bỗng 1 ngày đẹp trời mấy anh hacker ghé thăm", MAY, [ch(HACK, 0.7, 0.66)]),
+    bd("sàn đền bạn đúng 500 nghìn", [ch(BOSS, 0.76, 0.7)],
+       mg=[lg("SCEX", 0.32, 0.14, 0.08),
+           num(500, 0.32, 0.44, suffix=" nghìn", label="sàn đền lại", panel=True, size=110, color=RED)]),
     bd("Đây không phải truyện cười", [M("facepalm")],
        mg=[stamp("KHÔNG PHẢI TRUYỆN CƯỜI", 0.38, 0.38, size=70, color=RED)]),
     sc("Đây là công thức bồi thường mà SCEX", SAN, [ch(BOSS, 0.72, 0.74)],
