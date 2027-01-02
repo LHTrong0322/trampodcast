@@ -1,1 +1,1 @@
-{"script": "scripts/scex-boi-thuong-dai-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "Bảng SCEX lượt 3: về lại nhịp mở đầu như bản đầu (Trọng 02/01: đoạn đầu quá nhanh, back lại tốc độ như ban đầu)"}
+{"script": "scripts/scex-boi-thuong-dai-approved.json", "visual": "long", "board": true, "storyboard_ok": "02/01", "reserve_keys": 2, "note": "BẢN CHÍNH SCEX lượt 3: mở đầu về lại nhịp như bản đầu theo lời Trọng 02/01 (back lại tốc độ như ban đầu), các cảnh khác như lượt 2 anh đã duyệt"}
