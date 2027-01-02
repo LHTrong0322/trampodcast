@@ -77,6 +77,38 @@ def say_numbers(t: str) -> str:
     return t
 
 
+# Trọng 02/01/2027 ("mấy đoạn như ngày 30/12 phải đọc là ngày 30 tháng 12", "đừng đọc VN", "Việt Nam"):
+# trước đây dấu "/" bị đổi thành "trên" nên 30/12 đọc "ba mươi trên mười hai", VN đọc đánh vần.
+# Chạy TRƯỚC say_numbers, dùng chung cho giọng đọc (voice_ab.speakable) và bản nghe lại (tts_qa.words).
+_DATE_LEAD = r"(ngày|hôm|từ|đến|tới|trước|sau|sáng|trưa|chiều|tối|đêm|mùng|mồng)"
+
+
+def _ok_dm(d: str, m: str) -> bool:
+    return 1 <= int(d) <= 31 and 1 <= int(m) <= 12
+
+
+def say_dates(t: str) -> str:
+    """'ngày 24/6/2027' -> 'ngày 24 tháng 6 năm 2027'; 'hôm 24/12' -> 'hôm 24 tháng 12'; 'ngày 30/12' -> 'ngày 30 tháng 12';
+    'tháng 2/2025' -> 'tháng 2 năm 2025'; 'VN' -> 'Việt Nam' (không đụng VN30, VN-Index).
+    Phân số như 1/7 giữ nguyên, trừ khi đứng sau chữ chỉ ngày (ngày, hôm, từ...) hoặc ngày lớn hơn 12."""
+    t = re.sub(r"(?<![\w/])(\d{1,2})/(\d{1,2})/(\d{4})(?![\w/])",
+               lambda m: (f"{m.group(1)} tháng {m.group(2)} năm {m.group(3)}" if _ok_dm(m.group(1), m.group(2)) else m.group(0)), t)
+    t = re.sub(r"(?i)\b(tháng)\s+(\d{1,2})/(\d{4})(?![\w/])", lambda m: f"{m.group(1)} {m.group(2)} năm {m.group(3)}", t)
+    t = re.sub(r"(?<![\w/])(\d{1,2})/(\d{4})(?![\w/])",
+               lambda m: (f"tháng {m.group(1)} năm {m.group(2)}" if 1 <= int(m.group(1)) <= 12 else m.group(0)), t)
+    def dm(m):
+        lead, d, mo = m.group(1), m.group(2), m.group(3)
+        if not _ok_dm(d, mo):
+            return m.group(0)
+        if lead:
+            return f"{lead}{d} tháng {mo}"
+        return f"ngày {d} tháng {mo}" if int(d) > 12 else m.group(0)
+    t = re.sub(r"(?i)(\b" + _DATE_LEAD + r"\s+)?(?<![\w/])(\d{1,2})/(\d{1,2})(?![\w/])",
+               lambda m: dm(type("M", (), {"group": lambda _s, i: [m.group(0), m.group(1) or "", m.group(3), m.group(4)][i]})()), t)
+    t = re.sub(r"(?<![\w-])VN(?![\w-])", "Việt Nam", t)
+    return t
+
+
 if __name__ == "__main__":
     for x, want in [("94", "chín mươi tư"), ("79", "bảy mươi chín"), ("21", "hai mươi mốt"), ("15", "mười lăm"),
                     ("10", "mười"), ("105", "một trăm lẻ năm"), ("1957", "một nghìn chín trăm năm mươi bảy"),

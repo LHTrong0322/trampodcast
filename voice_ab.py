@@ -45,6 +45,7 @@ def speakable(t: str) -> str:
     t = re.sub(r"\$(\d[\d.,]*)", r"\1 đô", t)
     t = re.sub(r"(\d+(?:[.,]\d+)?)\s*%", r"\1 phần trăm", t)
     import vi_num   # Trọng 23/11: kịch bản viết chữ số (phụ đề hiện "9"), giọng đọc đổi sang chữ; S&P 500 đọc "ét en pi năm trăm"
+    t = vi_num.say_dates(t)   # Trọng 02/01/2027: 30/12 đọc "ngày 30 tháng 12", VN đọc "Việt Nam"
     t = vi_num.say_numbers(t)
     t = t.replace("&", " and ").replace("→", ", ").replace("/", " trên ")
     t = re.sub(r"\$?\b[A-Z][A-Z0-9]{2,}\b", _name, t)

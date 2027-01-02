@@ -16,6 +16,21 @@
 | Trọng hỏi việc chờ chốt | `DIEM-CAN-REVIEW.md` |
 Lịch sử chi tiết các quyết định cũ nằm ở `HANDOFF.md`; khi lệch nhau thì file NÀY thắng.
 
+THAY ĐỔI 02/01/2027 (Trọng xem bản chính video SCEX: "mấy đoạn như ngày 30/12 phải đọc là ngày 30 tháng 12 nhé", "đừng đọc VN",
+"dựng ảnh khớp thực tế hơn nhé. Ví dụ sàn thì cần logo sàn, còn ví crypto thì phải pick đúng ví chứ không phải cứ vẽ bừa",
+"ví crypto không phải ví tiền đâu"):
+  - Giọng đọc ngày tháng: code tự đổi trước khi gửi giọng (vi_num.say_dates, gọi trong voice_ab.speakable và tts_qa).
+    30/12 thành "ngày 30 tháng 12" (chỉ khi ngày lớn hơn 12, hoặc đứng sau "ngày, hôm, từ, đến, trước, sau..."), 24/6/2027 thành
+    "24 tháng 6 năm 2027", tháng 2/2025 thành "tháng 2 năm 2025". "VN" đứng riêng đọc là "Việt Nam" (VN30, VN-Index giữ nguyên).
+    Kịch bản vẫn được viết 30/12 cho gọn, không phải tự đổi tay. Chữ trên hình giữ 30/12.
+  - Hình khớp thực tế: câu nhắc sàn hay ví crypto nào thì cảnh đó có LOGO THẬT của đúng sàn, ví đó (board_kit.logo, file
+    assets/logos/<MÃ>.png lấy từ trang chính thức của hãng: SCEX, BINANCE, BYBIT, LEDGER đã có). `board_long.py check` in
+    "CẢNH BÁO logo" cho cảnh nhắc tên mà thiếu logo. Ví crypto vẽ đúng ví crypto thật (ví lạnh kiểu Ledger: prop_scex_ledger_nano,
+    tờ 12 từ khôi phục: prop_scex_seed_phrase_card), KHÔNG dùng ví da, ví tiền, heo đất cho tiền nằm trên sàn hay trong ví crypto.
+    Tiền gửi sàn Việt Nam thì logo sàn Việt (SCEX), không dùng logo Binance.
+  - Đoạn hook kiểu "gửi 1 tỷ, sàn đền 500 nghìn": cắt nhịp nhanh, mỗi hình khoảng 1 giây, số đếm chạy tụt thẳng từ 1 tỷ xuống
+    500 nghìn (num(..., frm=1000000000)) cho cà khịa vui.
+
 THAY ĐỔI 01/01/2027 (Trọng xem video 50 nguyên tắc: "rà soát lại những đoạn chữ lệch (xéo thay vì nằm ngang) và chữ đè lên nhân vật"):
   - Chữ trên hình luôn nằm ngang: con dấu (stamp) không còn xoay, board_kit.stamp bỏ rot, RigTest và board_layout mặc định 0 độ.
   - "Chữ đè nhân vật" là luật cho CHỮ TRÊN HÌNH (nhãn, thẻ số, con dấu, tiêu đề), KHÔNG phải phụ đề. Trọng (cùng ngày, lượt 3):

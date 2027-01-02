@@ -5257,6 +5257,24 @@
       "person": true,
       "who": "bao_ve",
       "body": "warm orange"
+    },
+    "prop_scex_rubber_band": {
+      "vi": "sợi dây nịt cao su vàng nâu. dùng khi nói 'còn cái nịt', mất sạch, không còn gì",
+      "en": "tan rubber band",
+      "vector": true,
+      "src": "google_flow_0201"
+    },
+    "prop_scex_seed_phrase_card": {
+      "vi": "tờ giấy ghi 12 từ khôi phục ví crypto, có bút chì. dùng khi nói seed phrase, tự giữ ví, tự giữ chìa khoá",
+      "en": "crypto wallet recovery phrase card with 12 word boxes",
+      "vector": true,
+      "src": "google_flow_0201"
+    },
+    "prop_scex_ledger_nano": {
+      "vi": "ví lạnh kiểu Ledger Nano X màu đen, nắp bạc, cắm cáp. dùng khi nói ví lạnh, tự giữ coin, rút coin về ví riêng (kèm logo LEDGER)",
+      "en": "Ledger Nano X style hardware wallet",
+      "vector": true,
+      "src": "google_flow_0201"
     }
   },
   "cameos": {

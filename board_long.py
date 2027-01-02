@@ -247,6 +247,38 @@ def body_colors(board: list[dict]) -> tuple[list[str], list[str]]:
     return err, sorted(set(warn))
 
 
+LOGO_DIR = ROOT / "assets" / "logos"
+
+# Trọng 02/01/2027 ("dựng ảnh khớp thực tế hơn nhé. Ví dụ sàn thì cần logo sàn, còn ví crypto thì phải pick đúng ví
+# chứ không phải cứ vẽ bừa"): câu nhắc tên sàn hay ví crypto nào thì cảnh đó phải có logo thật của đúng sàn, ví đó
+# (assets/logos/<MÃ>.png, lấy từ trang chính thức của hãng). Ví crypto vẽ thành ví tiền, heo đất cũng sai: dùng ví thật.
+BRAND_LOGOS = {"scex": "SCEX", "binance": "BINANCE", "bybit": "BYBIT", "okx": "OKX", "coinbase": "COINBASE",
+               "kraken": "KRAKEN", "ledger": "LEDGER", "metamask": "METAMASK", "trezor": "TREZOR"}
+
+
+def brand_logo_warnings(plan: dict, board: list[dict]) -> list[str]:
+    """Cảnh báo (không chặn dựng): cảnh có câu nhắc tên sàn hoặc ví crypto mà trên hình không có logo của nó."""
+    words = script_words(plan)
+    F = Finder(words)
+    idx, cur = [], 0
+    for sh in board:
+        i = F.find(sh.get("from", ""), cur)
+        idx.append(i)
+        cur = (i + 1) if i is not None else cur
+    out = []
+    for k, sh in enumerate(board):
+        if idx[k] is None or sh.get("kind") == "video":
+            continue
+        nxt = next((j for j in idx[k + 1:] if j is not None), len(words))
+        said = {norm(w) for w in words[idx[k]:nxt]}
+        shown = " ".join(str(m.get("src", "")) for m in sh.get("mg", []) if m.get("type") == "logo").upper()
+        for name, tk in BRAND_LOGOS.items():
+            if name in said and f"/{tk}.PNG" not in shown:
+                have = (LOGO_DIR / f"{tk}.png").exists()
+                out.append(f"cảnh {k + 1}: câu nhắc {name} mà hình không có logo {tk}"
+                           + ("" if have else f" (chưa có assets/logos/{tk}.png: lấy logo thật từ trang chính thức của hãng)"))
+    return out
+
 def check(plan: dict, board: list[dict]) -> list[str]:
     """Lỗi chặn dựng: file ảnh thiếu, cụm chữ "from" không tìm thấy (theo thứ tự), cụm "at" không có trong cảnh,
     quá 1 nhân vật penguin thân đen (body_colors)."""
@@ -862,6 +894,8 @@ def main(argv: list[str]) -> int:
         print("LỖI:", e)
     for w in body_colors(board)[1]:
         print("CẢNH BÁO:", w)
+    for w in brand_logo_warnings(plan, board):
+        print("CẢNH BÁO logo:", w)
     try:   # Trọng 19/12: soát câu gửi đọc giọng trước khi thu (prompt_review.py, không tốn Gemini, không chặn dựng)
         import prompt_review as PR
         for w in PR.voice_warnings(spoken_lines(plan)):

@@ -35,7 +35,7 @@ def _model():
 
 def words(t: str) -> list[str]:
     import vi_num   # bản nghe lại hay ghi số bằng chữ số: đổi sang chữ để so với lời đọc (23/11)
-    t = vi_num.say_numbers(t.replace('%', ' phần trăm')).lower()
+    t = vi_num.say_numbers(vi_num.say_dates(t).replace('%', ' phần trăm')).lower()   # 02/01/2027: ngày tháng, VN đọc như giọng đọc
     t = re.sub(r"\[[^\]]*\]", " ", t)
     # "một nghìn lẻ sáu mươi" (lời đọc) và "một nghìn không trăm sáu mươi" (Whisper) là cùng một số
     t = re.sub(r"\b(nghìn|ngàn) lẻ (\w+ mươi)", r"\1 không trăm \2", t)
