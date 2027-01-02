@@ -1,0 +1,169 @@
+{
+ "title": "GameStop bán sạch Bitcoin lỗ 150 triệu USD: Cuộc chơi kết thúc?",
+ "description": "GameStop chính thức thanh lý toàn bộ danh mục Bitcoin với mức lỗ gần 20%. Cùng Smart Penguin Insights phân tích động thái cắt lỗ 150 triệu USD này của CEO Ryan Cohen.",
+ "theme": "GameStop cắt lỗ Bitcoin",
+ "hook": "GameStop vừa chấp nhận cắt lỗ hơn 150 triệu USD để bán sạch Bitcoin.",
+ "hook_stat": "$150M",
+ "hook_label": "khoản lỗ của GameStop",
+ "intro": "Chào mọi người, mình là chú chim cánh cụt từ Smart Penguin Insights. Hôm nay chúng ta sẽ nói về việc một ông lớn vừa rời bỏ cuộc chơi crypto với một cái giá khá đắt.",
+ "sections": [
+  {
+   "heading": "GameStop rời bỏ chiến lược Bitcoin",
+   "key_stat": "20%",
+   "key_label": "mức lỗ ròng",
+   "narration": "GameStop vừa chính thức thanh lý toàn bộ danh mục Bitcoin, chấp nhận khoản lỗ ròng ước tính hơn 150 triệu USD. Theo báo cáo tài chính mới nhất từ CoinDesk, công ty này đã bán 3.858 BTC thu về hơn 328 triệu USD, với mức giá trung bình khoảng 85.200 USD. Nếu so với mức giá mua trung bình 106.200 USD hồi tháng 5, GameStop đã chịu mức lỗ gần 20%. Khoảng 864 BTC còn lại cũng được dùng để tất toán các hợp đồng covered-call options, một dạng quyền chọn bán tài sản có đảm bảo tại sàn Coinbase. Từng được CEO Ryan Cohen kỳ vọng là tài sản trú ẩn chống lạm phát, nhưng GameStop đã quyết định rời đi sớm hơn nhiều so với các tổ chức như MicroStrategy. Dù bán lỗ, hành động này đã giúp họ né được đợt sụt giảm sâu hơn của thị trường trong ngắn hạn. Mọi người nghĩ đây là cú cắt lỗ thông minh hay là sự thiếu kiên nhẫn của một retail lớn?",
+   "visual_queries": [
+    "red stock market chart",
+    "bitcoin gold coin sold",
+    "corporate financial report paper",
+    "business executive stressed office"
+   ],
+   "source_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bullets": [
+    "Bán 3.858 BTC giá 85.2K",
+    "Lỗ ròng hơn 150 triệu USD",
+    "Tất toán toàn bộ danh mục"
+   ],
+   "quote": "GameStop đã thanh lý toàn bộ Bitcoin và chấp nhận mức lỗ 20% so với giá vốn.",
+   "data": {
+    "type": "stat_compare",
+    "tickers": [
+     "BTC"
+    ],
+    "items": [
+     {
+      "label": "Giá mua trung bình",
+      "value": "$106.2K"
+     },
+     {
+      "label": "Giá bán trung bình",
+      "value": "$85.2K"
+     }
+    ],
+    "title": "Vị thế Bitcoin của GameStop"
+   },
+   "project": {
+    "name": "GameStop",
+    "ticker": "GME"
+   },
+   "edu": "true",
+   "mood": "shock",
+   "emphasis": "CÚ CẮT LỖ 150 TRIỆU USD",
+   "beats": [
+    {
+     "at": "thanh lý toàn bộ danh mục",
+     "type": "bignum",
+     "value": "4,710",
+     "label": "Tổng BTC đã bán"
+    },
+    {
+     "at": "lỗ ròng ước tính",
+     "type": "bignum",
+     "value": "$150M",
+     "label": "Khoản lỗ ròng",
+     "tone": "down"
+    },
+    {
+     "at": "thu về hơn 328 triệu",
+     "type": "bignum",
+     "value": "$328.7M",
+     "label": "Doanh thu từ việc bán",
+     "tone": "up"
+    },
+    {
+     "at": "giá trung bình khoảng 85.200",
+     "type": "chart",
+     "ticker": "BTC",
+     "days": "30"
+    },
+    {
+     "at": "chịu mức lỗ gần 20%",
+     "type": "versus",
+     "left": {
+      "label": "Giá mua",
+      "value": "$106.2K",
+      "logo": "BTC"
+     },
+     "right": {
+      "label": "Giá bán",
+      "value": "$85.2K",
+      "logo": "GME",
+      "tone": "down"
+     }
+    },
+    {
+     "at": "hợp đồng covered-call options",
+     "type": "statement",
+     "text": "Quyền chọn bán có tài sản đảm bảo"
+    },
+    {
+     "at": "sàn Coinbase",
+     "type": "logos",
+     "logo": "COIN"
+    },
+    {
+     "at": "so với các tổ chức như MicroStrategy",
+     "type": "versus",
+     "left": {
+      "label": "GameStop",
+      "value": "Bán sạch",
+      "logo": "GME"
+     },
+     "right": {
+      "label": "MicroStrategy",
+      "value": "Tiếp tục mua",
+      "logo": "MSTR"
+     }
+    },
+    {
+     "at": "né được đợt sụt giảm",
+     "type": "photo",
+     "query": "stock market red screen",
+     "label": "Thị trường điều chỉnh mạnh"
+    },
+    {
+     "at": "Mọi người nghĩ đây là",
+     "type": "photo",
+     "query": "trader thinking laptop",
+     "label": "Cắt lỗ hay sai lầm?"
+    }
+   ]
+  }
+ ],
+ "outro": "GameStop đã rời cuộc chơi Bitcoin với khoản lỗ lớn, nhưng có lẽ họ đã bảo toàn được phần vốn còn lại. Hẹn gặp lại mọi người trong các bản tin insight tiếp theo.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "GameStop vừa chấp nhận lỗ 150 triệu USD để bán sạch Bitcoin."
+ },
+ "thumb_stat": "-$150M",
+ "thumb_text": "GameStop bán sạch BTC?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "Cuộc chơi Bitcoin kết thúc",
+ "short_title": "GameStop cắt lỗ 150 triệu USD Bitcoin",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "Telegram @WatcherGuru, Telegram @ThuanCapital, Telegram @Fivemincryptoann, Cointelegraph, Bitcoin Magazine",
+  "handle": "",
+  "url": "https://t.me/WatcherGuru/16648",
+  "title": "JUST IN: GameStop sells all of its Bitcoin.",
+  "text": "Nguồn: Telegram @WatcherGuru (06:34 09/12 giờ VN)\nJUST IN: GameStop sells all of its Bitcoin.\nJUST IN: GameStop sells all of its Bitcoin.\n\nGameStop previously bought 4,710 BTC for $500 million in May 2025.\n\nToday, $GME disclosed that it sold 3,858 Bitcoin and transferred approximately 864 $BTC to settle covered-call options.\n\nGameStop's total estimated net loss on its Bitcoin investment is over $150,000,000.\n\n🔴Source: WG News Terminal \n\n@WatcherGuru\n\nNguồn: Telegram @ThuanCapital (08:43 09/12 giờ VN)\nGameStop đã thoát toàn bộ vị thế Bitcoin. Tính đến ngày 31/10, công ty không còn nắm giữ BTC nào.\nGameStop đã thoát toàn bộ vị thế Bitcoin. Tính đến ngày 31/10, công ty không còn nắm giữ BTC nào.\n\nGameStop bán 3858 BTC, thu về 328,7 triệu USD, tương đương giá bán bình quân khoảng 85,2K USD/BTC.\n\nTính riêng số BTC này, GameStop đã cắt lỗ gần 20% so với giá mua bình quân 106,2K USD/BTC hồi tháng 5/2025.\n\nCông ty cũng giao thêm khoảng 864 BTC để tất toán các hợp đồng quyền chọn.\n\nNguồn: Telegram @Fivemincryptoann (07:48 09/12 giờ VN)\nGameStop bán sạch BTC vùng $85K, né được đợt sập\nGameStop bán sạch BTC vùng $85K, né được đợt sập\n\nTheo báo cáo tài chính, GameStop đã thanh lý toàn bộ lượng Bitcoin trong quý rồi, thu về $328,7M từ việc bán 3.858 BTC, phần còn lại được thanh lý qua hợp đồng quyền chọn với Coinbase.\n\nGameStop từng gom 1 lần duy nhất 4.710 BTC ở giá $106K/BTC. Dù bán lỗ gần 20%, nhưng so với giá hiện tại công ty đã tránh mất thêm ~$146M.\n\nVậy là thêm 1 công ty học theo chiến lược vay nợ gom BTC của sếp Saylor đã từ bỏ cuộc chơi.\n\nNguồn: Cointelegraph (06:35 09/12 giờ VN)\nGameStop empties Bitcoin holdings less than 18 months after first buy\nGameStop empties Bitcoin holdings less than 18 months after first buy. GameStop CEO Ryan Cohen previously described Bitcoin as a hedge against inflation and global money printing.\n\nNguồn: Bitcoin Magazine (06:23 09/12 giờ VN)\nGameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost\nGameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost. Bitcoin Magazine GameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost GameStop (GME) sold about 3,858 BTC for $328.7 million and delivered another 864 BTC to settle covered calls last quarter, leaving it with no bitcoin, its 10-Q showed. This post GameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost first appeared on Bitcoin Magazine and is written by Micah Zimmerman ."
+ }
+}

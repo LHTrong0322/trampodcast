@@ -1,0 +1,142 @@
+{
+ "title": "EU đề xuất cấm giao dịch KuCoin trong gói trừng phạt Nga mới nhất",
+ "description": "Ủy ban Châu Âu vừa đưa sàn KuCoin vào danh mục đề xuất cấm giao dịch do cáo buộc vi phạm lệnh trừng phạt. Sự kiện này gây áp lực lớn lên tính thanh khoản và niềm tin của người dùng vào các sàn CEX.",
+ "theme": "Pháp lý sàn giao dịch KuCoin",
+ "hook": "KuCoin vừa bị Ủy ban Châu Âu đề xuất cấm giao dịch trong gói trừng phạt thứ 22",
+ "hook_stat": "22",
+ "hook_label": "Gói trừng phạt của EU",
+ "intro": "Chào mọi người, mình là Smart Penguin Insights, hôm nay chúng ta sẽ nói về tin nóng liên quan đến việc sàn KuCoin đang đối mặt với nguy cơ bị cấm giao dịch tại Châu Âu.",
+ "sections": [
+  {
+   "heading": "KuCoin và rủi ro pháp lý từ lệnh trừng phạt của EU",
+   "key_stat": "17",
+   "key_label": "Tổ chức bị đề xuất trừng phạt",
+   "narration": "Mới đây, Ủy ban Châu Âu đề xuất cấm giao dịch sàn KuCoin cùng mười sáu tổ chức tài chính khác trong gói trừng phạt thứ hai mươi hai. Theo Reuters, lý do là KuCoin bị cáo buộc hỗ trợ các hoạt động lách lệnh trừng phạt nhắm vào Nga. Hiện đề xuất này cần sự đồng thuận của tất cả quốc gia thành viên EU mới chính thức có hiệu lực. Tuy nhiên, nước Áo đã hành động ngay lập tức khi đình chỉ hoạt động chi nhánh KuCoin tại đây. Đây là bài học lớn cho retail về rủi ro tập trung của các sàn CEX trước áp lực địa chính trị. Nếu lệnh cấm chính thức thực thi, việc nạp rút và thanh khoản của người dùng khu vực này sẽ gặp khó khăn lớn. Mọi người có đang lo ngại về tính an toàn của các sàn CEX hiện nay không?",
+   "visual_queries": [
+    "european commission building",
+    "kucoin crypto logo",
+    "austria flag vienna",
+    "lawyer gavel court"
+   ],
+   "source_ids": [
+    0
+   ],
+   "bullets": [
+    "EU đề xuất cấm KuCoin",
+    "Cáo buộc vi phạm trừng phạt",
+    "Áo đã đình chỉ hoạt động"
+   ],
+   "quote": "KuCoin bị đưa vào tầm ngắm của EU do liên quan đến lệnh trừng phạt Nga",
+   "data": {
+    "type": "stat_compare",
+    "tickers": [],
+    "items": [
+     {
+      "label": "Đồng thuận EU",
+      "value": "27/27"
+     },
+     {
+      "label": "Áo xử lý",
+      "value": "Ngay lập tức"
+     }
+    ],
+    "title": "Tình trạng pháp lý tại EU"
+   },
+   "project": {
+    "name": "KuCoin",
+    "ticker": "KCS"
+   },
+   "edu": "true",
+   "mood": "warn",
+   "emphasis": "RỦI RO CEX",
+   "beats": [
+    {
+     "at": "Mới đây",
+     "type": "bignum",
+     "value": "22nd",
+     "label": "Gói trừng phạt của EU"
+    },
+    {
+     "at": "Ủy ban Châu Âu",
+     "type": "logos",
+     "logo": "EU"
+    },
+    {
+     "at": "KuCoin",
+     "type": "logos",
+     "logo": "KCS"
+    },
+    {
+     "at": "Reuters",
+     "type": "photo",
+     "query": "financial news agency screen",
+     "label": "Theo tin từ Reuters"
+    },
+    {
+     "at": "đồng thuận",
+     "type": "statement",
+     "text": "Cần 27/27 quốc gia EU đồng ý"
+    },
+    {
+     "at": "nước Áo",
+     "type": "logos",
+     "logo": "AUSTRIA"
+    },
+    {
+     "at": "Retail",
+     "type": "versus",
+     "left": {
+      "label": "CEX",
+      "value": "Rủi ro tập trung",
+      "logo": "CEX"
+     },
+     "right": {
+      "label": "DEX",
+      "value": "Tự quản lý",
+      "logo": "DEX"
+     }
+    },
+    {
+     "at": "nạp rút",
+     "type": "photo",
+     "query": "red stock market screen",
+     "label": "Nguy cơ tắc nghẽn thanh khoản"
+    },
+    {
+     "at": "Mọi người",
+     "type": "statement",
+     "text": "Bạn có đang giữ tài sản trên CEX?"
+    }
+   ]
+  }
+ ],
+ "outro": "Rủi ro địa chính trị luôn là biến số khó lường với các sàn tập trung, hãy luôn có phương án dự phòng cho tài sản của mình. Đừng quên theo dõi kênh để cập nhật những diễn biến mới nhất, chào mọi người.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "EU đề xuất cấm KuCoin vì cáo buộc lách lệnh trừng phạt"
+ },
+ "thumb_stat": "17",
+ "thumb_text": "eu đề xuất cấm kucoin?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "Gói trừng phạt mới nhất",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "Telegram @wublockchainenglish, The Defiant, Telegram @unfolded",
+  "handle": "",
+  "url": "https://t.me/wublockchainenglish/27101",
+  "title": "JUST IN: EU Commission Proposes Transaction Ban on KuCoin in 22nd Russia Sanctions Package",
+  "text": "Nguồn: Telegram @wublockchainenglish (16:47 08/12 giờ VN)\nJUST IN: EU Commission Proposes Transaction Ban on KuCoin in 22nd Russia Sanctions Package\nJUST IN: EU Commission Proposes Transaction Ban on KuCoin in 22nd Russia Sanctions Package\n\nAccording to Reuters, the European Commission has proposed a transaction ban on crypto exchange KuCoin for allegedly significantly undermining sanctions against Russia, alongside 16 other banks, payment firms and crypto companies. EU envoys are still debating the final text, and the sanctions package requires unanimous approval from all EU member states to become law. — link\n\nNguồn: The Defiant (17:03 08/12 giờ VN)\nEU Proposal Targets KuCoin; Austria Bars EU Unit From Operating\nEU Proposal Targets KuCoin; Austria Bars EU Unit From Operating. The proposed transaction ban, reported by Reuters, needs unanimous backing from EU member states. Austria’s separate order took immediate effect.\n\nNguồn: Telegram @unfolded (16:38 08/12 giờ VN)\nEuropean Commission proposes transaction ban on KuCoin in 22nd package of Russia sanctions, document shows — link | AI comment\nEuropean Commission proposes transaction ban on KuCoin in 22nd package of Russia sanctions, document shows — link | AI comment"
+ }
+}

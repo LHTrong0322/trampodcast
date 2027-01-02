@@ -1,0 +1,222 @@
+{
+ "title": "Nvidia chi 290 triệu đô dàn xếp vụ kiện che giấu doanh thu crypto",
+ "description": "Nvidia vừa đồng ý trả khoản tiền lớn để chấm dứt vụ kiện liên quan đến khai thác crypto. Cùng lúc đó, CEO Jensen Huang và ban lãnh đạo đang đối mặt với nhiều bê bối cá nhân và pháp lý.",
+ "theme": "Rủi ro pháp lý của Nvidia",
+ "hook": "Cổ đông cáo buộc Nvidia giấu việc doanh thu chip năm 2018 phình ra nhờ khai thác crypto, nên khi thị trường hạ nhiệt, retail ôm lỗ.",
+ "hook_stat": "$290M",
+ "hook_label": "Khoản tiền dàn xếp",
+ "intro": "Chào mọi người, mình là Smart Penguin Insights. Hôm nay chúng ta sẽ nói về những sóng gió pháp lý và quản trị đang bủa vây gã khổng lồ chip Nvidia.",
+ "sections": [
+  {
+   "heading": "Nvidia và khoản chi 290 triệu đô la",
+   "key_stat": "$290M",
+   "key_label": "Tiền dàn xếp kiện tụng",
+   "narration": "Cổ đông cáo buộc Nvidia giấu việc doanh thu chip năm 2018 phình ra nhờ khai thác crypto, nên khi thị trường hạ nhiệt, retail ôm lỗ. Nvidia chọn dàn xếp, tức trả 290 triệu đô để khỏi ra tòa, dù phủ nhận sai phạm và tòa chưa duyệt. Với một công ty vốn hóa hàng nghìn tỷ đô, 290 triệu đô la chỉ chưa tới 0,01%. Sau đợt crypto 2018, doanh thu gaming của Nvidia quý 4 năm tài chính 2019 giảm 45% so với cùng kỳ. Bài học cho retail: năm tài chính 2018, Nvidia ghi khoảng 289 triệu đô doanh thu riêng từ crypto, chỉ khoảng 3% tổng. Hãy xem công ty có tách riêng khoản đó hay không. Bình luận nhé, và theo dõi Smart Penguin Insights!",
+   "visual_queries": [
+    "computer chip hardware components",
+    "legal gavel court room",
+    "corporate office building exterior",
+    "business news broadcast screen"
+   ],
+   "source_ids": [
+    0,
+    1,
+    2
+   ],
+   "bullets": [
+    "Chi 290 triệu đô dàn xếp",
+    "Bê bối quan hệ insider",
+    "Điều trần trước Quốc hội"
+   ],
+   "quote": "Nvidia đồng ý trả tiền để chấm dứt các cáo buộc che giấu doanh thu crypto.",
+   "data": {
+    "type": "stat_compare",
+    "tickers": [],
+    "items": [
+     {
+      "label": "Tiền dàn xếp",
+      "value": "$290M"
+     },
+     {
+      "label": "Đối tượng kiện",
+      "value": "Cổ đông"
+     }
+    ],
+    "title": "Chi tiết vụ kiện Nvidia"
+   },
+   "project": {
+    "name": "Nvidia",
+    "ticker": "NVDA"
+   },
+   "edu": "true",
+   "emphasis": "TIN NÓNG TRONG NGÀY",
+   "beats": [
+    {
+     "at": "cáo buộc Nvidia giấu",
+     "type": "logos",
+     "logo": "NVDA"
+    },
+    {
+     "at": "trả 290 triệu đô",
+     "type": "bignum",
+     "value": "$290M",
+     "label": "Nvidia dàn xếp để tránh ra tòa",
+     "tone": "neutral"
+    },
+    {
+     "at": "phủ nhận sai phạm",
+     "type": "versus",
+     "left": {
+      "label": "Cổ đông kiện",
+      "value": "Bị cáo buộc giấu",
+      "note": "Doanh thu crypto",
+      "tone": "down"
+     },
+     "right": {
+      "label": "Nvidia",
+      "value": "Không sai phạm",
+      "note": "Tòa chưa duyệt",
+      "tone": "neutral"
+     }
+    },
+    {
+     "at": "chưa tới 0,01%",
+     "type": "bignum",
+     "value": "0,01%",
+     "label": "290 triệu đô so với vốn hóa Nvidia",
+     "tone": "neutral"
+    },
+    {
+     "at": "giảm 45%",
+     "type": "bignum",
+     "value": "-45%",
+     "label": "Doanh thu gaming Nvidia, quý 4 FY2019",
+     "tone": "down"
+    },
+    {
+     "at": "doanh thu riêng từ crypto",
+     "type": "versus",
+     "left": {
+      "label": "Doanh thu crypto",
+      "value": "289 triệu đô",
+      "note": "Năm tài chính 2018",
+      "tone": "neutral"
+     },
+     "right": {
+      "label": "Tổng doanh thu",
+      "value": "9,7 tỷ đô",
+      "note": "Chỉ khoảng 3%",
+      "tone": "neutral"
+     }
+    },
+    {
+     "at": "tách riêng khoản đó",
+     "type": "versus",
+     "left": {
+      "label": "Soi báo cáo",
+      "value": "Có mục crypto riêng",
+      "note": "Đo được rủi ro",
+      "tone": "up"
+     },
+     "right": {
+      "label": "Không tách",
+      "value": "Gộp chung",
+      "note": "Khó đo rủi ro",
+      "tone": "down"
+     }
+    }
+   ]
+  }
+ ],
+ "outro": "Những tin tức về Nvidia cho thấy rủi ro quản trị luôn tồn tại ngay cả với những gã khổng lồ. Nội dung này không phải lời khuyên đầu tư. Mọi người nhớ đăng ký kênh để nhận thêm nhiều insight thực chiến nhé.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "Nvidia vừa chi 290 triệu đô la để dàn xếp vụ kiện crypto."
+ },
+ "thumb_stat": "$290M",
+ "thumb_text": "nvidia đang gặp rắc rối?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "Dàn xếp kiện tụng cổ đông",
+ "short_title": "Nvidia chi $290M dàn xếp vụ kiện crypto",
+ "thumb_style": "stat",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Theo dõi Smart Penguin Insights để không lỡ tin nóng nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "DL News, Telegram @WatcherGuru, Decrypt",
+  "handle": "",
+  "url": "https://www.dlnews.com/articles/regulation/nvidia-agrees-to-usd290-million-settlement-in-shareholder-suit-over-crypto-mining/",
+  "title": "Nvidia agrees to $290 million settlement in shareholder suit over crypto mining",
+  "text": "Nguồn: DL News (02:09 02/12 giờ VN)\nNvidia agrees to $290 million settlement in shareholder suit over crypto mining\nNvidia agrees to $290 million settlement in shareholder suit over crypto mining. Nvidia agreed to a $290 million settlement over crypto-related chip demand disclosures. It denies wrongdoing, and final court approval is still pending.\n\nNguồn: Telegram @WatcherGuru (04:40 02/12 giờ VN)\nJUST IN: Nvidia $NVDA executive Kimberly Powell who had affair with CEO Jensen Huang is now on leave.\nJUST IN: Nvidia $NVDA executive Kimberly Powell who had affair with CEO Jensen Huang is now on leave.\n\n📰 https://watcherguru.com\n\n@WatcherGuru\n\nNguồn: Decrypt (03:57 02/12 giờ VN)\nNvidia’s Jensen Huang Tells Congress He Didn’t Believe Alice Huang Was a Chinese Spy\nNvidia’s Jensen Huang Tells Congress He Didn’t Believe Alice Huang Was a Chinese Spy. In his first congressional appearance since being ousted and reinstated, the Nvidia CEO testified under oath that he never knowingly gave Alice Huang sensitive information."
+ },
+ "lint": [
+  "Phần 1: từ 'nvidia giấu việc doanh thu chip...' có 11 giây không đổi hình (tối đa 6 giây), thêm 1 hình số liệu, ảnh hoặc ví dụ.",
+  "Phần 1: từ 'phủ nhận sai phạm và tòa...' có 7 giây không đổi hình (tối đa 6 giây), thêm 1 hình số liệu, ảnh hoặc ví dụ.",
+  "Phần 1: từ 'chưa tới 0 01% sau đợt...' có 6 giây không đổi hình (tối đa 6 giây), thêm 1 hình số liệu, ảnh hoặc ví dụ.",
+  "Phần 1: từ 'giảm 45% so với cùng kỳ...' có 6 giây không đổi hình (tối đa 6 giây), thêm 1 hình số liệu, ảnh hoặc ví dụ.",
+  "Phần 1: từ 'doanh thu riêng từ crypto chỉ...' có 15 giây không đổi hình (tối đa 6 giây), thêm 1 hình số liệu, ảnh hoặc ví dụ.",
+  "Cả video chưa có biểu đồ giá nào. Thêm ít nhất 1 hình 'race' hoặc 'chart' (giá thật của coin đang nói tới).",
+  "Hình so sánh 'phủ nhận sai phạm': giá trị 'Giấu doanh thu' / 'Không sai phạm' không phải con số, VS vô nghĩa. Dùng thẻ chữ hoặc 2 số thật.",
+  "Hình so sánh 'phủ nhận sai phạm': số left 'Giấu doanh thu' quá dài (tối đa 11 ký tự), số to sẽ bị co nhỏ.",
+  "Hình so sánh 'phủ nhận sai phạm': số right 'Không sai phạm' quá dài (tối đa 11 ký tự), số to sẽ bị co nhỏ.",
+  "Hình so sánh 'doanh thu riêng từ crypto': số left '289 triệu đô' quá dài (tối đa 11 ký tự), số to sẽ bị co nhỏ.",
+  "Thiếu hook_screen (chữ to trên hình giây 0). Điền tối đa 8 từ, có con số hoặc tên lớn, vd 'HYPE +150%. AAVE -35%.'",
+  "Tiêu đề short phần 1 dài 57 ký tự, tối đa 46 (2 dòng), video đã duyệt đều 25 đến 46."
+ ],
+ "posts": [
+  {
+   "author": "DL News, Telegram @WatcherGuru, Decrypt",
+   "handle": "",
+   "url": "https://www.dlnews.com/articles/regulation/nvidia-agrees-to-usd290-million-settlement-in-shareholder-suit-over-crypto-mining/",
+   "title": "Nvidia agrees to $290 million settlement in shareholder suit over crypto mining",
+   "text": "Nguồn: DL News (02:09 02/12 giờ VN)\nNvidia agrees to $290 million settlement in shareholder suit over crypto mining\nNvidia agrees to $290 million settlement in shareholder suit over crypto mining. Nvidia agreed to a $290 million settlement over crypto-related chip demand disclosures. It denies wrongdoing, and final court approval is still pending.\n\nNguồn: Telegram @WatcherGuru (04:40 02/12 giờ VN)\nJUST IN: Nvidia $NVDA executive Kimberly Powell who had affair with CEO Jensen Huang is now on leave.\nJUST IN: Nvidia $NVDA executive Kimberly Powell who had affair with CEO Jensen Huang is now on leave.\n\n📰 https://watcherguru.com\n\n@WatcherGuru\n\nNguồn: Decrypt (03:57 02/12 giờ VN)\nNvidia’s Jensen Huang Tells Congress He Didn’t Believe Alice Huang Was a Chinese Spy\nNvidia’s Jensen Huang Tells Congress He Didn’t Believe Alice Huang Was a Chinese Spy. In his first congressional appearance since being ousted and reinstated, the Nvidia CEO testified under oath that he never knowingly gave Alice Huang sensitive information."
+  }
+ ],
+ "images": {
+  "intro": [],
+  "s0": [
+   "s0_1.jpg"
+  ]
+ },
+ "image_credits": {
+  "s0_0.jpg": "Marlboro-man-1968 / Wikimedia Commons (CC BY-SA 4.0)",
+  "s0_1.jpg": "U.S. Air Force photo by Airman 1st Class / Wikimedia Commons (Public domain)",
+  "s0_2.jpg": "Holly Higgins / Wikimedia Commons (CC BY 2.0)"
+ },
+ "parts": [
+  {
+   "key": "hook",
+   "text": "Cổ đông kiện vì nói Nvidia giấu việc doanh thu chip đang phình ra nhờ khai thác crypto, khiến retail thiệt hại nặng khi thị trường hạ nhiệt."
+  },
+  {
+   "key": "intro",
+   "text": "Chào mọi người, mình là Smart Penguin Insights. Hôm nay chúng ta sẽ nói về những sóng gió pháp lý và quản trị đang bủa vây gã khổng lồ chip Nvidia."
+  },
+  {
+   "key": "s0",
+   "text": "Cổ đông kiện vì nói Nvidia giấu việc doanh thu chip đang phình ra nhờ khai thác crypto, khiến retail thiệt hại nặng khi thị trường hạ nhiệt. Nvidia chọn dàn xếp, tức trả 290 triệu đô để khỏi ra tòa, dù phủ nhận sai phạm và tòa chưa duyệt. Với một công ty vốn hóa hàng nghìn tỷ đô, 290 triệu đô la chỉ chưa tới 0,01%. Sau đợt crypto 2018, doanh thu gaming của Nvidia quý 4 năm tài chính 2019 giảm 45% so với cùng kỳ. Bài học cho retail: năm tài chính 2018, Nvidia ghi khoảng 289 triệu đô doanh thu riêng từ crypto, chỉ khoảng 3% tổng. Hãy xem công ty có tách riêng khoản đó hay không. Không phải lời khuyên đầu tư. 290 triệu đô chỉ là 0,01%, vậy lần sau retail nên soi gì? Bình luận nhé, và theo dõi Smart Penguin Insights!"
+  },
+  {
+   "key": "outro",
+   "text": "Những tin tức về Nvidia cho thấy rủi ro quản trị luôn tồn tại ngay cả với những gã khổng lồ. Nội dung này không phải lời khuyên đầu tư. Mọi người nhớ đăng ký kênh để nhận thêm nhiều insight thực chiến nhé."
+  },
+  {
+   "key": "short_cta",
+   "text": "Theo dõi Smart Penguin Insights để không lỡ tin nóng nhé!"
+  }
+ ],
+ "voices": {
+  "gemini:Ludo@kol": "gemini_Ludo_kol"
+ },
+ "voice": "gemini:Ludo@kol"
+}

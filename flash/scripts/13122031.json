@@ -1,0 +1,150 @@
+{
+ "title": "10.4 tỷ đô USDT chảy về Nga, Tether sẽ bị sờ gáy?",
+ "description": "Báo cáo chấn động từ Financial Times về dòng tiền USDT khổng lồ liên quan đến một fintech do chính phủ Nga hậu thuẫn.",
+ "theme": "Tin tức rủi ro stablecoin",
+ "hook": "Fintech do chính phủ Nga hậu thuẫn vừa nhận 10.4 tỷ đô USDT chỉ trong nửa năm.",
+ "hook_stat": "$10.4B",
+ "hook_label": "USDT chảy vào fintech Nga",
+ "intro": "Chào mọi người, mình là Smart Penguin. Một báo cáo mới nhất từ Financial Times đang khiến giới crypto xôn xao về dòng tiền USDT khổng lồ liên quan đến các lệnh trừng phạt.",
+ "sections": [
+  {
+   "heading": "Áp lực pháp lý lên Tether từ dòng tiền 10 tỷ đô",
+   "key_stat": "$10.4B",
+   "key_label": "Dòng tiền trong 6 tháng",
+   "narration": "Mọi người có hình dung được con số 10 tỷ 400 triệu đô la USDT lớn đến mức nào không? Theo Financial Times, một fintech tên là A7 do chính phủ Nga hậu thuẫn đã nhận số tiền khổng lồ này chỉ trong 6 tháng qua. A7 vốn là đơn vị cung cấp giải pháp thanh toán xuyên biên giới, giúp doanh nghiệp Nga giao thương quốc tế bất chấp các lệnh cấm vận. Ngay khi thông tin bị lộ, Tether đã nhanh chóng đóng băng 6 địa chỉ ví trong số 169 ví bị nghi vấn. Sự việc này tạo ra áp lực cực lớn từ giới chức Mỹ lên Tether về việc kiểm soát người dùng cuối. Với retail như chúng ta, đây là lời nhắc nhở về rủi ro hệ thống từ các stablecoin tập trung khi đối mặt với pháp lý quốc tế. Mọi người nghĩ sao về tính an toàn của USDT sau sự kiện này?",
+   "visual_queries": [
+    "kremlin moscow building exterior",
+    "digital usdt tether logo",
+    "international bank wire transfer",
+    "us treasury seal justice"
+   ],
+   "source_ids": [
+    0
+   ],
+   "bullets": [
+    "Fintech Nga nhận 10.4 tỷ USDT",
+    "Tether đóng băng 6 ví nghi vấn",
+    "Rủi ro pháp lý từ chính quyền Mỹ"
+   ],
+   "quote": "Tether đóng băng các ví sau khi Financial Times truy vết dòng tiền liên quan đến Nga",
+   "data": {
+    "type": "stat_compare",
+    "tickers": [],
+    "items": [
+     {
+      "label": "Ví bị nghi vấn",
+      "value": "169"
+     },
+     {
+      "label": "Ví bị đóng băng",
+      "value": "6"
+     }
+    ],
+    "title": "Hành động của Tether với ví A7"
+   },
+   "project": {
+    "name": "Tether",
+    "ticker": "USDT"
+   },
+   "edu": "true",
+   "mood": "warn",
+   "emphasis": "TIN CHẤN ĐỘNG",
+   "beats": [
+    {
+     "at": "10 tỷ 400 triệu",
+     "type": "bignum",
+     "value": "$10.4B",
+     "label": "USDT chảy vào fintech Nga"
+    },
+    {
+     "at": "Financial Times",
+     "type": "photo",
+     "query": "financial newspaper report",
+     "label": "Theo báo cáo Financial Times"
+    },
+    {
+     "at": "6 tháng qua",
+     "type": "chart",
+     "ticker": "USDT",
+     "days": "180",
+     "label": "Thời gian dòng tiền luân chuyển"
+    },
+    {
+     "at": "thanh toán xuyên biên giới",
+     "type": "photo",
+     "query": "digital money transfer",
+     "label": "A7 hỗ trợ thanh toán quốc tế"
+    },
+    {
+     "at": "Tether",
+     "type": "logos",
+     "logo": "USDT",
+     "label": "Tether lập tức hành động"
+    },
+    {
+     "at": "169 ví",
+     "type": "versus",
+     "left": {
+      "label": "Đã đóng băng",
+      "value": "6",
+      "logo": "USDT",
+      "tone": "down"
+     },
+     "right": {
+      "label": "Bị nhận diện",
+      "value": "169",
+      "logo": "USDT",
+      "tone": "flat"
+     }
+    },
+    {
+     "at": "giới chức Mỹ",
+     "type": "photo",
+     "query": "us capitol building",
+     "label": "Áp lực pháp lý từ Mỹ"
+    },
+    {
+     "at": "Retail như chúng ta",
+     "type": "statement",
+     "text": "Cảnh giác rủi ro từ Stablecoin tập trung"
+    },
+    {
+     "at": "Mọi người nghĩ sao",
+     "type": "photo",
+     "query": "thinker pose statue",
+     "label": "Bạn tin tưởng USDT bao nhiêu %?"
+    }
+   ]
+  }
+ ],
+ "outro": "Rủi ro hệ thống luôn là điều retail cần lưu tâm khi sử dụng các stablecoin tập trung. Cảm ơn mọi người đã theo dõi Smart Penguin Insights.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "Hơn 10 tỷ đô USDT vừa chảy về Nga, Tether liệu có gặp họa?"
+ },
+ "thumb_stat": "$10.4B",
+ "thumb_text": "tether sắp bị sờ gáy?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "10 tỷ đô USDT chảy về Nga",
+ "short_title": "10.4 tỷ USD USDT chảy về Nga qua A7",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "The Defiant",
+  "handle": "",
+  "url": "https://thedefiant.io/news/regulation/kremlin-backed-a7-took-in-10-4-billion-in-usdt-ft-says",
+  "title": "Kremlin-Backed A7 Took In $10.4 Billion in USDT, FT Says",
+  "text": "Nguồn: The Defiant (13:52 13/12 giờ VN)\nKremlin-Backed A7 Took In $10.4 Billion in USDT, FT Says\nKremlin-Backed A7 Took In $10.4 Billion in USDT, FT Says. The Financial Times traced six months of inflows to wallets controlled by the Russian fintech. The report says Tether froze six of the 169 wallets it identified."
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "title": "Fed tăng lãi suất lên 4.25%, Bitcoin chính thức thủng mốc $50,000",
+ "description": "Cập nhật nhanh quyết định tăng lãi suất mới nhất của Fed và phản ứng tiêu cực của thị trường crypto khi Bitcoin mất mốc quan trọng.",
+ "theme": "Fed tăng lãi suất cuối 2026",
+ "hook": "Fed vừa tăng lãi suất lên bốn phẩy hai lăm phần trăm, đẩy Bitcoin thủng mốc năm mươi nghìn đô.",
+ "hook_stat": "4.25%",
+ "hook_label": "Lãi suất mới của Fed",
+ "intro": "Chào mọi người, Fed vừa có một quyết định quan trọng vào cuối năm hai nghìn không trăm hai mươi sáu ảnh hưởng trực tiếp tới túi tiền của chúng ta, mình sẽ điểm nhanh những diễn biến mới nhất này.",
+ "sections": [
+  {
+   "heading": "Fed cứng rắn tăng lãi suất, Bitcoin rơi khỏi mốc $50,000",
+   "key_stat": "4.25%",
+   "key_label": "Lãi suất điều hành",
+   "narration": "Hội đồng Thống đốc Fed vừa nhất trí tăng lãi suất thêm không phẩy hai mươi lăm điểm phần trăm, đưa mức lãi suất lên khung bốn phần trăm đến bốn phẩy hai lăm phần trăm. Đây là lần tăng thứ hai trong năm nay, đúng như dự báo nhưng lại đi ngược hoàn toàn với mong muốn giảm lãi suất của Tổng thống Trump. Ngay sau tin này, Bitcoin đã giảm hơn bốn phần trăm trên sàn Coinbase, chính thức rơi khỏi mốc quan trọng năm mươi nghìn đô la. Chủ tịch Fed Kevin Warsh cho rằng lạm phát vẫn ở mức cao và các quyết định này là cần thiết để ổn định kinh tế dài hạn. Ông cũng khẳng định phải đợi đến năm hai nghìn không trăm hai mươi bảy mới thấy rõ được hướng đi thực sự của lạm phát. Với việc Fed vẫn cứng rắn, áp lực lên retail sẽ còn kéo dài trong ngắn hạn. Theo mọi người, liệu Bitcoin có sớm lấy lại mốc năm mươi nghìn đô không?",
+   "visual_queries": [
+    "federal reserve building dc",
+    "bitcoin price crash red",
+    "kevin warsh fed chairman",
+    "financial news ticker display"
+   ],
+   "source_ids": [
+    0
+   ],
+   "bullets": [
+    "Fed tăng lãi suất 0.25%",
+    "Bitcoin thủng mốc $50,000",
+    "Lạm phát vẫn ở mức cao"
+   ],
+   "quote": "Lãi suất tăng là cần thiết vì lạm phát vẫn chưa thực sự hạ nhiệt",
+   "data": {
+    "type": "coin_chart",
+    "tickers": [
+     "BTC"
+    ],
+    "items": [
+     {
+      "label": "Mức giảm",
+      "value": "4.2%"
+     },
+     {
+      "label": "Mốc giá",
+      "value": "< $50,000"
+     }
+    ],
+    "title": "Bitcoin phản ứng sau tin Fed"
+   },
+   "project": {
+    "name": "Bitcoin",
+    "ticker": "BTC"
+   },
+   "edu": true,
+   "mood": "shock",
+   "emphasis": "TIN NÓNG",
+   "beats": [
+    {
+     "at": "Hội đồng Thống đốc",
+     "type": "bignum",
+     "value": "4.25%",
+     "label": "Lãi suất mới của Fed"
+    },
+    {
+     "at": "đi ngược hoàn toàn",
+     "type": "versus",
+     "left": {
+      "label": "Fed",
+      "value": "Tăng lãi",
+      "tone": "up"
+     },
+     "right": {
+      "label": "Trump",
+      "value": "Muốn giảm",
+      "tone": "down"
+     }
+    },
+    {
+     "at": "giảm hơn bốn phần trăm",
+     "type": "chart",
+     "ticker": "BTC",
+     "days": "1",
+     "tone": "down"
+    },
+    {
+     "at": "năm mươi nghìn đô la",
+     "type": "bignum",
+     "value": "$50,000",
+     "label": "Mốc hỗ trợ quan trọng"
+    },
+    {
+     "at": "Chủ tịch Fed",
+     "type": "photo",
+     "query": "federal reserve office",
+     "label": "Quyết định từ Kevin Warsh"
+    },
+    {
+     "at": "lạm phát vẫn",
+     "type": "photo",
+     "query": "inflation prices grocery",
+     "label": "Lạm phát còn cao"
+    },
+    {
+     "at": "hai nghìn không trăm hai mươi bảy",
+     "type": "bignum",
+     "value": "2027",
+     "label": "Tầm nhìn kinh tế mới"
+    },
+    {
+     "at": "áp lực lên retail",
+     "type": "photo",
+     "query": "trader stressed screen",
+     "label": "Tâm lý retail thận trọng"
+    },
+    {
+     "at": "Theo mọi người",
+     "type": "question",
+     "text": "Bitcoin có sớm lấy lại $50,000 không?"
+    }
+   ]
+  }
+ ],
+ "outro": "Thị trường đang phản ứng mạnh với động thái cứng rắn của Fed, hãy cẩn trọng với các vị thế leverage cao lúc này. Nhấn đăng ký để không bỏ lỡ các tin tức on chain quan trọng tiếp theo.",
+ "shorts": [
+  0
+ ],
+ "short_hooks": {
+  "0": "Bitcoin thủng mốc năm mươi nghìn đô ngay khi Fed tăng lãi suất lên mức cao mới."
+ },
+ "thumb_stat": "$50,000",
+ "thumb_text": "bitcoin sập hầm vì fed?",
+ "thumb_tag": "TIN NÓNG",
+ "thumb_kicker": "Lãi suất đạt 4.25%",
+ "short_title": "Fed tăng lãi suất, Bitcoin mất mốc $50K",
+ "format": "short",
+ "news": true,
+ "own_source": true,
+ "short_cta": "Nếu bạn thấy video này hữu ích, đừng quên nhấn like và đăng ký kênh để nhận thêm nhiều video giá trị hơn nhé!",
+ "script_score": null,
+ "script_review": {
+  "score": null,
+  "scores": null,
+  "nhan_xet": null,
+  "pass": null
+ },
+ "source_post": {
+  "author": "Telegram @Fivemincryptoann, The Block, The Defiant, Telegram @ThuanCapital, Telegram @WatcherGuru",
+  "handle": "",
+  "url": "https://t.me/Fivemincryptoann/15217",
+  "title": "TỔNG HỢP DỰ BÁO KINH TẾ & LÃI SUẤT CỦA FED (10/12/2026) 1️⃣ Quyết định lãi suất - Fed TĂNG lãi suất 0,25 điểm %, đưa lãi suất lên 4,0% - 4,25%, đúng với kỳ vọng",
+  "text": "Nguồn: Telegram @Fivemincryptoann (03:03 10/12 giờ VN)\nTỔNG HỢP DỰ BÁO KINH TẾ & LÃI SUẤT CỦA FED (10/12/2026) 1️⃣ Quyết định lãi suất - Fed TĂNG lãi suất 0,25 điểm %, đưa lãi suất lên 4,0% - 4,25%, đúng với kỳ vọng\nTỔNG HỢP DỰ BÁO KINH TẾ & LÃI SUẤT CỦA FED (10/12/2026) 1️⃣ Quyết định lãi suất - Fed TĂNG lãi suất 0,25 điểm %, đưa lãi suất lên 4,0% - 4,25%, đúng với kỳ vọng của thị trường. Đây là lần tăng lãi suất thứ 2 trong năm 2026. - Quyết định được thông qua với…\n\nNguồn: The Block (03:23 10/12 giờ VN)\nBitcoin, ether walk back gains as Fed raises rates despite Trump demands for cuts\nBitcoin, ether walk back gains as Fed raises rates despite Trump demands for cuts. The price of bitcoin slipped below $50,000 following the Fed's unanimous decision to raise rates by 25 basis points.\n\nNguồn: The Defiant (03:17 10/12 giờ VN)\nBitcoin Slips Below $50,000 After Fed Raises Rates\nBitcoin Slips Below $50,000 After Fed Raises Rates. Bitcoin fell as much as 4.2% on Coinbase in the hour after the quarter-point hike. Fed officials also raised their median rate projection for the end of 2027.\n\nNguồn: Telegram @ThuanCapital (02:58 10/12 giờ VN)\nFED UPDATE\nFED UPDATE\n\n🇺🇸 Chủ tịch Fed Kevin Warsh nói lạm phát vẫn ở mức cao kể từ khi ông nhậm chức, nhưng không có nghĩa là lạm phát đang xấu đi.\n\nLạm phát đang lên xuống trong thời gian qua một phần do tác động của các quyết định lãi suất trước đây và những cú sốc về giá năng lượng.\n\nFed hiện đã chuyển sang tăng lãi suất, và ông cho rằng số liệu năm 2027 sẽ cho thấy rõ hơn lạm phát thực sự đang đi theo hướng nào.\n\nNguồn: Telegram @WatcherGuru (02:56 10/12 giờ VN)\nJUST IN: 🇺🇸 Fed Chair Kevin Warsh he did not receive an email from President Trump calling for an interest rate cut, \"heard about it\" from other Fed governors.\nJUST IN: 🇺🇸 Fed Chair Kevin Warsh he did not receive an email from President Trump calling for an interest rate cut, \"heard about it\" from other Fed governors.\n\n🔴Source: WG News terminal \n\n@WatcherGuru"
+ }
+}

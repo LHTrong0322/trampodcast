@@ -1,0 +1,840 @@
+{
+ "kind": "story",
+ "title": "BTC thủng 42K: Bottom?",
+ "lines": [
+  {
+   "text": "Chỉ 30 phút, 1,9 tỷ đô của trader bị xoá sạch, và phần lớn trong số đó mất trong 5 phút đầu.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "exchange_office",
+     "things": [
+      {
+       "id": "degen/rekt",
+       "x": 0.4,
+       "y": 0.93,
+       "h": 0.4,
+       "anim": "drop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "dollar_stack",
+       "x": 0.75,
+       "y": 0.62,
+       "h": 0.2,
+       "at": "xoá sạch",
+       "anim": "up",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$1.9B bị xoá",
+       "x": 0.45,
+       "y": 0.18,
+       "at": "Chỉ",
+       "color": "#E2504C"
+      },
+      {
+       "text": "30 phút",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "30 phút",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "title": "Mất sạch trong chớp mắt",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "phần lớn",
+       "icon": "dollar_stack",
+       "big": "$1.9B",
+       "text": "Bị xoá sạch",
+       "color": "#E2504C"
+      },
+      {
+       "at": "5 phút đầu",
+       "icon": "hourglass",
+       "big": "5 phút",
+       "text": "Mất phần lớn ở đây",
+       "color": "#E2504C"
+      }
+     ],
+     "at": "phần lớn",
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "xoá sạch",
+    "pose": "shock",
+    "side": "left",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Rạng sáng hôm qua Bitcoin còn ở 50.700.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "city_night",
+     "things": [
+      {
+       "id": "logo/BTC",
+       "x": 0.5,
+       "y": 0.6,
+       "h": 0.22,
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "fomo/neutral",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.38,
+       "at": "Rạng sáng",
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$50.7K",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "50.700",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "50.700",
+       "text": "Bitcoin còn ở",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "50.700",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Giờ nó thủng luôn 42.000, mức thấp nhất gần 3 năm, rơi thêm hơn 17% chỉ trong khoảng 1 ngày.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "BTC rơi xuống đáy 3 năm",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "42.000",
+       "icon": "logo/BTC",
+       "big": "$42K",
+       "text": "Đáy thấp nhất gần 3 năm",
+       "color": "#E2504C"
+      },
+      {
+       "at": "17%",
+       "icon": "warning_sign",
+       "big": "-17%",
+       "text": "Chỉ trong 1 ngày",
+       "count": true,
+       "color": "#E2504C"
+      },
+      {
+       "big": "42.000",
+       "text": "nó thủng luôn",
+       "color": "#E2504C",
+       "at": "42.000"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Đây không phải ai đó bán tháo. Đây là domino.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "office",
+     "things": [
+      {
+       "id": "penguin/explain",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.4,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "domino_chain",
+       "x": 0.68,
+       "y": 0.82,
+       "h": 0.22,
+       "at": "Đây là domino",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Không bán tháo",
+       "x": 0.45,
+       "y": 0.17,
+       "at": "không phải ai đó",
+       "color": "#E2504C"
+      },
+      {
+       "text": "Mà là domino",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "Đây là domino",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Người chơi đòn bẩy bị sàn tự động bán, giá rơi tiếp, chạm mức thanh lý của lớp người kế tiếp, rồi lại bán tiếp.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "Domino thanh lý chạy thế nào",
+     "layout": "steps",
+     "source": "",
+     "items": [
+      {
+       "at": "sàn tự động bán",
+       "icon": "fomo/panic",
+       "big": "1",
+       "text": "Sàn tự bán vị thế",
+       "count": false,
+       "color": "#E2504C"
+      },
+      {
+       "at": "giá rơi tiếp",
+       "icon": "candles_down",
+       "big": "2",
+       "text": "Giá trượt thêm",
+       "count": false,
+       "color": "#E2504C"
+      },
+      {
+       "at": "mức thanh lý",
+       "icon": "domino_chain",
+       "big": "3",
+       "text": "Lớp kế tiếp bị quét",
+       "count": false,
+       "color": "#E2504C"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "5 phút đầu chính là lúc các quân domino đổ. Vốn hoá Bitcoin giờ đã rơi dưới 1.000 tỷ đô.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "trading_floor",
+     "things": [
+      {
+       "id": "penguin/shock",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.4,
+       "anim": "pop",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "domino_chain",
+       "x": 0.7,
+       "y": 0.8,
+       "h": 0.22,
+       "at": "domino đổ",
+       "anim": "right",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đổ trong 5 phút",
+       "x": 0.45,
+       "y": 0.18,
+       "at": "5 phút đầu",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "low"
+    },
+    {
+     "kind": "board",
+     "title": "Vốn hoá Bitcoin vỡ mốc",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "Vốn hoá Bitcoin",
+       "icon": "logo/BTC",
+       "big": "<$1T",
+       "text": "Vốn hoá Bitcoin",
+       "color": "#E2504C"
+      },
+      {
+       "at": "giờ đã rơi",
+       "icon": "hourglass",
+       "big": "5 phút",
+       "text": "Domino đổ nhanh",
+       "color": "#E2504C"
+      },
+      {
+       "big": "1.000",
+       "text": "tỷ đô",
+       "color": "#E2504C",
+       "at": "1.000"
+      }
+     ],
+     "at": "Vốn hoá Bitcoin",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Quét đòn bẩy xong không có nghĩa là chạm đáy. Nó chỉ có nghĩa là thị trường vừa bớt nặng.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "news_desk",
+     "things": [
+      {
+       "id": "penguin/think",
+       "x": 0.35,
+       "y": 0.93,
+       "h": 0.42,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "scale",
+       "x": 0.72,
+       "y": 0.6,
+       "h": 0.22,
+       "at": "chạm đáy",
+       "anim": "right",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Chưa chắc là đáy",
+       "x": 0.45,
+       "y": 0.2,
+       "at": "chạm đáy",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Chỉ nhẹ bớt",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "bớt nặng",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Mình sẽ nhìn 2 thứ: giá có giữ được trên 42.000 không, và người chơi đòn bẩy có lại lao vào bắt đáy không.",
+   "shots": [
+    {
+     "kind": "board",
+     "title": "2 thứ cần theo dõi",
+     "layout": "row",
+     "source": "",
+     "items": [
+      {
+       "at": "42.000",
+       "icon": "shield",
+       "big": "$42K",
+       "text": "Giữ được mốc này không?",
+       "color": "#FFC93C"
+      },
+      {
+       "at": "bắt đáy không",
+       "icon": "fomo/ask",
+       "big": "",
+       "text": "Có lại bắt đáy không?",
+       "color": "#FFC93C"
+      },
+      {
+       "big": "42.000",
+       "text": "không",
+       "color": "#FFC93C",
+       "at": "42.000"
+      }
+     ],
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nếu họ lại lao vào thì sắp có đợt domino thứ hai.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "fed_hall",
+     "things": [
+      {
+       "id": "fomo/shock",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.4,
+       "anim": "left",
+       "idle": "shake",
+       "flip": false
+      },
+      {
+       "id": "domino_chain",
+       "x": 0.68,
+       "y": 0.85,
+       "h": 0.26,
+       "at": "domino thứ hai",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Đợt 2 sắp tới?",
+       "x": 0.45,
+       "y": 0.2,
+       "at": "domino thứ hai",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "in",
+     "value": "high"
+    }
+   ],
+   "cameo": {
+    "at": "domino thứ hai",
+    "pose": "warn",
+    "side": "right",
+    "dur": 2.4
+   }
+  },
+  {
+   "text": "Hôm trước mình đã mổ 5 tín hiệu đáy Bitcoin của 100y, Head of Research tại Four Pillars, lúc giá còn ở 55.000.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "home",
+     "things": [
+      {
+       "id": "y100/explain",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.4,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "four_pillars_nameplate",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.2,
+       "at": "Four Pillars",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      },
+      {
+       "id": "logo/BTC",
+       "x": 0.7,
+       "y": 0.58,
+       "h": 0.2,
+       "at": "Bitcoin",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "5 tín hiệu đáy",
+       "x": 0.45,
+       "y": 0.16,
+       "at": "5 tín hiệu đáy",
+       "color": "#FFFFFF"
+      },
+      {
+       "text": "$55K",
+       "x": 0.45,
+       "y": 0.27,
+       "at": "55.000",
+       "color": "#FFC93C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "55.000",
+       "text": "giá còn ở",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "low",
+     "at": "55.000",
+     "_num": true
+    }
+   ]
+  },
+  {
+   "text": "Giờ giá đã về đúng như trong dự báo. Anh em có thể xem lại video đó nhé.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "beach",
+     "things": [
+      {
+       "id": "penguin/point",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.4,
+       "anim": "left",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "crystal_ball",
+       "x": 0.72,
+       "y": 0.85,
+       "h": 0.22,
+       "at": "đúng như trong dự báo",
+       "anim": "pop",
+       "idle": "float",
+       "flip": false
+      },
+      {
+       "id": "logo/BTC",
+       "x": 0.72,
+       "y": 0.55,
+       "h": 0.18,
+       "at": "giá đã về",
+       "anim": "pop",
+       "idle": "none",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "Dự báo trúng",
+       "x": 0.45,
+       "y": 0.16,
+       "at": "đúng như trong dự báo",
+       "color": "#2E9D5B"
+      },
+      {
+       "text": "$55K → $42K",
+       "x": 0.45,
+       "y": 0.27,
+       "at": "giá đã về",
+       "color": "#E2504C"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    }
+   ]
+  },
+  {
+   "text": "Anh em nghĩ $42.000 đã là đáy của chu kỳ này chưa? Comment cho mình biết với nhé.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "studio",
+     "things": [
+      {
+       "id": "penguin/wave",
+       "x": 0.3,
+       "y": 0.93,
+       "h": 0.42,
+       "anim": "pop",
+       "idle": "breathe",
+       "flip": false
+      },
+      {
+       "id": "fomo/ask",
+       "x": 0.72,
+       "y": 0.93,
+       "h": 0.36,
+       "at": "đáy của chu kỳ",
+       "anim": "right",
+       "idle": "bounce",
+       "flip": false
+      }
+     ],
+     "labels": [
+      {
+       "text": "$42K đáy chưa?",
+       "x": 0.45,
+       "y": 0.2,
+       "at": "$42.000",
+       "color": "#FFC93C"
+      },
+      {
+       "text": "Bình luận đi",
+       "x": 0.45,
+       "y": 0.28,
+       "at": "Comment cho mình",
+       "color": "#2E9D5B"
+      }
+     ],
+     "zoom": "none",
+     "value": "high"
+    },
+    {
+     "kind": "board",
+     "layout": "single",
+     "items": [
+      {
+       "big": "$42.000",
+       "text": "Anh em nghĩ",
+       "color": "#FFC93C",
+       "icon": "penguin/point"
+      }
+     ],
+     "value": "none",
+     "at": "$42.000",
+     "_num": true
+    }
+   ]
+  }
+ ],
+ "wish": [],
+ "dropped": [
+  "câu 1: bỏ cú hình 2 (không có mốc)",
+  "câu 4: bỏ cú hình 2 (không có mốc)",
+  "câu 10: bỏ cú hình 2 (không có mốc)",
+  "câu 11: bỏ cú hình 2 (không có mốc)"
+ ],
+ "review": {
+  "pass": 7,
+  "lines": 12,
+  "low_lines": 5,
+  "min": 3.0,
+  "history": [
+   {
+    "round": 0,
+    "avg": 5.19,
+    "low": [
+     {
+      "k": 1,
+      "score": 5.0,
+      "issue": "Nhãn $1.9B nhỏ, nằm trên cửa sổ, khó đọc. Chữ nhãn chưa nói là 'bị xoá sạch trong 30 phút'. Không thấy '30 phút' hay '5 phút đầu'. Chồng tiền đô không gắn với ý bị xoá."
+     },
+     {
+      "k": 2,
+      "score": 6.0,
+      "issue": "Nhãn $50.7K không thấy trên hình. Chỉ có logo BTC, mà số 50.700 phải hiện rõ. Mặt nhân vật lo lắng hơi lệch so với câu nói trung tính về giá cũ."
+     },
+     {
+      "k": 3,
+      "score": 3.0,
+      "issue": "Khung NHẠT: hơn nửa khung nền trắng trống, chỉ một con số và một dòng chữ. Số 50.700 lặp lại khung #2, không logo BTC."
+     },
+     {
+      "k": 4,
+      "score": 6.0,
+      "issue": "Bảng bị tràn: món và chữ ở rìa trái ('$42K', 'Thấp nhất gần 3 năm') bị cắt mép. Số 42.000 lặp ba lần, bố cục hàng ngang chật. Nửa dưới khung trống. Thiếu logo BTC."
+     },
+     {
+      "k": 5,
+      "score": 5.0,
+      "issue": "Câu giải thích 'không phải bán tháo mà là domino' nhưng hình chỉ có nhân vật dang tay và điện thoại, nhãn 'Không ai bán tháo' chưa nói ý domino. Thiếu domino."
+     },
+     {
+      "k": 7,
+      "score": 4.0,
+      "issue": "Cảnh hầm mỏ lạc đề với nội dung, không nhân vật. Con số '1.000 tỷ đô' trong câu không hiện. Domino nằm nhỏ phía dưới, hourglass vô nghĩa. Nửa khung trống."
+     },
+     {
+      "k": 8,
+      "score": 6.0,
+      "issue": "Bảng nhạt: chỉ vài món ở giữa, nửa dưới trống. Chữ '<$1T' và '1.000 tỷ đô' lặp nghĩa, bố cục lệch. Thiếu ý '5 phút đầu'."
+     },
+     {
+      "k": 10,
+      "score": 5.0,
+      "issue": "Bảng bị cắt mép trái ('$42K' và 'Giữ được mốc này không?'). Số 42.000 lặp, nhãn 'không' mồ côi vô nghĩa. Nửa dưới trống. Chưa nhấn rõ 2 thứ 1 và 2."
+     },
+     {
+      "k": 12,
+      "score": 5.0,
+      "issue": "Nhân vật y100 bị cắt mặt ở rìa dưới, che nửa người. Nameplate Four Pillars nhỏ, logo BTC lơ lửng đè lên cảnh. Chưa thấy số 55.000."
+     },
+     {
+      "k": 13,
+      "score": 3.0,
+      "issue": "Khung NHẠT: nền trắng trống, chỉ một số 55.000 và penguin chỉ tay, không logo. Số này nên gộp vào khung #12."
+     },
+     {
+      "k": 14,
+      "score": 6.0,
+      "issue": "Câu nói giá đã về đúng dự báo nhưng không có số, không có logo BTC. Quả cầu pha lê và biểu cảm ngón cái ổn, mà ngón cái trong câu tin xấu hơi lệch giọng. Nhãn 'Dự báo trúng' thiếu số 55K đến 42K."
+     },
+     {
+      "k": 15,
+      "score": 4.0,
+      "issue": "Cảnh studio chỉ là nền xanh gần trống. Nhãn '$42K đáy chưa?' và 'Bình luận đi' không thấy trên hình. Thiếu số 42.000, thiếu logo BTC."
+     },
+     {
+      "k": 16,
+      "score": 3.0,
+      "issue": "Khung NHẠT: nền trắng trống, chỉ số $42.000 lặp lại khung #15, không logo, không nhãn kêu gọi bình luận."
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "redo": 9,
+    "better": 5,
+    "low": [
+     {
+      "k": 4,
+      "score": 3.0,
+      "issue": "Khung NHẠT: hơn nửa khung trắng trống, chỉ 1 con số. Số 50.700 lặp lại ý khung #3, không có logo BTC."
+     },
+     {
+      "k": 8,
+      "score": 6.0,
+      "issue": "Câu có số 1.000 tỷ đô và 5 phút. Khung chỉ có nhãn 'Đổ trong 5 phút', không có vốn hoá hay logo BTC. Penguin hoảng, domino nhỏ."
+     },
+     {
+      "k": 9,
+      "score": 6.0,
+      "issue": "Bảng có logo BTC, <$1T, 5 phút. Nửa dưới trống. Mục '1.000 tỷ đô' lặp lại '<$1T', gây rối."
+     },
+     {
+      "k": 11,
+      "score": 6.0,
+      "issue": "Ý đúng (giữ 42.000, bắt đáy). Chữ '$42K' bị cắt mép trái, mục '42.000 không' lặp, nửa dưới trống. Thiếu logo BTC."
+     },
+     {
+      "k": 14,
+      "score": 3.0,
+      "issue": "Khung NHẠT: nền trắng trống, một con số 55.000, không logo. Lặp số đã hiện ở #13."
+     },
+     {
+      "k": 15,
+      "score": 6.0,
+      "issue": "Nửa trên penguin hoang mang, lo lắng trong khi câu xác nhận dự báo trúng. Biểu cảm lệch. Nửa dưới 100y bị cắt mặt, chỉ thấy cầu pha lê, không rõ ai."
+     },
+     {
+      "k": 16,
+      "score": 5.0,
+      "issue": "Câu có số $42.000 và hỏi 'đáy chưa?', nhưng khung không có chữ, nhãn, logo BTC; chỉ nền xanh trống và penguin ở góc."
+     },
+     {
+      "k": 17,
+      "score": 3.0,
+      "issue": "Khung NHẠT: hơn nửa khung trắng trống, chỉ 1 số $42.000 lặp lại khung #16, không logo."
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "redo": 6,
+    "better": 2,
+    "low": [
+     {
+      "k": 3,
+      "score": 5.0,
+      "issue": "Câu nói 50.700 nhưng khung không hiện nhãn $50.7K, chỉ có chữ 'Trước cơn sập'. Chữ 'sập' còn nói trước ý câu sau. Penguin mặt lo lắng trong câu trung tính."
+     },
+     {
+      "k": 4,
+      "score": 3.0,
+      "issue": "Khung NHẠT: hơn nửa khung là nền trắng, chỉ có 1 con số 50.700 và dòng 'Bitcoin còn ở'. Không có logo Bitcoin. Con số này trùng ý khung #3."
+     },
+     {
+      "k": 8,
+      "score": 5.0,
+      "issue": "Cảnh domino, đồng hồ cát và penguin hoảng khớp ý '5 phút đầu'. Nhưng câu có số 1.000 tỷ đô mà khung không hiện số đó."
+     },
+     {
+      "k": 9,
+      "score": 3.0,
+      "issue": "Khung NHẠT: nền trắng trống, chỉ có penguin và số '1.000 tỷ đô'. Không có logo Bitcoin, không có đạo cụ. Phần 'vốn hoá Bitcoin' không có hình nào minh hoạ."
+     },
+     {
+      "k": 11,
+      "score": 4.0,
+      "issue": "Bố cục vỡ: logo BTC bị cắt sát mép trái và bị chữ '$42K' đè lên. Chữ '42.000 không' bị tách rời, vô nghĩa. Hai ý cần theo dõi không được đánh số 1 và 2 rõ ràng."
+     },
+     {
+      "k": 13,
+      "score": 5.0,
+      "issue": "Câu có số 55.000 mà khung không hiện nhãn '$55K'. Nhân vật 100y bị cắt sát mép dưới trái. Logo BTC to, đè lên khoảng trống giữa khung."
+     },
+     {
+      "k": 14,
+      "score": 4.0,
+      "issue": "Khung NHẠT: hơn nửa khung là nền trắng, chỉ có số 55.000 và 'giá còn ở'. Không có logo Bitcoin, không có đạo cụ. Lặp lại ý khung #13."
+     },
+     {
+      "k": 16,
+      "score": 5.0,
+      "issue": "Câu nói '$42.000' nhưng khung không hiện nhãn '$42K đáy chưa?' hay 'Bình luận đi' như dự định. Chỉ có 2 penguin và logo BTC, không có chữ nào nói ý câu hỏi."
+     },
+     {
+      "k": 17,
+      "score": 3.0,
+      "issue": "Khung NHẠT: nền trắng trống, chỉ có số $42.000 và 'Anh em nghĩ'. Không có logo, không có đạo cụ. Trùng ý với khung #16."
+     }
+    ]
+   }
+  ]
+ }
+}
