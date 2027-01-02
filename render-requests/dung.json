@@ -1,1 +1,1 @@
-{"script": "scripts/scex-boi-thuong-dai-approved.json", "visual": "long", "board": true, "storyboard": true, "note": "Bảng phân cảnh SCEX lượt 2 (sửa theo góp ý Trọng 02/01: logo thật, ví thật, nhịp mở đầu), chờ Trọng duyệt"}
+{"script": "scripts/scex-boi-thuong-dai-approved.json", "visual": "long", "board": true, "storyboard_ok": "02/01", "reserve_keys": 2, "note": "BẢN CHÍNH SCEX lượt 2 (Trọng duyệt bảng lượt 2 ngày 02/01: Duyệt, dựng đi)"}
