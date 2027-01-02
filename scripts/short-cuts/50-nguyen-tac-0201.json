@@ -1,0 +1,172 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "50nt",
+ "channel": "smart-penguin-insights",
+ "advisor_cut": true,
+ "_ghi_chu": "Claude chọn tay 02/01/2027 theo sổ tay bot cố vấn Short + 5 câu hỏi + luật chất lượng hơn số lượng. Video dài run 53167589307 (Trọng duyệt 02/01). Bỏ các đoạn chỉ là 1 câu số liệu, đoạn hỏi đáp thuật ngữ, đoạn VN-Index (trùng ý tiền mặt, cần biết chỉ số). Câu 27 lấy hình cảnh nguyên tắc 5 (có linh vật) vì cảnh gốc không có nhân vật. Chờ Trọng duyệt Short và bìa, CHƯA đặt lịch.",
+ "video_from": {
+  "27": 124.0
+ },
+ "shorts": [
+  {
+   "slug": "luong-12-trieu-ngay-25-ve-0",
+   "title": "LƯƠNG 12 TRIỆU\\NNGÀY 25 ĐÃ VỀ 0",
+   "lines": [
+    [
+     6,
+     7
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "hook_type": "so_nguoc_doi",
+   "payoff": "Tối nay mở app ngân hàng, khoanh 3 khoản không nhớ đã tiêu: đó là chỗ tiền đang rò ra.",
+   "why": "Mở bằng chuyện Thảo lương 12 triệu mà ngày 25 về 0, ly trà sữa 45 nghìn thành 16 triệu một năm, khép bằng việc làm được ngay tối nay.",
+   "cover": {
+    "frame": "L38.0:480",
+    "white": "LƯƠNG 12 TRIỆU",
+    "yellow": "NGÀY 25 VỀ 0",
+    "label": "BẪY TRÀ SỮA"
+   },
+   "part": "",
+   "next": ""
+  },
+  {
+   "slug": "50-trieu-van-ngheo",
+   "title": "LƯƠNG 50 TRIỆU\\NVẪN NGHÈO",
+   "lines": [
+    [
+     15,
+     16
+    ],
+    [
+     81,
+     84
+    ]
+   ],
+   "hook_type": "so_nguoc_doi",
+   "payoff": "Không cần bỏ niềm vui, chỉ cần tách niềm vui ra khỏi việc mua sắm.",
+   "why": "Nghịch lý 50 triệu vẫn nghèo, 10 triệu đã giàu, rồi phép tính tăng lương 12 lên 20 triệu: giữ chi tiêu thì phần dư gần gấp 3.",
+   "cover": {
+    "frame": "L70.9:480",
+    "white": "LƯƠNG 50 TRIỆU",
+    "yellow": "VẪN NGHÈO",
+    "label": "10 TRIỆU LẠI DƯ"
+   },
+   "part": "",
+   "next": ""
+  },
+  {
+   "slug": "20-tuoi-19-ty-35-tuoi-8-ty",
+   "title": "20 TUỔI: 19 TỶ\\N35 TUỔI: CHỈ 8 TỶ",
+   "lines": [
+    [
+     27,
+     29
+    ],
+    [
+     144,
+     147
+    ]
+   ],
+   "hook_type": "doi_dau",
+   "payoff": "Tiền lớn lên theo tốc độ của kỷ luật, không theo tốc độ của sự hào hứng.",
+   "why": "Đối đầu 2 người bắt đầu đầu tư ở 20 và 35 tuổi, người bỏ gấp đôi lại nhận chưa tới một nửa, rồi cú bất ngờ: hơn 15 tỷ đổ về trong 15 năm cuối.",
+   "cover": {
+    "frame": "L144.2:480",
+    "white": "BỎ GẤP ĐÔI",
+    "yellow": "NHẬN CHƯA TỚI NỬA",
+    "label": "THIẾU 15 NĂM"
+   },
+   "part": "",
+   "next": ""
+  },
+  {
+   "slug": "luot-dien-thoai-8-thang",
+   "title": "LƯỚT ĐIỆN THOẠI 4 TIẾNG\\N= 8 THÁNG ĐI LÀM",
+   "lines": [
+    [
+     58,
+     60
+    ],
+    [
+     57,
+     57
+    ],
+    [
+     183,
+     185
+    ]
+   ],
+   "hook_type": "so_nguoc_doi",
+   "payoff": "Người giàu mua thời gian, người nghèo bán nó.",
+   "why": "4 tiếng lướt mỗi ngày thành hơn 1.400 giờ một năm, rồi phép tính 200 nghìn một giờ: săn mã giảm 50 nghìn mất 3 tiếng là lỗ 550 nghìn.",
+   "cover": {
+    "frame": "L279.7:480",
+    "white": "LƯỚT 4 TIẾNG MỖI NGÀY",
+    "yellow": "MẤT 8 THÁNG LÀM",
+    "label": "QUÝ THỜI GIAN"
+   },
+   "part": "",
+   "next": ""
+  },
+  {
+   "slug": "tui-hieu-hay-tu-do",
+   "title": "TÚI HIỆU 20 TRIỆU\\NHAY 2 THÁNG TỰ DO?",
+   "lines": [
+    [
+     86,
+     89
+    ],
+    [
+     165,
+     167
+    ]
+   ],
+   "hook_type": "doi_dau",
+   "payoff": "Bạn vẫn có thể mua điện thoại, chỉ là hãy mua bằng tiền lãi của khoản đầu tư.",
+   "why": "Đối đầu mua đồ để flex và mua để được tự do, túi hiệu 20 triệu khoe một tuần so với quỹ khẩn cấp nuôi 2 tháng, chốt bằng cách nghĩ của nhà đầu tư.",
+   "cover": {
+    "frame": "L398.8:480",
+    "white": "TÚI HIỆU 20 TRIỆU",
+    "yellow": "KHOE ĐÚNG 1 TUẦN",
+    "label": "MUA ĐỂ FLEX"
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    88,
+    88
+   ]
+  },
+  {
+   "slug": "giau-that-la-gi",
+   "title": "6 CUỘC GỌI VAY TIỀN\\NĐỂ MẸ NẰM VIỆN",
+   "lines": [
+    [
+     218,
+     219
+    ],
+    [
+     223,
+     226
+    ]
+   ],
+   "hook_type": "ket_qua_truoc",
+   "story": true,
+   "payoff": "Lần tới mẹ ốm, Thảo không cần gọi cho ai nữa. Đó mới là giàu thật.",
+   "why": "Chuyện thật dễ chạm: 22 tuổi gọi 6 cuộc điện thoại vay 20 triệu viện phí, vài năm sau 11 triệu tự chảy vào đầu tư mỗi tháng, chốt bằng định nghĩa giàu thật.",
+   "cover": {
+    "frame": "L1011.5:480",
+    "white": "GỌI 6 CUỘC VAY TIỀN",
+    "yellow": "20 TRIỆU VIỆN PHÍ",
+    "label": "GIÀU THẬT"
+   },
+   "part": "",
+   "next": ""
+  }
+ ]
+}
