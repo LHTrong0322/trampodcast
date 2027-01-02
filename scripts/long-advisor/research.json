@@ -25,5 +25,24 @@
    "at": "2026-12-27"
   }
  },
- "own": {}
+ "own": {
+  "DKV_xQEFJB8": {
+   "48h": {
+    "title": "Gen Z Trung Quốc đã làm đúng mọi thứ. Vì sao vẫn không có nhà?",
+    "seconds": 755,
+    "views": 19978,
+    "engaged": 0,
+    "avg_sec": 0,
+    "avg_pct": 0,
+    "subs": 0,
+    "intro30": null,
+    "traffic": {
+     "NO_LINK_OTHER": 0
+    },
+    "flags": [
+     "xem trung bình 0%: đoạn giữa rơi, soát câu nối và đoạn dài không đổi hình"
+    ]
+   }
+  }
+ }
 }
