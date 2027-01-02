@@ -119,7 +119,7 @@
    "payoff": "Hợp đồng SCEX miễn trách nhiệm khi bị tấn công mạng, còn Bybit bị hack 1,5 tỷ đô vẫn bù 100% trong chưa tới 3 ngày.",
    "why": "Mở bằng nỗi sợ số một của người dùng sàn có kẻ hack trên hình, đối chiếu điều khoản miễn trách nhiệm với vụ Bybit có thật, khép bằng cửa thoát cho sàn.",
    "cover": {
-    "frame": "L303.5:480",
+    "frame": "L303.5:220",
     "white": "SÀN BỊ HACK",
     "yellow": "AI ĐỀN CHO BẠN?",
     "label": "TẤN CÔNG MẠNG"
