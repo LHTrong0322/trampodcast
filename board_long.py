@@ -776,6 +776,10 @@ def render(plan: dict, script: str, board_file: str | Path, out_dir: Path, voice
         long_path.rename(raw)
         short_cut.burn_long_subs(raw, spec_path, long_path)
         # 23/12: giữ bản không phụ đề (video-nosub.mp4, có trong artifact dialogue-video) để cắt Short không bị 2 lớp chữ
+        # 02/01/2027 (Short 50 nguyên tắc phải lùi khung 16:9): bản này nằm cạnh video với tên <tag>-16x9-nosub.mp4 nên artifact
+        # (chỉ nhặt out/video-nosub.mp4) không có nó. Chép luôn thành out_dir/video-nosub.mp4 để short-cut.yml cắt bố cục fill.
+        import shutil
+        shutil.copy(raw, out_dir / "video-nosub.mp4")
 
     ch = chapters(plan, heard, dur)
     (out_dir / "chapters.txt").write_text("\n".join(f"{int(t) // 60:02d}:{int(t) % 60:02d} {n}" for t, n in ch), encoding="utf-8")
