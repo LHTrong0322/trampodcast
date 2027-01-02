@@ -1,82 +1,5 @@
 [
  {
-  "file": "50nt-01-luong-12-trieu-ngay-25-ve-0-9x16.mp4",
-  "slug": "luong-12-trieu-ngay-25-ve-0",
-  "title": "LƯƠNG 12 TRIỆU NGÀY 25 ĐÃ VỀ 0",
-  "lines": [
-   [
-    6,
-    7
-   ],
-   [
-    10,
-    13
-   ]
-  ],
-  "src": [
-   [
-    31.42,
-    44.12
-   ],
-   [
-    48.96,
-    64.66
-   ]
-  ],
-  "duration": 28.4,
-  "part": "",
-  "next": "",
-  "layout": "fill",
-  "pieces": [
-   [
-    0.0,
-    "zoom",
-    0.44,
-    0.81
-   ],
-   [
-    7.0,
-    "zoom",
-    0.48,
-    0.74
-   ],
-   [
-    0.0,
-    "zoom",
-    0.44,
-    0.78
-   ],
-   [
-    4.7,
-    "zoom",
-    0.54,
-    0.86
-   ],
-   [
-    6.8,
-    "zoom",
-    0.42,
-    0.84
-   ],
-   [
-    13.1,
-    "zoom",
-    0.59,
-    0.81
-   ],
-   [
-    15.4,
-    "zoom",
-    0.51,
-    0.87
-   ]
-  ],
-  "cold_open": null,
-  "hook_type": "so_nguoc_doi",
-  "payoff": "Tối nay mở app ngân hàng, khoanh 3 khoản không nhớ đã tiêu: đó là chỗ tiền đang rò ra.",
-  "text": "Thảo 24 tuổi, lương 12 triệu, vậy mà cứ tới ngày 25 là tài khoản gần như về 0. Thảo không mua gì to tát, chỉ là ly trà sữa mỗi chiều và vài đơn săn sale lúc nửa đêm. Ly trà sữa 45 nghìn mỗi ngày là hơn 16 triệu một năm. Không cần ghi từng đồng như kế toán. Tối nay, mở app ngân hàng, xem lại 30 ngày qua, khoanh 3 khoản bạn không nhớ mình đã tiêu. Đó là chỗ tiền đang rò ra."
- },
- {
   "file": "50nt-02-50-trieu-van-ngheo-9x16.mp4",
   "slug": "50-trieu-van-ngheo",
   "title": "LƯƠNG 50 TRIỆU VẪN NGHÈO",
@@ -148,6 +71,10 @@
   "lines": [
    [
     27,
+    27
+   ],
+   [
+    28,
     29
    ],
    [
@@ -158,6 +85,10 @@
   "src": [
    [
     124.98,
+    133.93
+   ],
+   [
+    133.83,
     144.49
    ],
    [
@@ -165,7 +96,7 @@
     648.79
    ]
   ],
-  "duration": 34.3,
+  "duration": 34.4,
   "part": "",
   "next": "",
   "layout": "fill",
@@ -177,13 +108,19 @@
     0.86
    ],
    [
-    1.1,
+    2.9,
     "zoom",
     0.47,
     0.79
    ],
    [
-    16.5,
+    0.0,
+    "zoom",
+    0.47,
+    0.79
+   ],
+   [
+    6.7,
     "fit",
     0.5,
     1.0
@@ -213,111 +150,12 @@
   "text": "Bắt đầu từ năm 20 tuổi, mỗi tháng bỏ 3 triệu vào một quỹ chỉ số tăng trung bình 10% mỗi năm, tới 60 tuổi bạn có gần 19 tỷ đồng. Đợi tới 35 tuổi, bỏ gấp đôi, 6 triệu mỗi tháng, tới 60 tuổi chỉ được gần 8 tỷ. Bỏ vào nhiều hơn mà nhận về chưa tới một nửa, chỉ vì thiếu 15 năm. Quay lại con số 19 tỷ: 10 năm đầu, khoản đó mới được khoảng 600 triệu. Hơn 15 tỷ đổ về trong 15 năm cuối. Ai dừng ở năm thứ 10 sẽ không bao giờ thấy phần đó. Tiền lớn lên theo tốc độ của kỷ luật, không theo tốc độ của sự hào hứng."
  },
  {
-  "file": "50nt-04-luot-dien-thoai-8-thang-9x16.mp4",
-  "slug": "luot-dien-thoai-8-thang",
-  "title": "LƯỚT ĐIỆN THOẠI 4 TIẾNG = 8 THÁNG ĐI LÀM",
-  "lines": [
-   [
-    58,
-    60
-   ],
-   [
-    57,
-    57
-   ],
-   [
-    183,
-    185
-   ]
-  ],
-  "src": [
-   [
-    277.62,
-    292.4
-   ],
-   [
-    273.94,
-    276.89
-   ],
-   [
-    822.62,
-    837.28
-   ]
-  ],
-  "duration": 32.4,
-  "part": "",
-  "next": "",
-  "layout": "fill",
-  "pieces": [
-   [
-    0.0,
-    "zoom",
-    0.48,
-    0.72
-   ],
-   [
-    2.3,
-    "zoom",
-    0.44,
-    0.78
-   ],
-   [
-    6.7,
-    "zoom",
-    0.47,
-    0.86
-   ],
-   [
-    0.0,
-    "zoom",
-    0.45,
-    0.69
-   ],
-   [
-    0.0,
-    "zoom",
-    0.51,
-    0.87
-   ],
-   [
-    0.3,
-    "fit",
-    0.5,
-    1.0
-   ],
-   [
-    7.4,
-    "zoom",
-    0.54,
-    0.93
-   ],
-   [
-    12.4,
-    "zoom",
-    0.46,
-    0.74
-   ]
-  ],
-  "cold_open": null,
-  "hook_type": "so_nguoc_doi",
-  "payoff": "Người giàu mua thời gian, người nghèo bán nó.",
-  "text": "Thảo lướt điện thoại 4 tiếng mỗi ngày. Một năm là hơn 1.400 giờ, bằng hơn 8 tháng đi làm. Chỉ cần lấy lại 1 trong 4 tiếng đó, mỗi năm Thảo có thêm hơn 360 giờ, đủ để học xong một kỹ năng mới hoặc làm thêm một nghề tay trái. Tiền mất còn kiếm lại được, thời gian mất thì không ai trả. Bạn kiếm 200 nghìn một giờ, vậy bỏ 3 tiếng đi săn mã giảm 50 nghìn là bạn đang lỗ 550 nghìn. Việc gì không phục vụ mục tiêu của mình thì thuê người, tự động hoá, hoặc bỏ hẳn. Người giàu mua thời gian, người nghèo bán nó."
- },
- {
   "file": "50nt-05-tui-hieu-hay-tu-do-9x16.mp4",
   "slug": "tui-hieu-hay-tu-do",
   "title": "TÚI HIỆU 20 TRIỆU HAY 2 THÁNG TỰ DO?",
   "lines": [
    [
-    88,
-    88
-   ],
-   [
     86,
-    87
-   ],
-   [
-    89,
     89
    ],
    [
@@ -327,15 +165,7 @@
   ],
   "src": [
    [
-    401.45,
-    404.46
-   ],
-   [
     396.16,
-    401.55
-   ],
-   [
-    404.36,
     410.02
    ],
    [
@@ -343,17 +173,11 @@
     755.8
    ]
   ],
-  "duration": 29.2,
+  "duration": 29.0,
   "part": "",
   "next": "",
   "layout": "fill",
   "pieces": [
-   [
-    0.0,
-    "zoom",
-    0.46,
-    0.74
-   ],
    [
     0.0,
     "zoom",
@@ -365,12 +189,6 @@
     "zoom",
     0.48,
     0.76
-   ],
-   [
-    0.0,
-    "zoom",
-    0.46,
-    0.74
    ],
    [
     0.0,
@@ -391,89 +209,9 @@
     0.89
    ]
   ],
-  "cold_open": [
-   88,
-   88
-  ],
+  "cold_open": null,
   "hook_type": "doi_dau",
   "payoff": "Bạn vẫn có thể mua điện thoại, chỉ là hãy mua bằng tiền lãi của khoản đầu tư.",
-  "text": "Chiếc túi hiệu 20 triệu khoe được một tuần. Người nghèo mua đồ để flex với người khác. Người giàu mua đồ để được tự do. Còn 20 triệu nằm trong quỹ khẩn cấp thì nuôi bạn hơn 2 tháng nếu chẳng may mất việc. Thay vì mua chiếc điện thoại 30 triệu, nhà đầu tư bỏ 30 triệu vào cổ phiếu của chính công ty làm ra nó. Một thứ mất giá ngay khi bóc hộp, thứ kia âm thầm lớn lên nhiều năm. Bạn vẫn có thể mua điện thoại, chỉ là hãy mua bằng tiền lãi của khoản đầu tư."
- },
- {
-  "file": "50nt-06-giau-that-la-gi-9x16.mp4",
-  "slug": "giau-that-la-gi",
-  "title": "6 CUỘC GỌI VAY TIỀN ĐỂ MẸ NẰM VIỆN",
-  "lines": [
-   [
-    218,
-    219
-   ],
-   [
-    223,
-    226
-   ]
-  ],
-  "src": [
-   [
-    1004.08,
-    1016.22
-   ],
-   [
-    1028.25,
-    1048.32
-   ]
-  ],
-  "duration": 32.2,
-  "part": "",
-  "next": "",
-  "layout": "fill",
-  "pieces": [
-   [
-    0.0,
-    "zoom",
-    0.46,
-    0.81
-   ],
-   [
-    7.5,
-    "zoom",
-    0.48,
-    0.77
-   ],
-   [
-    0.0,
-    "zoom",
-    0.47,
-    0.74
-   ],
-   [
-    4.1,
-    "zoom",
-    0.48,
-    0.83
-   ],
-   [
-    13.1,
-    "crop",
-    0.7,
-    0.45
-   ],
-   [
-    14.3,
-    "zoom",
-    0.45,
-    0.83
-   ],
-   [
-    19.8,
-    "zoom",
-    0.56,
-    0.86
-   ]
-  ],
-  "cold_open": null,
-  "hook_type": "ket_qua_truoc",
-  "payoff": "Lần tới mẹ ốm, Thảo không cần gọi cho ai nữa. Đó mới là giàu thật.",
-  "text": "Thảo muốn giàu vì năm 22 tuổi, mẹ nằm viện, Thảo phải gọi 6 cuộc điện thoại mới vay đủ 20 triệu tiền viện phí. Từ hôm đó, Thảo chỉ muốn một điều: lần sau mẹ ốm, không phải gọi cho ai nữa. Thảo bây giờ lương 20 triệu, vẫn đi làm mỗi sáng như bao người. Nhưng mỗi tháng, 11 triệu tự chảy vào tài khoản đầu tư trước khi Thảo kịp nghĩ tới chuyện tiêu, và một quỹ khẩn cấp đủ 6 tháng nằm yên làm áo giáp. Thảo không trông giàu hơn ai. Nhưng lần tới mẹ ốm, Thảo không cần gọi cho ai nữa. Đó mới là giàu thật."
+  "text": "Người nghèo mua đồ để flex với người khác. Người giàu mua đồ để được tự do. Chiếc túi hiệu 20 triệu khoe được một tuần. Còn 20 triệu nằm trong quỹ khẩn cấp thì nuôi bạn hơn 2 tháng nếu chẳng may mất việc. Thay vì mua chiếc điện thoại 30 triệu, nhà đầu tư bỏ 30 triệu vào cổ phiếu của chính công ty làm ra nó. Một thứ mất giá ngay khi bóc hộp, thứ kia âm thầm lớn lên nhiều năm. Bạn vẫn có thể mua điện thoại, chỉ là hãy mua bằng tiền lãi của khoản đầu tư."
  }
 ]
