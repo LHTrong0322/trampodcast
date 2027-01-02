@@ -1,0 +1,131 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "scex",
+ "channel": "smart-penguin-insights",
+ "advisor_cut": true,
+ "_ghi_chu": "Claude chọn tay 02/01/2027 theo sổ tay bot cố vấn Short + 5 câu hỏi + chất lượng hơn số lượng, soát lại 6 đề xuất của bot: gộp đề xuất bãi xe vào Short 1 (bãi xe một mình chưa có số), gộp hạn chót 24/6 với chỉ để 10% thành 1 chuyện trọn, bỏ câu cần ngữ cảnh (Minh, bãi xe, câu hỏi Cánh cụt nhỏ). Short 1 có đoạn bản 30/12 để không nói sai tình trạng hợp đồng hiện giờ. Video dài run 53304317172. Câu 32 lấy hình cảnh 'Tháng 6, Minh phải quyết định' vì cảnh lịch gốc không có nhân vật. Chờ Trọng duyệt, CHƯA đặt lịch.",
+ "video_from": {
+  "32": 156.6
+ },
+ "shorts": [
+  {
+   "slug": "gui-1-ty-den-500-nghin",
+   "title": "GỬI SÀN 1 TỶ\\NĐỀN 500 NGHÌN",
+   "lines": [
+    [
+     0,
+     2
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     42,
+     43
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "hook_type": "so_nguoc_doi",
+   "story": true,
+   "payoff": "Bản tháng 11 đền tối đa bằng phí tháng trước, holder có thể được đền 0 đồng; bản 30/12 gỡ trần nhưng không treo con số nào thay.",
+   "why": "Mở bằng nghịch lý 1 tỷ đền 500 nghìn có Minh trên hình, giữa là công thức và ví dụ holder được đền 0, khép bằng bản sửa 30/12 để đúng tình trạng hợp đồng hiện giờ.",
+   "cover": {
+    "frame": "L66.79:264",
+    "white": "GỬI SÀN 1 TỶ",
+    "yellow": "CÒN 500K THÔI",
+    "label": "HỢP ĐỒNG SCEX"
+   },
+   "part": "",
+   "next": ""
+  },
+  {
+   "slug": "han-chot-24-6-chi-de-10",
+   "title": "HẠN CHÓT 24/6\\NĐỂ BAO NHIÊU TRÊN SÀN?",
+   "lines": [
+    [
+     32,
+     34
+    ],
+    [
+     104,
+     111
+    ]
+   ],
+   "hook_type": "ket_qua_truoc",
+   "story": true,
+   "payoff": "Chỉ để trên sàn số tiền cần giao dịch, phần giữ dài hạn tự giữ trong ví cá nhân: sàn có chuyện thì mất cùng lắm một phần mười.",
+   "why": "Mở bằng mốc 24/6/2027 ai dùng crypto ở Việt Nam cũng phải biết, chuyển sang câu hỏi gửi bao nhiêu, khép bằng cách chia 30 triệu trên sàn, 270 triệu tự giữ.",
+   "cover": {
+    "frame": "L513.06:197",
+    "white": "HẠN CHÓT 24/6",
+    "yellow": "CHỈ ĐỂ 10% TRÊN SÀN",
+    "label": "LUẬT MỚI"
+   },
+   "part": "",
+   "next": ""
+  },
+  {
+   "slug": "tu-chung-minh-moi-duoc-den",
+   "title": "MẤT TIỀN TRÊN SÀN\\NTỰ ĐI LÀM THÁM TỬ",
+   "lines": [
+    [
+     59,
+     67
+    ]
+   ],
+   "hook_type": "doi_dau",
+   "payoff": "Sàn giữ bằng chứng, sàn chấm bằng chứng, còn khách phải tự chứng minh: lúc thu phí thì tự động, lúc mất tiền thì tự bơi.",
+   "why": "Câu đầu tự đứng được và có cú ngược đời, giữa là thời hạn không ghi số và ai giữ bằng chứng, khép bằng câu đối lập thu phí và mất tiền.",
+   "cover": {
+    "frame": "L273.23:480",
+    "white": "MẤT TIỀN TRÊN SÀN",
+    "yellow": "TỰ ĐI LÀM THÁM TỬ",
+    "label": "ĐIỀU KHOẢN"
+   },
+   "part": "",
+   "next": ""
+  },
+  {
+   "slug": "san-bi-hack-ai-den",
+   "title": "SÀN BỊ HACK\\NAI ĐỀN CHO BẠN?",
+   "lines": [
+    [
+     69,
+     70
+    ],
+    [
+     72,
+     72
+    ],
+    [
+     74,
+     77
+    ]
+   ],
+   "hook_type": "cau_hoi",
+   "payoff": "Hợp đồng SCEX miễn trách nhiệm khi bị tấn công mạng, còn Bybit bị hack 1,5 tỷ đô vẫn bù 100% trong chưa tới 3 ngày.",
+   "why": "Mở bằng nỗi sợ số một của người dùng sàn có kẻ hack trên hình, đối chiếu điều khoản miễn trách nhiệm với vụ Bybit có thật, khép bằng cửa thoát cho sàn.",
+   "cover": {
+    "frame": "L315.24:212",
+    "white": "SÀN BỊ HACK",
+    "yellow": "AI ĐỀN CHO BẠN?",
+    "label": "TẤN CÔNG MẠNG"
+   },
+   "part": "",
+   "next": ""
+  }
+ ]
+}
