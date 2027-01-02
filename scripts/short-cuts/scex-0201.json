@@ -4,7 +4,7 @@
  "prefix": "scex",
  "channel": "smart-penguin-insights",
  "advisor_cut": true,
- "_ghi_chu": "Claude chọn tay 02/01/2027 theo sổ tay bot cố vấn Short + 5 câu hỏi + chất lượng hơn số lượng, soát lại 6 đề xuất của bot: gộp đề xuất bãi xe vào Short 1 (bãi xe một mình chưa có số), gộp hạn chót 24/6 với chỉ để 10% thành 1 chuyện trọn, bỏ câu cần ngữ cảnh (Minh, bãi xe, câu hỏi Cánh cụt nhỏ). Short 1 có đoạn bản 30/12 để không nói sai tình trạng hợp đồng hiện giờ. Video dài run 53304317172. Câu 32 lấy hình cảnh 'Tháng 6, Minh phải quyết định' vì cảnh lịch gốc không có nhân vật. Chờ Trọng duyệt, CHƯA đặt lịch.",
+ "_ghi_chu": "Claude chọn tay 02/01/2027 theo sổ tay bot cố vấn Short + 5 câu hỏi + chất lượng hơn số lượng, soát lại 6 đề xuất của bot: gộp đề xuất bãi xe vào Short 1 (bãi xe một mình chưa có số), gộp hạn chót 24/6 với chỉ để 10% thành 1 chuyện trọn, bỏ câu cần ngữ cảnh (Minh, bãi xe, câu hỏi Cánh cụt nhỏ). Short 1 có đoạn bản 30/12 để không nói sai tình trạng hợp đồng hiện giờ. Video dài run 53304317172. Câu 32 lấy hình cảnh 'Tháng 6, Minh phải quyết định' vì cảnh lịch gốc không có nhân vật. Chờ Trọng duyệt, CHƯA đặt lịch. Bìa Short 4 lấy khung kẻ hack trong phòng máy chủ (5:03) thay cho khung bảo vệ bãi xe.",
  "video_from": {
   "32": 156.6
  },
@@ -119,7 +119,7 @@
    "payoff": "Hợp đồng SCEX miễn trách nhiệm khi bị tấn công mạng, còn Bybit bị hack 1,5 tỷ đô vẫn bù 100% trong chưa tới 3 ngày.",
    "why": "Mở bằng nỗi sợ số một của người dùng sàn có kẻ hack trên hình, đối chiếu điều khoản miễn trách nhiệm với vụ Bybit có thật, khép bằng cửa thoát cho sàn.",
    "cover": {
-    "frame": "L315.24:212",
+    "frame": "L303.5:480",
     "white": "SÀN BỊ HACK",
     "yellow": "AI ĐỀN CHO BẠN?",
     "label": "TẤN CÔNG MẠNG"
