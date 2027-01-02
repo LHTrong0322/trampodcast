@@ -1,0 +1,157 @@
+{
+ "v": 2,
+ "layout": "fill",
+ "prefix": "50",
+ "_ghi_chu": "Bot cố vấn Short đề xuất 02/01/2027, chờ Trọng duyệt, chưa đăng.",
+ "shorts": [
+  {
+   "slug": "bay-tra-sua-16-trieu",
+   "title": "TRÀ SỮA 45K\\N16 TRIỆU/NĂM",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     10,
+     10
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "payoff": "Mở app ngân hàng khoanh 3 khoản không nhớ đã tiêu để thấy chỗ tiền rò rỉ.",
+   "why": "Con số 45 nghìn biến thành 16 triệu tạo nghịch lý tài chính tức thì cho Gen Z.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 9,
+    "ba_nhip": 9,
+    "hinh_dong": 8,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    10,
+    10
+   ],
+   "cover": {
+    "frame": "L51.16:124",
+    "white": "TRÀ SỮA 45K",
+    "yellow": "MẤT 16 TRIỆU/NĂM",
+    "label": "BẪY CHI TIÊU"
+   }
+  },
+  {
+   "slug": "luot-web-mat-8-thang-luong",
+   "title": "LƯỚT ĐIỆN THOẠI\\NMẤT 8 THÁNG LƯƠNG",
+   "hook_type": "so_nguoc_doi",
+   "lines": [
+    [
+     59,
+     59
+    ],
+    [
+     58,
+     58
+    ],
+    [
+     60,
+     60
+    ],
+    [
+     57,
+     57
+    ]
+   ],
+   "payoff": "Tiền mất còn kiếm lại được, thời gian mất thì không ai trả.",
+   "why": "Quy đổi 4 giờ lướt web thành 8 tháng đi làm khiến người xem giật mình về thói quen hằng ngày.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 10,
+    "ba_nhip": 8,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cold_open": [
+    59,
+    59
+   ],
+   "cover": {
+    "frame": "L281.73:124",
+    "white": "LƯỚT 4 TIẾNG/NGÀY",
+    "yellow": "MẤT 8 THÁNG LÀM",
+    "label": "QUÝ THỜI GIAN"
+   }
+  },
+  {
+   "slug": "flex-vs-tu-do",
+   "title": "MUA ĐỒ HIỆU\\NHAY MUA TỰ DO?",
+   "hook_type": "doi_dau",
+   "lines": [
+    [
+     86,
+     89
+    ],
+    [
+     85,
+     85
+    ]
+   ],
+   "payoff": "Tiền là công cụ để được tự do, không phải chiếc cúp để khoe.",
+   "why": "Sự đối đầu trực diện giữa tư duy người nghèo (flex) và người giàu (tự do) gây tò mò.",
+   "scores": {
+    "mo_tu_dung": 10,
+    "hook": 9,
+    "ba_nhip": 9,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "cover": {
+    "frame": "L397.35:247",
+    "white": "TÚI HIỆU 20 TRIỆU",
+    "yellow": "ĐỔI 2 THÁNG TỰ DO",
+    "label": "TƯ DUY GIÀU"
+   }
+  },
+  {
+   "slug": "dinh-nghia-giau-that",
+   "title": "GIÀU THẬT SỰ\\NLÀ GÌ?",
+   "hook_type": "ket_qua_truoc",
+   "lines": [
+    [
+     218,
+     219
+    ],
+    [
+     223,
+     226
+    ]
+   ],
+   "payoff": "Giàu thật sự là khi người thân ốm, bạn không cần phải gọi điện vay mượn ai.",
+   "why": "Câu chuyện cảm động về viện phí đánh vào tử huyệt cảm xúc và lý do sâu xa của việc làm giàu.",
+   "scores": {
+    "mo_tu_dung": 9,
+    "hook": 9,
+    "ba_nhip": 10,
+    "hinh_dong": 9,
+    "nguoi_moi": 10
+   },
+   "part": "",
+   "next": "",
+   "story": true,
+   "cover": {
+    "frame": "L1008.02:161",
+    "white": "CẦN 20 TRIỆU",
+    "yellow": "GỌI 6 CUỘC ĐIỆN THOẠI",
+    "label": "GIÀU ĐỂ LÀM GÌ"
+   }
+  }
+ ]
+}
